@@ -1,31 +1,66 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class rx5 implements k8 {
+import android.view.View;
+public final class rx5 implements View.OnClickListener {
     public final byte a;
-    public final cy5 b;
+    public final by5 b;
+    public final Runnable c;
 
-    public rx5(cy5 cy5Var, byte b) {
+    public rx5(by5 by5Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = cy5Var;
+        this.b = by5Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void j(KeyEvent keyEvent) {
-        wx5 wx5Var;
-        wx5 wx5Var2;
+    public final void onClick(View view) {
         byte b = this.a;
-        cy5 cy5Var = this.b;
+        Runnable runnable = this.c;
+        by5 by5Var = this.b;
         switch (b) {
             case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (wx5Var = cy5Var.m) != null && wx5Var.isShowing()) {
-                    cy5Var.v();
+                runnable.run();
+                if (by5Var.O) {
+                    by5Var.v();
+                    return;
+                }
+                return;
+            case 1:
+                by5Var.v();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -by5Var.P;
+                    by5Var.P = i;
+                    ol.B3(i, view, null);
+                    vx0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                if (by5Var.O) {
+                    by5Var.v();
+                    return;
+                }
+                return;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (by5Var.O) {
+                    by5Var.v();
                     return;
                 }
                 return;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (wx5Var2 = cy5Var.m) != null && wx5Var2.isShowing()) {
-                    cy5Var.v();
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (by5Var.O) {
+                    by5Var.v();
                     return;
                 }
                 return;

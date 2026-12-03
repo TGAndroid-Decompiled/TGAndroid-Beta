@@ -20,7 +20,7 @@ public final class zl2 extends CharacterStyle {
         } else {
             length = str2.length();
         }
-        ds8 ds8Var = cm2.a;
+        cs8 cs8Var = cm2.a;
         if (length > 120) {
             i = 5;
         } else if (length > 50) {
@@ -34,9 +34,9 @@ public final class zl2 extends CharacterStyle {
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         if (this.d) {
-            textPaint.setTextSize(ol.M(mka.R0 - this.c));
+            textPaint.setTextSize(ol.M(lka.R0 - this.c));
         }
-        textPaint.setColor(xtb.w0(null, xtb.Vc, false));
+        textPaint.setColor(wtb.w0(null, wtb.Vc, false));
         textPaint.setTypeface(Typeface.MONOSPACE);
         textPaint.setUnderlineText(false);
     }

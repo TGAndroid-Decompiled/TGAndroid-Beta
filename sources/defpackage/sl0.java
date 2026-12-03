@@ -45,12 +45,12 @@ public final class sl0 implements Runnable {
                     tl0Var.i[i3] = new Canvas(tl0Var.f[i3]);
                     tl0Var.i[i3].scale(i2 / tl0Var.e[i3].getWidth(), i4 / tl0Var.e[i3].getHeight());
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
             }
             Bitmap[] bitmapArr2 = tl0Var.f;
             if (i3 == 1) {
-                bitmapArr2[i3].eraseColor(xtb.v0(xtb.d6, tl0Var.y));
+                bitmapArr2[i3].eraseColor(wtb.v0(wtb.d6, tl0Var.y));
             } else {
                 bitmapArr2[i3].eraseColor(0);
             }

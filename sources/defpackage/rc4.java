@@ -1,40 +1,19 @@
 package defpackage;
-public final class rc4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
 
-    public rc4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
+import android.os.SystemClock;
+public final class rc4 implements ar4 {
+    @Override
+    public final void a() {
+        vc4.b = SystemClock.elapsedRealtime();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                wc4.j.i(i, iArr[0], 0, false);
-                return;
-            case 1:
-                ol.d3(new rc4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    wc4.a(wc4.j.i(i, i2, 0, false));
-                    return;
-                }
-                return;
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = vc4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            vc4.c = elapsedRealtime;
         }
-    }
-
-    public rc4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = iArr;
-        this.c = i;
+        vc4.b = 0L;
     }
 }

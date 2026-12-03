@@ -1,8 +1,37 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public abstract class oed extends z66 implements DialogInterface.OnCancelListener {
-    public abstract void a(ru2 ru2Var, int i);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class oed implements qb8 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final rb8 c;
 
-    public abstract void b();
+    public oed(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, rb8 rb8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = rb8Var;
+    }
+
+    @Override
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            u2f.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            u2f.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.D(basePendingResult.j()));
+            return;
+        }
+        this.b.setException(qxd.a(status));
+    }
 }

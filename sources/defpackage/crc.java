@@ -1,82 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.transition.TransitionSet;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class crc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final mpc e;
-    public final RectF f;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class crc extends LinearLayout {
+    public HashMap a;
+    public ArrayList b;
+    public ArrayList c;
+    public TransitionSet d;
+    public boolean e;
+    public boolean f;
+    public Runnable h;
+    public lpc n;
+    public TextPaint r;
 
-    public crc(Context context, mpc mpcVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = mpcVar;
-        mpcVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, tye.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, tye.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public final void a(int i, String str, String str2) {
+        HashMap hashMap = this.a;
+        if (hashMap.get(str2) != null) {
+            return;
+        }
+        brc brcVar = new brc(getContext(), this.n, i);
+        brcVar.a = str2;
+        int M = ol.q.x - ol.M(120.0f);
+        TextView textView = brcVar.c;
+        StaticLayout c = f6b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
+        if (c != null) {
+            M = 0;
+            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
+                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
+            }
+        }
+        textView.setMaxWidth(M);
+        textView.setText(str);
+        brcVar.b.setImageResource(i);
+        hashMap.put(str2, brcVar);
+        if (this.e) {
+            this.b.add(brcVar);
+            return;
+        }
+        this.f = true;
+        addView(brcVar, sye.t(-2, -2, 1, 4, 0, 0, 4));
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        mpc mpcVar = this.e;
-        mpcVar.d(x, y);
-        Paint paint = mpcVar.l;
-        if (this.d) {
-            b = paint;
+    public final CharSequence b(String str) {
+        if (str == null) {
+            return "";
+        }
+        return TextUtils.ellipsize(str, this.r, ol.M(300.0f), TextUtils.TruncateAt.END);
+    }
+
+    public final void c(String str) {
+        brc brcVar = (brc) this.a.remove(str);
+        this.n.m.remove(brcVar);
+        if (brcVar != null) {
+            if (this.e) {
+                if (!this.b.remove(brcVar)) {
+                    this.c.add(brcVar);
+                    return;
+                }
+                return;
+            }
+            this.f = true;
+            removeView(brcVar);
+        }
+    }
+
+    public int getChildsHight() {
+        int i;
+        int childCount = getChildCount();
+        if (childCount > 0) {
+            i = ol.M(16.0f);
         } else {
-            b = mpcVar.b();
+            i = 0;
         }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = mpcVar.b();
-        }
-        b2.setAlpha(255);
-        float M = ol.M(16.0f);
-        float M2 = ol.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = mpcVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = mpcVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (mpcVar.e) {
-            int alpha2 = ((Paint) mpcVar.d.a).getAlpha();
-            ((Paint) mpcVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), (Paint) mpcVar.d.a);
-            ((Paint) mpcVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+        return cn9.y(32.0f, childCount, i);
+    }
+
+    public void setOnViewsUpdated(Runnable runnable) {
+        this.h = runnable;
     }
 }

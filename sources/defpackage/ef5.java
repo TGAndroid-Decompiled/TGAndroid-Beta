@@ -1,40 +1,76 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ef5 implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ef5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final hf5 b;
+    public final ee5 b;
+    public final gf5 c;
 
-    public ef5(hf5 hf5Var, byte b) {
+    public ef5(gf5 gf5Var, ee5 ee5Var, byte b) {
         this.a = b;
-        this.b = hf5Var;
+        this.c = gf5Var;
+        this.b = ee5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         float f;
         byte b = this.a;
-        hf5 hf5Var = this.b;
+        gf5 gf5Var = this.c;
+        ee5 ee5Var = this.b;
         switch (b) {
             case 0:
-                hf5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf5Var.invalidate();
+                gf5Var.O0 = null;
+                ee5Var.F = false;
+                ee5 ee5Var2 = gf5Var.F;
+                if (ee5Var2 != null) {
+                    if (ee5Var2.getParent() != null) {
+                        gf5Var.removeView(gf5Var.F);
+                        gf5Var.F.e();
+                    }
+                    gf5Var.F = null;
+                    return;
+                }
                 return;
-            default:
-                hf5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hf5Var.c = floatValue;
-                ed5 ed5Var = hf5Var.k0;
-                ed5Var.q3.setAlpha(1.0f - floatValue);
-                xb5 xb5Var = ed5Var.D1;
-                if (xb5Var.getTag() != null) {
+            case 1:
+                gf5Var.y.e();
+                gf5Var.r = null;
+                ee5Var.r = false;
+                if (!gf5Var.b) {
+                    gf5Var.d();
+                    gf5Var.E = null;
+                    gf5Var.d = 0L;
+                }
+                if (gf5Var.b) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                xb5Var.setAlpha((1.0f - ed5Var.P3.c) * f);
-                ed5Var.t1(ed5Var.o2);
-                hf5Var.j();
+                gf5Var.c = f;
+                gf5Var.j();
+                gf5Var.g(false);
+                if (!gf5Var.b) {
+                    gf5Var.l0.setVisibility(8);
+                    gf5Var.m0.setVisibility(8);
+                    gf5Var.f0.setVisibility(8);
+                    gf5Var.g0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (ee5Var.getParent() != null) {
+                    gf5Var.removeView(ee5Var);
+                    ee5Var.e();
+                    return;
+                }
+                return;
+            default:
+                if (ee5Var.getParent() != null) {
+                    gf5Var.removeView(ee5Var);
+                    ee5Var.e();
+                    return;
+                }
                 return;
         }
     }

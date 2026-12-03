@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class e4e {
-    public static final x3e a;
-    public static final x3e b;
+public final class e4e implements wv7 {
+    public static final e4e a = new Object();
 
     static {
-        x3e x3eVar = null;
-        try {
-            x3eVar = (x3e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        a = x3eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

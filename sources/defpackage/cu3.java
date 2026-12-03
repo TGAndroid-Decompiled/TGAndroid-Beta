@@ -70,7 +70,7 @@ public abstract class cu3 extends CameraView {
         boolean z3;
         int i = 0;
         boolean z4 = true;
-        if (mka.o() >= 1 && Camera.getNumberOfCameras() > 1 && mka.b()) {
+        if (lka.o() >= 1 && Camera.getNumberOfCameras() > 1 && lka.b()) {
             z2 = true;
         } else {
             z2 = false;
@@ -105,11 +105,11 @@ public abstract class cu3 extends CameraView {
     }
 
     public static boolean g0(Context context) {
-        return zg7.e1().getBoolean("dual_available", f0(context, true));
+        return yg7.e1().getBoolean("dual_available", f0(context, true));
     }
 
     private Matrix getSavedDualMatrix() {
-        String string = zg7.e1().getString("dualmatrix", null);
+        String string = yg7.e1().getString("dualmatrix", null);
         if (string != null) {
             String[] split = string.split(";");
             if (split.length == 9) {
@@ -118,7 +118,7 @@ public abstract class cu3 extends CameraView {
                     try {
                         fArr[i] = Float.parseFloat(split[i]);
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return null;
                     }
                 }
@@ -133,11 +133,11 @@ public abstract class cu3 extends CameraView {
     public static void j0(boolean z) {
         int i;
         boolean f0 = f0(a.b, false);
-        if (zg7.s1(ygc.t0).l4.t3.f) {
+        if (yg7.s1(xgc.t0).l4.u3.f) {
             try {
                 TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                 TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(ygc.t0).getCurrentTime();
+                tL_inputAppEvent.time = ConnectionsManager.getInstance(xgc.t0).getCurrentTime();
                 tL_inputAppEvent.type = "android_dual_camera";
                 TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
                 TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
@@ -154,7 +154,7 @@ public abstract class cu3 extends CameraView {
                 }
                 tL_inputAppEvent.peer = (z ? 1 : 0) | i;
                 tL_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_help_saveAppLog, new ng2((byte) 0));
+                ConnectionsManager.getInstance(xgc.t0).sendRequest(tL_help_saveAppLog, new ng2((byte) 0));
             } catch (Exception unused) {
             }
         }
@@ -178,11 +178,11 @@ public abstract class cu3 extends CameraView {
         fArr[1] = 0.0f;
         matrix.mapPoints(fArr);
         this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = yze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.T = xze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
         fArr[0] = 0.0f;
         fArr[1] = 1.0f;
         matrix.mapPoints(fArr);
-        this.U = yze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.U = xze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
     }
 
     public final boolean i0(float f, float f2) {
@@ -217,7 +217,7 @@ public abstract class cu3 extends CameraView {
     public abstract void k0(boolean z);
 
     public final void l0() {
-        SharedPreferences.Editor edit = zg7.e1().edit();
+        SharedPreferences.Editor edit = yg7.e1().edit();
         edit.putBoolean("dualcam", isDual());
         if (isDual()) {
             float[] fArr = new float[9];
@@ -261,19 +261,19 @@ public abstract class cu3 extends CameraView {
         int i;
         l0();
         if (this.I) {
-            tgb tgbVar = (tgb) this;
-            if (zg7.e1().getInt("storysvddualhint", 0) < 2) {
-                ol.e3(new ocb(tgbVar, (byte) 9), 340L);
+            sgb sgbVar = (sgb) this;
+            if (yg7.e1().getInt("storysvddualhint", 0) < 2) {
+                ol.e3(new ncb(sgbVar, (byte) 9), 340L);
             }
-            ohb ohbVar = tgbVar.c0;
-            ohbVar.G0.setValue(tgbVar.isDual());
-            nzb nzbVar = ohbVar.G0;
-            if (tgbVar.isDual()) {
+            nhb nhbVar = sgbVar.c0;
+            nhbVar.G0.setValue(sgbVar.isDual());
+            mzb mzbVar = nhbVar.G0;
+            if (sgbVar.isDual()) {
                 i = 2131754882;
             } else {
                 i = 2131754883;
             }
-            nzbVar.setContentDescription(pf6.M0(i, null));
+            mzbVar.setContentDescription(of6.M0(i, null));
         }
         j0(true);
     }
@@ -282,14 +282,14 @@ public abstract class cu3 extends CameraView {
     public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
         if (isDual()) {
             if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = zg7.e1().edit();
+                SharedPreferences.Editor edit = yg7.e1().edit();
                 this.a = false;
                 edit.putBoolean("dual_available", false).apply();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = pf6.M0(2131751297, null);
+                String M0 = of6.M0(2131751297, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.M0(2131751298, null);
+                pdVar.U = of6.M0(2131751298, null);
                 z00.u(null, 2131747545, alertDialog$Builder, null);
             }
             j0(false);
@@ -298,7 +298,7 @@ public abstract class cu3 extends CameraView {
         if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
             resetCamera();
         }
-        zg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+        yg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
     }
 
     @Override
@@ -322,7 +322,7 @@ public abstract class cu3 extends CameraView {
     @Override
     public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
         if (this.F) {
-            if (g0(getContext()) && zg7.e1().getBoolean("dualcam", f0(a.b, false))) {
+            if (g0(getContext()) && yg7.e1().getBoolean("dualcam", f0(a.b, false))) {
                 this.I = true;
                 m0();
                 this.dual = true;
@@ -349,7 +349,7 @@ public abstract class cu3 extends CameraView {
         if (!isDual()) {
             m0();
         } else {
-            zg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+            yg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
         }
         super.toggleDual();
     }

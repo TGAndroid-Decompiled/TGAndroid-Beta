@@ -1,83 +1,100 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.FrameLayout;
-public abstract class ld5 extends FrameLayout {
-    public int a;
-    public nf5 b;
-    public fe5 c;
-    public me2 d;
-    public boolean e;
-    public final boolean f;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class ld5 extends FrameLayout implements otb {
+    public af0 a;
+    public tra b;
+    public tra c;
+    public ImageView d;
+    public oc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public ld5(Context context, boolean z) {
-        super(context);
-        this.f = z;
-    }
-
-    public float getItemHeight() {
-        int measuredHeight;
-        nf5 nf5Var = this.b;
-        if (nf5Var != null) {
-            measuredHeight = nf5Var.F();
-        } else {
-            measuredHeight = getMeasuredHeight();
-        }
-        return measuredHeight;
-    }
-
-    public me2 getParticipant() {
-        return this.d;
-    }
-
-    public fe5 getRenderer() {
-        return this.c;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        wtb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.r) {
+            if (of6.a0) {
+                M = 0.0f;
+            } else {
+                M = ol.M(68.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (of6.a0) {
+                i = ol.M(68.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
     }
 
     @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int i3;
-        float f2;
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
-            return;
-        }
-        if (ed5.q5) {
-            f = 3.0f;
-        } else {
-            f = 2.0f;
-        }
-        int M = ol.q.x - (ol.M(14.0f) << 1);
-        if (ed5.q5) {
-            i3 = -ol.M(90.0f);
-        } else {
-            i3 = 0;
-        }
-        float f3 = M + i3;
-        if (ed5.r5) {
-            f2 = f3 / 2.0f;
-        } else {
-            f2 = f3 / f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + ol.M(4.0f)), 1073741824));
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(58.0f), 1073741824));
     }
 
-    public void setRenderer(fe5 fe5Var) {
-        this.c = fe5Var;
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(wtb.w0(null, wtb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = wtb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

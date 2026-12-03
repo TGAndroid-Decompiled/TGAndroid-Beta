@@ -1,30 +1,23 @@
 package defpackage;
 
+import android.content.res.ColorStateList;
 import android.content.res.Resources;
-import j$.util.Objects;
-public final class ij9 {
-    public final Resources a;
-    public final Resources.Theme b;
+import android.util.SparseArray;
+import java.util.WeakHashMap;
+public abstract class ij9 {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final WeakHashMap b = new WeakHashMap(0);
+    public static final Object c = new Object();
 
-    public ij9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ij9.class == obj.getClass()) {
-            ij9 ij9Var = (ij9) obj;
-            if (this.a.equals(ij9Var.a) && Objects.equals(this.b, ij9Var.b)) {
-                return true;
+    public static void a(hj9 hj9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
+        synchronized (c) {
+            WeakHashMap weakHashMap = b;
+            SparseArray sparseArray = (SparseArray) weakHashMap.get(hj9Var);
+            if (sparseArray == null) {
+                sparseArray = new SparseArray();
+                weakHashMap.put(hj9Var, sparseArray);
             }
+            sparseArray.append(i, new gj9(colorStateList, hj9Var.a.getConfiguration(), theme));
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
     }
 }

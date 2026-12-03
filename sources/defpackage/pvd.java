@@ -1,11 +1,30 @@
 package defpackage;
-public abstract class pvd {
-    public static final bb4 a;
-    public static final bb4[] b;
+public final class pvd extends ufc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        bb4 bb4Var = new bb4("register", -1, 1L, true);
-        a = bb4Var;
-        b = new bb4[]{bb4Var, new bb4("unregister", -1, 1L, true)};
+    public pvd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        u95.m();
+        return null;
     }
 }

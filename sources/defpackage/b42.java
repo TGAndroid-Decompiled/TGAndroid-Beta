@@ -20,13 +20,13 @@ public final class b42 implements h42 {
                 if (arrayList.isEmpty()) {
                     return "";
                 }
-                return fc8.g().f((String) arrayList.get(0));
+                return ec8.g().f((String) arrayList.get(0));
             default:
                 ArrayList arrayList2 = fx2Var.e;
                 if (arrayList2.isEmpty()) {
                     return "";
                 }
-                return fc8.g().f((String) arrayList2.get(0));
+                return ec8.g().f((String) arrayList2.get(0));
         }
     }
 }

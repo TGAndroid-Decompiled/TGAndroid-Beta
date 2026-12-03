@@ -27,7 +27,7 @@ public final class op1 implements Runnable {
         switch (b) {
             case 0:
                 bw1 bw1Var = (bw1) obj;
-                zg7 messagesController = bw1Var.getMessagesController();
+                yg7 messagesController = bw1Var.getMessagesController();
                 long j2 = bw1Var.l6;
                 if (ne2.T(bw1Var.e)) {
                     j = bw1Var.l6;

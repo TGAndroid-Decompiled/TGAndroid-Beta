@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class shb implements ValueAnimator.AnimatorUpdateListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class shb extends AnimatorListenerAdapter {
     public final byte a;
-    public final vhb b;
+    public final uhb b;
 
-    public shb(vhb vhbVar, byte b) {
+    public shb(uhb uhbVar, byte b) {
         this.a = b;
-        this.b = vhbVar;
+        this.b = uhbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vhb vhbVar = this.b;
+        uhb uhbVar = this.b;
         switch (b) {
             case 0:
-                hib hibVar = vhbVar.C0;
-                hibVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hibVar.V();
+                gib gibVar = uhbVar.C0;
+                gibVar.Y = 0.0f;
+                gibVar.V();
                 return;
             default:
-                hib hibVar2 = vhbVar.C0;
-                hibVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hibVar2.V();
+                gib gibVar2 = uhbVar.C0;
+                gibVar2.X = 0.0f;
+                gibVar2.a0 = 0.0f;
+                gibVar2.V();
                 return;
         }
     }

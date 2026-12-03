@@ -30,7 +30,7 @@ public final class ez implements Iterable, Cloneable {
             this.c = strArr4;
             return ezVar;
         } catch (CloneNotSupportedException e) {
-            knb.h(e);
+            jnb.h(e);
             return null;
         }
     }
@@ -58,7 +58,7 @@ public final class ez implements Iterable, Cloneable {
             }
             return -1;
         }
-        of6.i("Object must not be null");
+        nf6.i("Object must not be null");
         return 0;
     }
 

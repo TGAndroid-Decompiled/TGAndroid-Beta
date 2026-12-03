@@ -39,7 +39,7 @@ public final class cv0 implements RequestDelegate {
                 ol.d3(new du((ow0) obj4, (String) obj, tLObject, tL_error, this.b, (kw0) obj2, (mw0) obj3));
                 return;
             case 1:
-                ol.d3(new af(tLObject, this.b, (pd) obj4, (Context) obj, (stb) obj2, (bg5) obj3));
+                ol.d3(new af(tLObject, this.b, (pd) obj4, (Context) obj, (rtb) obj2, (ag5) obj3));
                 return;
             case 2:
                 ol.d3(new af((le2) obj4, this.b, tLObject, (nt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
@@ -52,36 +52,36 @@ public final class cv0 implements RequestDelegate {
                 return;
             case 5:
                 String str = LaunchActivity.C1;
-                ol.d3(new du((LaunchActivity) obj4, tLObject, (j11) obj2, tL_error, (zg7) obj3, this.b, (String) obj, (byte) 9));
+                ol.d3(new du((LaunchActivity) obj4, tLObject, (j11) obj2, tL_error, (yg7) obj3, this.b, (String) obj, (byte) 9));
                 return;
             case 6:
                 String str2 = LaunchActivity.C1;
-                ol.d3(new du((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (ok5) obj3, this.b, (String) obj));
+                ol.d3(new du((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (nk5) obj3, this.b, (String) obj));
                 return;
             case 7:
                 String str3 = LaunchActivity.C1;
-                ol.d3(new du((LaunchActivity) obj4, tL_error, tLObject, this.b, (pd) obj2, (ok5) obj3, (String) obj));
+                ol.d3(new du((LaunchActivity) obj4, tL_error, tLObject, this.b, (pd) obj2, (nk5) obj3, (String) obj));
                 return;
             case 8:
-                ol.d3(new du((l57) obj4, this.b, (ArrayList) obj, (am6) obj2, tL_error, tLObject, (zg7) obj3));
+                ol.d3(new du((k57) obj4, this.b, (ArrayList) obj, (zl6) obj2, tL_error, tLObject, (yg7) obj3));
                 return;
             case 9:
-                ol.d3(new af(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (du1) obj2, (ro5) obj3, (byte) 8));
+                ol.d3(new af(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (du1) obj2, (qo5) obj3, (byte) 8));
                 return;
             case 10:
-                ol.d3(new af((bo8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
+                ol.d3(new af((ao8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
                 return;
             case 11:
-                ol.d3(new af((a61) obj4, tLObject, (ky0[]) obj, (stb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                ol.d3(new af((a61) obj4, tLObject, (ky0[]) obj, (rtb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 return;
             case 12:
-                ol.d3(new ob7((a61) obj4, (ky0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 28));
+                ol.d3(new nb7((a61) obj4, (ky0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 28));
                 return;
             case 13:
                 ol.d3(new du((pd) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 return;
             default:
-                ol.d3(new af((odb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                ol.d3(new af((ndb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 return;
         }
     }
@@ -95,18 +95,18 @@ public final class cv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public cv0(a61 a61Var, ky0[] ky0VarArr, stb stbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public cv0(a61 a61Var, ky0[] ky0VarArr, rtb rtbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = a61Var;
         this.d = ky0VarArr;
-        this.e = stbVar;
+        this.e = rtbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public cv0(odb odbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public cv0(ndb ndbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = odbVar;
+        this.c = ndbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -131,12 +131,12 @@ public final class cv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public cv0(LaunchActivity launchActivity, int i, pd pdVar, ok5 ok5Var, String str) {
+    public cv0(LaunchActivity launchActivity, int i, pd pdVar, nk5 nk5Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
         this.e = pdVar;
-        this.f = ok5Var;
+        this.f = nk5Var;
         this.d = str;
     }
 

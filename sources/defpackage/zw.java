@@ -32,15 +32,15 @@ public final class zw {
     public final SparseArray z = new SparseArray();
     public final SparseArray A = new SparseArray();
 
-    public static void a(sm5 sm5Var, SparseArray sparseArray) {
+    public static void a(rm5 rm5Var, SparseArray sparseArray) {
         for (int i = 0; i < sparseArray.size(); i++) {
             int keyAt = sparseArray.keyAt(i);
             TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
             if (textPaint != null) {
                 if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(xtb.w0(null, xtb.G6, false));
+                    textPaint.setColor(wtb.w0(null, wtb.G6, false));
                 } else {
-                    textPaint.setColor(xtb.w0(null, xtb.J6, false));
+                    textPaint.setColor(wtb.w0(null, wtb.J6, false));
                 }
             }
         }

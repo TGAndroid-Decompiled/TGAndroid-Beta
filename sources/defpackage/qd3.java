@@ -5,7 +5,7 @@ public final class qd3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final yd3 b;
 
-    public qd3(yd3 yd3Var, pd9 pd9Var, byte b) {
+    public qd3(yd3 yd3Var, od9 od9Var, byte b) {
         this.a = b;
         this.b = yd3Var;
     }

@@ -33,9 +33,9 @@ public final class t9 {
                         Iterator it2 = arrayList.iterator();
                         ArrayList arrayList3 = new ArrayList(Math.min(ln2.c(arrayList2, 10), ln2.c(arrayList, 10)));
                         while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new q28(it.next(), it2.next()));
+                            arrayList3.add(new p28(it.next(), it2.next()));
                         }
-                        return uo6.e(arrayList3);
+                        return to6.e(arrayList3);
                     }
                 }
                 return b54.a;

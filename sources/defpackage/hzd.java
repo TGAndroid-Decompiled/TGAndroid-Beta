@@ -1,25 +1,17 @@
 package defpackage;
-public final class hzd extends dyd {
-    @Override
-    public final void a(long j, Object obj) {
-        ((pld) ((wvd) dbe.l(j, obj))).a = false;
+public final class hzd implements wv7 {
+    public static final hzd a = new Object();
+
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final void b(fud fudVar, fud fudVar2, long j) {
-        wvd wvdVar = (wvd) dbe.l(j, fudVar);
-        wvd wvdVar2 = (wvd) dbe.l(j, fudVar2);
-        int size = wvdVar.size();
-        int size2 = wvdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((pld) wvdVar).a) {
-                wvdVar = wvdVar.f(size2 + size);
-            }
-            wvdVar.addAll(wvdVar2);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (size > 0) {
-            wvdVar2 = wvdVar;
-        }
-        dbe.d(j, fudVar, wvdVar2);
+        throw new ClassCastException();
     }
 }

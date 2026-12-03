@@ -25,37 +25,37 @@ public final class ow extends FrameLayout {
         linearLayout.setPadding(ol.M(32.0f), ol.M(24.0f), ol.M(32.0f), ol.M(24.0f));
         linearLayout.setOrientation(1);
         linearLayout.setGravity(3);
-        addView(linearLayout, tye.e(-2, -2, 17));
+        addView(linearLayout, sye.e(-2, -2, 17));
         af0 af0Var = new af0(context);
         this.c = af0Var;
-        linearLayout.addView(af0Var, tye.o(100, 100));
+        linearLayout.addView(af0Var, sye.o(100, 100));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 19.0f);
         textView.setTypeface(ol.o());
         textView.setTextColor(-1);
-        TextView m = op8.m(linearLayout, textView, tye.t(-2, -2, 3, 0, 4, 0, 2), context);
+        TextView m = np8.m(linearLayout, textView, sye.t(-2, -2, 3, 0, 4, 0, 2), context);
         this.e = m;
         m.setTextSize(1, 15.0f);
         m.setTextColor(-1);
         m.setSingleLine(false);
         m.setMaxLines(3);
-        TextView m2 = op8.m(linearLayout, m, tye.t(-2, -2, 3, 0, 0, 0, 1), context);
+        TextView m2 = np8.m(linearLayout, m, sye.t(-2, -2, 3, 0, 0, 0, 1), context);
         this.f = m2;
         m2.setTextSize(1, 12.0f);
         m2.setTextColor(-1);
         m2.setAlpha(0.4f);
-        linearLayout.addView(m2, tye.r(-2, -2, 3));
+        linearLayout.addView(m2, sye.r(-2, -2, 3));
         a61 a61Var = new a61(null, context, true);
         this.h = a61Var;
         a61Var.setMinWidth(ol.M(140.0f));
-        a61Var.i(pf6.M0(2131746054, null), false, true);
-        linearLayout.addView(a61Var, tye.t(-2, 40, 3, 0, 12, 0, 0));
+        a61Var.i(of6.M0(2131746054, null), false, true);
+        linearLayout.addView(a61Var, sye.t(-2, 40, 3, 0, 12, 0, 0));
     }
 
     public final void a(String str, String str2) {
-        this.d.setText(pf6.M0(2131742466, null));
-        dn9.r(null, null, 2131742468, new Object[]{str}, this.e);
+        this.d.setText(of6.M0(2131742466, null));
+        cn9.r(null, null, 2131742468, new Object[]{str}, this.e);
         this.f.setText(str2);
     }
 
@@ -107,7 +107,7 @@ public final class ow extends FrameLayout {
         super.setVisibility(i);
         if (i == 0 && !this.b) {
             this.b = true;
-            hw6.d0(ygc.t0).f2(this.c, "tg_placeholders_android", "🧐", "100_100");
+            gw6.d0(xgc.t0).f2(this.c, "tg_placeholders_android", "🧐", "100_100");
         }
     }
 }

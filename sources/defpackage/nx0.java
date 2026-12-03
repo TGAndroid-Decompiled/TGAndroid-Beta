@@ -22,7 +22,7 @@ public final class nx0 implements Runnable {
             case 0:
                 TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
                 ux0 ux0Var = px0Var.d;
-                toggleuseremojistatuspermission.bot = zg7.s1(ux0Var.I).o1(ux0Var.J);
+                toggleuseremojistatuspermission.bot = yg7.s1(ux0Var.I).o1(ux0Var.J);
                 toggleuseremojistatuspermission.enabled = false;
                 ConnectionsManager.getInstance(ux0Var.I).sendRequest(toggleuseremojistatuspermission, new ox0(px0Var, (byte) 1));
                 return;
@@ -34,7 +34,7 @@ public final class nx0 implements Runnable {
                 ux0 ux0Var3 = px0Var.d;
                 e S = LaunchActivity.S();
                 if (S != null && S.getParentLayout() != null) {
-                    ro5 parentLayout = S.getParentLayout();
+                    qo5 parentLayout = S.getParentLayout();
                     S.presentFragment(ProfileActivity.Q2(ux0Var3.J));
                     ol.g3(parentLayout, "botPermissionLocation");
                     ux0Var3.m(true);

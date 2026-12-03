@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class qw extends bi8 {
+public final class qw extends ai8 {
     public final int[] a = new int[2];
     public final List b;
     public final o c;
@@ -28,7 +28,7 @@ public final class qw extends bi8 {
     }
 
     @Override
-    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class qw extends bi8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    ii8 ii8Var = new ii8();
-                    ii8Var.b = iArr[0];
-                    ii8Var.c = iArr[1];
-                    ii8Var.d = oVar.v0[0].b;
-                    ii8Var.a = e0;
-                    ii8Var.e = e0.p();
-                    ii8Var.h = e0.z();
-                    ii8Var.j = oVar.K0;
-                    return ii8Var;
+                    hi8 hi8Var = new hi8();
+                    hi8Var.b = iArr[0];
+                    hi8Var.c = iArr[1];
+                    hi8Var.d = oVar.v0[0].b;
+                    hi8Var.a = e0;
+                    hi8Var.e = e0.p();
+                    hi8Var.h = e0.z();
+                    hi8Var.j = oVar.K0;
+                    return hi8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class qw extends bi8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        wb9 wb9Var;
+        vb9 vb9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -116,12 +116,12 @@ public final class qw extends bi8 {
             }
             return null;
         } else if (view instanceof jv) {
-            wb9 wb9Var2 = ((jv) view).d;
-            if (wb9Var2 != null && (f02 = f0(wb9Var2.a, pageBlock, iArr)) != null) {
+            vb9 vb9Var2 = ((jv) view).d;
+            if (vb9Var2 != null && (f02 = f0(vb9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof mv) && (wb9Var = ((mv) view).d) != null && (f0 = f0(wb9Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof mv) && (vb9Var = ((mv) view).d) != null && (f0 = f0(vb9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

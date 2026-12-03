@@ -5,22 +5,22 @@ import android.os.Bundle;
 import android.util.SparseArray;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class qu1 extends asb {
+public final class qu1 extends zrb {
     public bw1 w0;
 
     @Override
-    public final void H(int i, int i2, t87 t87Var) {
+    public final void H(int i, int i2, s87 s87Var) {
         a aVar;
         a aVar2;
-        o87 T6;
+        n87 T6;
         bw1 bw1Var = this.w0;
         if (bw1Var != null) {
-            int min = Math.min(i2, bw1Var.getMessagesController().l4.W1.f() + i);
-            if (t87Var.c1() != 0 && (T6 = this.w0.T6(t87Var.c1())) != null && !T6.i) {
-                t87Var = T6.h;
+            int min = Math.min(i2, bw1Var.getMessagesController().l4.X1.f() + i);
+            if (s87Var.c1() != 0 && (T6 = this.w0.T6(s87Var.c1())) != null && !T6.i) {
+                s87Var = T6.h;
             }
-            if (t87Var != null) {
-                qv1 b = qv1.b(i, min, t87Var);
+            if (s87Var != null) {
+                qv1 b = qv1.b(i, min, s87Var);
                 if (b.i != null) {
                     ns1 ns1Var = this.w0.a0;
                     boolean z = false;
@@ -32,7 +32,7 @@ public final class qu1 extends asb {
                                 this.w0.L5(false);
                             }
                         }
-                        this.w0.ec(t87Var, b);
+                        this.w0.ec(s87Var, b);
                         ns1 ns1Var2 = this.w0.a0;
                         if (ns1Var2 != null) {
                             ns1Var2.o1();
@@ -42,14 +42,14 @@ public final class qu1 extends asb {
                     }
                     bw1 bw1Var2 = this.w0;
                     bw1Var2.D5 = b;
-                    bw1Var2.F5 = t87Var;
+                    bw1Var2.F5 = s87Var;
                     if (bw1Var2.h != null) {
                         z = true;
                     }
-                    bw1Var2.x5 = new x87(z, bw1Var2.Z7(), ne2.p0(this.w0.e));
+                    bw1Var2.x5 = new w87(z, bw1Var2.Z7(), ne2.p0(this.w0.e));
                     bw1 bw1Var3 = this.w0;
-                    bw1Var3.x5.f(bw1Var3.F5, bw1Var3.T6(t87Var.c1()), this.w0.a(), this.w0.D5);
-                    Bundle j = jg4.j(3, "onlySelect", "dialogsType", true);
+                    bw1Var3.x5.f(bw1Var3.F5, bw1Var3.T6(s87Var.c1()), this.w0.a(), this.w0.D5);
+                    Bundle j = ig4.j(3, "onlySelect", "dialogsType", true);
                     j.putBoolean("quote", true);
                     j.putInt("messagesCount", 1);
                     j.putBoolean("canSelectTopics", true);
@@ -68,8 +68,8 @@ public final class qu1 extends asb {
         bw1 bw1Var2 = this.w0;
         if ((bw1Var2 == null || bw1Var2.a() != 489000) && (bw1Var = this.w0) != null) {
             if (uh3.B(bw1Var.a()) || !this.w0.Z7()) {
-                gsb gsbVar = this.W;
-                if (gsbVar != null && ((ld2) gsbVar).getMessageObject() != null && ((ld2) this.W).getMessageObject().k != null && ((ld2) this.W).getMessageObject().k.noforwards) {
+                fsb fsbVar = this.W;
+                if (fsbVar != null && ((ld2) fsbVar).getMessageObject() != null && ((ld2) this.W).getMessageObject().k != null && ((ld2) this.W).getMessageObject().k.noforwards) {
                     return false;
                 }
                 return true;
@@ -120,7 +120,7 @@ public final class qu1 extends asb {
     }
 
     @Override
-    public final stb p() {
+    public final rtb p() {
         bw1 bw1Var = this.w0;
         if (bw1Var != null) {
             return bw1Var.Da;
@@ -130,6 +130,6 @@ public final class qu1 extends asb {
 
     @Override
     public final int s(int i) {
-        return xtb.v0(i, this.w0.Da);
+        return wtb.v0(i, this.w0.Da);
     }
 }

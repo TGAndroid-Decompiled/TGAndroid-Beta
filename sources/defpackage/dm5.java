@@ -1,6 +1,19 @@
 package defpackage;
-public final class dm5 extends em5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
+
+import java.util.Map;
+public abstract class dm5 {
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
+
+    public dm5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
+
+    public Map a() {
+        return this.c;
     }
 }

@@ -6,7 +6,7 @@ import android.widget.FrameLayout;
 import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class cq2 implements oic, lw7, pic {
+public final class cq2 implements nic, kw7, oic {
     public final byte a;
     public final nq2 b;
 
@@ -16,13 +16,13 @@ public final class cq2 implements oic, lw7, pic {
     }
 
     @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         boolean z;
         long j;
         boolean z2;
         boolean z3;
         int i = nq2.L1;
-        Object obj = cecVar.H;
+        Object obj = becVar.H;
         boolean z4 = obj instanceof TLRPC.Chat;
         nq2 nq2Var = this.b;
         boolean z5 = true;
@@ -43,7 +43,7 @@ public final class cq2 implements oic, lw7, pic {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 long j3 = user.id;
-                boolean v = mhc.v(user);
+                boolean v = lhc.v(user);
                 TLRPC.Chat chat3 = nq2Var.l1;
                 if (chat3 != null && ((user.bot && user.bot_can_edit) || ne2.y(27, chat3))) {
                     z = true;
@@ -58,8 +58,8 @@ public final class cq2 implements oic, lw7, pic {
             return Boolean.valueOf(z5);
         }
         if (z) {
-            cy5 I = cy5.I(nq2Var.c, null, view);
-            I.b(2131232095, pf6.M0(2131751872, null), new dn1(nq2Var, z2, z3, j, (byte) 2), true);
+            by5 I = by5.I(nq2Var.c, null, view);
+            I.b(2131232095, of6.M0(2131751872, null), new dn1(nq2Var, z2, z3, j, (byte) 2), true);
             I.Z(nq2Var.q1.d.Z0(view, true));
             I.c0();
             return Boolean.valueOf(z5);
@@ -75,35 +75,35 @@ public final class cq2 implements oic, lw7, pic {
         int i;
         byte b = this.a;
         nq2 nq2Var = this.b;
-        cec cecVar = (cec) obj;
+        bec becVar = (bec) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         switch (b) {
             case 0:
-                nq2Var.B0(cecVar);
+                nq2Var.B0(becVar);
                 return;
             case 1:
             default:
                 int i2 = nq2.L1;
-                nq2Var.y0(cecVar);
+                nq2Var.y0(becVar);
                 return;
             case 2:
                 int i3 = nq2.L1;
-                nq2Var.B0(cecVar);
+                nq2Var.B0(becVar);
                 return;
             case 3:
                 int i4 = nq2.L1;
                 e eVar = nq2Var.p1;
-                if (!nq2Var.y0(cecVar)) {
-                    int i5 = cecVar.d;
+                if (!nq2Var.y0(becVar)) {
+                    int i5 = becVar.d;
                     boolean z = false;
                     if (i5 == 101) {
                         nq2Var.m1 = !nq2Var.m1;
-                        zg7.s1(nq2Var.a).r5(nq2Var.k1, nq2Var.m1);
-                        if (view instanceof tqb) {
-                            ((tqb) view).getCheckBox().c(nq2Var.m1, true);
+                        yg7.s1(nq2Var.a).r5(nq2Var.k1, nq2Var.m1);
+                        if (view instanceof sqb) {
+                            ((sqb) view).getCheckBox().c(nq2Var.m1, true);
                             return;
                         } else {
                             nq2Var.q1.d.g3.O(false);
@@ -114,7 +114,7 @@ public final class cq2 implements oic, lw7, pic {
                         nq2Var.C1.e();
                         return;
                     } else {
-                        Object obj3 = cecVar.H;
+                        Object obj3 = becVar.H;
                         if (obj3 instanceof TLRPC.Chat) {
                             TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
                             z = ne2.V(chat2);
@@ -129,9 +129,9 @@ public final class cq2 implements oic, lw7, pic {
                         int b2 = wq2.b(nq2Var.a, j);
                         if (b2 != 1 && b2 != 2) {
                             if (b2 == 3) {
-                                g06 g06Var = new g06(nq2Var.getContext(), chat, null, nq2Var.p1, nq2Var.H0);
-                                g06Var.o1 = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
-                                g06Var.show();
+                                f06 f06Var = new f06(nq2Var.getContext(), chat, null, nq2Var.p1, nq2Var.H0);
+                                f06Var.o1 = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
+                                f06Var.show();
                                 return;
                             } else if (b2 == 4) {
                                 b41 b41Var = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
@@ -164,10 +164,10 @@ public final class cq2 implements oic, lw7, pic {
                         if (ne2.c0(chat)) {
                             if (ne2.a(chat)) {
                                 bw1 bw1Var2 = new bw1(bundle);
-                                kr4.a(bw1Var2, oj7.a(j, zg7.s1(nq2Var.a).Y3.getLong(ny6.n(chat.id, "forumlasttopic"), 1L)));
+                                jr4.a(bw1Var2, nj7.a(j, yg7.s1(nq2Var.a).Y3.getLong(my6.n(chat.id, "forumlasttopic"), 1L)));
                                 eVar.presentFragment(bw1Var2);
                             } else {
-                                eVar.presentFragment(new r5c(bundle));
+                                eVar.presentFragment(new q5c(bundle));
                             }
                         } else {
                             eVar.presentFragment(new bw1(bundle));
@@ -181,14 +181,14 @@ public final class cq2 implements oic, lw7, pic {
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        b9d b9dVar = e9dVar.a;
-        fu5 f = b9dVar.f(527);
+    public final d9d p0(View view, d9d d9dVar) {
+        a9d a9dVar = d9dVar.a;
+        eu5 f = a9dVar.f(527);
         nq2 nq2Var = this.b;
         nq2Var.J1 = f;
-        nq2Var.K1 = b9dVar.f(519);
+        nq2Var.K1 = a9dVar.f(519);
         nq2Var.v1.j(ol.M(56.0f) + nq2Var.J1.b, nq2Var.J1.d, false);
         nq2Var.x1.invalidate();
-        return e9d.b;
+        return d9d.b;
     }
 }

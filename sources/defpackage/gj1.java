@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 public final class gj1 implements TextWatcher {
     public final byte a;
 
-    public gj1(pdc pdcVar) {
+    public gj1(odc odcVar) {
         this.a = (byte) 2;
     }
 

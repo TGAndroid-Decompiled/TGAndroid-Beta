@@ -37,11 +37,11 @@ public final class j20 implements Runnable {
                 }
             default:
                 f30 f30Var2 = k20Var.I;
-                mlc mlcVar = MediaController.y().j0;
-                if (mlcVar == null) {
+                llc llcVar = MediaController.y().j0;
+                if (llcVar == null) {
                     U = 0;
                 } else {
-                    U = mlcVar.U();
+                    U = llcVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = f30Var2.x2;
@@ -63,18 +63,18 @@ public final class j20 implements Runnable {
                         f3 = 0.0f;
                     }
                     f30Var2.x2 = f3;
-                    t87 t87Var = MediaController.y().v0;
-                    if (t87Var != null && t87Var.I3()) {
-                        f30Var2.R0(t87Var, false);
+                    s87 s87Var = MediaController.y().v0;
+                    if (s87Var != null && s87Var.I3()) {
+                        f30Var2.R0(s87Var, false);
                     }
                     if (f30Var2.w2 == -1 && k20Var.w > 0) {
                         if (j3 > 200 || f30Var2.x2 == 0.0f) {
                             k20Var.y = currentTimeMillis;
                             if (f30Var2.x2 == 0.0f) {
                                 MediaController.y().j0(MediaController.y().v0, 0.0f);
-                                mlc mlcVar2 = MediaController.y().j0;
-                                if (mlcVar2 != null) {
-                                    mlcVar2.f0();
+                                llc llcVar2 = MediaController.y().j0;
+                                if (llcVar2 != null) {
+                                    llcVar2.f0();
                                 }
                             } else {
                                 MediaController.y().j0(MediaController.y().v0, f3);

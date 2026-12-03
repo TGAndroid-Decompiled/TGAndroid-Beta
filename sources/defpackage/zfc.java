@@ -1,19 +1,127 @@
 package defpackage;
-public final class zfc extends g38 {
-    public final js5 c;
 
-    public zfc(String str, te9 te9Var) {
-        super(str, null, false, 1);
-        this.c = js5.q(te9Var);
+import sun.misc.Unsafe;
+public final class zfc extends bgc {
+    public final byte b;
+
+    public zfc(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
     @Override
-    public final String getMessage() {
-        String message = super.getMessage();
-        js5 js5Var = this.c;
-        if (js5Var.isEmpty()) {
-            return message;
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (cgc.g) {
+                    return cgc.e(j, obj);
+                }
+                if (((byte) ((cgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (cgc.g) {
+                    return cgc.e(j, obj);
+                }
+                if (((byte) ((cgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
         }
-        return message + "\nsniff failures: " + js5Var;
+    }
+
+    @Override
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (cgc.g) {
+                    cgc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    cgc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (cgc.g) {
+                    cgc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    cgc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (cgc.g) {
+                    cgc.k(j, obj, b);
+                    return;
+                } else {
+                    cgc.l(j, obj, b);
+                    return;
+                }
+            default:
+                if (cgc.g) {
+                    cgc.k(j, obj, b);
+                    return;
+                } else {
+                    cgc.l(j, obj, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

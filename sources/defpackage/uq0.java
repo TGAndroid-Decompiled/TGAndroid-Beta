@@ -50,7 +50,7 @@ public final class uq0 extends Drawable {
             canvas.translate(-ol.O(8.166f), ol.O(5.0f));
             float f = (d * 0.5f) + 0.5f;
             canvas.scale(f, f);
-            int p1 = xtb.p1(0.4f, -1);
+            int p1 = wtb.p1(0.4f, -1);
             Paint paint = this.c;
             paint.setColor(p1);
             canvas.drawPath(this.d, paint);
@@ -58,13 +58,13 @@ public final class uq0 extends Drawable {
             float f2 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), currentTimeMillis), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2));
-            paint.setColor(xtb.p1(1.0f, -1));
+            paint.setColor(wtb.p1(1.0f, -1));
             canvas.drawPath(this.d, paint);
             canvas.restore();
             if (f2 > 1.0f) {
                 canvas.save();
                 canvas.clipRect(-ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), 0.0f), ol.M(5.0f), ol.S1(-ol.O(3.5f), ol.O(3.5f), f2 - 1.0f));
-                paint.setColor(xtb.p1(1.0f, -1));
+                paint.setColor(wtb.p1(1.0f, -1));
                 canvas.drawPath(this.d, paint);
                 canvas.restore();
             }

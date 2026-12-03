@@ -1,20 +1,46 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class m79 extends ImageReceiver {
-    public final o79 K1;
+public final class m79 extends Drawable {
+    public final byte a;
+    public final byte b;
+    public final n79 c;
 
-    public m79(o79 o79Var) {
-        super(null);
-        this.K1 = o79Var;
+    public m79(n79 n79Var, int i, int i2) {
+        this.c = n79Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
-        }
-        return super.h0(drawable, str, i, z, i2);
+    public final void draw(Canvas canvas) {
+        Rect rect = ol.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (ol.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (ol.M(f2) / 2), (ol.M(f) / 2) + getBounds().centerX(), (ol.M(f2) / 2) + getBounds().centerY());
+        n79 n79Var = this.c;
+        n79Var.c.j0(rect);
+        n79Var.c.h(canvas, null);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

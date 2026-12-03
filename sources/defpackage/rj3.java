@@ -31,7 +31,7 @@ public final class rj3 implements Runnable {
                         z = false;
                     }
                     float f = rl3Var.O;
-                    v86 v86Var = (v86) ql3Var.a.getLayoutManager();
+                    u86 u86Var = (u86) ql3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = Integer.MAX_VALUE;
                     int i3 = -1;
@@ -55,7 +55,7 @@ public final class rj3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            v86Var.g1(i, (int) top);
+                            u86Var.g1(i, (int) top);
                             return;
                         }
                         return;

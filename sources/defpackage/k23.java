@@ -13,11 +13,11 @@ public final class k23 implements DialogInterface.OnDismissListener {
     public final Object f;
     public final Object h;
 
-    public k23(boolean[] zArr, et6 et6Var, boolean[] zArr2, qic qicVar, int[] iArr, int i) {
+    public k23(boolean[] zArr, dt6 dt6Var, boolean[] zArr2, pic picVar, int[] iArr, int i) {
         this.b = zArr;
-        this.e = et6Var;
+        this.e = dt6Var;
         this.c = zArr2;
-        this.f = qicVar;
+        this.f = picVar;
         this.h = iArr;
         this.d = i;
     }
@@ -33,13 +33,13 @@ public final class k23 implements DialogInterface.OnDismissListener {
         boolean[] zArr2 = this.b;
         switch (b) {
             case 0:
-                qic qicVar = (qic) obj2;
+                pic picVar = (pic) obj2;
                 int[] iArr = (int[]) obj;
                 zArr2[0] = true;
-                ((et6) obj3).run();
+                ((dt6) obj3).run();
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    qicVar.a(null);
+                    picVar.a(null);
                 }
                 if (iArr[0] >= 0) {
                     ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
@@ -53,7 +53,7 @@ public final class k23 implements DialogInterface.OnDismissListener {
                 wu0 wu0Var = (wu0) obj;
                 if (!zArr2[0] && !zArr[0]) {
                     zArr[0] = true;
-                    bia.e(context, i, user.id);
+                    aia.e(context, i, user.id);
                     wu0Var.a(Boolean.TRUE, "cancelled");
                     return;
                 }

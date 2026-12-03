@@ -222,10 +222,10 @@ public final class gt1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             default:
-                vb4 vb4Var = (vb4) obj;
-                vb4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vb4Var.b();
-                vb4Var.invalidate();
+                ub4 ub4Var = (ub4) obj;
+                ub4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ub4Var.b();
+                ub4Var.invalidate();
                 return;
         }
     }

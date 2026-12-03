@@ -1,44 +1,17 @@
 package defpackage;
+public final class d8f implements wv7 {
+    public static final d8f a = new Object();
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public abstract class d8f {
-    public static long a;
-    public static Method b;
-
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, 127);
-        }
-        Trace.beginSection(str);
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return k7c.a();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (e instanceof InvocationTargetException) {
-                Throwable cause = e.getCause();
-                if (!(cause instanceof RuntimeException)) {
-                    knb.h(cause);
-                    return false;
-                }
-                throw ((RuntimeException) cause);
-            }
-            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-            return false;
-        }
+        throw new ClassCastException();
     }
 }

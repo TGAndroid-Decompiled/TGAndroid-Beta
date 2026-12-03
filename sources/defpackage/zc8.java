@@ -1,37 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class zc8 extends af0 {
-    public final Paint H;
-    public long I;
-    public Drawable J;
-    public Drawable K;
-    public final dd8 L;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class zc8 extends FrameLayout {
+    public final byte a;
+    public RectF b;
 
-    public zc8(dd8 dd8Var, Context context) {
+    public zc8(Context context, byte b) {
         super(context);
-        this.L = dd8Var;
-        this.H = new Paint(1);
+        this.a = b;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        super.onMeasure(i, i2);
-        dd8 dd8Var = this.L;
-        ls6 ls6Var = dd8Var.I;
-        if (ls6Var != null && ls6Var.M) {
-            z = true;
-        } else {
-            z = false;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), wtb.i2);
+                return;
+            default:
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, ol.M(4.0f), ol.M(4.0f), wtb.i2);
+                return;
         }
-        dd8Var.i(z);
     }
 }

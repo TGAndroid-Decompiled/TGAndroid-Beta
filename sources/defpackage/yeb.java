@@ -1,120 +1,114 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class yeb extends ky0 implements as7 {
-    public final int h1;
-    public ArrayList i1;
-    public final TLRPC.InputPeer j1;
-    public final mc9 k1;
-    public final xeb l1;
-    public final TextView m1;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class yeb extends FrameLayout {
+    public final tm a;
+    public float b;
+    private final Path c;
+    public final rfb d;
 
-    public yeb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final qic qicVar, final stb stbVar) {
-        super(1, stbVar, context, false);
-        int i2;
-        F();
-        zg7.s1(i).O1().T();
-        this.h1 = i;
-        this.i1 = zg7.s1(i).O1().T;
-        this.j1 = inputPeer;
-        this.b = new veb(this, context, stbVar);
-        mc9 mc9Var = new mc9(context, stbVar);
-        this.k1 = mc9Var;
-        int i3 = this.s0;
-        mc9Var.setPadding(i3, 0, i3, 0);
-        xeb xebVar = new xeb(this);
-        this.l1 = xebVar;
-        mc9Var.setAdapter(xebVar);
-        mc9Var.setLayoutManager(new v86());
-        this.b.addView(mc9Var, tye.e(-1, -1, 119));
-        mc9Var.setOnItemClickListener(new ac9() {
-            @Override
-            public final void c(int i4, View view) {
-                if (i4 <= 1) {
-                    return;
-                }
-                yeb yebVar = yeb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) yebVar.i1.get(i4 - 2);
-                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
-                qic qicVar2 = qicVar;
-                if (i5 == 0 && inputPeer2.chat_id == 0) {
-                    qicVar2.a(inputPeer2);
-                    yebVar.dismiss();
-                    return;
-                }
-                Context context2 = yebVar.getContext();
-                stb stbVar2 = stbVar;
-                pd pdVar = new pd(3, stbVar2, context2);
-                pdVar.q(200L);
-                zg7.s1(i).O1().j(uh3.m(inputPeer2), new cr7(pdVar, qicVar2, inputPeer2, (byte) 13), true, stbVar2);
-                yebVar.dismiss();
-            }
-        });
-        mc9Var.setOnScrollListener(new web(this));
-        TextView textView = new TextView(getContext());
-        this.m1 = textView;
-        vub.X(textView, xtb.G6, stbVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(ol.M(22.0f) + this.s0, ol.M(2.0f), ol.M(22.0f) + this.s0, ol.M(14.0f));
-        vub.h(xtb.h5, stbVar, textView);
-        textView.setTypeface(ol.o());
-        if (z) {
-            i2 = 2131744157;
-        } else {
-            i2 = 2131744158;
-        }
-        textView.setText(pf6.M0(i2, null));
-        this.b.addView(textView, tye.c(-2.0f, -1));
+    public yeb(rfb rfbVar, Context context) {
+        super(context);
+        this.d = rfbVar;
+        this.a = new tm(250L, this, j63.h);
+        this.c = new Path();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.d3) {
-            this.i1 = zg7.s1(this.h1).O1().T;
-            this.l1.f();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.f(this.h1).b(this, es7.d3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        es7.f(this.h1).n(this, es7.d3);
-    }
-
-    public final float y0() {
-        int S;
-        float measuredHeight = this.b.getMeasuredHeight();
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float paddingTop;
+        float y;
+        rfb rfbVar = this.d;
+        View[] viewPages = rfbVar.h1.getViewPages();
+        float f3 = 0.0f;
+        this.b = 0.0f;
         int i = 0;
-        while (true) {
-            mc9 mc9Var = this.k1;
-            if (i < mc9Var.getChildCount()) {
-                View childAt = mc9Var.getChildAt(i);
-                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
-                    measuredHeight = Math.min(ol.S1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
+        while (i < viewPages.length) {
+            View view = viewPages[i];
+            if (view != null) {
+                mfb mfbVar = (mfb) view;
+                float i2 = Utilities.i(1.0f - Math.abs(mfbVar.getTranslationX() / mfbVar.getMeasuredWidth()), 1.0f, f3);
+                float f4 = this.b;
+                lc9 lc9Var = mfbVar.f;
+                FrameLayout frameLayout = mfbVar.e;
+                u86 u86Var = mfbVar.h;
+                if (!u86Var.t && mfbVar.a != 0) {
+                    f2 = f3;
+                } else {
+                    f2 = ol.q.y;
                 }
-                i++;
-            } else {
-                return measuredHeight;
+                for (int i3 = 0; i3 < lc9Var.getChildCount(); i3++) {
+                    View childAt = lc9Var.getChildAt(i3);
+                    if (u86Var.t) {
+                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
+                        float alpha = childAt.getAlpha();
+                        if (y2 < f2) {
+                            f2 = ol.S1(f2, y2, alpha);
+                        }
+                    } else if (mfbVar.a == 0) {
+                        if (!(childAt instanceof lfb)) {
+                            f2 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f2);
+                        }
+                    } else {
+                        if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
+                            paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
+                            y = childAt.getTranslationY();
+                        } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
+                            paddingTop = frameLayout.getPaddingTop();
+                            y = childAt.getY();
+                        }
+                        f2 = y + paddingTop;
+                        break;
+                    }
+                }
+                this.b = (f2 * i2) + f4;
+                if (mfbVar.getVisibility() == 0) {
+                    mfbVar.k();
+                }
             }
+            i++;
+            f3 = 0.0f;
         }
+        if (this.b <= ol.m) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = this.a.e(false, f);
+        float max = Math.max(ol.m, this.b) - (ol.m * e);
+        this.b = max;
+        RectF rectF = ol.P;
+        rectF.set(rfbVar.s0, max, getWidth() - rfbVar.s0, ol.M(8.0f) + getHeight());
+        float V1 = ol.V1(e, ol.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, rfbVar.H1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean z() {
-        if (y0() > ((int) (ol.q.y * 0.5f))) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
             return true;
         }
-        return false;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

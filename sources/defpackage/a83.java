@@ -12,7 +12,7 @@ import org.xml.sax.helpers.DefaultHandler;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
-public final class a83 extends DefaultHandler implements h38 {
+public final class a83 extends DefaultHandler implements g38 {
     public static final Pattern b = Pattern.compile("(\\d+)(?:/(\\d+))?");
     public static final Pattern c = Pattern.compile("CC([1-4])=.*");
     public static final Pattern d = Pattern.compile("([1-9]|[1-5][0-9]|6[0-3])=.*");
@@ -24,7 +24,7 @@ public final class a83 extends DefaultHandler implements h38 {
         try {
             this.a = XmlPullParserFactory.newInstance();
         } catch (XmlPullParserException e2) {
-            rkc.f("Couldn't create XmlPullParserFactory instance", e2);
+            qkc.f("Couldn't create XmlPullParserFactory instance", e2);
             throw null;
         }
     }
@@ -34,11 +34,11 @@ public final class a83 extends DefaultHandler implements h38 {
         if (i >= 0) {
             i2 = i + 1;
         } else {
-            String str = hic.a;
+            String str = gic.a;
             i2 = (int) ((((j3 - j) + j2) - 1) / j2);
         }
         for (int i3 = 0; i3 < i2; i3++) {
-            arrayList.add(new w4a(j, j2));
+            arrayList.add(new v4a(j, j2));
             j += j2;
         }
         return j;
@@ -100,17 +100,17 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "BaseURL"));
-        if (str2 != null && a9f.a(str2)[0] != -1) {
+        } while (!eaf.b(xmlPullParser, "BaseURL"));
+        if (str2 != null && z8f.a(str2)[0] != -1) {
             if (attributeValue3 == null) {
                 attributeValue3 = str2;
             }
-            return kze.a(new uh0(i, i2, str2, attributeValue3));
+            return jze.a(new uh0(i, i2, str2, attributeValue3));
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
             uh0 uh0Var = (uh0) arrayList.get(i3);
-            String c2 = a9f.c(uh0Var.a, str2);
+            String c2 = z8f.c(uh0Var.a, str2);
             if (attributeValue3 == null) {
                 str = c2;
             } else {
@@ -166,7 +166,7 @@ public final class a83 extends DefaultHandler implements h38 {
         }
         do {
             xmlPullParser.next();
-        } while (!faf.b(xmlPullParser, str));
+        } while (!eaf.b(xmlPullParser, str));
         return new sg3(attributeValue, attributeValue2, str2);
     }
 
@@ -180,7 +180,7 @@ public final class a83 extends DefaultHandler implements h38 {
         if (attributeValue == null) {
             return j;
         }
-        Matcher matcher = hic.e.matcher(attributeValue);
+        Matcher matcher = gic.e.matcher(attributeValue);
         if (matcher.matches()) {
             boolean isEmpty = TextUtils.isEmpty(matcher.group(1));
             String group = matcher.group(3);
@@ -251,7 +251,7 @@ public final class a83 extends DefaultHandler implements h38 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.a83.k(org.xmlpull.v1.XmlPullParser, android.net.Uri):y73");
     }
 
-    public static x79 l(XmlPullParser xmlPullParser, String str, String str2) {
+    public static w79 l(XmlPullParser xmlPullParser, String str, String str2) {
         long j;
         long j2;
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
@@ -261,13 +261,13 @@ public final class a83 extends DefaultHandler implements h38 {
             j = Long.parseLong(split[0]);
             if (split.length == 2) {
                 j2 = (Long.parseLong(split[1]) - j) + 1;
-                return new x79(j, j2, attributeValue);
+                return new w79(j, j2, attributeValue);
             }
         } else {
             j = 0;
         }
         j2 = -1;
-        return new x79(j, j2, attributeValue);
+        return new w79(j, j2, attributeValue);
     }
 
     public static int m(String str) {
@@ -386,31 +386,31 @@ public final class a83 extends DefaultHandler implements h38 {
     public static int n(ArrayList arrayList) {
         int i = 0;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (hyd.a("http://dashif.org/guidelines/trickmode", ((sg3) arrayList.get(i2)).a)) {
+            if (gyd.a("http://dashif.org/guidelines/trickmode", ((sg3) arrayList.get(i2)).a)) {
                 i = 16384;
             }
         }
         return i;
     }
 
-    public static x4a o(XmlPullParser xmlPullParser, x4a x4aVar) {
+    public static w4a o(XmlPullParser xmlPullParser, w4a w4aVar) {
         long j;
         long j2;
         long j3;
-        if (x4aVar != null) {
-            j = x4aVar.b;
+        if (w4aVar != null) {
+            j = w4aVar.b;
         } else {
             j = 1;
         }
-        x79 x79Var = null;
+        w79 w79Var = null;
         String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
         if (attributeValue != null) {
             j = Long.parseLong(attributeValue);
         }
         long j4 = j;
         long j5 = 0;
-        if (x4aVar != null) {
-            j2 = x4aVar.c;
+        if (w4aVar != null) {
+            j2 = w4aVar.c;
         } else {
             j2 = 0;
         }
@@ -419,9 +419,9 @@ public final class a83 extends DefaultHandler implements h38 {
             j2 = Long.parseLong(attributeValue2);
         }
         long j6 = j2;
-        if (x4aVar != null) {
-            j3 = x4aVar.d;
-            j5 = x4aVar.e;
+        if (w4aVar != null) {
+            j3 = w4aVar.d;
+            j5 = w4aVar.e;
         } else {
             j3 = 0;
         }
@@ -433,33 +433,33 @@ public final class a83 extends DefaultHandler implements h38 {
         }
         long j7 = j5;
         long j8 = j3;
-        if (x4aVar != null) {
-            x79Var = x4aVar.a;
+        if (w4aVar != null) {
+            w79Var = w4aVar.a;
         }
         while (true) {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
             } else {
                 b(xmlPullParser);
             }
-            x79 x79Var2 = x79Var;
-            if (faf.b(xmlPullParser, "SegmentBase")) {
-                return new x4a(x79Var2, j4, j6, j8, j7);
+            w79 w79Var2 = w79Var;
+            if (eaf.b(xmlPullParser, "SegmentBase")) {
+                return new w4a(w79Var2, j4, j6, j8, j7);
             }
-            x79Var = x79Var2;
+            w79Var = w79Var2;
         }
     }
 
-    public static u4a p(XmlPullParser xmlPullParser, u4a u4aVar, long j, long j2, long j3, long j4, long j5) {
+    public static t4a p(XmlPullParser xmlPullParser, t4a t4aVar, long j, long j2, long j3, long j4, long j5) {
         long j6;
         long j7;
         long j8;
         long j9;
         long j10;
         long j11 = 1;
-        if (u4aVar != null) {
-            j6 = u4aVar.b;
+        if (t4aVar != null) {
+            j6 = t4aVar.b;
         } else {
             j6 = 1;
         }
@@ -469,8 +469,8 @@ public final class a83 extends DefaultHandler implements h38 {
             j6 = Long.parseLong(attributeValue);
         }
         long j12 = j6;
-        if (u4aVar != null) {
-            j7 = u4aVar.c;
+        if (t4aVar != null) {
+            j7 = t4aVar.c;
         } else {
             j7 = 0;
         }
@@ -479,8 +479,8 @@ public final class a83 extends DefaultHandler implements h38 {
             j7 = Long.parseLong(attributeValue2);
         }
         long j13 = j7;
-        if (u4aVar != null) {
-            j8 = u4aVar.e;
+        if (t4aVar != null) {
+            j8 = t4aVar.e;
         } else {
             j8 = -9223372036854775807L;
         }
@@ -489,8 +489,8 @@ public final class a83 extends DefaultHandler implements h38 {
             j8 = Long.parseLong(attributeValue3);
         }
         long j14 = j8;
-        if (u4aVar != null) {
-            j11 = u4aVar.d;
+        if (t4aVar != null) {
+            j11 = t4aVar.d;
         }
         String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
         if (attributeValue4 != null) {
@@ -507,15 +507,15 @@ public final class a83 extends DefaultHandler implements h38 {
         } else {
             j10 = j9;
         }
-        x79 x79Var = null;
+        w79 w79Var = null;
         ArrayList arrayList2 = null;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (faf.c(xmlPullParser, "SegmentTimeline")) {
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (eaf.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList2 = r(xmlPullParser, j12, j2);
-            } else if (faf.c(xmlPullParser, "SegmentURL")) {
+            } else if (eaf.c(xmlPullParser, "SegmentURL")) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                 }
@@ -523,44 +523,44 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentList"));
-        if (u4aVar != null) {
-            if (x79Var == null) {
-                x79Var = u4aVar.a;
+        } while (!eaf.b(xmlPullParser, "SegmentList"));
+        if (t4aVar != null) {
+            if (w79Var == null) {
+                w79Var = t4aVar.a;
             }
             if (arrayList2 == null) {
-                arrayList2 = u4aVar.f;
+                arrayList2 = t4aVar.f;
             }
             if (arrayList == null) {
-                arrayList = u4aVar.j;
+                arrayList = t4aVar.j;
             }
         }
-        return new u4a(x79Var, j12, j13, j15, j14, arrayList2, j10, arrayList, hic.T(j5), hic.T(j));
+        return new t4a(w79Var, j12, j13, j15, j14, arrayList2, j10, arrayList, gic.T(j5), gic.T(j));
     }
 
-    public static v4a q(XmlPullParser xmlPullParser, v4a v4aVar, List list, long j, long j2, long j3, long j4, long j5) {
+    public static u4a q(XmlPullParser xmlPullParser, u4a u4aVar, List list, long j, long j2, long j3, long j4, long j5) {
         long j6;
         long j7;
         long j8;
         long j9;
         long j10;
         long j11;
-        ys9 ys9Var;
-        ys9 ys9Var2;
+        xs9 xs9Var;
+        xs9 xs9Var2;
         long j12 = 1;
-        if (v4aVar != null) {
-            j6 = v4aVar.b;
+        if (u4aVar != null) {
+            j6 = u4aVar.b;
         } else {
             j6 = 1;
         }
-        x79 x79Var = null;
+        w79 w79Var = null;
         String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
         if (attributeValue != null) {
             j6 = Long.parseLong(attributeValue);
         }
         long j13 = j6;
-        if (v4aVar != null) {
-            j7 = v4aVar.c;
+        if (u4aVar != null) {
+            j7 = u4aVar.c;
         } else {
             j7 = 0;
         }
@@ -569,8 +569,8 @@ public final class a83 extends DefaultHandler implements h38 {
             j7 = Long.parseLong(attributeValue2);
         }
         long j14 = j7;
-        if (v4aVar != null) {
-            j8 = v4aVar.e;
+        if (u4aVar != null) {
+            j8 = u4aVar.e;
         } else {
             j8 = -9223372036854775807L;
         }
@@ -579,8 +579,8 @@ public final class a83 extends DefaultHandler implements h38 {
             j8 = Long.parseLong(attributeValue3);
         }
         long j15 = j8;
-        if (v4aVar != null) {
-            j12 = v4aVar.d;
+        if (u4aVar != null) {
+            j12 = u4aVar.d;
         }
         String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
         if (attributeValue4 != null) {
@@ -591,7 +591,7 @@ public final class a83 extends DefaultHandler implements h38 {
         while (true) {
             if (i < list.size()) {
                 sg3 sg3Var = (sg3) list.get(i);
-                if (hyd.a("http://dashif.org/guidelines/last-segment-number", sg3Var.a)) {
+                if (gyd.a("http://dashif.org/guidelines/last-segment-number", sg3Var.a)) {
                     j9 = Long.parseLong(sg3Var.b);
                     break;
                 }
@@ -612,38 +612,38 @@ public final class a83 extends DefaultHandler implements h38 {
         } else {
             j11 = j10;
         }
-        if (v4aVar != null) {
-            ys9Var = v4aVar.k;
+        if (u4aVar != null) {
+            xs9Var = u4aVar.k;
         } else {
-            ys9Var = null;
+            xs9Var = null;
         }
-        ys9 s = s(xmlPullParser, "media", ys9Var);
-        if (v4aVar != null) {
-            ys9Var2 = v4aVar.j;
+        xs9 s = s(xmlPullParser, "media", xs9Var);
+        if (u4aVar != null) {
+            xs9Var2 = u4aVar.j;
         } else {
-            ys9Var2 = null;
+            xs9Var2 = null;
         }
-        ys9 s2 = s(xmlPullParser, "initialization", ys9Var2);
+        xs9 s2 = s(xmlPullParser, "initialization", xs9Var2);
         ArrayList arrayList = null;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (faf.c(xmlPullParser, "SegmentTimeline")) {
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (eaf.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList = r(xmlPullParser, j13, j2);
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentTemplate"));
-        if (v4aVar != null) {
-            if (x79Var == null) {
-                x79Var = v4aVar.a;
+        } while (!eaf.b(xmlPullParser, "SegmentTemplate"));
+        if (u4aVar != null) {
+            if (w79Var == null) {
+                w79Var = u4aVar.a;
             }
             if (arrayList == null) {
-                arrayList = v4aVar.f;
+                arrayList = u4aVar.f;
             }
         }
-        return new v4a(x79Var, j13, j14, j16, j17, j15, arrayList, j11, s2, s, hic.T(j5), hic.T(j));
+        return new u4a(w79Var, j13, j14, j16, j17, j15, arrayList, j11, s2, s, gic.T(j5), gic.T(j));
     }
 
     public static ArrayList r(XmlPullParser xmlPullParser, long j, long j2) {
@@ -656,7 +656,7 @@ public final class a83 extends DefaultHandler implements h38 {
         int i = 0;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "S")) {
+            if (eaf.c(xmlPullParser, "S")) {
                 String attributeValue = xmlPullParser.getAttributeValue(null, "t");
                 if (attributeValue == null) {
                     parseLong = -9223372036854775807L;
@@ -689,15 +689,15 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentTimeline"));
+        } while (!eaf.b(xmlPullParser, "SegmentTimeline"));
         if (z) {
-            String str = hic.a;
-            a(arrayList, j4, j5, i, hic.b0(j2, j, 1000L, RoundingMode.DOWN));
+            String str = gic.a;
+            a(arrayList, j4, j5, i, gic.b0(j2, j, 1000L, RoundingMode.DOWN));
         }
         return arrayList;
     }
 
-    public static ys9 s(XmlPullParser xmlPullParser, String str, ys9 ys9Var) {
+    public static xs9 s(XmlPullParser xmlPullParser, String str, xs9 xs9Var) {
         String str2;
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
         if (attributeValue != null) {
@@ -767,7 +767,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                 arrayList2.add(3);
                                 break;
                             default:
-                                of6.i("Invalid template: ".concat(attributeValue));
+                                nf6.i("Invalid template: ".concat(attributeValue));
                                 return null;
                         }
                         arrayList3.set(arrayList2.size() - 1, str2);
@@ -776,9 +776,9 @@ public final class a83 extends DefaultHandler implements h38 {
                     i = indexOf2 + 1;
                 }
             }
-            return new ys9(arrayList, arrayList2, arrayList3, (byte) 12);
+            return new xs9(arrayList, arrayList2, arrayList3, (byte) 12);
         }
-        return ys9Var;
+        return xs9Var;
     }
 
     @Override
@@ -789,12 +789,12 @@ public final class a83 extends DefaultHandler implements h38 {
             if (newPullParser.next() == 2 && "MPD".equals(newPullParser.getName())) {
                 return k(newPullParser, uri);
             }
-            throw g38.b("inputStream does not contain a valid media presentation description", null);
+            throw f38.b("inputStream does not contain a valid media presentation description", null);
         } catch (XmlPullParserException e2) {
             if (e2.getDetail() instanceof IOException) {
                 throw ((IOException) e2.getDetail());
             }
-            throw g38.b(null, e2);
+            throw f38.b(null, e2);
         }
     }
 }

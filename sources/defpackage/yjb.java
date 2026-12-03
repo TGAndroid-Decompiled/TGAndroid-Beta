@@ -1,10 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yjb {
-    public final ArrayList a;
-
-    public yjb(ArrayList arrayList) {
-        this.a = arrayList;
-    }
+import java.io.Closeable;
+public interface yjb extends Closeable, d76, vy7 {
+    @Override
+    @bx7(u66.ON_DESTROY)
+    void close();
 }

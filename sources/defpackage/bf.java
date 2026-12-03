@@ -1,26 +1,26 @@
 package defpackage;
 public final class bf implements Runnable {
     public final byte a;
-    public final gj7 b;
+    public final fj7 b;
 
-    public bf(gj7 gj7Var, byte b) {
+    public bf(fj7 fj7Var, byte b) {
         this.a = b;
-        this.b = gj7Var;
+        this.b = fj7Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        gj7 gj7Var = this.b;
+        fj7 fj7Var = this.b;
         switch (b) {
             case 0:
-                gj7Var.i(false);
+                fj7Var.i(false);
                 return;
             case 1:
-                gj7Var.i(false);
+                fj7Var.i(false);
                 return;
             default:
-                gj7Var.i(true);
+                fj7Var.i(true);
                 return;
         }
     }

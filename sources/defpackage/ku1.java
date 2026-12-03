@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
-public final class ku1 extends ob9 {
+public final class ku1 extends nb9 {
     public int E;
     public int F;
     public int G;
@@ -61,13 +61,13 @@ public final class ku1 extends ob9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
         return false;
     }
 
     public final void F(boolean z) {
         bw1 bw1Var = this.R;
-        if (mhc.w(bw1Var.f)) {
+        if (lhc.w(bw1Var.f)) {
             if (z) {
                 bw1Var.md = true;
             }
@@ -88,14 +88,14 @@ public final class ku1 extends ob9 {
         return this.R.M6;
     }
 
-    public final void H(t87 t87Var) {
+    public final void H(s87 s87Var) {
         bw1 bw1Var = this.R;
         int childCount = bw1Var.A0.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = bw1Var.A0.getChildAt(i);
             if (childAt instanceof ld2) {
                 ld2 ld2Var = (ld2) childAt;
-                if (ld2Var.getMessageObject() == t87Var) {
+                if (ld2Var.getMessageObject() == s87Var) {
                     ld2Var.invalidate();
                     return;
                 }
@@ -105,7 +105,7 @@ public final class ku1 extends ob9 {
 
     public final boolean I() {
         bw1 bw1Var = this.R;
-        if (mhc.x(bw1Var.f) && bw1Var.c() == 0 && !bw1Var.md && bw1Var.g4 == 0) {
+        if (lhc.x(bw1Var.f) && bw1Var.c() == 0 && !bw1Var.md && bw1Var.g4 == 0) {
             return true;
         }
         return false;
@@ -117,10 +117,10 @@ public final class ku1 extends ob9 {
         bw1 bw1Var = this.R;
         ArrayList arrayList = bw1Var.M6;
         if (d21.a) {
-            ve4.b("notify data set changed fragmentOpened=" + bw1Var.g6);
+            ue4.b("notify data set changed fragmentOpened=" + bw1Var.g6);
         }
         if (z && bw1Var.g6) {
-            xc9 itemAnimator = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator = bw1Var.A0.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -132,18 +132,18 @@ public final class ku1 extends ob9 {
         try {
             super.f();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         int size = arrayList.size() - 1;
         while (true) {
             if (size < 0) {
                 break;
             }
-            t87 t87Var = (t87) arrayList.get(size);
-            if (t87Var.l0) {
+            s87 s87Var = (s87) arrayList.get(size);
+            if (s87Var.l0) {
                 size--;
             } else {
-                TLRPC.Message message = t87Var.k;
+                TLRPC.Message message = s87Var.k;
                 if (message != null) {
                     TLRPC.MessageAction messageAction = message.action;
                     if ((messageAction instanceof TLRPC.TL_messageActionTopicCreate) || (messageAction instanceof TLRPC.TL_messageActionChannelCreate)) {
@@ -162,7 +162,7 @@ public final class ku1 extends ob9 {
 
     public final void K(int i, boolean z) {
         boolean z2;
-        t87 messageObject;
+        s87 messageObject;
         String str;
         if (d21.a) {
             StringBuilder sb = new StringBuilder("notify item removed ");
@@ -172,7 +172,7 @@ public final class ku1 extends ob9 {
             } else {
                 str = "";
             }
-            dn9.s(str, sb);
+            cn9.s(str, sb);
         }
         bw1 bw1Var = this.R;
         z2 = ((e) bw1Var).fragmentBeginToShow;
@@ -180,17 +180,17 @@ public final class ku1 extends ob9 {
         if (!z2) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
             }
         }
         if (z && bw1Var.B0 != null) {
-            xc9 itemAnimator2 = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator2 = bw1Var.A0.getItemAnimator();
             yr1 yr1Var2 = bw1Var.B0;
             if (itemAnimator2 == yr1Var2) {
-                pd9 L = bw1Var.A0.L(i);
+                od9 L = bw1Var.A0.L(i);
                 if (L == null) {
                     yr1Var2.getClass();
                 } else {
@@ -206,7 +206,7 @@ public final class ku1 extends ob9 {
         try {
             super.s(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -225,10 +225,10 @@ public final class ku1 extends ob9 {
                     }
                     View childAt = bw1Var.A0.getChildAt(i4);
                     if (childAt instanceof ld2) {
-                        t87 messageObject = ((ld2) childAt).getMessageObject();
-                        t87 t87Var = bw1Var.c8;
-                        if (messageObject == t87Var) {
-                            if (arrayList.indexOf(t87Var) >= 0) {
+                        s87 messageObject = ((ld2) childAt).getMessageObject();
+                        s87 s87Var = bw1Var.c8;
+                        if (messageObject == s87Var) {
+                            if (arrayList.indexOf(s87Var) >= 0) {
                                 i2 = arrayList.indexOf(bw1Var.c8) + this.K;
                                 i3 = bw1Var.h7(childAt);
                             }
@@ -245,7 +245,7 @@ public final class ku1 extends ob9 {
         }
     }
 
-    public final ld2 M(t87 t87Var, boolean z, boolean z2) {
+    public final ld2 M(s87 s87Var, boolean z, boolean z2) {
         ArrayList arrayList;
         bw1 bw1Var = this.R;
         if (z) {
@@ -255,16 +255,16 @@ public final class ku1 extends ob9 {
                 View childAt = bw1Var.A0.getChildAt(i);
                 if (childAt instanceof ld2) {
                     ld2 ld2Var = (ld2) childAt;
-                    if (ld2Var.getMessageObject() == t87Var && TextUtils.equals(ld2Var.C5, ld2Var.T5.k.post_author)) {
-                        ld2Var.z3(t87Var, ld2Var.getCurrentMessagesGroup(), ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), ld2Var.G2());
+                    if (ld2Var.getMessageObject() == s87Var && TextUtils.equals(ld2Var.C5, ld2Var.T5.k.post_author)) {
+                        ld2Var.z3(s87Var, ld2Var.getCurrentMessagesGroup(), ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), ld2Var.G2());
                         return ld2Var;
                     }
                 }
                 i++;
-                t87Var = t87Var;
+                s87Var = s87Var;
             }
         }
-        t87 t87Var2 = t87Var;
+        s87 s87Var2 = s87Var;
         if (this.M) {
             arrayList = this.N;
         } else if (this.O) {
@@ -272,14 +272,14 @@ public final class ku1 extends ob9 {
         } else {
             arrayList = bw1Var.M6;
         }
-        int indexOf = arrayList.indexOf(t87Var2);
+        int indexOf = arrayList.indexOf(s87Var2);
         if (indexOf == -1) {
             return null;
         }
         if (z2) {
             int i2 = bw1.Gd;
             bw1.Gd = i2 + 1;
-            t87Var2.m1 = i2;
+            s87Var2.m1 = i2;
             J(true);
             return null;
         }
@@ -315,10 +315,10 @@ public final class ku1 extends ob9 {
     public final int b() {
         this.y = -5;
         bw1 bw1Var = this.R;
-        am6 am6Var = bw1Var.w8;
+        zl6 zl6Var = bw1Var.w8;
         if (bw1Var.e6.get(bw1Var.s4, 0) != 0) {
             TLRPC.User user = bw1Var.f;
-            if (user == null || !user.bot || bw1Var.g4 != 0 || ((am6Var.m() <= 0 || (((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description == null && ((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description_document == null)) && !mhc.B(bw1Var.f) && !mhc.w(bw1Var.f))) {
+            if (user == null || !user.bot || bw1Var.g4 != 0 || ((zl6Var.m() <= 0 || (((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description == null && ((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description_document == null)) && !lhc.B(bw1Var.f) && !lhc.w(bw1Var.f))) {
                 return 0;
             }
             this.y = 0;
@@ -341,7 +341,7 @@ public final class ku1 extends ob9 {
             }
             int i2 = this.K;
             if (i >= i2 && i < this.L) {
-                return ((t87) arrayList.get(i - i2)).m1;
+                return ((s87) arrayList.get(i - i2)).m1;
             }
             if (i != this.x && i != this.y) {
                 if (i == this.F) {
@@ -390,7 +390,7 @@ public final class ku1 extends ob9 {
                     } else {
                         arrayList = bw1Var.M6;
                     }
-                    return ((t87) arrayList.get(i - i2)).U;
+                    return ((s87) arrayList.get(i - i2)).U;
                 } else if (i == this.x) {
                     return 3;
                 } else {
@@ -420,12 +420,12 @@ public final class ku1 extends ob9 {
     public final void g(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item changed " + i);
+            ue4.b("notify item changed " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         if (z && !bw1Var.c1) {
-            xc9 itemAnimator = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator = bw1Var.A0.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -437,7 +437,7 @@ public final class ku1 extends ob9 {
         try {
             super.g(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -445,7 +445,7 @@ public final class ku1 extends ob9 {
     public final void i(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item inserted " + i);
+            ue4.b("notify item inserted " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
@@ -453,7 +453,7 @@ public final class ku1 extends ob9 {
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -463,7 +463,7 @@ public final class ku1 extends ob9 {
         try {
             super.i(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -471,7 +471,7 @@ public final class ku1 extends ob9 {
     public final void j(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item moved" + i + ":" + i2);
+            ue4.b("notify item moved" + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
@@ -479,7 +479,7 @@ public final class ku1 extends ob9 {
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -489,7 +489,7 @@ public final class ku1 extends ob9 {
         try {
             super.j(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -497,7 +497,7 @@ public final class ku1 extends ob9 {
     public final void m(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item range changed " + i + ":" + i2);
+            ue4.b("notify item range changed " + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
@@ -505,7 +505,7 @@ public final class ku1 extends ob9 {
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -515,7 +515,7 @@ public final class ku1 extends ob9 {
         try {
             super.m(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -527,14 +527,14 @@ public final class ku1 extends ob9 {
         bw1 bw1Var = this.R;
         ArrayList arrayList = bw1Var.M6;
         if (d21.a) {
-            ve4.b("notify item range inserted " + i + ":" + i2);
+            ue4.b("notify item range inserted " + i + ":" + i2);
         }
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -542,16 +542,16 @@ public final class ku1 extends ob9 {
         }
         N();
         if (i == 1 && i2 > 0 && (i3 = i + i2) >= (i4 = this.K) && i3 < this.L) {
-            t87 t87Var = (t87) arrayList.get(i3 - i4);
-            t87 t87Var2 = (t87) arrayList.get((i3 - this.K) - 1);
-            if ((bw1Var.e != null && t87Var.Z0() == t87Var2.Z0()) || (bw1Var.f != null && t87Var.O3() == t87Var2.O3())) {
+            s87 s87Var = (s87) arrayList.get(i3 - i4);
+            s87 s87Var2 = (s87) arrayList.get((i3 - this.K) - 1);
+            if ((bw1Var.e != null && s87Var.Z0() == s87Var2.Z0()) || (bw1Var.f != null && s87Var.O3() == s87Var2.O3())) {
                 g(i);
             }
         }
         try {
             super.p(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -559,7 +559,7 @@ public final class ku1 extends ob9 {
     public final void q(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item range removed" + i + ":" + i2);
+            ue4.b("notify item range removed" + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
@@ -567,7 +567,7 @@ public final class ku1 extends ob9 {
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -577,7 +577,7 @@ public final class ku1 extends ob9 {
         try {
             super.q(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -585,7 +585,7 @@ public final class ku1 extends ob9 {
     public final void s(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item removed " + i);
+            ue4.b("notify item removed " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
@@ -593,7 +593,7 @@ public final class ku1 extends ob9 {
         if (!z) {
             wr1Var.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -603,17 +603,17 @@ public final class ku1 extends ob9 {
         try {
             super.s(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     @Override
-    public final void t(defpackage.pd9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku1.t(pd9, int):void");
+    public final void t(defpackage.od9 r29, int r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku1.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         ld2 ld2Var;
         int i2;
         int i3;
@@ -650,8 +650,8 @@ public final class ku1 extends ob9 {
                     rg2 rg2Var2 = new rg2(context, bw1Var.Da);
                     rg2Var = rg2Var2;
                     if (!bw1Var.T7()) {
-                        vub.X(rg2Var2.getTextView(), xtb.wf, bw1Var.Da);
-                        vub.x(rg2Var2.getBackgroundLayout(), rg2Var2.getBackgroundLayout().getBackground(), xtb.xf, bw1Var.Da, PorterDuff.Mode.MULTIPLY);
+                        uub.X(rg2Var2.getTextView(), wtb.wf, bw1Var.Da);
+                        uub.x(rg2Var2.getBackgroundLayout(), rg2Var2.getBackgroundLayout().getBackground(), wtb.xf, bw1Var.Da, PorterDuff.Mode.MULTIPLY);
                         rg2Var = rg2Var2;
                     }
                 } else {
@@ -664,7 +664,7 @@ public final class ku1 extends ob9 {
                         rg2Var = new qc2(context, bw1Var.Da);
                     } else if (i == 6) {
                         i3 = ((e) bw1Var).currentAccount;
-                        rg2Var = new ghc(i3, bw1Var.Da, context);
+                        rg2Var = new fhc(i3, bw1Var.Da, context);
                     } else if (i == 7) {
                         rg2Var = new em1(bw1Var.Da, context, false);
                     } else if (i == 8) {
@@ -687,11 +687,11 @@ public final class ku1 extends ob9 {
                 ld2Var = rg2Var;
             }
         }
-        return ny6.h(ld2Var, ld2Var, -1, -2);
+        return my6.h(ld2Var, ld2Var, -1, -2);
     }
 
     @Override
-    public final void y(defpackage.pd9 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku1.y(pd9):void");
+    public final void y(defpackage.od9 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku1.y(od9):void");
     }
 }

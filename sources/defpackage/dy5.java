@@ -1,111 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import androidx.recyclerview.widget.RecyclerView;
-public final class dy5 implements ed9 {
-    public final byte a = 0;
-    public final Object b;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class dy5 implements Animator.AnimatorListener {
+    public final int E;
+    public final od9 F;
+    public final hy5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final od9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    public dy5(mc9 mc9Var, Context context) {
-        this.b = mc9Var;
-        co4 co4Var = new co4(context, new fc9(this));
-        mc9Var.L1 = co4Var;
-        ((by4) co4Var.b).t = false;
+    public dy5(hy5 hy5Var, od9 od9Var, int i, float f, float f2, float f3, float f4, int i2, od9 od9Var2) {
+        this.G = hy5Var;
+        this.E = i2;
+        this.F = od9Var2;
+        this.f = i;
+        this.e = od9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new ze0(this, (byte) 7));
+        ofFloat.setTarget(od9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
+    }
+
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                iy5 iy5Var = (iy5) this.b;
-                fw3 fw3Var = iy5Var.J;
-                ((GestureDetector) iy5Var.O.b).onTouchEvent(motionEvent);
-                VelocityTracker velocityTracker = iy5Var.K;
-                if (velocityTracker != null) {
-                    velocityTracker.addMovement(motionEvent);
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (!this.w) {
+            int i = this.E;
+            od9 od9Var = this.F;
+            hy5 hy5Var = this.G;
+            if (i <= 0) {
+                hy5Var.y.a(hy5Var.I, od9Var);
+            } else {
+                hy5Var.a.add(od9Var.a);
+                this.n = true;
+                if (i > 0) {
+                    hy5Var.I.post(new ov4(hy5Var, this, i));
                 }
-                if (iy5Var.x != -1) {
-                    int actionMasked = motionEvent.getActionMasked();
-                    int findPointerIndex = motionEvent.findPointerIndex(iy5Var.x);
-                    if (findPointerIndex >= 0) {
-                        iy5Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                    pd9 pd9Var = iy5Var.c;
-                    if (pd9Var != null) {
-                        int i = 0;
-                        if (actionMasked != 1) {
-                            if (actionMasked != 2) {
-                                if (actionMasked != 3) {
-                                    if (actionMasked == 6) {
-                                        int actionIndex = motionEvent.getActionIndex();
-                                        if (motionEvent.getPointerId(actionIndex) == iy5Var.x) {
-                                            if (actionIndex == 0) {
-                                                i = 1;
-                                            }
-                                            iy5Var.x = motionEvent.getPointerId(i);
-                                            iy5Var.t(iy5Var.F, actionIndex, motionEvent);
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                VelocityTracker velocityTracker2 = iy5Var.K;
-                                if (velocityTracker2 != null) {
-                                    velocityTracker2.clear();
-                                }
-                            } else if (findPointerIndex >= 0) {
-                                iy5Var.t(iy5Var.F, findPointerIndex, motionEvent);
-                                iy5Var.p(pd9Var);
-                                iy5Var.I.removeCallbacks(fw3Var);
-                                fw3Var.run();
-                                iy5Var.I.invalidate();
-                                return;
-                            } else {
-                                return;
-                            }
-                        }
-                        iy5Var.q(null, 0);
-                        iy5Var.x = -1;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
+            }
+            View view = hy5Var.N;
+            View view2 = od9Var.a;
+            if (view == view2 && view2 == view) {
+                hy5Var.N = null;
+            }
         }
     }
 
     @Override
-    public final boolean b(androidx.recyclerview.widget.RecyclerView r22, android.view.MotionEvent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dy5.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
+    public final void onAnimationRepeat(Animator animator) {
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    ((iy5) obj).q(null, 0);
-                    return;
-                }
-                return;
-            default:
-                ((mc9) obj).M0(true);
-                return;
-        }
-    }
-
-    public dy5(iy5 iy5Var) {
-        this.b = iy5Var;
-    }
-
-    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
+    public final void onAnimationStart(Animator animator) {
     }
 }

@@ -1,50 +1,36 @@
 package defpackage;
-public final class htb implements qic {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public htb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class htb extends Drawable {
+    public final int a;
+    public final int b;
+
+    public htb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        vtb vtbVar = null;
-        rtb rtbVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        m1d m1dVar = (m1d) obj;
-        switch (b) {
-            case 0:
-                if (m1dVar != null && z && xtb.Dm.add(str)) {
-                    wtb wtbVar = xtb.I;
-                    if (wtbVar != null) {
-                        vtbVar = wtbVar.i(false);
-                    }
-                    if (vtbVar != null && str.equals(vtbVar.o)) {
-                        xtb.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (m1dVar != null && z && xtb.Dm.add(str)) {
-                    wtb wtbVar2 = xtb.I;
-                    if (wtbVar2 != null) {
-                        rtbVar = wtbVar2.j0;
-                    }
-                    if (rtbVar != null && str.equals(rtbVar.c)) {
-                        xtb.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, wtb.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

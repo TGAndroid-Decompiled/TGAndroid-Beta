@@ -68,10 +68,10 @@ public final class mc2 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                pd9 pd9Var = this.b.a;
+                od9 od9Var = this.b.a;
                 return;
             default:
-                pd9 pd9Var2 = this.b.b;
+                od9 od9Var2 = this.b.b;
                 return;
         }
     }

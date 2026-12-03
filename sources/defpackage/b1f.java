@@ -1,18 +1,17 @@
 package defpackage;
-public final class b1f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class b1f implements wv7 {
+    public static final b1f a = new Object();
 
-    public b1f(p0f p0fVar) {
-        this.a = p0fVar.a;
-        this.b = p0fVar.b;
-        this.c = p0fVar.c;
-        this.d = p0fVar.d;
-        this.e = p0fVar.e;
-        this.f = p0fVar.f;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class ag1 implements ij7 {
+public final class ag1 implements hj7 {
     public final byte a;
     public final Object b;
 
@@ -16,7 +16,7 @@ public final class ag1 implements ij7 {
 
     @Override
     public final void a(int i) {
-        di8 di8Var;
+        ci8 ci8Var;
         byte b = this.a;
         wj wjVar = wj.b;
         wj wjVar2 = wj.a;
@@ -31,12 +31,12 @@ public final class ag1 implements ij7 {
                 qj.X(w22Var.N2, w22Var.k0(), w22Var.f0() + 1, new gr0(c62Var, i, (byte) 1));
                 return;
             case 2:
-                xz4 xz4Var = (xz4) obj;
+                wz4 wz4Var = (wz4) obj;
                 if (i == 0) {
                     wjVar = wjVar2;
                 }
-                xz4Var.z0(vj.j(0L, wjVar), true, false, true);
-                xz4Var.n1.setText("");
+                wz4Var.z0(vj.j(0L, wjVar), true, false, true);
+                wz4Var.n1.setText("");
                 return;
             case 3:
                 ((NotificationsCustomSettingsActivity) obj).q0(true);
@@ -44,8 +44,8 @@ public final class ag1 implements ij7 {
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                if (photoViewer.E != null && (di8Var = photoViewer.f0) != null && i > 0) {
-                    b41.F(di8Var, true).j();
+                if (photoViewer.E != null && (ci8Var = photoViewer.f0) != null && i > 0) {
+                    b41.F(ci8Var, true).j();
                     return;
                 }
                 return;
@@ -62,20 +62,20 @@ public final class ag1 implements ij7 {
                 profileActivity.getNotificationCenter().k(80, Long.valueOf(profileActivity.e1));
                 return;
             case 6:
-                vza vzaVar = (vza) obj;
+                uza uzaVar = (uza) obj;
                 if (i == 0) {
                     wjVar = wjVar2;
                 }
-                vzaVar.t = wjVar;
-                vzaVar.a(true);
+                uzaVar.t = wjVar;
+                uzaVar.a(true);
                 return;
             default:
-                r5c r5cVar = ((x4c) obj).a;
+                q5c q5cVar = ((w4c) obj).a;
                 if (i == 0) {
-                    r5cVar.S0(false);
+                    q5cVar.S0(false);
                     return;
                 } else {
-                    r5cVar.finishFragment();
+                    q5cVar.finishFragment();
                     return;
                 }
         }

@@ -1,67 +1,51 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.SystemClock;
-public final class tfa {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public final int a;
-    public final Bundle b;
-    public final long c;
-    public final gfa d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class tfa extends c4 {
+    public static final Parcelable.Creator<tfa> CREATOR = new z0e((byte) 4);
+    public final gx6 a;
+    public String b;
+    public final JSONObject c;
 
-    static {
-        String str = hic.a;
-        e = "0";
-        f = "1";
-        g = "2";
-        h = "3";
+    public tfa(gx6 gx6Var, JSONObject jSONObject) {
+        this.a = gx6Var;
+        this.c = jSONObject;
     }
 
-    public tfa(int i, Bundle bundle, long j, gfa gfaVar) {
-        boolean z = true;
-        if (gfaVar != null && i >= 0 && i != 1) {
-            z = false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        w2f.f(z);
-        this.a = i;
-        this.b = new Bundle(bundle);
-        this.c = j;
-        if (gfaVar == null && i < 0) {
-            gfaVar = new gfa(i);
+        if (!(obj instanceof tfa)) {
+            return false;
         }
-        this.d = gfaVar;
+        tfa tfaVar = (tfa) obj;
+        if (!v06.a(this.c, tfaVar.c)) {
+            return false;
+        }
+        return p1f.a(this.a, tfaVar.a);
     }
 
-    public static tfa a(Bundle bundle) {
-        gfa gfaVar;
-        int i = bundle.getInt(e, -1);
-        Bundle o = hic.o(bundle.getBundle(f));
-        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
-        Bundle bundle2 = bundle.getBundle(h);
-        if (bundle2 != null) {
-            int i2 = bundle2.getInt(gfa.d, 1000);
-            String string = bundle2.getString(gfa.e, "");
-            Bundle o2 = hic.o(bundle2.getBundle(gfa.f));
-            if (o2 == null) {
-                o2 = Bundle.EMPTY;
-            }
-            gfaVar = new gfa(string, i2, o2);
-        } else if (i != 0) {
-            gfaVar = new gfa(i);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
         } else {
-            gfaVar = null;
+            jSONObject = jSONObject2.toString();
         }
-        gfa gfaVar2 = gfaVar;
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        return new tfa(i, o, j, gfaVar2);
-    }
-
-    public tfa(int i) {
-        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
+        this.b = jSONObject;
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        v4f.l(parcel, 3, this.b);
+        v4f.s(parcel, r);
     }
 }

@@ -5,13 +5,13 @@ public final class k24 {
     public final long c;
     public boolean e;
     public final byte g;
-    public final as7 h;
+    public final zr7 h;
     public boolean d = false;
     public long f = -1;
 
-    public k24(as7 as7Var, int i, long j, long j2, byte b) {
+    public k24(zr7 zr7Var, int i, long j, long j2, byte b) {
         this.g = b;
-        this.h = as7Var;
+        this.h = zr7Var;
         this.a = i;
         this.b = j;
         this.c = j2;
@@ -20,10 +20,10 @@ public final class k24 {
     public final void a() {
         boolean z;
         byte b = this.g;
-        as7 as7Var = this.h;
+        zr7 zr7Var = this.h;
         switch (b) {
             case 0:
-                r44 r44Var = (r44) as7Var;
+                r44 r44Var = (r44) zr7Var;
                 if (r44Var.u1 != null && r44Var.getVisibility() == 0 && r44Var.L0) {
                     z = true;
                     break;
@@ -33,13 +33,13 @@ public final class k24 {
                 }
                 break;
             default:
-                z = ((p57) as7Var).N();
+                z = ((o57) zr7Var).N();
                 break;
         }
         this.d = z;
         if (!z) {
             if (this.e) {
-                zg7.s1(this.a).O4(2, 0, this.b, this.c, null);
+                yg7.s1(this.a).O4(2, 0, this.b, this.c, null);
             }
             this.f = -1L;
         }
@@ -52,7 +52,7 @@ public final class k24 {
             } else if (System.currentTimeMillis() - this.f > 2000) {
                 this.e = true;
                 this.f = System.currentTimeMillis();
-                zg7.s1(this.a).O4(10, 0, this.b, this.c, null);
+                yg7.s1(this.a).O4(10, 0, this.b, this.c, null);
             }
         }
     }

@@ -1,8 +1,17 @@
 package defpackage;
+public final class uwd implements wv7 {
+    public static final uwd a = new Object();
 
-import java.util.Comparator;
-public abstract class uwd implements Comparator {
-    public uwd a() {
-        return new sxd(this);
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

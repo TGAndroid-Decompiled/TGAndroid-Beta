@@ -1,105 +1,337 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.PointF;
 import android.graphics.RectF;
-public final class prb extends i64 {
-    public final Paint n;
-    private Path r;
+import android.os.Build;
+import android.text.Editable;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.Iterator;
+public class prb extends j64 {
+    public Runnable A0;
+    public boolean B0;
+    public String C0;
+    public final nrb s0;
+    public dmb t0;
+    public int u0;
+    public int v0;
+    public int w0;
+    public t08 x0;
+    public int y0;
+    public int z0;
 
-    public prb(qrb qrbVar, Context context) {
-        super(qrbVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public prb(Context context, PointF pointF, int i, CharSequence charSequence, dmb dmbVar, int i2) {
+        super(context, pointF);
+        this.x0 = t08.e;
+        this.v0 = i;
+        nrb nrbVar = new nrb(this, context);
+        this.s0 = nrbVar;
+        ds7.i(nrbVar);
+        nrbVar.setGravity(19);
+        nrbVar.setBackgroundColor(0);
+        nrbVar.setPadding(ol.M(7.0f), ol.M(7.0f), ol.M(7.0f), ol.M(7.0f));
+        nrbVar.setClickable(false);
+        nrbVar.setEnabled(false);
+        nrbVar.setCursorColor(-1);
+        nrbVar.setTextSize(0, this.v0);
+        nrbVar.setCursorSize(ol.M(this.v0 * 0.4f));
+        nrbVar.setText(charSequence);
+        t();
+        nrbVar.setTextColor(dmbVar.a);
+        nrbVar.setTypeface(null, 1);
+        nrbVar.setHorizontallyScrolling(false);
+        int i3 = Build.VERSION.SDK_INT;
+        if (i3 >= 26) {
+            nrbVar.setImeOptions(285212672);
+        } else {
+            nrbVar.setImeOptions(268435456);
+        }
+        nrbVar.setFocusableInTouchMode(true);
+        nrbVar.setInputType(16384);
+        nrbVar.setSingleLine(false);
+        addView(nrbVar, sye.e(-2, -2, 51));
+        if (i3 >= 29) {
+            nrbVar.setBreakStrategy(0);
+        } else {
+            nrbVar.setBreakStrategy(0);
+        }
+        setSwatch(dmbVar);
+        setType(i2);
+        k();
+        nrbVar.addTextChangedListener(new yy1(this, (byte) 3));
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = ol.M(19.5f);
-        float M2 = ol.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float z = cq1.z(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
-            return 1;
-        }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
-            return 2;
-        }
-        return 0;
+    public final i64 a() {
+        return new orb(this, getContext());
+    }
+
+    public int getAlign() {
+        return this.w0;
+    }
+
+    public int getBaseFontSize() {
+        return this.v0;
+    }
+
+    public ow3 getEditText() {
+        return this.s0;
+    }
+
+    public View getFocusedView() {
+        return this.s0;
+    }
+
+    public Paint.FontMetricsInt getFontMetricsInt() {
+        return this.s0.getPaint().getFontMetricsInt();
+    }
+
+    public float getFontSize() {
+        return this.s0.getTextSize();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public ib9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (ol.M(64.0f) / scaleX) + (getScale() * getSelectionWidth());
+        float M2 = (ol.M(52.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = cn9.e(M, 2.0f, getPositionX(), scaleX);
+        float positionY = getPositionY();
+        nrb nrbVar = this.s0;
+        return new ib9(e, (positionY - (((M2 - nrbVar.getExtendedPaddingTop()) - ol.O(4.0f)) / 2.0f)) * scaleX, ((M * scaleX) + e) - e, (M2 - nrbVar.getExtendedPaddingBottom()) * scaleX);
+    }
+
+    public float getSelectionWidth() {
+        return getMeasuredWidth();
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.bottom;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.left;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.right;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        RectF rectF = this.s0.X1;
+        if (rectF == null) {
+            return 0.0f;
+        }
+        return rectF.top;
+    }
+
+    public dmb getSwatch() {
+        return this.t0;
+    }
+
+    public CharSequence getText() {
+        return this.s0.getText();
+    }
+
+    public int getTextSize() {
+        return (int) this.s0.getTextSize();
+    }
+
+    public int getType() {
+        return this.u0;
+    }
+
+    public t08 getTypeface() {
+        return this.x0;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void q() {
+        nrb nrbVar = this.s0;
+        nrbVar.setEnabled(true);
+        nrbVar.setClickable(true);
+        nrbVar.requestFocus();
+        nrbVar.setSelection(nrbVar.getText().length());
+        ol.e3(new ncb(this, (byte) 19), 300L);
+    }
+
+    public void r() {
+        nrb nrbVar = this.s0;
+        nrbVar.clearFocus();
+        nrbVar.setEnabled(false);
+        nrbVar.setClickable(false);
+        m();
+    }
+
+    public void s() {
+        int i;
+        nrb nrbVar = this.s0;
+        nrbVar.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+        int i2 = this.t0.a;
+        int i3 = this.u0;
+        int i4 = -1;
+        if (i3 == 0) {
+            nrbVar.setFrameColor(i2);
+            i2 = ol.B(this.t0.a) >= 0.721f ? -16777216 : -1;
+        } else if (i3 == 1) {
+            if (ol.B(i2) >= 0.25f) {
+                i = -1728053248;
+            } else {
+                i = -1711276033;
+            }
+            nrbVar.setFrameColor(i);
+        } else if (i3 == 2) {
+            if (ol.B(i2) >= 0.25f) {
+                i4 = -16777216;
+            }
+            nrbVar.setFrameColor(i4);
+        } else {
+            nrbVar.setFrameColor(0);
+        }
+        nrbVar.setTextColor(i2);
+        nrbVar.setCursorColor(i2);
+        nrbVar.setHandlesColor(i2);
+        nrbVar.setHighlightColor(wtb.p1(0.4f, i2));
+    }
+
+    public void setAlign(int i) {
+        this.w0 = i;
+    }
+
+    public void setBaseFontSize(int i) {
+        this.v0 = i;
+        float f = i;
+        nrb nrbVar = this.s0;
+        nrbVar.setTextSize(0, f);
+        nrbVar.setCursorSize(ol.M(f * 0.4f));
+        if (nrbVar.getText() != null) {
+            Editable text = nrbVar.getText();
+            px3[] px3VarArr = (px3[]) text.getSpans(0, text.length(), px3.class);
+            for (int i2 = 0; i2 < px3VarArr.length; i2++) {
+                px3 px3Var = px3VarArr[i2];
+                Paint.FontMetricsInt fontMetricsInt = getFontMetricsInt();
+                px3Var.a = fontMetricsInt;
+                if (fontMetricsInt != null) {
+                    int abs = Math.abs(px3Var.a.ascent) + Math.abs(fontMetricsInt.descent);
+                    px3Var.c = abs;
+                    if (abs == 0) {
+                        px3Var.c = ol.M(20.0f);
+                    }
+                }
+                px3VarArr[i2].b = 0.85f;
+            }
+            for (om omVar : (om[]) text.getSpans(0, text.length(), om.class)) {
+                omVar.replaceFontMetrics(getFontMetricsInt());
+            }
+            nrbVar.q();
+        }
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setSwatch(dmb dmbVar) {
+        this.t0 = new dmb(dmbVar.b, dmbVar.c, dmbVar.a);
+        s();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.s0.setText(charSequence);
+        t();
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        s();
+    }
+
+    public void setTypeface(String str) {
+        Iterator it = t08.a().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            t08 t08Var = (t08) it.next();
+            if (t08Var.a.equals(str)) {
+                setTypeface(t08Var);
+                str = null;
+                break;
+            }
+        }
+        this.C0 = str;
+        m();
+    }
+
+    public void t() {
+        nrb nrbVar = this.s0;
+        if (nrbVar.getText().length() <= 0) {
+            nrbVar.setHint(of6.M0(2131743832, null));
+            nrbVar.setHintTextColor(1627389951);
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        nrbVar.setHint((CharSequence) null);
+    }
+
+    public void setTypeface(t08 t08Var) {
+        this.x0 = t08Var;
+        if (t08Var != null) {
+            this.s0.setTypeface(t08Var.b());
         }
-        float O = ol.O(5.66f);
-        float M = ol.M(2.0f) + O + ol.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = ol.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = ol.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - ol.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - ol.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (ol.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + ol.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        m();
+    }
+
+    public prb(Context context, prb prbVar, PointF pointF) {
+        this(context, pointF, prbVar.v0, prbVar.getText(), prbVar.getSwatch(), prbVar.u0);
+        setRotation(prbVar.getRotation());
+        setScale(prbVar.getScale());
+        setTypeface(prbVar.getTypeface());
+        setAlign(prbVar.getAlign());
+        int align = getAlign();
+        int i = 2;
+        this.s0.setGravity(align != 1 ? align != 2 ? 19 : 21 : 17);
+        int align2 = getAlign();
+        if (align2 != 1) {
+            boolean z = of6.a0;
+            if (align2 == 2 ? !z : z) {
+                i = 3;
+            }
+        } else {
+            i = 4;
+        }
+        this.s0.setTextAlignment(i);
     }
 }

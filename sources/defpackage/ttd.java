@@ -1,17 +1,32 @@
 package defpackage;
-public final class ttd implements xv7 {
-    public static final ttd a = new Object();
 
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+import j$.util.Objects;
+public final class ttd extends oqd {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public ttd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        qbf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

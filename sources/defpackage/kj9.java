@@ -1,8 +1,5 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-public abstract class kj9 {
-    public static void a(LongSparseArray longSparseArray) {
-        longSparseArray.clear();
-    }
+import android.content.res.Resources;
+public abstract class kj9 extends Resources {
 }

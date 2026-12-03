@@ -1,81 +1,139 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_update;
-public final class uec extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final vec i;
+public final class uec {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final qec f = new qec(this, (byte) 0);
 
-    public uec(vec vecVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = vecVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else if (readInt32 == 2058772877) {
-            this.c = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+    public uec(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            oj7.a0(i).a.c(new qec(this, (byte) 2));
         }
     }
 
-    public final long a() {
-        vec vecVar = this.i;
-        return (zg7.s1(vecVar.a).l4.r3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(vecVar.a).getCurrentTime()) - this.d;
+    public final void a() {
+        this.b.clear();
+        d();
+        ds7.f(this.a).k(ds7.e3, new Object[0]);
+        e();
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            tec tecVar = (tec) arrayList.get(i);
+            if (tecVar != null && !tecVar.a && tecVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new tec(this, tL_updateNewAuthorization));
+        }
+        ds7.f(this.a).k(ds7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                tec tecVar = (tec) arrayList.get(i);
+                if (tecVar != null && tecVar.a && tecVar.c == tL_updateNewBotConnection.bot_id) {
+                    arrayList.remove(i);
+                    i--;
+                }
+                i++;
+            } else {
+                arrayList.add(new tec(this, tL_updateNewBotConnection));
+                ds7.f(this.a).k(ds7.e3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
             return;
         }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        oj7.a0(this.a).a.c(new qec(this, (byte) 1));
     }
 
-    public uec(vec vecVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = vecVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
+    public final void e() {
+        qec qecVar = this.f;
+        ol.r(qecVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((tec) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            ol.e3(qecVar, Math.max(0L, j * 1000));
+        }
     }
 
-    public uec(vec vecVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = vecVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+    public final void f(boolean z, ArrayList arrayList, pic picVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        pic[] picVarArr = new pic[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            picVarArr[i] = new o42(zArr, i, z, (tec) arrayList2.get(i));
+        }
+        Utilities.B(new ye7(this, zArr, arrayList2, z, picVar, (byte) 24), picVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((tec) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((tec) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                ds7.f(this.a).k(ds7.e3, new Object[0]);
+                e();
+            }
+        }
     }
 }

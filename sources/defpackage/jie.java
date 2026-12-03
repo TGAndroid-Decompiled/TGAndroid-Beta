@@ -1,26 +1,38 @@
 package defpackage;
-public final class jie extends uie {
-    public jie(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jie.<init>(java.lang.String, java.lang.String):void");
-    }
+public final class jie implements wv7 {
+    public static final jie a = new Object();
+    public static final kd4 b = new kd4("appId", z00.n(ttb.o(sjd.class, new lid(1))));
+    public static final kd4 c = new kd4("appVersion", z00.n(ttb.o(sjd.class, new lid(2))));
+    public static final kd4 d = new kd4("firebaseProjectId", z00.n(ttb.o(sjd.class, new lid(3))));
+    public static final kd4 e = new kd4("mlSdkVersion", z00.n(ttb.o(sjd.class, new lid(4))));
+    public static final kd4 f = new kd4("tfliteSchemaVersion", z00.n(ttb.o(sjd.class, new lid(5))));
+    public static final kd4 g = new kd4("gcmSenderId", z00.n(ttb.o(sjd.class, new lid(6))));
+    public static final kd4 h = new kd4("apiKey", z00.n(ttb.o(sjd.class, new lid(7))));
+    public static final kd4 i = new kd4("languages", z00.n(ttb.o(sjd.class, new lid(8))));
+    public static final kd4 j = new kd4("mlSdkInstanceId", z00.n(ttb.o(sjd.class, new lid(9))));
+    public static final kd4 k = new kd4("isClearcutClient", z00.n(ttb.o(sjd.class, new lid(10))));
+    public static final kd4 l = new kd4("isStandaloneMlkit", z00.n(ttb.o(sjd.class, new lid(11))));
+    public static final kd4 m = new kd4("isJsonLogging", z00.n(ttb.o(sjd.class, new lid(12))));
+    public static final kd4 n = new kd4("buildLevel", z00.n(ttb.o(sjd.class, new lid(13))));
+    public static final kd4 o = new kd4("optionalModuleVersion", z00.n(ttb.o(sjd.class, new lid(14))));
 
     @Override
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        ybf.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            xhe xheVar = this.a;
-            char[] cArr = xheVar.b;
-            char[] cArr2 = xheVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
-        }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+    public final void a(Object obj, Object obj2) {
+        i4f i4fVar = (i4f) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, i4fVar.a);
+        xv7Var.a(c, i4fVar.b);
+        xv7Var.a(d, null);
+        xv7Var.a(e, i4fVar.c);
+        xv7Var.a(f, i4fVar.d);
+        xv7Var.a(g, null);
+        xv7Var.a(h, null);
+        xv7Var.a(i, i4fVar.e);
+        xv7Var.a(j, i4fVar.f);
+        xv7Var.a(k, i4fVar.g);
+        xv7Var.a(l, i4fVar.h);
+        xv7Var.a(m, i4fVar.i);
+        xv7Var.a(n, i4fVar.j);
+        xv7Var.a(o, i4fVar.k);
     }
 }

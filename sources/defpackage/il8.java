@@ -1,166 +1,198 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class il8 {
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final Object a;
-    public final int b;
-    public final cx6 c;
-    public final Object d;
-    public final int e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final int i;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+public interface il8 {
+    int A();
 
-    static {
-        String str = hic.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
-    }
+    void A0(int i, bx6 bx6Var);
 
-    public il8(Object obj, int i, cx6 cx6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.f(z);
-        w2f.f(i2 >= 0);
-        this.a = obj;
-        this.b = i;
-        this.c = cx6Var;
-        this.d = obj2;
-        this.e = i2;
-        this.f = j2;
-        this.g = j3;
-        this.h = i3;
-        this.i = i4;
-    }
+    hmc B();
 
-    public final boolean a(il8 il8Var) {
-        if (this.b == il8Var.b && this.e == il8Var.e && this.f == il8Var.f && this.g == il8Var.g && this.h == il8Var.h && this.i == il8Var.i && Objects.equals(this.c, il8Var.c)) {
-            return true;
-        }
-        return false;
-    }
+    Looper B0();
 
-    public final il8 b(boolean z, boolean z2) {
-        int i;
-        cx6 cx6Var;
-        long j2;
-        long j3;
-        int i2;
-        int i3;
-        if (z && z2) {
-            return this;
-        }
-        int i4 = 0;
-        if (z2) {
-            i = this.b;
-        } else {
-            i = 0;
-        }
-        if (z) {
-            cx6Var = this.c;
-        } else {
-            cx6Var = null;
-        }
-        if (z2) {
-            i4 = this.e;
-        }
-        int i5 = i4;
-        if (z) {
-            long j4 = this.f;
-            long j5 = this.g;
-            i2 = this.h;
-            i3 = this.i;
-            j3 = j5;
-            j2 = j4;
-        } else {
-            j2 = 0;
-            j3 = 0;
-            i2 = -1;
-            i3 = -1;
-        }
-        return new il8(this.a, i, cx6Var, this.d, i5, j2, j3, i2, i3);
-    }
+    void C();
 
-    public final Bundle c(int i) {
-        Bundle bundle = new Bundle();
-        int i2 = this.b;
-        if (i < 3 || i2 != 0) {
-            bundle.putInt(j, i2);
-        }
-        cx6 cx6Var = this.c;
-        if (cx6Var != null) {
-            bundle.putBundle(k, cx6Var.b(i, false));
-        }
-        int i3 = this.e;
-        if (i < 3 || i3 != 0) {
-            bundle.putInt(l, i3);
-        }
-        long j2 = this.f;
-        if (i < 3 || j2 != 0) {
-            bundle.putLong(m, j2);
-        }
-        long j3 = this.g;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(n, j3);
-        }
-        int i4 = this.h;
-        if (i4 != -1) {
-            bundle.putInt(o, i4);
-        }
-        int i5 = this.i;
-        if (i5 != -1) {
-            bundle.putInt(p, i5);
-        }
-        return bundle;
-    }
+    void C0();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && il8.class == obj.getClass()) {
-            il8 il8Var = (il8) obj;
-            if (a(il8Var) && Objects.equals(this.a, il8Var.a) && Objects.equals(this.d, il8Var.d)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    float D();
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
-    }
+    void D0(bx6 bx6Var);
 
-    public final String toString() {
-        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
-        int i = this.h;
-        if (i == -1) {
-            return str;
-        }
-        StringBuilder l2 = z00.l(str, ", contentPos=");
-        l2.append(this.g);
-        l2.append(", adGroup=");
-        l2.append(i);
-        l2.append(", ad=");
-        l2.append(this.i);
-        return l2.toString();
-    }
+    void E();
+
+    void E0();
+
+    n00 F();
+
+    boolean F0();
+
+    void G(int i, boolean z);
+
+    z7c G0();
+
+    vg3 H();
+
+    long H0();
+
+    void I();
+
+    void I0(int i);
+
+    void J(int i, int i2);
+
+    void J0();
+
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(z7c z7cVar);
+
+    jx6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    f84 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(tk8 tk8Var);
+
+    boolean c0();
+
+    void d(long j);
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    c8c f0();
+
+    boolean g();
+
+    jx6 g0();
+
+    long getDuration();
+
+    int h();
+
+    m63 h0();
+
+    tk8 i();
+
+    void i0(n00 n00Var, boolean z);
+
+    void j();
+
+    void j0(jx6 jx6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(gl8 gl8Var);
+
+    el8 q();
+
+    void q0(bx6 bx6Var);
+
+    void r(bx6 bx6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    bx6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(gl8 gl8Var);
+
+    wxb y0();
+
+    long z();
+
+    boolean z0();
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class gv1 implements og7 {
+public final class gv1 implements ng7 {
     public final er1 a;
     public final bw1 b;
     public final lv1 c;

@@ -160,9 +160,9 @@ public final class u20 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                a66 a66Var = profileActivity.Y;
+                z56 z56Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                a66Var.getHitRect(rect);
+                z56Var.getHitRect(rect);
                 if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     return false;
                 }
@@ -210,12 +210,12 @@ public final class u20 extends a {
                 return;
             case 3:
                 super.setAlpha(f);
-                ((bo8) obj).b.invalidate();
+                ((ao8) obj).b.invalidate();
                 return;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((dq8) obj).b.invalidate();
+                    ((cq8) obj).b.invalidate();
                     return;
                 }
                 return;
@@ -234,20 +234,20 @@ public final class u20 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                dq8 dq8Var = (dq8) this.J1;
-                u20 u20Var = dq8Var.D1;
+                cq8 cq8Var = (cq8) this.J1;
+                u20 u20Var = cq8Var.D1;
                 if (u20Var != null && u20Var.getTag() != null) {
-                    if (lo2.h(xtb.v0(xtb.h5, dq8Var.H0)) > 0.699999988079071d) {
+                    if (lo2.h(wtb.v0(wtb.h5, cq8Var.H0)) > 0.699999988079071d) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    ol.m3(dq8Var, z);
+                    ol.m3(cq8Var, z);
                     return;
                 }
-                e eVar = dq8Var.h1;
+                e eVar = cq8Var.h1;
                 if (eVar != null) {
-                    ol.m3(dq8Var, eVar.isLightStatusBar());
+                    ol.m3(cq8Var, eVar.isLightStatusBar());
                     return;
                 }
                 return;
@@ -273,9 +273,9 @@ public final class u20 extends a {
         }
     }
 
-    public u20(as7 as7Var, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public u20(zr7 zr7Var, Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.I1 = b;
-        this.J1 = as7Var;
+        this.J1 = zr7Var;
     }
 }

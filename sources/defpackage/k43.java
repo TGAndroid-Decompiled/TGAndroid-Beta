@@ -8,7 +8,7 @@ import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
 import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
 import java.util.concurrent.Executor;
-public final class k43 implements mu4 {
+public final class k43 implements lu4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -22,7 +22,7 @@ public final class k43 implements mu4 {
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
@@ -45,7 +45,7 @@ public final class k43 implements mu4 {
                         }
                     }
                 }
-                return gfcVar;
+                return ffcVar;
             case 1:
                 CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
                 t43 t43Var = (t43) obj2;
@@ -66,31 +66,31 @@ public final class k43 implements mu4 {
                             if (executor != null) {
                                 executor.execute(new r43(t43Var, (byte) 0));
                             } else {
-                                pv5.e("executor");
+                                ov5.e("executor");
                                 throw null;
                             }
                         }
                     }
                 }
-                return gfcVar;
+                return ffcVar;
             case 2:
                 z43 z43Var = (z43) obj2;
                 Context context3 = z43Var.e;
-                pb8 pb8Var = (pb8) obj;
+                ob8 ob8Var = (ob8) obj;
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!c53.a((CancellationSignal) obj3)) {
                     Intent intent3 = new Intent(context3, IdentityCredentialApiHiddenActivity.class);
                     intent3.setFlags(65536);
                     intent3.putExtra("RESULT_RECEIVER", o43.c(z43Var.i));
-                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", pb8Var.a);
+                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", ob8Var.a);
                     intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
                     context3.startActivity(intent3);
                 }
-                return gfcVar;
+                return ffcVar;
             default:
                 Throwable th = (Throwable) obj;
-                ((fi5) obj3).c.removeCallbacks((dxd) obj2);
-                return gfcVar;
+                ((ei5) obj3).c.removeCallbacks((cxd) obj2);
+                return ffcVar;
         }
     }
 }

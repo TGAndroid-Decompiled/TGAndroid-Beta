@@ -1,43 +1,47 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class gaf extends b43 {
-    public final byte b;
-
-    public gaf(byte b) {
-        super((byte) 4);
-        this.b = b;
+public abstract class gaf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                nf6.i(cn9.k(i2, "negative size: "));
+                return;
+            }
+            a = haf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = haf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final Object a(Object obj) {
-        switch (this.b) {
-            case 0:
-                p7f p7fVar = (p7f) obj;
-                pk7 c = pk7.c();
-                return new c9f(c.b(), (apa) c.a(apa.class), new h8f(pk7.c().b(), p7fVar), p7fVar.a);
-            case 1:
-                pk7 c2 = pk7.c();
-                return new ocf(c2.b(), (apa) c2.a(apa.class), new fcf(pk7.c().b(), (tbf) obj));
-            case 2:
-                pk7 c3 = pk7.c();
-                return new iff(c3.b(), (apa) c3.a(apa.class), new xef(pk7.c().b(), (qef) obj));
-            case 3:
-                pk7 c4 = pk7.c();
-                Context b = pk7.c().b();
-                ArrayList arrayList = new ArrayList();
-                ((snf) obj).getClass();
-                Object obj2 = new Object();
-                o61 o61Var = o61.e;
-                gbc.b(b);
-                gbc.a().c(o61Var);
-                o61.d.contains(new q54("json"));
-                arrayList.add(obj2);
-                return new pof(c4.b(), (apa) c4.a(apa.class));
-            default:
-                pk7 c5 = pk7.c();
-                return new aqf(c5.b(), (apa) c5.a(apa.class), new vpf(pk7.c().b(), (opf) obj));
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = haf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return haf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return haf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nf6.i(cn9.k(i2, "negative size: "));
+        return null;
     }
 }

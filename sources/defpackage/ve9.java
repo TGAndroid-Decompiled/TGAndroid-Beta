@@ -1,35 +1,29 @@
 package defpackage;
+public final class ve9 extends us5 {
+    public final transient ms5 d;
+    public final transient we9 e;
 
-import java.util.Map;
-public final class ve9 extends vs5 {
-    public final transient ns5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
-
-    public ve9(ns5 ns5Var, Object[] objArr, int i, int i2) {
-        this.d = ns5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ve9(ms5 ms5Var, we9 we9Var) {
+        this.d = ms5Var;
+        this.e = we9Var;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+        if (this.d.get(obj) != null) {
+            return true;
         }
         return false;
     }
 
     @Override
+    public final is5 h() {
+        return this.e;
+    }
+
+    @Override
     public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+        return this.e.i(i, objArr);
     }
 
     @Override
@@ -38,17 +32,12 @@ public final class ve9 extends vs5 {
     }
 
     @Override
-    public final vfc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final js5 r() {
-        return new ue9(this);
+    public final ufc iterator() {
+        return this.e.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.h;
+        return this.d.size();
     }
 }

@@ -4,13 +4,13 @@ import java.util.List;
 public interface f94 {
     boolean a(int i, long j);
 
-    void b(long j, long j2, long j3, List list, fq6[] fq6VarArr);
+    void b(long j, long j2, long j3, List list, eq6[] eq6VarArr);
 
-    r7c c();
+    q7c c();
 
     int d();
 
-    int e(dr4 dr4Var);
+    int e(cr4 cr4Var);
 
     void enable();
 
@@ -20,7 +20,7 @@ public interface f94 {
 
     void h(boolean z);
 
-    dr4 i(int i);
+    cr4 i(int i);
 
     int j(int i);
 
@@ -32,7 +32,7 @@ public interface f94 {
 
     int m();
 
-    dr4 n();
+    cr4 n();
 
     int o();
 

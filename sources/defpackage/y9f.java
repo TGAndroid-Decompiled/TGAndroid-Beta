@@ -1,17 +1,13 @@
 package defpackage;
-public final class y9f implements xv7 {
-    public static final y9f a = new Object();
+public abstract class y9f {
+    public abstract void a();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
+    public abstract void c(boolean z);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b() {
     }
 }

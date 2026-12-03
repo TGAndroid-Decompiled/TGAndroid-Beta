@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
-public final class wi1 implements stb {
+public final class wi1 implements rtb {
     public final xi1 a;
 
     public wi1(xi1 xi1Var) {
@@ -19,12 +19,12 @@ public final class wi1 implements stb {
 
     @Override
     public final void c(float f, float f2, int i, int i2) {
-        xtb.q(f, f2, i, i2);
+        wtb.q(f, f2, i, i2);
     }
 
     @Override
     public final ColorFilter d() {
-        return xtb.v3;
+        return wtb.v3;
     }
 
     @Override
@@ -32,12 +32,12 @@ public final class wi1 implements stb {
         if (str.equals("paintDivider")) {
             return this.a.z0;
         }
-        return xtb.T0(str);
+        return wtb.T0(str);
     }
 
     @Override
     public final boolean f() {
-        return mka.C0;
+        return lka.C0;
     }
 
     @Override
@@ -63,17 +63,17 @@ public final class wi1 implements stb {
             return xi1Var.w0;
         }
         if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(i(xtb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable2.setColorFilter(i(wtb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable2;
         } else if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(i(xtb.Cb), PorterDuff.Mode.MULTIPLY);
+            drawable.setColorFilter(i(wtb.Cb), PorterDuff.Mode.MULTIPLY);
             return drawable;
         } else {
-            stb stbVar = xi1Var.r0;
-            if (stbVar != null) {
-                return stbVar.getDrawable(str);
+            rtb rtbVar = xi1Var.r0;
+            if (rtbVar != null) {
+                return rtbVar.getDrawable(str);
             }
-            return xtb.P0(str);
+            return wtb.P0(str);
         }
     }
 
@@ -90,11 +90,11 @@ public final class wi1 implements stb {
         if (indexOfKey >= 0) {
             return sparseIntArray.valueAt(indexOfKey);
         }
-        stb stbVar = xi1Var.r0;
-        if (stbVar != null) {
-            return stbVar.i(i);
+        rtb rtbVar = xi1Var.r0;
+        if (rtbVar != null) {
+            return rtbVar.i(i);
         }
-        return xtb.w0(null, i, false);
+        return wtb.w0(null, i, false);
     }
 
     @Override

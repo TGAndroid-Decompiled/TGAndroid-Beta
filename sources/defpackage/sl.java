@@ -40,7 +40,7 @@ public final class sl {
             this.e = false;
         }
         if (this.h) {
-            float a = zze.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            float a = yze.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
             if (elapsedRealtime - this.i >= 0) {
                 int i2 = this.j;
                 int i3 = this.d;

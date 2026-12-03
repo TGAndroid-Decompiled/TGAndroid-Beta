@@ -1,69 +1,104 @@
 package defpackage;
 
+import java.util.Arrays;
 import java.util.Iterator;
-public final class ds9 implements Iterator {
-    public byte a;
-    public Object b;
+import java.util.RandomAccess;
+public final class ds9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
     public int c;
     public int d;
-    public final es9 e;
 
-    public ds9(es9 es9Var) {
-        this.e = es9Var;
-        this.c = es9Var.d;
-        this.d = es9Var.c;
+    public ds9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i >= 0) {
+            if (i <= objArr.length) {
+                this.b = objArr.length;
+                this.d = i;
+                return;
+            }
+            StringBuilder m = cn9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            m.append(objArr.length);
+            throw new IllegalArgumentException(m.toString().toString());
+        }
+        bqa.h(cn9.k(i, "ring buffer filled size should not be negative but it is "));
+        throw null;
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        es9 es9Var = this.e;
-        Object[] objArr = es9Var.a;
+    @Override
+    public final Object get(int i) {
         int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % es9Var.b;
-        this.c = i - 1;
-        return true;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            of6.i("hasNext called when the iterator is in the FAILED state.");
-            return false;
+        if (i >= 0 && i < i2) {
+            return this.a[(this.c + i) % this.b];
         }
-        return a();
+        xt3.g(z00.h(i, i2, "index: ", ", size: "));
+        return null;
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            v95.m();
-            return null;
+    public final int h() {
+        return this.d;
+    }
+
+    public final void i() {
+        if (20 <= this.d) {
+            int i = this.c;
+            int i2 = this.b;
+            int i3 = (i + 20) % i2;
+            Object[] objArr = this.a;
+            if (i > i3) {
+                Arrays.fill(objArr, i, i2, (Object) null);
+                Arrays.fill(objArr, 0, i3, (Object) null);
+            } else {
+                Arrays.fill(objArr, i, i3, (Object) null);
+            }
+            this.c = i3;
+            this.d -= 20;
+            return;
         }
+        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final Iterator iterator() {
+        return new cs9(this);
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(new Object[h()]);
     }
 }

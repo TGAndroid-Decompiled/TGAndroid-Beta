@@ -1,15 +1,6 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class ysa implements Comparator {
-    public final byte a;
-
-    public ysa(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ysa.compare(java.lang.Object, java.lang.Object):int");
-    }
+public final class ysa {
+    public int a;
+    public int b;
+    public float c;
 }

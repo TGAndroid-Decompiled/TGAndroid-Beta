@@ -1,8 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import java.io.File;
 import org.telegram.ui.WallpapersListActivity;
-public final class j2d implements md, mwb {
+public final class j2d implements f2d {
     public final WallpapersListActivity a;
 
     public j2d(WallpapersListActivity wallpapersListActivity) {
@@ -10,12 +11,13 @@ public final class j2d implements md, mwb {
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        mwb mwbVar = new mwb(new o2d(file, file, ""), bitmap, false);
+        mwbVar.h1(0L);
+        this.a.presentFragment(mwbVar, z);
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
-        this.a.C0();
+    public final void a() {
     }
 }

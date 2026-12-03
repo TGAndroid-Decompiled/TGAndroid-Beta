@@ -23,19 +23,19 @@ public final class aw2 implements Runnable {
                 contactsActivity.f0 = null;
                 return;
             default:
-                ua4 ua4Var = contactsActivity.a;
+                ta4 ta4Var = contactsActivity.a;
                 if (contactsActivity.r) {
                     f = 0.0f;
                 } else {
                     f = 1.0f;
                 }
-                ua4Var.c(f);
+                ta4Var.c(f);
                 fw2 fw2Var = contactsActivity.b;
-                float f2 = ua4Var.f;
+                float f2 = ta4Var.f;
                 ArrayList arrayList = fw2Var.O;
                 fw2Var.M = f2;
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((q66) arrayList.get(i2)).setLetterProgress(f2);
+                    ((p66) arrayList.get(i2)).setLetterProgress(f2);
                 }
                 fw2 fw2Var2 = contactsActivity.b;
                 if (contactsActivity.r) {
@@ -49,8 +49,8 @@ public final class aw2 implements Runnable {
                 contactsActivity.f0 = withEndAction;
                 withEndAction.start();
                 if (contactsActivity.r) {
-                    ua4Var.e = (byte) 80;
-                    ua4Var.a(1.0f);
+                    ta4Var.e = (byte) 80;
+                    ta4Var.a(1.0f);
                     return;
                 }
                 return;

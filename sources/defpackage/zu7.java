@@ -1,47 +1,24 @@
 package defpackage;
-public final class zu7 implements d16 {
-    public final d16 a;
-    public final cea b;
+public final class zu7 extends c4a {
+    public final ev7 d;
 
-    public zu7(d16 d16Var) {
-        d16Var.getClass();
-        this.a = d16Var;
-        this.b = new cea(d16Var.d());
+    public zu7(ev7 ev7Var) {
+        this.d = ev7Var;
     }
 
     @Override
-    public final void b(z30 z30Var, Object obj) {
-        if (obj != null) {
-            z30Var.j(this.a, obj);
-        } else {
-            z30Var.g();
-        }
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
     @Override
-    public final Object c(qrf qrfVar) {
-        if (qrfVar.i()) {
-            return qrfVar.l(this.a);
+    public final CharSequence d() {
+        ev7 ev7Var = this.d;
+        qic qicVar = ev7Var.v0;
+        int i = ev7Var.I;
+        if (qicVar != null) {
+            return (CharSequence) qicVar.a(Integer.valueOf(i));
         }
-        return null;
-    }
-
-    @Override
-    public final bea d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zu7.class == obj.getClass() && pv5.a(this.a, ((zu7) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        return ev7Var.d(i);
     }
 }

@@ -35,12 +35,12 @@ public final class kf2 implements Runnable {
                     } else {
                         i = 0;
                     }
-                    ?? r99Var = new r99(i, bw1Var.getCurrentAccount(), bw1Var.getResourceProvider(), mf2Var.getContext(), mf2Var.a);
-                    r99Var.n1 = 1.0f;
-                    r99Var.setWillNotDraw(false);
-                    mf2Var.b = r99Var;
+                    ?? q99Var = new q99(i, bw1Var.getCurrentAccount(), bw1Var.getResourceProvider(), mf2Var.getContext(), mf2Var.a);
+                    q99Var.n1 = 1.0f;
+                    q99Var.setWillNotDraw(false);
+                    mf2Var.b = q99Var;
                     int M = ol.M(4.0f);
-                    if (pf6.a0) {
+                    if (of6.a0) {
                         b = 0;
                     } else {
                         b = b4;
@@ -48,14 +48,14 @@ public final class kf2 implements Runnable {
                     int i2 = M + b;
                     int M2 = ol.M(4.0f);
                     int M3 = ol.M(4.0f);
-                    if (!pf6.a0) {
+                    if (!of6.a0) {
                         b4 = 0;
                     }
-                    r99Var.setPadding(i2, M2, M3 + b4, ol.M(b3));
-                    mf2Var.b.setDelegate(new ls9(mf2Var, (byte) 21));
+                    q99Var.setPadding(i2, M2, M3 + b4, ol.M(b3));
+                    mf2Var.b.setDelegate(new ks9(mf2Var, (byte) 21));
                     mf2Var.b.setClipChildren(false);
                     mf2Var.b.setClipToPadding(false);
-                    mf2Var.addView(mf2Var.b, tye.e(-2, b3 + 70, 5));
+                    mf2Var.addView(mf2Var.b, sye.e(-2, b3 + 70, 5));
                 }
                 mf2Var.c(false);
                 if (mf2Var.b.isEnabled()) {

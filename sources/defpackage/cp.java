@@ -29,15 +29,15 @@ public final class cp implements Runnable {
                 return;
             default:
                 npVar.F.showAtLocation(npVar.E, 55, 0, 0);
-                bpc bpcVar = npVar.H;
-                if (bpcVar != null) {
-                    bpcVar.b();
+                apc apcVar = npVar.H;
+                if (apcVar != null) {
+                    apcVar.b();
                 }
                 if (npVar.J && (viewGroup = npVar.K) != null) {
-                    WeakHashMap weakHashMap = knc.a;
+                    WeakHashMap weakHashMap = jnc.a;
                     if (viewGroup.isLaidOut()) {
                         npVar.E.setAlpha(0.0f);
-                        bpc a = knc.a(npVar.E);
+                        apc a = jnc.a(npVar.E);
                         a.a(1.0f);
                         npVar.H = a;
                         a.d(new dp(this, (byte) 0));

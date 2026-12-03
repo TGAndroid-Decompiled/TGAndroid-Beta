@@ -1,42 +1,19 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import java.io.Serializable;
+import java.util.Arrays;
 public abstract class ywe {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
+    public static final Object a(sn7 sn7Var, ep8 ep8Var, Serializable serializable) {
+        sn7Var.getClass();
+        ep8Var.getClass();
+        Object obj = sn7Var.a.get(ep8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        return str;
-    }
-
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return cq1.m(1, list);
-            }
-            v95.m();
-            return null;
+        if (obj == null) {
+            return serializable;
         }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
-    }
-
-    public static void c(List list, vo8 vo8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (vo8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        return obj;
     }
 }

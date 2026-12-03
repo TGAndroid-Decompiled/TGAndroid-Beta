@@ -17,14 +17,14 @@ public final class xo3 implements View.OnClickListener {
     public final Object h;
     public final Object n;
 
-    public xo3(a61 a61Var, boolean z, int i, o71 o71Var, Runnable runnable, Context context, stb stbVar) {
+    public xo3(a61 a61Var, boolean z, int i, o71 o71Var, Runnable runnable, Context context, rtb rtbVar) {
         this.d = a61Var;
         this.b = z;
         this.c = i;
         this.e = o71Var;
         this.f = runnable;
         this.h = context;
-        this.n = stbVar;
+        this.n = rtbVar;
     }
 
     @Override
@@ -43,7 +43,7 @@ public final class xo3 implements View.OnClickListener {
                 cp3 cp3Var = (cp3) obj5;
                 String str = (String) obj3;
                 String[] strArr = (String[]) obj2;
-                iz4 iz4Var = (iz4) obj;
+                hz4 hz4Var = (hz4) obj;
                 cp3Var.getClass();
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
@@ -64,21 +64,21 @@ public final class xo3 implements View.OnClickListener {
                     i++;
                     z2 = false;
                 }
-                iz4Var.h(arrayList, arrayList2);
+                hz4Var.h(arrayList, arrayList2);
                 return;
             default:
                 a61 a61Var = (a61) obj5;
                 o71 o71Var = (o71) obj4;
                 Runnable runnable = (Runnable) obj3;
                 Context context2 = (Context) obj2;
-                stb stbVar = (stb) obj;
+                rtb rtbVar = (rtb) obj;
                 a61Var.setLoading(true);
                 int i2 = this.c;
                 if (z3) {
                     TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
                     setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
                     setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new fa5(a61Var, o71Var, runnable, (byte) 13));
+                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new ea5(a61Var, o71Var, runnable, (byte) 13));
                     return;
                 }
                 TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
@@ -89,18 +89,18 @@ public final class xo3 implements View.OnClickListener {
                     setglobalprivacysettings.settings = globalPrivacySettings;
                 }
                 globalPrivacySettings.hide_read_marks = false;
-                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new fo0(context2, stbVar, a61Var, o71Var, runnable, (byte) 9));
+                ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new fo0(context2, rtbVar, a61Var, o71Var, runnable, (byte) 9));
                 return;
         }
     }
 
-    public xo3(cp3 cp3Var, lo3 lo3Var, String str, String[] strArr, int i, boolean z, iz4 iz4Var) {
+    public xo3(cp3 cp3Var, lo3 lo3Var, String str, String[] strArr, int i, boolean z, hz4 hz4Var) {
         this.d = cp3Var;
         this.e = lo3Var;
         this.f = str;
         this.h = strArr;
         this.c = i;
         this.b = z;
-        this.n = iz4Var;
+        this.n = hz4Var;
     }
 }

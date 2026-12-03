@@ -20,8 +20,8 @@ public final class ab2 extends d6 {
         if (i == -1) {
             jb2Var.finishFragment();
         } else if (i == 1) {
-            era eraVar = jb2Var.r;
-            if (eraVar == null || !eraVar.y.f) {
+            dra draVar = jb2Var.r;
+            if (draVar == null || !draVar.y.f) {
                 String K = ne2.K(jb2Var.Y, false);
                 if (jb2Var.W && !TextUtils.isEmpty(K)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), this.a);
@@ -30,7 +30,7 @@ public final class ab2 extends d6 {
                     } else {
                         i2 = 2131748443;
                     }
-                    String M0 = pf6.M0(i2, null);
+                    String M0 = of6.M0(i2, null);
                     pd pdVar = alertDialog$Builder.a;
                     pdVar.S = M0;
                     if (jb2Var.b0) {
@@ -38,9 +38,9 @@ public final class ab2 extends d6 {
                     } else {
                         i3 = 2131748444;
                     }
-                    pdVar.U = ol.T2(pf6.a0(null, null, i3, ny6.o(jb2Var.getMessagesController().N2, "/", K, new StringBuilder())));
-                    alertDialog$Builder.j(pf6.M0(2131751728, null), new re1(this, (byte) 22));
-                    alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                    pdVar.U = ol.T2(of6.a0(null, null, i3, my6.o(jb2Var.getMessagesController().N2, "/", K, new StringBuilder())));
+                    alertDialog$Builder.j(of6.M0(2131751728, null), new re1(this, (byte) 22));
+                    alertDialog$Builder.g(of6.M0(2131752562, null), null);
                     jb2Var.showDialog(pdVar);
                     return;
                 }

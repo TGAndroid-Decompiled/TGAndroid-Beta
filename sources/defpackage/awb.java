@@ -1,26 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class awb extends zja {
-    public final cwb Q2;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+public final class awb extends ai8 {
+    public final ks6 a;
+    public final bwb b;
 
-    public awb(cwb cwbVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = cwbVar;
+    public awb(bwb bwbVar, ks6 ks6Var) {
+        this.b = bwbVar;
+        this.a = ks6Var;
     }
 
     @Override
-    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
+        mwb mwbVar = this.b.a;
+        ks6 ks6Var = this.a;
+        if (ks6Var.h != null) {
+            File A = pe4.A(4);
+            File file = new File(A, Utilities.b.nextInt() + ".jpg");
+            Point c1 = ol.c1();
+            Bitmap H = br5.H(ks6Var.h, null, (float) c1.x, (float) c1.y, true);
+            try {
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+            } catch (FileNotFoundException e) {
+                e.printStackTrace();
+            }
+            File file2 = new File(ks6Var.h);
+            mwbVar.D1 = new o2d(file2, file2, "");
+            mwbVar.E1 = H;
+            mwbVar.d2 = 0;
+            mwbVar.z0.requestLayout();
+            mwbVar.g1(false);
+            mwbVar.y1 = null;
+            mwbVar.n1();
         }
-        int m = am6Var.m();
-        nwb nwbVar = this.Q2.a;
-        if (m == 1) {
-            nwbVar.n0.m(((TLRPC.Dialog) am6Var.n(0)).id, Integer.valueOf(i), 61);
-        } else {
-            nwbVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(am6Var.m()), null, null);
-        }
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

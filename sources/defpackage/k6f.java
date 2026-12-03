@@ -1,21 +1,16 @@
 package defpackage;
+public final class k6f implements wv7 {
+    public static final k6f a = new Object();
+    public static final kd4 b = new kd4("errorCode", z00.n(ttb.p(ptd.class, new krd(1))));
+    public static final kd4 c = new kd4("durationMs", z00.n(ttb.p(ptd.class, new krd(2))));
+    public static final kd4 d = new kd4("subjectSegmenterOptions", z00.n(ttb.p(ptd.class, new krd(3))));
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
-public abstract class k6f {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
-            ActivityInfo activityInfo = resolveInfo.activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
-                context.startActivity(putExtra);
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        tmf tmfVar = (tmf) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, tmfVar.a);
+        xv7Var.a(c, tmfVar.b);
+        xv7Var.a(d, tmfVar.c);
     }
 }

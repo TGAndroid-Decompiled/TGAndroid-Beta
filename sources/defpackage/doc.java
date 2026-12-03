@@ -1,11 +1,8 @@
 package defpackage;
+public interface doc {
+    void a(int i);
 
-import android.view.ViewGroup;
-public final class doc extends ViewGroup.LayoutParams {
-    public boolean a;
-    public int b;
-    public float c;
-    public boolean d;
-    public int e;
-    public int f;
+    void b(float f, int i, int i2);
+
+    void c(int i);
 }

@@ -1,13 +1,13 @@
 package defpackage;
-public final class q84 implements x37 {
+public final class q84 implements w37 {
     public final Object a;
-    public final lp6 b;
-    public xxb c;
+    public final kp6 b;
+    public wxb c;
 
-    public q84(Object obj, lp6 lp6Var) {
+    public q84(Object obj, kp6 kp6Var) {
         this.a = obj;
-        this.b = lp6Var;
-        this.c = lp6Var.o;
+        this.b = kp6Var;
+        this.c = kp6Var.o;
     }
 
     @Override
@@ -16,7 +16,7 @@ public final class q84 implements x37 {
     }
 
     @Override
-    public final xxb b() {
+    public final wxb b() {
         return this.c;
     }
 }

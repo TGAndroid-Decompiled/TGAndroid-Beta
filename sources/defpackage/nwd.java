@@ -1,15 +1,15 @@
 package defpackage;
-public final class nwd implements xv7 {
+public final class nwd implements wv7 {
     public static final nwd a = new Object();
 
     static {
-        utb.y(utb.o(tjd.class, new mid(1)));
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
+            xv7 xv7Var = (xv7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.content.Context;
 import android.text.TextUtils;
-public final class x8a extends n1a {
-    public ap9 f;
-    public final k9a h;
+import j$.util.Objects;
+public final class x8a {
+    public boolean a = true;
+    public boolean b;
+    public String c;
 
-    public x8a(k9a k9aVar, Context context, w73 w73Var) {
-        super(context, 13.0f, w73Var);
-        this.h = k9aVar;
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this != obj) {
+            if (obj != null && x8a.class == obj.getClass()) {
+                x8a x8aVar = (x8a) obj;
+                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(x8aVar.c)) || Objects.equals(this.c, x8aVar.c)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (this.a != x8aVar.a || this.b != x8aVar.b || !z) {
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void a(String str) {
-        ap9 ap9Var = this.f;
-        if (ap9Var != null) {
-            ol.r(ap9Var);
-        }
-        this.f = new ap9(this, str, (byte) 28);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ap9 ap9Var2 = this.f;
-        if (!isEmpty) {
-            ol.e3(ap9Var2, 300L);
-        } else {
-            ap9Var2.run();
-        }
-        if (this.f != null) {
-            k9a k9aVar = this.h;
-            if (!k9aVar.R) {
-                k9aVar.R = true;
-                k9aVar.x.E();
-                k9aVar.y.g1(0, -k9aVar.r.getPaddingTop());
-            }
-        }
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
     }
 }

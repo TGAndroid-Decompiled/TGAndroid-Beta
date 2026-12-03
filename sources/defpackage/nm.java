@@ -38,7 +38,7 @@ public class nm extends TextView {
         } else {
             f = 0.0f;
         }
-        if (pf6.a0) {
+        if (of6.a0) {
             paddingLeft = getPaddingRight();
         } else {
             paddingLeft = getPaddingLeft();

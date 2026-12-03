@@ -1,36 +1,26 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class hi5 implements Executor {
-    public final byte a;
-    public final Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hi5 extends c4 {
+    public static final Parcelable.Creator<hi5> CREATOR = new rrd((byte) 3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public hi5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new le9(looper, (byte) 4);
+    public hi5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((le9) obj).post(runnable);
-                return;
-            case 1:
-                ((ExecutorService) obj).execute(new zx9(runnable, (byte) 0));
-                return;
-            default:
-                ((le9) obj).post(runnable);
-                return;
-        }
-    }
-
-    public hi5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.c(parcel, 3, this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.s(parcel, r);
     }
 }

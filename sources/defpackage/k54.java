@@ -19,19 +19,19 @@ public final class k54 extends e {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 14));
-        this.simpleActionBar.setTitle(pf6.M0(2131743622, null));
+        this.simpleActionBar.setTitle(of6.M0(2131743622, null));
         FrameLayout frameLayout = new FrameLayout(context);
         g54 g54Var = new g54(this, new ba2(this, (byte) 27), new iw3(this, (byte) 7), null, (byte) 0);
         this.f = g54Var;
         g54Var.y1();
         this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, tye.e(-1, -1, 119));
+        frameLayout.addView(this.f, sye.e(-1, -1, 119));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.f;
     }
 

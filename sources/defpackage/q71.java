@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class q71 extends View implements ptb {
+public final class q71 extends View implements otb {
     public Paint a;
     public Paint b;
     public float c;
@@ -25,12 +25,12 @@ public final class q71 extends View implements ptb {
     public final void updateColors() {
         try {
             Paint paint = this.a;
-            int i = xtb.N6;
-            paint.setColor(xtb.w0(null, i, false));
-            this.b.setColor(xtb.p1(0.2f, xtb.w0(null, i, false)));
+            int i = wtb.N6;
+            paint.setColor(wtb.w0(null, i, false));
+            this.b.setColor(wtb.p1(0.2f, wtb.w0(null, i, false)));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

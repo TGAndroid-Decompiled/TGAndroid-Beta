@@ -30,7 +30,7 @@ public final class pa2 implements Runnable {
                 return;
             default:
                 ua2Var.e.setImageDrawable(ua2Var.r);
-                ua2Var.c0.o(2131232055, pf6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
+                ua2Var.c0.o(2131232055, of6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = ua2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -38,7 +38,7 @@ public final class pa2 implements Runnable {
                 }
                 ua2Var.P0 = true;
                 if (ua2Var.S0 == null) {
-                    ua2Var.S0 = new l79(2131623965, ol.M(50.0f), ol.M(50.0f), false, null);
+                    ua2Var.S0 = new k79(2131623965, ol.M(50.0f), ol.M(50.0f), false, null);
                 }
                 ua2Var.c0.e.setTranslationX(-ol.M(8.0f));
                 ua2Var.c0.e.setAnimation(ua2Var.S0);

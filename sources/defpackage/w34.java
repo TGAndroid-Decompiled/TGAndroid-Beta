@@ -10,7 +10,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class w34 extends lc9 {
+public final class w34 extends kc9 {
     public c24 F;
     public boolean G;
     public int H;
@@ -47,8 +47,8 @@ public final class w34 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 0) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f == 0) {
             return true;
         }
         return false;
@@ -81,7 +81,7 @@ public final class w34 extends lc9 {
                     hashMap.put(str3, messages_botresults);
                 }
                 if (!z3 && messages_botresults.cache_time != 0) {
-                    pj7.a0(r44Var.d1).w1(str3, messages_botresults);
+                    oj7.a0(r44Var.d1).w1(str3, messages_botresults);
                 }
                 this.r = messages_botresults.next_offset;
                 int i = 0;
@@ -162,7 +162,7 @@ public final class w34 extends lc9 {
         if (y34Var != null) {
             y34Var.a(z2);
         }
-        TLObject c2 = zg7.s1(i).c2(zg7.s1(i).p3);
+        TLObject c2 = yg7.s1(i).c2(yg7.s1(i).p3);
         boolean z4 = c2 instanceof TLRPC.User;
         boolean z5 = this.d;
         if (!z4) {
@@ -170,7 +170,7 @@ public final class w34 extends lc9 {
                 if (!this.G) {
                     this.G = true;
                     TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                    tL_contacts_resolveUsername.username = zg7.s1(i).p3;
+                    tL_contacts_resolveUsername.username = yg7.s1(i).p3;
                     ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new ff(this, (byte) 24));
                 }
                 if (!z5) {
@@ -185,7 +185,7 @@ public final class w34 extends lc9 {
             w14Var.d(true);
         }
         this.n = (TLRPC.User) c2;
-        final String q = jg4.q("gif_search_", str, "_", str2);
+        final String q = ig4.q("gif_search_", str, "_", str2);
         RequestDelegate requestDelegate = new RequestDelegate() {
             @Override
             public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
@@ -220,7 +220,7 @@ public final class w34 extends lc9 {
         } else {
             if (z3) {
                 this.h = -1;
-                pj7.a0(i).N(q, requestDelegate);
+                oj7.a0(i).N(q, requestDelegate);
                 return;
             }
             TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
@@ -228,7 +228,7 @@ public final class w34 extends lc9 {
                 str = "";
             }
             tL_messages_getInlineBotResults.query = str;
-            tL_messages_getInlineBotResults.bot = zg7.s1(i).q1(this.n);
+            tL_messages_getInlineBotResults.bot = yg7.s1(i).q1(this.n);
             tL_messages_getInlineBotResults.offset = str2;
             tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
             this.h = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, requestDelegate);
@@ -265,10 +265,10 @@ public final class w34 extends lc9 {
                 }
                 int currentPosition = r44Var.q0.getCurrentPosition();
                 if (currentPosition != r44Var.s0 && currentPosition != r44Var.t0) {
-                    H((String) zg7.s1(i).y3.get(currentPosition - r44Var.u0));
+                    H((String) yg7.s1(i).y3.get(currentPosition - r44Var.u0));
                     return;
                 }
-                sc9 adapter = u14Var.getAdapter();
+                rc9 adapter = u14Var.getAdapter();
                 w34 w34Var = r44Var.o0;
                 if (adapter != w34Var) {
                     u14Var.setAdapter(w34Var);
@@ -362,7 +362,7 @@ public final class w34 extends lc9 {
                     int i5 = 0;
                     for (int i6 = 0; i6 < size; i6++) {
                         TLRPC.Document document = (TLRPC.Document) r44Var.j1.get(i6);
-                        gsa A1 = r94.A1(x34Var.D1(document, document.attributes));
+                        fsa A1 = r94.A1(x34Var.D1(document, document.attributes));
                         int min = Math.min(i2, (int) Math.floor((((A1.a / A1.b) * M) / measuredWidth) * i2));
                         if (i3 < min) {
                             this.I += i4;
@@ -387,11 +387,11 @@ public final class w34 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
-        if (pd9Var.f != 0) {
+    public final void t(od9 od9Var, int i) {
+        if (od9Var.f != 0) {
             return;
         }
-        sy2 sy2Var = (sy2) pd9Var.a;
+        sy2 sy2Var = (sy2) od9Var.a;
         int i2 = this.K;
         if (i2 >= 0 && i >= i2) {
             sy2Var.e((TLRPC.BotInlineResult) this.y.get(i - i2), this.n, true, false, false, true);
@@ -403,27 +403,27 @@ public final class w34 extends lc9 {
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         if (i != 0) {
             r44 r44Var = this.M;
             if (i != 1) {
                 if (i != 2) {
-                    bd9 bd9Var = new bd9(-1, -2);
+                    ad9 ad9Var = new ad9(-1, -2);
                     view = this.e;
-                    view.setLayoutParams(bd9Var);
+                    view.setLayoutParams(ad9Var);
                 } else {
-                    o9b o9bVar = new o9b(this.c, false, false, r44Var.a2, r44Var.j2);
-                    o9bVar.a(0, pf6.M0(2131750791, null));
-                    bd9 bd9Var2 = new bd9(-1, -2);
-                    ((ViewGroup.MarginLayoutParams) bd9Var2).topMargin = ol.M(2.5f);
-                    ((ViewGroup.MarginLayoutParams) bd9Var2).bottomMargin = ol.M(5.5f);
-                    o9bVar.setLayoutParams(bd9Var2);
-                    view = o9bVar;
+                    n9b n9bVar = new n9b(this.c, false, false, r44Var.a2, r44Var.j2);
+                    n9bVar.a(0, of6.M0(2131750791, null));
+                    ad9 ad9Var2 = new ad9(-1, -2);
+                    ((ViewGroup.MarginLayoutParams) ad9Var2).topMargin = ol.M(2.5f);
+                    ((ViewGroup.MarginLayoutParams) ad9Var2).bottomMargin = ol.M(5.5f);
+                    n9bVar.setLayoutParams(ad9Var2);
+                    view = n9bVar;
                 }
             } else {
                 view = new View(r44Var.getContext());
-                view.setLayoutParams(new bd9(-1, r44Var.c1));
+                view.setLayoutParams(new ad9(-1, r44Var.c1));
             }
         } else {
             sy2 sy2Var = new sy2(this.c);
@@ -431,6 +431,6 @@ public final class w34 extends lc9 {
             sy2Var.setCanPreviewGif(true);
             view = sy2Var;
         }
-        return new pd9(view);
+        return new od9(view);
     }
 }

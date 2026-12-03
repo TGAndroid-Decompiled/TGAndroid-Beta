@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import java.io.File;
 import java.util.LinkedHashSet;
-public final class w83 extends ulb implements mu4 {
+public final class w83 extends tlb implements lu4 {
     public final byte a;
     public boolean b;
     public final Object c;
@@ -22,7 +22,7 @@ public final class w83 extends ulb implements mu4 {
         Object obj = this.c;
         switch (b) {
             case 0:
-                return new w83((dpa) obj, wy2Var, (byte) 0);
+                return new w83((cpa) obj, wy2Var, (byte) 0);
             default:
                 return new w83((ja3) obj, wy2Var, (byte) 1);
         }
@@ -31,13 +31,13 @@ public final class w83 extends ulb implements mu4 {
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         wy2 wy2Var = (wy2) obj;
         switch (b) {
             case 0:
-                return ((w83) create(wy2Var)).invokeSuspend(gfcVar);
+                return ((w83) create(wy2Var)).invokeSuspend(ffcVar);
             default:
-                return ((w83) create(wy2Var)).invokeSuspend(gfcVar);
+                return ((w83) create(wy2Var)).invokeSuspend(ffcVar);
         }
     }
 
@@ -49,20 +49,20 @@ public final class w83 extends ulb implements mu4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                gfc gfcVar = gfc.a;
+                ffc ffcVar = ffc.a;
                 if (z) {
                     if (z) {
-                        k4f.b(obj);
-                        return gfcVar;
+                        j4f.b(obj);
+                        return ffcVar;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
-                dpa dpaVar = (dpa) obj2;
+                j4f.b(obj);
+                cpa cpaVar = (cpa) obj2;
                 this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) dpaVar.e.getValue()).edit();
-                LinkedHashSet<String> linkedHashSet = dpaVar.f;
+                SharedPreferences.Editor edit = ((SharedPreferences) cpaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = cpaVar.f;
                 if (linkedHashSet == null) {
                     edit.clear();
                 } else {
@@ -71,11 +71,11 @@ public final class w83 extends ulb implements mu4 {
                     }
                 }
                 if (edit.commit()) {
-                    if (((SharedPreferences) dpaVar.e.getValue()).getAll().isEmpty()) {
-                        Context context = dpaVar.c;
-                        String str2 = dpaVar.d;
+                    if (((SharedPreferences) cpaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = cpaVar.c;
+                        String str2 = cpaVar.d;
                         if (Build.VERSION.SDK_INT >= 24) {
-                            bpa.a(context, str2);
+                            apa.a(context, str2);
                         } else {
                             File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
                             File file2 = new File(file.getPath() + ".bak");
@@ -86,10 +86,10 @@ public final class w83 extends ulb implements mu4 {
                     if (linkedHashSet != null) {
                         linkedHashSet.clear();
                     }
-                    if (gfcVar == sz2Var) {
+                    if (ffcVar == sz2Var) {
                         return sz2Var;
                     }
-                    return gfcVar;
+                    return ffcVar;
                 }
                 xt3.e("Unable to delete migrated keys from SharedPreferences.");
                 return null;
@@ -97,13 +97,13 @@ public final class w83 extends ulb implements mu4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
+                j4f.b(obj);
                 this.b = true;
                 Object invoke = ((ja3) obj2).invoke(this);
                 if (invoke == sz2Var) {

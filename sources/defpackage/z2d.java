@@ -1,28 +1,14 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnFailureListener;
-public final class z2d implements OnFailureListener {
-    public final byte a;
-    public final a61 b;
-
-    public z2d(a61 a61Var, byte b) {
-        this.a = b;
-        this.b = a61Var;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class z2d extends FrameLayout implements otb {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.a7));
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        a61 a61Var = this.b;
-        switch (b) {
-            case 0:
-                ve4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                a61Var.setLoading(false);
-                return;
-            default:
-                ve4.d("wear-auth: /token send failed: " + exc.getMessage());
-                a61Var.setLoading(false);
-                return;
-        }
+    public final void updateColors() {
     }
 }

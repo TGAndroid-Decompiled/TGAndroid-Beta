@@ -27,7 +27,7 @@ public final class zk extends CharacterStyle {
                 textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 return;
             default:
-                textPaint.setColor(xtb.p1(textPaint.getAlpha() / 255.0f, this.b));
+                textPaint.setColor(wtb.p1(textPaint.getAlpha() / 255.0f, this.b));
                 return;
         }
     }

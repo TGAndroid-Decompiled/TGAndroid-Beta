@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class zo0 implements qic {
+public final class zo0 implements pic {
     public final byte a;
     public final ip0 b;
 

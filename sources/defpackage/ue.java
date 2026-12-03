@@ -20,13 +20,13 @@ public final class ue implements Runnable {
         int i = this.b;
         switch (b) {
             case 0:
-                zg7.s1(i).X3(updates, false);
+                yg7.s1(i).X3(updates, false);
                 return;
             case 1:
                 ConnectionsManager.lambda$onUnparsedMessageReceived$12(i, updates);
                 return;
             default:
-                zg7.s1(i).X3(updates, false);
+                yg7.s1(i).X3(updates, false);
                 return;
         }
     }

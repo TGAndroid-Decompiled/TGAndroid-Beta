@@ -1,22 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class mq7 extends oc4 {
-    public final int F;
-    public final yn0 G;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class mq7 extends View implements zx5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final wq7 d;
 
-    public mq7(yn0 yn0Var, Context context, tq7 tq7Var, stb stbVar, ni7 ni7Var, int i) {
-        super(context, tq7Var, stbVar, ni7Var);
-        this.G = yn0Var;
-        this.F = i;
+    public mq7(wq7 wq7Var, Context context) {
+        super(context);
+        this.d = wq7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((xq7) this.G.c).F0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(wtb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, z00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{lo2.o(themedColor, (alpha * 232) / 285), lo2.o(themedColor, (alpha * 176) / 285), lo2.o(themedColor, (alpha * 96) / 285), lo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        return false;
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

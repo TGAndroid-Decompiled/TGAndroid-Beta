@@ -18,8 +18,8 @@ public final class bt3 {
         if (!this.e && !this.f) {
             this.f = true;
             xs3 xs3Var = new xs3(this, (byte) 0);
-            pj7 a0 = pj7.a0(i);
-            a0.a.c(new de7((Object) a0, true, (Object) xs3Var, (byte) 17));
+            oj7 a0 = oj7.a0(i);
+            a0.a.c(new ce7((Object) a0, true, (Object) xs3Var, (byte) 17));
         }
     }
 
@@ -28,7 +28,7 @@ public final class bt3 {
         StringBuilder sb;
         long j;
         int i = this.a;
-        pj7 a0 = pj7.a0(i);
+        oj7 a0 = oj7.a0(i);
         StringBuilder sb2 = new StringBuilder("StoryDraft append ");
         sb2.append(at3Var.a);
         sb2.append(" (edit=");
@@ -56,14 +56,14 @@ public final class bt3 {
         sb2.append(", now=");
         sb2.append(System.currentTimeMillis());
         sb2.append(")");
-        ve4.b(sb2.toString());
+        ue4.b(sb2.toString());
         a0.a.c(new zs3(a0, at3Var, (byte) 1));
-        es7.f(i).k(es7.B5, new Object[0]);
+        ds7.f(i).k(ds7.B5, new Object[0]);
     }
 
-    public final void b(wdb wdbVar) {
+    public final void b(vdb vdbVar) {
         ArrayList arrayList = new ArrayList(1);
-        arrayList.add(wdbVar);
+        arrayList.add(vdbVar);
         c(arrayList);
     }
 
@@ -74,27 +74,27 @@ public final class bt3 {
         if (arrayList != null) {
             ArrayList arrayList2 = new ArrayList();
             for (int i = 0; i < arrayList.size(); i++) {
-                wdb wdbVar = (wdb) arrayList.get(i);
-                if (wdbVar != null) {
+                vdb vdbVar = (vdb) arrayList.get(i);
+                if (vdbVar != null) {
                     StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(wdbVar.b);
+                    sb2.append(vdbVar.b);
                     sb2.append(" (edit=");
-                    sb2.append(wdbVar.g);
-                    if (wdbVar.g) {
+                    sb2.append(vdbVar.g);
+                    if (vdbVar.g) {
                         StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(wdbVar.f);
+                        sb3.append(vdbVar.f);
                         sb3.append(", ");
-                        if (wdbVar.H != 0) {
+                        if (vdbVar.H != 0) {
                             sb = new StringBuilder("documentId=");
-                            j = wdbVar.H;
+                            j = vdbVar.H;
                         } else {
                             sb = new StringBuilder("photoId=");
-                            j = wdbVar.I;
+                            j = vdbVar.I;
                         }
                         sb.append(j);
                         sb3.append(sb.toString());
                         sb3.append(", expireDate=");
-                        sb3.append(wdbVar.J);
+                        sb3.append(vdbVar.J);
                         str = sb3.toString();
                     } else {
                         str = "";
@@ -103,9 +103,9 @@ public final class bt3 {
                     sb2.append(", now=");
                     sb2.append(System.currentTimeMillis());
                     sb2.append(")");
-                    ve4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(wdbVar.b));
-                    wdbVar.i(true);
+                    ue4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(vdbVar.b));
+                    vdbVar.i(true);
                 }
             }
             if (arrayList2.isEmpty()) {
@@ -113,61 +113,61 @@ public final class bt3 {
             }
             this.b.removeAll(arrayList);
             int i2 = this.a;
-            pj7 a0 = pj7.a0(i2);
+            oj7 a0 = oj7.a0(i2);
             a0.a.c(new o51(a0, arrayList2, (byte) 1));
-            es7.f(i2).k(es7.B5, new Object[0]);
+            ds7.f(i2).k(ds7.B5, new Object[0]);
         }
     }
 
-    public final void d(wdb wdbVar) {
-        if (wdbVar == null) {
+    public final void d(vdb vdbVar) {
+        if (vdbVar == null) {
             return;
         }
-        e(wdbVar);
+        e(vdbVar);
         ArrayList arrayList = this.b;
-        arrayList.remove(wdbVar);
-        if (!wdbVar.w) {
-            arrayList.add(0, wdbVar);
+        arrayList.remove(vdbVar);
+        if (!vdbVar.w) {
+            arrayList.add(0, vdbVar);
         }
-        at3 at3Var = new at3(wdbVar);
+        at3 at3Var = new at3(vdbVar);
         int i = this.a;
-        pj7 a0 = pj7.a0(i);
+        oj7 a0 = oj7.a0(i);
         a0.a.c(new zs3(a0, at3Var, (byte) 0));
-        es7.f(i).k(es7.B5, new Object[0]);
+        ds7.f(i).k(ds7.B5, new Object[0]);
     }
 
-    public final void e(wdb wdbVar) {
+    public final void e(vdb vdbVar) {
         String str;
-        if (wdbVar == null) {
+        if (vdbVar == null) {
             return;
         }
-        if (wdbVar.b == 0) {
-            wdbVar.b = Utilities.b.nextLong();
+        if (vdbVar.b == 0) {
+            vdbVar.b = Utilities.b.nextLong();
         }
-        wdbVar.d = System.currentTimeMillis();
-        wdbVar.c = true;
-        boolean z = wdbVar.M;
-        File file = wdbVar.L;
+        vdbVar.d = System.currentTimeMillis();
+        vdbVar.c = true;
+        boolean z = vdbVar.M;
+        File file = vdbVar.L;
         if (z) {
-            wdbVar.L = f(file);
+            vdbVar.L = f(file);
         } else if (file != null) {
-            if (wdbVar.K) {
+            if (vdbVar.K) {
                 str = "mp4";
             } else {
                 str = "jpg";
             }
-            File w = wdb.w(this.a, str);
+            File w = vdb.w(this.a, str);
             try {
-                ol.E(wdbVar.L, w);
-                wdbVar.L = f(w);
-                wdbVar.M = true;
+                ol.E(vdbVar.L, w);
+                vdbVar.L = f(w);
+                vdbVar.M = true;
             } catch (IOException e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
-        wdbVar.Z0 = f(wdbVar.Z0);
-        wdbVar.P0 = f(wdbVar.P0);
-        wdbVar.O0 = f(wdbVar.O0);
+        vdbVar.Z0 = f(vdbVar.Z0);
+        vdbVar.P0 = f(vdbVar.P0);
+        vdbVar.O0 = f(vdbVar.O0);
     }
 
     public final File f(File file) {
@@ -175,7 +175,7 @@ public final class bt3 {
             return null;
         }
         if (this.g == null) {
-            File file2 = new File(qe4.A(4), "drafts");
+            File file2 = new File(pe4.A(4), "drafts");
             this.g = file2;
             if (!file2.exists()) {
                 this.g.mkdir();

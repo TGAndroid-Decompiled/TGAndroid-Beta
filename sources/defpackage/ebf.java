@@ -1,208 +1,46 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class ebf {
-    public static int a(int i, byte[] bArr, int i2, int i3, emd emdVar) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        int i5 = (i & (-8)) | 4;
-                        int i6 = 0;
-                        while (i2 < i3) {
-                            i2 = d(bArr, i2, emdVar);
-                            i6 = emdVar.a;
-                            if (i6 == i5) {
-                                break;
-                            }
-                            i2 = a(i6, bArr, i2, i3, emdVar);
-                        }
-                        if (i2 <= i3 && i6 == i5) {
-                            return i2;
-                        }
-                        throw fwd.b();
-                    }
-                    return d(bArr, i2, emdVar) + emdVar.a;
-                }
-                return i2 + 8;
-            }
-            return e(bArr, i2, emdVar);
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class ebf extends c4 {
+    public static final Parcelable.Creator<ebf> CREATOR = new kbf((byte) 6);
+    public final int a;
+    public final Bundle b;
+
+    public ebf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, m9e m9eVar, emd emdVar) {
-        Object i4;
-        if ((i >>> 3) != 0) {
-            int i5 = i & 7;
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 != 2) {
-                        if (i5 != 3) {
-                            if (i5 == 5) {
-                                m9eVar.a(i, Integer.valueOf(f(i2, bArr)));
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        m9e b = m9e.b();
-                        int i6 = (i & (-8)) | 4;
-                        int i7 = 0;
-                        while (true) {
-                            if (i2 >= i3) {
-                                break;
-                            }
-                            int d = d(bArr, i2, emdVar);
-                            int i8 = emdVar.a;
-                            if (i8 != i6) {
-                                i2 = b(i8, bArr, d, i3, b, emdVar);
-                                i7 = i8;
-                            } else {
-                                i7 = i8;
-                                i2 = d;
-                                break;
-                            }
-                        }
-                        if (i2 <= i3 && i7 == i6) {
-                            m9eVar.a(i, b);
-                            return i2;
-                        }
-                        throw fwd.b();
-                    }
-                    int d2 = d(bArr, i2, emdVar);
-                    int i9 = emdVar.a;
-                    if (i9 == 0) {
-                        i4 = pod.c;
-                    } else {
-                        i4 = pod.i(d2, i9, bArr);
-                    }
-                    m9eVar.a(i, i4);
-                    return d2 + i9;
-                }
-                m9eVar.a(i, Long.valueOf(h(i2, bArr)));
-                return i2 + 8;
-            }
-            int e = e(bArr, i2, emdVar);
-            m9eVar.a(i, Long.valueOf(emdVar.b));
-            return e;
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ebf.equals(java.lang.Object):boolean");
     }
 
-    public static int c(int i, byte[] bArr, int i2, emd emdVar) {
-        int i3;
-        int i4 = i & 127;
-        int i5 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            i3 = b << 7;
-        } else {
-            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
-            int i7 = i2 + 2;
-            byte b2 = bArr[i5];
-            if (b2 >= 0) {
-                emdVar.a = i6 | (b2 << 14);
-                return i7;
-            }
-            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
-            i5 = i2 + 3;
-            byte b3 = bArr[i7];
-            if (b3 >= 0) {
-                i3 = b3 << 21;
-            } else {
-                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
-                int i9 = i2 + 4;
-                byte b4 = bArr[i5];
-                if (b4 >= 0) {
-                    emdVar.a = i8 | (b4 << 28);
-                    return i9;
-                }
-                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
-                while (true) {
-                    int i11 = i9 + 1;
-                    if (bArr[i9] >= 0) {
-                        emdVar.a = i10;
-                        return i11;
-                    }
-                    i9 = i11;
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
                 }
             }
         }
-        emdVar.a = i4 | i3;
-        return i5;
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
     }
 
-    public static int d(byte[] bArr, int i, emd emdVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            emdVar.a = b;
-            return i2;
-        }
-        return c(b, bArr, i2, emdVar);
-    }
-
-    public static int e(byte[] bArr, int i, emd emdVar) {
-        byte b;
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            emdVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        emdVar.b = j2;
-        return i3;
-    }
-
-    public static int f(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int g(byte[] bArr, int i, emd emdVar) {
-        int d = d(bArr, i, emdVar);
-        int i2 = emdVar.a;
-        if (i2 == 0) {
-            emdVar.c = "";
-            return d;
-        }
-        int i3 = d + i2;
-        if (ube.a.b(bArr, d, i3)) {
-            emdVar.c = new String(bArr, d, i2, oud.a);
-            return i3;
-        }
-        throw new IOException("Protocol message had invalid UTF-8.");
-    }
-
-    public static long h(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int i(byte[] bArr, int i, emd emdVar) {
-        int d = d(bArr, i, emdVar);
-        int i2 = emdVar.a;
-        if (i2 == 0) {
-            emdVar.c = pod.c;
-            return d;
-        }
-        emdVar.c = pod.i(d, i2, bArr);
-        return d + i2;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.b(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

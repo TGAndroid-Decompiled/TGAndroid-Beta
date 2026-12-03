@@ -6,7 +6,7 @@ public final class pn0 implements Runnable {
     public final byte a = 0;
     public final TLRPC.Chat b;
 
-    public pn0(q0b q0bVar, TLRPC.Chat chat) {
+    public pn0(p0b p0bVar, TLRPC.Chat chat) {
         this.b = chat;
     }
 
@@ -24,7 +24,7 @@ public final class pn0 implements Runnable {
                 }
                 return;
             default:
-                q0b.b2(p7b.e0(chat, true));
+                p0b.b2(o7b.e0(chat, true));
                 return;
         }
     }

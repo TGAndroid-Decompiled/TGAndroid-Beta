@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class by3 extends ooc {
+public final class by3 extends noc {
     public final boolean a;
     public final Context b;
     public final cz3 c;

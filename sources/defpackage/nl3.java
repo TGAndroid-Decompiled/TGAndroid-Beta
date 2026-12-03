@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class nl3 extends pm0 implements dcb {
+public final class nl3 extends pm0 implements ccb {
     public static final int C3 = 0;
     public int A3;
     public final rl3 B3;
@@ -36,7 +36,7 @@ public final class nl3 extends pm0 implements dcb {
     public float w3;
     public float x3;
     public boolean y3;
-    public ihc z3;
+    public hhc z3;
 
     public nl3(rl3 rl3Var, Context context, ql3 ql3Var) {
         super(context, null);
@@ -65,20 +65,20 @@ public final class nl3 extends pm0 implements dcb {
 
     @Override
     public final boolean J0(View view) {
-        if ((view instanceof gj5) && !view.isClickable()) {
+        if ((view instanceof fj5) && !view.isClickable()) {
             return false;
         }
         return true;
     }
 
     public final void J1(boolean z, mh3 mh3Var) {
-        mka.l1 = !mka.l1;
-        SharedPreferences.Editor edit = zg7.e1().edit();
-        edit.putBoolean("archiveHidden", mka.l1);
+        lka.l1 = !lka.l1;
+        SharedPreferences.Editor edit = yg7.e1().edit();
+        edit.putBoolean("archiveHidden", lka.l1);
         edit.apply();
         rl3 rl3Var = this.B3;
         UndoView w3 = rl3Var.w3();
-        if (mka.l1) {
+        if (lka.l1) {
             if (mh3Var != null) {
                 rl3Var.g2 = true;
                 rl3Var.d1 = true;
@@ -108,7 +108,7 @@ public final class nl3 extends pm0 implements dcb {
     public final void K1() {
         byte b;
         boolean z = false;
-        if (mka.l1) {
+        if (lka.l1) {
             b = 2;
         } else {
             b = 0;
@@ -219,7 +219,7 @@ public final class nl3 extends pm0 implements dcb {
         float f2 = 0.0f;
         rl3 rl3Var = this.B3;
         if (K0 != -1 && ql3Var.e.E == 0 && ql3Var.c.y < 0 && ql3Var.a.getScrollState() != 1) {
-            pd9 L = ql3Var.a.L(K0);
+            od9 L = ql3Var.a.L(K0);
             if (L == null) {
                 L = ql3Var.a.M(K0, false);
             }
@@ -285,11 +285,11 @@ public final class nl3 extends pm0 implements dcb {
             setTopGlowOffset(M2);
             setPadding(0, M2, 0, F2);
             boolean z = rl3Var.L;
-            ln4 ln4Var = ql3Var.x;
+            kn4 kn4Var = ql3Var.x;
             if (z) {
-                ln4Var.setPaddingTop(M2 - ol.M(81.0f));
+                kn4Var.setPaddingTop(M2 - ol.M(81.0f));
             } else {
-                ln4Var.setPaddingTop(M2);
+                kn4Var.setPaddingTop(M2);
             }
             for (int i8 = 0; i8 < getChildCount(); i8++) {
                 if (getChildAt(i8) instanceof bm3) {
@@ -301,7 +301,7 @@ public final class nl3 extends pm0 implements dcb {
         if (this.l3 && rl3Var.getMessagesController().R1) {
             if (ql3Var.s == 0 && rl3Var.y3()) {
                 this.m3 = true;
-                ((v86) getLayoutManager()).g1(1, (int) rl3Var.O);
+                ((u86) getLayoutManager()).g1(1, (int) rl3Var.O);
                 this.m3 = false;
             }
             this.l3 = false;
@@ -314,7 +314,7 @@ public final class nl3 extends pm0 implements dcb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        pd9 pd9Var;
+        od9 od9Var;
         int i;
         int i2;
         int i3;
@@ -333,13 +333,13 @@ public final class nl3 extends pm0 implements dcb {
                 }
                 ql3 ql3Var = this.n3;
                 if (action == 1 || action == 3) {
-                    iy5 iy5Var = ql3Var.e;
-                    if (iy5Var.E != 0) {
+                    hy5 hy5Var = ql3Var.e;
+                    if (hy5Var.E != 0) {
                         pl3 pl3Var = ql3Var.f;
                         if (pl3Var.f) {
                             pl3Var.g = true;
-                            if (iy5Var.i(null, 4) != 0 && (pd9Var = ql3Var.f.e) != null) {
-                                View view = pd9Var.a;
+                            if (hy5Var.i(null, 4) != 0 && (od9Var = ql3Var.f.e) != null) {
+                                View view = od9Var.a;
                                 if (view instanceof mh3) {
                                     mh3 mh3Var = (mh3) view;
                                     long dialogId = mh3Var.getDialogId();
@@ -350,13 +350,13 @@ public final class nl3 extends pm0 implements dcb {
                                         if (dialog != null) {
                                             if (!ne2.Y(rl3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 i = ((e) rl3Var).currentAccount;
-                                                if (mka.m(i) != 1) {
+                                                if (lka.m(i) != 1) {
                                                     i2 = ((e) rl3Var).currentAccount;
-                                                    if (mka.m(i2) != 3) {
+                                                    if (lka.m(i2) != 3) {
                                                         i3 = ((e) rl3Var).currentAccount;
-                                                        if (mka.m(i3) != 0) {
+                                                        if (lka.m(i3) != 0) {
                                                             i4 = ((e) rl3Var).currentAccount;
-                                                            if (mka.m(i4) == 4) {
+                                                            if (lka.m(i4) == 4) {
                                                                 ArrayList arrayList = new ArrayList();
                                                                 arrayList.add(Long.valueOf(dialogId));
                                                                 rl3Var.K4(arrayList, 102, true, false, null);
@@ -368,7 +368,7 @@ public final class nl3 extends pm0 implements dcb {
                                                             rl3Var.K4(arrayList2, 100, true, false, null);
                                                         }
                                                     } else if (!rl3Var.getMessagesController().p2(dialogId, 0L, null)) {
-                                                        fu7.n(ygc.t0).T(dialogId, 3, 0L);
+                                                        eu7.n(xgc.t0).T(dialogId, 3, 0L);
                                                         if (b41.a(rl3Var)) {
                                                             b41.z(rl3Var, 3, 0, null).j();
                                                         }
@@ -376,7 +376,7 @@ public final class nl3 extends pm0 implements dcb {
                                                         ArrayList arrayList3 = new ArrayList();
                                                         arrayList3.add(Long.valueOf(dialogId));
                                                         i5 = ((e) rl3Var).currentAccount;
-                                                        rl3Var.R2 = !zg7.s1(i5).p2(dialogId, 0L, null);
+                                                        rl3Var.R2 = !yg7.s1(i5).p2(dialogId, 0L, null);
                                                         if (rl3Var.R2 > 0) {
                                                             i6 = 0;
                                                         } else {
@@ -409,11 +409,11 @@ public final class nl3 extends pm0 implements dcb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (ql3Var.s == 0 && ((action == 1 || action == 3) && ql3Var.w == 2 && rl3Var.y3() && ((v86) getLayoutManager()).K0() == 0)) {
+                if (ql3Var.s == 0 && ((action == 1 || action == 3) && ql3Var.w == 2 && rl3Var.y3() && ((u86) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
                     mh3 n3 = rl3.n3(ql3Var);
                     if (n3 != null) {
-                        if (mka.k1) {
+                        if (lka.k1) {
                             f = 76.0f;
                         } else {
                             f = 70.0f;
@@ -441,7 +441,7 @@ public final class nl3 extends pm0 implements dcb {
                                 n3.j0();
                                 ql3Var.w = (byte) 1;
                                 if (ol.B1()) {
-                                    ol.h2(pf6.M0(2131754919, null));
+                                    ol.h2(of6.M0(2131754919, null));
                                 }
                             }
                             i8 = 2;
@@ -457,7 +457,7 @@ public final class nl3 extends pm0 implements dcb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new gt1(this, (byte) 20));
-                            ofFloat.setDuration(Math.max(100L, dn9.x(getViewOffset(), ol.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, cn9.x(getViewOffset(), ol.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(j63.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new ei2(this, (byte) 12));
@@ -488,8 +488,8 @@ public final class nl3 extends pm0 implements dcb {
     }
 
     @Override
-    public void setAdapter(sc9 sc9Var) {
-        super.setAdapter(sc9Var);
+    public void setAdapter(rc9 rc9Var) {
+        super.setAdapter(rc9Var);
         this.l3 = true;
     }
 

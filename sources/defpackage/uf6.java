@@ -1,43 +1,31 @@
 package defpackage;
 
-import android.os.LocaleList;
-import java.util.Locale;
-public final class uf6 implements tf6 {
-    public final LocaleList a;
+import android.util.SparseArray;
+import j$.util.Comparator$CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+public final class uf6 {
+    public SparseArray a;
 
-    public uf6(Object obj) {
-        this.a = (LocaleList) obj;
-    }
-
-    @Override
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((tf6) obj).b());
-    }
-
-    @Override
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final void a(HashMap hashMap) {
+        if (this.a == null) {
+            this.a = new SparseArray(hashMap.size());
+            ArrayList arrayList = new ArrayList(hashMap.entrySet());
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new um((byte) 6)));
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                Map.Entry entry = (Map.Entry) obj;
+                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
+            }
+            return;
+        }
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+        }
     }
 }

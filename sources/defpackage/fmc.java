@@ -1,12 +1,9 @@
 package defpackage;
-public interface fmc {
-    public static final kqf C = new kqf((byte) 28);
+public final class fmc extends Exception {
+    public final cr4 a;
 
-    void a(imc imcVar);
-
-    void onFirstFrameRendered();
-
-    void p();
-
-    void y();
+    public fmc(Exception exc, cr4 cr4Var) {
+        super(exc);
+        this.a = cr4Var;
+    }
 }

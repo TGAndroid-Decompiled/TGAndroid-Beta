@@ -1,54 +1,126 @@
 package defpackage;
+
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
 public abstract class rbf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final bgc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
+
+    static {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rbf.<clinit>():void");
+    }
+
+    public static byte a(long j, byte[] bArr) {
+        return c.j(f + j, bArr);
+    }
+
+    public static int b(long j, Object obj) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static void c(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void d(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static void e(byte[] bArr, long j, byte b2) {
+        c.l(f + j, bArr, b2);
+    }
+
+    public static int f(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                of6.i(dn9.k(i2, "negative size: "));
-                return;
+        return -1;
+    }
+
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static void h(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int b3 = b(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        c(j2, obj, (b3 & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static void i(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static void j(Object obj, long j, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        c(j2, obj, (b(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static boolean k(Class cls) {
+        if (!qpe.a()) {
+            return false;
+        }
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static Object l(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static Field m() {
+        Field field;
+        Field field2;
+        if (qpe.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
             }
-            a = ubf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = ubf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        xt3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = ubf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
+            if (field2 != null) {
+                return field2;
             }
-        } else {
-            d = d(i, i3, "start index");
         }
-        throw new IndexOutOfBoundsException(d);
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return ubf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return ubf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        of6.i(dn9.k(i2, "negative size: "));
-        return null;
+    public static byte n(long j, Object obj) {
+        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
+    }
+
+    public static byte o(long j, Object obj) {
+        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
     }
 }

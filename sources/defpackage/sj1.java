@@ -24,7 +24,7 @@ public final class sj1 implements RequestDelegate {
                     return;
                 } else if (tLObject instanceof TLRPC.Updates) {
                     ol.d3(new oj1(jk1Var, (byte) 3));
-                    zg7.s1(jk1Var.o0).X3((TLRPC.Updates) tLObject, false);
+                    yg7.s1(jk1Var.o0).X3((TLRPC.Updates) tLObject, false);
                     return;
                 } else {
                     return;
@@ -40,15 +40,15 @@ public final class sj1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    jk1Var2.l1 = p7b.g0(tL_payments_starsRevenueStats.top_hours_graph, pf6.M0(2131748145, null), 0, false);
+                                    jk1Var2.l1 = o7b.g0(tL_payments_starsRevenueStats.top_hours_graph, of6.M0(2131748145, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    jk1Var2.m1 = p7b.g0(statsGraph, pf6.M0(2131748144, null), 2, false);
-                                    b7b b7bVar = jk1Var2.l1;
-                                    if (b7bVar != null) {
-                                        b7bVar.n = true;
+                                    jk1Var2.m1 = o7b.g0(statsGraph, of6.M0(2131748144, null), 2, false);
+                                    a7b a7bVar = jk1Var2.l1;
+                                    if (a7bVar != null) {
+                                        a7bVar.n = true;
                                     }
                                     jk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
                                     jk1Var2.M(true, tL_payments_starsRevenueStats.status);
@@ -78,15 +78,15 @@ public final class sj1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    jk1Var2.l1 = p7b.g0(tL_payments_starsRevenueStats.top_hours_graph, pf6.M0(2131748145, null), 0, false);
+                                    jk1Var2.l1 = o7b.g0(tL_payments_starsRevenueStats.top_hours_graph, of6.M0(2131748145, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    jk1Var2.m1 = p7b.g0(statsGraph, pf6.M0(2131748144, null), 2, false);
-                                    b7b b7bVar = jk1Var2.l1;
-                                    if (b7bVar != null) {
-                                        b7bVar.n = true;
+                                    jk1Var2.m1 = o7b.g0(statsGraph, of6.M0(2131748144, null), 2, false);
+                                    a7b a7bVar = jk1Var2.l1;
+                                    if (a7bVar != null) {
+                                        a7bVar.n = true;
                                     }
                                     jk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
                                     jk1Var2.M(true, tL_payments_starsRevenueStats.status);

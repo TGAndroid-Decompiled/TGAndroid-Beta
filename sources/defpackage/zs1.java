@@ -4,11 +4,11 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class zs1 extends a2a {
+public final class zs1 extends z1a {
     public final bw1 J;
 
-    public zs1(bw1 bw1Var, Context context, bw1 bw1Var2, int i, long j, stb stbVar) {
-        super(context, bw1Var2, i, j, stbVar);
+    public zs1(bw1 bw1Var, Context context, bw1 bw1Var2, int i, long j, rtb rtbVar) {
+        super(context, bw1Var2, i, j, rtbVar);
         this.J = bw1Var;
     }
 
@@ -28,20 +28,20 @@ public final class zs1 extends a2a {
     }
 
     @Override
-    public final boolean f(fa9 fa9Var) {
+    public final boolean f(ea9 ea9Var) {
         boolean z;
         int i;
         boolean z2;
         bw1 bw1Var = this.J;
-        bw1Var.F3 = fa9Var;
-        if (fa9Var != null) {
+        bw1Var.F3 = ea9Var;
+        if (ea9Var != null) {
             z = true;
         } else {
             z = false;
         }
         bw1Var.G3 = z;
-        if (fa9Var == null) {
-            hw6 mediaDataController = bw1Var.getMediaDataController();
+        if (ea9Var == null) {
+            gw6 mediaDataController = bw1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
@@ -51,7 +51,7 @@ public final class zs1 extends a2a {
         bw1Var.qd();
         bw1Var.dd();
         bw1Var.I3 = bw1Var.k0.getSearchField().getText().toString();
-        hw6 mediaDataController2 = bw1Var.getMediaDataController();
+        gw6 mediaDataController2 = bw1Var.getMediaDataController();
         String str = bw1Var.I3;
         long j = bw1Var.l6;
         long j2 = bw1Var.d7;

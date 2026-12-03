@@ -1,17 +1,17 @@
 package defpackage;
-public enum f0c extends q2c {
+public enum f0c extends p2c {
     public f0c() {
-        super("RawtextLessthanSign", 13);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        if (jl1Var.m('/')) {
-            a0cVar.e();
-            a0cVar.a(q2c.E);
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            zzbVar.d(false);
+            zzbVar.c = p2c.F;
             return;
         }
-        a0cVar.f('<');
-        a0cVar.c = q2c.e;
+        zzbVar.h("</");
+        zzbVar.c = p2c.e;
     }
 }

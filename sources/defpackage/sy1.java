@@ -14,7 +14,7 @@ public final class sy1 extends xp0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new w59((byte) 3);
+        this.b = new v59((byte) 3);
         ru ruVar = new ru((byte) 1, context, this);
         this.c = ruVar;
         ruVar.setOverScrollMode(2);
@@ -22,7 +22,7 @@ public final class sy1 extends xp0 {
         ruVar.setClipToOutline(true);
         ruVar.j(new y(this, (byte) 7));
         addView(ruVar);
-        paint.setColor(xtb.w0(null, xtb.zj, false));
+        paint.setColor(wtb.w0(null, wtb.zj, false));
         gm0 gm0Var = this.r;
         if (gm0Var != null) {
             gm0Var.updateColors();

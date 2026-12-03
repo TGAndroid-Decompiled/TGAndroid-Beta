@@ -1,97 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
 import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class wfd extends Fragment implements d76 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final vj8 a = new vj8();
+public abstract class wfd {
+    public Boolean a;
+    public boolean b;
+    public final fh0 c;
+    public final int d;
+    public final Bundle e;
+    public final fh0 f;
 
-    @Override
-    public final void a(String str, z66 z66Var) {
-        this.a.a(str, z66Var);
+    public wfd(fh0 fh0Var, int i, Bundle bundle) {
+        this.f = fh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = fh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final z66 b(Class cls, String str) {
-        return (z66) cls.cast(((Map) this.a.b).get(str));
-    }
+    public abstract boolean a();
 
-    @Override
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        for (z66 z66Var : ((Map) this.a.b).values()) {
-            z66Var.dump(str, fileDescriptor, printWriter, strArr);
+    public abstract void b(ru2 ru2Var);
+
+    public final void c() {
+        d();
+        fh0 fh0Var = this.c;
+        synchronized (fh0Var.q) {
+            fh0Var.q.remove(this);
         }
     }
 
-    @Override
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        for (z66 z66Var : ((Map) this.a.b).values()) {
-            z66Var.onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 5;
-        for (z66 z66Var : ((Map) vj8Var.b).values()) {
-            z66Var.onDestroy();
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 3;
-        for (z66 z66Var : ((Map) vj8Var.b).values()) {
-            z66Var.onResume();
-        }
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 2;
-        for (z66 z66Var : ((Map) vj8Var.b).values()) {
-            z66Var.onStart();
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 4;
-        for (z66 z66Var : ((Map) vj8Var.b).values()) {
-            z66Var.onStop();
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
         }
     }
 }

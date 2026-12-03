@@ -33,7 +33,7 @@ public final class of implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        k0d k0dVar;
+        j0d j0dVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -127,7 +127,7 @@ public final class of implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = pf6.D0().B.c;
+                        String str2 = of6.D0().B.c;
                         if (lastFragment != null) {
                             b41 b0 = b41.b0(lastFragment);
                             if (str2.equals("en")) {
@@ -150,24 +150,24 @@ public final class of implements DialogInterface.OnDismissListener {
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                     launchActivity.G0 = null;
                 } else if (pdVar == launchActivity.E0) {
-                    zg7.e1();
-                    SharedPreferences.Editor edit = zg7.e1().edit();
+                    yg7.e1();
+                    SharedPreferences.Editor edit = yg7.e1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    es7.e().k(281, new Object[0]);
+                    ds7.e().k(281, new Object[0]);
                     launchActivity.E0 = null;
                 }
                 launchActivity.D0.remove(pdVar);
                 return;
             case 11:
-                p57 p57Var = (p57) obj2;
+                o57 o57Var = (o57) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    p57Var.Q();
+                    o57Var.Q();
                     return;
                 }
                 return;
@@ -179,18 +179,18 @@ public final class of implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 13:
-                e88 e88Var = (e88) obj;
+                d88 d88Var = (d88) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    e88Var.a(Boolean.FALSE);
+                    d88Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                n5a n5aVar = (n5a) obj2;
+                m5a m5aVar = (m5a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    n5aVar.a(true);
+                    m5aVar.a(true);
                 }
-                n5aVar.x = null;
+                m5aVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,16 +201,16 @@ public final class of implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                aaa aaaVar = (aaa) obj2;
+                z9a z9aVar = (z9a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    aaaVar.a(Boolean.FALSE, null);
+                    z9aVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                qqc qqcVar = (qqc) obj2;
+                pqc pqcVar = (pqc) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    qqcVar.u0.b();
+                    pqcVar.u0.b();
                     return;
                 }
                 return;
@@ -220,12 +220,12 @@ public final class of implements DialogInterface.OnDismissListener {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (user != null) {
-                        k0dVar = new k0d(user);
+                        j0dVar = new j0d(user);
                     } else {
-                        k0dVar = new k0d(wallettransactionpeeruser.address);
-                        k0dVar.A0(wallettransactionpeeruser.domain);
+                        j0dVar = new j0d(wallettransactionpeeruser.address);
+                        j0dVar.A0(wallettransactionpeeruser.domain);
                     }
-                    S.presentFragment(k0dVar);
+                    S.presentFragment(j0dVar);
                     return;
                 }
                 return;

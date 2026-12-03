@@ -38,7 +38,7 @@ public final class r1 extends ClickableSpan {
                     }
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 2:
@@ -74,9 +74,9 @@ public final class r1 extends ClickableSpan {
                 return;
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                b41 b0 = b41.b0(((us8) this.c).d);
-                String M0 = pf6.M0(2131748664, null);
-                stb resourceProvider = ((us8) this.c).d.getResourceProvider();
+                b41 b0 = b41.b0(((ts8) this.c).d);
+                String M0 = of6.M0(2131748664, null);
+                rtb resourceProvider = ((ts8) this.c).d.getResourceProvider();
                 b0.getClass();
                 if (!ol.D3()) {
                     b = new t31();
@@ -91,27 +91,27 @@ public final class r1 extends ClickableSpan {
             case 8:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (b41.a((vwb) this.c)) {
-                        b41.j((vwb) this.c).j();
+                    if (b41.a((uwb) this.c)) {
+                        b41.j((uwb) this.c).j();
                         return;
                     }
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
             case 9:
                 URLSpan uRLSpan = (URLSpan) this.b;
-                p9c p9cVar = (p9c) this.c;
-                ric ricVar = p9cVar.J1;
-                if (ricVar != null) {
-                    if (((Boolean) ricVar.a(uRLSpan)).booleanValue()) {
-                        p9cVar.dismiss();
+                o9c o9cVar = (o9c) this.c;
+                qic qicVar = o9cVar.J1;
+                if (qicVar != null) {
+                    if (((Boolean) qicVar.a(uRLSpan)).booleanValue()) {
+                        o9cVar.dismiss();
                         return;
                     }
                     return;
                 }
-                e eVar = p9cVar.I1;
+                e eVar = o9cVar.I1;
                 if (eVar != null) {
                     qj.n0(eVar, uRLSpan.getURL(), false, false);
                     return;
@@ -150,7 +150,7 @@ public final class r1 extends ClickableSpan {
             case 6:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(xtb.v0(xtb.xj, (stb) obj));
+                textPaint.setColor(wtb.v0(wtb.xj, (rtb) obj));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
@@ -158,10 +158,10 @@ public final class r1 extends ClickableSpan {
                 return;
             case 9:
                 int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & 255);
-                if (!(((URLSpan) obj) instanceof gec)) {
+                if (!(((URLSpan) obj) instanceof fec)) {
                     textPaint.setUnderlineText(true);
                 }
-                textPaint.setColor(xtb.w0(null, xtb.k5, false));
+                textPaint.setColor(wtb.w0(null, wtb.k5, false));
                 textPaint.setAlpha(min);
                 return;
             case 10:

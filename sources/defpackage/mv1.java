@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.view.View;
-public final class mv1 extends y3f {
-    public t87 a;
+public final class mv1 extends x3f {
+    public s87 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -17,10 +17,10 @@ public final class mv1 extends y3f {
 
     @Override
     public final void a() {
-        t87 t87Var = this.a;
+        s87 s87Var = this.a;
         bw1 bw1Var = this.h;
         ku1 ku1Var = bw1Var.D0;
-        if (t87Var != null) {
+        if (s87Var != null) {
             ku1Var.O();
             int indexOf = bw1Var.M6.indexOf(this.a) + bw1Var.D0.K;
             if (indexOf >= 0) {

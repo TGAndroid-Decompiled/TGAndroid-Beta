@@ -1,12 +1,14 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Closeable;
+import java.io.IOException;
 public abstract class awe {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
         }
-        return null;
     }
 }

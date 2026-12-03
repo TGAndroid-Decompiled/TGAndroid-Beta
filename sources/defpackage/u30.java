@@ -14,6 +14,7 @@ public final class u30 implements ThreadFactory {
 
     @Override
     public final Thread newThread(Runnable runnable) {
+        Thread lambda$new$0;
         switch (this.a) {
             case 0:
                 return new Thread(runnable, "AudioRecorderFiles");
@@ -29,9 +30,9 @@ public final class u30 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + l79.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + k79.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + l79.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + k79.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:
@@ -39,7 +40,8 @@ public final class u30 implements ThreadFactory {
             case 9:
                 return new Thread(runnable, "ExoPlayer:AudioTrackReleaseThread");
             case 10:
-                return WalletEngine2.lambda$new$0(runnable);
+                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
+                return lambda$new$0;
             case 11:
                 String str = WidgetEngineService.b;
                 Thread thread2 = new Thread(runnable, "widget-engine-destroy");

@@ -1,22 +1,24 @@
 package defpackage;
+
+import java.util.List;
 public abstract class aze {
-    public static final void a(pnc pncVar, ap apVar, x66 x66Var) {
-        AutoCloseable autoCloseable;
-        apVar.getClass();
-        x66Var.getClass();
-        qnc qncVar = pncVar.a;
-        synchronized (qncVar.a) {
-            autoCloseable = (AutoCloseable) qncVar.b.get("androidx.lifecycle.savedstate.vm.tag");
-        }
-        zy9 zy9Var = (zy9) autoCloseable;
-        if (zy9Var != null && !zy9Var.c) {
-            zy9Var.a(apVar, x66Var);
-            w66 w66Var = ((h76) x66Var).b;
-            if (w66Var != w66.b && w66Var.compareTo(w66.d) < 0) {
-                x66Var.a(new ae3(x66Var, apVar, (byte) 1));
-            } else {
-                apVar.g();
+    public static void a(dkb dkbVar, int i, kv2 kv2Var) {
+        long d = dkbVar.d(i);
+        List f = dkbVar.f(d);
+        if (!f.isEmpty()) {
+            if (i != dkbVar.g() - 1) {
+                long d2 = dkbVar.d(i + 1) - dkbVar.d(i);
+                if (d2 > 0) {
+                    kv2Var.accept(new o63(d, d2, f));
+                    return;
+                }
+                return;
             }
+            jnb.c();
         }
+    }
+
+    public static void b(defpackage.dkb r12, defpackage.mkb r13, defpackage.kv2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aze.b(dkb, mkb, kv2):void");
     }
 }

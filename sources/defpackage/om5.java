@@ -1,9 +1,11 @@
 package defpackage;
-public abstract class om5 extends scb {
+
+import android.view.TextureView;
+public abstract class om5 extends TextureView {
     @Override
-    public final void invalidate() {
-        if (nm5.c) {
-            nm5.b.add(this);
+    public void invalidate() {
+        if (mm5.c) {
+            mm5.b.add(this);
         } else {
             super.invalidate();
         }
@@ -11,8 +13,8 @@ public abstract class om5 extends scb {
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (nm5.c) {
-            nm5.b.add(this);
+        if (mm5.c) {
+            mm5.b.add(this);
         } else {
             super.invalidate(i, i2, i3, i4);
         }

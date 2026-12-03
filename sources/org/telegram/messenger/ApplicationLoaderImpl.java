@@ -12,9 +12,9 @@ public class ApplicationLoaderImpl extends a {
     public final boolean u(Activity activity, TLRPC.Document document) {
         boolean z = false;
         try {
-            qe4.s(null, document);
-            qe4.H(ygc.t0);
-            File L = qe4.L(document, null, true, true);
+            pe4.s(null, document);
+            pe4.H(xgc.t0);
+            File L = pe4.L(document, null, true, true);
             z = L.exists();
             if (z) {
                 Intent intent = new Intent("android.intent.action.VIEW");
@@ -28,11 +28,11 @@ public class ApplicationLoaderImpl extends a {
                 try {
                     activity.startActivityForResult(intent, 500);
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
         return z;
     }

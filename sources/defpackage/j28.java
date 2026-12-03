@@ -1,28 +1,26 @@
 package defpackage;
 public final class j28 implements Runnable {
     public final byte a;
-    public final m28 b;
+    public final l28 b;
+    public final dy c;
 
-    public j28(m28 m28Var, byte b) {
+    public j28(l28 l28Var, dy dyVar, byte b) {
         this.a = b;
-        this.b = m28Var;
+        this.b = l28Var;
+        this.c = dyVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        m28 m28Var = this.b;
+        dy dyVar = this.c;
+        l28 l28Var = this.b;
         switch (b) {
             case 0:
-                m28Var.c = null;
-                yt8 yt8Var = m28Var.a;
-                if (yt8Var != null) {
-                    yt8Var.Z();
-                    return;
-                }
+                l28Var.p(dyVar, true);
                 return;
             default:
-                m28Var.b();
+                l28Var.f.f(new j28(l28Var, dyVar, (byte) 0));
                 return;
         }
     }

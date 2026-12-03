@@ -21,7 +21,7 @@ public final class vi0 implements Runnable {
                     aj0Var.o(Collections.singletonList(aj0.k), new wi0(aj0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:

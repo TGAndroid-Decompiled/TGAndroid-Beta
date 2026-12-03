@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class x52 extends w86 {
+public final class x52 extends v86 {
     public final y32 r;
 
     public x52(y32 y32Var, Context context) {

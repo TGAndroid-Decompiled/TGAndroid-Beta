@@ -1,6 +1,8 @@
 package defpackage;
-public class u06 extends eea {
-    public u06(int i) {
-        super(dn9.k(i, "An unknown field for index "));
-    }
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface u06 {
+    String[] names();
 }

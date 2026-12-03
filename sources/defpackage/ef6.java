@@ -1,34 +1,34 @@
 package defpackage;
+
+import android.content.SharedPreferences;
 public final class ef6 implements Runnable {
     public final byte a;
-    public final pf6 b;
-    public final int c;
+    public final of6 b;
+    public final String c;
+    public final f36 d;
 
-    public ef6(pf6 pf6Var, int i, byte b) {
+    public ef6(of6 of6Var, String str, f36 f36Var, byte b) {
         this.a = b;
-        this.b = pf6Var;
-        this.c = i;
+        this.b = of6Var;
+        this.c = str;
+        this.d = f36Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        pf6 pf6Var = this.b;
+        f36 f36Var = this.d;
+        String str = this.c;
+        of6 of6Var = this.b;
         switch (b) {
             case 0:
-                pf6Var.P = false;
-                pf6Var.j(i);
-                return;
-            case 1:
-                pf6Var.P = false;
-                pf6Var.j(i);
-                return;
-            case 2:
-                pf6Var.Z0(i, null, true, null);
+                ol.d3(new ef6(of6Var, str, f36Var, (byte) 1));
                 return;
             default:
-                pf6Var.Z0(i, null, true, null);
+                SharedPreferences.Editor edit = yg7.e1().edit();
+                edit.putBoolean("langpack_patched" + str, true).apply();
+                f36Var.run();
+                of6Var.Q = false;
                 return;
         }
     }

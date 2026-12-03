@@ -1,17 +1,18 @@
 package defpackage;
-public final class kve implements xv7 {
-    public static final kve a = new Object();
+public enum kve {
+    BROADCAST_ACTION_UNSPECIFIED(0),
+    PURCHASES_UPDATED_ACTION(1),
+    LOCAL_PURCHASES_UPDATED_ACTION(2),
+    ALTERNATIVE_BILLING_ACTION(3);
+    
+    public final byte a;
 
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+    kve(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return Integer.toString(this.a);
     }
 }

@@ -1,22 +1,7 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class wc5 extends uf5 {
-    public final zc5 h0;
-
-    public wc5(zc5 zc5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = zc5Var;
-    }
-
-    @Override
-    public final void d(uf5 uf5Var) {
-        ed5 ed5Var = this.h0.N;
-        ed5 ed5Var2 = ed5.o5;
-        ed5Var.v1(uf5Var);
-    }
-
+public final class wc5 extends ld5 {
     @Override
     public final void onMeasure(int i, int i2) {
         if (ol.P1()) {

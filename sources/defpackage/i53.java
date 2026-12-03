@@ -26,9 +26,9 @@ public final class i53 implements r53 {
                 p53Var.e.invalidate();
                 return p53Var.h.j();
             default:
-                jd8 jd8Var = ((kd8) frameLayout).a;
-                if (jd8Var != null) {
-                    PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                id8 id8Var = ((jd8) frameLayout).a;
+                if (id8Var != null) {
+                    PhotoViewer photoViewer = ((uf8) id8Var).a;
                     Drawable[] drawableArr = PhotoViewer.e9;
                     return photoViewer.K();
                 }
@@ -48,7 +48,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.o();
                 return;
             default:
-                ((kd8) frameLayout).b.o();
+                ((jd8) frameLayout).b.o();
                 return;
         }
     }
@@ -65,7 +65,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.a.g(1, true);
                 return;
             default:
-                ((kd8) frameLayout).b.a.g(1, true);
+                ((jd8) frameLayout).b.a.g(1, true);
                 return;
         }
     }
@@ -90,11 +90,11 @@ public final class i53 implements r53 {
                 p53Var.e.invalidate();
                 return m2;
             default:
-                jd8 jd8Var = ((kd8) frameLayout).a;
-                if (jd8Var == null) {
+                id8 id8Var = ((jd8) frameLayout).a;
+                if (id8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                PhotoViewer photoViewer = ((uf8) id8Var).a;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return photoViewer.L(-90.0f, false, null);
         }
@@ -112,7 +112,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.k();
                 return;
             default:
-                ((kd8) frameLayout).b.k();
+                ((jd8) frameLayout).b.k();
                 return;
         }
     }
@@ -129,11 +129,11 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.setRotation(f);
                 return;
             default:
-                kd8 kd8Var = (kd8) frameLayout;
-                kd8Var.b.setRotation(f);
-                jd8 jd8Var = kd8Var.a;
-                if (jd8Var != null) {
-                    ((vf8) jd8Var).b(false);
+                jd8 jd8Var = (jd8) frameLayout;
+                jd8Var.b.setRotation(f);
+                id8 id8Var = jd8Var.a;
+                if (id8Var != null) {
+                    ((uf8) id8Var).b(false);
                     return;
                 }
                 return;

@@ -1,48 +1,18 @@
 package defpackage;
+public final class wvb extends mwb {
+    public final bw1 m2;
+    public final boolean n2;
 
-import android.graphics.Point;
-public final class wvb extends kzd {
-    public final byte a;
-    public final as7 b;
-
-    public wvb(as7 as7Var, byte b) {
-        this.a = b;
-        this.b = as7Var;
+    public wvb(Object obj, bw1 bw1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = bw1Var;
+        this.n2 = z;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((qqc) this.b).w.invalidate();
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = ol.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((nwb) this.b).z0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        zv1 zv1Var = this.m2.Da;
+        zv1Var.q(zv1Var.f, zv1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

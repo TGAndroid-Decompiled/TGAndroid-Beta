@@ -17,8 +17,8 @@ public final class m80 {
         long j3 = this.f;
         if (j3 >= 0 && j >= j3) {
             float f = this.g;
-            return (ub6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+            return (tb6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
         }
-        return ub6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
+        return tb6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

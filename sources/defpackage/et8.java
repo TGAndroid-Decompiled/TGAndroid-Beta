@@ -1,44 +1,48 @@
 package defpackage;
-public final class et8 extends uua {
-    public final byte a;
-    public final long b;
-    public final long c;
+public final class et8 implements doc {
+    public int a = 0;
+    public byte b;
+    public final gt8 c;
 
-    public et8(long j, long j2, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = j;
-                this.c = j2;
-                return;
-            default:
-                this.b = j2;
-                this.c = j;
-                return;
-        }
-    }
-
-    public static long d(long j, d38 d38Var) {
-        long A = d38Var.A();
-        if ((128 & A) != 0) {
-            return ((((A & 1) << 32) | d38Var.C()) + j) & 8589934591L;
-        }
-        return -9223372036854775807L;
+    public et8(gt8 gt8Var) {
+        this.c = gt8Var;
     }
 
     @Override
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
-                sb.append(this.b);
-                sb.append(", identifier= ");
-                return ny6.p(sb, this.c, " }");
-            default:
-                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
-                sb2.append(this.b);
-                sb2.append(", playbackPositionUs= ");
-                return ny6.p(sb2, this.c, " }");
+    public final void a(int i) {
+        int i2 = this.a;
+        gt8 gt8Var = this.c;
+        ?? r2 = gt8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                gt8Var.n = (byte) 1;
+            } else {
+                gt8Var.n = (byte) 2;
+            }
+            gt8Var.b();
+        } else if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        gt8 gt8Var = this.c;
+        gt8Var.y = i;
+        gt8Var.x = f;
+        gt8Var.d();
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            gt8 gt8Var = this.c;
+            gt8Var.n = b;
+            gt8Var.b();
         }
     }
 }

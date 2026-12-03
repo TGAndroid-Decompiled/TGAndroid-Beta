@@ -35,7 +35,7 @@ public final class px3 extends ImageSpan {
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         boolean z;
-        this.n = ny6.d(this.b, this.c, 2.0f, f);
+        this.n = my6.d(this.b, this.c, 2.0f, f);
         this.r = ((i5 - i3) / 2.0f) + i3;
         boolean z2 = true;
         this.h = true;

@@ -1,83 +1,80 @@
 package defpackage;
-public final class ss5 extends vs5 {
-    public final byte d;
-    public final ts5 e;
 
-    public ss5(ts5 ts5Var, byte b) {
-        this.d = b;
-        this.e = ts5Var;
+import j$.util.Collection;
+import java.util.Arrays;
+public abstract class ss5 extends cs5 implements Collection, java.util.Collection {
+    public static final int d = 0;
+    public transient se9 b;
+    public transient us5 c;
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ss5) {
+                ss5 ss5Var = (ss5) obj;
+                ye9 ye9Var = (ye9) this;
+                if (ye9Var.size() == ss5Var.size() && o().size() == ss5Var.o().size()) {
+                    for (sv7 sv7Var : ss5Var.o()) {
+                        if (ye9Var.e.b(sv7Var.a) != sv7Var.a()) {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        ts5 ts5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof tv7) {
-                    tv7 tv7Var = (tv7) obj;
-                    if (tv7Var.a() > 0) {
-                        if (((ze9) ts5Var).e.b(tv7Var.a) == tv7Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((ze9) ts5Var).contains(obj);
+    public final is5 h() {
+        se9 se9Var = this.b;
+        if (se9Var == null) {
+            is5 h = super.h();
+            this.b = (se9) h;
+            return h;
         }
+        return se9Var;
     }
 
     @Override
     public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
+        return l5f.c(o());
     }
 
     @Override
     public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
+        ufc n = o().n();
+        while (n.hasNext()) {
+            sv7 sv7Var = (sv7) n.next();
+            Arrays.fill(objArr, i, sv7Var.a() + i, sv7Var.a);
+            i += sv7Var.a();
         }
+        return i;
     }
 
     @Override
-    public final vfc iterator() {
-        return h().listIterator(0);
+    public final ufc iterator() {
+        return new ps5(o().n());
     }
 
-    @Override
-    public final js5 r() {
-        return new ht5(this);
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.d;
-        ts5 ts5Var = this.e;
-        switch (b) {
-            case 0:
-                ze9 ze9Var = (ze9) ts5Var;
-                ss5 ss5Var = ze9Var.h;
-                if (ss5Var == null) {
-                    ss5Var = new ss5(ze9Var, (byte) 1);
-                    ze9Var.h = ss5Var;
-                }
-                return ss5Var.size();
-            default:
-                return ((ze9) ts5Var).e.c;
+    public final us5 o() {
+        us5 us5Var = this.c;
+        if (us5Var == null) {
+            if (isEmpty()) {
+                us5Var = ze9.s;
+            } else {
+                us5Var = new rs5(this, (byte) 0);
+            }
+            this.c = us5Var;
         }
+        return us5Var;
+    }
+
+    @Override
+    public final String toString() {
+        return o().toString();
     }
 }

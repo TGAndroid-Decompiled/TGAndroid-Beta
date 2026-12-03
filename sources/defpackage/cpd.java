@@ -1,12 +1,18 @@
 package defpackage;
+public abstract class cpd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-import java.io.Serializable;
-public abstract class cpd implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
-    }
-
-    public boolean b() {
-        return false;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new gya((byte) 22), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

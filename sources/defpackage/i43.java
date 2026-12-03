@@ -8,9 +8,9 @@ public interface i43 {
 
     void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
 
-    void onGetCredential(Context context, jy4 jy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
+    void onGetCredential(Context context, iy4 iy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
 
-    void onGetCredential(Context context, mr8 mr8Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
+    void onGetCredential(Context context, lr8 lr8Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
 
-    void onPrepareCredential(jy4 jy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
+    void onPrepareCredential(iy4 iy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var);
 }

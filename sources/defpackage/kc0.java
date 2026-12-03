@@ -17,8 +17,8 @@ public abstract class kc0 extends FrameLayout {
     public long a;
     public TLRPC.Document b;
     public final jc0 c;
-    public final y45 d;
-    public final y45 e;
+    public final x45 d;
+    public final x45 e;
     public float f;
     public gc0 h;
     public boolean n;
@@ -31,8 +31,8 @@ public abstract class kc0 extends FrameLayout {
     public kc0(lc0 lc0Var, Activity activity) {
         super(activity);
         this.G = lc0Var;
-        this.d = new y45();
-        this.e = new y45();
+        this.d = new x45();
+        this.e = new x45();
         this.f = 1.0f;
         this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
         this.s = new tm(200L, this, j63.g);
@@ -42,7 +42,7 @@ public abstract class kc0 extends FrameLayout {
         jc0Var.getImageReceiver().N(1);
         jc0Var.getImageReceiver().S0 = true;
         setClipChildren(false);
-        addView(jc0Var, tye.e(70, 70, 17));
+        addView(jc0Var, sye.e(70, 70, 17));
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
@@ -66,7 +66,7 @@ public abstract class kc0 extends FrameLayout {
         }
         this.h = gc0Var;
         this.n = z;
-        es7.e().k(es7.u4, new Object[0]);
+        ds7.e().k(ds7.u4, new Object[0]);
         invalidate();
     }
 
@@ -110,13 +110,13 @@ public abstract class kc0 extends FrameLayout {
             int i3 = gc0Var.d;
             int i4 = gc0Var.e;
             int i5 = gc0Var.f;
-            y45 y45Var = this.d;
-            y45Var.d(i2, i3, i4, i5);
-            Paint paint = y45Var.c;
+            x45 x45Var = this.d;
+            x45Var.d(i2, i3, i4, i5);
+            Paint paint = x45Var.c;
             float f4 = this.E;
             float f5 = this.y;
             float f6 = this.F;
-            y45Var.b(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            x45Var.b(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
             if (this.f != 1.0f) {
                 float f7 = this.E;
                 float f8 = this.y;
@@ -125,9 +125,9 @@ public abstract class kc0 extends FrameLayout {
                 float f11 = f10 - f8;
                 float f12 = f7 + f8;
                 float f13 = f10 + f8;
-                y45 y45Var2 = this.e;
-                y45Var2.b(f9, f11, f12, f13);
-                Paint paint2 = y45Var2.c;
+                x45 x45Var2 = this.e;
+                x45Var2.b(f9, f11, f12, f13);
+                Paint paint2 = x45Var2.c;
                 paint2.setAlpha(255);
                 kc0Var = this;
                 kc0Var.a(canvas, this.E, this.F, f2, this.y, paint2);
@@ -188,7 +188,7 @@ public abstract class kc0 extends FrameLayout {
             imageReceiver = dmVar.k;
         }
         if (imageReceiver != null && imageReceiver.y() != null) {
-            return imageReceiver.y().m();
+            return imageReceiver.y().n();
         }
         return 5000L;
     }
@@ -234,7 +234,7 @@ public abstract class kc0 extends FrameLayout {
             }
             jc0Var.a.w0(false);
         }
-        es7.e().k(es7.u4, new Object[0]);
+        ds7.e().k(ds7.u4, new Object[0]);
         invalidate();
     }
 }

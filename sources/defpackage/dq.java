@@ -10,7 +10,7 @@ public class dq extends SeekBar {
 
     public dq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        zwb.a(getContext(), this);
+        ywb.a(getContext(), this);
         eq eqVar = new eq(this);
         this.a = eqVar;
         eqVar.D(attributeSet, 2130968924);

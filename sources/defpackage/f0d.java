@@ -1,69 +1,67 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class f0d extends EditTextBoldCursor {
-    public final tm N1;
-    public final tm O1;
-    public float P1;
-    public float Q1;
-    public final j0d R1;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class f0d extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public h0d h;
+    public h0d n;
+    public final i0d r;
 
-    public f0d(j0d j0dVar, Context context) {
-        super(context);
-        this.R1 = j0dVar;
-        this.N1 = new tm(180L, this, j63.h);
-        this.O1 = new tm(320L, this, j0d.T);
-        this.P1 = 1.0f;
-    }
-
-    @Override
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(ol.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.Q1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+    public f0d(i0d i0dVar, String str, boolean z, boolean z2) {
+        String str2;
+        this.r = i0dVar;
+        this.a = str;
+        if (z) {
+            str2 = i0dVar.Q;
+        } else {
+            str2 = "";
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
+        this.b = str2;
+        this.c = z2;
+    }
+
+    public final int a() {
+        int i = this.e;
+        return Math.round((i0d.T.getInterpolation(this.r.J) * (this.f - i)) + i);
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f0d.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.R1.b();
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
+        float f2 = f - this.d;
+        h0d h0dVar = this.n;
+        if (h0dVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            h0dVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        if (motionEvent.getActionMasked() == 0) {
-            this.R1.b();
-            if (length() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.O1.a(z);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        return super.onTouchEvent(motionEvent);
+        return a();
     }
 }

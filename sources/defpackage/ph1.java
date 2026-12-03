@@ -1,10 +1,10 @@
 package defpackage;
 public interface ph1 {
-    void a(zpd zpdVar);
+    void a(ypd ypdVar);
 
-    void b(zpd zpdVar);
+    void b(ypd ypdVar);
 
-    void c(zpd zpdVar);
+    void c(ypd ypdVar);
 
-    void d(zpd zpdVar);
+    void d(ypd ypdVar);
 }

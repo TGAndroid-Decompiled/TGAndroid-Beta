@@ -7,13 +7,13 @@ public abstract class d2 implements hz2 {
     }
 
     @Override
-    public final Object fold(Object obj, av4 av4Var) {
-        return av4Var.invoke(obj, this);
+    public final Object fold(Object obj, zu4 zu4Var) {
+        return zu4Var.invoke(obj, this);
     }
 
     @Override
     public hz2 get(iz2 iz2Var) {
-        return kke.a(this, iz2Var);
+        return jke.a(this, iz2Var);
     }
 
     @Override
@@ -23,11 +23,11 @@ public abstract class d2 implements hz2 {
 
     @Override
     public jz2 minusKey(iz2 iz2Var) {
-        return kke.b(this, iz2Var);
+        return jke.b(this, iz2Var);
     }
 
     @Override
     public final jz2 plus(jz2 jz2Var) {
-        return kke.c(this, jz2Var);
+        return jke.c(this, jz2Var);
     }
 }

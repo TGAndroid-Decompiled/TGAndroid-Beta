@@ -1,36 +1,35 @@
 package defpackage;
 
+import org.webrtc.MediaConstraints;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
-public final class l98 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+import org.webrtc.SdpObserver;
+public final class l98 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
-    public final RTCStatsCollectorCallback c;
+    public final SdpObserver c;
+    public final MediaConstraints d;
 
-    public l98(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+    public l98(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
-    }
-
-    @Override
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                return;
-            default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
-                return;
-        }
+        this.c = sdpObserver;
+        this.d = mediaConstraints;
     }
 
     @Override
     public final void run() {
-        this.b.lambda$getStats$33(this.c);
+        byte b = this.a;
+        MediaConstraints mediaConstraints = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                return;
+            default:
+                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                return;
+        }
     }
 }

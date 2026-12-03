@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class ej1 extends o79 {
+public final class ej1 extends n79 {
     public final byte r;
     public final Object s;
 
@@ -27,15 +27,15 @@ public final class ej1 extends o79 {
                 return;
             case 2:
                 super.invalidate();
-                ((jd5) obj).invalidate();
+                ((id5) obj).invalidate();
                 return;
             case 3:
                 super.invalidate();
-                ((sg5) obj).e.invalidate();
+                ((rg5) obj).e.invalidate();
                 return;
             case 4:
                 super.invalidate();
-                ((ek6) obj).h.invalidate();
+                ((dk6) obj).h.invalidate();
                 return;
         }
     }
@@ -46,10 +46,10 @@ public final class ej1 extends o79 {
             case 1:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 if (((eg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(pf6.M0(2131754746, null));
+                    accessibilityNodeInfo.setText(of6.M0(2131754746, null));
                     return;
                 } else {
-                    accessibilityNodeInfo.setText(pf6.M0(2131754745, null));
+                    accessibilityNodeInfo.setText(of6.M0(2131754745, null));
                     return;
                 }
             default:
@@ -74,11 +74,11 @@ public final class ej1 extends o79 {
                 return;
             case 3:
                 super.invalidate(i, i2, i3, i4);
-                ((sg5) obj).e.invalidate();
+                ((rg5) obj).e.invalidate();
                 return;
             case 4:
                 super.invalidate(i, i2, i3, i4);
-                ((ek6) obj).h.invalidate();
+                ((dk6) obj).h.invalidate();
                 return;
         }
     }

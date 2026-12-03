@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class i52 implements jic {
+public final class i52 implements iic {
     public final byte a;
     public final p52 b;
 

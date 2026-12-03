@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class wze {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class wze implements wv7 {
+    public static final wze a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, new krd(1)));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        throw new ClassCastException();
     }
 }

@@ -1,55 +1,22 @@
 package defpackage;
-public final class ry5 extends y1 {
-    public final qy5 a = new ym6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
 
-    public ry5(int i) {
-        this.c = i;
-    }
+import java.util.regex.Pattern;
+public final class ry5 extends pt5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
     @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override
-    public final el0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final hm2 h(nr3 nr3Var) {
-        int i;
-        int i2 = nr3Var.e;
-        String str = nr3Var.a;
-        int length = str.length();
-        if (nr3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
-                }
-            }
-            int i4 = this.c;
-            if (i == i4 && a2f.b(' ', str, i2 + i4, length) == length) {
-                return new hm2(-1, -1, true);
-            }
+    public final xm6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        return hm2.a(nr3Var.b);
+        ?? xm6Var = new xm6();
+        xm6Var.g = wt2.n(2, 2, a);
+        return xm6Var;
+    }
+
+    @Override
+    public final char c() {
+        return '$';
     }
 }

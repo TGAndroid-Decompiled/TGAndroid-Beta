@@ -1,57 +1,27 @@
 package defpackage;
+
+import android.content.Context;
+import android.widget.TextView;
 public abstract class t6f {
-    public static String a(l61 l61Var) {
-        StringBuilder sb = new StringBuilder(l61Var.size());
-        for (int i = 0; i < l61Var.size(); i++) {
-            byte h = l61Var.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+    public static ma6 a(Context context, float f, int i, boolean z, rtb rtbVar) {
+        int i2 = wtb.Xc;
+        ma6 ma6Var = new ma6(context, null);
+        ma6Var.setTextSize(1, f);
+        uub.X(ma6Var, i, rtbVar);
+        uub.G(ma6Var, i2, rtbVar);
+        if (z) {
+            ma6Var.setTypeface(ol.o());
         }
-        return sb.toString();
+        return ma6Var;
+    }
+
+    public static TextView b(Context context, float f, int i, boolean z, rtb rtbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        uub.X(textView, i, rtbVar);
+        if (z) {
+            textView.setTypeface(ol.o());
+        }
+        return textView;
     }
 }

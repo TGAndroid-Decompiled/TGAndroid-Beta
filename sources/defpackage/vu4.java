@@ -1,3 +1,6 @@
 package defpackage;
-public interface vu4 extends bv4 {
+public interface vu4 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

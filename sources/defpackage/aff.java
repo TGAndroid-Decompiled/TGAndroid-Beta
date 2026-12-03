@@ -1,57 +1,33 @@
 package defpackage;
-public abstract class aff {
-    public static String a(aue aueVar) {
-        StringBuilder sb = new StringBuilder(aueVar.i());
-        for (int i = 0; i < aueVar.i(); i++) {
-            byte h = aueVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class aff extends cqf {
+    private static final aff zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        ?? cqfVar = new cqf();
+        zzb = cqfVar;
+        cqf.e(aff.class, cqfVar);
+    }
+
+    @Override
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzb;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new bqf(zzb);
                 }
-            } else {
-                sb.append("\\\"");
+                return new cqf();
             }
+            return new zrf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", jqf.r});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

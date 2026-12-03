@@ -70,7 +70,7 @@ public final class lk0 {
                         break;
                     }
                 }
-                if (user != null && !mhc.D(user)) {
+                if (user != null && !lhc.D(user)) {
                     arrayList.add(user);
                 }
             } else {

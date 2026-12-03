@@ -1,31 +1,6 @@
 package defpackage;
-
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-public abstract class xk4 {
-    public static boolean a(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.hasEnrolledFingerprints();
-        } catch (Exception e) {
-            ve4.g(e, true);
-            return false;
-        }
-    }
-
-    public static boolean b(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.isHardwareDetected();
-        } catch (Exception e) {
-            ve4.g(e, true);
-            return false;
-        }
+public class xk4 extends s40 {
+    public xk4(int r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk4.<init>(int, java.lang.String):void");
     }
 }

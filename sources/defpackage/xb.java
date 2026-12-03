@@ -145,7 +145,7 @@ public final class xb extends TextView {
                 return;
             case 23:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = op8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+                    i = np8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
                 }
                 super.onMeasure(i, i2);
                 return;

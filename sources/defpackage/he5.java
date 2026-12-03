@@ -1,28 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class he5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class he5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final me5 b;
+    public final le5 b;
 
-    public he5(me5 me5Var, byte b) {
+    public he5(le5 le5Var, byte b) {
         this.a = b;
-        this.b = me5Var;
+        this.b = le5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        me5 me5Var = this.b;
+        le5 le5Var = this.b;
         switch (b) {
             case 0:
-                me5Var.b.setVisibility(8);
-                me5Var.F = false;
-                me5Var.G = 0.0f;
+                le5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                le5Var.i();
+                je5 je5Var = le5Var.a;
+                if (je5Var.getParent() != null) {
+                    le5Var.n.updateViewLayout(je5Var, le5Var.s);
+                    return;
+                }
                 return;
             default:
-                me5Var.e.setVisibility(8);
+                le5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                je5 je5Var2 = le5Var.a;
+                if (je5Var2.getParent() != null) {
+                    le5Var.n.updateViewLayout(je5Var2, le5Var.s);
+                    return;
+                }
                 return;
         }
     }

@@ -10,18 +10,18 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ts extends e implements as7 {
+public final class ts extends e implements zr7 {
     public int E;
     public int F;
     public int G;
     public int H;
     public final byte I;
     public boolean J;
-    public final am6 a;
+    public final zl6 a;
     public ss b;
     public e54 c;
-    public v86 d;
-    public mc9 e;
+    public u86 d;
+    public lc9 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
@@ -33,7 +33,7 @@ public final class ts extends e implements as7 {
 
     public ts(int i) {
         super(null);
-        this.a = new am6();
+        this.a = new zl6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.I = i;
@@ -42,19 +42,19 @@ public final class ts extends e implements as7 {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.Fi));
-        hashSet.add(Integer.valueOf(xtb.Ji));
-        hashSet.add(Integer.valueOf(xtb.Ii));
-        hashSet.add(Integer.valueOf(xtb.B6));
-        hashSet.add(Integer.valueOf(xtb.z6));
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.d7));
-        hashSet.add(Integer.valueOf(xtb.i6));
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.v8));
-        hashSet.add(Integer.valueOf(xtb.s8));
-        hashSet.add(Integer.valueOf(xtb.d6));
+        hashSet.add(Integer.valueOf(wtb.Fi));
+        hashSet.add(Integer.valueOf(wtb.Ji));
+        hashSet.add(Integer.valueOf(wtb.Ii));
+        hashSet.add(Integer.valueOf(wtb.B6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.d7));
+        hashSet.add(Integer.valueOf(wtb.i6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
+        hashSet.add(Integer.valueOf(wtb.d6));
     }
 
     public final void b0() {
@@ -141,14 +141,14 @@ public final class ts extends e implements as7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        bra braVar = this.simpleActionBar;
+        ara araVar = this.simpleActionBar;
         byte b = this.I;
         if (b == 0) {
-            braVar.setTitle(pf6.M0(2131754113, null));
+            araVar.setTitle(of6.M0(2131754113, null));
         } else if (b == 5) {
-            braVar.setTitle(pf6.M0(2131754119, null));
+            araVar.setTitle(of6.M0(2131754119, null));
         } else {
-            braVar.setTitle(pf6.M0(2131754118, null));
+            araVar.setTitle(of6.M0(2131754118, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 2));
         this.b = new ss(this, context);
@@ -157,9 +157,9 @@ public final class ts extends e implements as7 {
         e54 e54Var = new e54(context, null);
         this.c = e54Var;
         if (b == 0) {
-            e54Var.setText(pf6.M0(2131754110, null));
+            e54Var.setText(of6.M0(2131754110, null));
         } else {
-            e54Var.setText(pf6.M0(2131754115, null));
+            e54Var.setText(of6.M0(2131754115, null));
         }
         boolean z = this.J;
         e54 e54Var2 = this.c;
@@ -168,18 +168,18 @@ public final class ts extends e implements as7 {
         } else {
             e54Var2.c();
         }
-        mc9 mc9Var = new mc9(context, null);
-        this.e = mc9Var;
-        mc9Var.setFocusable(true);
+        lc9 lc9Var = new lc9(context, null);
+        this.e = lc9Var;
+        lc9Var.setFocusable(true);
         this.e.setEmptyView(this.c);
-        mc9 mc9Var2 = this.e;
-        v86 v86Var = new v86(1, false);
-        this.d = v86Var;
-        mc9Var2.setLayoutManager(v86Var);
+        lc9 lc9Var2 = this.e;
+        u86 u86Var = new u86(1, false);
+        this.d = u86Var;
+        lc9Var2.setLayoutManager(u86Var);
         this.e.y1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, tye.c(-1.0f, -1));
-        frameLayout.addView(this.c, tye.c(-1.0f, -1));
+        frameLayout.addView(this.e, sye.c(-1.0f, -1));
+        frameLayout.addView(this.c, sye.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new u(this, (byte) 4));
         this.e.setOnScrollListener(new y(this, (byte) 2));
@@ -224,11 +224,11 @@ public final class ts extends e implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mc9 mc9Var;
+        lc9 lc9Var;
         qs qsVar;
         TLRPC.StickerSetCovered stickersSet;
         ArrayList arrayList;
-        if (i == es7.Y0) {
+        if (i == ds7.Y0) {
             ArrayList arrayList2 = new ArrayList((List) objArr[0]);
             int size = arrayList2.size() - 1;
             while (true) {
@@ -258,17 +258,17 @@ public final class ts extends e implements as7 {
                     ssVar.p(this.y, arrayList2.size());
                 }
             }
-        } else if (i == es7.x0 && (mc9Var = this.e) != null) {
-            int childCount = mc9Var.getChildCount();
+        } else if (i == ds7.x0 && (lc9Var = this.e) != null) {
+            int childCount = lc9Var.getChildCount();
             for (int i4 = 0; i4 < childCount; i4++) {
                 View childAt = this.e.getChildAt(i4);
                 if ((childAt instanceof qs) && (stickersSet = (qsVar = (qs) childAt).getStickersSet()) != null) {
-                    boolean D0 = hw6.d0(this.currentAccount).D0(stickersSet.set.id, true);
+                    boolean D0 = gw6.d0(this.currentAccount).D0(stickersSet.set.id, true);
                     if (D0) {
                         this.a.l(stickersSet.set.id);
-                        e19 e19Var = qsVar.f;
-                        if (e19Var != null) {
-                            e19Var.a(false, true);
+                        d19 d19Var = qsVar.f;
+                        if (d19Var != null) {
+                            d19Var.a(false, true);
                         }
                     }
                     qsVar.a(D0, true, false);
@@ -278,19 +278,19 @@ public final class ts extends e implements as7 {
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new xub(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.c7));
+        arrayList.add(new wub(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.c7));
         e54 e54Var = this.c;
-        int i = xtb.h6;
-        arrayList.add(new xub(e54Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i));
-        arrayList.add(new xub(this.e, 0, new Class[]{ue6.class}, new String[]{"progressBar"}, (Drawable[]) null, (wub) null, i));
-        arrayList.add(new xub(this.e, 196608, new Class[]{qs.class}, new String[]{"addButton"}, (Drawable[]) null, (wub) null, xtb.Hi));
+        int i = wtb.h6;
+        arrayList.add(new wub(e54Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i));
+        arrayList.add(new wub(this.e, 0, new Class[]{te6.class}, new String[]{"progressBar"}, (Drawable[]) null, (vub) null, i));
+        arrayList.add(new wub(this.e, 196608, new Class[]{qs.class}, new String[]{"addButton"}, (Drawable[]) null, (vub) null, wtb.Hi));
         return arrayList;
     }
 
@@ -304,16 +304,16 @@ public final class ts extends e implements as7 {
         super.onFragmentCreate();
         b0();
         d0();
-        es7.f(this.currentAccount).b(this, es7.Y0);
-        es7.f(this.currentAccount).b(this, es7.x0);
+        ds7.f(this.currentAccount).b(this, ds7.Y0);
+        ds7.f(this.currentAccount).b(this, ds7.x0);
         return true;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        es7.f(this.currentAccount).n(this, es7.Y0);
-        es7.f(this.currentAccount).n(this, es7.x0);
+        ds7.f(this.currentAccount).n(this, ds7.Y0);
+        ds7.f(this.currentAccount).n(this, ds7.x0);
     }
 
     @Override
@@ -330,10 +330,10 @@ public final class ts extends e implements as7 {
         try {
             e54 e54Var = this.c;
             if (e54Var != null) {
-                e54Var.setProgressBarColor(xtb.w0(null, xtb.h6, false));
+                e54Var.setProgressBarColor(wtb.w0(null, wtb.h6, false));
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

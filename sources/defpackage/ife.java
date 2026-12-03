@@ -1,23 +1,12 @@
 package defpackage;
-public enum ife {
-    VOID(Void.class),
-    INT(Integer.class),
-    LONG(Long.class),
-    FLOAT(Float.class),
-    DOUBLE(Double.class),
-    BOOLEAN(Boolean.class),
-    STRING(String.class),
-    BYTE_STRING(i6e.class),
-    ENUM(Integer.class),
-    MESSAGE(Object.class);
-    
-    public final Class a;
+public final class ife {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        i6e i6eVar = i6e.c;
-    }
-
-    ife(Class cls) {
-        this.a = cls;
+    public ife(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

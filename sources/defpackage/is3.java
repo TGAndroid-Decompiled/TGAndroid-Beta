@@ -31,13 +31,13 @@ public final class is3 implements Runnable {
                         if (byteBufferValue != null) {
                             TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                             if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, ygc.h(ms3Var.currentAccount).n);
-                                t87 t87Var = new t87(ms3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(t87Var);
+                                TLdeserialize.readAttachPath(byteBufferValue, xgc.h(ms3Var.currentAccount).n);
+                                s87 s87Var = new s87(ms3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(s87Var);
                                 if (intValue == 0) {
-                                    arrayList.add(t87Var);
+                                    arrayList.add(s87Var);
                                 } else {
-                                    arrayList2.add(t87Var);
+                                    arrayList2.add(s87Var);
                                 }
                             }
                             byteBufferValue.reuse();
@@ -45,7 +45,7 @@ public final class is3 implements Runnable {
                     }
                     queryFinalized.dispose();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 ms3Var.getFileLoader().m(arrayList);
                 ms3Var.getFileLoader().m(arrayList2);
@@ -65,7 +65,7 @@ public final class is3 implements Runnable {
                     ms3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
         }

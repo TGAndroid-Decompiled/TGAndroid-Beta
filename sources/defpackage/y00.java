@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class y00 implements ilb {
+public final class y00 implements hlb {
     public final byte a;
     public final Context b;
 
@@ -24,7 +24,7 @@ public final class y00 implements ilb {
             case 3:
                 return new ie3(context, new cd3());
             case 4:
-                return new lf3(context, new xgf((byte) 13));
+                return new lf3(context, new wgf((byte) 13));
             default:
                 return kc3.d(context);
         }

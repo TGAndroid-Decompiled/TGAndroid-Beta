@@ -35,7 +35,7 @@ public abstract class qx {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            knb.h(e2);
+            jnb.h(e2);
         }
     }
 

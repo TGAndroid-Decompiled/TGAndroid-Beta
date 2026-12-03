@@ -19,7 +19,7 @@ public final class o01 {
                 sb.append(", ch=");
                 sb.append(this.b);
                 sb.append(", q=");
-                return dn9.l(sb, this.d, "}");
+                return cn9.l(sb, this.d, "}");
             default:
                 return super.toString();
         }

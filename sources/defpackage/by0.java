@@ -23,7 +23,7 @@ public final class by0 extends iy0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return true;
         }
     }

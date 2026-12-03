@@ -1,4 +1,7 @@
 package defpackage;
-public abstract class tid extends mad implements xid {
-    public static final int b = 0;
+
+import java.io.Serializable;
+public final class tid extends rid implements Serializable, bqd {
+    public transient br2 c;
+    public transient int d;
 }

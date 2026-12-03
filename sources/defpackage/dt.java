@@ -26,12 +26,12 @@ public final class dt implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = cyd.a(this, null, 0);
+            a = byd.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = cyd.a(this, obj, hashCode);
+            a = byd.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -126,9 +126,9 @@ public final class dt implements Collection, Set {
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = cyd.a(this, null, 0);
+            a = byd.a(this, null, 0);
         } else {
-            a = cyd.a(this, obj, obj.hashCode());
+            a = byd.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -239,9 +239,9 @@ public final class dt implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = cyd.a(this, null, 0);
+            a = byd.a(this, null, 0);
         } else {
-            a = cyd.a(this, obj, obj.hashCode());
+            a = byd.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class dt implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (pv5.a(obj, next)) {
+                                if (ov5.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

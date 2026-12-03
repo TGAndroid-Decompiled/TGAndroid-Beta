@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class ojd extends mad implements pjd {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface ojd extends IInterface {
 }

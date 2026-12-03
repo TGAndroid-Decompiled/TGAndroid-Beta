@@ -1,23 +1,8 @@
 package defpackage;
+public final class k45 extends Exception {
+    public final int a;
 
-import android.view.MotionEvent;
-public final class k45 {
-    public final byte a;
-    public final eu b;
-
-    public k45(eu euVar, byte b) {
-        this.a = b;
-        this.b = euVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        eu euVar = this.b;
-        switch (b) {
-            case 0:
-                return euVar.c(motionEvent);
-            default:
-                return euVar.d(motionEvent);
-        }
+    public k45(int i) {
+        this.a = i;
     }
 }

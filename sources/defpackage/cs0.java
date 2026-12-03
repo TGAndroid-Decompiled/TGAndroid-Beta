@@ -7,9 +7,9 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public class cs0 extends ub9 {
+public class cs0 extends tb9 {
     public final Context c;
-    public kbb e;
+    public jbb e;
     public cs0 f;
     public ns2 h;
     public boolean r;
@@ -24,25 +24,25 @@ public class cs0 extends ub9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
         return false;
     }
 
     @Override
     public final String F(int i) {
-        t87 t87Var;
+        s87 s87Var;
         TL_stories.StoryItem storyItem;
-        kbb kbbVar = this.e;
-        if (kbbVar != null && i >= 0 && i < kbbVar.i.size() && (t87Var = (t87) this.e.i.get(i)) != null && (storyItem = t87Var.l) != null) {
-            return pf6.e0(storyItem.date, true);
+        jbb jbbVar = this.e;
+        if (jbbVar != null && i >= 0 && i < jbbVar.i.size() && (s87Var = (s87) this.e.i.get(i)) != null && (storyItem = s87Var.l) != null) {
+            return of6.e0(storyItem.date, true);
         }
         return null;
     }
 
     @Override
-    public final void G(mc9 mc9Var, float f, int[] iArr) {
+    public final void G(lc9 lc9Var, float f, int[] iArr) {
         int i;
-        int measuredHeight = mc9Var.getChildAt(0).getMeasuredHeight();
+        int measuredHeight = lc9Var.getChildAt(0).getMeasuredHeight();
         cs0 cs0Var = this.f;
         ds0 ds0Var = this.s;
         if (this == cs0Var) {
@@ -51,7 +51,7 @@ public class cs0 extends ub9 {
             i = ds0Var.d;
         }
         int ceil = (int) (Math.ceil(b() / i) * measuredHeight);
-        int measuredHeight2 = mc9Var.getMeasuredHeight() - mc9Var.getPaddingTop();
+        int measuredHeight2 = lc9Var.getMeasuredHeight() - lc9Var.getPaddingTop();
         if (measuredHeight == 0) {
             iArr[1] = 0;
             iArr[0] = 0;
@@ -64,8 +64,8 @@ public class cs0 extends ub9 {
 
     public final boolean L(int i) {
         TLRPC.User X1;
-        qla qlaVar = this.s.a0;
-        if (this.e != null && (X1 = zg7.s1(qlaVar.b).X1(Long.valueOf(qlaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit) {
+        pla plaVar = this.s.a0;
+        if (this.e != null && (X1 = yg7.s1(plaVar.b).X1(Long.valueOf(plaVar.d))) != null && X1.bot && X1.bot_has_main_app && X1.bot_can_edit) {
             return true;
         }
         return false;
@@ -86,7 +86,7 @@ public class cs0 extends ub9 {
                     ds0Var.I = z;
                 } else if (ds0Var.I || (max = ds0Var.d) == 1) {
                     ds0Var.I = false;
-                    max = Math.max(2, mka.p1);
+                    max = Math.max(2, lka.p1);
                     ds0Var.d = max;
                 }
                 ds0Var.h.x1(max);
@@ -115,19 +115,19 @@ public class cs0 extends ub9 {
 
     @Override
     public void f() {
-        kbb kbbVar = this.e;
-        boolean A = op8.A(kbbVar);
+        jbb jbbVar = this.e;
+        boolean A = np8.A(jbbVar);
         ds0 ds0Var = this.s;
         if (A) {
             ArrayList arrayList = this.d;
             arrayList.clear();
-            ArrayList E = zg7.s1(this.e.c).O1().E(ds0Var.a0.d);
+            ArrayList E = yg7.s1(this.e.c).O1().E(ds0Var.a0.d);
             if (E != null) {
                 for (int i = 0; i < E.size(); i++) {
-                    wbb wbbVar = (wbb) E.get(i);
-                    wdb wdbVar = wbbVar.c;
-                    if (wdbVar != null && !wdbVar.g && TextUtils.equals(wdbVar.K0, kbbVar.E)) {
-                        arrayList.add(wbbVar);
+                    vbb vbbVar = (vbb) E.get(i);
+                    vdb vdbVar = vbbVar.c;
+                    if (vdbVar != null && !vdbVar.g && TextUtils.equals(vdbVar.K0, jbbVar.E)) {
+                        arrayList.add(vbbVar);
                     }
                 }
             }
@@ -144,94 +144,94 @@ public class cs0 extends ub9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         int i2;
         boolean z;
         int i3;
         int i4;
         if (this.e != null) {
-            View view = pd9Var.a;
-            if (!(view instanceof yoa)) {
+            View view = od9Var.a;
+            if (!(view instanceof xoa)) {
                 return;
             }
-            yoa yoaVar = (yoa) view;
-            yoaVar.e0 = true;
+            xoa xoaVar = (xoa) view;
+            xoaVar.e0 = true;
             ds0 ds0Var = this.s;
             ArrayList arrayList = this.d;
             if (i >= 0 && i < arrayList.size()) {
-                wbb wbbVar = (wbb) arrayList.get(i);
-                yoaVar.g0 = false;
-                t87 t87Var = wbbVar.L;
-                if (t87Var == null) {
+                vbb vbbVar = (vbb) arrayList.get(i);
+                xoaVar.g0 = false;
+                s87 s87Var = vbbVar.L;
+                if (s87Var == null) {
                     TL_stories.TL_storyItem tL_storyItem = new TL_stories.TL_storyItem();
-                    long j = wbbVar.a;
+                    long j = vbbVar.a;
                     int i5 = (int) (j ^ (j >>> 32));
                     tL_storyItem.messageId = i5;
                     tL_storyItem.id = i5;
-                    tL_storyItem.attachPath = wbbVar.f;
-                    t87 t87Var2 = new t87(this.e.c, tL_storyItem);
-                    wbbVar.L = t87Var2;
-                    t87Var2.m = wbbVar;
-                    t87Var = t87Var2;
+                    tL_storyItem.attachPath = vbbVar.f;
+                    s87 s87Var2 = new s87(this.e.c, tL_storyItem);
+                    vbbVar.L = s87Var2;
+                    s87Var2.m = vbbVar;
+                    s87Var = s87Var2;
                 }
                 if (this == this.f) {
                     i4 = ds0Var.e;
                 } else {
                     i4 = ds0Var.d;
                 }
-                yoaVar.k(i4, t87Var, false);
-                yoaVar.e0 = true;
-                yoaVar.setReorder(false);
-                yoaVar.i(false, false);
+                xoaVar.k(i4, s87Var, false);
+                xoaVar.e0 = true;
+                xoaVar.setReorder(false);
+                xoaVar.i(false, false);
                 return;
             }
             int size = i - arrayList.size();
             if (size >= 0 && size < this.e.i.size()) {
-                t87 t87Var3 = (t87) this.e.i.get(size);
-                if (t87Var3 != null && this.e.m(t87Var3.e1())) {
+                s87 s87Var3 = (s87) this.e.i.get(size);
+                if (s87Var3 != null && this.e.m(s87Var3.e1())) {
                     z = true;
                 } else {
                     z = false;
                 }
-                yoaVar.g0 = z;
-                yoaVar.setReorder(true);
+                xoaVar.g0 = z;
+                xoaVar.setReorder(true);
                 if (this == this.f) {
                     i3 = ds0Var.e;
                 } else {
                     i3 = ds0Var.d;
                 }
-                yoaVar.k(i3, t87Var3, false);
-                qla qlaVar = ds0Var.a0;
-                if (qlaVar.H.F1 && t87Var3 != null) {
-                    yoaVar.i(qlaVar.c(t87Var3), true);
+                xoaVar.k(i3, s87Var3, false);
+                pla plaVar = ds0Var.a0;
+                if (plaVar.H.F1 && s87Var3 != null) {
+                    xoaVar.i(plaVar.c(s87Var3), true);
                     return;
                 } else {
-                    yoaVar.i(false, false);
+                    xoaVar.i(false, false);
                     return;
                 }
             }
-            yoaVar.g0 = false;
+            xoaVar.g0 = false;
             if (this == this.f) {
                 i2 = ds0Var.e;
             } else {
                 i2 = ds0Var.d;
             }
-            yoaVar.k(i2, null, false);
-            yoaVar.e0 = true;
+            xoaVar.k(i2, null, false);
+            xoaVar.e0 = true;
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        qla qlaVar = this.s.a0;
+    public final od9 x(ViewGroup viewGroup, int i) {
+        pla plaVar = this.s.a0;
         if (this.h == null) {
-            this.h = new ns2(viewGroup.getContext(), qlaVar.c);
+            this.h = new ns2(viewGroup.getContext(), plaVar.c);
         }
-        yoa yoaVar = new yoa(this.c, this.h, qlaVar.b);
-        yoaVar.x0 = true;
-        yoaVar.setGradientView(null);
-        yoaVar.e0 = true;
-        return new pd9(yoaVar);
+        xoa xoaVar = new xoa(this.c, this.h, plaVar.b);
+        xoaVar.x0 = true;
+        xoaVar.setGradientView(null);
+        xoaVar.e0 = true;
+        return new od9(xoaVar);
     }
 
     @Override

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class ave {
-    public static boolean a(defpackage.bd3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ave.a(bd3, boolean):boolean");
+public final class ave implements wv7 {
+    public static final ave a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

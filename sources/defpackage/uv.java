@@ -13,8 +13,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class uv extends View implements yrb {
-    public final sm5 a;
+public final class uv extends View implements xrb {
+    public final rm5 a;
     public final px b;
     public nw c;
     public nw d;
@@ -27,11 +27,11 @@ public final class uv extends View implements yrb {
     public final int w;
     public int x;
 
-    public uv(Activity activity, sm5 sm5Var, px pxVar) {
+    public uv(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
         this.s = ol.M(18.0f);
         this.w = ol.M(10.0f);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
@@ -86,10 +86,10 @@ public final class uv extends View implements yrb {
             canvas.save();
             canvas.translate(this.s, ol.M(10.0f));
             nw nwVar = this.c;
-            sm5 sm5Var = this.a;
+            rm5 rm5Var = this.a;
             int i2 = 0;
             if (nwVar != null) {
-                o.s(sm5Var, canvas, this, 0);
+                o.s(rm5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -98,7 +98,7 @@ public final class uv extends View implements yrb {
             float f = 0.0f;
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                o.s(sm5Var, canvas, this, i);
+                o.s(rm5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
@@ -128,12 +128,12 @@ public final class uv extends View implements yrb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         nw nwVar = this.c;
         px pxVar = this.b;
-        sm5 sm5Var = this.a;
-        if (nwVar != null && (g2 = o.g(sm5Var, pxVar, nwVar)) != null) {
+        rm5 rm5Var = this.a;
+        if (nwVar != null && (g2 = o.g(rm5Var, pxVar, nwVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         nw nwVar2 = this.d;
-        if (nwVar2 != null && (g = o.g(sm5Var, pxVar, nwVar2)) != null) {
+        if (nwVar2 != null && (g = o.g(rm5Var, pxVar, nwVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -142,7 +142,7 @@ public final class uv extends View implements yrb {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) pf6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) of6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -170,7 +170,7 @@ public final class uv extends View implements yrb {
         this.e = z;
         lx lxVar2 = this.n;
         TL_iv.pageRelatedArticle pagerelatedarticle = lxVar2.a.articles.get(lxVar2.b);
-        int M2 = ol.M(mka.U0 - 16);
+        int M2 = ol.M(lka.U0 - 16);
         long j = pagerelatedarticle.photo_id;
         int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         px pxVar = this.b;
@@ -186,12 +186,12 @@ public final class uv extends View implements yrb {
         ImageReceiver imageReceiver2 = this.h;
         if (photo != null) {
             this.f = true;
-            TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.Z0(false), false, null, false);
-            TLRPC.PhotoSize x2 = qe4.x(photo.sizes, 80, true, null, false);
+            TLRPC.PhotoSize x = pe4.x(photo.sizes, ol.Z0(false), false, null, false);
+            TLRPC.PhotoSize x2 = pe4.x(photo.sizes, 80, true, null, false);
             if (x == x2) {
                 x2 = null;
             }
-            imageReceiver2.Z(dr5.i(x, photo), "64_64", dr5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver2.Z(cr5.i(x, photo), "64_64", cr5.i(x2, photo), "64_64_b", null, x.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
@@ -224,7 +224,7 @@ public final class uv extends View implements yrb {
         if (nwVar != null) {
             int lineCount = nwVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = dn9.w(f, this.c.d.getHeight(), M2);
+            this.x = cn9.w(f, this.c.d.getHeight(), M2);
             M6 = this.c.d.getHeight() + M6;
             int i11 = 0;
             while (true) {
@@ -249,18 +249,18 @@ public final class uv extends View implements yrb {
         }
         int i12 = i6;
         if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
-            String format = pf6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String format = of6.D0().h0().format(pagerelatedarticle.published_date * 1000);
             String str3 = pagerelatedarticle.author;
             Object[] objArr = new Object[2];
             objArr[0] = format;
             objArr[i5] = str3;
-            str = pf6.a0(null, null, 2131754025, objArr);
+            str = of6.a0(null, null, 2131754025, objArr);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
             Object[] objArr2 = new Object[i5];
             objArr2[0] = pagerelatedarticle.author;
-            str = pf6.a0(null, null, 2131754041, objArr2);
+            str = of6.a0(null, null, 2131754041, objArr2);
         } else if (pagerelatedarticle.published_date != 0) {
-            str = pf6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            str = of6.D0().h0().format(pagerelatedarticle.published_date * 1000);
         } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
             str = pagerelatedarticle.description;
         } else {
@@ -270,7 +270,7 @@ public final class uv extends View implements yrb {
         String str4 = str;
         lx lxVar3 = this.n;
         if ((pxVar != null && pxVar.H) || i7 != 0) {
-            alignment = g6b.a();
+            alignment = f6b.a();
         } else {
             alignment = Layout.Alignment.ALIGN_NORMAL;
         }
@@ -279,7 +279,7 @@ public final class uv extends View implements yrb {
         if (n != null) {
             int height = n.d.getHeight() + M6;
             if (this.c != null) {
-                height = dn9.w(f, M2, height);
+                height = cn9.w(f, M2, height);
             }
             M6 = height;
             nw nwVar3 = this.d;

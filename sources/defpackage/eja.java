@@ -1,87 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class eja extends nw3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final zja h0;
+import android.text.TextWatcher;
+public final class eja implements TextWatcher {
+    public final byte a;
+    public final yja b;
 
-    public eja(zja zjaVar, Context context, lja ljaVar, stb stbVar) {
-        super(context, ljaVar, null, 1, true, stbVar);
-        this.h0 = zjaVar;
+    public eja(yja yjaVar, byte b) {
+        this.a = b;
+        this.b = yjaVar;
     }
 
     @Override
-    public final void c() {
-        this.h0.O0();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            zv3 editText = this.h0.j1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new dja(editText, (byte) 0));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(j63.f);
-            ofFloat.start();
-            this.d0 = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        r44 emojiView = getEmojiView();
-        zja zjaVar = this.h0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(zjaVar.x2.d);
-        }
-        FrameLayout frameLayout = zjaVar.T1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        cja cjaVar = zjaVar.i1;
-        if (cjaVar != null) {
-            cjaVar.bringToFront();
-        }
-        cja cjaVar2 = zjaVar.l1;
-        if (cjaVar2 != null) {
-            cjaVar2.bringToFront();
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                ol.d3(new e1a(this, (byte) 22));
+                return;
+            default:
+                yja yjaVar = this.b;
+                rja rjaVar = yjaVar.B1;
+                s8b s8bVar = yjaVar.H1;
+                it4 it4Var = yjaVar.p2;
+                if (!TextUtils.isEmpty(it4Var.r.getText())) {
+                    yjaVar.y0(false);
+                }
+                if (yjaVar.r2) {
+                    String obj = it4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (s8bVar != null) {
+                            s8bVar.d.setText(of6.M0(2131747885, null));
+                        }
+                    } else if (yjaVar.w1.getAdapter() != rjaVar) {
+                        int C0 = yjaVar.C0();
+                        s8bVar.d.setText(of6.M0(2131747885, null));
+                        s8bVar.e(false, true);
+                        yjaVar.y0(false);
+                        rjaVar.f();
+                        if (C0 > 0) {
+                            yjaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    vja vjaVar = yjaVar.D1;
+                    if (vjaVar != null) {
+                        vjaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void t(int i, int i2) {
-        zja zjaVar = this.h0;
-        cja cjaVar = zjaVar.i1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
-        } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
-        }
-        zjaVar.m2 = cjaVar.getTop() + zjaVar.l2;
-        cjaVar.invalidate();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

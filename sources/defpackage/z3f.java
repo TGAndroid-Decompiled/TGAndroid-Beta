@@ -1,15 +1,17 @@
 package defpackage;
+public final class z3f implements wv7 {
+    public static final z3f a = new Object();
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-public abstract class z3f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

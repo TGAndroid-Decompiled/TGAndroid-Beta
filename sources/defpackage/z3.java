@@ -1,3 +1,3 @@
 package defpackage;
-public final class z3 extends xwd {
+public final class z3 extends wwd {
 }

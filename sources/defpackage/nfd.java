@@ -1,46 +1,169 @@
 package defpackage;
-public final class nfd extends ofd {
-    public final transient int r;
-    public final transient int s;
-    public final ofd w;
 
-    public nfd(ofd ofdVar, int i, int i2) {
-        super((byte) 1);
-        this.w = ofdVar;
-        this.r = i;
-        this.s = i2;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class nfd extends sad implements List, RandomAccess, j$.util.List {
+    public static final kfd n = new kfd(pfd.w, 0);
+
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Object get(int i) {
-        naf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int m() {
-        return this.w.n() + this.r + this.s;
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int n() {
-        return this.w.n() + this.r;
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            Object obj2 = get(i);
+                            Object obj3 = list.get(i);
+                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
+                            }
+                        }
+                        return true;
+                    }
+                    kfd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final Object[] o() {
-        return this.w.o();
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Override
-    public final ofd subList(int i, int i2) {
-        naf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public int l(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public nfd subList(int i, int i2) {
+        maf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return pfd.w;
+        }
+        return new mfd(this, i, i3);
+    }
+
+    @Override
+    public final kfd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new kfd(this, i);
+        }
+        xt3.g(maf.c(i, size, "index"));
+        return null;
     }
 }

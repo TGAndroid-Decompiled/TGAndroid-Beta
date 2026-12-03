@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 public class sj2 extends Drawable {
-    public static final ya4 h = new ya4((byte) 1);
+    public static final xa4 h = new xa4((byte) 1);
     public float a;
     public final float b;
     public long c;
@@ -38,9 +38,9 @@ public class sj2 extends Drawable {
         fArr[0] = Math.max(0.0f, f2 - 20.0f);
         fArr[1] = f2;
         for (int i2 = 0; i2 < 4; i2++) {
-            ya4 ya4Var = h;
-            fArr[1] = (ya4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (ya4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+            xa4 xa4Var = h;
+            fArr[1] = (xa4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
+            fArr[0] = (xa4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
         }
     }
 

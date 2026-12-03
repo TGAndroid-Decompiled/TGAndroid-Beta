@@ -15,7 +15,7 @@ public final class j61 extends l61 {
         int i2 = this.f;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(dn9.k(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(cn9.k(i, "Index < 0: "));
             }
             throw new ArrayIndexOutOfBoundsException(z00.h(i, i2, "Index > length: ", ", "));
         }

@@ -1,51 +1,76 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class ija implements View.OnTouchListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class ija extends AnimatorListenerAdapter {
     public final byte a;
-    public final Rect b;
-    public final zja c;
+    public final boolean b;
+    public final yja c;
 
-    public ija(zja zjaVar, byte b) {
+    public ija(yja yjaVar, boolean z, byte b) {
         this.a = b;
+        this.c = yjaVar;
+        this.b = z;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        yja yjaVar = this.c;
         switch (b) {
-            case 1:
-                this.c = zjaVar;
-                this.b = new Rect();
+            case 0:
+                AnimatorSet[] animatorSetArr = yjaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
                 return;
             default:
-                this.c = zjaVar;
-                this.b = new Rect();
+                if (animator.equals(yjaVar.u1)) {
+                    yjaVar.u1 = null;
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        zja zjaVar = this.c;
-        Rect rect = this.b;
+        boolean z = this.b;
+        yja yjaVar = this.c;
         switch (b) {
             case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = zjaVar.A2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        zjaVar.A2.d(true);
+                AnimatorSet[] animatorSetArr = yjaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        yjaVar.J1[0].setVisibility(4);
                     }
+                    animatorSetArr[0] = null;
+                    return;
                 }
-                return false;
+                return;
             default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = zjaVar.A2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        zjaVar.A2.d(true);
+                FrameLayout frameLayout = yjaVar.m1;
+                if (animator.equals(yjaVar.u1)) {
+                    if (!z) {
+                        yjaVar.i1.setVisibility(4);
+                        FrameLayout frameLayout2 = yjaVar.T1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        yjaVar.l1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
                     }
+                    yjaVar.u1 = null;
+                    return;
                 }
-                return false;
+                return;
         }
     }
 }

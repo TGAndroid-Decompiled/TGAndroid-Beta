@@ -1,26 +1,9 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class x2a extends fd9 {
+public final class x2a {
     public final byte a;
-    public final yn0 b;
+    public byte b;
 
-    public x2a(yn0 yn0Var, byte b) {
-        this.a = b;
-        this.b = yn0Var;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        yn0 yn0Var = this.b;
-        switch (b) {
-            case 0:
-                ((yk3) yn0Var.c).S();
-                return;
-            default:
-                ((yk3) yn0Var.c).S();
-                return;
-        }
+    public x2a(int i) {
+        this.a = i;
     }
 }

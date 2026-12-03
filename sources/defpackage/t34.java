@@ -3,15 +3,15 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class t34 extends bec {
+public final class t34 extends aec {
     public static final int b = 0;
 
     static {
-        bec.h(new bec());
+        aec.h(new aec());
     }
 
-    public static cec i(TLRPC.StickerSetCovered stickerSetCovered, k34 k34Var, boolean z) {
-        cec L = cec.L(t34.class);
+    public static bec i(TLRPC.StickerSetCovered stickerSetCovered, k34 k34Var, boolean z) {
+        bec L = bec.L(t34.class);
         long j = stickerSetCovered.set.id;
         long j2 = 1 + j;
         L.d = (int) (j2 ^ (j2 >>> 32));
@@ -23,37 +23,37 @@ public final class t34 extends bec {
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        tr4 tr4Var = (tr4) view;
-        Object obj = cecVar.H;
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        sr4 sr4Var = (sr4) view;
+        Object obj = becVar.H;
         if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            tr4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
+            sr4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
         } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((k34) cecVar.I).e;
-            tr4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            tr4Var.c.d(document, null, null, null, false, false);
+            TLRPC.Document document = ((k34) becVar.I).e;
+            sr4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
+            sr4Var.c.d(document, null, null, null, false, false);
         }
-        tr4Var.a(cecVar.e, false);
+        sr4Var.a(becVar.e, false);
     }
 
     @Override
-    public final boolean c(cec cecVar, cec cecVar2) {
-        if (cecVar.C == cecVar2.C && cecVar.e == cecVar2.e) {
+    public final boolean c(bec becVar, bec becVar2) {
+        if (becVar.C == becVar2.C && becVar.e == becVar2.e) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        tr4 tr4Var = new tr4(context, stbVar);
-        tr4Var.setLayoutParams(new bd9(ol.M(64.0f), -1));
-        return tr4Var;
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        sr4 sr4Var = new sr4(context, rtbVar);
+        sr4Var.setLayoutParams(new ad9(ol.M(64.0f), -1));
+        return sr4Var;
     }
 
     @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.C == cecVar2.C) {
+    public final boolean e(bec becVar, bec becVar2) {
+        if (becVar.C == becVar2.C) {
             return true;
         }
         return false;

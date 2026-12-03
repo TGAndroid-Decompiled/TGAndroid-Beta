@@ -7,8 +7,8 @@ public final class du3 implements Comparable {
 
     static {
         int i = fu3.a;
-        b = mqe.a(4611686018427387903L);
-        c = mqe.a(-4611686018427387903L);
+        b = lqe.a(4611686018427387903L);
+        c = lqe.a(-4611686018427387903L);
     }
 
     public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
@@ -60,7 +60,7 @@ public final class du3 implements Comparable {
                     sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
                 }
             } else {
-                of6.i(jg4.n(i3, "Desired length ", " is less than zero."));
+                nf6.i(ig4.n(i3, "Desired length ", " is less than zero."));
                 return;
             }
         }

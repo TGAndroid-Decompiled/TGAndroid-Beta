@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class p4e extends nad implements hhe {
-    public final myd Z(zv7 zv7Var, yxe yxeVar) {
-        myd nadVar;
-        Parcel R = R();
-        int i = fsd.a;
-        R.writeStrongBinder(zv7Var);
-        R.writeInt(1);
-        yxeVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            nadVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
-            if (queryLocalInterface instanceof myd) {
-                nadVar = (myd) queryLocalInterface;
-            } else {
-                nadVar = new nad(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
-            }
+import java.util.concurrent.CancellationException;
+public final class p4e {
+    public static final p4e b;
+    public static final p4e c;
+    public final CancellationException a;
+
+    static {
+        if (ggf.d) {
+            c = null;
+            b = null;
+            return;
         }
-        T.recycle();
-        return nadVar;
+        c = new p4e(null);
+        b = new p4e(null);
+    }
+
+    public p4e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

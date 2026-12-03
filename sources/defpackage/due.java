@@ -1,17 +1,43 @@
 package defpackage;
-public final class due implements xv7 {
-    public static final due a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)));
+import java.util.concurrent.Future;
+public abstract class due {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (future.isDone()) {
+            while (true) {
+                try {
+                    obj = future.get();
+                    break;
+                } catch (InterruptedException unused) {
+                    z = true;
+                } catch (Throwable th) {
+                    if (z) {
+                        Thread.currentThread().interrupt();
+                    }
+                    throw th;
+                }
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+            return obj;
+        }
+        jnb.g(a6f.a("Future was expected to be done: %s", future));
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static vr5 b(RuntimeException runtimeException) {
+        ?? obj = new Object();
+        obj.m(runtimeException);
+        return obj;
+    }
+
+    public static wr5 c(Object obj) {
         if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+            return wr5.b;
         }
-        throw new ClassCastException();
+        return new wr5(obj);
     }
 }

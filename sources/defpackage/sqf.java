@@ -1,48 +1,25 @@
 package defpackage;
-public final class sqf extends oif {
-    public static final sqf r = new sqf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public sqf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        edf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class sqf extends mad {
+    public final arf Z(yv7 yv7Var, mqf mqfVar) {
+        arf createFromParcel;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = fsd.a;
+        obtain.writeStrongBinder(yv7Var);
+        obtain.writeInt(1);
+        mqfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        Parcelable.Creator<arf> creator = arf.CREATOR;
+        if (T.readInt() == 0) {
+            createFromParcel = null;
+        } else {
+            createFromParcel = creator.createFromParcel(T);
+        }
+        arf arfVar = createFromParcel;
+        T.recycle();
+        return arfVar;
     }
 }

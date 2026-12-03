@@ -1,47 +1,41 @@
 package defpackage;
 
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class jz9 implements qic {
-    public final byte a;
-    public final nz9 b;
+import org.telegram.ui.ProfileActivity;
+public final class jz9 extends lz9 {
+    public final TLRPC.User b;
 
-    public jz9(nz9 nz9Var, byte b) {
-        this.a = b;
-        this.b = nz9Var;
+    public jz9(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
     @Override
-    public final void a(Object obj) {
-        boolean z;
-        byte b = this.a;
-        nz9 nz9Var = this.b;
-        switch (b) {
-            case 0:
-                mz9 mz9Var = (mz9) obj;
-                nz9Var.I = null;
-                nz9Var.F = mz9Var;
-                if (mz9Var != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                nz9Var.E = z;
-                nz9Var.a();
-                nz9Var.invalidate();
-                xfb xfbVar = nz9Var.b;
-                if (xfbVar != null) {
-                    xfbVar.run();
-                    return;
-                }
-                return;
-            default:
-                e eVar = (e) obj;
-                mz9 mz9Var2 = nz9Var.F;
-                if (mz9Var2 != null || eVar == null) {
-                    mz9Var2.c(eVar);
-                    return;
-                }
-                return;
+    public final String b() {
+        return lhc.r(this.b);
+    }
+
+    @Override
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id == xgc.h(xgc.t0).e()) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            bundle.putBoolean("my_profile", true);
+            eVar.presentFragment(new ProfileActivity(bundle, null));
+            return;
         }
+        eVar.presentFragment(ProfileActivity.Q2(user.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        oc0 oc0Var = new oc0((rtb) null);
+        TLRPC.User user = this.b;
+        oc0Var.q(user);
+        imageReceiver.U(user, oc0Var, null);
     }
 }

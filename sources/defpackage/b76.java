@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class b76 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+public interface b76 extends d76 {
+    void b(e76 e76Var, u66 u66Var);
 }

@@ -1,32 +1,22 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class hye extends n35 {
+import android.os.Parcel;
+public abstract class hye extends lad implements n3f {
+    public hye() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        if (queryLocalInterface instanceof sgf) {
-            return (sgf) queryLocalInterface;
-        }
-        return new sgf(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        asd.b(parcel);
+        t((ehe) asd.a(parcel, ehe.CREATOR));
+        return true;
     }
 }

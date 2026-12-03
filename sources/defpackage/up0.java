@@ -34,7 +34,7 @@ public final class up0 {
         this.k = new Paint(1);
         tn tnVar = new tn(true, false, true);
         this.l = tnVar;
-        eg0 Y = xtb.Y(0, 9, 9);
+        eg0 Y = wtb.Y(0, 9, 9);
         this.n = Y;
         sj2 sj2Var = new sj2(-1);
         this.o = sj2Var;

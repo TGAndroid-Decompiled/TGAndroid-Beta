@@ -1,50 +1,50 @@
 package defpackage;
-public final class cud implements y1e {
-    public static final cud b = new cud((byte) 0);
-    public final byte a;
+public abstract class cud implements Cloneable {
+    public final eud a;
+    public eud b;
+    public boolean c = false;
 
-    public cud(byte b2) {
-        this.a = b2;
+    public cud(eud eudVar) {
+        this.a = eudVar;
+        this.b = (eud) eudVar.a(4);
     }
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return fud.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final void a(eud eudVar) {
+        b();
+        eud eudVar2 = this.b;
+        b5e b5eVar = b5e.c;
+        b5eVar.getClass();
+        b5eVar.a(eudVar2.getClass()).d(eudVar2, eudVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            eud eudVar = (eud) this.b.a(4);
+            eud eudVar2 = this.b;
+            b5e b5eVar = b5e.c;
+            b5eVar.getClass();
+            b5eVar.a(eudVar.getClass()).d(eudVar, eudVar2);
+            this.b = eudVar;
+            this.c = false;
         }
     }
 
-    @Override
-    public final o5e zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
-            case 0:
-                if (!fud.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (o5e) fud.d(cls.asSubclass(fud.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public final eud c() {
+        boolean z = this.c;
+        eud eudVar = this.b;
+        if (z) {
+            return eudVar;
         }
+        b5e b5eVar = b5e.c;
+        b5eVar.getClass();
+        b5eVar.a(eudVar.getClass()).b(eudVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final Object clone() {
+        cud cudVar = (cud) this.a.a(5);
+        cudVar.a(c());
+        return cudVar;
     }
 }

@@ -1,20 +1,63 @@
 package defpackage;
+public final class cm6 extends pr4 {
+    public final byte f;
 
-import java.util.Arrays;
-public abstract class cm6 {
-    public static final byte[] a;
+    public cm6(wxb wxbVar, byte b) {
+        super(wxbVar);
+        this.f = b;
+    }
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wxb wxbVar = this.e;
+                int e = wxbVar.e(i, i2, z);
+                if (e == -1) {
+                    return wxbVar.a(z);
+                }
+                return e;
+            default:
+                return super.e(i, i2, z);
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+    }
+
+    @Override
+    public final txb f(int i, txb txbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, txbVar, z);
+                txbVar.f = true;
+                return txbVar;
+            default:
+                return super.f(i, txbVar, z);
         }
-        a = bArr;
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                wxb wxbVar = this.e;
+                int k = wxbVar.k(i, i2, z);
+                if (k == -1) {
+                    return wxbVar.c(z);
+                }
+                return k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override
+    public final vxb m(int i, vxb vxbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, vxbVar, j);
+                vxbVar.j = true;
+                return vxbVar;
+            default:
+                return super.m(i, vxbVar, j);
+        }
     }
 }

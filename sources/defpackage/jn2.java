@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
 public abstract class jn2 extends pn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, mu4 mu4Var) {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, lu4 lu4Var) {
         iterable.getClass();
         sb.append(charSequence2);
         int i = 0;
@@ -19,12 +19,12 @@ public abstract class jn2 extends pn2 {
             if (i > 1) {
                 sb.append(charSequence);
             }
-            bjb.a(sb, obj, mu4Var);
+            ajb.a(sb, obj, lu4Var);
         }
         sb.append(charSequence3);
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, mu4 mu4Var, int i) {
+    public static String f(Iterable iterable, String str, String str2, String str3, lu4 lu4Var, int i) {
         String str4;
         String str5;
         if ((i & 1) != 0) {
@@ -42,11 +42,11 @@ public abstract class jn2 extends pn2 {
             str5 = str3;
         }
         if ((i & 32) != 0) {
-            mu4Var = null;
+            lu4Var = null;
         }
         iterable.getClass();
         StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str6, str4, str5, "...", mu4Var);
+        e(iterable, sb, str6, str4, str5, "...", lu4Var);
         return sb.toString();
     }
 
@@ -99,7 +99,7 @@ public abstract class jn2 extends pn2 {
             }
             return a54Var;
         }
-        cqa.h(jg4.n(i, "Requested element count ", " is less than zero."));
+        bqa.h(ig4.n(i, "Requested element count ", " is less than zero."));
         return null;
     }
 
@@ -196,7 +196,7 @@ public abstract class jn2 extends pn2 {
             int size = collection.size();
             if (size != 0) {
                 if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(uo6.b(collection.size()));
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(to6.b(collection.size()));
                     i(iterable, linkedHashSet);
                     return linkedHashSet;
                 }

@@ -1,10 +1,21 @@
 package defpackage;
 
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
-public final class zy5 {
-    public final JsReplyProxyBoundaryInterface a;
+import java.io.Serializable;
+public enum zy5 {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(l61.class, l61.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    public zy5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
+    zy5(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

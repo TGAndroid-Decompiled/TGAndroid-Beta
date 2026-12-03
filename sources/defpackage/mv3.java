@@ -14,7 +14,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public class mv3 extends View {
-    public final nqb a;
+    public final mqb a;
     public final Drawable b;
     public final ImageReceiver c;
     public final Rect d;
@@ -28,16 +28,16 @@ public class mv3 extends View {
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.q0(ol.M(22.66f));
-        this.a = new nqb(str, 14.0f, ol.o());
+        this.a = new mqb(str, 14.0f, ol.o());
         Drawable e = z00.e(context, 2131230875);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
     public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.M(48.0f), false, null, true);
-        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, ol.M(24.0f), false, x, false);
-        this.c.Z(dr5.i(x, photo), "24_24", dr5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
+        TLRPC.PhotoSize x = pe4.x(photo.sizes, ol.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = pe4.x(photo.sizes, ol.M(24.0f), false, x, false);
+        this.c.Z(cr5.i(x, photo), "24_24", cr5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
     @Override

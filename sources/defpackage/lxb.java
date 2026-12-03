@@ -1,48 +1,21 @@
 package defpackage;
-public final class lxb {
-    public static final kxb Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public lxb(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
-        }
-        p2f.a(i, 1, jxb.a.d());
-        throw null;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lxb extends c4 {
+    public static final Parcelable.Creator<lxb> CREATOR = new yse((byte) 23);
+    public long a;
+    public long b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof lxb) && this.a == ((lxb) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
         long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public lxb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+        v4f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        v4f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        v4f.s(parcel, r);
     }
 }

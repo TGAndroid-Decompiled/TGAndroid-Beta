@@ -1,36 +1,28 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class drf extends c4 {
-    public static final Parcelable.Creator<drf> CREATOR = new frf((byte) 0);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-
-    public drf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
+public final class drf extends frf {
+    @Override
+    public final void a(long j, Object obj) {
+        sof sofVar = (sof) ((kqf) nsf.g(obj, j));
+        if (sofVar.a) {
+            sofVar.a = false;
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.s(parcel, r);
+    public final void b(long j, Object obj, Object obj2) {
+        kqf kqfVar = (kqf) nsf.g(obj, j);
+        kqf kqfVar2 = (kqf) nsf.g(obj2, j);
+        int size = kqfVar.size();
+        int size2 = kqfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((sof) kqfVar).a) {
+                kqfVar = kqfVar.zzg(size2 + size);
+            }
+            kqfVar.addAll(kqfVar2);
+        }
+        if (size > 0) {
+            kqfVar2 = kqfVar;
+        }
+        nsf.i(obj, j, kqfVar2);
     }
 }

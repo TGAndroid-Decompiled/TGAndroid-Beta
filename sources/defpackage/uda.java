@@ -1,4 +1,12 @@
 package defpackage;
 public interface uda {
-    void t(vda vdaVar);
+    long e();
+
+    boolean f();
+
+    boolean r(we6 we6Var);
+
+    long s();
+
+    void u(long j);
 }

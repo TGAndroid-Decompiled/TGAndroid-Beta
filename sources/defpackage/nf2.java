@@ -23,7 +23,7 @@ public final class nf2 implements Runnable {
                 return;
             case 2:
                 bw1 bw1Var = eg2Var.q1;
-                e e0 = p7b.e0(bw1Var.getMessagesController().M0(Long.valueOf(-bw1Var.a())), true);
+                e e0 = o7b.e0(bw1Var.getMessagesController().M0(Long.valueOf(-bw1Var.a())), true);
                 ?? obj = new Object();
                 obj.a = true;
                 e0.setResourceProvider(bw1Var.getResourceProvider());

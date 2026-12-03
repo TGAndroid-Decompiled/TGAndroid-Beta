@@ -22,10 +22,10 @@ public final class uz implements Runnable {
     public final Object e;
     public final Object f;
 
-    public uz(dda ddaVar, t87 t87Var, TLRPC.Message message, long j, int i) {
+    public uz(cda cdaVar, s87 s87Var, TLRPC.Message message, long j, int i) {
         this.a = (byte) 11;
-        this.d = ddaVar;
-        this.e = t87Var;
+        this.d = cdaVar;
+        this.e = s87Var;
         this.f = message;
         this.b = j;
         this.c = i;
@@ -35,17 +35,17 @@ public final class uz implements Runnable {
         SQLitePreparedStatement executeFast;
         boolean z;
         boolean z2;
-        pj7 pj7Var = (pj7) this.d;
+        oj7 oj7Var = (oj7) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
         int i = this.c;
         long j = this.b;
-        am6 am6Var = pj7Var.K;
+        zl6 zl6Var = oj7Var.K;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
-                pj7Var.b.beginTransaction();
-                executeFast = pj7Var.b.executeFast("UPDATE dialogs SET folder_id = ?, pinned = ? WHERE did = ?");
+                oj7Var.b.beginTransaction();
+                executeFast = oj7Var.b.executeFast("UPDATE dialogs SET folder_id = ?, pinned = ? WHERE did = ?");
             } catch (Exception e) {
                 e = e;
             }
@@ -67,7 +67,7 @@ public final class uz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, n);
                     executeFast.step();
-                    am6Var.l(n);
+                    zl6Var.l(n);
                 }
             } else if (arrayList2 != null) {
                 int size2 = arrayList2.size();
@@ -83,7 +83,7 @@ public final class uz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, m);
                     executeFast.step();
-                    am6Var.l(m);
+                    zl6Var.l(m);
                 }
             } else {
                 executeFast.requery();
@@ -99,20 +99,20 @@ public final class uz implements Runnable {
                 z2 = z;
             }
             executeFast.dispose();
-            pj7Var.b.commitTransaction();
+            oj7Var.b.commitTransaction();
             if (!z2) {
-                pj7Var.m(1);
+                oj7Var.m(1);
             }
-            pj7Var.u1(false);
-            SQLiteDatabase sQLiteDatabase = pj7Var.b;
+            oj7Var.u1(false);
+            SQLiteDatabase sQLiteDatabase = oj7Var.b;
             if (sQLiteDatabase != null) {
                 sQLiteDatabase.commitTransaction();
             }
         } catch (Exception e2) {
             e = e2;
             sQLitePreparedStatement = executeFast;
-            pj7Var.p(e, true);
-            SQLiteDatabase sQLiteDatabase2 = pj7Var.b;
+            oj7Var.p(e, true);
+            SQLiteDatabase sQLiteDatabase2 = oj7Var.b;
             if (sQLiteDatabase2 != null) {
                 sQLiteDatabase2.commitTransaction();
             }
@@ -122,7 +122,7 @@ public final class uz implements Runnable {
         } catch (Throwable th2) {
             th = th2;
             sQLitePreparedStatement = executeFast;
-            SQLiteDatabase sQLiteDatabase3 = pj7Var.b;
+            SQLiteDatabase sQLiteDatabase3 = oj7Var.b;
             if (sQLiteDatabase3 != null) {
                 sQLiteDatabase3.commitTransaction();
             }
@@ -145,16 +145,16 @@ public final class uz implements Runnable {
 
     private final void c() {
         TL_stories.StoryItem storyItem;
-        xbb xbbVar = (xbb) this.d;
+        wbb wbbVar = (wbb) this.d;
         TLObject tLObject = (TLObject) this.e;
         String str = (String) this.f;
-        int i = xbbVar.a;
-        HashSet hashSet = xbbVar.t;
+        int i = wbbVar.a;
+        HashSet hashSet = wbbVar.t;
         int i2 = this.c;
         if (tLObject != null) {
             TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-            zg7.s1(i).i4(tL_stories_stories.users, false);
-            zg7.s1(i).b4(tL_stories_stories.chats, false);
+            yg7.s1(i).i4(tL_stories_stories.users, false);
+            yg7.s1(i).b4(tL_stories_stories.chats, false);
             for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
                 if (tL_stories_stories.stories.get(i3).id == i2) {
                     storyItem = tL_stories_stories.stories.get(i3);
@@ -163,14 +163,14 @@ public final class uz implements Runnable {
             }
         }
         storyItem = null;
-        xbbVar.W.remove(str);
+        wbbVar.W.remove(str);
         long j = this.b;
         if (storyItem != null) {
             storyItem.dialogId = j;
             TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-            tL_updateStory.peer = zg7.s1(i).y1(j);
+            tL_updateStory.peer = yg7.s1(i).y1(j);
             tL_updateStory.story = storyItem;
-            xbbVar.b0(tL_updateStory);
+            wbbVar.b0(tL_updateStory);
             return;
         }
         Iterator it = hashSet.iterator();
@@ -185,55 +185,55 @@ public final class uz implements Runnable {
             }
         }
         hashSet.add(str);
-        xbbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
+        wbbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
     }
 
     private final void d() {
         String str;
         String str2;
-        bqb bqbVar = (bqb) this.d;
+        aqb aqbVar = (aqb) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
-        am6 am6Var = bqbVar.l;
-        am6 am6Var2 = bqbVar.k;
-        am6 am6Var3 = bqbVar.j;
-        if (this.c == bqbVar.c) {
+        zl6 zl6Var = aqbVar.l;
+        zl6 zl6Var2 = aqbVar.k;
+        zl6 zl6Var3 = aqbVar.j;
+        if (this.c == aqbVar.c) {
             long j = this.b;
-            am6Var3.k(j, arrayList);
-            am6Var2.k(j, arrayList2);
-            ArrayList arrayList3 = (ArrayList) am6Var.f(j);
-            am6Var.l(j);
-            if (j == bqbVar.d) {
-                o17 o17Var = bqbVar.b;
+            zl6Var3.k(j, arrayList);
+            zl6Var2.k(j, arrayList2);
+            ArrayList arrayList3 = (ArrayList) zl6Var.f(j);
+            zl6Var.l(j);
+            if (j == aqbVar.d) {
+                n17 n17Var = aqbVar.b;
                 if (j != 0) {
-                    ArrayList arrayList4 = (ArrayList) am6Var3.f(j);
-                    ArrayList arrayList5 = (ArrayList) am6Var2.f(j);
+                    ArrayList arrayList4 = (ArrayList) zl6Var3.f(j);
+                    ArrayList arrayList5 = (ArrayList) zl6Var2.f(j);
                     if (arrayList4 != null && !arrayList4.isEmpty() && arrayList5 != null) {
-                        o17Var.v0(arrayList5);
-                        b17 b17Var = (b17) o17Var.b;
+                        n17Var.v0(arrayList5);
+                        a17 a17Var = (a17) n17Var.b;
                         if (uh3.D(j)) {
-                            TLRPC.User user = (TLRPC.User) bqbVar.h.f(j);
+                            TLRPC.User user = (TLRPC.User) aqbVar.h.f(j);
                             if (user != null) {
                                 str2 = ix2.m(0, user.first_name, user.last_name);
                             } else {
                                 str2 = "DELETED USER";
                             }
-                            b17Var.a.setQueueTitle(str2);
+                            a17Var.a.setQueueTitle(str2);
                         } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) bqbVar.i.f(-j);
+                            TLRPC.Chat chat = (TLRPC.Chat) aqbVar.i.f(-j);
                             if (chat != null) {
                                 str = chat.title;
                             } else {
                                 str = "DELETED CHAT";
                             }
-                            b17Var.a.setQueueTitle(str);
+                            a17Var.a.setQueueTitle(str);
                         }
-                        t87 t87Var = (t87) arrayList4.get(0);
+                        s87 s87Var = (s87) arrayList4.get(0);
                         nz3 nz3Var = new nz3((byte) 20);
-                        nz3Var.H((long) (t87Var.L0() * 1000.0d));
-                        nz3Var.K("android.media.metadata.ARTIST", t87Var.w1(true));
-                        nz3Var.K("android.media.metadata.TITLE", t87Var.y1(true));
-                        o17Var.s0(new MediaMetadataCompat((Bundle) nz3Var.b));
+                        nz3Var.H((long) (s87Var.L0() * 1000.0d));
+                        nz3Var.K("android.media.metadata.ARTIST", s87Var.w1(true));
+                        nz3Var.K("android.media.metadata.TITLE", s87Var.y1(true));
+                        n17Var.s0(new MediaMetadataCompat((Bundle) nz3Var.b));
                     }
                 }
             }
@@ -259,22 +259,22 @@ public final class uz implements Runnable {
         this.f = runnable;
     }
 
-    public uz(oxa oxaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
+    public uz(nxa nxaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
         this.a = (byte) 9;
-        this.d = oxaVar;
+        this.d = nxaVar;
         this.e = tL_starGiftUnique;
         this.b = j;
         this.f = str;
         this.c = i;
     }
 
-    public uz(Context context, int i, ty4 ty4Var, long j, n05 n05Var) {
+    public uz(Context context, int i, sy4 sy4Var, long j, m05 m05Var) {
         this.a = (byte) 0;
         this.d = context;
         this.c = i;
-        this.e = ty4Var;
+        this.e = sy4Var;
         this.b = j;
-        this.f = n05Var;
+        this.f = m05Var;
     }
 
     public uz(Object obj, int i, long j, Object obj2, Object obj3, byte b) {

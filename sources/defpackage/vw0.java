@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.PasscodeActivity;
-public final class vw0 implements osa {
+public final class vw0 implements nsa {
     public final byte a;
     public final Object b;
 
@@ -12,8 +12,8 @@ public final class vw0 implements osa {
 
     @Override
     public final void M(int i, boolean z) {
-        gl6 gl6Var;
-        l38 l38Var;
+        fl6 fl6Var;
+        k38 k38Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -25,31 +25,31 @@ public final class vw0 implements osa {
                 }
                 return;
             case 1:
-                sl6 sl6Var = (sl6) obj;
-                if (i > ol.M(20.0f) && sl6Var.s1()) {
-                    ol.u1(sl6Var.fragmentView);
+                rl6 rl6Var = (rl6) obj;
+                if (i > ol.M(20.0f) && rl6Var.s1()) {
+                    ol.u1(rl6Var.fragmentView);
                 }
-                if (i <= ol.M(20.0f) && (gl6Var = sl6Var.U) != null) {
-                    gl6Var.run();
-                    sl6Var.U = null;
+                if (i <= ol.M(20.0f) && (fl6Var = rl6Var.U) != null) {
+                    fl6Var.run();
+                    rl6Var.U = null;
                     return;
                 }
                 return;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= ol.M(20.0f) && (l38Var = passcodeActivity.U) != null) {
-                    l38Var.run();
+                if (i >= ol.M(20.0f) && (k38Var = passcodeActivity.U) != null) {
+                    k38Var.run();
                     passcodeActivity.U = null;
                     return;
                 }
                 return;
             default:
-                f1d f1dVar = (f1d) obj;
+                e1d e1dVar = (e1d) obj;
                 if (i <= ol.M(20.0f)) {
                     i = 0;
                 }
-                f1dVar.n = i;
-                f1dVar.onInsets(f1dVar.r, f1dVar.s, f1dVar.w, f1dVar.x);
+                e1dVar.n = i;
+                e1dVar.onInsets(e1dVar.r, e1dVar.s, e1dVar.w, e1dVar.x);
                 return;
         }
     }

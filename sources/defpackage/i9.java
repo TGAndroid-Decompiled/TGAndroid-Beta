@@ -10,27 +10,27 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class i9 extends FrameLayout implements ptb {
+public final class i9 extends FrameLayout implements otb {
     public final a61 a;
     public final un b;
     public final un c;
-    public final ty4 d;
+    public final sy4 d;
     public final Paint e;
     public final yz2 f;
     public final mo2 h;
     public final mo2[] n;
 
-    public i9(Context context, ty4 ty4Var) {
+    public i9(Context context, sy4 sy4Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
         this.f = new yz2(new m0(this, (byte) 3));
         this.h = new mo2(2131231122, 0);
         this.n = new mo2[1];
-        this.d = ty4Var;
+        this.d = sy4Var;
         setPadding(ol.M(14.0f), ol.M(9.0f), ol.M(14.0f), ol.M(9.0f));
         paint.setShadowLayer(ol.M(1.0f), 0.0f, 0.0f, 536870912);
-        paint.setColor(xtb.w0(null, xtb.d6, false));
+        paint.setColor(wtb.w0(null, wtb.d6, false));
         a61 a61Var = new a61(null, context, true);
         this.a = a61Var;
         tn tnVar = a61Var.d;
@@ -44,18 +44,18 @@ public final class i9 extends FrameLayout implements ptb {
         this.b = unVar;
         unVar.setTextSize(ol.M(14.0f));
         unVar.setTypeface(ol.o());
-        vub.U(unVar, xtb.G6, null);
+        uub.U(unVar, wtb.G6, null);
         un unVar2 = new un(context, false, false, false);
         this.c = unVar2;
         unVar2.setTextSize(ol.M(12.0f));
-        TLRPC.Document document = ty4Var.d.sticker;
+        TLRPC.Document document = sy4Var.d.sticker;
         if (document != null) {
             imageView.g(44, 44, document);
         }
-        addView(unVar, tye.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(unVar2, tye.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView((View) imageView, tye.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(a61Var, tye.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(unVar, sye.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(unVar2, sye.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView((View) imageView, sye.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(a61Var, sye.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
@@ -64,29 +64,29 @@ public final class i9 extends FrameLayout implements ptb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) pf6.M0(2131750368, null));
+        spannableStringBuilder.append((CharSequence) of6.M0(2131750368, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        ty4 ty4Var = this.d;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = ty4Var.f;
+        sy4 sy4Var = this.d;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = sy4Var.f;
         if (tL_starGiftAuctionState != null) {
-            this.b.c(pf6.a0(null, null, 2131750367, pf6.E(tL_starGiftAuctionState.current_round, ','), pf6.E(ty4Var.f.total_rounds, ',')), z, true);
+            this.b.c(of6.a0(null, null, 2131750367, of6.E(tL_starGiftAuctionState.current_round, ','), of6.E(sy4Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(pf6.E(ty4Var.e.bid_amount, ','));
-        int d = ty4Var.d();
+        String concat = "⭐️".concat(of6.E(sy4Var.e.bid_amount, ','));
+        int d = sy4Var.d();
         mo2[] mo2VarArr = this.n;
         un unVar = this.c;
         if (d != 2 && d != 3) {
-            unVar.c(f5b.b1(false, ol.T2(pf6.a0(null, null, 2131750370, concat, Integer.valueOf(ty4Var.i))), 0.66f, mo2VarArr), z, true);
-            vub.U(unVar, xtb.G6, null);
+            unVar.c(e5b.b1(false, ol.T2(of6.a0(null, null, 2131750370, concat, Integer.valueOf(sy4Var.i))), 0.66f, mo2VarArr), z, true);
+            uub.U(unVar, wtb.G6, null);
             return;
         }
-        unVar.c(f5b.b1(false, ol.T2(pf6.a0(null, null, 2131750369, concat)), 0.66f, mo2VarArr), z, true);
-        vub.U(unVar, xtb.q7, null);
+        unVar.c(e5b.b1(false, ol.T2(of6.a0(null, null, 2131750369, concat)), 0.66f, mo2VarArr), z, true);
+        uub.U(unVar, wtb.q7, null);
     }
 
     @Override
@@ -109,10 +109,10 @@ public final class i9 extends FrameLayout implements ptb {
     @Override
     public final void updateColors() {
         try {
-            this.e.setColor(xtb.w0(null, xtb.d6, false));
+            this.e.setColor(wtb.w0(null, wtb.d6, false));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

@@ -28,14 +28,14 @@ public final class bp3 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 19.0f);
         textView.setGravity(17);
-        addView(textView, tye.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, sye.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
         long j = zn3Var.b;
         if (j != 0) {
             this.b = dm.m(i2, j, null, 2);
         } else if (zn3Var.f != 0) {
             Drawable mutate = context.getResources().getDrawable(zn3Var.f).mutate();
             this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(xtb.w0(null, xtb.F8, false), PorterDuff.Mode.SRC_IN));
+            mutate.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.F8, false), PorterDuff.Mode.SRC_IN));
         } else if (zn3Var.d) {
             oc ocVar = new oc(context);
             this.c = ocVar;
@@ -48,7 +48,7 @@ public final class bp3 extends FrameLayout {
         textView2.setTextColor(i);
         textView2.setSingleLine(true);
         textView2.setGravity(16);
-        addView(textView2, tye.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        addView(textView2, sye.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(ol.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -76,7 +76,7 @@ public final class bp3 extends FrameLayout {
             }
             float f = min;
             if (f < 1.0f) {
-                int p1 = xtb.p1((1.0f - f) * 0.08f, this.a.getCurrentTextColor());
+                int p1 = wtb.p1((1.0f - f) * 0.08f, this.a.getCurrentTextColor());
                 Paint paint = this.f;
                 paint.setColor(p1);
                 canvas.drawRoundRect(ol.M(1.0f) + M2, height - ol.M(11.0f), (M2 + M) - ol.M(1.0f), height + ol.M(11.0f), ol.M(7.0f), ol.M(7.0f), paint);

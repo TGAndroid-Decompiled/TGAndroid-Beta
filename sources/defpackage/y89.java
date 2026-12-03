@@ -1,317 +1,128 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Build;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.view.View;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class y89 extends FrameLayout {
-    public w89 E;
-    public x89 F;
-    public x89 G;
-    public v89 H;
-    public final ArrayList I;
-    public final ArrayList J;
-    public o77 K;
-    public final stb L;
-    public int a;
-    public final int b;
-    public final t87 c;
-    public final TLRPC.Reaction d;
-    public final q89 e;
-    public final r89 f;
-    public final t89 h;
-    public final ArrayList n;
-    public final LongSparseArray r;
-    public String s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+public final class y89 {
+    public final ImageReceiver a;
+    public dm b;
+    public ea9 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = xgc.t0;
+    public float h = 1.0f;
 
-    public y89(Context context, stb stbVar, int i, t87 t87Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(context);
-        TLRPC.Reaction reaction;
-        int i2;
-        int i3;
-        this.n = new ArrayList();
-        this.r = new LongSparseArray();
-        this.y = true;
-        ArrayList arrayList = new ArrayList();
-        this.I = arrayList;
-        this.J = new ArrayList();
-        this.b = i;
-        this.c = t87Var;
-        if (reactionCount == null) {
-            reaction = null;
-        } else {
-            reaction = reactionCount.reaction;
-        }
-        this.d = reaction;
-        this.L = stbVar;
-        if (reactionCount == null) {
-            i2 = 6;
-        } else {
-            i2 = reactionCount.count;
-        }
-        this.a = i2;
-        q89 q89Var = new q89(this, context, stbVar);
-        this.e = q89Var;
-        v86 v86Var = new v86();
-        q89Var.setLayoutManager(v86Var);
-        if (Build.VERSION.SDK_INT >= 29) {
-            q89Var.setVerticalScrollbarThumbDrawable(new ColorDrawable(xtb.w0(null, xtb.i6, false)));
-        }
-        r89 r89Var = new r89(this, i, context, stbVar, z);
-        this.f = r89Var;
-        q89Var.setAdapter(r89Var);
-        q89Var.setOnItemClickListener(new vj4(this, (byte) 29));
-        q89Var.setOnItemLongClickListener(new i48(this, (byte) 26));
-        q89Var.j(new s89(this, v86Var));
-        q89Var.setVerticalScrollBarEnabled(true);
-        q89Var.setAlpha(0.0f);
-        addView(q89Var, tye.c(-1.0f, -1));
-        t89 t89Var = new t89(this, context, stbVar);
-        this.h = t89Var;
-        t89Var.e(xtb.G8, xtb.i6, -1);
-        t89Var.setIsSingleCell(true);
-        t89Var.setItemsCount(this.a);
-        addView(t89Var, tye.c(-1.0f, -1));
-        if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !zg7.s1(i).L3()) {
-            arrayList.clear();
-            arrayList.add(fa9.d(reaction));
-            e();
-        }
-        if (arrayList.isEmpty()) {
-            i3 = 16;
-        } else {
-            i3 = 23;
-        }
-        t89Var.setViewType(i3);
+    public y89(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    public int getLoadCount() {
-        if (this.d == null) {
-            return 100;
-        }
-        return 50;
-    }
-
-    public final void b(TLObject tLObject) {
-        ArrayList arrayList;
-        if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
-            TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
-            int i = this.b;
-            zg7.s1(i).i4(tL_messages_messageReactionsList.users, false);
-            zg7.s1(i).b4(tL_messages_messageReactionsList.chats, false);
-            HashSet hashSet = new HashSet();
-            int i2 = 0;
-            while (true) {
-                int size = tL_messages_messageReactionsList.reactions.size();
-                arrayList = this.n;
-                if (i2 >= size) {
-                    break;
-                }
-                arrayList.add(tL_messages_messageReactionsList.reactions.get(i2));
-                long B1 = t87.B1(tL_messages_messageReactionsList.reactions.get(i2).peer_id);
-                LongSparseArray longSparseArray = this.r;
-                ArrayList arrayList2 = (ArrayList) longSparseArray.get(B1);
-                if (arrayList2 == null) {
-                    arrayList2 = new ArrayList();
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    if (((TLRPC.MessagePeerReaction) arrayList2.get(i3)).reaction == null) {
-                        arrayList2.remove(i3);
-                        i3--;
-                    }
-                    i3++;
-                }
-                fa9 d = fa9.d(tL_messages_messageReactionsList.reactions.get(i2).reaction);
-                if (d.g != 0) {
-                    hashSet.add(d);
-                }
-                arrayList2.add(tL_messages_messageReactionsList.reactions.get(i2));
-                longSparseArray.put(B1, arrayList2);
-                i2++;
+    public final void a(Canvas canvas) {
+        dm dmVar = this.b;
+        Rect rect = this.c;
+        if (dmVar != null) {
+            ul ulVar = dmVar.k;
+            if (ulVar != null) {
+                ulVar.q0((int) (rect.width() * 0.1f));
             }
-            if (this.d == null) {
-                ArrayList arrayList3 = this.I;
-                arrayList3.clear();
-                arrayList3.addAll(hashSet);
-                e();
-            }
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new um((byte) 12)));
-            this.f.f();
-            if (!this.x) {
-                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                duration.setInterpolator(j63.f);
-                duration.addUpdateListener(new p89(this, (byte) 0));
-                duration.addListener(new kb8(this, (byte) 27));
-                duration.start();
-                f();
-                this.x = true;
-            }
-            String str = tL_messages_messageReactionsList.next_offset;
-            this.s = str;
-            if (str == null) {
-                this.y = false;
-            }
-            this.w = false;
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
             return;
         }
-        this.w = false;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
     }
 
-    public final void c() {
-        this.w = true;
-        int i = this.b;
-        zg7 s1 = zg7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        t87 t87Var = this.c;
-        tL_messages_getMessageReactionsList.peer = s1.j1(t87.B0(t87Var.k));
-        tL_messages_getMessageReactionsList.id = t87Var.e1();
-        tL_messages_getMessageReactionsList.limit = getLoadCount();
-        TLRPC.Reaction reaction = this.d;
-        tL_messages_getMessageReactionsList.reaction = reaction;
-        String str = this.s;
-        tL_messages_getMessageReactionsList.offset = str;
-        if (reaction != null) {
-            tL_messages_getMessageReactionsList.flags |= 1;
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            dm dmVar = this.b;
+            if (dmVar != null) {
+                dmVar.b(this.f);
+                return;
+            }
+            return;
         }
-        if (str != null) {
-            tL_messages_getMessageReactionsList.flags |= 2;
+        imageReceiver.K();
+        dm dmVar2 = this.b;
+        if (dmVar2 != null) {
+            dmVar2.o(this.f);
         }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new g55(this, (byte) 25), 64);
     }
 
-    public final void d(List list) {
-        ArrayList arrayList = this.n;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                k89 k89Var = (k89) it.next();
-                TLObject tLObject = k89Var.a;
-                if (k89Var.c > 0) {
-                    int i = 0;
-                    while (true) {
-                        if (i < arrayList.size()) {
-                            TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) arrayList.get(i);
-                            if (messagePeerReaction != null && messagePeerReaction.date <= 0 && t87.B1(messagePeerReaction.peer_id) == k89Var.b) {
-                                messagePeerReaction.date = k89Var.c;
-                                messagePeerReaction.dateIsSeen = true;
-                                break;
-                            }
-                            i++;
-                        } else {
-                            break;
-                        }
-                    }
-                }
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        ArrayList arrayList2 = new ArrayList(list.size());
-        Iterator it2 = list.iterator();
-        while (it2.hasNext()) {
-            k89 k89Var2 = (k89) it2.next();
-            long j = k89Var2.b;
-            TLObject tLObject2 = k89Var2.a;
-            LongSparseArray longSparseArray = this.r;
-            if (((ArrayList) longSparseArray.get(j)) == null) {
-                TLRPC.TL_messagePeerReaction tL_messagePeerReaction = new TLRPC.TL_messagePeerReaction();
-                tL_messagePeerReaction.reaction = null;
-                if (tLObject2 instanceof TLRPC.User) {
-                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                    tL_messagePeerReaction.peer_id = tL_peerUser;
-                    tL_peerUser.user_id = ((TLRPC.User) tLObject2).id;
-                } else if (tLObject2 instanceof TLRPC.Chat) {
-                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                    tL_messagePeerReaction.peer_id = tL_peerChat;
-                    tL_peerChat.chat_id = ((TLRPC.Chat) tLObject2).id;
-                }
-                tL_messagePeerReaction.date = k89Var2.c;
-                tL_messagePeerReaction.dateIsSeen = true;
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(tL_messagePeerReaction);
-                longSparseArray.put(t87.B1(tL_messagePeerReaction.peer_id), arrayList3);
-                arrayList2.add(tL_messagePeerReaction);
-            }
-        }
-        arrayList.isEmpty();
-        arrayList.addAll(arrayList2);
-        Collections.sort(arrayList, Comparator$CC.comparingInt(new um((byte) 11)));
-        this.f.f();
-        f();
     }
 
-    public final void e() {
+    public final void e(ea9 ea9Var) {
+        String str;
         int i;
-        ArrayList arrayList = this.J;
-        arrayList.clear();
-        ArrayList arrayList2 = new ArrayList();
-        HashSet hashSet = new HashSet();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList3 = this.I;
-            int size = arrayList3.size();
-            i = this.b;
-            if (i2 >= size) {
-                break;
+        if (!Objects.equals(this.e, ea9Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            dm dmVar = this.b;
+            if (dmVar != null) {
+                dmVar.o(this.f);
+                this.b = null;
             }
-            TLRPC.InputStickerSet i1 = t87.i1(dm.e(i, ((fa9) arrayList3.get(i2)).g));
-            if (i1 != null && !hashSet.contains(Long.valueOf(i1.id))) {
-                arrayList2.add(i1);
-                hashSet.add(Long.valueOf(i1.id));
+            this.e = ea9Var;
+            boolean z = this.i;
+            if (z) {
+                str = "60_60_firstframe";
+            } else {
+                str = "60_60";
             }
-            i2++;
+            if (ea9Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(this.d).r.get(ea9Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(cr5.b(tL_availableReaction.select_animation), str, null, null, mr3.f(tL_availableReaction.select_animation, wtb.m6, 0.2f, null), 0L, "tgs", ea9Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            dm dmVar2 = new dm(i, xgc.t0, ea9Var.g);
+            this.b = dmVar2;
+            if (this.g) {
+                dmVar2.b(this.f);
+            }
+            dm dmVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            dmVar3.setColorFilter(porterDuffColorFilter);
         }
-        if (zg7.s1(i).L3()) {
-            return;
-        }
-        arrayList.addAll(arrayList2);
-        o77 o77Var = new o77(this.b, 1, this.L, getContext(), arrayList2);
-        this.K = o77Var;
-        o77Var.L = false;
-    }
-
-    public final void f() {
-        if (this.E != null) {
-            int size = this.n.size();
-            if (size == 0) {
-                size = this.a;
-            }
-            int M = ol.M(size * 50);
-            o77 o77Var = this.K;
-            if (o77Var != null) {
-                M = dn9.w(8.0f, o77Var.getMeasuredHeight(), M);
-            }
-            q89 q89Var = this.e;
-            if (q89Var.getMeasuredHeight() != 0) {
-                M = Math.min(q89Var.getMeasuredHeight(), M);
-            }
-            this.E.f(this, M);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (!this.x && !this.w) {
-            c();
-        }
-    }
-
-    public void setPredictiveCount(int i) {
-        this.a = i;
-        this.h.setItemsCount(i);
     }
 }

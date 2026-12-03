@@ -1,11 +1,17 @@
 package defpackage;
-public final class mqd {
-    public static final int a = 0;
+public final class mqd implements wv7 {
+    public static final mqd a = new Object();
 
     static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

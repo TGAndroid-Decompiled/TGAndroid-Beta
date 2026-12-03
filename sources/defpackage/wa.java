@@ -2,13 +2,13 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-public final class wa extends qfc {
+public final class wa extends pfc {
     public final byte n3 = 3;
     public final Object o3;
 
-    public wa(Context context, int i, rn8 rn8Var, fz8 fz8Var, fz8 fz8Var2, stb stbVar, rla rlaVar) {
-        super(context, i, 0, false, rn8Var, fz8Var, fz8Var2, stbVar, 3, 1);
-        this.o3 = rlaVar;
+    public wa(Context context, int i, qn8 qn8Var, ez8 ez8Var, ez8 ez8Var2, rtb rtbVar, qla qlaVar) {
+        super(context, i, 0, false, qn8Var, ez8Var, ez8Var2, rtbVar, 3, 1);
+        this.o3 = qlaVar;
     }
 
     @Override
@@ -48,7 +48,7 @@ public final class wa extends qfc {
     public final void R1() {
         switch (this.n3) {
             case 2:
-                ol.e0(((kgb) this.o3).b, new lm7(this, (byte) 2));
+                ol.e0(((jgb) this.o3).b, new km7(this, (byte) 2));
                 return;
             default:
                 return;
@@ -96,32 +96,32 @@ public final class wa extends qfc {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((rla) obj).p();
+                ((qla) obj).p();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((nfc) obj).c = -1;
+                ((mfc) obj).c = -1;
                 return;
         }
     }
 
-    public wa(kgb kgbVar, Activity activity, int i, jn7 jn7Var, aq6 aq6Var, w73 w73Var) {
-        super(activity, i, 0, false, jn7Var, aq6Var, null, w73Var, -1, 0);
-        this.o3 = kgbVar;
+    public wa(jgb jgbVar, Activity activity, int i, in7 in7Var, zp6 zp6Var, w73 w73Var) {
+        super(activity, i, 0, false, in7Var, zp6Var, null, w73Var, -1, 0);
+        this.o3 = jgbVar;
     }
 
-    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, po5 po5Var) {
-        super(activity, i, 0, false, cVar, uaVar, null, po5Var);
+    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, oo5 oo5Var) {
+        super(activity, i, 0, false, cVar, uaVar, null, oo5Var);
         this.o3 = fbVar;
     }
 
-    public wa(g32 g32Var, Context context, int i, c cVar, a32 a32Var, a32 a32Var2, stb stbVar) {
-        super(context, i, 0, false, cVar, a32Var, a32Var2, stbVar);
+    public wa(g32 g32Var, Context context, int i, c cVar, a32 a32Var, a32 a32Var2, rtb rtbVar) {
+        super(context, i, 0, false, cVar, a32Var, a32Var2, rtbVar);
         this.o3 = g32Var;
     }
 
-    public wa(nfc nfcVar, nfc nfcVar2, aab aabVar, mfc mfcVar, mfc mfcVar2) {
-        super(nfcVar2, aabVar, mfcVar, mfcVar2);
-        this.o3 = nfcVar;
+    public wa(mfc mfcVar, mfc mfcVar2, z9b z9bVar, lfc lfcVar, lfc lfcVar2) {
+        super(mfcVar2, z9bVar, lfcVar, lfcVar2);
+        this.o3 = mfcVar;
     }
 }

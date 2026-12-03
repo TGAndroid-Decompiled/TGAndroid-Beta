@@ -1,17 +1,19 @@
 package defpackage;
-public final class r3f implements xv7 {
-    public static final r3f a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class r3f {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = e39.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
         }
-        throw new ClassCastException();
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
     }
 }

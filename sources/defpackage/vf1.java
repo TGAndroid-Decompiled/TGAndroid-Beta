@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 public final class vf1 extends FrameLayout {
     public static final int f = 0;
-    public final na6 a;
+    public final ma6 a;
     public final uf1 b;
     public Integer c;
     public ValueAnimator d;
@@ -21,47 +21,47 @@ public final class vf1 extends FrameLayout {
         wf1Var.G = this;
         setPadding(ol.M(18.0f), ol.M(10.0f), ol.M(18.0f), ol.M(17.0f));
         setClipChildren(false);
-        na6 na6Var = new na6(activity, null);
-        this.a = na6Var;
-        na6Var.setTextSize(1, 15.0f);
-        int i2 = xtb.F6;
-        vub.X(na6Var, i2, null);
-        if (pf6.a0) {
+        ma6 ma6Var = new ma6(activity, null);
+        this.a = ma6Var;
+        ma6Var.setTextSize(1, 15.0f);
+        int i2 = wtb.F6;
+        uub.X(ma6Var, i2, null);
+        if (of6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        na6Var.setGravity(i);
-        int i3 = xtb.J6;
-        vub.G(na6Var, i3, null);
-        int i4 = xtb.K6;
-        vub.C(na6Var, i4, null);
-        na6Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
+        ma6Var.setGravity(i);
+        int i3 = wtb.J6;
+        uub.G(ma6Var, i3, null);
+        int i4 = wtb.K6;
+        uub.C(ma6Var, i4, null);
+        ma6Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
         uf1 uf1Var = new uf1((byte) 0, activity, this);
         wf1Var.H = uf1Var;
         this.b = uf1Var;
         uf1Var.setTextSize(1, 15.0f);
-        vub.X(uf1Var, i2, null);
-        uf1Var.setGravity(pf6.a0 ? 5 : 3);
-        vub.G(uf1Var, i3, null);
-        vub.C(uf1Var, i4, null);
+        uub.X(uf1Var, i2, null);
+        uf1Var.setGravity(of6.a0 ? 5 : 3);
+        uub.G(uf1Var, i3, null);
+        uub.C(uf1Var, i4, null);
         uf1Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
-        addView(na6Var, tye.e(-1, -2, 48));
-        addView(uf1Var, tye.e(-1, -2, 48));
+        addView(ma6Var, sye.e(-1, -2, 48));
+        addView(uf1Var, sye.e(-1, -2, 48));
         if (wf1Var.y != 0) {
-            String M0 = pf6.M0(2131752911, null);
+            String M0 = of6.M0(2131752911, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
             int indexOf = M0.indexOf(42);
             int lastIndexOf = M0.lastIndexOf(42);
             if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
                 spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
                 spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-                spannableStringBuilder.setSpan(new gec("https://fragment.com", (psb) null), indexOf, lastIndexOf - 1, 33);
+                spannableStringBuilder.setSpan(new fec("https://fragment.com", (osb) null), indexOf, lastIndexOf - 1, 33);
             }
-            na6Var.setText(spannableStringBuilder);
+            ma6Var.setText(spannableStringBuilder);
             return;
         }
-        na6Var.setText(ol.T2(pf6.M0(2131743301, null)));
+        ma6Var.setText(ol.T2(of6.M0(2131743301, null)));
     }
 
     public final void a() {
@@ -84,15 +84,15 @@ public final class vf1 extends FrameLayout {
         }
         final int i2 = intValue;
         int M = ol.M(27.0f);
-        na6 na6Var = this.a;
-        int height = na6Var.getHeight() + M;
+        ma6 ma6Var = this.a;
+        int height = ma6Var.getHeight() + M;
         if (uf1Var.getVisibility() == 0 && !TextUtils.isEmpty(uf1Var.getText())) {
             i = ol.M(8.0f) + uf1Var.getMeasuredHeight();
         } else {
             i = 0;
         }
         final int i3 = height + i;
-        final float translationY = na6Var.getTranslationY();
+        final float translationY = ma6Var.getTranslationY();
         if (uf1Var.getVisibility() == 0 && !TextUtils.isEmpty(uf1Var.getText())) {
             f2 = ol.M(8.0f) + uf1Var.getMeasuredHeight();
         } else {

@@ -1,171 +1,197 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
 import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
-public final class x9c extends bec {
-    static {
-        bec.h(new bec());
-    }
+import java.util.HashSet;
+public final class x9c extends FrameLayout implements otb {
+    public final rtb a;
+    public boolean b;
+    public final u9c c;
+    public final TextView d;
+    public final FrameLayout.LayoutParams e;
+    public final v9c f;
+    public boolean h;
+    public final ImageView n;
+    public int r;
+    public final tm s;
 
-    public static cec i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, ma6 ma6Var, View.OnClickListener onClickListener2) {
-        cec L = cec.L(x9c.class);
-        L.d = i;
-        L.m = charSequence;
-        L.f = z;
-        L.u = false;
-        L.E = onClickListener;
-        L.H = ma6Var;
-        L.F = onClickListener2;
-        return L;
-    }
-
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ma6 ma6Var;
-        CharSequence cloneSpans;
-        boolean z2;
+    public x9c(Context context, rtb rtbVar) {
+        super(context);
         int i;
-        int i2;
-        int i3;
-        boolean z3;
-        int i4;
-        ImageView imageView;
-        y9c y9cVar = (y9c) view;
-        CharSequence charSequence = cecVar.m;
-        boolean z4 = cecVar.f;
-        View.OnClickListener onClickListener = cecVar.E;
-        Object obj = cecVar.H;
-        if (obj != null) {
-            ma6Var = (ma6) obj;
+        float f;
+        this.r = -1;
+        this.s = new tm(this, 0L, 320L, j63.h);
+        this.a = rtbVar;
+        setClipToPadding(false);
+        setPadding(ol.M(20.0f), 0, ol.M(20.0f), ol.M(16.0f));
+        u9c u9cVar = new u9c(this, context);
+        this.c = u9cVar;
+        ds7.i(u9cVar);
+        u9cVar.setTextSize(1, 16.0f);
+        u9cVar.setMaxLines(1);
+        u9cVar.setSingleLine();
+        u9cVar.setEllipsize(TextUtils.TruncateAt.END);
+        addView(u9cVar, sye.c(-2.0f, -1));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        ig4.u(14.0f, 2131751418, 1, textView, null);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(17);
+        Rect rect = new Rect();
+        Paint.FontMetrics fontMetrics = textView.getPaint().getFontMetrics();
+        textView.getPaint().getTextBounds("x", 0, 1, rect);
+        float B = wt2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rect.top / 2.0f);
+        int round = Math.round(Math.abs(B) * 2.0f);
+        int M = ol.M(8.0f);
+        if (B < 0.0f) {
+            i = round;
         } else {
-            ma6Var = null;
+            i = 0;
         }
-        boolean z5 = cecVar.u;
-        View.OnClickListener onClickListener2 = cecVar.F;
-        ImageView imageView2 = y9cVar.n;
-        TextView textView = y9cVar.d;
-        v9c v9cVar = y9cVar.c;
-        w9c w9cVar = y9cVar.f;
-        if (charSequence == null) {
-            cloneSpans = "";
+        textView.setPadding(M, i, ol.M(8.0f), B <= 0.0f ? 0 : round);
+        d5f.a(textView);
+        Paint.FontMetrics fontMetrics2 = u9cVar.getPaint().getFontMetrics();
+        u9cVar.getPaint().getTextBounds("x", 0, 1, rect);
+        if (u9cVar.getIncludeFontPadding()) {
+            f = fontMetrics2.top;
         } else {
-            cloneSpans = om.cloneSpans(charSequence);
+            f = fontMetrics2.ascent;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(cloneSpans);
-        int i5 = 0;
-        ye6[] ye6VarArr = (ye6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ye6.class);
-        if (ye6VarArr != null) {
-            while (i5 < ye6VarArr.length) {
-                int spanStart = spannableStringBuilder.getSpanStart(ye6VarArr[i5]);
-                int spanEnd = spannableStringBuilder.getSpanEnd(ye6VarArr[i5]);
-                boolean z6 = z5;
-                spannableStringBuilder.removeSpan(ye6VarArr[i5]);
-                int i6 = i5;
-                ye6 ye6Var = ye6VarArr[i6];
-                View.OnClickListener onClickListener3 = onClickListener2;
-                ye6 ye6Var2 = new ye6(w9cVar, ye6Var.a, ye6Var.d, null);
-                ye6 ye6Var3 = ye6VarArr[i6];
-                ye6Var2.f = ye6Var3.f;
-                ye6Var2.h = ye6Var3.h;
-                ye6Var2.n = ye6Var3.n;
-                if (ye6Var3.n && lo2.h(xtb.v0(xtb.G6, y9cVar.a)) > 0.5d) {
-                    float max = Math.max(0.05f, ye6VarArr[i6].h);
-                    imageView = imageView2;
-                    ye6Var2.a(xtb.p1(Math.min(1.0f, 0.07f / max), -1), xtb.p1(Math.min(1.0f, 0.115f / max), -1));
-                } else {
-                    imageView = imageView2;
-                }
-                spannableStringBuilder.setSpan(ye6Var2, spanStart, spanEnd, 33);
-                i5 = i6 + 1;
-                z5 = z6;
-                onClickListener2 = onClickListener3;
-                imageView2 = imageView;
-            }
-        }
-        View.OnClickListener onClickListener4 = onClickListener2;
-        boolean z7 = z5;
-        ImageView imageView3 = imageView2;
-        if (y9cVar.h && !z4) {
-            z2 = 0;
-            v9cVar.setVisibility(0);
-            w9cVar.setVisibility(0);
-            ViewPropertyAnimator withEndAction = v9cVar.animate().alpha(0.0f).withEndAction(new dyb(y9cVar, (byte) 7));
-            TimeInterpolator timeInterpolator = j63.h;
-            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
-            w9cVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
-        } else {
-            z2 = 0;
-            if (z4) {
-                i = 0;
+        addView(textView, sye.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-f)) - ol.M(9.0f)) / ol.p), 0.0f, 0.0f));
+        ?? kvaVar = new kva(context);
+        this.f = kvaVar;
+        ds7.i(kvaVar);
+        kvaVar.setTextSize(1, 16.0f);
+        kvaVar.setTextIsSelectable(true);
+        FrameLayout.LayoutParams c = sye.c(-2.0f, -1);
+        this.e = c;
+        addView((View) kvaVar, c);
+        ImageView imageView = new ImageView(context);
+        this.n = imageView;
+        imageView.setImageResource(2131232111);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(of6.M0(2131751724, null));
+        d5f.a(imageView);
+        addView(imageView, sye.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
+        imageView.setVisibility(8);
+        updateColors();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.L6));
+        hashSet.add(Integer.valueOf(wtb.lg));
+        hashSet.add(Integer.valueOf(wtb.mg));
+        hashSet.add(Integer.valueOf(wtb.Fi));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), this.s.e(false, this.r));
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        View view;
+        super.onDraw(canvas);
+        if (this.b) {
+            if (this.h) {
+                view = this.c;
             } else {
-                i = 8;
+                view = this.f;
             }
-            v9cVar.setVisibility(i);
-            if (!z4) {
-                i2 = 0;
+            Paint U0 = wtb.U0("paintDivider", this.a);
+            if (U0 == null) {
+                U0 = wtb.j0;
+            }
+            Paint paint = U0;
+            if (of6.a0) {
+                canvas.drawRect(0.0f, getMeasuredHeight() - 1, view.getRight(), getMeasuredHeight(), paint);
             } else {
-                i2 = 8;
+                canvas.drawRect(view.getLeft(), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), paint);
             }
-            w9cVar.setVisibility(i2);
         }
-        y9cVar.h = z4;
-        if (z4) {
-            i3 = z2;
-        } else {
-            i3 = 8;
-        }
-        textView.setVisibility(i3);
-        textView.setOnClickListener(onClickListener);
-        y9cVar.setClipChildren(z4);
-        v9cVar.setText(spannableStringBuilder);
-        w9cVar.setText(spannableStringBuilder);
-        if (!z7 && (ye6VarArr == null || ye6VarArr.length == 0)) {
-            z3 = true;
-        } else {
-            z3 = z2;
-        }
-        w9cVar.setTextIsSelectable(z3);
-        w9cVar.setOnLinkPressListener(ma6Var);
-        if (onClickListener4 != null) {
-            i4 = z2;
-        } else {
-            i4 = 8;
-        }
-        imageView3.setVisibility(i4);
-        imageView3.setOnClickListener(onClickListener4);
-        y9cVar.b = z;
-        y9cVar.setWillNotDraw(!z);
     }
 
     @Override
-    public final boolean c(cec cecVar, cec cecVar2) {
-        if (TextUtils.equals(cecVar.m, cecVar2.m) && cecVar.f == cecVar2.f) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        this.r = getMeasuredHeight();
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        FrameLayout.LayoutParams layoutParams = this.e;
+        layoutParams.bottomMargin = 0;
+        super.onMeasure(makeMeasureSpec, i2);
+        if (this.n.getVisibility() == 0) {
+            Layout layout = this.f.getLayout();
+            if (layout.getLineCount() > 0 && layout.getLineRight(layout.getLineCount() - 1) > layout.getWidth() - ol.M(42.0f)) {
+                layoutParams.bottomMargin = ol.M(26.0f);
+                super.onMeasure(makeMeasureSpec, i2);
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new y9c(context, stbVar);
-    }
-
-    @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.d == cecVar2.d) {
-            return true;
+        if (getMeasuredHeight() > this.r && !this.h) {
+            this.r = getMeasuredHeight();
+            invalidate();
+            return;
         }
-        return false;
+        int measuredHeight = getMeasuredHeight();
+        this.r = measuredHeight;
+        this.s.e(true, measuredHeight);
+    }
+
+    public void setHandlesColor(int i) {
+        v9c v9cVar = this.f;
+        if (Build.VERSION.SDK_INT >= 29 && !caf.b()) {
+            try {
+                Drawable textSelectHandleLeft = v9cVar.getTextSelectHandleLeft();
+                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                textSelectHandleLeft.setColorFilter(i, mode);
+                v9cVar.setTextSelectHandleLeft(textSelectHandleLeft);
+                Drawable textSelectHandle = v9cVar.getTextSelectHandle();
+                textSelectHandle.setColorFilter(i, mode);
+                v9cVar.setTextSelectHandle(textSelectHandle);
+                Drawable textSelectHandleRight = v9cVar.getTextSelectHandleRight();
+                textSelectHandleRight.setColorFilter(i, mode);
+                v9cVar.setTextSelectHandleRight(textSelectHandleRight);
+            } catch (Exception unused) {
+            }
+        }
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void updateColors() {
+        int i = wtb.G6;
+        rtb rtbVar = this.a;
+        this.c.setTextColor(wtb.v0(i, rtbVar));
+        int i2 = wtb.L6;
+        int v0 = wtb.v0(i2, rtbVar);
+        TextView textView = this.d;
+        textView.setTextColor(v0);
+        textView.setBackground(wtb.b0(ol.M(9.0f), wtb.p1(0.1f, wtb.v0(i2, rtbVar))));
+        int v02 = wtb.v0(i, rtbVar);
+        v9c v9cVar = this.f;
+        v9cVar.setTextColor(v02);
+        v9cVar.setLinkTextColor(wtb.v0(i2, rtbVar));
+        v9cVar.setHighlightColor(wtb.v0(wtb.lg, rtbVar));
+        setHandlesColor(wtb.v0(wtb.mg, rtbVar));
+        int i3 = wtb.Fi;
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(wtb.v0(i3, rtbVar), PorterDuff.Mode.SRC_IN);
+        ImageView imageView = this.n;
+        imageView.setColorFilter(porterDuffColorFilter);
+        imageView.setBackground(wtb.f0(wtb.p1(0.1f, wtb.v0(i3, rtbVar)), 1, -1));
     }
 }

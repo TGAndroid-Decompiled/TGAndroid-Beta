@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class te2 extends sc9 {
+public final class te2 extends rc9 {
     public final Context c;
     public final ue2 d;
 
@@ -42,9 +42,9 @@ public final class te2 extends sc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         int i2;
-        View view = pd9Var.a;
+        View view = od9Var.a;
         int d = d(i);
         ue2 ue2Var = this.d;
         if (d != 0) {
@@ -58,38 +58,38 @@ public final class te2 extends sc9 {
                 }
                 return;
             }
-            ((gj5) view).setText(pf6.M0(2131747536, null));
+            ((fj5) view).setText(of6.M0(2131747536, null));
             return;
         }
-        grb grbVar = (grb) view;
-        vub.X(grbVar.getTextView(), xtb.B6, null);
+        frb frbVar = (frb) view;
+        uub.X(frbVar.getTextView(), wtb.B6, null);
         int i3 = ue2Var.s;
         if (i3 == 1) {
-            grbVar.setText(pf6.M0(2131751104, null));
+            frbVar.setText(of6.M0(2131751104, null));
         } else if (i3 == 0) {
-            grbVar.setText(pf6.M0(2131751116, null));
+            frbVar.setText(of6.M0(2131751116, null));
         } else if (i3 == 2) {
-            grbVar.setText(pf6.M0(2131751386, null));
+            frbVar.setText(of6.M0(2131751386, null));
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return new pd9(new ub0(context, false, false));
+                    return new od9(new ub0(context, false, false));
                 }
                 FrameLayout frameLayout = new FrameLayout(context);
                 ue2 ue2Var = this.d;
                 ol.C2(ue2Var.r);
                 frameLayout.addView(ue2Var.r);
-                frameLayout.setLayoutParams(new bd9(-1, -2));
-                return new pd9(frameLayout);
+                frameLayout.setLayoutParams(new ad9(-1, -2));
+                return new od9(frameLayout);
             }
-            return new pd9(new gj5(context, 23));
+            return new od9(new fj5(context, 23));
         }
-        return new pd9(new grb(context));
+        return new od9(new frb(context));
     }
 }

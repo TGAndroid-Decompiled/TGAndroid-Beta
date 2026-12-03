@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class wt1 extends bi8 {
+public final class wt1 extends ai8 {
     public final ArrayList a;
     public final boolean[] b;
     public final bw1 c;
@@ -13,7 +13,7 @@ public final class wt1 extends bi8 {
     }
 
     @Override
-    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
         ArrayList arrayList = this.a;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             if (!this.b[size]) {
@@ -29,7 +29,7 @@ public final class wt1 extends bi8 {
     }
 
     @Override
-    public final gr5 k(int i) {
+    public final fr5 k(int i) {
         return null;
     }
 
@@ -39,7 +39,7 @@ public final class wt1 extends bi8 {
     }
 
     @Override
-    public final int D(int i, pkc pkcVar) {
+    public final int D(int i, okc okcVar) {
         return i;
     }
 }

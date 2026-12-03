@@ -57,7 +57,7 @@ public abstract class i64 extends FrameLayout {
 
     public final void b() {
         j64 j64Var = this.h;
-        jb9 selectionBounds = j64Var.getSelectionBounds();
+        ib9 selectionBounds = j64Var.getSelectionBounds();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
         layoutParams.leftMargin = (int) selectionBounds.a;
         layoutParams.topMargin = (int) selectionBounds.b;

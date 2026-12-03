@@ -1,20 +1,23 @@
 package defpackage;
 
 import org.telegram.ui.PhotoViewer;
-public final class kg8 implements Runnable {
+public final class kg8 implements oh5 {
     public final PhotoViewer a;
 
     public kg8(PhotoViewer photoViewer) {
         this.a = photoViewer;
     }
 
-    @Override
-    public final void run() {
+    public final void a(int i) {
         PhotoViewer photoViewer = this.a;
-        t87 t87Var = photoViewer.S4;
-        if (t87Var == null) {
-            return;
+        photoViewer.O4 = -1;
+        fr5 fr5Var = photoViewer.i5;
+        if (fr5Var != null) {
+            fr5Var.a();
+            photoViewer.i5 = null;
         }
-        qe4.H(t87Var.K1).d0(photoViewer.S4.F0(), true, false);
+        photoViewer.k5 = true;
+        photoViewer.K1(i);
+        photoViewer.k5 = false;
     }
 }

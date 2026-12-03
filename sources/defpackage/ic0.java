@@ -9,7 +9,7 @@ public final class ic0 extends View {
     public final tm b;
     public boolean c;
     public boolean d;
-    public final y45 e;
+    public final x45 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -23,7 +23,7 @@ public final class ic0 extends View {
         this.x = lc0Var;
         tm tmVar = new tm(400L, ol.H);
         this.b = tmVar;
-        this.e = new y45();
+        this.e = new x45();
         tmVar.a = this;
     }
 

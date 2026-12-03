@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class iy0 extends FrameLayout implements ptb {
+public abstract class iy0 extends FrameLayout implements otb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final w59 n;
+    public final v59 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new w59((byte) 3);
+        this.n = new v59((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -78,7 +78,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
             this.h.setDuration((int) ((Math.max(0.0f, translationY) / ol.a1(false, 0.8f)) * 250.0f));
             this.h.setInterpolator(j63.f);
             this.h.addListener(new hy0(this, (byte) 0));
-            es7.e().k(es7.j1, 512);
+            ds7.e().k(ds7.j1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
         if (i2 >= 26) {
             int i3 = ky0Var.E0;
             if (i3 >= 0) {
-                paint.setColor(xtb.v0(i3, ky0Var.H0));
+                paint.setColor(wtb.v0(i3, ky0Var.H0));
             } else {
                 paint.setColor(ky0Var.F0);
             }
@@ -346,7 +346,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
         if (ky0Var.h && ky0Var.f != null && ky0Var.e != 0) {
             int i5 = ky0Var.a0;
             if (i5 >= 0) {
-                i = xtb.v0(i5, ky0Var.H0);
+                i = wtb.v0(i5, ky0Var.H0);
             } else {
                 i = 0;
             }
@@ -485,7 +485,7 @@ public abstract class iy0 extends FrameLayout implements ptb {
             int i = ky0.g1;
             ky0Var.x0();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         ky0Var.l0();
     }

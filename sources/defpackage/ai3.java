@@ -75,7 +75,7 @@ public final class ai3 extends FrameLayout {
         TextView textView = this.b;
         TextView textView2 = this.c;
         int visibility = textView2.getVisibility();
-        boolean z = pf6.a0;
+        boolean z = of6.a0;
         float f3 = 61.0f;
         int i3 = 3;
         if (visibility == 0) {
@@ -93,7 +93,7 @@ public final class ai3 extends FrameLayout {
             if (!z) {
                 f3 = this.f;
             }
-            d = tye.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
+            d = sye.d(-1, -1.0f, i4, f2, 0.0f, f3, 0.0f);
         } else {
             if (z) {
                 i = 5;
@@ -109,22 +109,22 @@ public final class ai3 extends FrameLayout {
             if (z) {
                 f3 = this.f;
             }
-            d = tye.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
+            d = sye.d(-1, -1.0f, i5, f, 0.0f, f3, 0.0f);
         }
         textView.setLayoutParams(d);
         RadioButton radioButton = this.d;
         int visibility2 = textView2.getVisibility();
-        boolean z2 = pf6.a0;
+        boolean z2 = of6.a0;
         if (visibility2 == 0) {
             if (z2) {
                 i3 = 5;
             }
-            d2 = tye.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+            d2 = sye.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
         } else {
             if (!z2) {
                 i3 = 5;
             }
-            d2 = tye.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+            d2 = sye.d(22, 22.0f, i3 | 48, 20.0f, 15.0f, 20.0f, 0.0f);
         }
         radioButton.setLayoutParams(d2);
     }
@@ -134,7 +134,7 @@ public final class ai3 extends FrameLayout {
         float f;
         if (this.e) {
             float f2 = 0.0f;
-            if (pf6.a0) {
+            if (of6.a0) {
                 f = 0.0f;
             } else {
                 f = this.f;
@@ -142,10 +142,10 @@ public final class ai3 extends FrameLayout {
             float M = ol.M(f);
             float height = getHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (pf6.a0) {
+            if (of6.a0) {
                 f2 = this.f;
             }
-            canvas.drawLine(M, height, measuredWidth - ol.M(f2), getHeight() - 1, xtb.j0);
+            canvas.drawLine(M, height, measuredWidth - ol.M(f2), getHeight() - 1, wtb.j0);
         }
     }
 
@@ -165,7 +165,7 @@ public final class ai3 extends FrameLayout {
         this.d.measure(View.MeasureSpec.makeMeasureSpec(ol.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(22.0f), 1073741824));
         if (textView.getVisibility() == 0) {
             textView.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-            M = op8.B(12.0f, textView.getMeasuredWidth(), M);
+            M = np8.B(12.0f, textView.getMeasuredWidth(), M);
         }
         this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
     }

@@ -1,49 +1,31 @@
 package defpackage;
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.tl.TL_stories;
 public final class gcb implements Runnable {
     public final byte a;
-    public final icb b;
-    public final long c;
-    public final int d;
+    public final hcb b;
+    public final TL_stories.PeerStories c;
 
-    public gcb(icb icbVar, long j, int i, byte b) {
+    public gcb(hcb hcbVar, TL_stories.PeerStories peerStories, byte b) {
         this.a = b;
-        this.b = icbVar;
-        this.c = j;
-        this.d = i;
+        this.b = hcbVar;
+        this.c = peerStories;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
-        icb icbVar = this.b;
+        TL_stories.PeerStories peerStories = this.c;
+        hcb hcbVar = this.b;
         switch (b) {
             case 0:
-                pj7 pj7Var = icbVar.b;
-                SQLiteDatabase sQLiteDatabase = pj7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    pj7Var.p(th, true);
-                    return;
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    hcbVar.l(uh3.n(peerStories.peer), peerStories.stories.get(i));
                 }
+                return;
             default:
-                pj7 pj7Var2 = icbVar.b;
-                SQLiteDatabase sQLiteDatabase2 = pj7Var2.b;
-                try {
-                    Locale locale2 = Locale.US;
-                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
-                    return;
-                } catch (Throwable th2) {
-                    pj7Var2.p(th2, true);
-                    return;
-                }
+                hcbVar.g(uh3.n(peerStories.peer), peerStories);
+                return;
         }
     }
 }

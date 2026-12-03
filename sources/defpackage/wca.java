@@ -1,23 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wca {
-    public String a;
-    public String b;
-    public boolean c;
-    public String d;
-    public boolean e;
-    public TLRPC.TL_inputStickerSetItem f;
-    public pkc g;
+public final class wca implements RequestDelegate {
+    public final TLRPC.TL_stickers_createStickerSet a;
+    public final xca b;
 
-    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
-        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
-        tL_inputMediaUploadedDocument.file = inputFile;
-        tL_inputMediaUploadedDocument.mime_type = this.d;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_uploadMedia, new vca(this, runnable), 2);
+    public wca(xca xcaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = xcaVar;
+        this.a = tL_stickers_createStickerSet;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ol.d3(new uu8(this, tL_error, this.a, tLObject));
     }
 }

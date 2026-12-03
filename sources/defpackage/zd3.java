@@ -3,33 +3,33 @@ public abstract class zd3 {
     public static final int[] a;
 
     static {
-        int[] iArr = new int[v66.values().length];
+        int[] iArr = new int[u66.values().length];
         try {
-            iArr[v66.ON_CREATE.ordinal()] = 1;
+            iArr[u66.ON_CREATE.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
         try {
-            iArr[v66.ON_START.ordinal()] = 2;
+            iArr[u66.ON_START.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
         try {
-            iArr[v66.ON_RESUME.ordinal()] = 3;
+            iArr[u66.ON_RESUME.ordinal()] = 3;
         } catch (NoSuchFieldError unused3) {
         }
         try {
-            iArr[v66.ON_PAUSE.ordinal()] = 4;
+            iArr[u66.ON_PAUSE.ordinal()] = 4;
         } catch (NoSuchFieldError unused4) {
         }
         try {
-            iArr[v66.ON_STOP.ordinal()] = 5;
+            iArr[u66.ON_STOP.ordinal()] = 5;
         } catch (NoSuchFieldError unused5) {
         }
         try {
-            iArr[v66.ON_DESTROY.ordinal()] = 6;
+            iArr[u66.ON_DESTROY.ordinal()] = 6;
         } catch (NoSuchFieldError unused6) {
         }
         try {
-            iArr[v66.ON_ANY.ordinal()] = 7;
+            iArr[u66.ON_ANY.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
         a = iArr;

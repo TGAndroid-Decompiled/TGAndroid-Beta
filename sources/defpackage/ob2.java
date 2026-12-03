@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public final class ob2 extends FrameLayout implements ptb {
+public final class ob2 extends FrameLayout implements otb {
     public float E;
     public boolean F;
     public float G;
@@ -27,7 +27,7 @@ public final class ob2 extends FrameLayout implements ptb {
     public int P;
     public float Q;
     public boolean R;
-    public l9d a;
+    public k9d a;
     public final tb b;
     public final FrameLayout c;
     public final gd d;
@@ -51,10 +51,10 @@ public final class ob2 extends FrameLayout implements ptb {
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, tye.e(-1, -2, 80));
+        addView(frameLayout, sye.e(-1, -2, 80));
         gd gdVar = new gd((byte) 13, context, this);
         this.d = gdVar;
-        addView(gdVar, tye.e(-1, -2, 80));
+        addView(gdVar, sye.e(-1, -2, 80));
         this.b = new tb((byte) 8, context, this);
     }
 
@@ -88,21 +88,21 @@ public final class ob2 extends FrameLayout implements ptb {
 
     public final void c() {
         int i;
-        e9d e9dVar = ((o9d) this.a).r;
-        if (e9dVar != null) {
-            i = e9dVar.a.f(2).d;
+        d9d d9dVar = ((n9d) this.a).r;
+        if (d9dVar != null) {
+            i = d9dVar.a.f(2).d;
         } else {
             i = 0;
         }
-        float c = ((o9d) this.a).c();
+        float c = ((n9d) this.a).c();
         gd gdVar = this.d;
         int childCount = gdVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = gdVar.getChildAt(i2);
-            if (childAt instanceof zs5) {
-                zs5 zs5Var = (zs5) childAt;
-                zs5Var.a(i);
-                zs5Var.b(c);
+            if (childAt instanceof ys5) {
+                ys5 ys5Var = (ys5) childAt;
+                ys5Var.a(i);
+                ys5Var.b(c);
             }
         }
     }
@@ -112,11 +112,11 @@ public final class ob2 extends FrameLayout implements ptb {
         int i;
         WindowInsets rootWindowInsets;
         int i2;
-        this.y = ((o9d) this.a).d();
-        this.E = ((o9d) this.a).c();
+        this.y = ((n9d) this.a).d();
+        this.E = ((n9d) this.a).c();
         int i3 = 0;
         boolean z2 = true;
-        if (((o9d) this.a).s != 1) {
+        if (((n9d) this.a).s != 1) {
             z = true;
         } else {
             z = false;
@@ -137,7 +137,7 @@ public final class ob2 extends FrameLayout implements ptb {
         }
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) gdVar.getLayoutParams();
         int i4 = layoutParams.height;
-        int i5 = ((o9d) this.a).x;
+        int i5 = ((n9d) this.a).x;
         if (i4 != i5) {
             layoutParams.height = i5;
             requestLayout();
@@ -312,8 +312,8 @@ public final class ob2 extends FrameLayout implements ptb {
         gm0Var2.o();
     }
 
-    public void setWindowInsetsProvider(l9d l9dVar) {
-        this.a = l9dVar;
+    public void setWindowInsetsProvider(k9d k9dVar) {
+        this.a = k9dVar;
     }
 
     @Override

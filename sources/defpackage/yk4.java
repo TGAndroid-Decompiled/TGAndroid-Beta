@@ -1,6 +1,4 @@
 package defpackage;
-public class yk4 extends s40 {
-    public yk4(int r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk4.<init>(int, java.lang.String):void");
-    }
+public final class yk4 {
+    public final bl4 a;
 }

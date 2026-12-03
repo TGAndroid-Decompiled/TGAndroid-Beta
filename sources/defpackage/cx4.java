@@ -1,54 +1,31 @@
 package defpackage;
-
-import java.util.Arrays;
 public final class cx4 {
-    public final byte a;
-    public final int b;
+    public final String a;
+    public final String b;
     public final String c;
-    public final ew4 d;
-    public ew4[] e;
-    public int f;
-    public int g = -1;
+    public final String d;
+    public final oi2 e;
 
-    public cx4(int i, int i2, String str, ew4 ew4Var, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = ew4Var;
-        this.e = new ew4[Math.max(1, i3)];
+    public cx4(String str, String str2, String str3, String str4, oi2 oi2Var) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = oi2Var;
     }
 
-    public final void a(ew4 ew4Var) {
-        if (ew4Var.c && this.g < 0) {
-            this.g = this.f;
-        }
-        int i = this.f;
-        ew4[] ew4VarArr = this.e;
-        if (i == ew4VarArr.length) {
-            ew4VarArr = (ew4[]) Arrays.copyOf(ew4VarArr, i << 1);
-            this.e = ew4VarArr;
-        }
-        int i2 = this.f;
-        this.f = i2 + 1;
-        ew4VarArr[i2] = ew4Var;
-    }
-
-    public final bw4 b(boolean z) {
-        ew4[] ew4VarArr;
-        int i;
-        int i2;
-        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
-            ew4[] ew4VarArr2 = this.e;
-            ew4VarArr = ex4.e(ew4VarArr2, i, ew4VarArr2, i, i2);
-        } else {
-            int i3 = this.f;
-            ew4[] ew4VarArr3 = this.e;
-            if (i3 == ew4VarArr3.length) {
-                ew4VarArr = ew4VarArr3;
-            } else {
-                ew4VarArr = (ew4[]) Arrays.copyOf(ew4VarArr3, i3);
+    public final boolean equals(Object obj) {
+        if (obj instanceof cx4) {
+            cx4 cx4Var = (cx4) obj;
+            if (this.a.equals(cx4Var.a) && this.b.equals(cx4Var.b) && this.c.equals(cx4Var.c) && this.d.equals(cx4Var.d) && this.e == cx4Var.e) {
+                return true;
             }
+            return false;
         }
-        return new bw4(this.a, this.b, this.c, this.d, ew4VarArr);
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

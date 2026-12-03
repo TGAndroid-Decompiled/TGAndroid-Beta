@@ -1,20 +1,24 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class bl7 extends c4 {
-    public static final Parcelable.Creator<bl7> CREATOR = new kcd((byte) 1);
-    public final PendingIntent a;
+    public static final Parcelable.Creator<bl7> CREATOR = new jcd((byte) 5);
+    public final int a;
+    public final boolean b;
 
-    public bl7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public bl7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

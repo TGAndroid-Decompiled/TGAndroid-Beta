@@ -1,36 +1,59 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class un8 implements Comparator {
-    public final bo8 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+public final class un8 extends lc9 {
+    public final w45 f3;
+    public long g3;
+    public final ao8 h3;
 
-    public un8(bo8 bo8Var) {
-        this.a = bo8Var;
-    }
-
-    public final int a(ao8 ao8Var) {
-        TLRPC.Poll poll = this.a.o1;
-        int size = poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (Arrays.equals(poll.answers.get(i).option, ao8Var.d)) {
-                return i;
-            }
-        }
-        return 0;
+    public un8(ao8 ao8Var, Context context) {
+        super(context, null);
+        this.h3 = ao8Var;
+        this.f3 = new w45(8);
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((ao8) obj);
-        int a2 = a((ao8) obj2);
-        if (a > a2) {
-            return 1;
+    public final boolean I0(float f) {
+        if (f >= this.h3.u1 + ol.m) {
+            return true;
         }
-        if (a < a2) {
-            return -1;
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        ao8 ao8Var = this.h3;
+        if (ao8Var.B1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.g3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.g3 = elapsedRealtime;
+            ao8Var.z1 = my6.d((float) abs, ao8Var.A1, 1800.0f, ao8Var.z1);
+            while (true) {
+                f = ao8Var.z1;
+                float f2 = ao8Var.A1 * 2.0f;
+                if (f < f2) {
+                    break;
+                }
+                ao8Var.z1 = f - f2;
+            }
+            ao8Var.y1.setTranslate(f, 0.0f);
+            ao8Var.x1.setLocalMatrix(ao8Var.y1);
+            m1();
+            invalidate();
         }
-        return 0;
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - ol.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        w45 w45Var = this.f3;
+        w45Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        w45Var.b(wtb.v0(wtb.i5, this.o2));
+        w45Var.draw(canvas);
     }
 }

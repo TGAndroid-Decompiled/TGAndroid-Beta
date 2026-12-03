@@ -63,63 +63,63 @@ public final class t7 extends AnimatorListenerAdapter {
                 }
                 return;
             case 4:
-                mo8 mo8Var = (mo8) obj;
-                mo8Var.I.e();
-                mo8Var.b = f;
+                lo8 lo8Var = (lo8) obj;
+                lo8Var.I.e();
+                lo8Var.b = f;
                 if (f <= 0.0f) {
-                    mo8Var.H = -1;
+                    lo8Var.H = -1;
                 }
-                mo8Var.c(true);
-                mo8Var.f = false;
-                if (mo8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
-                    mo8Var.Q.run();
+                lo8Var.c(true);
+                lo8Var.f = false;
+                if (lo8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
+                    lo8Var.Q.run();
                     return;
                 }
                 return;
             case 5:
-                c19 c19Var = (c19) obj;
-                lxc lxcVar = c19Var.r;
-                lxcVar.getClass();
-                lxcVar.setLayerType(0, null);
+                b19 b19Var = (b19) obj;
+                kxc kxcVar = b19Var.r;
+                kxcVar.getClass();
+                kxcVar.setLayerType(0, null);
                 if (f == 0.0f) {
-                    c19Var.b();
+                    b19Var.b();
                     return;
-                } else if (!c19Var.S) {
-                    ValueAnimator valueAnimator = c19Var.Q;
+                } else if (!b19Var.S) {
+                    ValueAnimator valueAnimator = b19Var.Q;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(c19Var.R, 1.0f);
-                    c19Var.Q = ofFloat2;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(b19Var.R, 1.0f);
+                    b19Var.Q = ofFloat2;
                     ofFloat2.setDuration(320L);
-                    c19Var.Q.setInterpolator(j63.g);
-                    c19Var.Q.addUpdateListener(new x09(c19Var, (byte) 0));
-                    c19Var.Q.start();
+                    b19Var.Q.setInterpolator(j63.g);
+                    b19Var.Q.addUpdateListener(new w09(b19Var, (byte) 0));
+                    b19Var.Q.start();
                     return;
                 } else {
                     return;
                 }
             case 6:
-                n89 n89Var = (n89) obj;
-                n89Var.G = f;
-                n89Var.invalidate();
+                m89 m89Var = (m89) obj;
+                m89Var.G = f;
+                m89Var.invalidate();
                 return;
             case 7:
                 ColorMatrix colorMatrix = new ColorMatrix();
-                usa usaVar = (usa) obj;
-                usaVar.w = f;
+                tsa tsaVar = (tsa) obj;
+                tsaVar.w = f;
                 colorMatrix.setSaturation(f);
-                if (xtb.I.o()) {
-                    ol.h(colorMatrix, (1.0f - usaVar.w) * (-0.3f));
+                if (wtb.I.o()) {
+                    ol.h(colorMatrix, (1.0f - tsaVar.w) * (-0.3f));
                 }
-                usaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                tsaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             default:
-                ywc ywcVar = (ywc) obj;
-                if (ywcVar.s0 == animator) {
-                    ywcVar.s0 = null;
-                    ywcVar.S0(f);
-                    ywcVar.x0.l(false);
+                xwc xwcVar = (xwc) obj;
+                if (xwcVar.s0 == animator) {
+                    xwcVar.s0 = null;
+                    xwcVar.S0(f);
+                    xwcVar.x0.l(false);
                     return;
                 }
                 return;
@@ -130,9 +130,9 @@ public final class t7 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 4:
-                mo8 mo8Var = (mo8) this.c;
-                mo8Var.f = true;
-                mo8Var.c = this.b;
+                lo8 lo8Var = (lo8) this.c;
+                lo8Var.f = true;
+                lo8Var.c = this.b;
                 return;
             default:
                 super.onAnimationStart(animator);

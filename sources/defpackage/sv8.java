@@ -1,20 +1,61 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-public final class sv8 extends oy8 {
-    public final ProfileActivity t1;
+public final class sv8 extends rl {
+    public final ProfileActivity V0;
 
-    public sv8(ProfileActivity profileActivity, Context context, long j, a aVar, iv8 iv8Var, rv8 rv8Var, ky8 ky8Var, gy8 gy8Var) {
-        super(context, j, aVar, iv8Var, rv8Var, ky8Var, gy8Var);
-        this.t1 = profileActivity;
+    public sv8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.V0 = profileActivity;
     }
 
     @Override
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.I1();
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.Z6;
+        this.V0.I1();
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.K5 = i;
+        int f = lo2.f(profileActivity.G5, i, wtb.v0(wtb.y6, profileActivity.A0));
+        super.setTextColor(f);
+        px8 px8Var = profileActivity.F6;
+        if (px8Var != null && px8Var.c != (p1 = wtb.p1(1.4f, wtb.a(-0.02f, 0.15f, f)))) {
+            px8Var.c = p1;
+            px8Var.invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.l2();
+        b1b b1bVar = profileActivity.T;
+        if (b1bVar != null) {
+            b1bVar.setTranslationX(f - profileActivity.l2());
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        if (profileActivity.T != null) {
+            ol.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
+        }
+        b1b b1bVar = profileActivity.T;
+        if (b1bVar != null) {
+            b1bVar.setTranslationY(f - ol.M(5.0f));
+        }
     }
 }

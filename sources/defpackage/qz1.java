@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class qz1 implements hi8 {
+public final class qz1 implements gi8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final ls6 d;
+    public final ks6 d;
     public final sz1 e;
 
-    public qz1(sz1 sz1Var, Object obj, Object obj2, ls6 ls6Var) {
+    public qz1(sz1 sz1Var, Object obj, Object obj2, ks6 ks6Var) {
         this.e = sz1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = ls6Var;
+        this.d = ks6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class qz1 implements hi8 {
     }
 
     @Override
-    public final int D(int i, pkc pkcVar) {
+    public final int D(int i, okc okcVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class qz1 implements hi8 {
     }
 
     @Override
-    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class qz1 implements hi8 {
     }
 
     @Override
-    public final t87 V() {
+    public final s87 V() {
         return null;
     }
 
@@ -147,7 +147,7 @@ public final class qz1 implements hi8 {
             gw3Var.requestFocus();
             mw3 mw3Var = jc1Var.Q;
             if (mw3Var != null) {
-                ((w22) ((sfd) mw3Var).a).v(gw3Var);
+                ((w22) ((rfd) mw3Var).a).v(gw3Var);
             } else {
                 ol.F3(gw3Var);
             }
@@ -165,7 +165,7 @@ public final class qz1 implements hi8 {
     }
 
     @Override
-    public final gr5 k(int i) {
+    public final fr5 k(int i) {
         return null;
     }
 
@@ -266,7 +266,7 @@ public final class qz1 implements hi8 {
     }
 
     @Override
-    public final void c(pkc pkcVar) {
+    public final void c(okc okcVar) {
     }
 
     @Override

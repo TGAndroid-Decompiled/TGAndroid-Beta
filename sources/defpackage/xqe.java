@@ -1,10 +1,17 @@
 package defpackage;
+public final class xqe implements wv7 {
+    public static final xqe a = new Object();
 
-import android.text.InputFilter;
-public abstract class xqe {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
+    }
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

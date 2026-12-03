@@ -25,7 +25,7 @@ public abstract class cq {
                 vx2Var.c = (byte) 3;
                 ux2Var = vx2Var;
             }
-            knc.j(textView, ux2Var.build());
+            jnc.j(textView, ux2Var.build());
             textView.endBatchEdit();
             return true;
         } catch (Throwable th) {
@@ -46,7 +46,7 @@ public abstract class cq {
             vx2Var.c = (byte) 3;
             ux2Var = vx2Var;
         }
-        knc.j(view, ux2Var.build());
+        jnc.j(view, ux2Var.build());
         return true;
     }
 }

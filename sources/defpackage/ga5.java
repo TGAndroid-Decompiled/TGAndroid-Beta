@@ -1,41 +1,39 @@
 package defpackage;
-public final class ga5 extends kp {
-    public final ed5 c;
 
-    public ga5(ed5 ed5Var) {
-        this.c = ed5Var;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ga5 extends yc9 {
+    public final dd5 a;
+
+    public ga5(dd5 dd5Var) {
+        this.a = dd5Var;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        zc5 zc5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (ed5.q5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!ed5.r5 && i >= (i3 = (zc5Var = this.c.E1).H) && i < (i4 = zc5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (ed5.q5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (ed5.q5) {
-                if (i6 == 1) {
-                    return 6;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
+        int i;
+        int S = RecyclerView.S(view);
+        if (S >= 0) {
+            rect.setEmpty();
+            yc5 yc5Var = this.a.E1;
+            int i2 = yc5Var.H;
+            if (S >= i2 && S < yc5Var.I) {
+                int i3 = S - i2;
+                if (dd5.q5) {
+                    i = 6;
+                } else {
+                    i = 2;
                 }
-                if (i6 != 2) {
-                    return 2;
+                int i4 = i3 % i;
+                if (i4 == 0) {
+                    rect.right = ol.M(2.0f);
+                } else if (i4 == i - 1) {
+                    rect.left = ol.M(2.0f);
+                } else {
+                    rect.left = ol.M(1.0f);
                 }
-                return 3;
             }
-            return i5;
         }
-        return i2;
     }
 }

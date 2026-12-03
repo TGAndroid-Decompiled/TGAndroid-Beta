@@ -1,52 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-public final class n9c extends View {
-    public final byte a;
+import android.view.ViewGroup;
+public final class n9c extends rc9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public n9c(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (pf6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = ol.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (pf6.a0) {
-                    i = ol.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final int b() {
+        return 2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (ol.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
+        return this.e;
+    }
+
+    @Override
+    public final od9 x(ViewGroup viewGroup, int i) {
+        if (i == 0) {
+            return new od9(new m9c(this.c, (byte) 0));
+        }
+        return new od9(this.d);
     }
 }

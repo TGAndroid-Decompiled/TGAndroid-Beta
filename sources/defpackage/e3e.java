@@ -1,17 +1,19 @@
 package defpackage;
-public final class e3e implements xv7 {
-    public static final e3e a = new Object();
-
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+public abstract class e3e {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw new ClassCastException();
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

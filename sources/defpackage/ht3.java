@@ -17,7 +17,7 @@ public final class ht3 implements Parcelable {
         this.b = new UUID(parcel.readLong(), parcel.readLong());
         this.c = parcel.readString();
         String readString = parcel.readString();
-        String str = hic.a;
+        String str = gic.a;
         this.d = readString;
         this.e = parcel.createByteArray();
     }
@@ -83,7 +83,7 @@ public final class ht3 implements Parcelable {
         this.b = uuid;
         this.c = str;
         str2.getClass();
-        this.d = jk7.n(str2);
+        this.d = ik7.n(str2);
         this.e = bArr;
     }
 }

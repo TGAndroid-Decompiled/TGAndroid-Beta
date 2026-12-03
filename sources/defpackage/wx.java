@@ -104,7 +104,7 @@ public final class wx extends pg0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = hic.a;
+            String str = gic.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

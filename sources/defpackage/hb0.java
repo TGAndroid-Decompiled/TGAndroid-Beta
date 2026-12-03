@@ -1,5 +1,5 @@
 package defpackage;
-public final class hb0 extends ks9 {
+public final class hb0 extends js9 {
     public final String b;
     public final String c;
     public final String d;
@@ -17,20 +17,20 @@ public final class hb0 extends ks9 {
                     this.f = j;
                     return;
                 }
-                h7d.j("Null variantId");
+                g7d.j("Null variantId");
                 throw null;
             }
-            h7d.j("Null parameterKey");
+            g7d.j("Null parameterKey");
             throw null;
         }
-        h7d.j("Null rolloutId");
+        g7d.j("Null rolloutId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof ks9) {
-                hb0 hb0Var = (hb0) ((ks9) obj);
+            if (obj instanceof js9) {
+                hb0 hb0Var = (hb0) ((js9) obj);
                 if (this.b.equals(hb0Var.b) && this.c.equals(hb0Var.c) && this.d.equals(hb0Var.d) && this.e.equals(hb0Var.e) && this.f == hb0Var.f) {
                     return true;
                 }
@@ -56,6 +56,6 @@ public final class hb0 extends ks9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return ny6.p(sb, this.f, "}");
+        return my6.p(sb, this.f, "}");
     }
 }

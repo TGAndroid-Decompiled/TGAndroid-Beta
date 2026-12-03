@@ -4,76 +4,46 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
-import org.telegram.ui.PhotoViewer;
 public final class ay4 {
-    public static final int x;
-    public static final int y;
+    public static final int w = ViewConfiguration.getTapTimeout();
     public final int a;
     public final int b;
     public final int c;
     public final int d;
-    public final int e;
-    public final d1 f;
-    public final zx4 g;
-    public yx4 h;
+    public final by4 f;
+    public final by4 g;
+    public boolean h;
     public boolean i;
     public boolean j;
     public boolean k;
     public boolean l;
-    public boolean m;
+    public MotionEvent m;
     public MotionEvent n;
-    public MotionEvent o;
-    public MotionEvent p;
-    public boolean q;
+    public boolean o;
+    public float p;
+    public float q;
     public float r;
     public float s;
-    public float t;
-    public float u;
-    public boolean v;
-    public VelocityTracker w;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
 
-    static {
-        ViewConfiguration.getLongPressTimeout();
-        x = ViewConfiguration.getTapTimeout();
-        y = ViewConfiguration.getDoubleTapTimeout();
-    }
-
-    public ay4(Context context, zx4 zx4Var) {
-        int scaledTouchSlop;
-        int i;
-        int i2;
-        this.f = new d1(this, (byte) 4);
-        this.g = zx4Var;
-        if (zx4Var instanceof yx4) {
-            this.h = (yx4) zx4Var;
-        }
-        this.v = true;
-        if (context == null) {
-            i = ViewConfiguration.getTouchSlop();
-            this.d = ViewConfiguration.getMinimumFlingVelocity();
-            this.e = ViewConfiguration.getMaximumFlingVelocity();
-            i2 = 100;
-            scaledTouchSlop = i;
-        } else {
+    public ay4(Context context, by4 by4Var) {
+        this.f = by4Var;
+        this.g = by4Var;
+        if (context != null) {
+            this.t = true;
             ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-            int scaledTouchSlop2 = viewConfiguration.getScaledTouchSlop();
-            scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
             int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-            this.d = viewConfiguration.getScaledMinimumFlingVelocity();
-            this.e = viewConfiguration.getScaledMaximumFlingVelocity();
-            i = scaledTouchSlop2;
-            i2 = scaledDoubleTapSlop;
+            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+            this.a = scaledTouchSlop * scaledTouchSlop;
+            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+            return;
         }
-        this.a = i * i;
-        this.b = scaledTouchSlop * scaledTouchSlop;
-        this.c = i2 * i2;
-    }
-
-    public final boolean a(android.view.MotionEvent r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay4.a(android.view.MotionEvent):boolean");
-    }
-
-    public ay4(Context context, PhotoViewer photoViewer) {
-        this(context, (zx4) photoViewer);
+        nf6.i("Context must not be null");
+        throw null;
     }
 }

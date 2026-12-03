@@ -23,7 +23,7 @@ public final class k93 extends InputStream {
 
     @Override
     public final int read(byte[] bArr, int i, int i2) {
-        w2f.p(!this.e);
+        v2f.p(!this.e);
         boolean z = this.d;
         g93 g93Var = this.a;
         if (!z) {

@@ -1,3 +1,3 @@
 package defpackage;
-public final class cq9 extends jq9 {
+public final class cq9 extends iq9 {
 }

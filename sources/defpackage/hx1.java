@@ -47,7 +47,7 @@ public final class hx1 implements Runnable {
                 return;
             case 5:
                 int i5 = ChatActivityEnterView.Y7;
-                b41.b0(chatActivityEnterView.E3).T(pf6.M0(2131752684, null)).j();
+                b41.b0(chatActivityEnterView.E3).T(of6.M0(2131752684, null)).j();
                 return;
             case 6:
                 int i6 = ChatActivityEnterView.Y7;
@@ -82,9 +82,9 @@ public final class hx1 implements Runnable {
                 return;
             case 10:
                 int i10 = ChatActivityEnterView.Y7;
-                ta7 ta7Var = chatActivityEnterView.M0;
-                if (ta7Var != null) {
-                    ta7Var.f(false);
+                sa7 sa7Var = chatActivityEnterView.M0;
+                if (sa7Var != null) {
+                    sa7Var.f(false);
                     chatActivityEnterView.M0 = null;
                 }
                 ol.e3(new ow1(chatActivityEnterView, (byte) 1), 120L);
@@ -97,27 +97,27 @@ public final class hx1 implements Runnable {
                 int i12 = ChatActivityEnterView.Y7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.F1(true, 2147483646, 0, 0L, true);
-                ta7 ta7Var2 = chatActivityEnterView2.M0;
-                if (ta7Var2 != null) {
-                    ta7Var2.f(false);
+                sa7 sa7Var2 = chatActivityEnterView2.M0;
+                if (sa7Var2 != null) {
+                    sa7Var2.f(false);
                     chatActivityEnterView2.M0 = null;
                     return;
                 }
                 return;
             case 13:
                 int i13 = ChatActivityEnterView.Y7;
-                ta7 ta7Var3 = chatActivityEnterView.M0;
-                if (ta7Var3 != null) {
-                    ta7Var3.f(false);
+                sa7 sa7Var3 = chatActivityEnterView.M0;
+                if (sa7Var3 != null) {
+                    sa7Var3.f(false);
                     chatActivityEnterView.M0 = null;
                 }
                 ol.e3(new ow1(chatActivityEnterView, (byte) 6), 600L);
                 return;
             case 14:
                 int i14 = ChatActivityEnterView.Y7;
-                ta7 ta7Var4 = chatActivityEnterView.M0;
-                if (ta7Var4 != null) {
-                    ta7Var4.f(false);
+                sa7 sa7Var4 = chatActivityEnterView.M0;
+                if (sa7Var4 != null) {
+                    sa7Var4.f(false);
                     chatActivityEnterView.M0 = null;
                 }
                 mc.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
@@ -129,17 +129,17 @@ public final class hx1 implements Runnable {
                 bw1 bw1Var2 = chatActivityEnterView.E3;
                 TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
                 if (richMessage != null && chatActivityEnterView.F0 != null && bw1Var2 != null) {
-                    zg7.s1(chatActivityEnterView.R);
+                    yg7.s1(chatActivityEnterView.R);
                     boolean z = d21.a;
-                    hm9 hm9Var = new hm9(richMessage);
-                    hm9Var.e = true;
-                    hm9Var.setResourceProvider(chatActivityEnterView.K4);
-                    hm9Var.K = bw1Var2;
-                    hm9Var.s = bw1Var2.U;
-                    hm9Var.w = bw1Var2.a0;
-                    hm9Var.M = new hx1(chatActivityEnterView, (byte) 21);
-                    hm9Var.L = new hx1(chatActivityEnterView, (byte) 22);
-                    bw1Var2.presentFragment(hm9Var);
+                    gm9 gm9Var = new gm9(richMessage);
+                    gm9Var.e = true;
+                    gm9Var.setResourceProvider(chatActivityEnterView.K4);
+                    gm9Var.K = bw1Var2;
+                    gm9Var.s = bw1Var2.U;
+                    gm9Var.w = bw1Var2.a0;
+                    gm9Var.M = new hx1(chatActivityEnterView, (byte) 21);
+                    gm9Var.L = new hx1(chatActivityEnterView, (byte) 22);
+                    bw1Var2.presentFragment(gm9Var);
                     return;
                 }
                 return;
@@ -147,7 +147,7 @@ public final class hx1 implements Runnable {
                 int i16 = ChatActivityEnterView.Y7;
                 bw1 bw1Var3 = chatActivityEnterView.E3;
                 if (bw1Var3 != null) {
-                    bw1Var3.showDialog(new dq8((e) bw1Var3, 43, true));
+                    bw1Var3.showDialog(new cq8((e) bw1Var3, 43, true));
                     return;
                 }
                 return;

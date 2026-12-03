@@ -1,38 +1,55 @@
 package defpackage;
-public final class px4 implements f87 {
-    public static final px4 b = new px4((byte) 0);
-    public final byte a;
+public abstract class px4 implements Cloneable {
+    public final rx4 a;
+    public rx4 b;
 
-    public px4(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final f89 a(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (sx4.class.isAssignableFrom(cls)) {
-                    try {
-                        return (f89) sx4.d(cls.asSubclass(sx4.class)).c(3);
-                    } catch (Exception e) {
-                        rkc.f("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
-                    }
-                }
-                of6.i("Unsupported message type: ".concat(cls.getName()));
-                return null;
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public px4(rx4 rx4Var) {
+        this.a = rx4Var;
+        if (!rx4Var.g()) {
+            this.b = rx4Var.i();
+        } else {
+            nf6.i("Default instance must be immutable.");
+            throw null;
         }
     }
 
-    @Override
-    public final boolean b(Class cls) {
-        switch (this.a) {
-            case 0:
-                return sx4.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final rx4 a() {
+        rx4 b = b();
+        b.getClass();
+        if (rx4.f(b, true)) {
+            return b;
         }
+        throw new efc();
+    }
+
+    public final rx4 b() {
+        boolean g = this.b.g();
+        rx4 rx4Var = this.b;
+        if (!g) {
+            return rx4Var;
+        }
+        rx4Var.getClass();
+        x19 x19Var = x19.c;
+        x19Var.getClass();
+        x19Var.a(rx4Var.getClass()).c(rx4Var);
+        rx4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            rx4 i = this.a.i();
+            rx4 rx4Var = this.b;
+            x19 x19Var = x19.c;
+            x19Var.getClass();
+            x19Var.a(i.getClass()).b(i, rx4Var);
+            this.b = i;
+        }
+    }
+
+    public final Object clone() {
+        px4 px4Var = (px4) this.a.c(5);
+        px4Var.b = b();
+        return px4Var;
     }
 }

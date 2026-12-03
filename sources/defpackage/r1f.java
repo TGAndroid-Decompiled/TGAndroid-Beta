@@ -1,24 +1,17 @@
 package defpackage;
-public enum r1f implements ivd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
+public final class r1f implements wv7 {
+    public static final r1f a = new Object();
 
-    r1f(int i) {
-        this.a = i;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

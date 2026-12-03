@@ -1,103 +1,102 @@
 package defpackage;
-
-import org.telegram.ui.Dictation.DictationAsr;
-public final class rtc implements qic {
+public final class rtc implements Runnable {
     public final byte a;
-    public final wtc b;
-    public final String[] c;
+    public final vtc b;
 
-    public rtc(wtc wtcVar, String[] strArr, byte b) {
+    public rtc(vtc vtcVar, byte b) {
         this.a = b;
-        this.b = wtcVar;
-        this.c = strArr;
+        this.b = vtcVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        dq3 dq3Var;
+    public final void run() {
         boolean z;
-        dq3 dq3Var2;
-        ztc ztcVar;
+        String str;
         byte b = this.a;
         boolean z2 = true;
-        String[] strArr = this.c;
-        wtc wtcVar = this.b;
-        Integer num = (Integer) obj;
+        vtc vtcVar = this.b;
         switch (b) {
             case 0:
-                if (num.intValue() == 0) {
-                    DictationAsr.i0(true);
+                if (vtcVar.c == 3) {
+                    if (!vtcVar.b.c()) {
+                        vtcVar.k("draft gone", true);
+                        return;
+                    } else {
+                        ol.e3(this, 300L);
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                float[] fArr = vtcVar.W;
+                if (vtcVar.c == 4) {
+                    if (vtcVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        if (fArr[2] > 0.5f) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (Math.abs(f - vtcVar.Q) > 5.0E-4f || Math.abs(f2 - vtcVar.R) > 5.0E-4f || z != vtcVar.U) {
+                            if (z && !vtcVar.U) {
+                                vtcVar.S = vtcVar.Q;
+                                vtcVar.T = vtcVar.R;
+                            }
+                            if (z != vtcVar.U) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                if (z) {
+                                    str = "drag";
+                                } else {
+                                    str = "release";
+                                }
+                                sb.append(str);
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(vtcVar.P);
+                                sb.append(" frozen=");
+                                if (vtcVar.g0 == null) {
+                                    z2 = false;
+                                }
+                                sb.append(z2);
+                                ue4.b(sb.toString());
+                            }
+                            vtcVar.Q = f;
+                            vtcVar.R = f2;
+                            vtcVar.U = z;
+                            vtcVar.p();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z3 : vtcVar.j(vtcVar.b(), vtcVar.Q, vtcVar.R)) {
+                                    if (z3) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = cn9.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(vtcVar.b().size());
+                                m.append(" words cut, text ");
+                                m.append(vtcVar.n.length());
+                                m.append(" chars");
+                                ue4.b(m.toString());
+                            }
+                        }
+                    }
+                    ol.e3(this, 50L);
                     return;
                 }
-                String str = strArr[num.intValue() - 1];
-                lo3 R = DictationAsr.R(str);
-                if (R == null || DictationAsr.z(R)) {
-                    z2 = false;
-                }
-                DictationAsr.h0(str);
-                DictationAsr.t(R, str);
-                if (z2 && wtcVar.c == 2 && wtcVar.Y == null && wtcVar.g0 == null) {
-                    wtcVar.N.clear();
-                    wtcVar.p();
-                }
-                String L = cp3.L(str);
-                wtcVar.n0 = L;
-                otc otcVar = wtcVar.L;
-                if (otcVar != null) {
-                    otcVar.setLanguage(L);
-                }
-                if (wtcVar.c == 2 && (dq3Var = wtcVar.f) != null) {
-                    dq3Var.l(str);
-                }
-                wtcVar.u();
                 return;
             default:
-                wtcVar.getClass();
-                if (num.intValue() == 0) {
-                    DictationAsr.i0(true);
+                if (vtcVar.c != 0) {
+                    vtcVar.t();
+                    if (vtcVar.c != 0) {
+                        ol.e3(this, 250L);
+                        return;
+                    }
                     return;
                 }
-                String str2 = strArr[num.intValue() - 1];
-                lo3 R2 = DictationAsr.R(str2);
-                if (R2 != null && !DictationAsr.z(R2)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                DictationAsr.h0(str2);
-                DictationAsr.t(R2, str2);
-                if (z && wtcVar.c == 2 && (ztcVar = wtcVar.h) != null) {
-                    wtcVar.n = "";
-                    if (ztcVar.S1) {
-                        ztcVar.A1 = null;
-                    }
-                    ztcVar.n0 = "";
-                    ztcVar.B1 = -1;
-                    ztcVar.o0 = null;
-                    ztcVar.r0.clear();
-                    ztcVar.X0 = true;
-                    ztcVar.G0 = 0.0f;
-                    ztcVar.F0 = 0.0f;
-                    ztcVar.H0 = 0.0f;
-                    ztcVar.I0 = 0.0f;
-                    ztcVar.K0 = -1.0f;
-                    ztcVar.J0 = -1.0f;
-                    ztcVar.M0 = -1.0f;
-                    ztcVar.O0 = false;
-                    ztcVar.V0 = 0L;
-                    ztcVar.W0 = 0.0f;
-                    ztcVar.D0 = true;
-                    ztcVar.c1 = true;
-                    ztcVar.invalidate();
-                }
-                ztc ztcVar2 = wtcVar.h;
-                if (ztcVar2 != null) {
-                    ztcVar2.setLanguage(cp3.L(str2));
-                }
-                if (wtcVar.c == 2 && (dq3Var2 = wtcVar.f) != null) {
-                    dq3Var2.l(str2);
-                }
-                wtcVar.u();
                 return;
         }
     }

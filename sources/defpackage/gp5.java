@@ -1,30 +1,16 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface gp5 extends IInterface {
-    void B(int i, byte[] bArr);
+import android.os.Build;
+public abstract class gp5 {
+    public static final us5 a;
 
-    void E(int i, int i2, byte[] bArr);
-
-    void I(byte[] bArr);
-
-    void J(int i, float f);
-
-    void O(int i);
-
-    void m(int i, int i2, int i3, byte[] bArr);
-
-    byte[] n(int i, int i2, int i3, int i4, int i5);
-
-    void o(int i);
-
-    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
-
-    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
-
-    void w(byte[] bArr);
-
-    float y(int i, byte[] bArr);
-
-    void z(int i, int i2, int i3, int[] iArr);
+    static {
+        us5 s;
+        if (Build.VERSION.SDK_INT < 32) {
+            s = us5.p(4, 12, 252, 6396, 4);
+        } else {
+            s = us5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+        }
+        a = s;
+    }
 }

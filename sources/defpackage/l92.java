@@ -17,18 +17,18 @@ public final class l92 implements Runnable {
         switch (b) {
             case 0:
                 AtomicReference atomicReference = t92Var.n;
-                ura uraVar = (ura) atomicReference.get();
-                if (uraVar != null) {
-                    t92Var.removeView(uraVar);
+                tra traVar = (tra) atomicReference.get();
+                if (traVar != null) {
+                    t92Var.removeView(traVar);
                     atomicReference.set(null);
                     return;
                 }
                 return;
             case 1:
                 AtomicReference atomicReference2 = t92Var.w;
-                ura uraVar2 = (ura) atomicReference2.get();
-                if (uraVar2 != null) {
-                    t92Var.removeView(uraVar2);
+                tra traVar2 = (tra) atomicReference2.get();
+                if (traVar2 != null) {
+                    t92Var.removeView(traVar2);
                     atomicReference2.set(null);
                     if (!t92Var.b) {
                         t92Var.setClipChildren(true);

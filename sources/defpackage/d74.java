@@ -8,10 +8,10 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
         this.a = j;
     }
 
-    public final bxb b() {
+    public final axb b() {
         Object obj = this._heap;
-        if (obj instanceof bxb) {
-            return (bxb) obj;
+        if (obj instanceof axb) {
+            return (axb) obj;
         }
         return null;
     }
@@ -20,7 +20,7 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
         d74 d74Var;
         boolean z;
         synchronized (this) {
-            if (this._heap == lkd.a) {
+            if (this._heap == kkd.a) {
                 return 2;
             }
             synchronized (e74Var) {
@@ -75,10 +75,10 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
     }
 
     public final void d(e74 e74Var) {
-        if (this._heap != lkd.a) {
+        if (this._heap != kkd.a) {
             this._heap = e74Var;
         } else {
-            of6.i("Failed requirement.");
+            nf6.i("Failed requirement.");
         }
     }
 
@@ -87,8 +87,8 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
         e74 e74Var;
         synchronized (this) {
             Object obj = this._heap;
-            iu5 iu5Var = lkd.a;
-            if (obj == iu5Var) {
+            hu5 hu5Var = kkd.a;
+            if (obj == hu5Var) {
                 return;
             }
             if (obj instanceof e74) {
@@ -99,7 +99,7 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
             if (e74Var != null) {
                 e74Var.c(this);
             }
-            this._heap = iu5Var;
+            this._heap = hu5Var;
         }
     }
 

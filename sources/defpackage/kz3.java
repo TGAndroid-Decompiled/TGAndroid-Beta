@@ -1,10 +1,10 @@
 package defpackage;
 
 import androidx.emoji2.text.EmojiCompatInitializer;
-public final class kz3 implements e76 {
-    public final x66 a;
+public final class kz3 implements d76 {
+    public final w66 a;
 
-    public kz3(EmojiCompatInitializer emojiCompatInitializer, x66 x66Var) {
-        this.a = x66Var;
+    public kz3(EmojiCompatInitializer emojiCompatInitializer, w66 w66Var) {
+        this.a = w66Var;
     }
 }

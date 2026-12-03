@@ -1,5 +1,5 @@
 package defpackage;
-public final class rj0 implements aw7 {
+public final class rj0 implements zv7 {
     public final byte a;
     public final zj0 b;
 
@@ -19,12 +19,12 @@ public final class rj0 implements aw7 {
                 if (ek0Var != null) {
                     zj0Var.W(ek0Var);
                     kk0 kk0Var = zj0Var.m0;
-                    sn7 sn7Var = kk0Var.p;
-                    if (sn7Var == null) {
-                        sn7Var = new sn7();
-                        kk0Var.p = sn7Var;
+                    rn7 rn7Var = kk0Var.p;
+                    if (rn7Var == null) {
+                        rn7Var = new rn7();
+                        kk0Var.p = rn7Var;
                     }
-                    kk0.f(sn7Var, null);
+                    kk0.f(rn7Var, null);
                     return;
                 }
                 return;

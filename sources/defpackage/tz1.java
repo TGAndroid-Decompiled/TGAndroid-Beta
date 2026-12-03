@@ -42,13 +42,13 @@ public final class tz1 extends AnimatorListenerAdapter {
                 return;
             case 1:
                 j34 j34Var = (j34) frameLayout;
-                up8 up8Var = j34Var.r;
+                tp8 tp8Var = j34Var.r;
                 if (b2 == 1) {
                     i = 0;
                 } else {
                     i = 8;
                 }
-                up8Var.setVisibility(i);
+                tp8Var.setVisibility(i);
                 TextView textView = j34Var.h;
                 if (b2 == 2) {
                     i2 = 0;
@@ -63,11 +63,11 @@ public final class tz1 extends AnimatorListenerAdapter {
                 textView2.setVisibility(i3);
                 return;
             default:
-                uf5 uf5Var = (uf5) frameLayout;
-                if (!uf5Var.c()) {
-                    uf5Var.b(b2);
+                tf5 tf5Var = (tf5) frameLayout;
+                if (!tf5Var.c()) {
+                    tf5Var.b(b2);
                 }
-                uf5Var.e0 = null;
+                tf5Var.e0 = null;
                 return;
         }
     }

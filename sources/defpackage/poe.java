@@ -1,17 +1,12 @@
 package defpackage;
-public final class poe implements xv7 {
-    public static final poe a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Date;
+public abstract class poe {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

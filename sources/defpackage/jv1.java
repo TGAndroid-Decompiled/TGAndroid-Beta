@@ -37,7 +37,7 @@ public final class jv1 implements my2 {
     }
 
     @Override
-    public final cy5 J(ViewGroup viewGroup) {
+    public final by5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,7 +50,7 @@ public final class jv1 implements my2 {
     public final void N() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        dda sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        cda sendMessagesHelper = this.d.a.getSendMessagesHelper();
         ld2 ld2Var = this.c;
         sendMessagesHelper.v0(ld2Var.getMessageObject(), arrayList, null);
         ld2Var.c0(true);
@@ -63,12 +63,12 @@ public final class jv1 implements my2 {
             TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
             tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
             tL_inputStickerSetID.id = inputStickerSet.id;
-            nab nabVar = new nab(bw1Var.getParentActivity(), bw1Var, tL_inputStickerSetID, null, bw1Var.a0, bw1Var.Da);
+            mab mabVar = new mab(bw1Var.getParentActivity(), bw1Var, tL_inputStickerSetID, null, bw1Var.a0, bw1Var.Da);
             boolean X7 = bw1Var.X7();
-            nabVar.g0 = X7;
-            nabVar.h = X7;
-            nabVar.Y1 = z;
-            bw1Var.showDialog(nabVar);
+            mabVar.g0 = X7;
+            mabVar.h = X7;
+            mabVar.Y1 = z;
+            bw1Var.showDialog(mabVar);
         }
     }
 
@@ -147,7 +147,7 @@ public final class jv1 implements my2 {
 
     @Override
     public final void p() {
-        dda sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        cda sendMessagesHelper = this.d.a.getSendMessagesHelper();
         ld2 ld2Var = this.c;
         sendMessagesHelper.v0(ld2Var.getMessageObject(), null, null);
         ld2Var.c0(true);
@@ -159,7 +159,7 @@ public final class jv1 implements my2 {
     }
 
     @Override
-    public final t87 x() {
+    public final s87 x() {
         return this.c.getMessageObject();
     }
 
@@ -177,7 +177,7 @@ public final class jv1 implements my2 {
     }
 
     @Override
-    public final void K(wca wcaVar) {
+    public final void K(vca vcaVar) {
     }
 
     @Override

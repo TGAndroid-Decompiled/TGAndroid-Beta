@@ -1,29 +1,25 @@
 package defpackage;
+public final class xj9 extends ez5 {
+    public final fz5 e;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public class xj9 implements Parcelable {
-    public static final Parcelable.Creator<xj9> CREATOR = new j17((byte) 18);
-    public xo5 a;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public xj9(fz5 fz5Var) {
+        this.e = fz5Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            xo5 xo5Var = this.a;
-            if (xo5Var == null) {
-                xo5Var = new wj9(this);
-                this.a = xo5Var;
-            }
-            parcel.writeStrongBinder(xo5Var.asBinder());
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof or2;
+        fz5 fz5Var = this.e;
+        if (z) {
+            fz5Var.resumeWith(j4f.a(((or2) v).a));
+        } else {
+            fz5Var.resumeWith(vld.a(v));
         }
-    }
-
-    public void a(int i, Bundle bundle) {
     }
 }

@@ -1,23 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class rr5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
+public interface rr5 {
+    void J(float f);
 
-    public rr5(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
-    }
+    void P(boolean z, boolean z2);
+
+    void U();
+
+    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean d();
+
+    hi8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean x();
 }

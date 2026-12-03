@@ -19,7 +19,7 @@ public final class zl {
     public static boolean a() {
         if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
             boolean z = d21.a;
-            ve4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+            ue4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
             return false;
         }
         return true;
@@ -75,7 +75,7 @@ public final class zl {
             if (document == null) {
                 return null;
             }
-            return t87.i1(document);
+            return s87.i1(document);
         }
     }
 

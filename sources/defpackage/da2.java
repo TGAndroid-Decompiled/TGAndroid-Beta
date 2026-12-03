@@ -16,7 +16,7 @@ public final class da2 extends hb {
         boolean z;
         boolean z2;
         ha2 ha2Var = (ha2) this.x.c;
-        ro5 parentLayout = ha2Var.getParentLayout();
+        qo5 parentLayout = ha2Var.getParentLayout();
         z = ((e) ha2Var).inPreviewMode;
         if (!z && !ol.P1()) {
             z2 = ((e) ha2Var).inBubbleMode;
@@ -47,6 +47,6 @@ public final class da2 extends hb {
         } else {
             f = 0.0f;
         }
-        animate.alpha(f).withEndAction(new xgc((byte) 10, this, z)).start();
+        animate.alpha(f).withEndAction(new wgc((byte) 10, this, z)).start();
     }
 }

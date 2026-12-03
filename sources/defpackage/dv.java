@@ -76,7 +76,7 @@ public final class dv extends WebChromeClient {
                     lx3Var.j1 = view;
                     lx3Var.b.setVisibility(4);
                     frameLayout.setVisibility(0);
-                    frameLayout.addView(view, tye.c(-1.0f, -1));
+                    frameLayout.addView(view, sye.c(-1.0f, -1));
                     lx3Var.l1 = customViewCallback;
                     return;
                 }

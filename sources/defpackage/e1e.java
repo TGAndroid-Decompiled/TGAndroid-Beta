@@ -1,35 +1,55 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.RectF;
+import java.util.concurrent.locks.LockSupport;
 public abstract class e1e {
-    public static RectF a;
-
-    public static void a(Path path, RectF rectF, float f) {
-        if (path == null) {
-            return;
+    public static Object a(zu4 zu4Var) {
+        long j;
+        or2 or2Var;
+        Thread currentThread = Thread.currentThread();
+        gl2 gl2Var = gl2.b;
+        a74 a = zwb.a();
+        jz2 a2 = oke.a(x44.a, a, true);
+        pe3 pe3Var = cr3.a;
+        if (a2 != pe3Var && a2.get(gl2Var) == null) {
+            a2 = a2.plus(pe3Var);
         }
-        if (a == null) {
-            a = new RectF();
+        ml0 ml0Var = new ml0(a2, currentThread, a);
+        ml0Var.R(uz2.a, ml0Var, zu4Var);
+        a74 a74Var = ml0Var.f;
+        if (a74Var != null) {
+            int i = a74.f;
+            a74Var.g(false);
         }
-        float f2 = 2.0f * f;
-        path.rewind();
-        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
-        path.arcTo(a, 180.0f, 90.0f);
-        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
-        path.arcTo(a, 270.0f, 90.0f);
-        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
-        path.arcTo(a, 0.0f, 90.0f);
-        path.quadTo(f, 0.0f, f, 0.0f);
-        path.cubicTo(ol.M(7.62f), ol.M(-0.5f), ol.M(5.807f), ol.M(-1.502f), ol.M(6.02f), ol.M(-1.386f));
-        path.cubicTo(ol.M(4.814f), ol.M(-0.81f), ol.M(2.706f), ol.M(-0.133f), ol.M(3.6f), ol.M(-0.44f));
-        path.cubicTo(ol.M(1.004f), ol.M(-0.206f), ol.M(-0.047f), ol.M(-0.32f), ol.M(0.247f), ol.M(-0.29f));
-        path.cubicTo(ol.M(-0.334f), ol.M(-1.571f), 0.0f, ol.M(-1.155f), ol.M(-0.06f), ol.M(-1.154f));
-        path.cubicTo(ol.M(1.083f), ol.M(-2.123f), ol.M(1.667f), ol.M(-3.667f), ol.M(1.453f), ol.M(-3.12f));
-        path.cubicTo(ol.M(2.1f), ol.M(-4.793f), ol.M(1.24f), ol.M(-6.267f), ol.M(1.67f), ol.M(-5.53f));
-        float f3 = -f;
-        path.quadTo(0.0f, ol.M(2.187f) + f3, 0.0f, f3);
-        path.close();
-        path.offset(rectF.left, rectF.bottom);
+        while (!Thread.interrupted()) {
+            try {
+                if (a74Var != null) {
+                    j = a74Var.h();
+                } else {
+                    j = Long.MAX_VALUE;
+                }
+                if (ml0Var.v() instanceof at5) {
+                    LockSupport.parkNanos(ml0Var, j);
+                } else {
+                    Object a3 = vld.a(ml0Var.v());
+                    if (a3 instanceof or2) {
+                        or2Var = (or2) a3;
+                    } else {
+                        or2Var = null;
+                    }
+                    if (or2Var == null) {
+                        return a3;
+                    }
+                    throw or2Var.a;
+                }
+            } finally {
+                if (a74Var != null) {
+                    int i2 = a74.f;
+                    a74Var.f(false);
+                }
+            }
+        }
+        InterruptedException interruptedException = new InterruptedException();
+        ml0Var.i(interruptedException);
+        throw interruptedException;
     }
 }

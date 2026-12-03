@@ -7,29 +7,23 @@ public final class sjb {
     public Object b;
     public int c;
     public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final na0 h;
+    public boolean e;
+    public long f;
+    public final na0 g;
 
     public sjb(na0 na0Var, int i) {
-        this.h = na0Var;
+        this.g = na0Var;
         this.a = i;
     }
 
     public final void a() {
         Object l;
-        na0 na0Var = this.h;
-        tmb tmbVar = (tmb) na0Var.f;
+        long j;
+        na0 na0Var = this.g;
+        txb txbVar = (txb) na0Var.e;
+        smb smbVar = (smb) na0Var.f;
         t84 t84Var = (t84) na0Var.a;
-        if (!t84Var.g()) {
-            if (this.f) {
-                tmbVar.g(2);
-            }
-            this.f = false;
-            return;
-        }
-        xxb y0 = t84Var.y0();
+        wxb y0 = t84Var.y0();
         if (y0.p()) {
             l = null;
         } else {
@@ -39,26 +33,40 @@ public final class sjb {
         int L = t84Var.L();
         long k = t84Var.k();
         if (l != null && k0 == -1) {
-            k -= hic.i0(y0.g(l, (uxb) na0Var.e).e);
+            y0.g(l, txbVar);
+            k -= gic.i0(txbVar.e);
+            j = gic.i0(txbVar.d);
+        } else if (k0 != -1) {
+            j = t84Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
         }
-        ((rmb) na0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((o84) na0Var.c).a.t1(new f84(2, new vjb(2, i), 1003));
+        boolean g = t84Var.g();
+        if (g && j != -9223372036854775807L && k >= j) {
+            ((qmb) na0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i) {
+                    ((o84) na0Var.c).a.t1(new f84(2, new ujb(3, i), 1003));
+                    return;
+                }
                 return;
             }
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            smbVar.g(3);
+            smbVar.a.sendEmptyMessageDelayed(3, i);
             return;
         }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        tmbVar.g(2);
-        tmbVar.a.sendEmptyMessageDelayed(2, i);
+        smbVar.g(3);
+        if (g && j != -9223372036854775807L) {
+            smbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - k)) / t84Var.i().a));
+        }
+        this.e = false;
     }
 }

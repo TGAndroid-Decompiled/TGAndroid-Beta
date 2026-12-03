@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class o1f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
+public final class o1f implements wv7 {
+    public static final o1f a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

@@ -23,12 +23,12 @@ public final class jk0 implements DialogInterface.OnClickListener {
                 }
                 return;
             default:
-                ((uk4) obj).D0.e(true);
+                ((tk4) obj).D0.e(true);
                 return;
         }
     }
 
-    public jk0(uk4 uk4Var) {
-        this.b = uk4Var;
+    public jk0(tk4 tk4Var) {
+        this.b = tk4Var;
     }
 }

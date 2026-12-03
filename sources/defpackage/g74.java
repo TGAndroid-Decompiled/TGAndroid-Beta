@@ -2,9 +2,9 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.Arrays;
-public final class g74 implements yj7 {
-    public static final dr4 g;
-    public static final dr4 h;
+public final class g74 implements xj7 {
+    public static final cr4 g;
+    public static final cr4 h;
     public final String a;
     public final String b;
     public final long c;
@@ -13,12 +13,12 @@ public final class g74 implements yj7 {
     public int f;
 
     static {
-        cr4 cr4Var = new cr4();
-        cr4Var.s = jk7.n("application/id3");
-        g = new dr4(cr4Var);
-        cr4 cr4Var2 = new cr4();
-        cr4Var2.s = jk7.n("application/x-scte35");
-        h = new dr4(cr4Var2);
+        br4 br4Var = new br4();
+        br4Var.s = ik7.n("application/id3");
+        g = new cr4(br4Var);
+        br4 br4Var2 = new br4();
+        br4Var2.s = ik7.n("application/x-scte35");
+        h = new cr4(br4Var2);
     }
 
     public g74(String str, String str2, long j, long j2, byte[] bArr) {
@@ -30,7 +30,7 @@ public final class g74 implements yj7 {
     }
 
     @Override
-    public final dr4 a() {
+    public final cr4 a() {
         String str = this.a;
         str.getClass();
         char c = 65535;
@@ -112,6 +112,6 @@ public final class g74 implements yj7 {
     }
 
     @Override
-    public final void b(ix6 ix6Var) {
+    public final void b(hx6 hx6Var) {
     }
 }

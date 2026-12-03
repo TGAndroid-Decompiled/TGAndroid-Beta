@@ -36,7 +36,7 @@ public interface fd2 {
 
     void J0(ld2 ld2Var);
 
-    ij8 J1();
+    hj8 J1();
 
     boolean K();
 
@@ -52,7 +52,7 @@ public interface fd2 {
 
     String M0(ld2 ld2Var);
 
-    void M1(ld2 ld2Var, r88 r88Var);
+    void M1(ld2 ld2Var, q88 q88Var);
 
     int N();
 
@@ -70,11 +70,11 @@ public interface fd2 {
 
     void Q0();
 
-    boolean R1(t87 t87Var);
+    boolean R1(s87 s87Var);
 
     kw1 S();
 
-    void T(t87 t87Var);
+    void T(s87 s87Var);
 
     void T0(ld2 ld2Var);
 
@@ -112,7 +112,7 @@ public interface fd2 {
 
     void d();
 
-    void d0(t87 t87Var);
+    void d0(s87 s87Var);
 
     void d2();
 
@@ -138,9 +138,9 @@ public interface fd2 {
 
     void j0(ld2 ld2Var);
 
-    boolean j1(t87 t87Var);
+    boolean j1(s87 s87Var);
 
-    boolean j2(ld2 ld2Var, t87 t87Var);
+    boolean j2(ld2 ld2Var, s87 s87Var);
 
     boolean k0(ld2 ld2Var, boolean z);
 
@@ -154,13 +154,13 @@ public interface fd2 {
 
     void l1(ld2 ld2Var, boolean z);
 
-    asb l2();
+    zrb l2();
 
     void m2(ld2 ld2Var);
 
     void n0(ld2 ld2Var, int i, int i2);
 
-    void n1(q87 q87Var);
+    void n1(p87 p87Var);
 
     boolean o0(ld2 ld2Var, TLRPC.Chat chat);
 
@@ -178,7 +178,7 @@ public interface fd2 {
 
     boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer);
 
-    void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2);
+    void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2);
 
     String u(long j);
 

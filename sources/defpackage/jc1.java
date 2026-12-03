@@ -17,14 +17,14 @@ import android.widget.FrameLayout;
 public final class jc1 extends nw3 {
     public um0 d0;
     public gm0 e0;
-    public final stb f0;
+    public final rtb f0;
     public final qm0 g0;
     public final pc1 h0;
 
-    public jc1(pc1 pc1Var, Context context, psa psaVar, int i, w73 w73Var, stb stbVar, qm0 qm0Var) {
-        super(context, psaVar, null, i, true, w73Var);
+    public jc1(pc1 pc1Var, Context context, osa osaVar, int i, w73 w73Var, rtb rtbVar, qm0 qm0Var) {
+        super(context, osaVar, null, i, true, w73Var);
         this.h0 = pc1Var;
-        this.f0 = stbVar;
+        this.f0 = rtbVar;
         this.g0 = qm0Var;
     }
 
@@ -81,7 +81,7 @@ public final class jc1 extends nw3 {
         WindowInsets rootWindowInsets;
         hw3 hw3Var2 = hw3Var;
         pc1 pc1Var = this.h0;
-        pjb pjbVar = pc1Var.d;
+        ojb ojbVar = pc1Var.d;
         RectF rectF = pc1Var.z0;
         rectF.set(0.0f, 0.0f, hw3Var2.getWidth(), ol.M(29.0f) + hw3Var2.getHeight());
         int i3 = 0;
@@ -105,7 +105,7 @@ public final class jc1 extends nw3 {
                     i2 = 0;
                 }
                 gm0 c = pc1Var.h0.c(hw3Var2, null, false);
-                c.q(i0e.i(this.f0));
+                c.q(h0e.i(this.f0));
                 this.e0 = c;
                 c.u(ol.M(29.0f), ol.M(29.0f), i, i2, true);
                 gm0 gm0Var = this.e0;
@@ -126,9 +126,9 @@ public final class jc1 extends nw3 {
                 this.d0 = um0Var;
             }
             pc1Var.h(um0Var, canvas, pc1Var.z0, ol.M(29.0f), false, 0.0f, -hw3Var2.getY(), false);
-            pjbVar.m = ol.M(29.0f);
-            pjbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, ol.M(29.0f) + ((int) rectF.bottom));
-            pjbVar.draw(canvas);
+            ojbVar.m = ol.M(29.0f);
+            ojbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, ol.M(29.0f) + ((int) rectF.bottom));
+            ojbVar.draw(canvas);
         } else {
             Paint paint = pc1Var.e;
             FrameLayout frameLayout = pc1Var.K;

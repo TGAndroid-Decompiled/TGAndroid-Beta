@@ -1,15 +1,13 @@
 package defpackage;
+public final class tyd {
+    public final s4e a;
+    public final r74 b;
+    public final hff c;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class tyd extends PhantomReference {
-    public final Set a;
-    public final ew b;
-
-    public tyd(ek2 ek2Var, ReferenceQueue referenceQueue, Set set, ew ewVar) {
-        super(ek2Var, referenceQueue);
-        this.a = set;
-        this.b = ewVar;
+    public tyd(s4e s4eVar, r74 r74Var) {
+        hff c = tgf.c();
+        this.a = s4eVar;
+        this.b = r74Var;
+        this.c = c;
     }
 }

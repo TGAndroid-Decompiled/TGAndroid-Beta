@@ -28,11 +28,11 @@ public final class kz implements View.OnClickListener {
                 sz szVar = (sz) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!mhc.C(j)) {
+                    if (!lhc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == ygc.h(szVar.a).e()) {
+                            if (j == xgc.h(szVar.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -52,7 +52,7 @@ public final class kz implements View.OnClickListener {
                 return;
             case 1:
                 rl3 rl3Var = (rl3) obj;
-                zg7 messagesController = rl3Var.getMessagesController();
+                yg7 messagesController = rl3Var.getMessagesController();
                 long j2 = this.b;
                 boolean p2 = messagesController.p2(j2, 0L, null);
                 if (!p2) {
@@ -64,33 +64,33 @@ public final class kz implements View.OnClickListener {
                 rl3Var.finishPreviewFragment();
                 return;
             case 2:
-                h15 h15Var = (h15) obj;
+                g15 g15Var = (g15) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    h15Var.dismiss();
+                    g15Var.dismiss();
                     S2.presentFragment(ProfileActivity.Q2(j));
                     return;
                 }
                 return;
             case 3:
-                g06 g06Var = (g06) obj;
-                g06Var.dismiss();
+                f06 f06Var = (f06) obj;
+                f06Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = g06Var.i1;
-                ConnectionsManager.getInstance(g06Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new ry4(g06Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = f06Var.i1;
+                ConnectionsManager.getInstance(f06Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new qy4(f06Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
                 return;
             case 4:
-                ob8 ob8Var = (ob8) obj;
+                nb8 nb8Var = (nb8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                ob8Var.D0.L(new ProfileActivity(bundle2, null));
+                nb8Var.D0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                ((ab9) obj).f.a(Long.valueOf(j));
+                ((za9) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

@@ -1,10 +1,10 @@
 package defpackage;
-public final class gmf {
-    public final vgf a;
-    public final wnf b;
 
-    public gmf(jpb jpbVar) {
-        this.a = (vgf) jpbVar.b;
-        this.b = (wnf) jpbVar.c;
+import java.util.logging.Logger;
+public abstract class gmf {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(gmf.class.getName());
     }
 }

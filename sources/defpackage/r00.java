@@ -17,7 +17,7 @@ public final class r00 extends AudioDeviceCallback {
     @Override
     public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
         t00 t00Var = this.a;
-        if (hic.l(audioDeviceInfoArr, (AudioDeviceInfo) t00Var.s)) {
+        if (gic.l(audioDeviceInfoArr, (AudioDeviceInfo) t00Var.s)) {
             t00Var.s = null;
         }
         t00Var.o();

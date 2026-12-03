@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jy3 extends lc9 {
+public final class jy3 extends kc9 {
     public String e;
     public TLRPC.User f;
     public String h;
@@ -23,8 +23,8 @@ public final class jy3 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 2) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f == 2) {
             return true;
         }
         return false;
@@ -66,7 +66,7 @@ public final class jy3 extends lc9 {
             }
             if (this.f == null) {
                 int i2 = cz3.y1;
-                TLObject c2 = zg7.s1(cz3Var.a).c2(zg7.s1(cz3Var.a).p3);
+                TLObject c2 = yg7.s1(cz3Var.a).c2(yg7.s1(cz3Var.a).p3);
                 if (c2 instanceof TLRPC.User) {
                     this.f = (TLRPC.User) c2;
                 }
@@ -75,7 +75,7 @@ public final class jy3 extends lc9 {
                 if (!this.n) {
                     TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                     int i3 = cz3.y1;
-                    tL_contacts_resolveUsername.username = zg7.s1(cz3Var.a).p3;
+                    tL_contacts_resolveUsername.username = yg7.s1(cz3Var.a).p3;
                     this.d = ConnectionsManager.getInstance(cz3Var.a).sendRequest(tL_contacts_resolveUsername, new ff(this, (byte) 22));
                     return;
                 }
@@ -83,7 +83,7 @@ public final class jy3 extends lc9 {
             }
             TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
             int i4 = cz3.y1;
-            tL_messages_getInlineBotResults.bot = zg7.s1(cz3Var.a).q1(this.f);
+            tL_messages_getInlineBotResults.bot = yg7.s1(cz3Var.a).q1(this.f);
             String str = this.e;
             String str2 = "";
             if (str == null) {
@@ -98,7 +98,7 @@ public final class jy3 extends lc9 {
             tL_messages_getInlineBotResults.offset = str2;
             tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
             String str4 = "gif_search_" + tL_messages_getInlineBotResults.query + "_" + tL_messages_getInlineBotResults.offset;
-            pj7.a0(cz3Var.a).N(str4, new tj1(this, isEmpty, tL_messages_getInlineBotResults, str4));
+            oj7.a0(cz3Var.a).N(str4, new tj1(this, isEmpty, tL_messages_getInlineBotResults, str4));
         }
     }
 
@@ -138,7 +138,7 @@ public final class jy3 extends lc9 {
         arrayList.clear();
         cz3 cz3Var = ly3Var.r;
         int i = cz3.y1;
-        arrayList.addAll(new ArrayList(hw6.d0(cz3Var.a).j0));
+        arrayList.addAll(new ArrayList(gw6.d0(cz3Var.a).j0));
         if (z) {
             f();
         }
@@ -184,12 +184,12 @@ public final class jy3 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+    public final void t(od9 od9Var, int i) {
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         if (i2 == 0) {
             view.setTag(34);
-            view.setLayoutParams(new bd9(-1, (int) this.s.r.n1));
+            view.setLayoutParams(new ad9(-1, (int) this.s.r.n1));
         } else if (i2 == 2) {
             sy2 sy2Var = (sy2) view;
             Object E = E(i);
@@ -204,7 +204,7 @@ public final class jy3 extends lc9 {
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         ly3 ly3Var = this.s;
         if (i == 0) {
@@ -213,13 +213,13 @@ public final class jy3 extends lc9 {
             Context context = ly3Var.getContext();
             cz3 cz3Var = ly3Var.r;
             int i2 = cz3.y1;
-            o9b o9bVar = new o9b(context, false, false, cz3Var.H0, false);
-            o9bVar.a(0, pf6.M0(2131750791, null));
-            bd9 bd9Var = new bd9(-1, -2);
-            ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = ol.M(2.5f);
-            ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin = ol.M(5.5f);
-            o9bVar.setLayoutParams(bd9Var);
-            view = o9bVar;
+            n9b n9bVar = new n9b(context, false, false, cz3Var.H0, false);
+            n9bVar.a(0, of6.M0(2131750791, null));
+            ad9 ad9Var = new ad9(-1, -2);
+            ((ViewGroup.MarginLayoutParams) ad9Var).topMargin = ol.M(2.5f);
+            ((ViewGroup.MarginLayoutParams) ad9Var).bottomMargin = ol.M(5.5f);
+            n9bVar.setLayoutParams(ad9Var);
+            view = n9bVar;
         } else {
             sy2 sy2Var = new sy2(ly3Var.getContext());
             sy2Var.getPhotoImage().m0(7);
@@ -232,6 +232,6 @@ public final class jy3 extends lc9 {
             sy2Var.setCanPreviewGif(true);
             view = sy2Var;
         }
-        return new pd9(view);
+        return new od9(view);
     }
 }

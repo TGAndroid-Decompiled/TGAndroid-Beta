@@ -1,24 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-public final class w18 extends zf9 {
-    public final sgb F;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class w18 extends c64 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public final rgb y;
 
-    public w18(sgb sgbVar, Context context, m28 m28Var, Bitmap bitmap, Bitmap bitmap2, qm0 qm0Var) {
-        super(context, m28Var, bitmap, bitmap2, qm0Var);
-        this.F = sgbVar;
+    public w18(rgb rgbVar, Context context, nz3 nz3Var) {
+        super(context, nz3Var);
+        this.y = rgbVar;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
     @Override
-    public final void g(t11 t11Var) {
-        int indexOf = t11.a.indexOf(t11Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.y.k2) {
+            return false;
         }
-        sgb sgbVar = this.F;
-        sgbVar.e1.b(indexOf);
-        sgbVar.s(t11Var);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        Canvas canvas2;
+        int measuredWidth;
+        float measuredWidth2;
+        int measuredHeight;
+        float measuredHeight2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        rgb rgbVar = this.y;
+        j64 j64Var = rgbVar.D0;
+        if (j64Var != null && !j64Var.r && j64Var.n) {
+            i = j64Var.getStickyX();
+            i2 = rgbVar.D0.getStickyY();
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        if (i != 0) {
+            this.w = i;
+        }
+        if (i2 != 0) {
+            this.x = i2;
+        }
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = my6.z((float) min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = cq1.x((float) min, 150.0f, f, 0.0f);
+            invalidate();
+        }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = my6.z((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = cq1.x((float) min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            int i4 = this.x;
+            if (i4 == 1) {
+                measuredHeight = ol.M(64.0f);
+            } else if (i4 == 2) {
+                measuredHeight2 = getMeasuredHeight() / 2.0f;
+                float f4 = measuredHeight2;
+                canvas2 = canvas;
+                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
+            } else {
+                measuredHeight = getMeasuredHeight() - ol.M(64.0f);
+            }
+            measuredHeight2 = measuredHeight;
+            float f42 = measuredHeight2;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f5 = this.r;
+        if (f5 != 0.0f) {
+            paint.setAlpha((int) (f5 * 255.0f));
+            int i5 = this.w;
+            if (i5 == 1) {
+                measuredWidth = ol.M(8.0f);
+            } else if (i5 == 2) {
+                measuredWidth2 = getMeasuredWidth() / 2.0f;
+                float f6 = measuredWidth2;
+                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+            } else {
+                measuredWidth = getMeasuredWidth() - ol.M(8.0f);
+            }
+            measuredWidth2 = measuredWidth;
+            float f62 = measuredWidth2;
+            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        rgb rgbVar = this.y;
+        w18 w18Var = rgbVar.L0;
+        if (rgbVar.L1 <= 0) {
+            rgbVar.L1 = w18Var.getMeasuredWidth();
+        }
+        if (rgbVar.M1 <= 0) {
+            rgbVar.M1 = w18Var.getMeasuredHeight();
+        }
+        rgbVar.I0();
     }
 }

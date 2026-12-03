@@ -25,10 +25,10 @@ public final class pr {
         this.h = aj2Var;
     }
 
-    public static pr a(Context context, tp5 tp5Var, String str, String str2, ArrayList arrayList, aj2 aj2Var) {
+    public static pr a(Context context, sp5 sp5Var, String str, String str2, ArrayList arrayList, aj2 aj2Var) {
         String num;
         String packageName = context.getPackageName();
-        String d = tp5Var.d();
+        String d = sp5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         if (Build.VERSION.SDK_INT >= 28) {
             num = Long.toString(packageInfo.getLongVersionCode());

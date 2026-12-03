@@ -1,5 +1,5 @@
 package defpackage;
-public final class w93 extends ulb implements cv4 {
+public final class w93 extends tlb implements bv4 {
     public final byte a = 1;
     public boolean b;
     public Object c;
@@ -12,17 +12,17 @@ public final class w93 extends ulb implements cv4 {
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                gp4 gp4Var = (gp4) obj;
+                fp4 fp4Var = (fp4) obj;
                 Throwable th = (Throwable) obj2;
-                return new w93((na3) this.c, (wy2) obj3).invokeSuspend(gfcVar);
+                return new w93((na3) this.c, (wy2) obj3).invokeSuspend(ffcVar);
             default:
                 ((Boolean) obj2).getClass();
                 w93 w93Var = new w93(3, (wy2) obj3);
-                w93Var.c = (ef4) obj;
-                return w93Var.invokeSuspend(gfcVar);
+                w93Var.c = (df4) obj;
+                return w93Var.invokeSuspend(ffcVar);
         }
     }
 
@@ -35,34 +35,34 @@ public final class w93 extends ulb implements cv4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                     } else {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     this.b = true;
                     if (((na3) this.c).b(this) == sz2Var) {
                         return sz2Var;
                     }
                 }
-                return gfc.a;
+                return ffc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
-                ef4 ef4Var = (ef4) this.c;
+                j4f.b(obj);
+                df4 df4Var = (df4) this.c;
                 this.b = true;
-                ef4Var.getClass();
-                Object a = ef4.a(ef4Var, this);
+                df4Var.getClass();
+                Object a = df4.a(df4Var, this);
                 if (a == sz2Var) {
                     return sz2Var;
                 }

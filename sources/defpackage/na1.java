@@ -34,12 +34,12 @@ public final class na1 implements VideoSink {
                 }
                 return;
             default:
-                ((we5) this.b).s = SystemClock.elapsedRealtime();
-                ((we5) this.b).w = videoFrame.getRotatedWidth();
-                ((we5) this.b).x = videoFrame.getRotatedHeight();
-                ksc kscVar = ((we5) this.b).c;
-                if (kscVar != null) {
-                    kscVar.d.onFrame(videoFrame);
+                ((ve5) this.b).s = SystemClock.elapsedRealtime();
+                ((ve5) this.b).w = videoFrame.getRotatedWidth();
+                ((ve5) this.b).x = videoFrame.getRotatedHeight();
+                jsc jscVar = ((ve5) this.b).c;
+                if (jscVar != null) {
+                    jscVar.d.onFrame(videoFrame);
                     return;
                 }
                 return;

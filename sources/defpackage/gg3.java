@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class gg3 implements tic, bc9, jj7 {
+public final class gg3 implements sic, ac9, ij7 {
     public final byte a;
     public final lg3 b;
 
@@ -29,7 +29,7 @@ public final class gg3 implements tic, bc9, jj7 {
         boolean z;
         boolean[] zArr;
         lg3 lg3Var = this.b;
-        cec G = lg3Var.O1.G(i - 1);
+        bec G = lg3Var.O1.G(i - 1);
         if (G != null) {
             kg3 kg3Var = lg3Var.b2;
             kg3 kg3Var2 = lg3Var.a2;
@@ -40,7 +40,7 @@ public final class gg3 implements tic, bc9, jj7 {
             if (i2 == 103) {
                 boolean z2 = !lg3Var.g2;
                 lg3Var.g2 = z2;
-                ((tqb) view).setChecked(z2);
+                ((sqb) view).setChecked(z2);
                 return;
             }
             int i3 = G.a;
@@ -62,11 +62,11 @@ public final class gg3 implements tic, bc9, jj7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lg3Var.getContext());
-                        String M0 = pf6.M0(2131743360, null);
+                        String M0 = of6.M0(2131743360, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131743359, null);
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+                        pdVar.U = of6.M0(2131743359, null);
+                        alertDialog$Builder.j(of6.M0(2131747545, null), null);
                         pdVar.show();
                         return;
                     }
@@ -130,11 +130,11 @@ public final class gg3 implements tic, bc9, jj7 {
             } else if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(lg3Var.getContext());
-                    String M02 = pf6.M0(2131743360, null);
+                    String M02 = of6.M0(2131743360, null);
                     pd pdVar2 = alertDialog$Builder2.a;
                     pdVar2.S = M02;
-                    pdVar2.U = pf6.M0(2131743359, null);
-                    alertDialog$Builder2.j(pf6.M0(2131747545, null), null);
+                    pdVar2.U = of6.M0(2131743359, null);
+                    alertDialog$Builder2.j(of6.M0(2131747545, null), null);
                     pdVar2.show();
                     return;
                 }
@@ -180,9 +180,9 @@ public final class gg3 implements tic, bc9, jj7 {
                                     if (i6 >= lg3Var.O1.E.size()) {
                                         break;
                                     }
-                                    cec G2 = lg3Var.O1.G(i6);
+                                    bec G2 = lg3Var.O1.G(i6);
                                     if (G2.a == 39 && G2.d == 0) {
-                                        pd9 L = lg3Var.j1.L(i6 + 1);
+                                        od9 L = lg3Var.j1.L(i6 + 1);
                                         if (L != null) {
                                             View view2 = L.a;
                                             float f3 = -lg3Var.w2;

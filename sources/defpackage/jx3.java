@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.RadialProgressView;
-public final class jx3 extends m0e {
+public final class jx3 extends l0e {
     public final boolean a;
     public final lx3 b;
 
@@ -21,11 +21,11 @@ public final class jx3 extends m0e {
         lx3 lx3Var = this.b;
         RadialProgressView radialProgressView = lx3Var.n1;
         hx3 hx3Var = lx3Var.h1;
-        z4d z4dVar = lx3Var.i1;
+        y4d y4dVar = lx3Var.i1;
         if (this.a && lx3Var.i1.g(lx3Var.A1, null, null, lx3Var.y1, true)) {
             radialProgressView.setVisibility(4);
             hx3Var.setVisibility(4);
-            z4dVar.setVisibility(0);
+            y4dVar.setVisibility(0);
             return;
         }
         radialProgressView.setVisibility(0);
@@ -33,17 +33,17 @@ public final class jx3 extends m0e {
         lx3Var.p1.setVisibility(0);
         lx3Var.q1.setVisibility(4);
         hx3Var.setKeepScreenOn(true);
-        z4dVar.setVisibility(4);
-        z4dVar.getControlsView().setVisibility(4);
-        z4dVar.getTextureView().setVisibility(4);
-        if (z4dVar.getTextureImageView() != null) {
-            z4dVar.getTextureImageView().setVisibility(4);
+        y4dVar.setVisibility(4);
+        y4dVar.getControlsView().setVisibility(4);
+        y4dVar.getTextureView().setVisibility(4);
+        if (y4dVar.getTextureImageView() != null) {
+            y4dVar.getTextureImageView().setVisibility(4);
         }
         lx3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
         hashMap.put("Referer", "messenger.telegram.org");
         try {
-            String youtubeId = z4dVar.getYoutubeId();
+            String youtubeId = y4dVar.getYoutubeId();
             if (youtubeId != null) {
                 lx3Var.m1.setVisibility(0);
                 lx3Var.t1 = true;
@@ -62,7 +62,7 @@ public final class jx3 extends m0e {
                             str = parse.getQueryParameter("time_continue");
                         }
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                     if (str != null) {
                         if (str.contains("m")) {
@@ -81,20 +81,20 @@ public final class jx3 extends m0e {
             }
             hx3Var.loadUrl(lx3Var.A1, hashMap);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
     @Override
     public final boolean b() {
         lx3 lx3Var = this.b;
-        z4d z4dVar = lx3Var.i1;
-        boolean z = z4dVar.U;
+        y4d y4dVar = lx3Var.i1;
+        boolean z = y4dVar.U;
         if (z) {
             if (z) {
-                z4dVar.U = false;
-                z4dVar.m();
-                z4dVar.l(false);
+                y4dVar.U = false;
+                y4dVar.m();
+                y4dVar.l(false);
             }
             return false;
         }
@@ -102,7 +102,7 @@ public final class jx3 extends m0e {
             lx3Var.o1.getWindow().clearFlags(128);
             return true;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return true;
         }
     }

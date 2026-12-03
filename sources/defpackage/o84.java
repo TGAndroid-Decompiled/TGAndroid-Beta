@@ -5,7 +5,7 @@ import android.view.Surface;
 import android.view.SurfaceHolder;
 import android.view.TextureView;
 import java.util.ArrayList;
-public final class o84 implements xlc, l40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+public final class o84 implements wlc, l40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
     public final t84 a;
 
     public o84(t84 t84Var) {
@@ -35,7 +35,7 @@ public final class o84 implements xlc, l40, SurfaceHolder.Callback, TextureView.
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            if (((mlc) ((elc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
+            if (((llc) ((dlc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
                 return false;
             }
         }
@@ -74,7 +74,7 @@ public final class o84 implements xlc, l40, SurfaceHolder.Callback, TextureView.
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((mlc) ((elc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+            ((llc) ((dlc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
         }
     }
 

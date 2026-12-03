@@ -8,20 +8,20 @@ public final class qk0 implements sz0 {
     public int c;
     public final Object d;
 
-    public qk0(yl7 yl7Var, dr4 dr4Var) {
-        d38 d38Var = yl7Var.e;
-        this.d = d38Var;
-        d38Var.N(12);
-        int E = d38Var.E();
-        if ("audio/raw".equals(dr4Var.t)) {
-            int u = hic.u(dr4Var.Q) * dr4Var.N;
+    public qk0(xl7 xl7Var, cr4 cr4Var) {
+        c38 c38Var = xl7Var.e;
+        this.d = c38Var;
+        c38Var.N(12);
+        int E = c38Var.E();
+        if ("audio/raw".equals(cr4Var.t)) {
+            int u = gic.u(cr4Var.Q) * cr4Var.N;
             if (E % u != 0) {
-                bmd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                amd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = d38Var.E();
+        this.c = c38Var.E();
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class qk0 implements sz0 {
     public final int c() {
         int i = this.b;
         if (i == -1) {
-            return ((d38) this.d).E();
+            return ((c38) this.d).E();
         }
         return i;
     }
@@ -88,7 +88,7 @@ public final class qk0 implements sz0 {
             }
             return i2;
         }
-        of6.i(String.valueOf(i));
+        nf6.i(String.valueOf(i));
         return 0;
     }
 

@@ -1,10 +1,29 @@
 package defpackage;
-public interface mkb {
-    public static final kqf B = new kqf((byte) 26);
+public final class mkb {
+    public static final mkb c = new mkb(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-    int B(dr4 dr4Var);
+    public mkb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
+    }
 
-    boolean k(dr4 dr4Var);
+    public final void a(long j) {
+        this.a = gw6.r(this.a, j);
+    }
 
-    okb w(dr4 dr4Var);
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
+        } else {
+            j = 0;
+        }
+        a(j);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
+    }
 }

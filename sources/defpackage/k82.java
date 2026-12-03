@@ -28,7 +28,7 @@ public final class k82 implements TextWatcher {
         } else {
             i = o82Var.y0;
         }
-        pd9 L = o82Var.L.L(i);
+        od9 L = o82Var.L.L(i);
         if (L != null && o82Var.O != null) {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);

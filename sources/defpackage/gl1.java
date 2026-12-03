@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class gl1 implements vo8 {
+public abstract class gl1 implements uo8 {
     public static gl1 a(String str) {
         int length = str.length();
         if (length != 0) {

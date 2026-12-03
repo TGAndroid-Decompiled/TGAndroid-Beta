@@ -51,7 +51,7 @@ public final class va2 implements RequestDelegate {
                                         }
                                         kbVar.a(chat, z);
                                         arrayList.add(kbVar);
-                                        jb2Var2.y.addView(kbVar, tye.o(-1, 72));
+                                        jb2Var2.y.addView(kbVar, sye.o(-1, 72));
                                     }
                                     jb2Var2.h0();
                                     return;
@@ -99,7 +99,7 @@ public final class va2 implements RequestDelegate {
                                         }
                                         kbVar.a(chat, z);
                                         arrayList.add(kbVar);
-                                        jb2Var2.y.addView(kbVar, tye.o(-1, 72));
+                                        jb2Var2.y.addView(kbVar, sye.o(-1, 72));
                                     }
                                     jb2Var2.h0();
                                     return;

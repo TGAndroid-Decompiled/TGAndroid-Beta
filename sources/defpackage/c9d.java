@@ -14,7 +14,11 @@ public abstract class c9d {
                                 if (i3 != 16) {
                                     if (i3 != 32) {
                                         if (i3 != 64) {
-                                            if (i3 == 128) {
+                                            if (i3 != 128) {
+                                                if (i3 == 512) {
+                                                    statusBars = WindowInsets.Type.systemOverlays();
+                                                }
+                                            } else {
                                                 statusBars = WindowInsets.Type.displayCutout();
                                             }
                                         } else {

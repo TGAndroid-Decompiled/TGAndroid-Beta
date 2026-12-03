@@ -1,32 +1,29 @@
 package defpackage;
-
-import android.content.Context;
 public final class f97 implements Runnable {
     public final byte a;
-    public final p97 b;
-    public final Context c;
+    public final o97 b;
 
-    public f97(p97 p97Var, Context context, byte b) {
+    public f97(o97 o97Var, byte b) {
         this.a = b;
-        this.b = p97Var;
-        this.c = context;
+        this.b = o97Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Context context = this.c;
-        p97 p97Var = this.b;
+        o97 o97Var = this.b;
         switch (b) {
             case 0:
-                p97Var.d0.a(false);
-                ol.d3(new f97(p97Var, context, (byte) 1));
-                return;
-            default:
-                if (ol.D1(context)) {
-                    new dq8(43, p97Var.d0.G, context).show();
+                boolean z = o97Var.d0.d.r;
+                ru ruVar = o97Var.f;
+                if (z) {
+                    ruVar.B0(-ruVar.computeVerticalScrollOffset(), 250, pc2.V);
                     return;
                 }
+                ruVar.B0(ruVar.computeVerticalScrollRange() - (ruVar.computeVerticalScrollExtent() + ruVar.computeVerticalScrollOffset()), 250, pc2.V);
+                return;
+            default:
+                o97Var.g(true, false);
                 return;
         }
     }

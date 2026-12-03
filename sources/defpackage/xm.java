@@ -26,12 +26,12 @@ public final class xm implements Comparator {
                 spanStart2 = spanned.getSpanStart((zl2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((esb) obj2);
-                spanStart2 = spanned.getSpanStart((esb) obj);
+                spanStart = spanned.getSpanStart((dsb) obj2);
+                spanStart2 = spanned.getSpanStart((dsb) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((qp9) obj2);
-                spanStart2 = spanned.getSpanStart((qp9) obj);
+                spanStart = spanned.getSpanStart((pp9) obj2);
+                spanStart2 = spanned.getSpanStart((pp9) obj);
                 break;
         }
         return spanStart - spanStart2;

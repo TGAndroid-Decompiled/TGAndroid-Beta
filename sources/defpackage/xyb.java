@@ -1,3 +1,9 @@
 package defpackage;
-public abstract class xyb extends lj9 {
+
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+public interface xyb {
+    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+
+    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
 }

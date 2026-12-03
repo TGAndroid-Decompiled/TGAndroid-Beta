@@ -6,17 +6,17 @@ import org.telegram.ui.Components.NumberTextView;
 public final class fq1 extends AnimatorListenerAdapter {
     public final aw1 a;
     public final boolean b;
-    public final ura c;
+    public final tra c;
     public final boolean d;
     public final pv1 e;
     public final boolean f;
     public final bw1 h;
 
-    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, ura uraVar, boolean z2, pv1 pv1Var, boolean z3) {
+    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, tra traVar, boolean z2, pv1 pv1Var, boolean z3) {
         this.h = bw1Var;
         this.a = aw1Var;
         this.b = z;
-        this.c = uraVar;
+        this.c = traVar;
         this.d = z2;
         this.e = pv1Var;
         this.f = z3;
@@ -26,7 +26,7 @@ public final class fq1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         bw1 bw1Var = this.h;
         aw1[] aw1VarArr = bw1Var.R2;
-        ura[] uraVarArr = bw1Var.S2;
+        tra[] traVarArr = bw1Var.S2;
         af0[] af0VarArr = bw1Var.Q2;
         Object tag = bw1Var.U2.getTag();
         NumberTextView numberTextView = bw1Var.U2;
@@ -38,15 +38,15 @@ public final class fq1 extends AnimatorListenerAdapter {
             numberTextView.setAlpha(1.0f);
         }
         bw1Var.U2.setTranslationY(0.0f);
-        uraVarArr[0].setTranslationX(0.0f);
-        uraVarArr[1].setTranslationX(0.0f);
+        traVarArr[0].setTranslationX(0.0f);
+        traVarArr[1].setTranslationX(0.0f);
         bw1Var.U2.setTranslationX(bw1Var.V2 + 0.0f);
         aw1 aw1Var = this.a;
         aw1Var.setTranslationY(0.0f);
-        ura uraVar = this.c;
+        tra traVar = this.c;
         if (!this.b) {
             aw1Var.setTranslationY(0.0f);
-            uraVar.setTranslationY(0.0f);
+            traVar.setTranslationY(0.0f);
         }
         boolean z = this.d;
         pv1 pv1Var = this.e;
@@ -61,10 +61,10 @@ public final class fq1 extends AnimatorListenerAdapter {
         af0VarArr[0].setAlpha(1.0f);
         af0VarArr[0].setScaleX(1.0f);
         af0VarArr[0].setScaleY(1.0f);
-        ura uraVar2 = uraVarArr[0];
-        uraVarArr[1] = uraVar2;
-        uraVarArr[0] = uraVar;
-        uraVar2.setVisibility(4);
+        tra traVar2 = traVarArr[0];
+        traVarArr[1] = traVar2;
+        traVarArr[0] = traVar;
+        traVar2.setVisibility(4);
         pv1[] pv1VarArr = bw1Var.T2;
         pv1 pv1Var2 = pv1VarArr[0];
         pv1VarArr[1] = pv1Var2;

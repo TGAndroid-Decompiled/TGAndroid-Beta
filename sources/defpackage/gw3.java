@@ -11,8 +11,8 @@ public final class gw3 extends zv3 {
     public final int g2;
     public final nw3 h2;
 
-    public gw3(nw3 nw3Var, Context context, stb stbVar, int i) {
-        super(context, stbVar);
+    public gw3(nw3 nw3Var, Context context, rtb rtbVar, int i) {
+        super(context, rtbVar);
         this.h2 = nw3Var;
         this.g2 = i;
         this.f2 = null;
@@ -60,7 +60,7 @@ public final class gw3 extends zv3 {
         nw3 nw3Var = this.h2;
         mw3 mw3Var = nw3Var.Q;
         if (mw3Var != null) {
-            if (z && ((w22) ((sfd) mw3Var).a).G) {
+            if (z && ((w22) ((rfd) mw3Var).a).G) {
                 z2 = true;
             } else {
                 z2 = false;
@@ -77,8 +77,8 @@ public final class gw3 extends zv3 {
         boolean z;
         super.onSelectionChanged(i, i2);
         nw3 nw3Var = this.h2;
-        ig9 ig9Var = nw3Var.c;
-        if (ig9Var != null) {
+        hg9 hg9Var = nw3Var.c;
+        if (hg9Var != null) {
             boolean z2 = false;
             if (i2 != i) {
                 z = true;
@@ -86,17 +86,17 @@ public final class gw3 extends zv3 {
                 z = false;
             }
             if (nw3Var.a() && z) {
-                daf.b();
+                caf.b();
                 z2 = true;
             }
             if (nw3Var.n != z2) {
                 nw3Var.n = z2;
                 if (z2) {
-                    this.f2 = ig9Var.d;
-                    ig9Var.a(2131232124, true);
+                    this.f2 = hg9Var.d;
+                    hg9Var.a(2131232124, true);
                     return;
                 }
-                ig9Var.b(this.f2, true);
+                hg9Var.b(this.f2, true);
                 this.f2 = null;
             }
         }
@@ -138,7 +138,7 @@ public final class gw3 extends zv3 {
         try {
             return super.onTouchEvent(motionEvent);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return false;
         }
     }

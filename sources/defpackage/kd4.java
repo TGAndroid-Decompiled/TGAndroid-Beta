@@ -1,36 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class kd4 extends c4 {
-    public static final Parcelable.Creator<kd4> CREATOR = new frf((byte) 11);
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
+public final class kd4 {
     public final String a;
+    public final Map b;
 
-    public kd4(String str) {
-        v2f.h(str);
+    public kd4(String str, Map map) {
         this.a = str;
+        this.b = map;
+    }
+
+    public static m17 a(String str) {
+        return new m17(str);
+    }
+
+    public static kd4 c(String str) {
+        return new kd4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof kd4)) {
+        if (this != obj) {
+            if (obj instanceof kd4) {
+                kd4 kd4Var = (kd4) obj;
+                if (this.a.equals(kd4Var.a) && this.b.equals(kd4Var.b)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return this.a.equals(((kd4) obj).a);
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 
     public final String toString() {
-        return z00.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.s(parcel, r);
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

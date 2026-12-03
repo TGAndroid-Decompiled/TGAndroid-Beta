@@ -25,7 +25,7 @@ public final class ia0 {
         if ((this.e & 2) == 0) {
             sb.append(" jailbroken");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

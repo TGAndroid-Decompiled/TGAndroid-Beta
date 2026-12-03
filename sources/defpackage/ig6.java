@@ -1,53 +1,47 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class ig6 extends fd9 {
-    public final byte a;
-    public final vg6 b;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class ig6 extends d6 {
+    public final ug6 a;
 
-    public ig6(vg6 vg6Var, byte b) {
-        this.a = b;
-        this.b = vg6Var;
+    public ig6(ug6 ug6Var) {
+        this.a = ug6Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        boolean z = true;
-        vg6 vg6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && vg6Var.u0 && vg6Var.v0) {
-                    ol.u1(vg6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                vg6Var.N = z;
-                if (!z && vg6Var.I != null) {
-                    vg6Var.I = null;
-                    return;
-                }
-                return;
+    public final void b(int i) {
+        ug6 ug6Var = this.a;
+        if (i == -1) {
+            ug6Var.finishFragment();
+            return;
         }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                vg6 vg6Var = this.b;
-                vg6Var.N0(false);
-                if (vg6Var.I != null) {
-                    vg6Var.K += i2;
-                    return;
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = ug6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                ug6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                ue4.g(e, true);
+            }
+        } else if (i == 5) {
+            ug6Var.C0(false);
+        } else if (i == 6) {
+            ug6Var.B0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && ug6Var.F != null) {
+            ug6Var.D0();
+            g45 g45Var = ug6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                return;
-            default:
-                return;
+            }
+            g45Var.j(i2);
         }
     }
 }

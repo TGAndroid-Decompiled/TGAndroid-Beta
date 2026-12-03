@@ -1,43 +1,29 @@
 package defpackage;
-public final class a38 extends y1 {
-    public final z28 a = new ym6();
-    public final ha6 b = new ha6();
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a38.a(java.lang.CharSequence):void");
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class a38 {
+    public static final jy6 a = new jy6((byte) 5);
+
+    public static defpackage.qo2 a(defpackage.rpe r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a38.a(rpe, boolean):qo2");
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public static akc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(a38.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
+            }
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
         }
-    }
-
-    @Override
-    public final el0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(nt5 nt5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            nt5Var.a(sb.toString(), this.a);
-        }
-    }
-
-    @Override
-    public final hm2 h(nr3 nr3Var) {
-        if (!nr3Var.h) {
-            return hm2.a(nr3Var.b);
-        }
-        return null;
     }
 }

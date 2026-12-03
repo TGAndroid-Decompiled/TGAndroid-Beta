@@ -16,14 +16,14 @@ public final class au2 extends qt2 {
         }
         r(z, Long.valueOf(j));
         final long j2 = this.d;
-        ?? bm6Var = new bm6(s(), new LongSupplier() {
+        ?? am6Var = new am6(s(), new LongSupplier() {
             @Override
             public final long getAsLong() {
                 return j2;
             }
         }, this.e, this.f, this.a);
-        q(eu2Var, bm6Var);
-        return bm6Var;
+        q(eu2Var, am6Var);
+        return am6Var;
     }
 
     public final void v() {

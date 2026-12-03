@@ -1,12 +1,18 @@
 package defpackage;
-public final class xq6 {
-    public final iq6 a;
-    public final int b;
-    public final ar6 c;
 
-    public xq6(ar6 ar6Var, iq6 iq6Var, int i, long j) {
-        this.c = ar6Var;
-        this.a = iq6Var;
-        this.b = i;
+import android.content.Context;
+import android.os.Handler;
+public final class xq6 {
+    public final Context a;
+    public boolean b;
+    public f43 c;
+    public short d;
+    public Handler e;
+    public o84 f;
+    public byte g;
+
+    public xq6(Context context) {
+        this.a = context;
+        this.c = new f43(context, (byte) 1);
     }
 }

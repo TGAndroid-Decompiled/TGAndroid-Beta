@@ -38,7 +38,7 @@ public final class qo3 {
             int length = iArr.length;
             int i = 0;
             while (i < length) {
-                i = jg4.g(iArr[i], i, 1, this.f);
+                i = ig4.g(iArr[i], i, 1, this.f);
             }
             this.g = po3Var.b;
             this.h = po3Var;

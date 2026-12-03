@@ -1,3 +1,8 @@
 package defpackage;
-public interface abd extends dbd {
+public abstract class abd {
+    public static final int a = 0;
+
+    static {
+        abd.class.getClassLoader();
+    }
 }

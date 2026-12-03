@@ -1,51 +1,37 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class rsf extends jkd implements Set {
-    public transient rqf f;
+import java.util.Iterator;
+public final class rsf extends aof {
+    public final transient htf h;
+    public final transient atf n;
+
+    public rsf(htf htfVar, atf atfVar) {
+        super((byte) 2);
+        this.h = htfVar;
+        this.n = atfVar;
+    }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
             return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
         }
         return false;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    public final rqf l() {
-        rqf rqfVar = this.f;
-        if (rqfVar == null) {
-            htf htfVar = new htf((ngd) this);
-            this.f = htfVar;
-            return htfVar;
-        }
-        return rqfVar;
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

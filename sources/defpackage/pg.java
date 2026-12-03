@@ -49,9 +49,9 @@ public final class pg implements DialogInterface.OnShowListener {
                 }
                 return;
             case 5:
-                zy8 zy8Var = (zy8) view;
-                zy8Var.requestFocus();
-                ol.F3(zy8Var);
+                yy8 yy8Var = (yy8) view;
+                yy8Var.requestFocus();
+                ol.F3(yy8Var);
                 return;
             default:
                 n52 n52Var2 = (n52) view;

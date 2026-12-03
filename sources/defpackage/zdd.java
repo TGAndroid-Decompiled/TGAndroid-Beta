@@ -1,3 +1,3 @@
 package defpackage;
-public final class zdd extends nad {
+public final class zdd extends mad {
 }

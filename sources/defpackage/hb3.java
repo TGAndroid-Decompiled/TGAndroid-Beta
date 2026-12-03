@@ -16,19 +16,19 @@ public final class hb3 implements DialogInterface.OnClickListener {
             case 0:
                 int i2 = 2 - i;
                 if (i2 == this.b) {
-                    mka.v(-1);
+                    lka.v(-1);
                     return;
                 } else {
-                    mka.v(i2);
+                    lka.v(i2);
                     return;
                 }
             default:
                 int i3 = 2 - i;
                 if (i3 == this.b) {
-                    mka.v(-1);
+                    lka.v(-1);
                     return;
                 } else {
-                    mka.v(i3);
+                    lka.v(i3);
                     return;
                 }
         }

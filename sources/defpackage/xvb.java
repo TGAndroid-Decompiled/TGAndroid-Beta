@@ -1,18 +1,28 @@
 package defpackage;
-public final class xvb extends nwb {
-    public final bw1 m2;
-    public final boolean n2;
+public final class xvb implements ewb {
+    public boolean a;
+    public final bw1 b;
 
-    public xvb(Object obj, bw1 bw1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = bw1Var;
-        this.n2 = z;
+    public xvb(bw1 bw1Var, boolean z) {
+        this.b = bw1Var;
+        this.a = z;
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        zv1 zv1Var = this.m2.Da;
-        zv1Var.q(zv1Var.f, zv1Var.g, false, Boolean.valueOf(this.n2), false);
+    public final void E(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        zv1 zv1Var = this.b.Da;
+        zv1Var.q(zv1Var.f, zv1Var.g, z, Boolean.valueOf(z2), false);
+    }
+
+    @Override
+    public final boolean b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

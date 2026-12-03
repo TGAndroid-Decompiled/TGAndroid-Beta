@@ -4,7 +4,7 @@ import java.io.Serializable;
 public final class ta1 {
     public Serializable a;
     public va1 b;
-    public dj9 c;
+    public cj9 c;
     public boolean d;
 
     public final void a() {
@@ -18,7 +18,7 @@ public final class ta1 {
     }
 
     public final void finalize() {
-        dj9 dj9Var;
+        cj9 cj9Var;
         va1 va1Var = this.b;
         if (va1Var != null) {
             ua1 ua1Var = va1Var.b;
@@ -26,8 +26,8 @@ public final class ta1 {
                 ua1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
             }
         }
-        if (!this.d && (dj9Var = this.c) != null) {
-            dj9Var.k(null);
+        if (!this.d && (cj9Var = this.c) != null) {
+            cj9Var.k(null);
         }
     }
 }

@@ -20,14 +20,14 @@ public final class gd2 {
     public int j;
     public eg0 k;
     public int l;
-    public ve6 m;
+    public ue6 m;
     public boolean n;
     public final float[] o;
 
     public gd2(ld2 ld2Var, boolean z) {
         ImageReceiver imageReceiver = new ImageReceiver(ld2Var);
         this.b = imageReceiver;
-        this.c = new oc0((stb) null);
+        this.c = new oc0((rtb) null);
         this.d = new RectF();
         this.e = new t51(ld2Var);
         this.o = new float[8];
@@ -52,7 +52,7 @@ public final class gd2 {
         if (X2 != null) {
             int M3 = ol.M(4.0f) + ld2.N1(X2);
             M2 -= M3;
-            this.j = dn9.w(6.0f, M3, this.j);
+            this.j = cn9.w(6.0f, M3, this.j);
         }
         int i4 = 0;
         if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
@@ -74,7 +74,7 @@ public final class gd2 {
             } else {
                 i3 = 0;
             }
-            this.j = dn9.w(21.0f, i3, i5);
+            this.j = cn9.w(21.0f, i3, i5);
         } else {
             imageReceiver.f();
         }

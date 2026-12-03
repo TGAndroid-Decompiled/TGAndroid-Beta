@@ -38,10 +38,10 @@ public final class zc0 implements lv2 {
                 }
                 return;
             case 1:
-                qic qicVar = (qic) obj2;
+                pic picVar = (pic) obj2;
                 ej0 ej0Var = (ej0) obj;
                 if (((ej0) obj3).a == 0) {
-                    ol.d3(new go0(qicVar, (byte) 0));
+                    ol.d3(new go0(picVar, (byte) 0));
                     return;
                 }
                 return;
@@ -54,10 +54,10 @@ public final class zc0 implements lv2 {
                 }
                 return;
             case 3:
-                ((sgb) obj3).x0((ac8) obj2, (Integer) obj);
+                ((rgb) obj3).x0((zb8) obj2, (Integer) obj);
                 return;
             case 4:
-                ry4 ry4Var = (ry4) obj2;
+                qy4 qy4Var = (qy4) obj2;
                 ej0 ej0Var3 = (ej0) obj;
                 int i = ((ej0) obj3).a;
                 if (i != 0) {
@@ -66,7 +66,7 @@ public final class zc0 implements lv2 {
                 if (!z) {
                     str = aj0.i(i);
                 }
-                ol.d3(new sv6(ry4Var, z, str, (byte) 24));
+                ol.d3(new rv6(qy4Var, z, str, (byte) 24));
                 return;
             default:
                 gg2 gg2Var = (gg2) obj2;
@@ -78,7 +78,7 @@ public final class zc0 implements lv2 {
                 if (!z) {
                     str = aj0.i(i2);
                 }
-                ol.d3(new sv6(gg2Var, z, str, (byte) 25));
+                ol.d3(new rv6(gg2Var, z, str, (byte) 25));
                 return;
         }
     }

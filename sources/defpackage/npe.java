@@ -1,38 +1,17 @@
 package defpackage;
+public final class npe implements wv7 {
+    public static final npe a = new Object();
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class npe {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.I()) {
-            ArrayList arrayList = new ArrayList();
-            ArrayList f = ip3.f(context);
-            int size = f.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = f.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.R((String) obj2) != null) {
-                    return true;
-                }
-            }
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

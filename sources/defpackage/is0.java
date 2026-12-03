@@ -17,7 +17,7 @@ public final class is0 implements Runnable {
                 os0Var.l0();
                 return;
             default:
-                os0Var.getSendMessagesHelper().q0(bda.b("/start", os0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                os0Var.getSendMessagesHelper().q0(ada.b("/start", os0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
         }
     }

@@ -31,7 +31,7 @@ public final class l44 implements Runnable {
         } else {
             str = G0[0];
         }
-        hw6.d0(this.x.R.d1).c2(false, str, this.a, new o62(this, z, runnable, (byte) 1), z);
+        gw6.d0(this.x.R.d1).c2(false, str, this.a, new o62(this, z, runnable, (byte) 1), z);
     }
 
     @Override
@@ -39,7 +39,7 @@ public final class l44 implements Runnable {
         m44 m44Var = this.x;
         r44 r44Var = m44Var.R;
         if (TextUtils.isEmpty(m44Var.O)) {
-            sc9 adapter = r44Var.E0.getAdapter();
+            rc9 adapter = r44Var.E0.getAdapter();
             j44 j44Var = r44Var.z0;
             if (adapter != j44Var) {
                 r44Var.E0.setAdapter(j44Var);

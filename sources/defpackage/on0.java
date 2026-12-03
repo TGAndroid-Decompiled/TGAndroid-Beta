@@ -13,7 +13,7 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, of9, lqa, xoc, zb9, km0, oj, ir5 {
+public final class on0 implements av7, md, oic, ora, pra, j01, qsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, nf9, kqa, woc, yb9, km0, oj, hr5 {
     public final byte a;
 
     public static RenderNode g(Object obj) {
@@ -31,11 +31,11 @@ public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDev
     @Override
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof l79) {
-            l79 l79Var = (l79) t;
-            l79Var.K(0);
-            l79Var.stop();
-            l79Var.O(false, 0.0f);
+        if (t instanceof k79) {
+            k79 k79Var = (k79) t;
+            k79Var.L(0);
+            k79Var.stop();
+            k79Var.P(false, 0.0f);
         }
     }
 
@@ -46,7 +46,7 @@ public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDev
 
     @Override
     public final float b(RecyclerView recyclerView) {
-        return nqa.j(recyclerView);
+        return mqa.j(recyclerView);
     }
 
     @Override
@@ -75,7 +75,7 @@ public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDev
     }
 
     @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -93,18 +93,18 @@ public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDev
     @Override
     public final void k(int i) {
         if (i == 0) {
-            mka.z(3);
+            lka.z(3);
         } else if (i == 1) {
-            mka.z(0);
+            lka.z(0);
         } else if (i == 2) {
-            mka.z(1);
+            lka.z(1);
         } else if (i == 3) {
-            mka.z(2);
+            lka.z(2);
         }
     }
 
     @Override
-    public final int l(stb stbVar, boolean z) {
+    public final int l(rtb rtbVar, boolean z) {
         return Integer.MIN_VALUE;
     }
 
@@ -139,7 +139,7 @@ public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDev
 
     @Override
     public final void q(RecyclerView recyclerView) {
-        dn9.d(recyclerView);
+        cn9.d(recyclerView);
     }
 
     @Override

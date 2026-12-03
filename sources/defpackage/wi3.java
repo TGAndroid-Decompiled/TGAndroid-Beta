@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.UndoView;
-public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
+public final class wi3 implements ac9, bc9, jj4, md, z15, kw7, a25, fka, ob9 {
     public final byte a;
     public final rl3 b;
 
@@ -55,7 +55,7 @@ public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
 
     @Override
     public final int g() {
-        return this.b.getThemedColor(xtb.d6);
+        return this.b.getThemedColor(wtb.d6);
     }
 
     @Override
@@ -97,7 +97,7 @@ public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
                         return;
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 9:
@@ -107,7 +107,7 @@ public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
                     rl3Var.getParentActivity().startActivity(intent3);
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
         }
@@ -119,14 +119,14 @@ public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
+    public final d9d p0(View view, d9d d9dVar) {
         UndoView[] undoViewArr;
         rl3 rl3Var = this.b;
-        rl3Var.w.j(e9dVar);
-        fu5 I0 = ol.I0(e9dVar, false);
+        rl3Var.w.j(d9dVar);
+        eu5 I0 = ol.I0(d9dVar, false);
         rl3Var.l4 = I0.b;
         rl3Var.m4 = I0.d;
-        int i = e9dVar.a.f(8).d;
+        int i = d9dVar.a.f(8).d;
         if (rl3Var.n4 != i) {
             rl3Var.n4 = i;
             rl3Var.fragmentView.requestLayout();
@@ -145,9 +145,9 @@ public final class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
         }
         jk3 jk3Var = rl3Var.H3;
         if (jk3Var != null) {
-            knc.b(jk3Var, e9dVar);
+            jnc.b(jk3Var, d9dVar);
         }
-        return e9d.b;
+        return d9d.b;
     }
 
     private final void a(View view, float f, float f2) {

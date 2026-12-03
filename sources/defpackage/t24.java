@@ -11,7 +11,7 @@ public final class t24 extends kp {
         r44 r44Var = this.c;
         b34 b34Var = r44Var.S;
         s24 s24Var = r44Var.R;
-        sc9 adapter = r44Var.Q.getAdapter();
+        rc9 adapter = r44Var.Q.getAdapter();
         r34 r34Var = r44Var.T;
         if (adapter == r34Var) {
             int d = r34Var.d(i);

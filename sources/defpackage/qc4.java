@@ -1,61 +1,40 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class qc4 implements Continuation, NativeLifecycleLock.NativePointerCallable, udb {
+public final class qc4 implements Runnable {
     public final byte a;
-    public final String b;
+    public final int[] b;
+    public final int c;
 
-    public qc4(rn2 rn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
+    public qc4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
     @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
+    public final void run() {
         byte b = this.a;
-        String str = this.b;
+        int i = this.c;
+        int[] iArr = this.b;
         switch (b) {
+            case 0:
+                vc4.j.i(i, iArr[0], 0, false);
+                return;
             case 1:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
+                ol.d3(new qc4((byte) 2, i, iArr));
+                return;
             default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(rn2.q(task));
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    vc4.a(vc4.j.i(i, i2, 0, false));
+                    return;
                 }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
+                return;
         }
     }
 
-    public qc4(String str, byte b) {
+    public qc4(byte b, int i, int[] iArr) {
         this.a = b;
-        this.b = str;
+        this.b = iArr;
+        this.c = i;
     }
 }

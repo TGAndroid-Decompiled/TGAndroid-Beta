@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class fz3 extends wqe {
+public final class fz3 extends vqe {
     public final ak a;
 
     public fz3(ak akVar) {
@@ -14,10 +14,10 @@ public final class fz3 extends wqe {
     }
 
     @Override
-    public final void b(hea heaVar) {
+    public final void b(gea geaVar) {
         ak akVar = this.a;
-        akVar.c = heaVar;
-        akVar.a = new aj2((hea) akVar.c, new gl2((byte) 19), ((jz3) akVar.b).h);
+        akVar.c = geaVar;
+        akVar.a = new aj2((gea) akVar.c, new gl2((byte) 19), ((jz3) akVar.b).h);
         jz3 jz3Var = (jz3) akVar.b;
         ArrayList arrayList = new ArrayList();
         jz3Var.a.writeLock().lock();

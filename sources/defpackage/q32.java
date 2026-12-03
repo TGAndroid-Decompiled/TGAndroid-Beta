@@ -14,13 +14,13 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class q32 extends FrameLayout {
-    public static final rra c0 = new rra(new k32((byte) 2), new k32((byte) 3));
+    public static final qra c0 = new qra(new k32((byte) 2), new k32((byte) 3));
     public Runnable E;
     public Runnable F;
     public p32 G;
-    public nva H;
+    public mva H;
     public int I;
-    public wx4 J;
+    public vx4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -46,7 +46,7 @@ public abstract class q32 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public nva w;
+    public mva w;
     public boolean x;
     public kw0 y;
 
@@ -210,25 +210,25 @@ public abstract class q32 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        nva nvaVar;
+        mva mvaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r != f && ((nvaVar = this.H) == null || ((float) nvaVar.m.i) != f)) {
+        if (this.r != f && ((mvaVar = this.H) == null || ((float) mvaVar.m.i) != f)) {
             this.n = f;
-            nva nvaVar2 = this.w;
-            if (nvaVar2 != null) {
-                nvaVar2.d();
+            mva mvaVar2 = this.w;
+            if (mvaVar2 != null) {
+                mvaVar2.d();
             }
-            nva nvaVar3 = this.H;
-            if (nvaVar3 != null) {
-                nvaVar3.d();
+            mva mvaVar3 = this.H;
+            if (mvaVar3 != null) {
+                mvaVar3.d();
             }
-            nva nvaVar4 = new nva(this, c0, f);
-            nvaVar4.m = cq1.j(f, 1200.0f, 1.0f);
-            nvaVar4.a(new v21(this, runnable, (byte) 2));
-            this.H = nvaVar4;
-            nvaVar4.h();
+            mva mvaVar4 = new mva(this, c0, f);
+            mvaVar4.m = cq1.j(f, 1200.0f, 1.0f);
+            mvaVar4.a(new v21(this, runnable, (byte) 2));
+            this.H = mvaVar4;
+            mvaVar4.h();
             return;
         }
         if (runnable != null) {
@@ -314,8 +314,8 @@ public abstract class q32 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(wx4 wx4Var) {
-        this.J = wx4Var;
+    public void setIsKeyboardVisible(vx4 vx4Var) {
+        this.J = vx4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -324,9 +324,9 @@ public abstract class q32 extends FrameLayout {
             this.h = f;
             return;
         }
-        nva nvaVar = this.w;
-        if (nvaVar != null) {
-            nvaVar.d();
+        mva mvaVar = this.w;
+        if (mvaVar != null) {
+            mvaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
@@ -336,15 +336,15 @@ public abstract class q32 extends FrameLayout {
             z = false;
         }
         if (!this.s) {
-            nva nvaVar2 = this.w;
-            if (nvaVar2 != null) {
-                nvaVar2.d();
+            mva mvaVar2 = this.w;
+            if (mvaVar2 != null) {
+                mvaVar2.d();
             }
-            nva nvaVar3 = new nva(new pn4(f2));
-            nvaVar3.m = cq1.j(f, 1400.0f, 1.0f);
-            nvaVar3.b(new su3() {
+            mva mvaVar3 = new mva(new on4(f2));
+            mvaVar3.m = cq1.j(f, 1400.0f, 1.0f);
+            mvaVar3.b(new su3() {
                 @Override
-                public final void a(nva nvaVar4, float f4, float f5) {
+                public final void a(mva mvaVar4, float f4, float f5) {
                     float f6;
                     q32 q32Var = q32.this;
                     q32Var.f = f4;
@@ -357,27 +357,27 @@ public abstract class q32 extends FrameLayout {
                         f6 = (f4 - f8) / f7;
                     }
                     if (z) {
-                        q32Var.r = zze.a(q32Var.r - (Math.max(0.0f, f7) * f6), (-q32Var.f) + q32Var.e, (q32Var.getHeight() - q32Var.f) + q32Var.e);
+                        q32Var.r = yze.a(q32Var.r - (Math.max(0.0f, f7) * f6), (-q32Var.f) + q32Var.e, (q32Var.getHeight() - q32Var.f) + q32Var.e);
                     }
-                    nva nvaVar5 = q32Var.H;
-                    if (nvaVar5 != null) {
-                        ova ovaVar = nvaVar5.m;
+                    mva mvaVar5 = q32Var.H;
+                    if (mvaVar5 != null) {
+                        nva nvaVar = mvaVar5.m;
                         float f9 = q32Var.e;
-                        if (((float) ovaVar.i) == (-f8) + f9) {
-                            ovaVar.i = (-f) + f9;
+                        if (((float) nvaVar.i) == (-f8) + f9) {
+                            nvaVar.i = (-f) + f9;
                         }
                     }
                     q32Var.c();
                 }
             });
-            nvaVar3.a(new n32(this, f, (byte) 0));
-            this.w = nvaVar3;
-            nvaVar3.h();
+            mvaVar3.a(new n32(this, f, (byte) 0));
+            this.w = mvaVar3;
+            mvaVar3.h();
             return;
         }
         this.f = f;
         if (z) {
-            this.r = zze.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            this.r = yze.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
         }
         c();
     }

@@ -1,20 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class g86 extends LimitPreviewView {
-    public final h86 q0;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class g86 extends LinearLayout {
+    public TextView a;
+    public TextView b;
+    public final jn0 c;
+    public LinearLayout d;
+    public final i86 e;
 
-    public g86(h86 h86Var, Context context, int i, int i2, int i3, float f, stb stbVar) {
-        super(context, i, i2, i3, f, stbVar);
-        this.q0 = h86Var;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (this.q0.e.W1) {
-            return;
-        }
-        super.invalidate();
+    public g86(defpackage.i86 r44, android.content.Context r45) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g86.<init>(i86, android.content.Context):void");
     }
 }

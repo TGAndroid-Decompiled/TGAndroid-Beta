@@ -1,50 +1,50 @@
 package defpackage;
+public final class gfb extends yd3 {
+    public final mfb F;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class gfb extends pfb {
-    public final nfb N;
-
-    public gfb(nfb nfbVar, Context context, stb stbVar, dfb dfbVar) {
-        super(context, stbVar, dfbVar);
-        this.N = nfbVar;
+    public gfb(mfb mfbVar) {
+        this.F = mfbVar;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        nfb nfbVar = this.N;
-        h95 h95Var = nfbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = nfbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        h95Var.setTranslationY((Math.min(ol.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    public final void M() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        nfb nfbVar = this.N;
-        h95 h95Var = nfbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = nfbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        h95Var.setTranslationY((Math.min(ol.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    public final void O() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(od9 od9Var) {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+        mfbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(od9 od9Var) {
+        return true;
     }
 }

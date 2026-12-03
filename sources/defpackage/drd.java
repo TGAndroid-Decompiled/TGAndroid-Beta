@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class drd {
-    public static final uqd a = new Object();
-    public static final uqd b;
+public final class drd implements wv7 {
+    public static final drd a = new Object();
 
     static {
-        uqd uqdVar = null;
-        try {
-            uqdVar = (uqd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        b = uqdVar;
+        throw new ClassCastException();
     }
 }

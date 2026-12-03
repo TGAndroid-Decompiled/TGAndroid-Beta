@@ -10,10 +10,10 @@ public final class a64 extends LinearLayout {
     public final TextView b;
     public z54 c;
 
-    public a64(Context context, stb stbVar) {
+    public a64(Context context, rtb rtbVar) {
         super(context);
         setOrientation(0);
-        zv3 zv3Var = new zv3(context, stbVar);
+        zv3 zv3Var = new zv3(context, rtbVar);
         this.a = zv3Var;
         zv3Var.setLines(1);
         zv3Var.setSingleLine(true);
@@ -21,31 +21,31 @@ public final class a64 extends LinearLayout {
         zv3Var.setInputType(16384);
         zv3Var.setFilters(inputFilterArr);
         zv3Var.setTextSize(1, 16.0f);
-        vub.X(zv3Var, xtb.Le, stbVar);
-        vub.G(zv3Var, xtb.Yc, stbVar);
-        vub.C(zv3Var, xtb.lg, stbVar);
-        int i = xtb.Me;
-        vub.l(zv3Var, 34, i, stbVar);
-        vub.D(zv3Var, i, stbVar);
-        vub.l(zv3Var, 30, xtb.Ne, stbVar);
-        vub.l(zv3Var, 36, xtb.mg, stbVar);
+        uub.X(zv3Var, wtb.Le, rtbVar);
+        uub.G(zv3Var, wtb.Yc, rtbVar);
+        uub.C(zv3Var, wtb.lg, rtbVar);
+        int i = wtb.Me;
+        uub.l(zv3Var, 34, i, rtbVar);
+        uub.D(zv3Var, i, rtbVar);
+        uub.l(zv3Var, 30, wtb.Ne, rtbVar);
+        uub.l(zv3Var, 36, wtb.mg, rtbVar);
         zv3Var.setBackground(null);
-        zv3Var.setHint(pf6.M0(2131753462, null));
+        zv3Var.setHint(of6.M0(2131753462, null));
         zv3Var.addTextChangedListener(new b7(this, (byte) 22));
         zv3Var.setImeOptions(6);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 16.0f);
-        vub.X(textView, xtb.j5, stbVar);
-        if (pf6.a0) {
-            LinearLayout.LayoutParams t = tye.t(-1, -2, 16, 20, 0, 36, 0);
+        uub.X(textView, wtb.j5, rtbVar);
+        if (of6.a0) {
+            LinearLayout.LayoutParams t = sye.t(-1, -2, 16, 20, 0, 36, 0);
             t.weight = 1.0f;
             addView(zv3Var, t);
-            addView(textView, tye.t(-2, -2, 16, 0, 0, 20, 0));
+            addView(textView, sye.t(-2, -2, 16, 0, 0, 20, 0));
             return;
         }
-        addView(textView, tye.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(zv3Var, tye.t(-1, -2, 16, 36, 0, 20, 0));
+        addView(textView, sye.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(zv3Var, sye.t(-1, -2, 16, 36, 0, 20, 0));
     }
 
     @Override

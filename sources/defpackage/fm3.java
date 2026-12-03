@@ -32,7 +32,7 @@ public final class fm3 implements RequestDelegate {
                 ol.d3(new dm3((lm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
                 return;
             case 2:
-                ol.d3(new dm3((dda) obj2, tLObject, (pca) obj, this.d, this.b));
+                ol.d3(new dm3((cda) obj2, tLObject, (oca) obj, this.d, this.b));
                 return;
             default:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
@@ -40,17 +40,17 @@ public final class fm3 implements RequestDelegate {
         }
     }
 
-    public fm3(dda ddaVar, pca pcaVar, boolean z, int i) {
+    public fm3(cda cdaVar, oca ocaVar, boolean z, int i) {
         this.a = (byte) 2;
-        this.e = ddaVar;
-        this.c = pcaVar;
+        this.e = cdaVar;
+        this.c = ocaVar;
         this.d = z;
         this.b = i;
     }
 
-    public fm3(lfc lfcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+    public fm3(kfc kfcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
         this.a = b;
-        this.e = lfcVar;
+        this.e = kfcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

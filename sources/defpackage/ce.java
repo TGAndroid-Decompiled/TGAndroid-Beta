@@ -23,13 +23,13 @@ public final class ce implements Runnable {
                 if (pdVar != null) {
                     pdVar.dismiss();
                 }
-                k11.u(context, pf6.M0(2131752868, null));
+                k11.u(context, of6.M0(2131752868, null));
                 return;
             case 1:
                 if (pdVar != null) {
                     pdVar.dismiss();
                 }
-                k11.u(context, pf6.M0(2131752868, null));
+                k11.u(context, of6.M0(2131752868, null));
                 return;
             default:
                 if (!((Activity) context).isFinishing()) {
@@ -37,7 +37,7 @@ public final class ce implements Runnable {
                         pdVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return;
                     }
                 }

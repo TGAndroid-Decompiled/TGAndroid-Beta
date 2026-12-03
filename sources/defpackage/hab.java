@@ -1,31 +1,18 @@
 package defpackage;
 
-import android.graphics.drawable.ShapeDrawable;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class hab extends FrameLayout implements ptb {
-    public stb a;
-    public ShapeDrawable b;
-    public View c;
+public final class hab extends q8b {
+    public final iab P;
 
-    @Override
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.b;
-            if (shapeDrawable != null) {
-                xtb.A1(xtb.p1(0.12f, xtb.v0(xtb.Ef, this.a)), shapeDrawable);
-                View view = this.c;
-                if (view != null) {
-                    view.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+    public hab(iab iabVar, Context context, rtb rtbVar) {
+        super(rtbVar, context, false);
+        this.P = iabVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        mab mabVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mabVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(mabVar.E1, 1073741824));
     }
 }

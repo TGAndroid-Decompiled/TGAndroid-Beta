@@ -1,17 +1,12 @@
 package defpackage;
-public final class qle implements xv7 {
-    public static final qle a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class qle {
+    public static final qle c = new qle();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final uu2 a = new uu2((byte) 1);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.ime a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qle.a(java.lang.Class):ime");
     }
 }

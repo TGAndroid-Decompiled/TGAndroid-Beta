@@ -88,7 +88,7 @@ public final class jq3 {
                 str3 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(str3.substring(Character.charCount(codePointAt)));
             }
         }
-        return jg4.y(trim, " ", str3);
+        return ig4.y(trim, " ", str3);
     }
 
     public static String j(String str) {
@@ -174,7 +174,7 @@ public final class jq3 {
 
     public final void i(String str) {
         if (this.g != null) {
-            ve4.b("Dictation: ".concat(str));
+            ue4.b("Dictation: ".concat(str));
         }
     }
 

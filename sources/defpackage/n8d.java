@@ -1,44 +1,36 @@
 package defpackage;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class n8d extends o8d {
-    public final WindowInsetsAnimation e;
+import android.view.animation.Interpolator;
+public abstract class n8d {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public n8d(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public n8d(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    public static fu5 e(WindowInsetsAnimation.Bounds bounds) {
-        return fu5.c(bounds.getUpperBound());
+    public long a() {
+        return this.d;
     }
 
-    public static fu5 f(WindowInsetsAnimation.Bounds bounds) {
-        return fu5.c(bounds.getLowerBound());
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
+        }
+        return f;
     }
 
-    public static void g(FrameLayout frameLayout, c8d c8dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new m8d(c8dVar));
+    public int c() {
+        return this.a;
     }
 
-    @Override
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public void d(float f) {
+        this.b = f;
     }
 }

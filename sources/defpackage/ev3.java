@@ -23,7 +23,7 @@ public final class ev3 implements SensorEventListener {
     public final PowerManager.WakeLock h;
     public boolean n;
     public boolean r;
-    public mlc s;
+    public llc s;
     public boolean w;
     public long x;
     public int y;
@@ -43,7 +43,7 @@ public final class ev3 implements SensorEventListener {
         this.f = defaultSensor2;
         if (defaultSensor == null || defaultSensor2 == null) {
             if (d21.a) {
-                ve4.b("gravity or linear sensor not found");
+                ue4.b("gravity or linear sensor not found");
             }
             this.d = sensorManager.getDefaultSensor(1);
             this.e = null;
@@ -55,8 +55,8 @@ public final class ev3 implements SensorEventListener {
 
     public final void a() {
         int i;
-        mlc mlcVar = this.s;
-        if (mlcVar == null) {
+        llc llcVar = this.s;
+        if (llcVar == null) {
             return;
         }
         if (this.r) {
@@ -64,7 +64,7 @@ public final class ev3 implements SensorEventListener {
         } else {
             i = 3;
         }
-        mlcVar.w0(i);
+        llcVar.w0(i);
     }
 
     @Override

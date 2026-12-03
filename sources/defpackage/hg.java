@@ -18,17 +18,17 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class hg implements md, jj7, if3, yn3, lg7, hbc {
+public final class hg implements md, ij7, if3, yn3, kg7, gbc {
     public final byte a;
     public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public hg(qab qabVar, jic jicVar, Context context, boolean z) {
+    public hg(pab pabVar, iic iicVar, Context context, boolean z) {
         this.a = (byte) 8;
-        this.d = qabVar;
-        this.e = jicVar;
+        this.d = pabVar;
+        this.e = iicVar;
         this.c = context;
         this.b = z;
     }
@@ -73,7 +73,7 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
 
     @Override
     public final void d(Exception exc) {
-        ch9 ch9Var = (ch9) this.c;
+        bh9 bh9Var = (bh9) this.c;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
         a90 a90Var = (a90) this.e;
         if (exc != null) {
@@ -83,8 +83,8 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
         if (this.b) {
             boolean z = true;
             CountDownLatch countDownLatch = new CountDownLatch(1);
-            new Thread(new s49(ch9Var, countDownLatch, (byte) 20)).start();
-            ExecutorService executorService = vic.a;
+            new Thread(new r49(bh9Var, countDownLatch, (byte) 20)).start();
+            ExecutorService executorService = uic.a;
             boolean z2 = false;
             try {
                 long j = 2000000000;
@@ -118,15 +118,15 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
     }
 
     @Override
-    public final te9 l(int i, r7c r7cVar, int[] iArr) {
+    public final se9 l(int i, q7c q7cVar, int[] iArr) {
         lf3 lf3Var = (lf3) this.c;
         gf3 gf3Var = (gf3) this.d;
         lf3Var.getClass();
         af3 af3Var = new af3(lf3Var, gf3Var);
         int i2 = ((int[]) this.e)[i];
-        gs5 p = js5.p();
-        for (int i3 = 0; i3 < r7cVar.a; i3++) {
-            p.c(new cf3(i, r7cVar, i3, gf3Var, iArr[i3], this.b, af3Var, i2));
+        fs5 p = is5.p();
+        for (int i3 = 0; i3 < q7cVar.a; i3++) {
+            p.c(new cf3(i, q7cVar, i3, gf3Var, iArr[i3], this.b, af3Var, i2));
         }
         return p.f();
     }
@@ -152,7 +152,7 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
                         context.startActivity(intent);
                         return;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return;
                     }
                 }
@@ -163,24 +163,24 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
                 bw1 bw1Var = (bw1) this.c;
                 boolean z2 = this.b;
                 bw1Var.getClass();
-                ((zg7) this.d).z2 = 1;
-                zg7.e1().edit().putInt("secretWebpage2", bw1Var.getMessagesController().z2).commit();
+                ((yg7) this.d).z2 = 1;
+                yg7.e1().edit().putInt("secretWebpage2", bw1Var.getMessagesController().z2).commit();
                 bw1Var.Z5 = null;
                 bw1Var.ub((CharSequence) this.e, z2);
                 return;
             case 7:
                 boolean z3 = this.b;
-                qf7 qf7Var = (qf7) this.c;
+                pf7 pf7Var = (pf7) this.c;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                vn9 vn9Var = (vn9) this.e;
-                int i2 = vn9Var.b;
+                un9 un9Var = (un9) this.e;
+                int i2 = un9Var.b;
                 if (!z3) {
-                    qf7Var.run();
+                    pf7Var.run();
                     return;
                 }
                 String trim = editTextBoldCursor.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim)) {
-                    TL_iv.pageBlockButtonRow d = vn9Var.d();
+                    TL_iv.pageBlockButtonRow d = un9Var.d();
                     if (d != null && i2 >= 0 && i2 < d.buttons.size()) {
                         pageButton = d.buttons.get(i2);
                     } else {
@@ -199,7 +199,7 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
                     }
                     if (j > 0) {
                         TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                        TL_iv.pageBlockButtonRow d2 = vn9Var.d();
+                        TL_iv.pageBlockButtonRow d2 = un9Var.d();
                         if (d2 != null && i2 >= 0 && i2 < d2.buttons.size()) {
                             pageButton2 = d2.buttons.get(i2);
                         } else {
@@ -212,32 +212,32 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
                             j2 = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id;
                         }
                         tL_inlineButtonTypeUserProfile.user_id = j2;
-                        vn9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                        un9Var.a(trim, tL_inlineButtonTypeUserProfile);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                qab qabVar = (qab) this.d;
-                jic jicVar = (jic) this.e;
+                pab pabVar = (pab) this.d;
+                iic iicVar = (iic) this.e;
                 Context context2 = (Context) this.c;
                 boolean z4 = this.b;
-                String trim2 = qabVar.getText().toString().trim();
+                String trim2 = pabVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(ol.J3(trim2.toString()))) {
-                    ol.u1(qabVar);
+                    ol.u1(pabVar);
                     if (!z4) {
                         w73Var = new w73();
                     }
                     pd pdVar2 = new pd(3, w73Var, context2);
                     pdVar2.q(250L);
-                    jicVar.a(trim2, new cr7(pdVar2, pdVar, qabVar, (byte) 12));
+                    iicVar.a(trim2, new br7(pdVar2, pdVar, pabVar, (byte) 12));
                     return;
                 }
-                qabVar.setErrorText(".");
-                ol.B3(-6.0f, qabVar, null);
+                pabVar.setErrorText(".");
+                ol.B3(-6.0f, pabVar, null);
                 vx0.APP_ERROR.a();
-                ol.F3(qabVar);
+                ol.F3(pabVar);
                 return;
         }
     }
@@ -263,10 +263,10 @@ public final class hg implements md, jj7, if3, yn3, lg7, hbc {
         this.e = obj3;
     }
 
-    public hg(e eVar, as7 as7Var, CharSequence charSequence, boolean z, byte b) {
+    public hg(e eVar, zr7 zr7Var, CharSequence charSequence, boolean z, byte b) {
         this.a = b;
         this.c = eVar;
-        this.d = as7Var;
+        this.d = zr7Var;
         this.e = charSequence;
         this.b = z;
     }

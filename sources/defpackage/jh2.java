@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class jh2 extends k15 {
+public final class jh2 extends j15 {
     public final rh2 i1;
 
     public jh2(rh2 rh2Var, Activity activity, rh2 rh2Var2) {

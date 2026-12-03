@@ -61,25 +61,25 @@ public final class uc2 {
         if (ld2Var.M4 == null) {
             tc2 tc2Var = new tc2(this, ld2Var, ld2Var.H4);
             ld2Var.M4 = tc2Var;
-            t87 t87Var = ld2Var.T5;
-            TLRPC.Message message = t87Var.k;
-            if (message != null && message.voiceTranscriptionOpen && message.voiceTranscriptionFinal && s8c.p(t87Var)) {
+            s87 s87Var = ld2Var.T5;
+            TLRPC.Message message = s87Var.k;
+            if (message != null && message.voiceTranscriptionOpen && message.voiceTranscriptionFinal && r8c.p(s87Var)) {
                 z2 = true;
             } else {
                 z2 = false;
             }
             tc2Var.y(z2, false);
-            ld2Var.M4.w(s8c.o(ld2Var.T5), false);
-            ld2Var.M4.x(s8c.A(ld2Var.T5), false);
+            ld2Var.M4.w(r8c.o(ld2Var.T5), false);
+            ld2Var.M4.x(r8c.A(ld2Var.T5), false);
         }
         if (ld2Var.U8 != 0) {
-            this.b = ol.S1(dn9.w(21.0f, i, M4), ld2Var.g9, 1.0f - ld2Var.getVideoTranscriptionProgress());
+            this.b = ol.S1(cn9.w(21.0f, i, M4), ld2Var.g9, 1.0f - ld2Var.getVideoTranscriptionProgress());
             S1 = ol.S1(ol.M(3.0f) + ld2Var.K4, ld2Var.h9 - ol.M(40.0f), 1.0f - ld2Var.getVideoTranscriptionProgress());
             this.c = S1;
         } else {
-            float w = dn9.w(21.0f, i, M4);
-            t87 t87Var2 = ld2Var.T5;
-            if (t87Var2 != null && t87Var2.O3()) {
+            float w = cn9.w(21.0f, i, M4);
+            s87 s87Var2 = ld2Var.T5;
+            if (s87Var2 != null && s87Var2.O3()) {
                 M = (ol.M(28.0f) * f2) + (ld2Var.getCurrentBackgroundLeft() - ol.M(40.0f));
             } else if (ld2Var.v2()) {
                 M = Math.min(ld2Var.getPhotoImage().w() + ol.M(8.0f), ld2Var.getCompactRight() - ol.M(32.0f));
@@ -94,9 +94,9 @@ public final class uc2 {
                 i3 = 0;
             }
             float M5 = f7 - ol.M(28 - i3);
-            ga9 ga9Var = ld2Var.O;
-            if (!ga9Var.p) {
-                M5 -= ga9Var.i(sd2Var.L1);
+            fa9 fa9Var = ld2Var.O;
+            if (!fa9Var.p) {
+                M5 -= fa9Var.i(sd2Var.L1);
             }
             float S12 = ol.S1(M5, (ld2Var.getMediaOffsetY() + (ol.M(44.0f) + ld2Var.kb)) - ol.M(1.7f), ld2Var.getVideoTranscriptionProgress()) + ol.M(1.7f);
             float M6 = ol.M(3.0f) + ld2Var.K4;
@@ -134,32 +134,32 @@ public final class uc2 {
         tc2Var2.F = min << 1;
         tc2 tc2Var3 = ld2Var.M4;
         if (ld2Var.v2()) {
-            i4 = xtb.Ta;
+            i4 = wtb.Ta;
         } else {
-            i4 = xtb.Zc;
+            i4 = wtb.Zc;
         }
-        int v0 = xtb.v0(i4, ld2Var.gc);
+        int v0 = wtb.v0(i4, ld2Var.gc);
         if (ld2Var.T5.O3()) {
-            i5 = xtb.Jc;
+            i5 = wtb.Jc;
         } else {
-            i5 = xtb.tk;
+            i5 = wtb.tk;
         }
-        int v02 = xtb.v0(i5, ld2Var.gc);
+        int v02 = wtb.v0(i5, ld2Var.gc);
         if (ld2Var.M1 == 3) {
             videoTranscriptionProgress = f5;
         } else {
             videoTranscriptionProgress = ld2Var.getVideoTranscriptionProgress();
         }
         int f11 = lo2.f(videoTranscriptionProgress, v0, v02);
-        xtb.v0(xtb.y6, ld2Var.gc);
+        wtb.v0(wtb.y6, ld2Var.gc);
         ld2Var.T5.N3();
         if (ld2Var.M1 == 3) {
             videoTranscriptionProgress2 = 0.0f;
         } else {
             videoTranscriptionProgress2 = f5 - ld2Var.getVideoTranscriptionProgress();
         }
-        l79 l79Var = tc2Var3.p;
-        l79 l79Var2 = tc2Var3.n;
+        k79 k79Var = tc2Var3.p;
+        k79 k79Var2 = tc2Var3.n;
         if (tc2Var3.b != f11) {
             z = true;
         } else {
@@ -171,12 +171,12 @@ public final class uc2 {
         tc2Var3.a = o;
         tc2Var3.e = videoTranscriptionProgress2;
         float alpha = Color.alpha(f11);
-        if (xtb.I.o()) {
+        if (wtb.I.o()) {
             f6 = 0.3f;
         } else {
             f6 = 0.2f;
         }
-        tc2Var3.d = xtb.v(o, lo2.o(f11, (int) (alpha * f6)));
+        tc2Var3.d = wtb.v(o, lo2.o(f11, (int) (alpha * f6)));
         Paint paint2 = tc2Var3.f;
         if (paint2 == null) {
             paint2 = new Paint();
@@ -187,27 +187,27 @@ public final class uc2 {
         if (z || tc2Var3.q == null) {
             int M8 = ol.M(f4);
             int i8 = tc2Var3.d;
-            eg0 i0 = xtb.i0(M8, M8, M8, M8, 0, i8, i8);
+            eg0 i0 = wtb.i0(M8, M8, M8, M8, 0, i8, i8);
             tc2Var3.q = i0;
             i0.setCallback(tc2Var3.r);
         }
         if (z) {
-            l79Var2.a0 = true;
-            l79Var2.L(tc2Var3.c, "Artboard Outlines");
-            l79Var2.j();
-            l79Var2.E(true);
-            l79Var2.Q(0L);
+            k79Var2.a0 = true;
+            k79Var2.M(tc2Var3.c, "Artboard Outlines");
+            k79Var2.j();
+            k79Var2.F(true);
+            k79Var2.R(0L);
             int alpha2 = Color.alpha(f11);
             tc2Var3.m = alpha2;
-            l79Var2.setAlpha(alpha2);
-            l79Var.a0 = true;
-            l79Var.L(tc2Var3.c, "Artboard Outlines");
-            l79Var.j();
-            l79Var.E(true);
-            l79Var.Q(0L);
+            k79Var2.setAlpha(alpha2);
+            k79Var.a0 = true;
+            k79Var.M(tc2Var3.c, "Artboard Outlines");
+            k79Var.j();
+            k79Var.F(true);
+            k79Var.R(0L);
             int alpha3 = Color.alpha(f11);
             tc2Var3.o = alpha3;
-            l79Var.setAlpha(alpha3);
+            k79Var.setAlpha(alpha3);
         }
         if (tc2Var3.g == null) {
             Paint paint3 = new Paint(1);
@@ -228,35 +228,35 @@ public final class uc2 {
         canvas.translate(i, ld2Var.getMediaOffsetY() + M + ld2Var.kb + f);
         ld2Var.O4.draw(canvas);
         canvas.restore();
-        t87 t87Var = ld2Var.T5;
-        if (t87Var.D != 0 && t87Var.k.media_unread) {
-            Paint paint = xtb.S1;
-            if (t87Var.O3()) {
-                i2 = xtb.tc;
+        s87 s87Var = ld2Var.T5;
+        if (s87Var.D != 0 && s87Var.k.media_unread) {
+            Paint paint = wtb.S1;
+            if (s87Var.O3()) {
+                i2 = wtb.tc;
             } else {
-                i2 = xtb.re;
+                i2 = wtb.re;
             }
-            paint.setColor(xtb.v0(i2, ld2Var.gc));
-            canvas.drawCircle(ol.M(6.0f) + i + ld2Var.Q4, ld2Var.getMediaOffsetY() + ol.M(51.0f) + ld2Var.kb, ol.M(3.0f), xtb.S1);
+            paint.setColor(wtb.v0(i2, ld2Var.gc));
+            canvas.drawCircle(ol.M(6.0f) + i + ld2Var.Q4, ld2Var.getMediaOffsetY() + ol.M(51.0f) + ld2Var.kb, ol.M(3.0f), wtb.S1);
         }
     }
 
-    public final void d(t87 t87Var, boolean z) {
+    public final void d(s87 s87Var, boolean z) {
         boolean z2;
         boolean z3;
-        l87 l87Var;
+        k87 k87Var;
         int M;
-        o87 o87Var;
+        n87 n87Var;
         ld2 ld2Var = this.a;
-        ga9 ga9Var = ld2Var.O;
+        fa9 fa9Var = ld2Var.O;
         int i = 0;
-        if (!ld2Var.x6 && t87Var.k.fwd_from != null) {
+        if (!ld2Var.x6 && s87Var.k.fwd_from != null) {
             z2 = true;
         } else {
             z2 = false;
         }
         ld2Var.I9 = z2;
-        if ((ld2Var.k6 && !t87Var.O3() && (t87Var.P1() < 0 || t87Var.P1() == 2666000)) || (((t87Var.o3() && t87Var.z4()) || (t87Var.y3() && t87Var.k.fwd_from.from_id == null)) && ((l87Var = ld2Var.M) == null || (l87Var.l & 4) != 0))) {
+        if ((ld2Var.k6 && !s87Var.O3() && (s87Var.P1() < 0 || s87Var.P1() == 2666000)) || (((s87Var.o3() && s87Var.z4()) || (s87Var.y3() && s87Var.k.fwd_from.from_id == null)) && ((k87Var = ld2Var.M) == null || (k87Var.l & 4) != 0))) {
             z3 = true;
         } else {
             z3 = false;
@@ -284,13 +284,13 @@ public final class uc2 {
         if (ld2Var.M != null) {
             ld2Var.e7 = M;
         }
-        int w0 = ld2Var.w0(M, t87Var);
-        ld2Var.setMessageObjectInternal(t87Var);
+        int w0 = ld2Var.w0(M, s87Var);
+        ld2Var.setMessageObjectInternal(s87Var);
         ld2Var.v0 = ol.M(82.0f) + ld2Var.kb;
         if (ol.M(76.0f) + w0 >= (ld2Var.e7 - ld2Var.Q9) - ol.M(12.0f)) {
             ld2Var.v0 = ol.M(14.0f) + ld2Var.v0;
         }
-        if (ld2Var.M != null && (o87Var = ld2Var.L) != null && o87Var.d.size() > 1) {
+        if (ld2Var.M != null && (n87Var = ld2Var.L) != null && n87Var.d.size() > 1) {
             if ((ld2Var.M.l & 4) == 0) {
                 ld2Var.v0 -= ol.M(6.0f);
                 ld2Var.X1 -= ol.M(6.0f);
@@ -302,35 +302,35 @@ public final class uc2 {
         if (ld2Var.J) {
             ld2Var.kb -= ol.M(1.0f);
         }
-        ga9Var.getClass();
-        ga9Var.o(M - ol.M(24.0f), 3);
-        if (!ga9Var.p) {
-            ga9Var.n = ol.M(12.0f) + ga9Var.m;
-            ld2Var.Z2(t87Var);
-            int i2 = ga9Var.o;
+        fa9Var.getClass();
+        fa9Var.o(M - ol.M(24.0f), 3);
+        if (!fa9Var.p) {
+            fa9Var.n = ol.M(12.0f) + fa9Var.m;
+            ld2Var.Z2(s87Var);
+            int i2 = fa9Var.o;
             if (i2 > ld2Var.e7) {
                 ld2Var.e7 = i2;
             }
-            if (ol.M(24.0f) + ga9Var.r + ld2Var.Q9 > ld2Var.e7) {
-                ga9Var.n = ol.M(12.0f) + ga9Var.n;
-                ga9Var.k -= ol.M(12.0f);
+            if (ol.M(24.0f) + fa9Var.r + ld2Var.Q9 > ld2Var.e7) {
+                fa9Var.n = ol.M(12.0f) + fa9Var.n;
+                fa9Var.k -= ol.M(12.0f);
             }
-            if (!t87Var.G0 && t87Var.z != null) {
-                ga9Var.k = ol.M(14.0f) + ga9Var.k;
+            if (!s87Var.G0 && s87Var.z != null) {
+                fa9Var.k = ol.M(14.0f) + fa9Var.k;
             }
-            ld2Var.v0 += ga9Var.n;
+            ld2Var.v0 += fa9Var.n;
         }
     }
 
-    public final void e(t87 t87Var, boolean z) {
+    public final void e(s87 s87Var, boolean z) {
         int min;
         float f;
         ld2 ld2Var = this.a;
-        ga9 ga9Var = ld2Var.O;
+        fa9 fa9Var = ld2Var.O;
         boolean z2 = true;
         ld2Var.I9 = !ld2Var.x6;
         int i = 0;
-        if ((!ld2Var.k6 || t87Var.O3() || (t87Var.P1() >= 0 && t87Var.P1() != 2666000)) && ((!t87Var.o3() || !t87Var.z4()) && ((!t87Var.y3() || t87Var.k.fwd_from.from_id != null) && (!ld2Var.b7 || t87Var.O3() || (!ld2Var.o6 && (!ld2Var.p6 || !ld2Var.Z6)))))) {
+        if ((!ld2Var.k6 || s87Var.O3() || (s87Var.P1() >= 0 && s87Var.P1() != 2666000)) && ((!s87Var.o3() || !s87Var.z4()) && ((!s87Var.y3() || s87Var.k.fwd_from.from_id != null) && (!ld2Var.b7 || s87Var.O3() || (!ld2Var.o6 && (!ld2Var.p6 || !ld2Var.Z6)))))) {
             z2 = false;
         }
         ld2Var.y9 = z2;
@@ -353,44 +353,44 @@ public final class uc2 {
             min = Math.min(parentWidth - ol.M(i + 50), ol.M(270.0f));
             ld2Var.e7 = min;
         }
-        ld2Var.w0(min, t87Var);
-        ld2Var.setMessageObjectInternal(t87Var);
+        ld2Var.w0(min, s87Var);
+        ld2Var.setMessageObjectInternal(s87Var);
         int M = ol.M(70.0f);
         int i2 = ld2Var.kb;
         ld2Var.v0 = M + i2;
         if (ld2Var.J) {
             ld2Var.kb = i2 - ol.M(1.0f);
         }
-        ga9Var.getClass();
-        if (t87Var.O3()) {
+        fa9Var.getClass();
+        if (s87Var.O3()) {
             f = 32.0f;
         } else {
             f = 24.0f;
         }
-        ga9Var.o(min - ol.M(f), 3);
-        if (!ga9Var.p) {
-            ga9Var.n = ga9Var.m;
-            if (TextUtils.isEmpty(t87Var.z)) {
-                ga9Var.n = ol.M(12.0f) + ga9Var.n;
+        fa9Var.o(min - ol.M(f), 3);
+        if (!fa9Var.p) {
+            fa9Var.n = fa9Var.m;
+            if (TextUtils.isEmpty(s87Var.z)) {
+                fa9Var.n = ol.M(12.0f) + fa9Var.n;
             } else {
-                ga9Var.n = ol.M(8.0f) + ga9Var.n;
+                fa9Var.n = ol.M(8.0f) + fa9Var.n;
             }
-            int i3 = ga9Var.o;
+            int i3 = fa9Var.o;
             if (i3 > ld2Var.e7) {
                 ld2Var.e7 = i3;
             }
             int M2 = ol.M(6.0f) + ld2Var.Q9;
-            if (t87.a4(t87Var.k) && !t87Var.m4()) {
+            if (s87.a4(s87Var.k) && !s87Var.m4()) {
                 M2 -= ol.M(3.0f);
-            } else if (t87Var.O3()) {
+            } else if (s87Var.O3()) {
                 M2 += ol.M(20.5f);
             }
             int extraTimeX = ld2Var.getExtraTimeX() + M2;
-            if (!ld2Var.y2() && ga9Var.r + extraTimeX >= ld2Var.e7) {
-                ga9Var.n = ol.M(12.0f) + ga9Var.n;
-                ga9Var.k -= ol.M(12.0f);
+            if (!ld2Var.y2() && fa9Var.r + extraTimeX >= ld2Var.e7) {
+                fa9Var.n = ol.M(12.0f) + fa9Var.n;
+                fa9Var.k -= ol.M(12.0f);
             }
-            ld2Var.v0 += ga9Var.n;
+            ld2Var.v0 += fa9Var.n;
         }
     }
 }

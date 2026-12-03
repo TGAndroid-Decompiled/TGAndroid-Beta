@@ -1,17 +1,23 @@
 package defpackage;
-public final class w6e implements xv7 {
-    public static final w6e a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class w6e extends c4 {
+    public static final Parcelable.Creator<w6e> CREATOR = new z0e((byte) 24);
+    public final int a;
+    public final s0e b;
+
+    public w6e(int i, s0e s0eVar) {
+        this.a = i;
+        this.b = s0eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.k(parcel, 3, this.b, i);
+        v4f.s(parcel, r);
     }
 }

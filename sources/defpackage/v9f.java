@@ -1,17 +1,18 @@
 package defpackage;
-public final class v9f implements xv7 {
-    public static final v9f a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+public abstract class v9f {
+    public static void a(Window window) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 35) {
+            cqa.t(window);
+        } else if (i >= 30) {
+            cqa.s(window);
+        } else {
+            View decorView = window.getDecorView();
+            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
         }
-        throw new ClassCastException();
     }
 }

@@ -1,22 +1,18 @@
 package defpackage;
+public final class g4b implements zr7 {
+    public final boolean[] a;
+    public final ky0[] b;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class g4b extends ClickableSpan {
-    public final j3b a;
-
-    public g4b(j3b j3bVar) {
-        this.a = j3bVar;
+    public g4b(boolean[] zArr, ky0[] ky0VarArr) {
+        this.a = zArr;
+        this.b = ky0VarArr;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.a.run();
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ky0 ky0Var;
+        if (i == ds7.B3 && this.a[0] && (ky0Var = this.b[0]) != null) {
+            ky0Var.dismiss();
+        }
     }
 }

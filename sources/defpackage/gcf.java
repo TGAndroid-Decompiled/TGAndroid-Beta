@@ -1,11 +1,28 @@
 package defpackage;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class gcf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                h7d.j(dn9.k(i2, "at index "));
-                return;
-            }
+    public static boolean a(rga rgaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof iqd) {
+            collection = ((iqd) collection).zza();
         }
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > rgaVar.size()) {
+            Iterator<E> it = rgaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= rgaVar.remove(obj);
+        }
+        return z;
     }
 }

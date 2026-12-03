@@ -36,7 +36,7 @@ public class u74 extends InputStream implements DataInput {
                 }
                 skip = dataInputStream.read(this.d, 0, Math.min(8192, i3));
                 if (skip == -1) {
-                    throw new EOFException(jg4.n(i, "Reached EOF while skipping ", " bytes."));
+                    throw new EOFException(ig4.n(i, "Reached EOF while skipping ", " bytes."));
                 }
             }
             i2 += skip;

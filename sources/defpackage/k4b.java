@@ -1,34 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class k4b extends ReplacementSpan {
-    public final Paint a;
-    public final nqb b;
-    public final int c;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class k4b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final hz7 d;
+    public final long e;
+    public final boolean f;
+    public final a61 h;
+    public final TextView n;
 
-    public k4b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(xtb.p1(0.1f, i));
-        this.b = new nqb(str, 13.0f, ol.o());
+    public k4b(EditTextBoldCursor editTextBoldCursor, hz7 hz7Var, long j, boolean z, a61 a61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = hz7Var;
+        this.e = j;
+        this.f = z;
+        this.h = a61Var;
+        this.n = textView;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = ol.P;
-        int i6 = i3 + i5;
-        rectF.set(f, (i6 - ol.M(20.0f)) / 2.0f, ol.M(12.0f) + f + this.b.c, (ol.M(20.0f) + i6) / 2.0f);
-        canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), this.a);
-        int i7 = this.c;
-        this.b.c(f + ol.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k4b.afterTextChanged(android.text.Editable):void");
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (ol.M(12.0f) + this.b.c);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

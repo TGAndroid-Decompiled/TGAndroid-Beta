@@ -4,8 +4,8 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class i81 extends bi8 {
-    public mc9 a;
+public final class i81 extends ai8 {
+    public lc9 a;
     public final u81 b;
 
     public i81(u81 u81Var) {
@@ -13,36 +13,36 @@ public final class i81 extends bi8 {
     }
 
     @Override
-    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        yoa yoaVar;
-        mc9 listView = this.b.getListView();
+    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xoa xoaVar;
+        lc9 listView = this.b.getListView();
         int i2 = 0;
         while (true) {
             if (i2 < listView.getChildCount()) {
                 View childAt = listView.getChildAt(i2);
-                if (RecyclerView.S(childAt) == i && (childAt instanceof yoa)) {
-                    yoaVar = (yoa) childAt;
+                if (RecyclerView.S(childAt) == i && (childAt instanceof xoa)) {
+                    xoaVar = (xoa) childAt;
                     break;
                 }
                 i2++;
             } else {
-                yoaVar = null;
+                xoaVar = null;
                 break;
             }
         }
-        if (yoaVar == null) {
+        if (xoaVar == null) {
             return null;
         }
         int[] iArr = new int[2];
-        yoaVar.getLocationInWindow(iArr);
-        ii8 ii8Var = new ii8();
-        ii8Var.b = iArr[0];
-        ii8Var.c = iArr[1];
-        ii8Var.d = this.a;
-        ImageReceiver imageReceiver = yoaVar.c;
-        ii8Var.a = imageReceiver;
-        ii8Var.e = imageReceiver.p();
-        ii8Var.k = yoaVar.getScaleX();
-        return ii8Var;
+        xoaVar.getLocationInWindow(iArr);
+        hi8 hi8Var = new hi8();
+        hi8Var.b = iArr[0];
+        hi8Var.c = iArr[1];
+        hi8Var.d = this.a;
+        ImageReceiver imageReceiver = xoaVar.c;
+        hi8Var.a = imageReceiver;
+        hi8Var.e = imageReceiver.p();
+        hi8Var.k = xoaVar.getScaleX();
+        return hi8Var;
     }
 }

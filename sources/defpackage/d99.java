@@ -1,44 +1,59 @@
 package defpackage;
 
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class d99 implements ac9 {
+public final class d99 implements pic {
     public final byte a;
-    public final Object b;
+    public final q99 b;
 
-    public d99(Object obj, byte b) {
+    public d99(q99 q99Var, byte b) {
         this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i, View view) {
-        Boolean bool;
-        l6c l6cVar = (l6c) this.b;
-        ArrayList arrayList = l6cVar.U;
-        if (i >= 0 && i < arrayList.size()) {
-            i6c i6cVar = (i6c) arrayList.get(i);
-            long j = i6cVar.a;
-            if (j != 0) {
-                if (l6cVar.V == j) {
-                    j = 0;
-                }
-                l6cVar.V = j;
-            } else {
-                if (i6cVar.b.equals(l6cVar.W)) {
-                    bool = null;
-                } else {
-                    bool = i6cVar.b;
-                }
-                l6cVar.W = bool;
-            }
-            ol.e0(l6cVar.S, new z5c((byte) 0));
-            l6cVar.l(false);
-            l6cVar.n();
-        }
+        this.b = q99Var;
     }
 
     @Override
-    public final void c(int r26, android.view.View r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d99.c(int, android.view.View):void");
+    public final void a(Object obj) {
+        float f;
+        byte b = this.a;
+        q99 q99Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = q99Var.d;
+                q99Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof o99)) {
+                    ((o99) view).f(((h99) arrayList.get(S)).c, true);
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof o99) {
+                    o99 o99Var = (o99) view;
+                    n99 n99Var = o99Var.b;
+                    o99Var.O = false;
+                    float f2 = 1.0f;
+                    n99Var.setAlpha(1.0f);
+                    if (q99Var.O0) {
+                        float f3 = o99Var.J;
+                        if (o99Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
+                        }
+                        n99Var.setScaleX(f3 * f);
+                        float f4 = o99Var.J;
+                        if (o99Var.x) {
+                            f2 = 0.76f;
+                        }
+                        n99Var.setScaleY(f4 * f2);
+                        return;
+                    }
+                    o99Var.c();
+                    return;
+                }
+                return;
+        }
     }
 }

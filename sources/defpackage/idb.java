@@ -1,8 +1,9 @@
 package defpackage;
-public final class idb {
-    public long a;
-    public long b;
-    public CharSequence c;
-    public int[] d;
-    public boolean e;
+
+import android.media.MediaExtractor;
+import java.io.Closeable;
+public interface idb {
+    String c();
+
+    Closeable f(MediaExtractor mediaExtractor);
 }

@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class zr extends LinearLayout implements ptb {
+public final class zr extends LinearLayout implements otb {
     public static final int h = 0;
     public Paint a;
     public Paint b;
@@ -20,11 +20,11 @@ public final class zr extends LinearLayout implements ptb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int w0 = xtb.w0(null, xtb.G6, false);
-        int i = xtb.I6;
-        textView.setTextColor(lo2.f(f, w0, xtb.w0(null, i, false)));
+        int w0 = wtb.w0(null, wtb.G6, false);
+        int i = wtb.I6;
+        textView.setTextColor(lo2.f(f, w0, wtb.w0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(lo2.f(f, lo2.o(xtb.w0(null, xtb.M6, false), 63), xtb.w0(null, i, false)));
+        paint.setColor(lo2.f(f, lo2.o(wtb.w0(null, wtb.M6, false), 63), wtb.w0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, ol.M(ol.S1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -69,7 +69,7 @@ public final class zr extends LinearLayout implements ptb {
                 a(this.e);
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

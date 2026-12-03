@@ -1,17 +1,7 @@
 package defpackage;
-public final class hwe implements xv7 {
-    public static final hwe a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class hwe extends mbe {
+    public final void c() {
+        b();
+        swe.s((swe) this.b);
     }
 }

@@ -1,40 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class tza {
-    public final wj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final vj c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class tza extends FrameLayout {
+    public final int[] a;
+    public final uza b;
 
-    public tza(wj wjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = wjVar;
-        this.b = tL_payments_paymentFormStarGift;
-        c3b[][] c3bVarArr = c3b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        wj wjVar2 = wj.a;
-        if (wjVar == wjVar2) {
-            this.c = vj.h(j, wjVar2);
-            return;
-        }
-        wj wjVar3 = wj.b;
-        if (wjVar == wjVar3) {
-            this.c = vj.j(j, wjVar3);
-        } else {
-            this.c = vj.j(0L, wjVar2);
+    public tza(uza uzaVar, Context context) {
+        super(context);
+        this.b = uzaVar;
+        this.a = new int[2];
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout;
+        super.onLayout(z, i, i2, i3, i4);
+        uza uzaVar = this.b;
+        tl5 tl5Var = uzaVar.i;
+        if (tl5Var != null && tl5Var.d.getChildCount() >= 2 && uzaVar.u != null && (frameLayout = uzaVar.n) != null) {
+            int[] iArr = this.a;
+            frameLayout.getLocationInWindow(iArr);
+            float translationX = iArr[0] - uzaVar.n.getTranslationX();
+            float translationY = iArr[1] - uzaVar.n.getTranslationY();
+            View childAt = tl5Var.d.getChildAt(1);
+            childAt.getLocationInWindow(iArr);
+            float translationY2 = iArr[1] - childAt.getTranslationY();
+            ek5 ek5Var = uzaVar.u;
+            ek5Var.setTranslationY(((translationY2 - translationY) - ek5Var.getMeasuredHeight()) - tl5Var.getMeasuredHeight());
+            uzaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + ((iArr[0] - childAt.getTranslationX()) - translationX)) - ol.M(12.0f));
         }
     }
 }

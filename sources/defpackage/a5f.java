@@ -1,123 +1,17 @@
 package defpackage;
+public final class a5f implements wv7 {
+    public static final a5f a = new Object();
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
-public abstract class a5f {
-    public static uy9 a;
-    public static uy9 b;
-    public static uy9 c;
-
-    public static uy9 a(int i) {
-        if (i == 1) {
-            return a;
-        }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(SharedPreferences sharedPreferences) {
-        int i;
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (sharedPreferences.getBoolean("save_gallery", false) && d21.b) {
-            i = 7;
-        } else {
-            i = sharedPreferences.getInt("save_gallery_flags", -1);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            ?? ty9Var = new ty9();
-            a = ty9Var;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            ty9Var.b = z;
-            ty9Var.a = z;
-            ty9Var.c = 104857600L;
-            ty9Var.e("user", sharedPreferences);
-            ?? ty9Var2 = new ty9();
-            b = ty9Var2;
-            uy9 uy9Var = a;
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            uy9Var.b = z2;
-            ty9Var2.a = z2;
-            ty9Var2.c = 104857600L;
-            ty9Var2.e("groups", sharedPreferences);
-            ?? ty9Var3 = new ty9();
-            c = ty9Var3;
-            if ((i & 4) != 0) {
-                z3 = true;
-            }
-            ty9Var3.b = z3;
-            ty9Var3.a = z3;
-            ty9Var3.c = 104857600L;
-            ty9Var3.e("channels", sharedPreferences);
-        } else {
-            a = uy9.d("user", sharedPreferences);
-            b = uy9.d("groups", sharedPreferences);
-            c = uy9.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
-    }
-
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            ?? ty9Var = new ty9();
-            ty9Var.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            ty9Var.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            ty9Var.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            ty9Var.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = ty9Var.d;
-            if (j != 0) {
-                longSparseArray.put(j, ty9Var);
-            }
-        }
-        return longSparseArray;
-    }
-
-    public static boolean d(int r7, defpackage.af4 r8, defpackage.t87 r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a5f.d(int, af4, t87, int):boolean");
-    }
-
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            sy9 sy9Var = (sy9) longSparseArray.valueAt(i);
-            edit.putLong(cq1.n(i, "_dialog_id"), sy9Var.d);
-            edit.putBoolean(i + "_photo", sy9Var.a);
-            edit.putBoolean(i + "_video", sy9Var.b);
-            edit.putLong(i + "_limitVideo", sy9Var.c);
-        }
-        edit.apply();
-    }
-
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
-        }
+        throw new ClassCastException();
     }
 }

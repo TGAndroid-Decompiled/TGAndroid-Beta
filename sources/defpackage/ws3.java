@@ -38,7 +38,7 @@ public final class ws3 extends View {
         paint.setPathEffect(new CornerPathEffect(ol.M(6.0f)));
         textPaint.setTextSize(ol.M(14.0f));
         textPaint.setColor(-1);
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(pf6.N0("StoryDraftSaved"), textPaint, point.x, TextUtils.TruncateAt.END), textPaint, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(of6.N0("StoryDraftSaved"), textPaint, point.x, TextUtils.TruncateAt.END), textPaint, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.c = staticLayout;
         if (staticLayout.getLineCount() > 0) {
             f = staticLayout.getLineWidth(0);

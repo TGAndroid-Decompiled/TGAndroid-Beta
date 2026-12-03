@@ -18,9 +18,9 @@ public final class z23 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.b(parcel, 2, this.b);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.b(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

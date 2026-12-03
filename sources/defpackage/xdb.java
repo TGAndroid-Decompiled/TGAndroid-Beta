@@ -1,100 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class xdb extends FrameLayout implements ptb {
-    public final Paint a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final w73 f;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+public final class xdb {
+    public final lb8 a;
+    public final tm b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    public xdb(Context context, w73 w73Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.f = w73Var;
-        paint.setColor(xtb.v0(xtb.q7, w73Var));
-        paint2.setColor(-1);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        wt2.r(14.0f, 1, 2131744308, textView, null);
-        textView.setTextColor(-1);
-        addView(textView, tye.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 8.0f);
-        textView2.setTextColor(xtb.p1(0.5f, -1));
-        textView2.setVisibility(8);
-        textView2.setTranslationY(ol.M(9.0f));
-        addView(textView2, tye.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setPadding(ol.M(13.0f), 0, ol.M(13.0f), 0);
-        int M = ol.M(16.0f);
-        textView3.setBackground(xtb.i0(M, M, M, M, 536870911, 956301311, 956301311));
-        textView3.setTypeface(ol.o());
-        jg4.u(14.0f, 2131743584, 1, textView3, null);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        addView(textView3, tye.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float M = ol.M(23.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawCircle(M, height, ol.M(10.0f), this.a);
-        RectF rectF = ol.P;
-        rectF.set(M - ol.M(1.0f), height - ol.O(4.6f), ol.M(1.0f) + M, ol.O(1.6f) + height);
-        Paint paint = this.b;
-        canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), paint);
-        rectF.set(M - ol.M(1.0f), ol.O(2.6f) + height, M + ol.M(1.0f), ol.O(4.6f) + height);
-        canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), paint);
-    }
-
-    public void set(TLRPC.TL_error tL_error) {
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        if (tL_error != null && !TextUtils.isEmpty(tL_error.text)) {
-            textView.setTranslationY(-ol.O(5.33f));
-            textView2.setText(tL_error.text);
-            textView2.setVisibility(0);
-            return;
+    public xdb(nb8 nb8Var, lb8 lb8Var) {
+        float f;
+        this.a = lb8Var;
+        this.b = new tm(nb8Var, 0L, 360L, j63.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(ol.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(ol.M(3.0f), 0.0f, ol.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(of6.M0(2131744120, null), textPaint, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        if (staticLayout.getLineCount() > 0) {
+            f = staticLayout.getLineLeft(0);
+        } else {
+            f = 0.0f;
         }
-        textView.setTranslationY(0.0f);
-        textView2.setVisibility(8);
-    }
-
-    @Override
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.e.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(xtb.v0(xtb.q7, this.f));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        this.e = f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

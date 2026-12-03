@@ -1,5 +1,5 @@
 package defpackage;
-public enum k74 implements hv7 {
+public enum k74 implements gv7 {
     EVENT_TYPE_UNKNOWN(0),
     SESSION_START(1);
     

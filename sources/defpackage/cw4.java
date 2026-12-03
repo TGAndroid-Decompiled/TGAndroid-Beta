@@ -1,262 +1,111 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class cw4 {
-    public int a;
-    public int b;
-    public int c;
-    public int d = 0;
-    public Serializable e;
+import android.content.Context;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class cw4 extends LinearLayout {
+    public final a61 a;
+    public final a61 b;
+    public final a61 c;
+    public final long d;
 
-    public cw4(byte[] bArr, int i, int i2) {
-        this.e = bArr;
-        this.b = i;
-        this.c = i;
-        this.a = i2;
-        b();
-    }
-
-    public final void a(int i, int i2, int i3) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.d += i3;
-                }
-            } else {
-                this.c += i3;
-            }
-        } else {
-            this.b += i3;
-        }
-        int i4 = this.a;
-        if (i4 > 0) {
-            int i5 = (i4 - 1) * 3;
-            int[] iArr = (int[]) this.e;
-            if (iArr[i5] == i) {
-                int i6 = i5 + 1;
-                if (i == 0) {
-                    if (iArr[i6] == i2) {
-                        int i7 = i5 + 2;
-                        iArr[i7] = iArr[i7] + i3;
-                        return;
-                    }
-                } else {
-                    int i8 = iArr[i6];
-                    int i9 = i5 + 2;
-                    int i10 = iArr[i9];
-                    if (i8 + i10 == i2) {
-                        iArr[i9] = i10 + i3;
-                        return;
-                    }
-                }
-            }
-        }
-        int i11 = (i4 + 1) * 3;
-        int[] iArr2 = (int[]) this.e;
-        int length = iArr2.length;
-        int[] iArr3 = iArr2;
-        if (i11 > length) {
-            ?? copyOf = Arrays.copyOf(iArr2, iArr2.length << 1);
-            this.e = copyOf;
-            iArr3 = copyOf;
-        }
-        int i12 = this.a;
-        int i13 = i12 * 3;
-        iArr3[i13] = i;
-        iArr3[i13 + 1] = i2;
-        iArr3[i13 + 2] = i3;
-        this.a = i12 + 1;
-    }
-
-    public final void b() {
-        boolean z;
-        int i;
-        int i2 = this.c;
-        if (i2 >= 0 && (i2 < (i = this.a) || (i2 == i && this.d == 0))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.p(z);
-    }
-
-    public final boolean c(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        int i5 = (this.d + i) - (i3 << 3);
-        if (i5 > 7) {
-            i4++;
-            i5 -= 8;
-        }
-        while (true) {
-            i2++;
-            if (i2 > i4 || i4 > this.a) {
-                break;
-            } else if (j(i2)) {
-                i4++;
-                i2 += 2;
-            }
-        }
-        int i6 = this.a;
-        if (i4 < i6 || (i4 == i6 && i5 == 0)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        boolean z;
-        int i = this.c;
-        int i2 = this.d;
-        int i3 = 0;
-        while (this.c < this.a && !e()) {
-            i3++;
-        }
-        if (this.c == this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = i;
-        this.d = i2;
-        if (z || !c((i3 << 1) + 1)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean e() {
-        boolean z;
-        if ((((byte[]) this.e)[this.c] & (128 >> this.d)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        k();
-        return z;
-    }
-
-    public final int f(int i) {
+    public cw4(Context context, int i) {
+        super(context);
         int i2;
-        int i3;
-        this.d += i;
-        int i4 = 0;
-        while (true) {
-            i2 = this.d;
-            i3 = 2;
-            if (i2 <= 8) {
-                break;
-            }
-            int i5 = i2 - 8;
-            this.d = i5;
-            int i6 = this.c;
-            i4 |= (((byte[]) this.e)[i6] & 255) << i5;
-            if (!j(i6 + 1)) {
-                i3 = 1;
-            }
-            this.c = i6 + i3;
+        TLRPC.TL_emojiList a = nc0.a(i);
+        setOrientation(1);
+        af0 af0Var = new af0(context);
+        af0Var.setImageDrawable(new k79(2131624319, ol.M(110.0f), ol.M(110.0f)));
+        if (!ol.P1()) {
+            addView(af0Var, sye.r(110, 110, 49));
         }
-        int i7 = this.c;
-        int i8 = (i4 | ((((byte[]) this.e)[i7] & 255) >> (8 - i2))) & ((-1) >>> (32 - i));
-        if (i2 == 8) {
-            this.d = 0;
-            if (!j(i7 + 1)) {
-                i3 = 1;
-            }
-            this.c = i7 + i3;
-        }
-        b();
-        return i8;
-    }
-
-    public final int g() {
-        int i = 0;
-        int i2 = 0;
-        while (!e()) {
-            i2++;
-        }
-        int i3 = (1 << i2) - 1;
-        if (i2 > 0) {
-            i = f(i2);
-        }
-        return i3 + i;
-    }
-
-    public final int h() {
-        int i;
-        int g = g();
-        if (g % 2 == 0) {
-            i = -1;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        uub.X(textView, wtb.G6, null);
+        textView.setGravity(1);
+        textView.setText(of6.M0(2131750436, null));
+        textView.setTypeface(ol.o());
+        addView(textView, sye.t(-2, -2, 49, 0, 15, 0, 7));
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        uub.X(textView2, wtb.c7, null);
+        textView2.setGravity(1);
+        if (xgc.h(i).p()) {
+            i2 = 2131750431;
         } else {
-            i = 1;
+            i2 = 2131750432;
         }
-        return ((g + 1) / 2) * i;
+        textView2.setText(of6.M0(i2, null));
+        textView2.setMaxWidth(ol.M(260.0f));
+        textView2.setLineSpacing(ol.M(2.0f), 1.0f);
+        addView(textView2, sye.t(-2, -2, 49, 0, 0, 0, 14));
+        a61 a61Var = new a61(null, context, true);
+        this.a = a61Var;
+        a61Var.f();
+        a61Var.i(of6.M0(2131750435, null), false, true);
+        addView(a61Var, sye.r(-2, 44, 49));
+        a61 a61Var2 = new a61(null, context, false);
+        this.b = a61Var2;
+        a61Var2.f();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
+        spannableStringBuilder.setSpan(new mo2(2131232497, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) of6.M0(2131750433, null));
+        a61Var2.i(spannableStringBuilder, false, true);
+        addView(a61Var2, sye.t(-2, 44, 49, 0, 8, 0, 0));
+        a61 a61Var3 = new a61(null, context, false);
+        this.c = a61Var3;
+        a61Var3.f();
+        a61Var3.setVisibility(8);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
+        ArrayList<Long> arrayList = a.document_id;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            long longValue = a.document_id.get(0).longValue();
+            this.d = longValue;
+            spannableStringBuilder2.setSpan(new om(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
+            spannableStringBuilder2.append((CharSequence) "  ");
+        } else {
+            this.d = 0L;
+        }
+        spannableStringBuilder2.append((CharSequence) of6.M0(2131743438, null));
+        a61Var3.i(spannableStringBuilder2, false, true);
+        addView(a61Var3, sye.t(-2, 44, 49, 0, 1, 0, 0));
     }
 
-    public final long i() {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = this.a;
-            long j = ((long[]) this.e)[i2];
-            this.a = (i2 + 1) & this.d;
-            this.c = i - 1;
-            return j;
-        }
-        v95.m();
-        return 0L;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), 1073741824);
+        a61 a61Var = this.a;
+        a61Var.setUseWrapContent(true);
+        a61 a61Var2 = this.b;
+        a61Var2.setUseWrapContent(true);
+        a61 a61Var3 = this.c;
+        a61Var3.setUseWrapContent(true);
+        a61Var.measure(makeMeasureSpec, makeMeasureSpec2);
+        a61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
+        a61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
+        a61Var.setUseWrapContent(false);
+        a61Var2.setUseWrapContent(false);
+        a61Var3.setUseWrapContent(false);
+        int max = Math.max(Math.max(a61Var.getMeasuredWidth(), a61Var2.getMeasuredWidth()), a61Var3.getMeasuredWidth());
+        a61Var.getLayoutParams().width = ol.M(80.0f) + max;
+        a61Var2.getLayoutParams().width = ol.M(80.0f) + max;
+        a61Var3.getLayoutParams().width = ol.M(80.0f) + max;
+        super.onMeasure(i, i2);
     }
 
-    public final boolean j(int i) {
-        int i2 = i - 2;
-        if (this.b <= i2 && i < this.a) {
-            byte[] bArr = (byte[]) this.e;
-            if (bArr[i] == 3 && bArr[i2] == 0 && bArr[i - 1] == 0) {
-                return true;
-            }
-            return false;
+    public void setUseAnEmojiVisible(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        return false;
-    }
-
-    public final void k() {
-        int i = 1;
-        int i2 = this.d + 1;
-        this.d = i2;
-        if (i2 == 8) {
-            this.d = 0;
-            int i3 = this.c;
-            if (j(i3 + 1)) {
-                i = 2;
-            }
-            this.c = i3 + i;
-        }
-        b();
-    }
-
-    public final void l(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        this.c = i4;
-        int i5 = (i - (i3 << 3)) + this.d;
-        this.d = i5;
-        if (i5 > 7) {
-            this.c = i4 + 1;
-            this.d = i5 - 8;
-        }
-        while (true) {
-            i2++;
-            if (i2 <= this.c) {
-                if (j(i2)) {
-                    this.c++;
-                    i2 += 2;
-                }
-            } else {
-                b();
-                return;
-            }
-        }
+        this.c.setVisibility(i);
     }
 }

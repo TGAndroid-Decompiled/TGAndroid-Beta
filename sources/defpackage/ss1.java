@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ss1 extends yfc {
+public final class ss1 extends xfc {
     public final bw1 O;
 
     public ss1(bw1 bw1Var, Context context) {
@@ -10,7 +10,7 @@ public final class ss1 extends yfc {
     }
 
     @Override
-    public final stb getResourceProvider() {
+    public final rtb getResourceProvider() {
         return this.O.Da;
     }
 }

@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.MotionEvent;
-public final class q42 extends mc9 {
+public final class q42 extends lc9 {
     public final byte f3;
     public final Paint g3;
     public final c52 h3;
 
-    public q42(c52 c52Var, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public q42(c52 c52Var, Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.f3 = b;
         switch (b) {
             case 1:
                 this.h3 = c52Var;
-                super(context, stbVar);
+                super(context, rtbVar);
                 this.g3 = new Paint();
                 return;
             default:
@@ -39,7 +39,7 @@ public final class q42 extends mc9 {
                             f = getChildAt(i).getY();
                         }
                     }
-                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                    paint.setColor(wtb.w0(null, wtb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;
@@ -50,7 +50,7 @@ public final class q42 extends mc9 {
                             f = getChildAt(i2).getY();
                         }
                     }
-                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                    paint.setColor(wtb.w0(null, wtb.h5, false));
                 }
                 super.dispatchDraw(canvas);
                 return;

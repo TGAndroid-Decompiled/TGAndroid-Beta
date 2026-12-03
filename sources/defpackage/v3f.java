@@ -1,17 +1,10 @@
 package defpackage;
-public final class v3f implements xv7 {
-    public static final v3f a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class v3f {
+    public static cv5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            cv5 cv5Var = cv5.d;
+            return cv5.d;
         }
-        throw new ClassCastException();
+        return new cv5(i, i2 - 1, 1);
     }
 }

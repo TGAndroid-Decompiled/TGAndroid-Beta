@@ -1,50 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
-public abstract class rd5 extends sc9 implements GroupCallMessagesController.CallMessageListener {
-    public List c;
-    public boolean d;
-    public int e;
-    public TLRPC.InputGroupCall f;
+public final class rd5 implements Runnable {
+    public final byte a;
+    public final GroupCallMessagesController b;
+    public final long c;
+    public final GroupCallMessage d;
 
-    @Override
-    public final int b() {
-        List list = this.c;
-        if (list != null) {
-            return list.size();
-        }
-        return 0;
+    public rd5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
     @Override
-    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
-        if (this.c == null) {
-            this.c = new ArrayList();
-        }
-        this.c.add(0, groupCallMessage);
-        i(0);
-    }
-
-    @Override
-    public final void onPopGroupCallMessage() {
-        List list = this.c;
-        if (list != null && !list.isEmpty()) {
-            int size = this.c.size() - 1;
-            this.c.remove(size);
-            s(size);
-        }
-    }
-
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        pd5 pd5Var = (pd5) pd9Var;
-        List list = this.c;
-        if (list != null && list.size() > i) {
-            ((qd5) pd5Var.a).set((GroupCallMessage) this.c.get(i));
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
+        switch (b) {
+            case 0:
+                GroupCallMessagesController.b(groupCallMessagesController, j, groupCallMessage);
+                return;
+            case 1:
+                GroupCallMessagesController.g(groupCallMessagesController, j, groupCallMessage);
+                return;
+            default:
+                GroupCallMessagesController.f(groupCallMessagesController, j, groupCallMessage);
+                return;
         }
     }
 }

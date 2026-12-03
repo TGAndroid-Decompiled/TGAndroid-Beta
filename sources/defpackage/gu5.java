@@ -1,19 +1,11 @@
 package defpackage;
-public final class gu5 extends xy2 {
-    public Object a;
-    public Object b;
-    public final kqf c;
-    public int d;
+public final class gu5 {
+    public static final jqf c = new jqf((byte) 20);
+    public final String a;
+    public final String b;
 
-    public gu5(kqf kqfVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = kqfVar;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.C(null, this);
+    public gu5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

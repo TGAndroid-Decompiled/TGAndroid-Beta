@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
-public final class ws1 extends ij8 {
+public final class ws1 extends hj8 {
     @Override
     public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
         if (f > 0.0f) {

@@ -1,47 +1,40 @@
 package defpackage;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class sza {
-    public final byte a;
-    public final byte b;
-    public float c;
+    public final wj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final vj c;
 
-    public sza(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
+    public sza(wj wjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = wjVar;
+        this.b = tL_payments_paymentFormStarGift;
+        b3b[][] b3bVarArr = b3b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
             }
-            return this.c;
-        } else if (b2 == i) {
-            return 1.0f - this.c;
         } else {
-            return 0.0f;
+            j = 0;
         }
-    }
-
-    public final boolean b(int i) {
-        if (this.a != i && this.b != i) {
-            return false;
+        wj wjVar2 = wj.a;
+        if (wjVar == wjVar2) {
+            this.c = vj.h(j, wjVar2);
+            return;
         }
-        return true;
-    }
-
-    public final boolean c(int i) {
-        if (this.b == i) {
-            return true;
+        wj wjVar3 = wj.b;
+        if (wjVar == wjVar3) {
+            this.c = vj.j(j, wjVar3);
+        } else {
+            this.c = vj.j(0L, wjVar2);
         }
-        return false;
-    }
-
-    public final boolean d(int i) {
-        if (this.b == i) {
-            return true;
-        }
-        return false;
     }
 }

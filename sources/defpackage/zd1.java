@@ -38,34 +38,34 @@ public final class zd1 {
         } else {
             replaceAll = str.trim().replaceAll("\\s+|-", "");
         }
-        this.a = h6f.e(replaceAll);
+        this.a = g6f.e(replaceAll);
         this.m = num;
         this.n = num2;
-        this.b = h6f.e(str2);
-        this.c = h6f.e(str3);
-        this.d = h6f.e(str4);
-        this.e = h6f.e(str5);
-        this.f = h6f.e(str6);
-        this.g = h6f.e(str7);
-        this.h = h6f.e(str8);
-        this.i = h6f.e(str9);
-        this.k = h6f.a(str10) == null ? c() : str10;
-        if (h6f.e(str11) == null) {
+        this.b = g6f.e(str2);
+        this.c = g6f.e(str3);
+        this.d = g6f.e(str4);
+        this.e = g6f.e(str5);
+        this.f = g6f.e(str6);
+        this.g = g6f.e(str7);
+        this.h = g6f.e(str8);
+        this.i = g6f.e(str9);
+        this.k = g6f.a(str10) == null ? c() : str10;
+        if (g6f.e(str11) == null) {
             str16 = d();
         } else {
             str16 = str11;
         }
         this.j = str16;
-        h6f.e(str12);
-        h6f.b(str13);
-        h6f.e(str14);
-        this.l = h6f.e(str15);
+        g6f.e(str12);
+        g6f.b(str13);
+        g6f.e(str14);
+        this.l = g6f.e(str15);
     }
 
     public final void a(gd1 gd1Var) {
-        o17.y();
-        o17.y();
-        ((n17) this.d).A();
+        n17.y();
+        n17.y();
+        ((m17) this.d).A();
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
@@ -93,7 +93,7 @@ public final class zd1 {
     }
 
     public final void b(gd1 gd1Var) {
-        Future<?> submit = ((e23) ((o17) this.n).b).a.submit(new v03(this, gd1Var, (byte) 1));
+        Future<?> submit = ((e23) ((n17) this.n).b).a.submit(new v03(this, gd1Var, (byte) 1));
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
@@ -112,18 +112,18 @@ public final class zd1 {
     public final String c() {
         String str;
         String str2 = (String) this.a;
-        if (h6f.d((String) this.k) && !h6f.d(str2)) {
-            if (h6f.c(str2, o)) {
+        if (g6f.d((String) this.k) && !g6f.d(str2)) {
+            if (g6f.c(str2, o)) {
                 str = "American Express";
-            } else if (h6f.c(str2, p)) {
+            } else if (g6f.c(str2, p)) {
                 str = "Discover";
-            } else if (h6f.c(str2, q)) {
+            } else if (g6f.c(str2, q)) {
                 str = "JCB";
-            } else if (h6f.c(str2, r)) {
+            } else if (g6f.c(str2, r)) {
                 str = "Diners Club";
-            } else if (h6f.c(str2, s)) {
+            } else if (g6f.c(str2, s)) {
                 str = "Visa";
-            } else if (h6f.c(str2, t)) {
+            } else if (g6f.c(str2, t)) {
                 str = "MasterCard";
             } else {
                 str = "Unknown";
@@ -135,7 +135,7 @@ public final class zd1 {
 
     public final String d() {
         String str = (String) this.a;
-        if (!h6f.d((String) this.j)) {
+        if (!g6f.d((String) this.j)) {
             return (String) this.j;
         }
         if (str != null && str.length() > 4) {
@@ -147,10 +147,10 @@ public final class zd1 {
     }
 
     public final void e() {
-        o17.y();
+        n17.y();
         try {
-            n17 n17Var = (n17) this.d;
-            if (!new File((File) ((zf4) n17Var.c).c, (String) n17Var.b).delete()) {
+            m17 m17Var = (m17) this.d;
+            if (!new File((File) ((yf4) m17Var.c).c, (String) m17Var.b).delete()) {
                 Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
             }
         } catch (Exception e) {
@@ -158,19 +158,19 @@ public final class zd1 {
         }
     }
 
-    public zd1(cl4 cl4Var, tp5 tp5Var, w03 w03Var, o83 o83Var, zj zjVar, zj zjVar2, zf4 zf4Var, q03 q03Var, yc9 yc9Var, o17 o17Var) {
+    public zd1(bl4 bl4Var, sp5 sp5Var, w03 w03Var, o83 o83Var, zj zjVar, zj zjVar2, yf4 yf4Var, q03 q03Var, xc9 xc9Var, n17 n17Var) {
         this.b = o83Var;
-        cl4Var.a();
-        this.a = cl4Var.a;
-        this.g = tp5Var;
+        bl4Var.a();
+        this.a = bl4Var.a;
+        this.g = sp5Var;
         this.l = w03Var;
         this.i = zjVar;
         this.j = zjVar2;
-        this.h = zf4Var;
+        this.h = yf4Var;
         this.k = q03Var;
-        this.m = yc9Var;
-        this.n = o17Var;
+        this.m = xc9Var;
+        this.n = n17Var;
         System.currentTimeMillis();
-        this.c = new em4((byte) 13);
+        this.c = new dm4((byte) 13);
     }
 }

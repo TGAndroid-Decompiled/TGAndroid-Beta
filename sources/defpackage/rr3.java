@@ -1,16 +1,16 @@
 package defpackage;
-public final class rr3 implements e29 {
+public final class rr3 implements d29 {
     public static final Object c = new Object();
-    public volatile e29 a;
+    public volatile d29 a;
     public volatile Object b;
 
-    public static e29 a(e29 e29Var) {
-        if (e29Var instanceof rr3) {
-            return e29Var;
+    public static d29 a(d29 d29Var) {
+        if (d29Var instanceof rr3) {
+            return d29Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = e29Var;
+        obj.a = d29Var;
         return obj;
     }
 

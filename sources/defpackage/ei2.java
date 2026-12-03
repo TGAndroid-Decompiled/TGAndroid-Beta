@@ -220,60 +220,60 @@ public final class ei2 extends AnimatorListenerAdapter {
                 }
                 return;
             case 22:
-                tg4 tg4Var = (tg4) obj;
-                FrameLayout frameLayout = tg4Var.b;
-                y81 y81Var = (y81) tg4Var.c;
+                sg4 sg4Var = (sg4) obj;
+                FrameLayout frameLayout = sg4Var.b;
+                y81 y81Var = (y81) sg4Var.c;
                 if (y81Var.getParent() != null) {
                     frameLayout.removeView(y81Var);
                 }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((gb) tg4Var.d);
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((gb) sg4Var.d);
                 return;
             case 23:
-                ((yi4) obj).a();
+                ((xi4) obj).a();
                 return;
             case 24:
-                eq4 eq4Var = (eq4) obj;
-                eq4Var.w = 1.0f;
-                eq4Var.invalidate();
+                dq4 dq4Var = (dq4) obj;
+                dq4Var.w = 1.0f;
+                dq4Var.invalidate();
                 return;
             case 25:
                 super.onAnimationEnd(animator);
-                aw4 aw4Var = ((vv4) obj).b;
-                aw4Var.b.d = 0.0f;
-                aw4Var.e0 = null;
-                aw4Var.j(aw4Var.M);
+                zv4 zv4Var = ((uv4) obj).b;
+                zv4Var.b.d = 0.0f;
+                zv4Var.e0 = null;
+                zv4Var.j(zv4Var.M);
                 return;
             case 26:
-                sw4 sw4Var = (sw4) ((zm0) obj).c;
-                sw4Var.G.setVisibility(8);
-                sw4Var.d.setVisibility(8);
+                rw4 rw4Var = (rw4) ((zm0) obj).c;
+                rw4Var.G.setVisibility(8);
+                rw4Var.d.setVisibility(8);
                 return;
             case 27:
-                ((nz4) obj).b.r1.setVisibility(8);
+                ((mz4) obj).b.r1.setVisibility(8);
                 return;
             case 28:
-                ed5 ed5Var = ((hc5) obj).o;
-                ed5 ed5Var2 = ed5.o5;
-                ed5Var.M0();
-                ed5Var.b.invalidate();
-                ed5Var.F1.invalidate();
-                if (ed5Var.h2) {
-                    ed5Var.h2 = false;
-                    ed5Var.y0(true);
+                dd5 dd5Var = ((gc5) obj).o;
+                dd5 dd5Var2 = dd5.o5;
+                dd5Var.M0();
+                dd5Var.b.invalidate();
+                dd5Var.F1.invalidate();
+                if (dd5Var.h2) {
+                    dd5Var.h2 = false;
+                    dd5Var.y0(true);
                     return;
                 }
                 return;
             default:
                 super.onAnimationEnd(animator);
-                uc5 uc5Var = (uc5) obj;
-                uc5Var.G = null;
-                ed5 ed5Var3 = uc5Var.L;
-                ed5Var3.F1.invalidate();
-                ed5Var3.P3.invalidate();
-                ed5Var3.b.invalidate();
-                ed5Var3.A1();
-                uc5Var.H.clear();
-                uc5Var.I.clear();
+                tc5 tc5Var = (tc5) obj;
+                tc5Var.G = null;
+                dd5 dd5Var3 = tc5Var.L;
+                dd5Var3.F1.invalidate();
+                dd5Var3.P3.invalidate();
+                dd5Var3.b.invalidate();
+                dd5Var3.A1();
+                tc5Var.H.clear();
+                tc5Var.I.clear();
                 return;
         }
     }

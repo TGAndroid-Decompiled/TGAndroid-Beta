@@ -1,55 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class d05 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public final RectF c;
-    public final boolean d;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class d05 extends aec {
+    public static final int b = 0;
 
-    public d05(int i, boolean z) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new RectF();
-        this.d = z;
-        textPaint.setTypeface(ol.o1("fonts/rmono.ttf"));
-        textPaint.setTextSize(ol.M(13.0f));
-        textPaint.setColor(i);
-        paint.setColor(xtb.p1(0.08f, i));
+    static {
+        aec.h(new aec());
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        TextPaint textPaint = this.a;
-        float measureText = textPaint.measureText(charSequence, i, i2);
-        float f2 = (i3 + i5) / 2.0f;
-        RectF rectF = this.c;
-        rectF.set(f, f2 - ol.M(9.5f), f + measureText + ol.M(8.0f), ol.M(9.5f) + f2);
-        canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), this.b);
-        if (this.d) {
-            int color = textPaint.getColor();
-            int p1 = xtb.p1(0.0f, color);
-            float M = f + ol.M(4.0f);
-            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
-        }
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        canvas.drawText(charSequence, i, i2, f + ol.M(4.0f), wt2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
-        textPaint.setShader(null);
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        o8a o8aVar = (o8a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) becVar.H;
+        o8aVar.h(chat.participants_count, chat);
+        o8aVar.setDivider(z);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return ol.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        o8a o8aVar = new o8a(context, false, false, rtbVar, false);
+        o8aVar.setCellBackgroundVisible(false);
+        return o8aVar;
     }
 }

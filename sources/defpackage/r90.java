@@ -23,7 +23,7 @@ public final class r90 {
         if ((this.h & 1) == 0) {
             sb.append(" uiOrientation");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

@@ -1,21 +1,44 @@
 package defpackage;
-public abstract class gle {
-    public static pie a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return pie.NEVER;
-                    }
-                    return pie.FAST_IF_RADIO_AWAKE;
-                }
-                return pie.UNMETERED_OR_DAILY;
+public final class gle extends xle {
+    public final int d;
+    public final int e;
+
+    public gle(byte[] bArr, int i, int i2) {
+        super(bArr);
+        xle.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(cn9.k(i, "Index < 0: "));
             }
-            return pie.UNMETERED_ONLY;
+            throw new ArrayIndexOutOfBoundsException(z00.h(i, i2, "Index > length: ", ", "));
         }
-        return pie.DEFAULT;
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

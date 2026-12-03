@@ -1,14 +1,14 @@
 package defpackage;
 
 import android.util.Log;
-public final class u93 extends ulb implements av4 {
+public final class u93 extends tlb implements zu4 {
     public final byte a;
     public Object b;
 
-    public u93(yea yeaVar, wy2 wy2Var) {
+    public u93(xea xeaVar, wy2 wy2Var) {
         super(2, wy2Var);
         this.a = (byte) 2;
-        this.b = yeaVar;
+        this.b = xeaVar;
     }
 
     @Override
@@ -23,22 +23,22 @@ public final class u93 extends ulb implements av4 {
                 u93Var2.b = obj;
                 return u93Var2;
             default:
-                return new u93((yea) this.b, wy2Var);
+                return new u93((xea) this.b, wy2Var);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((u93) create((a6b) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((u93) create((z5b) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 1:
-                ((u93) create((String) obj, (wy2) obj2)).invokeSuspend(gfcVar);
-                return gfcVar;
+                ((u93) create((String) obj, (wy2) obj2)).invokeSuspend(ffcVar);
+                return ffcVar;
             default:
-                return ((u93) create((yea) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((u93) create((xea) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
@@ -46,15 +46,15 @@ public final class u93 extends ulb implements av4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                k4f.b(obj);
-                return Boolean.valueOf(!(((a6b) this.b) instanceof nk4));
+                j4f.b(obj);
+                return Boolean.valueOf(!(((z5b) this.b) instanceof mk4));
             case 1:
-                k4f.b(obj);
+                j4f.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return gfc.a;
+                return ffc.a;
             default:
-                k4f.b(obj);
-                return (yea) this.b;
+                j4f.b(obj);
+                return (xea) this.b;
         }
     }
 

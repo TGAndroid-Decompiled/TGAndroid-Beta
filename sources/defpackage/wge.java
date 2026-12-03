@@ -1,17 +1,29 @@
 package defpackage;
-public final class wge implements xv7 {
-    public static final wge a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+import java.util.AbstractMap;
+public final class wge extends cfe {
+    public final che r;
+
+    public wge(che cheVar) {
+        super((byte) 5);
+        this.r = cheVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        che cheVar = this.r;
+        cdf.a(i, cheVar.x);
+        Object[] objArr = cheVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

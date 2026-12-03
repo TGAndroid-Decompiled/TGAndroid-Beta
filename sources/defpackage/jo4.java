@@ -1,33 +1,26 @@
 package defpackage;
-public final class jo4 implements Runnable {
-    public final byte a;
-    public final qo4 b;
 
-    public jo4(qo4 qo4Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jo4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final po4 b;
+
+    public jo4(po4 po4Var, byte b) {
         this.a = b;
-        this.b = qo4Var;
+        this.b = po4Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qo4 qo4Var = this.b;
+        po4 po4Var = this.b;
         switch (b) {
             case 0:
-                qo4Var.t();
-                if (qo4Var.b.g()) {
-                    ol.e3(this, 500L);
-                    return;
-                }
+                po4Var.a.c(false, true);
                 return;
             default:
-                if (qo4Var.b.D()) {
-                    ol.e3(this, 1500L);
-                    return;
-                }
-                qo4Var.x = false;
-                qo4Var.q(false);
-                qo4Var.z = false;
+                po4Var.y = null;
                 return;
         }
     }

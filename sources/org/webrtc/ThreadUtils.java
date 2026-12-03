@@ -30,7 +30,7 @@ public class ThreadUtils {
             if (Thread.currentThread() == this.thread) {
                 return;
             }
-            knb.g("Wrong thread");
+            jnb.g("Wrong thread");
         }
 
         public void detachThread() {
@@ -66,7 +66,7 @@ public class ThreadUtils {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
             return;
         }
-        knb.g("Not on main thread!");
+        jnb.g("Not on main thread!");
     }
 
     public static StackTraceElement[] concatStackTraces(StackTraceElement[] stackTraceElementArr, StackTraceElement[] stackTraceElementArr2) {
@@ -96,7 +96,7 @@ public class ThreadUtils {
             try {
                 return callable.call();
             } catch (Exception e) {
-                knb.h(e);
+                jnb.h(e);
                 return null;
             }
         }

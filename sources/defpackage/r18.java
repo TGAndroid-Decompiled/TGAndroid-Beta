@@ -1,80 +1,79 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-public final class r18 extends cz3 {
-    public final c28 A1;
-    public final int z1;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class r18 extends bw1 {
+    public final iic Nd;
+    public final b28 Od;
 
-    public r18(c28 c28Var, Context context, po5 po5Var, int i) {
-        super(po5Var, context, false, false);
-        this.A1 = c28Var;
-        this.z1 = i;
+    public r18(b28 b28Var, iic iicVar) {
+        super(null);
+        this.Od = b28Var;
+        this.Nd = iicVar;
     }
 
     @Override
-    public final boolean A0(Runnable runnable) {
-        ohb ohbVar = ((sgb) this.A1).y2;
-        Activity activity = ohbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
-                    ohbVar.z2 = (en3) runnable;
-                    return false;
-                }
-                return true;
-            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
-                ohbVar.z2 = (en3) runnable;
-                return false;
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 != -1 && j2 != -2) {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
             } else {
-                return true;
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
+                }
+                Utilities.e.c(new rp7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 19));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
             }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+        } else {
+            return;
         }
-        return true;
+        this.Nd.a(messageMedia, tL_mediaAreaGeoPoint2);
     }
 
     @Override
-    public final void g0() {
-        this.A1.S0(this.z1);
+    public final Activity getParentActivity() {
+        return ol.X(this.Od.getContext());
     }
 
     @Override
-    public final boolean y0(Integer num) {
-        x18 x18Var = this.A1.L0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < x18Var.getChildCount(); i2++) {
-                if (x18Var.getChildAt(i2) instanceof c99) {
-                    i++;
-                }
-            }
-            int f = zg7.s1(this.a).l4.G1.f();
-            by0 by0Var = this.c;
-            if (i >= f && !ygc.h(this.a).p()) {
-                String G = pf6.G(zg7.s1(this.a).l4.H1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    by0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new b41(by0Var, this.H0).I(2131624213, pf6.M0(2131748945, null), ol.O2(G, xtb.Xc, 0, new xx3(this, (byte) 0), this.H0)).k(true);
-                return false;
-            } else if (i >= zg7.s1(this.a).l4.H1.f()) {
-                try {
-                    by0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new b41(by0Var, this.H0).I(2131623982, pf6.M0(2131748721, "LimitReached"), pf6.G(zg7.s1(this.a).l4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
+    public final rtb getResourceProvider() {
+        return this.Od.A1;
     }
 
     @Override
-    public final boolean z0(java.lang.Integer r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r18.z0(java.lang.Integer):boolean");
+    public final TLRPC.User i() {
+        return xgc.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

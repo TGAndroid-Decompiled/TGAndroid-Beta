@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class a59 extends m49 {
-    public final c59 N;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class a59 extends ViewOutlineProvider {
+    public final byte a;
+    public final b59 b;
 
-    public a59(c59 c59Var, Activity activity, int i, z49 z49Var) {
-        super(activity, i, z49Var);
-        this.N = c59Var;
+    public a59(b59 b59Var, byte b) {
+        this.a = b;
+        this.b = b59Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        c59 c59Var = this.N;
-        float min = Math.min(getHeight(), c59Var.w - (getTranslationY() + getTop()));
-        q04 q04Var = c59Var.y;
-        if (q04Var != null) {
-            q04Var.H = min;
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        b59 b59Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(b59Var.n - translationX), Math.round(b59Var.r - translationY), Math.round(b59Var.s - translationX), Math.round(b59Var.w - translationY), b59Var.x);
+                return;
+            default:
+                int height = view.getHeight();
+                int i = b59Var.c0;
+                outline.setRoundRect(b59Var.b0, i, view.getWidth() - b59Var.b0, view.getHeight() - b59Var.d0, ((height - i) - b59Var.d0) / 2.0f);
+                return;
         }
-        c59Var.L = min;
-        if (q04Var != null) {
-            q04Var.V = c59Var.s - q04Var.getLeft();
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        c59 c59Var = this.N;
-        q59 q59Var = c59Var.d;
-        if (q59Var != null && (q59Var.m1 > 0.5f || q59Var.l1 > 0.5f)) {
-            if (motionEvent.getActionMasked() == 1) {
-                q59 q59Var2 = c59Var.d;
-                q59Var2.m1 = 0.0f;
-                q59Var2.invalidate();
-            }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

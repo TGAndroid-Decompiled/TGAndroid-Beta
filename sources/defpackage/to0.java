@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class to0 implements qic {
+public final class to0 implements pic {
     public final xo0 a;
     public final TL_stories.TL_prepaidStarsGiveaway b;
     public final long c;

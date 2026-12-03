@@ -1,5 +1,5 @@
 package defpackage;
-public final class ad2 extends c4a {
+public final class ad2 extends b4a {
     public final ld2 H;
 
     public ad2(ld2 ld2Var, ld2 ld2Var2) {
@@ -8,7 +8,7 @@ public final class ad2 extends c4a {
     }
 
     @Override
-    public final void d(gec gecVar) {
-        this.H.t3(gecVar);
+    public final void d(fec fecVar) {
+        this.H.t3(fecVar);
     }
 }

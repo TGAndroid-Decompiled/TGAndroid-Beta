@@ -67,7 +67,7 @@ public abstract class zq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        v95.m();
+                        u95.m();
                     }
                 } else {
                     ig.b();
@@ -86,7 +86,7 @@ public abstract class zq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        v95.m();
+                        u95.m();
                     }
                 } else {
                     ig.b();
@@ -105,7 +105,7 @@ public abstract class zq2 implements Iterator {
                         }
                         this.c = i;
                     } else {
-                        v95.m();
+                        u95.m();
                     }
                 } else {
                     ig.b();
@@ -126,7 +126,7 @@ public abstract class zq2 implements Iterator {
                     if (this.d >= 0) {
                         z = true;
                     }
-                    w2f.o("no calls to next() since the last call to remove()", z);
+                    v2f.o("no calls to next() since the last call to remove()", z);
                     this.b += 32;
                     int i = this.d;
                     Object obj = br2.w;
@@ -155,7 +155,7 @@ public abstract class zq2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    knb.g("no calls to next() since the last call to remove()");
+                    jnb.g("no calls to next() since the last call to remove()");
                     return;
                 }
                 ig.b();
@@ -178,7 +178,7 @@ public abstract class zq2 implements Iterator {
                         this.d = -1;
                         return;
                     }
-                    knb.g("no calls to next() since the last call to remove()");
+                    jnb.g("no calls to next() since the last call to remove()");
                     return;
                 }
                 ig.b();

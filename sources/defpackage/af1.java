@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 public final class af1 extends df1 {
-    public final d38 h = new d38();
+    public final c38 h = new c38();
     public final ze1 i = new ze1();
     public int j = -1;
     public final int k;
@@ -65,10 +65,10 @@ public final class af1 extends df1 {
         byteBuffer.getClass();
         byte[] array = byteBuffer.array();
         int limit = byteBuffer.limit();
-        d38 d38Var = this.h;
-        d38Var.L(limit, array);
-        while (d38Var.a() >= 3) {
-            int A = d38Var.A();
+        c38 c38Var = this.h;
+        c38Var.L(limit, array);
+        while (c38Var.a() >= 3) {
+            int A = c38Var.A();
             int i = A & 3;
             boolean z2 = false;
             if ((A & 4) == 4) {
@@ -76,8 +76,8 @@ public final class af1 extends df1 {
             } else {
                 z = false;
             }
-            byte A2 = (byte) d38Var.A();
-            byte A3 = (byte) d38Var.A();
+            byte A2 = (byte) c38Var.A();
+            byte A3 = (byte) c38Var.A();
             if (i == 2 || i == 3) {
                 if (z) {
                     if (i == 3) {
@@ -86,7 +86,7 @@ public final class af1 extends df1 {
                         int i3 = this.j;
                         if (i3 != -1 && i2 != (i3 + 1) % 4) {
                             l();
-                            bmd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
+                            amd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
                         }
                         this.j = i2;
                         int i4 = A2 & 63;
@@ -102,10 +102,10 @@ public final class af1 extends df1 {
                         if (i == 2) {
                             z2 = true;
                         }
-                        w2f.f(z2);
+                        v2f.f(z2);
                         ze1 ze1Var2 = this.p;
                         if (ze1Var2 == null) {
-                            bmd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                            amd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
                         } else {
                             byte[] bArr2 = ze1Var2.b;
                             int i5 = ze1Var2.e;
@@ -148,7 +148,7 @@ public final class af1 extends df1 {
             return;
         }
         if (ze1Var.e != (ze1Var.d << 1) - 1) {
-            bmd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
+            amd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
         }
         ze1 ze1Var2 = this.p;
         byte[] bArr = ze1Var2.b;
@@ -171,7 +171,7 @@ public final class af1 extends df1 {
                 }
                 if (f2 == 0) {
                     if (f != 0) {
-                        bmd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
+                        amd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
                     }
                 } else if (f != this.k) {
                     ze1Var3.o(f2);
@@ -195,11 +195,11 @@ public final class af1 extends df1 {
                                                     break;
                                                 default:
                                                     if (f3 >= 17 && f3 <= 23) {
-                                                        bmd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
+                                                        amd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
                                                         ze1Var3.n(8);
                                                         break;
                                                     } else if (f3 >= 24 && f3 <= 31) {
-                                                        bmd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
+                                                        amd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
                                                         ze1Var3.n(16);
                                                         break;
                                                     } else {

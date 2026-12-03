@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_account;
-public final class qi3 implements qic {
+public final class qi3 implements pic {
     public final byte a;
     public final rl3 b;
 

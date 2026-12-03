@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class bi1 implements qic {
+public final class bi1 implements pic {
     public final byte a;
     public final xi1 b;
 

@@ -1,11 +1,17 @@
 package defpackage;
+public final class kfe implements wv7 {
+    public static final kfe a = new Object();
 
-import java.io.Serializable;
-public final class kfe extends pfe implements Serializable {
-    public final byte[] b;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
+    }
 
-    public kfe(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

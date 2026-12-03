@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class gn5 extends mad implements hn5 {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface gn5 extends IInterface {
 }

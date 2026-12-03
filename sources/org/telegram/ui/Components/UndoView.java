@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 @Deprecated
-public class UndoView extends FrameLayout implements ptb {
+public class UndoView extends FrameLayout implements otb {
     public static final int j0 = 0;
     public final TextPaint E;
     public final Paint F;
@@ -45,7 +45,7 @@ public class UndoView extends FrameLayout implements ptb {
     public CharSequence T;
     public int U;
     public final ShapeDrawable V;
-    public final stb W;
+    public final rtb W;
     public byte a;
     public boolean a0;
     public final uf1 b;
@@ -56,7 +56,7 @@ public class UndoView extends FrameLayout implements ptb {
     public final ArrayList d0;
     public final ImageView e;
     public int e0;
-    public final o79 f;
+    public final n79 f;
     public StaticLayout f0;
     public StaticLayout g0;
     public final af0 h;
@@ -69,10 +69,10 @@ public class UndoView extends FrameLayout implements ptb {
     public Object x;
     public final int y;
 
-    public UndoView(Context context, org.telegram.ui.ActionBar.e eVar, boolean z, stb stbVar) {
+    public UndoView(Context context, org.telegram.ui.ActionBar.e eVar, boolean z, rtb rtbVar) {
         super(context);
         this.a = (byte) 0;
-        this.y = ygc.t0;
+        this.y = xgc.t0;
         this.L = -1;
         this.U = 1;
         this.b0 = new ArrayList();
@@ -80,32 +80,32 @@ public class UndoView extends FrameLayout implements ptb {
         this.d0 = new ArrayList();
         this.e0 = ol.M(8.0f);
         this.h0 = 1.0f;
-        this.W = stbVar;
+        this.W = rtbVar;
         this.s = eVar;
         this.S = z;
-        uf1 uf1Var = new uf1(this, context, stbVar);
+        uf1 uf1Var = new uf1(this, context, rtbVar);
         this.b = uf1Var;
         uf1Var.setTextSize(1, 15.0f);
-        int i = xtb.yj;
-        vub.X(uf1Var, i, stbVar);
-        int i2 = xtb.xj;
-        vub.G(uf1Var, i2, stbVar);
-        uf1Var.setMovementMethod(new dfc(this));
-        addView(uf1Var, tye.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
+        int i = wtb.yj;
+        uub.X(uf1Var, i, rtbVar);
+        int i2 = wtb.xj;
+        uub.G(uf1Var, i2, rtbVar);
+        uf1Var.setMovementMethod(new cfc(this));
+        addView(uf1Var, sye.d(-2, -2.0f, 51, 45.0f, 13.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 13.0f);
-        vub.X(textView, i, stbVar);
-        vub.G(textView, i2, stbVar);
+        uub.X(textView, i, rtbVar);
+        uub.G(textView, i2, rtbVar);
         textView.setHighlightColor(0);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setMovementMethod(new kl((byte) 0));
-        addView(textView, tye.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
+        addView(textView, sye.d(-2, -2.0f, 51, 58.0f, 27.0f, 8.0f, 0.0f));
         ?? imageView = new ImageView(context);
         this.f = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i3 = xtb.wj;
+        int i3 = wtb.wj;
         i(i3, "info1", true);
         i(i3, "info2", true);
         i(i, "luc12", false);
@@ -121,42 +121,42 @@ public class UndoView extends FrameLayout implements ptb {
         i(i, "luc2", false);
         i(i, "luc1", false);
         i(i, "Oval", false);
-        addView((View) imageView, tye.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
+        addView((View) imageView, sye.d(54, -2.0f, 19, 3.0f, 0.0f, 0.0f, 0.0f));
         af0 af0Var = new af0(context);
         this.h = af0Var;
         af0Var.setRoundRadius(ol.M(15.0f));
-        addView(af0Var, tye.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(af0Var, sye.d(30, 30.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.n = linearLayout;
         linearLayout.setOrientation(0);
-        linearLayout.setBackground(xtb.Y(xtb.v0(i2, stbVar) & 587202559, ol.M(2.0f), ol.M(2.0f)));
-        addView(linearLayout, tye.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        linearLayout.setOnClickListener(new cfc(this, (byte) 0));
+        linearLayout.setBackground(wtb.Y(wtb.v0(i2, rtbVar) & 587202559, ol.M(2.0f), ol.M(2.0f)));
+        addView(linearLayout, sye.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        linearLayout.setOnClickListener(new bfc(this, (byte) 0));
         ImageView imageView2 = new ImageView(context);
         this.e = imageView2;
         imageView2.setImageResource(2131231006);
-        vub.s(imageView2, i2, stbVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView2, tye.t(-2, -2, 19, 4, 4, 0, 4));
+        uub.s(imageView2, i2, rtbVar, PorterDuff.Mode.MULTIPLY);
+        linearLayout.addView(imageView2, sye.t(-2, -2, 19, 4, 4, 0, 4));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         wt2.t(textView2, 1, 14.0f);
-        op8.x(textView2, i2, stbVar, null, 2131743526);
-        linearLayout.addView(textView2, tye.t(-2, -2, 19, 6, 4, 8, 4));
+        np8.x(textView2, i2, rtbVar, null, 2131743526);
+        linearLayout.addView(textView2, sye.t(-2, -2, 19, 6, 4, 8, 4));
         this.G = new RectF(ol.M(15.0f), ol.M(15.0f), ol.M(33.0f), ol.M(33.0f));
         Paint paint = new Paint(1);
         this.F = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(ol.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(xtb.v0(i, stbVar));
+        paint.setColor(wtb.v0(i, rtbVar));
         TextPaint textPaint = new TextPaint(1);
         this.E = textPaint;
         textPaint.setTextSize(ol.M(12.0f));
         textPaint.setTypeface(ol.o());
-        textPaint.setColor(xtb.v0(i, stbVar));
+        textPaint.setColor(wtb.v0(i, rtbVar));
         setWillNotDraw(false);
-        this.V = xtb.b0(ol.M(10.0f), xtb.v0(i3, stbVar));
-        setOnTouchListener(new twb((byte) 4));
+        this.V = wtb.b0(ol.M(10.0f), wtb.v0(i3, rtbVar));
+        setOnTouchListener(new swb((byte) 4));
         setVisibility(4);
     }
 
@@ -166,7 +166,7 @@ public class UndoView extends FrameLayout implements ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.wj));
+        hashSet.add(Integer.valueOf(wtb.wj));
     }
 
     public final boolean c() {
@@ -174,7 +174,7 @@ public class UndoView extends FrameLayout implements ptb {
         Object obj;
         int i2 = this.L;
         if (i2 != 11 && i2 != 24 && i2 != 6 && i2 != 3 && i2 != 5 && i2 != 13 && i2 != 14 && i2 != 74) {
-            if ((i2 != 7 || !zg7.s1(this.y).G0.isEmpty()) && (i = this.L) != 83 && i != 85) {
+            if ((i2 != 7 || !yg7.s1(this.y).G0.isEmpty()) && (i = this.L) != 83 && i != 85) {
                 if (i != 88 || (obj = this.x) == null || ((Integer) obj).intValue() <= 0) {
                     return false;
                 }
@@ -209,7 +209,7 @@ public class UndoView extends FrameLayout implements ptb {
             if (i2 == 0 || i2 == 1 || i2 == 95 || i2 == 26 || i2 == 27) {
                 for (int i3 = 0; i3 < this.M.size(); i3++) {
                     long longValue = ((Long) this.M.get(i3)).longValue();
-                    zg7 s1 = zg7.s1(this.y);
+                    yg7 s1 = yg7.s1(this.y);
                     int i4 = this.L;
                     if (i4 != 0 && i4 != 26) {
                         z2 = false;
@@ -228,7 +228,7 @@ public class UndoView extends FrameLayout implements ptb {
                             }
                         }
                         if (!z) {
-                            s1.getNotificationCenter().k(es7.r, Boolean.TRUE);
+                            s1.getNotificationCenter().k(ds7.r, Boolean.TRUE);
                         }
                     }
                     g(this.L, longValue);
@@ -249,7 +249,7 @@ public class UndoView extends FrameLayout implements ptb {
                     animatorSet.setDuration(180L);
                 }
                 animatorSet.setInterpolator(new DecelerateInterpolator());
-                animatorSet.addListener(new kfb(this, (byte) 13));
+                animatorSet.addListener(new jfb(this, (byte) 13));
                 animatorSet.start();
                 return;
             }
@@ -311,15 +311,15 @@ public class UndoView extends FrameLayout implements ptb {
 
     public final void h(int i, int i2) {
         this.a0 = true;
-        xtb.A1(-115203550, this.V);
+        wtb.A1(-115203550, this.V);
         uf1 uf1Var = this.b;
-        vub.q(uf1Var);
-        int i3 = xtb.xj;
-        stb stbVar = this.W;
-        vub.G(uf1Var, i3, stbVar);
+        uub.q(uf1Var);
+        int i3 = wtb.xj;
+        rtb rtbVar = this.W;
+        uub.G(uf1Var, i3, rtbVar);
         TextView textView = this.c;
-        vub.q(textView);
-        vub.G(textView, i3, stbVar);
+        uub.q(textView);
+        uub.G(textView, i3, rtbVar);
         uf1Var.setTextColor(-1);
         textView.setTextColor(-1);
         ArrayList arrayList = this.b0;
@@ -337,9 +337,9 @@ public class UndoView extends FrameLayout implements ptb {
             arrayList3.remove(indexOf2);
             arrayList2.remove(indexOf2);
         }
-        o79 o79Var = this.f;
-        o79Var.h(-14540254, "info1");
-        o79Var.h(-14540254, "info2");
+        n79 n79Var = this.f;
+        n79Var.h(-14540254, "info1");
+        n79Var.h(-14540254, "info2");
     }
 
     public final void i(int i, String str, boolean z) {
@@ -355,7 +355,7 @@ public class UndoView extends FrameLayout implements ptb {
             arrayList3.add(Integer.valueOf(i));
             arrayList2.add(Boolean.valueOf(z));
         }
-        int v0 = xtb.v0(i, this.W);
+        int v0 = wtb.v0(i, this.W);
         if (z) {
             v0 |= -16777216;
         }
@@ -460,7 +460,7 @@ public class UndoView extends FrameLayout implements ptb {
                     textPaint.setAlpha((int) (alpha * f4));
                 }
                 canvas.save();
-                canvas.translate(rectF.centerX() - (this.K / 2), ny6.B(1.0f, this.h0, ol.M(10.0f), ol.M(17.2f)));
+                canvas.translate(rectF.centerX() - (this.K / 2), my6.B(1.0f, this.h0, ol.M(10.0f), ol.M(17.2f)));
                 this.f0.draw(canvas);
                 if (this.h0 != 1.0f) {
                     textPaint.setAlpha(alpha);
@@ -517,39 +517,39 @@ public class UndoView extends FrameLayout implements ptb {
 
     @Override
     public final void updateColors() {
-        stb stbVar;
+        rtb rtbVar;
         ArrayList arrayList = this.b0;
         try {
             if (!this.a0) {
                 int i = 0;
                 while (true) {
                     int size = arrayList.size();
-                    stbVar = this.W;
+                    rtbVar = this.W;
                     if (i >= size) {
                         break;
                     }
-                    int v0 = xtb.v0(((Integer) this.c0.get(i)).intValue(), stbVar);
-                    o79 o79Var = this.f;
+                    int v0 = wtb.v0(((Integer) this.c0.get(i)).intValue(), rtbVar);
+                    n79 n79Var = this.f;
                     String str = (String) arrayList.get(i);
                     if (((Boolean) this.d0.get(i)).booleanValue()) {
                         v0 |= -16777216;
                     }
-                    o79Var.h(v0, str);
+                    n79Var.h(v0, str);
                     i++;
                 }
                 Paint paint = this.F;
-                int i2 = xtb.yj;
-                paint.setColor(xtb.v0(i2, stbVar));
-                this.E.setColor(xtb.v0(i2, stbVar));
-                xtb.A1(xtb.v0(xtb.wj, stbVar), this.V);
+                int i2 = wtb.yj;
+                paint.setColor(wtb.v0(i2, rtbVar));
+                this.E.setColor(wtb.v0(i2, rtbVar));
+                wtb.A1(wtb.v0(wtb.wj, rtbVar), this.V);
                 invalidate();
                 LinearLayout linearLayout = this.n;
                 if (linearLayout != null) {
-                    xtb.F1(linearLayout.getBackground(), xtb.v0(xtb.xj, stbVar) & 587202559, true);
+                    wtb.F1(linearLayout.getBackground(), wtb.v0(wtb.xj, rtbVar) & 587202559, true);
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -559,8 +559,8 @@ public class UndoView extends FrameLayout implements ptb {
     public void g(int i, long j) {
     }
 
-    public UndoView(nwb nwbVar, Context context) {
-        this(context, nwbVar, false, null);
+    public UndoView(mwb mwbVar, Context context) {
+        this(context, mwbVar, false, null);
     }
 
     public UndoView(Context context) {

@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements jic {
+public final class p implements iic {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(gr7 gr7Var, String str, uh7 uh7Var, Activity activity) {
+    public p(fr7 fr7Var, String str, th7 th7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = gr7Var;
+        this.b = fr7Var;
         this.c = str;
-        this.d = uh7Var;
+        this.d = th7Var;
     }
 
     @Override

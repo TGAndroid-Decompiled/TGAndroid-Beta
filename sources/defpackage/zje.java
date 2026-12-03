@@ -1,19 +1,17 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class zje {
-    public static final Comparator a;
+public final class zje implements wv7 {
+    public static final zje a = new Object();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(zje.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = uje.a;
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        a = comparator;
+        throw new ClassCastException();
     }
 }

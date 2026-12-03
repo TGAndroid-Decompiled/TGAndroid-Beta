@@ -38,7 +38,7 @@ public final class kc1 implements TextWatcher {
             i = -1;
         }
         unVar.setTextColor(i);
-        if (pc1Var.x > captionLimit && !ygc.h(pc1Var.V).p() && pc1Var.x < pc1Var.getCaptionPremiumLimit() && pc1Var.x > this.a && (pc1Var.e() || zg7.s1(pc1Var.V).L3())) {
+        if (pc1Var.x > captionLimit && !xgc.h(pc1Var.V).p() && pc1Var.x < pc1Var.getCaptionPremiumLimit() && pc1Var.x > this.a && (pc1Var.e() || yg7.s1(pc1Var.V).L3())) {
             int i3 = -pc1Var.O;
             pc1Var.O = i3;
             ol.B3(i3, unVar, null);
@@ -83,21 +83,21 @@ public final class kc1 implements TextWatcher {
                 lc1 lc1Var = new lc1(pc1Var, pc1Var.getContext(), pc1Var.y, LaunchActivity.Q(), new w73(), (byte) 0);
                 pc1Var.N = lc1Var;
                 pc1Var.U = new um0(pc1Var.P, lc1Var, 0, false);
-                pc1Var.N.p(new if9(pc1Var, (byte) 14));
+                pc1Var.N.p(new hf9(pc1Var, (byte) 14));
                 im0 im0Var = pc1Var.h0;
                 if (im0Var != null) {
                     lc1 lc1Var2 = pc1Var.N;
                     gm0 c = im0Var.c(lc1Var2, null, false);
-                    c.q(i0e.i(pc1Var.a));
+                    c.q(h0e.i(pc1Var.a));
                     lc1Var2.setBackgroundDrawable(c);
                 }
-                pc1Var.b.addView(pc1Var.N, tye.e(-1, -1, 83));
+                pc1Var.b.addView(pc1Var.N, sye.e(-1, -1, 83));
                 pc1Var.w();
             }
             if (pc1Var.N.getAdapter() != null) {
-                p57 adapter = pc1Var.N.getAdapter();
-                zg7.s1(pc1Var.V).X1(Long.valueOf(pc1Var.y));
-                TLRPC.Chat M0 = zg7.s1(pc1Var.V).M0(Long.valueOf(-pc1Var.y));
+                o57 adapter = pc1Var.N.getAdapter();
+                yg7.s1(pc1Var.V).X1(Long.valueOf(pc1Var.y));
+                TLRPC.Chat M0 = yg7.s1(pc1Var.V).M0(Long.valueOf(-pc1Var.y));
                 adapter.getClass();
                 adapter.m0 = M0;
                 pc1Var.N.getAdapter().U(charSequence, jc1Var.getEditText().getSelectionStart(), null, false, false);

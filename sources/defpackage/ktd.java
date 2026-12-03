@@ -1,15 +1,48 @@
 package defpackage;
-public final class ktd {
-    public static final ktd a;
-    public static final ktd[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ktd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import java.util.Iterator;
+import java.util.Map;
+public final class ktd extends grd {
+    public final transient pid c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public ktd(pid pidVar, Object[] objArr, int i) {
+        this.c = pidVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static ktd[] values() {
-        return (ktd[]) b.clone();
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final oqd n() {
+        return new dtd(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

@@ -7,16 +7,16 @@ import org.telegram.messenger.camera.CameraSessionWrapper;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.ShutterButton;
-public final class q62 implements hqa {
+public final class q62 implements gqa {
     public File a;
     public boolean b;
-    public final stb c;
+    public final rtb c;
     public final FrameLayout d;
     public final ChatAttachAlertPhotoLayout e;
 
-    public q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, stb stbVar, FrameLayout frameLayout) {
+    public q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, rtb rtbVar, FrameLayout frameLayout) {
         this.e = chatAttachAlertPhotoLayout;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.d = frameLayout;
     }
 
@@ -28,12 +28,12 @@ public final class q62 implements hqa {
         w22 w22Var = chatAttachAlertPhotoLayout.d;
         ShutterButton shutterButton = chatAttachAlertPhotoLayout.w0;
         if (!chatAttachAlertPhotoLayout.E0 && (c72Var = chatAttachAlertPhotoLayout.e0) != null && c72Var.getCameraSession() != null) {
-            if (shutterButton.getState() == iqa.b) {
+            if (shutterButton.getState() == hqa.b) {
                 chatAttachAlertPhotoLayout.E0();
                 CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
-                shutterButton.a(iqa.a);
+                shutterButton.a(hqa.a);
             } else if (!chatAttachAlertPhotoLayout.J0) {
-                utb.x(null, 2131749305, new b41(chatAttachAlertPhotoLayout.e0, this.c), null);
+                ttb.x(null, 2131749305, new b41(chatAttachAlertPhotoLayout.e0, this.c), null);
             } else {
                 e eVar = w22Var.k1;
                 if ((eVar instanceof bw1) && ((bw1) eVar).y()) {

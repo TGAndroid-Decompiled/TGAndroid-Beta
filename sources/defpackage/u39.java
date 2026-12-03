@@ -1,167 +1,125 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.HashMap;
-public class u39 extends ky0 {
-    public final Bitmap h1;
-    public final TextView i1;
-    public final TextView j1;
-    public final TextView k1;
-    public final int l1;
-    public final o79 m1;
-    public boolean n1;
-    public int o1;
+import android.graphics.Point;
+import android.graphics.PointF;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.TextureView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.Utilities;
+public final class u39 implements Runnable {
+    public final byte a;
+    public final gd1 b;
 
-    public u39(Context context, String str, String str2, String str3, boolean z) {
-        super(1, (stb) null, context, false);
-        Bitmap bitmap;
-        F();
-        this.O = str;
-        this.P = true;
-        b51 b51Var = new b51(context, (byte) 4);
-        b51Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        b51Var.setOutlineProvider(new fj((byte) 12));
-        b51Var.setClipToOutline(true);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, ol.M(16.0f), 0, 0);
-        Bitmap bitmap2 = this.h1;
-        try {
-            HashMap hashMap = new HashMap();
-            hashMap.put(l54.a, t64.M);
-            hashMap.put(l54.c, 0);
-            cqb cqbVar = new cqb((byte) 0);
-            bitmap = cqbVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
-            this.l1 = cqbVar.e;
-        } catch (Exception e) {
-            ve4.g(e, true);
-            bitmap = null;
-        }
-        this.h1 = bitmap;
-        b51Var.setImageBitmap(bitmap);
-        ?? imageView = new ImageView(context);
-        this.m1 = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setBackgroundColor(-1);
-        a58 a58Var = new a58(this, context, b51Var);
-        a58Var.addView(b51Var, tye.c(-1.0f, -1));
-        a58Var.addView((View) imageView, tye.e(60, 60, 17));
-        linearLayout.addView(a58Var, tye.t(220, 220, 1, 30, 0, 30, 0));
-        TextView textView = new TextView(context);
-        this.i1 = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setText(str3);
-        textView.setGravity(1);
-        linearLayout.addView(textView, tye.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
-        TextView textView2 = new TextView(context);
-        this.j1 = textView2;
-        textView2.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(ol.o());
-        textView2.setText(pf6.M0(2131745163, null));
-        textView2.setOnClickListener(new w29(this, context, (byte) 1));
-        linearLayout.addView(textView2, tye.t(-1, 48, 80, 16, 15, 16, 3));
-        if (z) {
-            TextView textView3 = new TextView(context);
-            this.k1 = textView3;
-            textView3.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
-            textView3.setGravity(17);
-            textView3.setTextSize(1, 14.0f);
-            textView3.setText(pf6.M0(2131745173, null));
-            textView3.setOnClickListener(new w29(str2, context, (byte) 2));
-            linearLayout.addView(textView3, tye.t(-1, 48, 80, 16, 3, 16, 16));
-        }
-        updateColors();
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.addView(linearLayout);
-        this.N = scrollView;
+    public u39(gd1 gd1Var, byte b) {
+        this.a = b;
+        this.b = gd1Var;
     }
 
     @Override
-    public final void l0() {
-        super.l0();
-        try {
-            int i = xtb.Ji;
-            int i2 = xtb.Fi;
-            int v0 = (xtb.v0(i2, this.H0) * 17) + (xtb.v0(i, this.H0) * 31);
-            int i3 = xtb.Hi;
-            int v02 = (xtb.v0(i3, this.H0) * 13) + v0;
-            int i4 = xtb.i6;
-            int v03 = (xtb.v0(i4, this.H0) * 7) + v02;
-            int i5 = xtb.y6;
-            int v04 = (xtb.v0(i5, this.H0) * 5) + v03;
-            int i6 = xtb.G6;
-            int v05 = (xtb.v0(i6, this.H0) * 3) + v04;
-            int i7 = xtb.h5;
-            int v06 = v05 + xtb.v0(i7, this.H0);
-            if (this.n1 && v06 == this.o1) {
+    public final void run() {
+        boolean z;
+        xf0 xf0Var;
+        byte b = this.a;
+        v39 v39Var = null;
+        gd1 gd1Var = this.b;
+        switch (b) {
+            case 0:
+                if (((AtomicReference) gd1Var.b).get() != null && ((sgb) gd1Var.f) != null && !((AtomicBoolean) gd1Var.c).get()) {
+                    TextureView textureView = ((sgb) gd1Var.f).getTextureView();
+                    if (textureView != null) {
+                        int width = textureView.getWidth();
+                        int height = textureView.getHeight();
+                        if (width > 720 || height > 720) {
+                            float f = width;
+                            float f2 = height;
+                            float min = Math.min(720.0f / f, 720.0f / f2);
+                            width = (int) (f * min);
+                            height = (int) (f2 * min);
+                        }
+                        boolean z2 = true;
+                        int max = Math.max(1, width);
+                        int max2 = Math.max(1, height);
+                        Bitmap bitmap = (Bitmap) gd1Var.g;
+                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) gd1Var.g).getHeight()) {
+                            gd1Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                        }
+                        textureView.getBitmap((Bitmap) gd1Var.g);
+                        Bitmap bitmap2 = (Bitmap) gd1Var.g;
+                        String str = (String) gd1Var.a;
+                        if (bitmap2 != null && (xf0Var = (xf0) ((AtomicReference) gd1Var.b).get()) != null && xf0Var.b.k()) {
+                            int width2 = bitmap2.getWidth();
+                            int height2 = bitmap2.getHeight();
+                            no3 no3Var = new no3((byte) 4);
+                            int width3 = bitmap2.getWidth();
+                            int height3 = bitmap2.getHeight();
+                            no3Var.d = bitmap2;
+                            od0 od0Var = (od0) no3Var.b;
+                            od0Var.a = width3;
+                            od0Var.b = height3;
+                            SparseArray h = xf0Var.h(no3Var);
+                            for (int i = 0; i < h.size(); i++) {
+                                wf0 wf0Var = (wf0) h.valueAt(i);
+                                String str2 = wf0Var.b;
+                                Point[] pointArr = wf0Var.e;
+                                if (str2 != null) {
+                                    String trim = str2.trim();
+                                    if (!trim.startsWith(str)) {
+                                        if (!trim.startsWith("https://" + str)) {
+                                            if (!trim.startsWith("http://" + str)) {
+                                            }
+                                        }
+                                    }
+                                    PointF[] pointFArr = new PointF[pointArr.length];
+                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
+                                        Point point = pointArr[i2];
+                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
+                                    }
+                                    v39Var = new v39(trim, pointFArr);
+                                }
+                            }
+                        }
+                        v39 v39Var2 = (v39) gd1Var.e;
+                        if (v39Var2 != null) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (v39Var == null) {
+                            z2 = false;
+                        }
+                        if (z == z2) {
+                            if (v39Var != null && v39Var2 != null) {
+                                PointF[] pointFArr2 = v39Var.b;
+                                PointF[] pointFArr3 = v39Var2.b;
+                                if (TextUtils.equals(v39Var.a, v39Var2.a)) {
+                                    if (pointFArr2 != pointFArr3) {
+                                        if (pointFArr2.length == pointFArr3.length) {
+                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
+                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        gd1Var.e = v39Var;
+                        ol.d3(new ms8(gd1Var, v39Var, (byte) 26));
+                    }
+                    if (!((AtomicBoolean) gd1Var.c).get()) {
+                        Utilities.e.a((u39) gd1Var.h);
+                        Utilities.e.d((u39) gd1Var.h, gd1Var.d());
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-            this.n1 = true;
-            this.o1 = v06;
-            TextView textView = this.j1;
-            if (textView != null) {
-                textView.setTextColor(xtb.v0(i, this.H0));
-                xtb.F1(textView.getBackground(), xtb.v0(i2, this.H0), false);
-                xtb.F1(textView.getBackground(), xtb.v0(i3, this.H0), true);
-            }
-            TextView textView2 = this.k1;
-            if (textView2 != null) {
-                textView2.setTextColor(xtb.v0(i2, this.H0));
-                xtb.F1(textView2.getBackground(), lo2.o(xtb.v0(i2, this.H0), Math.min(255, Color.alpha(xtb.v0(i4, this.H0)) << 1)), true);
-            }
-            TextView textView3 = this.i1;
-            if (textView3 != null) {
-                textView3.setTextColor(xtb.v0(i5, this.H0));
-            }
-            cy0 cy0Var = this.k0;
-            if (cy0Var != null) {
-                cy0Var.setTextColor(xtb.v0(i6, this.H0));
-            }
-            o0(xtb.v0(i7, this.H0));
-        } catch (Exception e) {
-            ve4.g(e, true);
+            default:
+                ((yfb) gd1Var.d).a(null);
+                return;
         }
-    }
-
-    public final void updateColors() {
-        int v0 = xtb.v0(xtb.Ji, this.H0);
-        TextView textView = this.j1;
-        textView.setTextColor(v0);
-        int M = ol.M(24.0f);
-        int i = xtb.Fi;
-        int v02 = xtb.v0(i, this.H0);
-        int v03 = xtb.v0(xtb.Hi, this.H0);
-        textView.setBackground(xtb.i0(M, M, M, M, v02, v03, v03));
-        TextView textView2 = this.k1;
-        if (textView2 != null) {
-            textView2.setTextColor(xtb.v0(i, this.H0));
-            textView2.setBackground(xtb.f0(lo2.o(xtb.v0(i, this.H0), Math.min(255, Color.alpha(xtb.v0(xtb.i6, this.H0)) << 1)), 7, -1));
-        }
-        int i2 = xtb.y6;
-        int v04 = xtb.v0(i2, this.H0);
-        TextView textView3 = this.i1;
-        textView3.setTextColor(v04);
-        textView3.setTextColor(xtb.v0(i2, this.H0));
-        cy0 cy0Var = this.k0;
-        if (cy0Var != null) {
-            cy0Var.setTextColor(xtb.v0(xtb.G6, this.H0));
-        }
-        o0(xtb.v0(xtb.h5, this.H0));
-    }
-
-    public final void y0() {
-        o79 o79Var = this.m1;
-        o79Var.setAutoRepeat(true);
-        o79Var.f(2131624169, 60, 60, null);
-        o79Var.d();
     }
 }

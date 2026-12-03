@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-public final class nd3 extends xte implements Map {
+public final class nd3 extends wte implements Map {
     public final Map b;
 
     public nd3(Map map) {
@@ -26,17 +26,17 @@ public final class nd3 extends xte implements Map {
 
     @Override
     public final boolean containsValue(Object obj) {
-        v8c v8cVar = new v8c(entrySet().iterator());
+        u8c u8cVar = new u8c(entrySet().iterator());
         if (obj == null) {
-            while (v8cVar.hasNext()) {
-                if (v8cVar.next() == null) {
+            while (u8cVar.hasNext()) {
+                if (u8cVar.next() == null) {
                     return true;
                 }
             }
             return false;
         }
-        while (v8cVar.hasNext()) {
-            if (obj.equals(v8cVar.next())) {
+        while (u8cVar.hasNext()) {
+            if (obj.equals(u8cVar.next())) {
                 return true;
             }
         }
@@ -50,12 +50,12 @@ public final class nd3 extends xte implements Map {
 
     @Override
     public final Set entrySet() {
-        return m5f.b(this.b.entrySet(), new md3((byte) 0));
+        return l5f.b(this.b.entrySet(), new md3((byte) 0));
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj != null && uze.b(this, obj)) {
+        if (obj != null && tze.b(this, obj)) {
             return true;
         }
         return false;
@@ -71,7 +71,7 @@ public final class nd3 extends xte implements Map {
 
     @Override
     public final int hashCode() {
-        return m5f.c(entrySet());
+        return l5f.c(entrySet());
     }
 
     @Override
@@ -85,7 +85,7 @@ public final class nd3 extends xte implements Map {
 
     @Override
     public final Set keySet() {
-        return m5f.b(this.b.keySet(), new md3((byte) 1));
+        return l5f.b(this.b.keySet(), new md3((byte) 1));
     }
 
     @Override

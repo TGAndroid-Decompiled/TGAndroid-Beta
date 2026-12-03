@@ -9,8 +9,8 @@ public final class nj {
     public final int g;
     public final int h;
 
-    public nj(defpackage.stb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj.<init>(stb):void");
+    public nj(defpackage.rtb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj.<init>(rtb):void");
     }
 
     public nj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

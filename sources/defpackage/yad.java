@@ -1,94 +1,39 @@
 package defpackage;
+public final class yad implements cbd {
+    public static final Object c = new Object();
+    public volatile zad a;
+    public volatile Object b;
 
-import java.util.Iterator;
-import java.util.Set;
-public final class yad extends tad implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final yad x;
-    public transient xad n;
-    public final transient Object[] r;
-    public final transient Object[] s;
-
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new yad(objArr, objArr);
-    }
-
-    public yad(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
+    public static yad b(zad zadVar) {
+        if (zadVar instanceof yad) {
+            return (yad) zadVar;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = zadVar;
+        return obj;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            int length = this.s.length;
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    if (containsAll(set)) {
-                        return true;
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
                     }
-                    return false;
+                    this.b = obj;
+                    this.a = null;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
             }
+            return obj;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override
-    public final int i() {
-        return 0;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        xad xadVar = this.n;
-        if (xadVar == null) {
-            uad uadVar = wad.n;
-            xadVar = xad.s;
-            this.n = xadVar;
-        }
-        return xadVar.listIterator(0);
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override
-    public final int size() {
-        return 0;
+        return obj2;
     }
 }

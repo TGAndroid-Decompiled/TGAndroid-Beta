@@ -8,13 +8,13 @@ public class NotificationCallbackReceiver extends BroadcastReceiver {
     public final void onReceive(Context context, Intent intent) {
         if (intent != null) {
             a.v();
-            int intExtra = intent.getIntExtra("currentAccount", ygc.t0);
-            if (!ygc.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", xgc.t0);
+            if (!xgc.q(intExtra)) {
                 return;
             }
             long longExtra = intent.getLongExtra("did", 777000L);
             byte[] byteArrayExtra = intent.getByteArrayExtra("data");
-            ol.d3(new ub7(dda.B(intExtra), longExtra, intent.getIntExtra("mid", 0), byteArrayExtra, (byte) 17));
+            ol.d3(new tb7(cda.B(intExtra), longExtra, intent.getIntExtra("mid", 0), byteArrayExtra, (byte) 17));
         }
     }
 }

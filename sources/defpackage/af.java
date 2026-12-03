@@ -14,12 +14,12 @@ public final class af implements Runnable {
     public final Object f;
     public final Object h;
 
-    public af(a61 a61Var, TLObject tLObject, ky0[] ky0VarArr, stb stbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public af(a61 a61Var, TLObject tLObject, ky0[] ky0VarArr, rtb rtbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = a61Var;
         this.d = tLObject;
         this.e = ky0VarArr;
-        this.h = stbVar;
+        this.h = rtbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
@@ -29,9 +29,9 @@ public final class af implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.af.run():void");
     }
 
-    public af(odb odbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public af(ndb ndbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 12;
-        this.c = odbVar;
+        this.c = ndbVar;
         this.d = tLObject;
         this.e = obj;
         this.f = arrayList;
@@ -79,13 +79,13 @@ public final class af implements Runnable {
         this.h = obj5;
     }
 
-    public af(TLObject tLObject, int i, pd pdVar, Context context, stb stbVar, bg5 bg5Var) {
+    public af(TLObject tLObject, int i, pd pdVar, Context context, rtb rtbVar, ag5 ag5Var) {
         this.a = (byte) 4;
         this.c = tLObject;
         this.b = i;
         this.d = pdVar;
         this.e = context;
-        this.h = stbVar;
-        this.f = bg5Var;
+        this.h = rtbVar;
+        this.f = ag5Var;
     }
 }

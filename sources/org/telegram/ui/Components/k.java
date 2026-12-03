@@ -56,7 +56,7 @@ public final class k extends n94 {
             } else {
                 i3 = 2131754926;
             }
-            v4Var.o(pf6.M0(i3, null));
+            v4Var.o(of6.M0(i3, null));
         } else if (i == 4) {
             Rect rect2 = chatActivityEnterView.I4;
             RectF rectF2 = lVar.K;
@@ -67,7 +67,7 @@ public final class k extends n94 {
             } else {
                 i2 = 2131754931;
             }
-            v4Var.o(pf6.M0(i2, null));
+            v4Var.o(of6.M0(i2, null));
         }
     }
 }

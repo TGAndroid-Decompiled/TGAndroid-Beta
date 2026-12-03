@@ -1,38 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class x98 implements View.OnLongClickListener {
+import android.animation.ValueAnimator;
+public final class x98 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ob8 b;
+    public final nb8 b;
 
-    public x98(ob8 ob8Var, byte b) {
+    public x98(nb8 nb8Var, byte b) {
         this.a = b;
-        this.b = ob8Var;
+        this.b = nb8Var;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        boolean z = false;
-        ob8 ob8Var = this.b;
+        nb8 nb8Var = this.b;
         switch (b) {
             case 0:
-                if (ob8Var.x0(true)) {
-                    return false;
-                }
-                cy5 I = cy5.I(ob8Var.D0.w, ob8Var.v0, view);
-                I.b(2131232124, pf6.M0(2131748553, null), new u98(ob8Var, (byte) 6), false);
-                if (ob8Var.E3 > 0) {
-                    z = true;
-                }
-                I.l(2131231793, pf6.M0(2131748552, null), new u98(ob8Var, (byte) 7), z);
-                I.Y(5);
-                I.f0 = true;
-                I.c0();
-                return true;
+                nb8Var.B2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nb8Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nb8Var.n3 = floatValue;
+                nb8Var.l3.setTransitionProgress(floatValue);
+                return;
             default:
-                ob8Var.F0.j(ob8Var.x0(false));
-                return true;
+                nb8Var.F0(valueAnimator);
+                return;
         }
     }
 }

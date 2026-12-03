@@ -1,90 +1,102 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
-public abstract class fod {
-    public static final xk7 a = new xk7((byte) 25);
-    public static final lhe b = new Object();
-    public static final kj5 c = new kj5((byte) 25);
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+public final class fod extends c4 {
+    public static final Parcelable.Creator<fod> CREATOR = new ukd((byte) 24);
+    public final ypd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public static final yy9 a(b43 b43Var) {
-        az9 az9Var;
-        Bundle bundle;
-        b43Var.getClass();
-        fz9 fz9Var = (fz9) b43Var.b(a);
-        if (fz9Var != null) {
-            unc uncVar = (unc) b43Var.b(b);
-            if (uncVar != null) {
-                Bundle bundle2 = (Bundle) b43Var.b(c);
-                String str = (String) b43Var.b(raf.e);
-                if (str != null) {
-                    ez9 d = fz9Var.g().d();
-                    if (d instanceof az9) {
-                        az9Var = (az9) d;
-                    } else {
-                        az9Var = null;
+    public fod(ypd ypdVar, int i, int i2, int i3) {
+        this.a = ypdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final void b(ph1 ph1Var) {
+        ypd ypdVar = this.a;
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
+                        return;
                     }
-                    if (az9Var != null) {
-                        LinkedHashMap linkedHashMap = c(uncVar).b;
-                        yy9 yy9Var = (yy9) linkedHashMap.get(str);
-                        if (yy9Var == null) {
-                            Class[] clsArr = yy9.f;
-                            az9Var.a();
-                            Bundle bundle3 = az9Var.c;
-                            if (bundle3 != null) {
-                                bundle = bundle3.getBundle(str);
-                            } else {
-                                bundle = null;
-                            }
-                            Bundle bundle4 = az9Var.c;
-                            if (bundle4 != null) {
-                                bundle4.remove(str);
-                            }
-                            Bundle bundle5 = az9Var.c;
-                            if (bundle5 != null && bundle5.isEmpty()) {
-                                az9Var.c = null;
-                            }
-                            yy9 a2 = d5f.a(bundle, bundle2);
-                            linkedHashMap.put(str, a2);
-                            return a2;
-                        }
-                        return yy9Var;
-                    }
-                    knb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-                    return null;
+                    ph1Var.d(ypdVar);
+                    return;
                 }
-                of6.i("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-                return null;
+                ph1Var.c(ypdVar);
+                return;
             }
-            of6.i("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
+            ph1Var.b(ypdVar);
+            return;
         }
-        of6.i("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-        return null;
+        ph1Var.a(ypdVar);
     }
 
-    public static final void b(fz9 fz9Var) {
-        w66 w66Var = fz9Var.m().b;
-        if (w66Var != w66.b && w66Var != w66.c) {
-            of6.i("Failed requirement.");
-        } else if (fz9Var.g().d() == null) {
-            az9 az9Var = new az9(fz9Var.g(), (unc) fz9Var);
-            fz9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", az9Var);
-            fz9Var.m().a(new ib9(az9Var, (byte) 2));
-        }
-    }
-
-    public static final bz9 c(unc uncVar) {
-        b43 b43Var;
-        raf rafVar = new raf((byte) 25);
-        tnc f = uncVar.f();
-        if (uncVar instanceof ji5) {
-            b43Var = ((ji5) uncVar).d();
+    public final String toString() {
+        String str;
+        String str2;
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = Integer.toString(i);
+                    } else {
+                        str = "OUTPUT_CLOSED";
+                    }
+                } else {
+                    str = "INPUT_CLOSED";
+                }
+            } else {
+                str = "CHANNEL_CLOSED";
+            }
         } else {
-            b43Var = z33.b;
+            str = "CHANNEL_OPENED";
         }
-        f.getClass();
-        b43Var.getClass();
-        return (bz9) new ys9(f, rafVar, b43Var).t(ce9.a(bz9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+        int i2 = this.c;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        str2 = Integer.toString(i2);
+                    } else {
+                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
+                    }
+                } else {
+                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
+                }
+            } else {
+                str2 = "CLOSE_REASON_DISCONNECTED";
+            }
+        } else {
+            str2 = "CLOSE_REASON_NORMAL";
+        }
+        StringBuilder l = ttb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
+        l.append(str2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        v4f.s(parcel, r);
     }
 }

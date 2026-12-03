@@ -1,37 +1,25 @@
 package defpackage;
+public final class my5 extends ufc {
+    public final Object b;
+    public boolean c;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class my5 implements Iterator {
-    public static final my5 a;
-    public static final my5[] b;
-
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new my5[]{r0};
-    }
-
-    public static my5 valueOf(String str) {
-        return (my5) Enum.valueOf(my5.class, str);
-    }
-
-    public static my5[] values() {
-        return (my5[]) b.clone();
+    public my5(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
     @Override
     public final boolean hasNext() {
-        return false;
+        return !this.c;
     }
 
     @Override
     public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final void remove() {
-        w2f.o("no calls to next() since the last call to remove()", false);
+        if (!this.c) {
+            this.c = true;
+            return this.b;
+        }
+        u95.m();
+        return null;
     }
 }

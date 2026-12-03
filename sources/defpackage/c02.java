@@ -14,7 +14,7 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public abstract class c02 extends View implements by5 {
+public abstract class c02 extends View implements ay5 {
     public final tn E;
     public final tm F;
     public final Paint G;
@@ -32,13 +32,13 @@ public abstract class c02 extends View implements by5 {
     public final tm S;
     public final t51 T;
     public boolean U;
-    public final ya4 V;
+    public final xa4 V;
     public boolean W;
     public boolean a;
     public float a0;
     public final tm b;
     public final tm b0;
-    public final stb c;
+    public final rtb c;
     public final tm c0;
     public int d;
     private final Path d0;
@@ -73,7 +73,7 @@ public abstract class c02 extends View implements by5 {
     public boolean y;
     public final RectF y0;
 
-    public c02(int i, stb stbVar, Context context, boolean z) {
+    public c02(int i, rtb rtbVar, Context context, boolean z) {
         super(context);
         j63 j63Var = j63.h;
         this.b = new tm(this, 0L, 260L, j63Var);
@@ -85,7 +85,7 @@ public abstract class c02 extends View implements by5 {
         this.R = new mo2[1];
         this.S = new tm(this, 0L, 420L, j63Var);
         this.T = new t51(this);
-        this.V = new ya4((byte) 1);
+        this.V = new xa4((byte) 1);
         this.b0 = new tm(this, 0L, 420L, j63Var);
         this.c0 = new tm(this, 0L, 500L, j63Var);
         this.d0 = new Path();
@@ -98,7 +98,7 @@ public abstract class c02 extends View implements by5 {
         this.q0 = new tm(1.0f, this, 0L, 320L, j63Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.H = z;
         tn tnVar2 = new tn(false, false, false);
         this.E = tnVar2;
@@ -161,7 +161,7 @@ public abstract class c02 extends View implements by5 {
         float M = ol.M(18.0f) / 2.0f;
         float M2 = (rectF.left + M) - ol.M(6.0f);
         float M3 = (rectF.top + M) - ol.M(6.0f);
-        canvas.drawCircle(M2, M3, ol.M(2.0f) + M, xtb.Gm);
+        canvas.drawCircle(M2, M3, ol.M(2.0f) + M, wtb.Gm);
         canvas.drawCircle(M2, M3, M, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(2131231983).mutate();
@@ -275,7 +275,7 @@ public abstract class c02 extends View implements by5 {
     }
 
     public int getFillColor() {
-        return xtb.v0(xtb.Pe, this.c);
+        return wtb.v0(wtb.Pe, this.c);
     }
 
     public final void h(boolean z) {
@@ -313,7 +313,7 @@ public abstract class c02 extends View implements by5 {
         boolean z2 = false;
         tn tnVar = this.E;
         if (i2 > 0) {
-            tnVar.t(f5b.Z0(false, "⭐️".concat(pf6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            tnVar.t(e5b.Z0(false, "⭐️".concat(of6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
             tnVar.t("", z, true);
         }
@@ -334,14 +334,14 @@ public abstract class c02 extends View implements by5 {
     public final void k() {
         int v0;
         boolean z = this.H;
-        stb stbVar = this.c;
+        rtb rtbVar = this.c;
         if (z) {
             v0 = -1;
         } else {
-            v0 = xtb.v0(xtb.Pe, stbVar);
+            v0 = wtb.v0(wtb.Pe, rtbVar);
         }
-        int v02 = xtb.v0(xtb.Nl, stbVar);
-        int v03 = xtb.v0(xtb.Tf, stbVar);
+        int v02 = wtb.v0(wtb.Nl, rtbVar);
+        int v03 = wtb.v0(wtb.Tf, rtbVar);
         if (v0 != this.u0 || v02 != this.v0 || v03 != this.w0) {
             this.u0 = v0;
             this.v0 = v02;
@@ -355,7 +355,7 @@ public abstract class c02 extends View implements by5 {
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(xtb.v0(xtb.Pe, stbVar));
+            paint.setColor(wtb.v0(wtb.Pe, rtbVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
@@ -413,7 +413,7 @@ public abstract class c02 extends View implements by5 {
 
     public void setEffect(long j) {
         ox3 ox3Var;
-        TLRPC.TL_availableEffect Z0 = zg7.s1(ygc.t0).Z0(j);
+        TLRPC.TL_availableEffect Z0 = yg7.s1(xgc.t0).Z0(j);
         if (Z0 != null) {
             ox3Var = sx3.g(Z0.emoticon);
         } else {
@@ -473,7 +473,7 @@ public abstract class c02 extends View implements by5 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        jg4.a(this, z);
+        ig4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

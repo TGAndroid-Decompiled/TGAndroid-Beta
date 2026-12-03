@@ -1,5 +1,5 @@
 package defpackage;
-public class fv2 implements k4a {
+public class fv2 implements j4a {
     public final long a;
     public final long b;
     public final int c;
@@ -40,13 +40,13 @@ public class fv2 implements k4a {
     }
 
     @Override
-    public j4a e(long j) {
+    public i4a e(long j) {
         long j2 = this.d;
         int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
         long j3 = this.b;
         if (i == 0 && !this.g) {
-            m4a m4aVar = new m4a(0L, j3);
-            return new j4a(m4aVar, m4aVar);
+            l4a l4aVar = new l4a(0L, j3);
+            return new i4a(l4aVar, l4aVar);
         }
         int i2 = this.e;
         long j4 = this.c;
@@ -56,14 +56,14 @@ public class fv2 implements k4a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        m4a m4aVar2 = new m4a(max2, max);
+        l4a l4aVar2 = new l4a(max2, max);
         if (i != 0 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new j4a(m4aVar2, new m4a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+                return new i4a(l4aVar2, new l4a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
             }
         }
-        return new j4a(m4aVar2, m4aVar2);
+        return new i4a(l4aVar2, l4aVar2);
     }
 
     @Override

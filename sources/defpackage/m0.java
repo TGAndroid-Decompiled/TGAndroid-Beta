@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements md, lw7, k8, xz2, bc9, cv7, dv7, va6, b4a, p32, ir5, aic, oj {
+public final class m0 implements md, kw7, k8, xz2, ac9, bv7, cv7, ua6, a4a, p32, hr5, zhc, oj {
     public final byte a;
     public final Object b;
 
@@ -77,13 +77,13 @@ public final class m0 implements md, lw7, k8, xz2, bc9, cv7, dv7, va6, b4a, p32,
     }
 
     @Override
-    public final void e(fv7 fv7Var, int i) {
+    public final void e(ev7 ev7Var, int i) {
         zi ziVar = (zi) this.b;
         try {
             if (i == 0) {
-                ziVar.setText(pf6.M0(2131751391, null));
+                ziVar.setText(of6.M0(2131751391, null));
             } else {
-                ziVar.setText(pf6.M0(2131745255, null));
+                ziVar.setText(of6.M0(2131745255, null));
             }
         } catch (Exception unused) {
         }
@@ -97,11 +97,11 @@ public final class m0 implements md, lw7, k8, xz2, bc9, cv7, dv7, va6, b4a, p32,
     @Override
     public final void g(float f) {
         nu nuVar = (nu) this.b;
-        t87 t87Var = nuVar.N;
-        if (t87Var == null) {
+        s87 s87Var = nuVar.N;
+        if (s87Var == null) {
             return;
         }
-        t87Var.b0 = f;
+        s87Var.b0 = f;
         MediaController.y().j0(nuVar.N, f);
     }
 
@@ -197,14 +197,14 @@ public final class m0 implements md, lw7, k8, xz2, bc9, cv7, dv7, va6, b4a, p32,
                 ((hg2) obj).run();
                 return;
             case 17:
-                ((rd7) obj).run();
+                ((qd7) obj).run();
                 return;
         }
     }
 
     @Override
-    public final defpackage.e9d p0(android.view.View r22, defpackage.e9d r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.p0(android.view.View, e9d):e9d");
+    public final defpackage.d9d p0(android.view.View r22, defpackage.d9d r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.p0(android.view.View, d9d):d9d");
     }
 
     @Override

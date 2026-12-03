@@ -1,7 +1,25 @@
 package defpackage;
-public final class tze extends nbe {
-    public final void c(twe tweVar) {
-        b();
-        b0f.q((b0f) this.b, tweVar);
+
+import java.util.Map;
+public abstract class tze {
+    public static int a(int i) {
+        if (i < 3) {
+            e3e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
+    }
+
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
+        }
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

@@ -1,63 +1,39 @@
 package defpackage;
+public abstract class a07 {
+    public abstract void e(f07 f07Var);
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class a07 {
-    public static final a07 c = new a07(new Bundle(), null);
-    public final Bundle a;
-    public List b;
-
-    public a07(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public void h(h07 h07Var, f07 f07Var, int i) {
+        g(f07Var);
     }
 
-    public static a07 b(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        return new a07(bundle, null);
+    public void j(h07 h07Var, f07 f07Var, int i) {
+        i();
     }
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
+    public void a() {
     }
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
+    public void b() {
     }
 
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
+    public void c() {
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof a07) {
-            a07 a07Var = (a07) obj;
-            a();
-            a07Var.a();
-            return this.b.equals(a07Var.b);
-        }
-        return false;
+    public void i() {
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
+    public void d(f07 f07Var) {
     }
 
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    public void f(f07 f07Var) {
+    }
+
+    public void g(f07 f07Var) {
+    }
+
+    public void k(f07 f07Var) {
+    }
+
+    public void l(j07 j07Var) {
     }
 }

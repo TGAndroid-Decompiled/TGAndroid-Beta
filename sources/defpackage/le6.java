@@ -1,12 +1,18 @@
 package defpackage;
+public final class le6 {
+    public final byte a;
+    public final long b;
 
-import java.io.IOException;
-public interface le6 {
-    void R0(oe6 oe6Var, long j, long j2, int i);
+    public le6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    me6 c2(oe6 oe6Var, long j, long j2, IOException iOException, int i);
-
-    void f0(oe6 oe6Var, long j, long j2);
-
-    void w(oe6 oe6Var, long j, long j2, boolean z);
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,28 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ow5 implements RequestDelegate {
+public final class ow5 implements Runnable {
     public final byte a;
-    public final rw5 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public ow5(rw5 rw5Var, byte b) {
-        this.a = b;
-        this.b = rw5Var;
+    public ow5(TLRPC.TL_error tL_error, bw1 bw1Var, TLRPC.User user) {
+        this.a = (byte) 3;
+        this.b = tL_error;
+        this.d = bw1Var;
+        this.c = user;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        rw5 rw5Var = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new pw5(rw5Var, tL_error, tLObject, (byte) 0));
-                return;
-            default:
-                ol.d3(new ok5(rw5Var, tL_error, (byte) 11));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ow5.run():void");
+    }
+
+    public ow5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = obj3;
+    }
+
+    public ow5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

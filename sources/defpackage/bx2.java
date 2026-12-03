@@ -23,8 +23,8 @@ public final class bx2 implements Runnable {
                 Utilities.e.c(new bx2(ix2Var, this.c, this.d, (byte) 1));
                 if (!ix2Var.e) {
                     ix2Var.e = true;
-                    pj7 messagesStorage = ix2Var.getMessagesStorage();
-                    messagesStorage.a.c(new pi7(messagesStorage, false, (byte) 0));
+                    oj7 messagesStorage = ix2Var.getMessagesStorage();
+                    messagesStorage.a.c(new oi7(messagesStorage, false, (byte) 0));
                     return;
                 }
                 return;

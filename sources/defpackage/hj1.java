@@ -30,27 +30,27 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.RadialProgressView;
-public final class hj1 extends e implements as7, sr5 {
+public final class hj1 extends e implements zr7, rr5 {
     public TLRPC.FileLocation E;
     public TLRPC.FileLocation F;
     public String G;
     public LinearLayout H;
-    public gj5 I;
+    public fj5 I;
     public EditTextBoldCursor J;
     public boolean K;
-    public l79 L;
+    public k79 L;
     public LinearLayout M;
     public LinearLayout N;
     public LinearLayout O;
     public LinearLayout P;
     public LinearLayout Q;
-    public g96 R;
-    public r79 S;
-    public r79 T;
-    public grb U;
+    public f96 R;
+    public q79 S;
+    public q79 T;
+    public frb U;
     public TextView V;
     public uf1 W;
-    public gj5 X;
+    public fj5 X;
     public int Y;
     public String Z;
     public r7 a;
@@ -61,14 +61,14 @@ public final class hj1 extends e implements as7, sr5 {
     public boolean c0;
     public nw3 d;
     public boolean d0;
-    public fia e;
+    public eia e;
     public TLRPC.TL_chatInviteExported e0;
     public jc0 f;
     public boolean f0;
-    public grb g0;
+    public frb g0;
     public y81 h;
     public final ArrayList h0;
-    public ue6 i0;
+    public te6 i0;
     public final int j0;
     public final long k0;
     public boolean l0;
@@ -84,10 +84,10 @@ public final class hj1 extends e implements as7, sr5 {
     public boolean s0;
     public boolean t0;
     public Integer u0;
-    public jic v0;
+    public iic v0;
     public final oc0 w;
     public pd w0;
-    public final tr5 x;
+    public final sr5 x;
     public final yi1 x0;
     public EditTextBoldCursor y;
     public ValueAnimator y0;
@@ -104,8 +104,8 @@ public final class hj1 extends e implements as7, sr5 {
             this.m0 = Boolean.valueOf(bundle.getBoolean("forcePublic", false));
         }
         if (i == 0) {
-            this.w = new oc0((stb) null);
-            this.x = new tr5(1, true, true);
+            this.w = new oc0((rtb) null);
+            this.x = new sr5(1, true, true);
             TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
             tL_channels_checkUsername.username = "1";
             tL_channels_checkUsername.channel = new TLRPC.TL_inputChannelEmpty();
@@ -151,22 +151,22 @@ public final class hj1 extends e implements as7, sr5 {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.U7));
-        hashSet.add(Integer.valueOf(xtb.T7));
-        hashSet.add(Integer.valueOf(xtb.S7));
-        hashSet.add(Integer.valueOf(xtb.R7));
-        hashSet.add(Integer.valueOf(xtb.Q7));
-        hashSet.add(Integer.valueOf(xtb.P7));
-        hashSet.add(Integer.valueOf(xtb.O7));
-        hashSet.add(Integer.valueOf(xtb.J7));
-        hashSet.add(Integer.valueOf(xtb.y6));
-        hashSet.add(Integer.valueOf(xtb.z6));
-        hashSet.add(Integer.valueOf(xtb.h7));
-        hashSet.add(Integer.valueOf(xtb.g7));
-        hashSet.add(Integer.valueOf(xtb.L6));
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.s8));
+        hashSet.add(Integer.valueOf(wtb.U7));
+        hashSet.add(Integer.valueOf(wtb.T7));
+        hashSet.add(Integer.valueOf(wtb.S7));
+        hashSet.add(Integer.valueOf(wtb.R7));
+        hashSet.add(Integer.valueOf(wtb.Q7));
+        hashSet.add(Integer.valueOf(wtb.P7));
+        hashSet.add(Integer.valueOf(wtb.O7));
+        hashSet.add(Integer.valueOf(wtb.J7));
+        hashSet.add(Integer.valueOf(wtb.y6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.h7));
+        hashSet.add(Integer.valueOf(wtb.g7));
+        hashSet.add(Integer.valueOf(wtb.L6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.s8));
     }
 
     @Override
@@ -205,16 +205,16 @@ public final class hj1 extends e implements as7, sr5 {
         hj1Var.actionBar.setActionBarMenuOnItemClick(new r8(hj1Var, (byte) 22));
         r6 w = hj1Var.actionBar.w();
         Drawable e = z00.e(context, 2131231248);
-        int i14 = xtb.v8;
-        int w0 = xtb.w0(null, i14, false);
+        int i14 = wtb.v8;
+        int w0 = wtb.w0(null, i14, false);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         e.setColorFilter(new PorterDuffColorFilter(w0, mode));
-        sj2 sj2Var = new sj2(xtb.w0(null, i14, false));
+        sj2 sj2Var = new sj2(wtb.w0(null, i14, false));
         hj1Var.c = sj2Var;
         d63 d63Var = new d63(e, sj2Var);
         hj1Var.b = d63Var;
         int M = ol.M(56.0f);
-        String M0 = pf6.M0(2131751311, null);
+        String M0 = of6.M0(2131751311, null);
         boolean z2 = w.c;
         a aVar = w.b;
         if (z2) {
@@ -224,22 +224,22 @@ public final class hj1 extends e implements as7, sr5 {
         }
         r7 c = w.c(1, 0, null, i, d63Var, M, M0, null);
         hj1Var.a = c;
-        vub.x(c, e, i14, null, mode);
+        uub.x(c, e, i14, null, mode);
         int i15 = hj1Var.j0;
         if (i15 == 0) {
-            hj1Var.actionBar.setTitle(pf6.M0(2131748029, null));
+            hj1Var.actionBar.setTitle(of6.M0(2131748029, null));
             gz0 gz0Var = new gz0(hj1Var, context, (byte) 1);
             gz0Var.setOnTouchListener(new p8((byte) 26));
             hj1Var.fragmentView = gz0Var;
-            int i16 = xtb.d6;
+            int i16 = wtb.d6;
             gz0Var.setTag(Integer.valueOf(i16));
-            vub.h(i16, null, hj1Var.fragmentView);
+            uub.h(i16, null, hj1Var.fragmentView);
             LinearLayout linearLayout = new LinearLayout(context);
             hj1Var.M = linearLayout;
             linearLayout.setOrientation(1);
             gz0Var.addView(hj1Var.M, new FrameLayout.LayoutParams(-1, -2));
             FrameLayout frameLayout = new FrameLayout(context);
-            hj1Var.M.addView(frameLayout, tye.o(-1, -2));
+            hj1Var.M.addView(frameLayout, sye.o(-1, -2));
             jc0 jc0Var = new jc0((byte) 2, context, hj1Var);
             hj1Var.f = jc0Var;
             jc0Var.setRoundRadius(ol.M(32.0f));
@@ -247,7 +247,7 @@ public final class hj1 extends e implements as7, sr5 {
             oc0Var.j(5L, null, null, null);
             hj1Var.f.setImageDrawable(oc0Var);
             jc0 jc0Var2 = hj1Var.f;
-            boolean z3 = pf6.a0;
+            boolean z3 = of6.a0;
             if (z3) {
                 i7 = 5;
             } else {
@@ -264,14 +264,14 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 f2 = 0.0f;
             }
-            frameLayout.addView(jc0Var2, tye.d(64, 64.0f, i17, f, 12.0f, f2, 12.0f));
+            frameLayout.addView(jc0Var2, sye.d(64, 64.0f, i17, f, 12.0f, f2, 12.0f));
             Paint paint = new Paint(1);
             paint.setColor(1426063360);
             y81 y81Var = new y81(hj1Var, context, paint, (byte) 1);
             hj1Var.h = y81Var;
-            y81Var.setContentDescription(pf6.M0(2131752169, null));
+            y81Var.setContentDescription(of6.M0(2131752169, null));
             y81 y81Var2 = hj1Var.h;
-            boolean z4 = pf6.a0;
+            boolean z4 = of6.a0;
             if (z4) {
                 i8 = 5;
             } else {
@@ -288,9 +288,9 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 f4 = 0.0f;
             }
-            frameLayout.addView(y81Var2, tye.d(64, 64.0f, i18, f3, 12.0f, f4, 12.0f));
+            frameLayout.addView(y81Var2, sye.d(64, 64.0f, i18, f3, 12.0f, f4, 12.0f));
             hj1Var.h.setOnClickListener(new bj1(hj1Var, (byte) 1));
-            hj1Var.L = new l79(2131623959, ol.M(60.0f), ol.M(60.0f), false, null);
+            hj1Var.L = new k79(2131623959, ol.M(60.0f), ol.M(60.0f), false, null);
             ej1 ej1Var = new ej1((byte) 0, context, hj1Var);
             hj1Var.n = ej1Var;
             ej1Var.setScaleType(ImageView.ScaleType.CENTER);
@@ -299,7 +299,7 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.n.setClickable(false);
             hj1Var.n.setPadding(ol.M(0.0f), 0, 0, ol.M(1.0f));
             ej1 ej1Var2 = hj1Var.n;
-            boolean z5 = pf6.a0;
+            boolean z5 = of6.a0;
             if (z5) {
                 i9 = 5;
             } else {
@@ -316,14 +316,14 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 f6 = 0.0f;
             }
-            frameLayout.addView(ej1Var2, tye.d(64, 64.0f, i19, f5, 12.0f, f6, 12.0f));
+            frameLayout.addView(ej1Var2, sye.d(64, 64.0f, i19, f5, 12.0f, f6, 12.0f));
             fj1 fj1Var = new fj1(hj1Var, context, (byte) 0);
             hj1Var.s = fj1Var;
             fj1Var.setSize(ol.M(30.0f));
             hj1Var.s.setProgressColor(-1);
             hj1Var.s.setNoProgress(false);
             fj1 fj1Var2 = hj1Var.s;
-            boolean z6 = pf6.a0;
+            boolean z6 = of6.a0;
             if (z6) {
                 i10 = 5;
             } else {
@@ -340,12 +340,12 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 f8 = 0.0f;
             }
-            frameLayout.addView(fj1Var2, tye.d(64, 64.0f, i20, f7, 12.0f, f8, 12.0f));
+            frameLayout.addView(fj1Var2, sye.d(64, 64.0f, i20, f7, 12.0f, f8, 12.0f));
             hj1Var.j0(false, false);
             nw3 nw3Var2 = new nw3(context, gz0Var, hj1Var, 0, false, null);
             hj1Var = hj1Var;
             hj1Var.d = nw3Var2;
-            nw3Var2.setHint(pf6.M0(2131751081, null));
+            nw3Var2.setHint(of6.M0(2131751081, null));
             String str = hj1Var.G;
             if (str != null) {
                 hj1Var.d.setText(str);
@@ -383,7 +383,7 @@ public final class hj1 extends e implements as7, sr5 {
                 }
             });
             nw3 nw3Var3 = hj1Var.d;
-            boolean z7 = pf6.a0;
+            boolean z7 = of6.a0;
             if (z7) {
                 f9 = 5.0f;
             } else {
@@ -394,19 +394,19 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 f10 = 5.0f;
             }
-            frameLayout.addView(nw3Var3, tye.d(-1, -2.0f, 16, f9, 0.0f, f10, 0.0f));
+            frameLayout.addView(nw3Var3, sye.d(-1, -2.0f, 16, f9, 0.0f, f10, 0.0f));
             EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
             hj1Var.y = editTextBoldCursor;
             editTextBoldCursor.setTextSize(1, 18.0f);
-            vub.D(hj1Var.y, xtb.H6, null);
+            uub.D(hj1Var.y, wtb.H6, null);
             EditTextBoldCursor editTextBoldCursor2 = hj1Var.y;
-            int i21 = xtb.G6;
-            vub.X(editTextBoldCursor2, i21, null);
+            int i21 = wtb.G6;
+            uub.X(editTextBoldCursor2, i21, null);
             hj1Var.y.setBackgroundDrawable(null);
-            vub.F(hj1Var.y, xtb.k6, xtb.l6, xtb.p7, hj1Var.getResourceProvider());
+            uub.F(hj1Var.y, wtb.k6, wtb.l6, wtb.p7, hj1Var.getResourceProvider());
             hj1Var.y.setPadding(0, 0, 0, ol.M(6.0f));
             EditTextBoldCursor editTextBoldCursor3 = hj1Var.y;
-            if (pf6.a0) {
+            if (of6.a0) {
                 i11 = 5;
             } else {
                 i11 = 3;
@@ -415,11 +415,11 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.y.setInputType(180225);
             hj1Var.y.setImeOptions(6);
             hj1Var.y.setFilters(new InputFilter[]{new InputFilter.LengthFilter(120)});
-            hj1Var.y.setHint(pf6.M0(2131751416, null));
-            vub.v(hj1Var.y, i21, null);
+            hj1Var.y.setHint(of6.M0(2131751416, null));
+            uub.v(hj1Var.y, i21, null);
             hj1Var.y.setCursorSize(ol.M(20.0f));
             hj1Var.y.setCursorWidth(1.5f);
-            hj1Var.M.addView(hj1Var.y, tye.k(24.0f, 18.0f, 24.0f, 0.0f, -1, -2));
+            hj1Var.M.addView(hj1Var.y, sye.k(24.0f, 18.0f, 24.0f, 0.0f, -1, -2));
             hj1Var.y.setOnEditorActionListener(new TextView.OnEditorActionListener(hj1Var) {
                 public final hj1 b;
 
@@ -452,23 +452,23 @@ public final class hj1 extends e implements as7, sr5 {
             TextView textView = new TextView(context);
             hj1Var.V = textView;
             textView.setTextSize(1, 15.0f);
-            vub.X(hj1Var.V, xtb.F6, null);
+            uub.X(hj1Var.V, wtb.F6, null);
             TextView textView2 = hj1Var.V;
-            if (pf6.a0) {
+            if (of6.a0) {
                 i12 = 5;
             } else {
                 i12 = 3;
             }
             textView2.setGravity(i12);
-            hj1Var.V.setText(pf6.M0(2131751419, null));
+            hj1Var.V.setText(of6.M0(2131751419, null));
             LinearLayout linearLayout2 = hj1Var.M;
             TextView textView3 = hj1Var.V;
-            if (pf6.a0) {
+            if (of6.a0) {
                 i13 = 5;
             } else {
                 i13 = 3;
             }
-            linearLayout2.addView(textView3, tye.t(-2, -2, i13, 24, 10, 24, 20));
+            linearLayout2.addView(textView3, sye.t(-2, -2, i13, 24, 10, 24, 20));
         } else if (i15 == 1) {
             ScrollView scrollView = new ScrollView(context);
             hj1Var.fragmentView = scrollView;
@@ -477,7 +477,7 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.M = linearLayout3;
             linearLayout3.setOrientation(1);
             scrollView.addView(hj1Var.M, new FrameLayout.LayoutParams(-1, -2));
-            zg7 messagesController = hj1Var.getMessagesController();
+            yg7 messagesController = hj1Var.getMessagesController();
             long j = hj1Var.k0;
             TLRPC.Chat M02 = messagesController.M0(Long.valueOf(j));
             if (M02 != null && (!ne2.T(M02) || ne2.n0(M02))) {
@@ -492,99 +492,99 @@ public final class hj1 extends e implements as7, sr5 {
             } else {
                 i2 = 2131752255;
             }
-            aVar2.setTitle(pf6.M0(i2, null));
+            aVar2.setTitle(of6.M0(i2, null));
             View view = hj1Var.fragmentView;
-            int i22 = xtb.a7;
+            int i22 = wtb.a7;
             view.setTag(Integer.valueOf(i22));
-            vub.h(i22, null, hj1Var.fragmentView);
-            gj5 gj5Var = new gj5(context, 23);
-            hj1Var.I = gj5Var;
-            gj5Var.setHeight(46);
-            gj5 gj5Var2 = hj1Var.I;
-            int i23 = xtb.d6;
-            vub.h(i23, null, gj5Var2);
-            gj5 gj5Var3 = hj1Var.I;
+            uub.h(i22, null, hj1Var.fragmentView);
+            fj5 fj5Var = new fj5(context, 23);
+            hj1Var.I = fj5Var;
+            fj5Var.setHeight(46);
+            fj5 fj5Var2 = hj1Var.I;
+            int i23 = wtb.d6;
+            uub.h(i23, null, fj5Var2);
+            fj5 fj5Var3 = hj1Var.I;
             if (hj1Var.K) {
                 i3 = 2131749137;
             } else {
                 i3 = 2131752233;
             }
-            gj5Var3.setText(pf6.M0(i3, null));
+            fj5Var3.setText(of6.M0(i3, null));
             hj1Var.M.addView(hj1Var.I);
             LinearLayout linearLayout4 = new LinearLayout(context);
             hj1Var.H = linearLayout4;
             linearLayout4.setOrientation(1);
-            vub.h(i23, null, hj1Var.H);
-            hj1Var.M.addView(hj1Var.H, tye.o(-1, -2));
-            r79 r79Var = new r79(context, false);
-            hj1Var.S = r79Var;
-            eg0 L0 = xtb.L0(false);
-            int i24 = xtb.i6;
-            rub M2 = vub.M(i24);
-            r79Var.setBackground(L0);
-            vub.j(r79Var, L0, null, M2, null);
+            uub.h(i23, null, hj1Var.H);
+            hj1Var.M.addView(hj1Var.H, sye.o(-1, -2));
+            q79 q79Var = new q79(context, false);
+            hj1Var.S = q79Var;
+            eg0 L0 = wtb.L0(false);
+            int i24 = wtb.i6;
+            qub M2 = uub.M(i24);
+            q79Var.setBackground(L0);
+            uub.j(q79Var, L0, null, M2, null);
             Boolean bool = hj1Var.m0;
             if (bool != null && !bool.booleanValue()) {
                 hj1Var.c0 = true;
             }
             boolean z8 = hj1Var.K;
-            r79 r79Var2 = hj1Var.S;
+            q79 q79Var2 = hj1Var.S;
             if (z8) {
                 i4 = 1;
-                r79Var2.b(pf6.M0(2131748381, null), pf6.M0(2131748380, null), false, !hj1Var.c0);
+                q79Var2.b(of6.M0(2131748381, null), of6.M0(2131748380, null), false, !hj1Var.c0);
             } else {
                 i4 = 1;
-                r79Var2.b(pf6.M0(2131752280, null), pf6.M0(2131752277, null), false, !hj1Var.c0);
+                q79Var2.b(of6.M0(2131752280, null), of6.M0(2131752277, null), false, !hj1Var.c0);
             }
             hj1Var.S.setOnClickListener(new bj1(hj1Var, (byte) 2));
             if (bool == null || bool.booleanValue()) {
-                hj1Var.H.addView(hj1Var.S, tye.o(-1, -2));
+                hj1Var.H.addView(hj1Var.S, sye.o(-1, -2));
             }
-            r79 r79Var3 = new r79(context, false);
-            hj1Var.T = r79Var3;
-            eg0 L02 = xtb.L0(false);
-            rub M3 = vub.M(i24);
-            r79Var3.setBackground(L02);
-            vub.j(r79Var3, L02, null, M3, null);
+            q79 q79Var3 = new q79(context, false);
+            hj1Var.T = q79Var3;
+            eg0 L02 = wtb.L0(false);
+            qub M3 = uub.M(i24);
+            q79Var3.setBackground(L02);
+            uub.j(q79Var3, L02, null, M3, null);
             if (bool != null && bool.booleanValue()) {
                 hj1Var.c0 = false;
             }
             boolean z9 = hj1Var.K;
-            r79 r79Var4 = hj1Var.T;
+            q79 q79Var4 = hj1Var.T;
             if (z9) {
-                r79Var4.b(pf6.M0(2131748384, null), pf6.M0(2131748383, null), false, hj1Var.c0);
+                q79Var4.b(of6.M0(2131748384, null), of6.M0(2131748383, null), false, hj1Var.c0);
             } else {
-                r79Var4.b(pf6.M0(2131752291, null), pf6.M0(2131752290, null), false, hj1Var.c0);
+                q79Var4.b(of6.M0(2131752291, null), of6.M0(2131752290, null), false, hj1Var.c0);
             }
             hj1Var.T.setOnClickListener(new bj1(hj1Var, (byte) 3));
             if (bool == null || !bool.booleanValue()) {
-                hj1Var.H.addView(hj1Var.T, tye.o(-1, -2));
+                hj1Var.H.addView(hj1Var.T, sye.o(-1, -2));
             }
-            fia fiaVar = new fia(context, (dn9) null);
-            hj1Var.e = fiaVar;
-            hj1Var.M.addView(fiaVar, tye.o(-1, -2));
+            eia eiaVar = new eia(context, (cn9) null);
+            hj1Var.e = eiaVar;
+            hj1Var.M.addView(eiaVar, sye.o(-1, -2));
             LinearLayout linearLayout5 = new LinearLayout(context);
             hj1Var.O = linearLayout5;
             linearLayout5.setOrientation(i4);
-            vub.h(i23, null, hj1Var.O);
-            hj1Var.M.addView(hj1Var.O, tye.o(-1, -2));
-            gj5 gj5Var4 = new gj5(context);
-            hj1Var.X = gj5Var4;
-            hj1Var.O.addView(gj5Var4);
+            uub.h(i23, null, hj1Var.O);
+            hj1Var.M.addView(hj1Var.O, sye.o(-1, -2));
+            fj5 fj5Var4 = new fj5(context);
+            hj1Var.X = fj5Var4;
+            hj1Var.O.addView(fj5Var4);
             LinearLayout linearLayout6 = new LinearLayout(context);
             hj1Var.P = linearLayout6;
             linearLayout6.setOrientation(0);
-            hj1Var.O.addView(hj1Var.P, tye.k(21.0f, 7.0f, 21.0f, 0.0f, -1, 36));
+            hj1Var.O.addView(hj1Var.P, sye.k(21.0f, 7.0f, 21.0f, 0.0f, -1, 36));
             EditTextBoldCursor editTextBoldCursor4 = new EditTextBoldCursor(context);
             hj1Var.J = editTextBoldCursor4;
-            editTextBoldCursor4.setText(zg7.s1(hj1Var.currentAccount).N2 + "/");
+            editTextBoldCursor4.setText(yg7.s1(hj1Var.currentAccount).N2 + "/");
             hj1Var.J.setTextSize(1, 18.0f);
             EditTextBoldCursor editTextBoldCursor5 = hj1Var.J;
-            int i25 = xtb.H6;
-            vub.D(editTextBoldCursor5, i25, null);
+            int i25 = wtb.H6;
+            uub.D(editTextBoldCursor5, i25, null);
             EditTextBoldCursor editTextBoldCursor6 = hj1Var.J;
-            int i26 = xtb.G6;
-            vub.X(editTextBoldCursor6, i26, null);
+            int i26 = wtb.G6;
+            uub.X(editTextBoldCursor6, i26, null);
             hj1Var.J.setMaxLines(1);
             hj1Var.J.setLines(1);
             hj1Var.J.setEnabled(false);
@@ -593,12 +593,12 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.J.setSingleLine(true);
             hj1Var.J.setInputType(163840);
             hj1Var.J.setImeOptions(6);
-            hj1Var.P.addView(hj1Var.J, tye.o(-2, 36));
+            hj1Var.P.addView(hj1Var.J, sye.o(-2, 36));
             EditTextBoldCursor editTextBoldCursor7 = new EditTextBoldCursor(context);
             hj1Var.y = editTextBoldCursor7;
             editTextBoldCursor7.setTextSize(1, 18.0f);
-            vub.D(hj1Var.y, i25, null);
-            vub.X(hj1Var.y, i26, null);
+            uub.D(hj1Var.y, i25, null);
+            uub.X(hj1Var.y, i26, null);
             hj1Var.y.setMaxLines(1);
             hj1Var.y.setLines(1);
             hj1Var.y.setBackgroundDrawable(null);
@@ -606,28 +606,28 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.y.setSingleLine(true);
             hj1Var.y.setInputType(163872);
             hj1Var.y.setImeOptions(6);
-            hj1Var.y.setHint(pf6.M0(2131752223, null));
-            vub.v(hj1Var.y, i26, null);
+            hj1Var.y.setHint(of6.M0(2131752223, null));
+            uub.v(hj1Var.y, i26, null);
             hj1Var.y.setCursorSize(ol.M(20.0f));
             hj1Var.y.setCursorWidth(1.5f);
-            hj1Var.P.addView(hj1Var.y, tye.o(-1, 36));
+            hj1Var.P.addView(hj1Var.y, sye.o(-1, 36));
             hj1Var.y.addTextChangedListener(new b7(hj1Var, (byte) 6));
             LinearLayout linearLayout7 = new LinearLayout(context);
             hj1Var.Q = linearLayout7;
             linearLayout7.setOrientation(1);
-            hj1Var.O.addView(hj1Var.Q, tye.o(-1, -2));
-            g96 g96Var = new g96(context, hj1Var, null, true, ne2.T(hj1Var.getMessagesController().M0(Long.valueOf(j))));
-            hj1Var.R = g96Var;
-            g96Var.b(true);
+            hj1Var.O.addView(hj1Var.Q, sye.o(-1, -2));
+            f96 f96Var = new f96(context, hj1Var, null, true, ne2.T(hj1Var.getMessagesController().M0(Long.valueOf(j))));
+            hj1Var.R = f96Var;
+            f96Var.b(true);
             hj1Var.R.d(0, null, false);
             hj1Var.Q.addView(hj1Var.R);
             uf1 uf1Var = new uf1((byte) 1, context, hj1Var);
             hj1Var.W = uf1Var;
-            vub.G(uf1Var, xtb.J6, null);
-            vub.C(hj1Var.W, xtb.K6, null);
+            uub.G(uf1Var, wtb.J6, null);
+            uub.C(hj1Var.W, wtb.K6, null);
             hj1Var.W.setTextSize(1, 15.0f);
             uf1 uf1Var2 = hj1Var.W;
-            if (pf6.a0) {
+            if (of6.a0) {
                 i5 = 5;
             } else {
                 i5 = 3;
@@ -637,29 +637,29 @@ public final class hj1 extends e implements as7, sr5 {
             hj1Var.W.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
             LinearLayout linearLayout8 = hj1Var.O;
             uf1 uf1Var3 = hj1Var.W;
-            if (pf6.a0) {
+            if (of6.a0) {
                 i6 = 5;
             } else {
                 i6 = 3;
             }
-            linearLayout8.addView(uf1Var3, tye.t(-2, -2, i6, 18, 3, 18, 7));
-            grb grbVar = new grb(context);
-            hj1Var.U = grbVar;
-            int i27 = xtb.b7;
-            vub.Z(grbVar, context, 2131231236, i27);
-            hj1Var.M.addView(hj1Var.U, tye.o(-1, -2));
-            ue6 ue6Var = new ue6(context);
-            hj1Var.i0 = ue6Var;
-            hj1Var.M.addView(ue6Var, tye.o(-1, -2));
+            linearLayout8.addView(uf1Var3, sye.t(-2, -2, i6, 18, 3, 18, 7));
+            frb frbVar = new frb(context);
+            hj1Var.U = frbVar;
+            int i27 = wtb.b7;
+            uub.Z(frbVar, context, 2131231236, i27);
+            hj1Var.M.addView(hj1Var.U, sye.o(-1, -2));
+            te6 te6Var = new te6(context);
+            hj1Var.i0 = te6Var;
+            hj1Var.M.addView(te6Var, sye.o(-1, -2));
             LinearLayout linearLayout9 = new LinearLayout(context);
             hj1Var.N = linearLayout9;
-            vub.h(i23, null, linearLayout9);
+            uub.h(i23, null, linearLayout9);
             hj1Var.N.setOrientation(1);
-            hj1Var.M.addView(hj1Var.N, tye.o(-1, -2));
-            grb grbVar2 = new grb(context);
-            hj1Var.g0 = grbVar2;
-            vub.Z(grbVar2, context, 2131231236, i27);
-            hj1Var.M.addView(hj1Var.g0, tye.o(-1, -2));
+            hj1Var.M.addView(hj1Var.N, sye.o(-1, -2));
+            frb frbVar2 = new frb(context);
+            hj1Var.g0 = frbVar2;
+            uub.Z(frbVar2, context, 2131231236, i27);
+            hj1Var.M.addView(hj1Var.g0, sye.o(-1, -2));
             hj1Var.n0();
         }
         return hj1Var.fragmentView;
@@ -671,13 +671,13 @@ public final class hj1 extends e implements as7, sr5 {
     }
 
     public final void d0() {
-        int w0 = xtb.w0(null, xtb.O7, false);
-        int w02 = xtb.w0(null, xtb.P7, false);
-        int w03 = xtb.w0(null, xtb.Q7, false);
-        int w04 = xtb.w0(null, xtb.R7, false);
-        int w05 = xtb.w0(null, xtb.S7, false);
-        int w06 = xtb.w0(null, xtb.T7, false);
-        int w07 = xtb.w0(null, xtb.U7, false) + ((w06 + ((w05 + ((w04 + ((w03 + ((w02 + ((w0 + (xtb.w0(null, xtb.J7, false) * 31)) * 31)) * 31)) * 31)) * 31)) * 31)) * 31);
+        int w0 = wtb.w0(null, wtb.O7, false);
+        int w02 = wtb.w0(null, wtb.P7, false);
+        int w03 = wtb.w0(null, wtb.Q7, false);
+        int w04 = wtb.w0(null, wtb.R7, false);
+        int w05 = wtb.w0(null, wtb.S7, false);
+        int w06 = wtb.w0(null, wtb.T7, false);
+        int w07 = wtb.w0(null, wtb.U7, false) + ((w06 + ((w05 + ((w04 + ((w03 + ((w02 + ((w0 + (wtb.w0(null, wtb.J7, false) * 31)) * 31)) * 31)) * 31)) * 31)) * 31)) * 31);
         if (w07 != this.z0) {
             this.z0 = w07;
             LinearLayout linearLayout = this.N;
@@ -697,26 +697,26 @@ public final class hj1 extends e implements as7, sr5 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.S) {
+        if (i == ds7.S) {
             pd pdVar = this.w0;
             if (pdVar != null) {
                 try {
                     pdVar.dismiss();
                     this.w0 = null;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
             m0(false);
             this.t0 = false;
-        } else if (i == es7.R) {
+        } else if (i == ds7.R) {
             pd pdVar2 = this.w0;
             if (pdVar2 != null) {
                 try {
                     pdVar2.dismiss();
                     this.w0 = null;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                 }
             }
             long longValue = ((Long) objArr[0]).longValue();
@@ -729,7 +729,7 @@ public final class hj1 extends e implements as7, sr5 {
                 bundle.putBoolean("forcePublic", bool.booleanValue());
             }
             if (this.n0 != null || this.o0 != null || this.p0 != null) {
-                zg7.s1(this.currentAccount).z(longValue, null, this.n0, this.o0, this.p0, this.r0, this.q0, this.E, this.F, null);
+                yg7.s1(this.currentAccount).z(longValue, null, this.n0, this.o0, this.p0, this.r0, this.q0, this.E, this.F, null);
             }
             hj1 hj1Var = new hj1(bundle);
             hj1Var.v0 = this.v0;
@@ -739,8 +739,8 @@ public final class hj1 extends e implements as7, sr5 {
 
     @Override
     public final void dismissCurrentDialog() {
-        tr5 tr5Var = this.x;
-        if (tr5Var != null && tr5Var.f(this.visibleDialog)) {
+        sr5 sr5Var = this.x;
+        if (sr5Var != null && sr5Var.f(this.visibleDialog)) {
             return;
         }
         super.dismissCurrentDialog();
@@ -748,8 +748,8 @@ public final class hj1 extends e implements as7, sr5 {
 
     @Override
     public final boolean dismissDialogOnPause(Dialog dialog) {
-        tr5 tr5Var = this.x;
-        if ((tr5Var == null || dialog != tr5Var.c) && super.dismissDialogOnPause(dialog)) {
+        sr5 sr5Var = this.x;
+        if ((sr5Var == null || dialog != sr5Var.c) && super.dismissDialogOnPause(dialog)) {
             return true;
         }
         return false;
@@ -776,27 +776,27 @@ public final class hj1 extends e implements as7, sr5 {
                 for (int i = 0; i < str.length(); i++) {
                     char charAt = str.charAt(i);
                     if (i == 0 && charAt >= '0' && charAt <= '9') {
-                        this.W.setText(pf6.M0(2131748648, null));
+                        this.W.setText(of6.M0(2131748648, null));
                         uf1 uf1Var = this.W;
-                        int i2 = xtb.p7;
+                        int i2 = wtb.p7;
                         uf1Var.setTag(Integer.valueOf(i2));
-                        vub.X(this.W, i2, null);
+                        uub.X(this.W, i2, null);
                         return;
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
-                        this.W.setText(pf6.M0(2131748652, null));
+                        this.W.setText(of6.M0(2131748652, null));
                         uf1 uf1Var2 = this.W;
-                        int i3 = xtb.p7;
+                        int i3 = wtb.p7;
                         uf1Var2.setTag(Integer.valueOf(i3));
-                        vub.X(this.W, i3, null);
+                        uub.X(this.W, i3, null);
                         return;
                     }
                 }
             } else {
-                this.W.setText(pf6.M0(2131748652, null));
+                this.W.setText(of6.M0(2131748652, null));
                 uf1 uf1Var3 = this.W;
-                int i4 = xtb.p7;
+                int i4 = wtb.p7;
                 uf1Var3.setTag(Integer.valueOf(i4));
-                vub.X(this.W, i4, null);
+                uub.X(this.W, i4, null);
                 return;
             }
         }
@@ -804,47 +804,47 @@ public final class hj1 extends e implements as7, sr5 {
             int length = str.length();
             uf1 uf1Var4 = this.W;
             if (length > 32) {
-                uf1Var4.setText(pf6.M0(2131748651, null));
+                uf1Var4.setText(of6.M0(2131748651, null));
                 uf1 uf1Var5 = this.W;
-                int i5 = xtb.p7;
+                int i5 = wtb.p7;
                 uf1Var5.setTag(Integer.valueOf(i5));
-                vub.X(this.W, i5, null);
+                uub.X(this.W, i5, null);
                 return;
             }
-            uf1Var4.setText(pf6.M0(2131748665, null));
+            uf1Var4.setText(of6.M0(2131748665, null));
             uf1 uf1Var6 = this.W;
-            int i6 = xtb.F6;
+            int i6 = wtb.F6;
             uf1Var6.setTag(Integer.valueOf(i6));
-            vub.X(this.W, i6, null);
+            uub.X(this.W, i6, null);
             this.Z = str;
             x31 x31Var2 = new x31(this, str, (byte) 27);
             this.a0 = x31Var2;
             ol.e3(x31Var2, 300L);
             return;
         }
-        this.W.setText(pf6.M0(2131748650, null));
+        this.W.setText(of6.M0(2131748650, null));
         uf1 uf1Var7 = this.W;
-        int i7 = xtb.p7;
+        int i7 = wtb.p7;
         uf1Var7.setTag(Integer.valueOf(i7));
-        vub.X(this.W, i7, null);
+        uub.X(this.W, i7, null);
     }
 
     public final void f0(String str) {
         TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
         tL_channels_checkUsername.username = str;
-        tL_channels_checkUsername.channel = zg7.s1(this.currentAccount).h1(this.k0);
+        tL_channels_checkUsername.channel = yg7.s1(this.currentAccount).h1(this.k0);
         this.Y = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_checkUsername, new co0(this, str, tL_channels_checkUsername, (byte) 14), 2);
     }
 
     public final void g0(TLRPC.Chat chat) {
         TLRPC.TL_channels_updateUsername tL_channels_updateUsername = new TLRPC.TL_channels_updateUsername();
-        tL_channels_updateUsername.channel = zg7.i1(chat);
+        tL_channels_updateUsername.channel = yg7.i1(chat);
         tL_channels_updateUsername.username = "";
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_updateUsername, new aj1(this, (byte) 2), 64);
     }
 
     @Override
-    public final ii8 getCloseIntoObject() {
+    public final hi8 getCloseIntoObject() {
         return null;
     }
 
@@ -857,38 +857,38 @@ public final class hj1 extends e implements as7, sr5 {
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
         nw3 nw3Var = this.d;
-        int i = xtb.k6;
-        arrayList.add(new xub(nw3Var, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i));
+        int i = wtb.k6;
+        arrayList.add(new wub(nw3Var, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i));
         nw3 nw3Var2 = this.d;
-        int i2 = xtb.l6;
-        arrayList.add(new xub(nw3Var2, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i2));
-        arrayList.add(new xub(this.y, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i));
-        arrayList.add(new xub(this.y, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i2));
-        arrayList.add(new xub(this.e, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.b7));
+        int i2 = wtb.l6;
+        arrayList.add(new wub(nw3Var2, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i2));
+        arrayList.add(new wub(this.y, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i));
+        arrayList.add(new wub(this.y, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i2));
+        arrayList.add(new wub(this.e, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.b7));
         LinearLayout linearLayout = this.Q;
-        int i3 = xtb.i6;
-        arrayList.add(new xub(linearLayout, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i3));
-        arrayList.add(new xub(this.i0, 0, new Class[]{ue6.class}, new String[]{"progressBar"}, (Drawable[]) null, (wub) null, xtb.h6));
-        arrayList.add(new xub(this.S, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i3));
-        arrayList.add(new xub(this.T, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i3));
+        int i3 = wtb.i6;
+        arrayList.add(new wub(linearLayout, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i3));
+        arrayList.add(new wub(this.i0, 0, new Class[]{te6.class}, new String[]{"progressBar"}, (Drawable[]) null, (vub) null, wtb.h6));
+        arrayList.add(new wub(this.S, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i3));
+        arrayList.add(new wub(this.T, 4096, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, i3));
         return arrayList;
     }
 
     public final void h0(View view) {
         TLRPC.Chat currentChannel = ((kb) view.getParent()).getCurrentChannel();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = pf6.M0(2131689472, null);
+        String M0 = of6.M0(2131689472, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
         boolean z = currentChannel.megagroup;
         int i = this.currentAccount;
         if (z) {
-            pdVar.U = ol.T2(pf6.a0("RevokeLinkAlert", null, 2131745736, zg7.s1(i).N2 + "/" + ne2.K(currentChannel, false), currentChannel.title));
+            pdVar.U = ol.T2(of6.a0("RevokeLinkAlert", null, 2131745736, yg7.s1(i).N2 + "/" + ne2.K(currentChannel, false), currentChannel.title));
         } else {
-            pdVar.U = ol.T2(pf6.a0("RevokeLinkAlertChannel", null, 2131745735, zg7.s1(i).N2 + "/" + ne2.K(currentChannel, false), currentChannel.title));
+            pdVar.U = ol.T2(of6.a0("RevokeLinkAlertChannel", null, 2131745735, yg7.s1(i).N2 + "/" + ne2.K(currentChannel, false), currentChannel.title));
         }
-        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(pf6.M0(2131745738, null), new f11(this, currentChannel, (byte) 10));
+        alertDialog$Builder.g(of6.M0(2131752562, null), null);
+        alertDialog$Builder.j(of6.M0(2131745738, null), new f11(this, currentChannel, (byte) 10));
         showDialog(pdVar);
     }
 
@@ -955,12 +955,12 @@ public final class hj1 extends e implements as7, sr5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = pf6.M0(2131744475, null);
+        String M0 = of6.M0(2131744475, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.M0(2131744476, null);
-        alertDialog$Builder.j(pf6.M0(2131742851, null), null);
-        alertDialog$Builder.g(pf6.M0(2131744484, null), new re1(this, (byte) 2));
+        pdVar.U = of6.M0(2131744476, null);
+        alertDialog$Builder.j(of6.M0(2131742851, null), null);
+        alertDialog$Builder.g(of6.M0(2131744484, null), new re1(this, (byte) 2));
         this.w0 = alertDialog$Builder.o();
     }
 
@@ -968,10 +968,10 @@ public final class hj1 extends e implements as7, sr5 {
         if (getParentActivity() == null) {
             return;
         }
-        j86 j86Var = new j86(2, this.currentAccount, null, getParentActivity(), this);
-        j86Var.m2 = true;
-        j86Var.y2 = new yi1(this, (byte) 1);
-        showDialog(j86Var);
+        i86 i86Var = new i86(2, this.currentAccount, null, getParentActivity(), this);
+        i86Var.m2 = true;
+        i86Var.y2 = new yi1(this, (byte) 1);
+        showDialog(i86Var);
     }
 
     public final void m0(boolean z) {
@@ -1019,40 +1019,40 @@ public final class hj1 extends e implements as7, sr5 {
         int i5 = 8;
         String str = null;
         if (!this.c0 && !this.l0) {
-            this.U.setText(pf6.M0(2131752506, null));
-            grb grbVar = this.U;
-            int i6 = xtb.p7;
-            grbVar.setTag(Integer.valueOf(i6));
-            vub.X(this.U.getTextView(), i6, null);
+            this.U.setText(of6.M0(2131752506, null));
+            frb frbVar = this.U;
+            int i6 = wtb.p7;
+            frbVar.setTag(Integer.valueOf(i6));
+            uub.X(this.U.getTextView(), i6, null);
             this.O.setVisibility(8);
             this.e.setVisibility(8);
             if (this.f0) {
                 this.i0.setVisibility(0);
                 this.N.setVisibility(8);
-                grb grbVar2 = this.U;
-                vub.Z(grbVar2, grbVar2.getContext(), 2131231236, xtb.b7);
+                frb frbVar2 = this.U;
+                uub.Z(frbVar2, frbVar2.getContext(), 2131231236, wtb.b7);
                 this.g0.setVisibility(8);
             } else {
-                grb grbVar3 = this.U;
-                vub.Z(grbVar3, grbVar3.getContext(), 2131231235, xtb.b7);
+                frb frbVar3 = this.U;
+                uub.Z(frbVar3, frbVar3.getContext(), 2131231235, wtb.b7);
                 this.i0.setVisibility(8);
                 this.N.setVisibility(0);
                 this.g0.setVisibility(0);
             }
         } else {
-            grb grbVar4 = this.U;
-            int i7 = xtb.B6;
-            grbVar4.setTag(Integer.valueOf(i7));
-            vub.X(this.U.getTextView(), i7, null);
+            frb frbVar4 = this.U;
+            int i7 = wtb.B6;
+            frbVar4.setTag(Integer.valueOf(i7));
+            uub.X(this.U.getTextView(), i7, null);
             this.e.setVisibility(0);
             this.g0.setVisibility(8);
             this.N.setVisibility(8);
-            grb grbVar5 = this.U;
-            vub.Z(grbVar5, grbVar5.getContext(), 2131231236, xtb.b7);
+            frb frbVar5 = this.U;
+            uub.Z(frbVar5, frbVar5.getContext(), 2131231236, wtb.b7);
             this.O.setVisibility(0);
             this.i0.setVisibility(8);
             boolean z = this.K;
-            grb grbVar6 = this.U;
+            frb frbVar6 = this.U;
             boolean z2 = this.c0;
             if (z) {
                 if (z2) {
@@ -1060,28 +1060,28 @@ public final class hj1 extends e implements as7, sr5 {
                 } else {
                     i4 = 2131748379;
                 }
-                grbVar6.setText(pf6.M0(i4, null));
-                gj5 gj5Var = this.X;
+                frbVar6.setText(of6.M0(i4, null));
+                fj5 fj5Var = this.X;
                 if (this.c0) {
-                    M02 = pf6.M0(2131752367, null);
+                    M02 = of6.M0(2131752367, null);
                 } else {
-                    M02 = pf6.M0(2131752349, null);
+                    M02 = of6.M0(2131752349, null);
                 }
-                gj5Var.setText(M02);
+                fj5Var.setText(M02);
             } else {
                 if (z2) {
                     i = 2131752289;
                 } else {
                     i = 2131752224;
                 }
-                grbVar6.setText(pf6.M0(i, null));
-                gj5 gj5Var2 = this.X;
+                frbVar6.setText(of6.M0(i, null));
+                fj5 fj5Var2 = this.X;
                 if (this.c0) {
-                    M0 = pf6.M0(2131752367, null);
+                    M0 = of6.M0(2131752367, null);
                 } else {
-                    M0 = pf6.M0(2131752349, null);
+                    M0 = of6.M0(2131752349, null);
                 }
-                gj5Var2.setText(M0);
+                fj5Var2.setText(M0);
             }
             LinearLayout linearLayout = this.P;
             if (this.c0) {
@@ -1104,12 +1104,12 @@ public final class hj1 extends e implements as7, sr5 {
                 M = ol.M(7.0f);
             }
             linearLayout3.setPadding(0, 0, 0, M);
-            g96 g96Var = this.R;
+            f96 f96Var = this.R;
             TLRPC.TL_chatInviteExported tL_chatInviteExported = this.e0;
             if (tL_chatInviteExported != null) {
                 str = tL_chatInviteExported.link;
             }
-            g96Var.setLink(str);
+            f96Var.setLink(str);
             uf1 uf1Var = this.W;
             if (!this.c0 && uf1Var.length() != 0) {
                 i5 = 0;
@@ -1124,9 +1124,9 @@ public final class hj1 extends e implements as7, sr5 {
 
     @Override
     public final void onActivityResultFragment(int i, int i2, Intent intent) {
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.h(i, i2, intent);
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.h(i, i2, intent);
         }
     }
 
@@ -1145,10 +1145,10 @@ public final class hj1 extends e implements as7, sr5 {
 
     @Override
     public final boolean onFragmentCreate() {
-        es7.f(this.currentAccount).b(this, es7.R);
-        es7.f(this.currentAccount).b(this, es7.S);
+        ds7.f(this.currentAccount).b(this, ds7.R);
+        ds7.f(this.currentAccount).b(this, ds7.S);
         if (this.j0 == 1 && !this.d0 && this.e0 == null) {
-            zg7 messagesController = getMessagesController();
+            yg7 messagesController = getMessagesController();
             long j = this.k0;
             TLRPC.ChatFull N0 = messagesController.N0(j);
             if (N0 != null) {
@@ -1163,10 +1163,10 @@ public final class hj1 extends e implements as7, sr5 {
                 ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_getExportedChatInvites, new aj1(this, (byte) 3));
             }
         }
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.a = this;
-            tr5Var.b = this;
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.a = this;
+            sr5Var.b = this;
         }
         return super.onFragmentCreate();
     }
@@ -1178,11 +1178,11 @@ public final class hj1 extends e implements as7, sr5 {
             ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.u0.intValue(), true);
             this.u0 = null;
         }
-        es7.f(this.currentAccount).n(this, es7.R);
-        es7.f(this.currentAccount).n(this, es7.S);
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.c();
+        ds7.f(this.currentAccount).n(this, ds7.R);
+        ds7.f(this.currentAccount).n(this, ds7.S);
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.c();
         }
         ol.z2(getParentActivity(), this.classGuid);
         nw3 nw3Var = this.d;
@@ -1198,17 +1198,17 @@ public final class hj1 extends e implements as7, sr5 {
         if (nw3Var != null) {
             nw3Var.u();
         }
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.i();
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.i();
         }
     }
 
     @Override
     public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.j(i, strArr, iArr);
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.j(i, strArr, iArr);
         }
     }
 
@@ -1220,9 +1220,9 @@ public final class hj1 extends e implements as7, sr5 {
             nw3Var.v();
         }
         ol.W2(getParentActivity(), this.classGuid);
-        tr5 tr5Var = this.x;
-        if (tr5Var != null) {
-            tr5Var.k();
+        sr5 sr5Var = this.x;
+        if (sr5Var != null) {
+            sr5Var.k();
         }
     }
 
@@ -1232,19 +1232,19 @@ public final class hj1 extends e implements as7, sr5 {
             super.onThemeColorsChanged();
             d0();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         try {
             sj2 sj2Var = this.c;
             if (sj2Var != null) {
-                sj2Var.b(xtb.w0(null, xtb.v8, false));
+                sj2Var.b(wtb.w0(null, wtb.v8, false));
             }
-            ue6 ue6Var = this.i0;
-            if (ue6Var != null && ue6Var.getChildCount() > 0 && (this.i0.getChildAt(0) instanceof RadialProgressView)) {
-                ((RadialProgressView) this.i0.getChildAt(0)).setProgressColor(xtb.w0(null, xtb.h6, false));
+            te6 te6Var = this.i0;
+            if (te6Var != null && te6Var.getChildCount() > 0 && (this.i0.getChildAt(0) instanceof RadialProgressView)) {
+                ((RadialProgressView) this.i0.getChildAt(0)).setProgressColor(wtb.w0(null, wtb.h6, false));
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -1257,7 +1257,7 @@ public final class hj1 extends e implements as7, sr5 {
             gw3Var.requestFocus();
             mw3 mw3Var = nw3Var.Q;
             if (mw3Var != null) {
-                ((w22) ((sfd) mw3Var).a).v(gw3Var);
+                ((w22) ((rfd) mw3Var).a).v(gw3Var);
             } else {
                 ol.F3(gw3Var);
             }
@@ -1267,9 +1267,9 @@ public final class hj1 extends e implements as7, sr5 {
     @Override
     public final void restoreSelfArgs(Bundle bundle) {
         if (this.j0 == 0) {
-            tr5 tr5Var = this.x;
-            if (tr5Var != null) {
-                tr5Var.f = bundle.getString("path");
+            sr5 sr5Var = this.x;
+            if (sr5Var != null) {
+                sr5Var.f = bundle.getString("path");
             }
             String string = bundle.getString("nameTextView");
             if (string != null) {
@@ -1287,8 +1287,8 @@ public final class hj1 extends e implements as7, sr5 {
     public final void saveSelfArgs(Bundle bundle) {
         String str;
         if (this.j0 == 0) {
-            tr5 tr5Var = this.x;
-            if (tr5Var != null && (str = tr5Var.f) != null) {
+            sr5 sr5Var = this.x;
+            if (sr5Var != null && (str = sr5Var.f) != null) {
                 bundle.putString("path", str);
             }
             nw3 nw3Var = this.d;

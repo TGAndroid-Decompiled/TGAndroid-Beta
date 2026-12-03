@@ -22,8 +22,8 @@ public final class gf1 {
     public boolean l;
     public float m;
     public float n;
-    public amc o;
-    public rj8 p;
+    public zlc o;
+    public qj8 p;
 
     public gf1(int i, int i2, int i3) {
         Paint paint = new Paint(1);
@@ -84,9 +84,9 @@ public final class gf1 {
                     this.g = f;
                     if (f > this.m) {
                         this.g = 0.0f;
-                        rj8 rj8Var = this.p;
-                        if (rj8Var != null) {
-                            rj8Var.run();
+                        qj8 qj8Var = this.p;
+                        if (qj8Var != null) {
+                            qj8Var.run();
                         }
                     }
                     this.h = currentTimeMillis;

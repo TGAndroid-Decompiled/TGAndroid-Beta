@@ -1,17 +1,28 @@
 package defpackage;
-public final class yne implements xv7 {
-    public static final yne a = new Object();
+public enum yne implements ize {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+    yne(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + yne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

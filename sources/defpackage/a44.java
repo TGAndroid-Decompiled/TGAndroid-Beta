@@ -13,19 +13,19 @@ public final class a44 extends ImageView {
     public boolean c;
     public om d;
     public f34 e;
-    public final fr5[] f;
+    public final er5[] f;
     public float h;
     public ValueAnimator n;
 
     public a44(Context context) {
         super(context);
-        this.f = new fr5[2];
+        this.f = new er5[2];
         setScaleType(ImageView.ScaleType.CENTER);
-        int i = xtb.i6;
-        eg0 Y = xtb.Y(xtb.w0(null, i, false), ol.M(2.0f), ol.M(2.0f));
-        rub M = vub.M(i);
+        int i = wtb.i6;
+        eg0 Y = wtb.Y(wtb.w0(null, i, false), ol.M(2.0f), ol.M(2.0f));
+        qub M = uub.M(i);
         setBackground(Y);
-        vub.j(this, Y, null, M, null);
+        uub.j(this, Y, null, M, null);
     }
 
     public final void a(ox3 ox3Var, boolean z) {

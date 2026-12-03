@@ -22,8 +22,8 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureEndValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof ura) {
-                    transitionValues.values.put("text_size", Float.valueOf(((ura) view).getTextPaint().getTextSize()));
+                if (view instanceof tra) {
+                    transitionValues.values.put("text_size", Float.valueOf(((tra) view).getTextPaint().getTextSize()));
                     return;
                 }
                 return;
@@ -51,8 +51,8 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureStartValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof ura) {
-                    transitionValues.values.put("text_size", Float.valueOf(((ura) view).getTextPaint().getTextSize()));
+                if (view instanceof tra) {
+                    transitionValues.values.put("text_size", Float.valueOf(((tra) view).getTextPaint().getTextSize()));
                     return;
                 }
                 return;
@@ -78,7 +78,7 @@ public final class a6 extends ChangeBounds {
     public final Animator createAnimator(ViewGroup viewGroup, final TransitionValues transitionValues, TransitionValues transitionValues2) {
         switch (this.a) {
             case 0:
-                if (transitionValues != null && (transitionValues.view instanceof ura)) {
+                if (transitionValues != null && (transitionValues.view instanceof tra)) {
                     AnimatorSet animatorSet = new AnimatorSet();
                     if (transitionValues2 != null) {
                         Animator createAnimator = super.createAnimator(viewGroup, transitionValues, transitionValues2);

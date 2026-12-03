@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class iy1 implements cc9 {
+public final class iy1 implements bc9 {
     public final ChatActivityEnterView a;
 
     public iy1(ChatActivityEnterView chatActivityEnterView) {

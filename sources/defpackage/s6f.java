@@ -1,22 +1,57 @@
 package defpackage;
-
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
 public abstract class s6f {
-    public static final Object a(Task task, gu5 gu5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
+    public static String a(l61 l61Var) {
+        StringBuilder sb = new StringBuilder(l61Var.size());
+        for (int i = 0; i < l61Var.size(); i++) {
+            byte h = l61Var.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
+                        }
+                    } else {
+                        sb.append("\\\\");
+                    }
+                } else {
+                    sb.append("\\'");
                 }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
+            } else {
+                sb.append("\\\"");
             }
-            throw exception;
         }
-        vb1 vb1Var = new vb1(1, rwe.a(gu5Var));
-        vb1Var.s();
-        task.addOnCompleteListener(oq3.b, new gw8(vb1Var, (byte) 18));
-        return vb1Var.q();
+        return sb.toString();
     }
 }

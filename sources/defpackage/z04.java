@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class z04 extends m0a {
+public final class z04 extends l0a {
     public int h;
     public boolean n;
     public float r;
@@ -26,9 +26,9 @@ public final class z04 extends m0a {
         setHorizontalScrollBarEnabled(false);
         setVerticalScrollBarEnabled(false);
         setNestedScrollingEnabled(true);
-        lub lubVar = new lub((byte) 5, context, this);
-        this.b = lubVar;
-        lubVar.setOrientation(0);
+        kub kubVar = new kub((byte) 5, context, this);
+        this.b = kubVar;
+        kubVar.setOrientation(0);
         addView(this.b, new FrameLayout.LayoutParams(-2, -1));
         for (int i = 0; i < 8; i++) {
             int i2 = a14.e0[i];

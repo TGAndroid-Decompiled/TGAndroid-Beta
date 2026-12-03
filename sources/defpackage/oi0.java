@@ -25,11 +25,11 @@ public final class oi0 extends View {
         Paint paint = this.c;
         for (int i2 = 0; i2 < this.d; i2++) {
             if (i2 < this.e) {
-                i = xtb.m5;
+                i = wtb.m5;
             } else {
-                i = xtb.t5;
+                i = wtb.t5;
             }
-            paint.setColor(xtb.w0(null, i, false));
+            paint.setColor(wtb.w0(null, i, false));
             if (i2 < this.e) {
                 bitmap = this.a;
             } else {
@@ -42,7 +42,7 @@ public final class oi0 extends View {
     @Override
     public final void onMeasure(int i, int i2) {
         byte b = this.d;
-        setMeasuredDimension(dn9.y(16.0f, b - 1, ol.M(32.0f) * b), ol.M(32.0f));
+        setMeasuredDimension(cn9.y(16.0f, b - 1, ol.M(32.0f) * b), ol.M(32.0f));
     }
 
     @Override
@@ -67,7 +67,7 @@ public final class oi0 extends View {
                     } else {
                         i2 = 2131745355;
                     }
-                    textView.setText(pf6.M0(i2, null).toUpperCase());
+                    textView.setText(of6.M0(i2, null).toUpperCase());
                 }
                 invalidate();
                 return true;

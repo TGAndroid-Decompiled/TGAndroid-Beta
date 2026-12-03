@@ -17,9 +17,9 @@ public interface my2 {
 
     boolean H();
 
-    cy5 J(ViewGroup viewGroup);
+    by5 J(ViewGroup viewGroup);
 
-    void K(wca wcaVar);
+    void K(vca vcaVar);
 
     void L(Object obj, Object obj2);
 
@@ -83,7 +83,7 @@ public interface my2 {
 
     void v(String str);
 
-    t87 x();
+    s87 x();
 
     boolean y();
 

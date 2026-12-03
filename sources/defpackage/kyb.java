@@ -1,11 +1,20 @@
 package defpackage;
+public final class kyb extends sz9 implements Runnable {
+    public final long f;
 
-import java.util.concurrent.CancellationException;
-public final class kyb extends CancellationException {
-    public final transient lyb a;
+    public kyb(long j, wy2 wy2Var) {
+        super(wy2Var, wy2Var.getContext());
+        this.f = j;
+    }
 
-    public kyb(String str, lyb lybVar) {
-        super(str);
-        this.a = lybVar;
+    @Override
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        yoe.b(this.d);
+        i(new jyb("Timed out waiting for " + this.f + " ms", this));
     }
 }

@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class jk3 extends bs9 {
+public final class jk3 extends as9 {
     public boolean T;
     public ql3 U;
     public final kl3 V;
@@ -64,7 +64,7 @@ public final class jk3 extends bs9 {
     public final void e(boolean z) {
         int i;
         float f;
-        e25 e25Var;
+        d25 d25Var;
         int i2;
         rl3 rl3Var = this.a0;
         rl3Var.E = true;
@@ -73,9 +73,9 @@ public final class jk3 extends bs9 {
         ql3 ql3Var = rl3Var.f0[0];
         this.U = ql3Var;
         if (ql3Var.G == null) {
-            ql3Var.G = new mc9(this.W, null);
-            e25Var = ((e) rl3Var).glassEngine;
-            e25Var.b(this.U.G);
+            ql3Var.G = new lc9(this.W, null);
+            d25Var = ((e) rl3Var).glassEngine;
+            d25Var.b(this.U.G);
             this.U.G.setLayoutManager(new ik3(this, this.U));
             ql3 ql3Var2 = this.U;
             int i3 = this.U.s;
@@ -98,7 +98,7 @@ public final class jk3 extends bs9 {
             } else {
                 i = 0;
             }
-            pd9 M = this.U.a.M(i, false);
+            od9 M = this.U.a.M(i, false);
             if (M != null && M.a.getTop() >= this.U.a.getPaddingTop()) {
                 f = 0.0f;
             } else {
@@ -194,7 +194,7 @@ public final class jk3 extends bs9 {
         }
         if (rl3Var.Y2 != 0 || rl3Var.a3 != 0) {
             Paint paint = rl3Var.h1;
-            int i = xtb.d6;
+            int i = wtb.d6;
             paint.setColor(lo2.f(f, rl3Var.getThemedColor(i), rl3Var.getThemedColor(i)));
         }
         ql3 ql3Var = this.U;

@@ -1,152 +1,190 @@
 package defpackage;
 
-import android.os.Handler;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import com.google.android.gms.cast.MediaInfo;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class f47 {
-    public final ol8 a;
-    public final kc3 b;
-    public final d94 f;
-    public final dc3 i;
-    public final tmb j;
-    public boolean l;
-    public gqa k = new gqa();
-    public final IdentityHashMap d = new IdentityHashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList c = new ArrayList();
-    public final HashMap g = new HashMap();
-    public final HashSet h = new HashSet();
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class f47 extends c4 {
+    public static final Parcelable.Creator<f47> CREATOR;
+    public String E;
+    public JSONObject F;
+    public int G;
+    public boolean I;
+    public ba J;
+    public clc K;
+    public ex6 L;
+    public zx6 M;
+    public boolean N;
+    public MediaInfo a;
+    public long b;
+    public int c;
+    public double d;
+    public int e;
+    public int f;
+    public long h;
+    public long n;
+    public double r;
+    public boolean s;
+    public long[] w;
+    public int x;
+    public int y;
+    public final ArrayList H = new ArrayList();
+    public final SparseArray O = new SparseArray();
 
-    public f47(d94 d94Var, dc3 dc3Var, tmb tmbVar, ol8 ol8Var, kc3 kc3Var) {
-        this.a = ol8Var;
-        this.b = kc3Var;
-        this.f = d94Var;
-        this.i = dc3Var;
-        this.j = tmbVar;
+    static {
+        u2f.g("MediaStatus", "The log tag cannot be null or empty.");
+        CREATOR = new rrd((byte) 16);
     }
 
-    public final xxb a(int i, ArrayList arrayList, gqa gqaVar) {
-        if (!arrayList.isEmpty()) {
-            this.k = gqaVar;
-            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
-                e47 e47Var = (e47) arrayList.get(i2 - i);
-                ArrayList arrayList2 = this.c;
-                if (i2 > 0) {
-                    e47 e47Var2 = (e47) arrayList2.get(i2 - 1);
-                    e47Var.d = e47Var2.a.o.e.o() + e47Var2.d;
-                    e47Var.e = false;
-                    e47Var.c.clear();
+    public f47(MediaInfo mediaInfo, long j, int i, double d, int i2, int i3, long j2, long j3, double d2, boolean z, long[] jArr, int i4, int i5, String str, int i6, ArrayList arrayList, boolean z2, ba baVar, clc clcVar, ex6 ex6Var, zx6 zx6Var) {
+        this.a = mediaInfo;
+        this.b = j;
+        this.c = i;
+        this.d = d;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = j3;
+        this.r = d2;
+        this.s = z;
+        this.w = jArr;
+        this.x = i4;
+        this.y = i5;
+        this.E = str;
+        if (str != null) {
+            try {
+                this.F = new JSONObject(this.E);
+            } catch (JSONException unused) {
+                this.F = null;
+                this.E = null;
+            }
+        } else {
+            this.F = null;
+        }
+        this.G = i6;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            c(arrayList);
+        }
+        this.I = z2;
+        this.J = baVar;
+        this.K = clcVar;
+        this.L = ex6Var;
+        this.M = zx6Var;
+        boolean z3 = false;
+        if (zx6Var != null && zx6Var.s) {
+            z3 = true;
+        }
+        this.N = z3;
+    }
+
+    public final int b(org.json.JSONObject r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f47.b(org.json.JSONObject, int):int");
+    }
+
+    public final void c(ArrayList arrayList) {
+        ArrayList arrayList2 = this.H;
+        arrayList2.clear();
+        SparseArray sparseArray = this.O;
+        sparseArray.clear();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ay6 ay6Var = (ay6) arrayList.get(i);
+            arrayList2.add(ay6Var);
+            sparseArray.put(ay6Var.b, Integer.valueOf(i));
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        JSONObject jSONObject;
+        JSONObject jSONObject2;
+        if (this != obj) {
+            if (obj instanceof f47) {
+                f47 f47Var = (f47) obj;
+                if (this.F != null) {
+                    z = false;
                 } else {
-                    e47Var.d = 0;
-                    e47Var.e = false;
-                    e47Var.c.clear();
+                    z = true;
                 }
-                int o = e47Var.a.o.e.o();
-                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
-                    ((e47) arrayList2.get(i3)).d += o;
+                if (f47Var.F != null) {
+                    z2 = false;
+                } else {
+                    z2 = true;
                 }
-                arrayList2.add(i2, e47Var);
-                this.e.put(e47Var.b, e47Var);
-                if (this.l) {
-                    e(e47Var);
-                    if (this.d.isEmpty()) {
-                        this.h.add(e47Var);
-                    } else {
-                        d47 d47Var = (d47) this.g.get(e47Var);
-                        if (d47Var != null) {
-                            d47Var.a.d(d47Var.b);
-                        }
-                    }
+                if (z != z2 || this.b != f47Var.b || this.c != f47Var.c || this.d != f47Var.d || this.e != f47Var.e || this.f != f47Var.f || this.h != f47Var.h || this.r != f47Var.r || this.s != f47Var.s || this.x != f47Var.x || this.y != f47Var.y || this.G != f47Var.G || !Arrays.equals(this.w, f47Var.w) || !qe1.d(Long.valueOf(this.n), Long.valueOf(f47Var.n)) || !qe1.d(this.H, f47Var.H) || !qe1.d(this.a, f47Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = f47Var.F) != null && !v06.a(jSONObject, jSONObject2)) || this.I != f47Var.I || !qe1.d(this.J, f47Var.J) || !qe1.d(this.K, f47Var.K) || !qe1.d(this.L, f47Var.L) || !p1f.a(this.M, f47Var.M) || this.N != f47Var.N)) {
                 }
             }
+            return false;
         }
-        return b();
+        return true;
     }
 
-    public final xxb b() {
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty()) {
-            return xxb.a;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            e47 e47Var = (e47) arrayList.get(i2);
-            e47Var.d = i;
-            i += e47Var.a.o.e.o();
-        }
-        return new xl8(arrayList, this.k);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(this.b), Integer.valueOf(this.c), Double.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Long.valueOf(this.h), Long.valueOf(this.n), Double.valueOf(this.r), Boolean.valueOf(this.s), Integer.valueOf(Arrays.hashCode(this.w)), Integer.valueOf(this.x), Integer.valueOf(this.y), String.valueOf(this.F), Integer.valueOf(this.G), this.H, Boolean.valueOf(this.I), this.J, this.K, this.L, this.M});
     }
 
-    public final void c() {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            e47 e47Var = (e47) it.next();
-            if (e47Var.c.isEmpty()) {
-                d47 d47Var = (d47) this.g.get(e47Var);
-                if (d47Var != null) {
-                    d47Var.a.d(d47Var.b);
-                }
-                it.remove();
-            }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.F;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-    }
-
-    public final void d(e47 e47Var) {
-        if (e47Var.e && e47Var.c.isEmpty()) {
-            d47 d47Var = (d47) this.g.remove(e47Var);
-            d47Var.getClass();
-            c47 c47Var = d47Var.c;
-            ph0 ph0Var = d47Var.a;
-            ph0Var.p(d47Var.b);
-            ph0Var.s(c47Var);
-            ph0Var.r(c47Var);
-            this.h.remove(e47Var);
-        }
-    }
-
-    public final void e(e47 e47Var) {
-        lp6 lp6Var = e47Var.a;
-        ?? r1 = new t37() {
-            @Override
-            public final void a(ph0 ph0Var, xxb xxbVar) {
-                tmb tmbVar = f47.this.f.h;
-                tmbVar.g(2);
-                tmbVar.h(22);
-            }
-        };
-        c47 c47Var = new c47(this, e47Var);
-        this.g.put(e47Var, new d47(lp6Var, r1, c47Var));
-        Handler handler = new Handler(hic.z(), null);
-        ?? obj = new Object();
-        obj.a = handler;
-        obj.b = c47Var;
-        ((CopyOnWriteArrayList) lp6Var.c.d).add(obj);
-        Handler handler2 = new Handler(hic.z(), null);
-        CopyOnWriteArrayList copyOnWriteArrayList = lp6Var.d.c;
-        ?? obj2 = new Object();
-        obj2.a = handler2;
-        obj2.b = c47Var;
-        copyOnWriteArrayList.add(obj2);
-        lp6Var.l(r1, this.a, this.b);
-    }
-
-    public final void f(int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            ArrayList arrayList = this.c;
-            e47 e47Var = (e47) arrayList.remove(i3);
-            this.e.remove(e47Var.b);
-            int i4 = -e47Var.a.o.e.o();
-            for (int i5 = i3; i5 < arrayList.size(); i5++) {
-                ((e47) arrayList.get(i5)).d += i4;
-            }
-            e47Var.e = true;
-            if (this.l) {
-                d(e47Var);
-            }
-        }
+        this.E = jSONObject;
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        long j = this.b;
+        v4f.q(parcel, 3, 8);
+        parcel.writeLong(j);
+        int i2 = this.c;
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        double d = this.d;
+        v4f.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        int i3 = this.e;
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        int i4 = this.f;
+        v4f.q(parcel, 7, 4);
+        parcel.writeInt(i4);
+        long j2 = this.h;
+        v4f.q(parcel, 8, 8);
+        parcel.writeLong(j2);
+        long j3 = this.n;
+        v4f.q(parcel, 9, 8);
+        parcel.writeLong(j3);
+        double d2 = this.r;
+        v4f.q(parcel, 10, 8);
+        parcel.writeDouble(d2);
+        boolean z = this.s;
+        v4f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        v4f.j(parcel, 12, this.w);
+        int i5 = this.x;
+        v4f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        int i6 = this.y;
+        v4f.q(parcel, 14, 4);
+        parcel.writeInt(i6);
+        v4f.l(parcel, 15, this.E);
+        int i7 = this.G;
+        v4f.q(parcel, 16, 4);
+        parcel.writeInt(i7);
+        v4f.p(parcel, 17, this.H);
+        boolean z2 = this.I;
+        v4f.q(parcel, 18, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        v4f.k(parcel, 19, this.J, i);
+        v4f.k(parcel, 20, this.K, i);
+        v4f.k(parcel, 21, this.L, i);
+        v4f.k(parcel, 22, this.M, i);
+        v4f.s(parcel, r);
     }
 }

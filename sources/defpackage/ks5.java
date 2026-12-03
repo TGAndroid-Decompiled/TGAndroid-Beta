@@ -1,75 +1,62 @@
 package defpackage;
 
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class ks5 extends gh0 implements Serializable {
-    public final transient ye9 e;
-    public final transient int f;
+public final class ks5 implements Serializable {
+    public static final ks5 c = new ks5(0, new long[0]);
+    public final long[] a;
+    public final int b;
 
-    public ks5(ye9 ye9Var, int i) {
-        this.e = ye9Var;
-        this.f = i;
+    public ks5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    public final long a(int i) {
+        v2f.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ks5) {
+                ks5 ks5Var = (ks5) obj;
+                int i = ks5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (a(i3) == ks5Var.a(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
         }
-        return false;
+        return true;
     }
 
-    @Override
-    public final Collection e() {
-        return new ps5(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (ds5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new os5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        js5 js5Var = (js5) this.e.get(obj);
-        if (js5Var == null) {
-            hs5 hs5Var = js5.b;
-            return te9.e;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + qze.b(this.a[i2]);
         }
-        return js5Var;
+        return i;
     }
 
-    @Override
-    public final Set j() {
-        ye9 ye9Var = this.e;
-        vs5 vs5Var = ye9Var.b;
-        if (vs5Var == null) {
-            we9 d = ye9Var.d();
-            ye9Var.b = d;
-            return d;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
         }
-        return vs5Var;
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public ns5 a() {
-        return this.e;
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

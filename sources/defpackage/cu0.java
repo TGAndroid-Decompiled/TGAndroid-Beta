@@ -35,7 +35,7 @@ public final class cu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         iu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    zg7.s1(iu0Var2.a).i4(iu0Var2.j, false);
+                                    yg7.s1(iu0Var2.a).i4(iu0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -45,10 +45,10 @@ public final class cu0 implements RequestDelegate {
                                 iu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    zg7.s1(i2).b4(messages_chats.chats, false);
+                                    yg7.s1(i2).b4(messages_chats.chats, false);
                                     iu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                es7.f(i2).k(240, new Object[0]);
+                                ds7.f(i2).k(240, new Object[0]);
                                 return;
                         }
                     }
@@ -70,7 +70,7 @@ public final class cu0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         iu0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    zg7.s1(iu0Var2.a).i4(iu0Var2.j, false);
+                                    yg7.s1(iu0Var2.a).i4(iu0Var2.j, false);
                                     return;
                                 }
                                 return;
@@ -80,10 +80,10 @@ public final class cu0 implements RequestDelegate {
                                 iu0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    zg7.s1(i2).b4(messages_chats.chats, false);
+                                    yg7.s1(i2).b4(messages_chats.chats, false);
                                     iu0Var2.l.addAll(messages_chats.chats);
                                 }
-                                es7.f(i2).k(240, new Object[0]);
+                                ds7.f(i2).k(240, new Object[0]);
                                 return;
                         }
                     }

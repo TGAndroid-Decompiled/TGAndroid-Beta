@@ -13,13 +13,13 @@ public final class uh implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public uh(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, stb stbVar) {
+    public uh(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, rtb rtbVar) {
         this.a = (byte) 14;
         this.c = m8Var;
         this.d = arrayList;
         this.e = tL_messages_stickerSet;
         this.b = eVar;
-        this.f = stbVar;
+        this.f = rtbVar;
     }
 
     @Override
@@ -36,11 +36,11 @@ public final class uh implements View.OnClickListener {
         this.f = obj5;
     }
 
-    public uh(AtomicReference atomicReference, be0 be0Var, ro5 ro5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+    public uh(AtomicReference atomicReference, be0 be0Var, qo5 qo5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
         this.a = (byte) 1;
         this.c = atomicReference;
         this.d = be0Var;
-        this.e = ro5Var;
+        this.e = qo5Var;
         this.f = tL_forumTopic;
         this.b = eVar;
     }

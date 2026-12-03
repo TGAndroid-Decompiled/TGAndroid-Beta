@@ -89,7 +89,7 @@ public class Camera1Session implements CameraSession {
         if (Thread.currentThread() == this.cameraThreadHandler.getLooper().getThread()) {
             return;
         }
-        knb.g("Wrong thread");
+        jnb.g("Wrong thread");
     }
 
     public static void create(CameraSession.CreateSessionCallback createSessionCallback, CameraSession.Events events, boolean z, Context context, SurfaceTextureHelper surfaceTextureHelper, String str, int i, int i2, int i3) {
@@ -206,7 +206,7 @@ public class Camera1Session implements CameraSession {
                 if (i == 100) {
                     k = "Camera server died!";
                 } else {
-                    k = dn9.k(i, "Camera error: ");
+                    k = cn9.k(i, "Camera error: ");
                 }
                 Logging.e("Camera1Session", k);
                 Camera1Session.this.stopInternal();

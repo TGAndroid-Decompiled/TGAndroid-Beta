@@ -1,42 +1,39 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.ui.LaunchActivity;
-public final class sb5 extends LinearLayout {
-    public boolean a;
-    public final fv7 b;
-    public final ob5 c;
-    public final pb5 d;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class sb5 extends hj8 {
+    public final dd5 T;
 
-    public sb5(LaunchActivity launchActivity, fv7 fv7Var, ob5 ob5Var, pb5 pb5Var) {
-        super(launchActivity);
-        this.b = fv7Var;
-        this.c = ob5Var;
-        this.d = pb5Var;
-        this.a = false;
+    public sb5(dd5 dd5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = dd5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        fv7 fv7Var = this.b;
-        fv7Var.setItemCount(5);
-        ob5 ob5Var = this.c;
-        ob5Var.setItemCount(5);
-        pb5 pb5Var = this.d;
-        pb5Var.setItemCount(5);
-        fv7Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        ob5Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        pb5Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        dd5 dd5Var = this.T;
+        ab5 ab5Var = dd5Var.h1;
+        cb5 cb5Var = dd5Var.o4;
+        if (f > 0.0f) {
+            float x = dd5Var.b.getX() + cb5Var.getX();
+            float y = dd5Var.b.getY() + cb5Var.getY();
+            RectF rectF = ol.P;
+            rectF.set(x, y, ab5Var.getMeasuredWidth() + x, ab5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            cb5Var.draw(canvas);
+            canvas.restore();
         }
-        super.requestLayout();
+    }
+
+    @Override
+    public final void f() {
+        ab5 ab5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < ab5Var.getChildCount(); i++) {
+            ab5Var.getChildAt(i).invalidate();
+        }
     }
 }

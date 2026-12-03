@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class eqe {
-    public static long a(double d) {
-        w2f.e("not a normal value", b(d));
-        int exponent = Math.getExponent(d);
-        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
-        if (exponent == -1023) {
-            return doubleToRawLongBits << 1;
-        }
-        return doubleToRawLongBits | 4503599627370496L;
+public final class eqe implements wv7 {
+    public static final eqe a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static boolean b(double d) {
-        if (Math.getExponent(d) <= 1023) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,6 +1,10 @@
 package defpackage;
+public final class un5 {
+    public final double a;
+    public final double b;
 
-import android.view.MotionEvent;
-public interface un5 {
-    boolean a(MotionEvent motionEvent, k45 k45Var);
+    public un5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
 }

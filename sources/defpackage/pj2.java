@@ -28,13 +28,13 @@ public final class pj2 implements ValueAnimator.AnimatorUpdateListener {
                 tj2Var.invalidateSelf();
                 return;
             case 1:
-                p9b p9bVar = (p9b) obj2;
-                p9bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p9bVar.invalidate();
-                ((h0a) obj).invalidate();
+                o9b o9bVar = (o9b) obj2;
+                o9bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o9bVar.invalidate();
+                ((g0a) obj).invalidate();
                 return;
             default:
-                ((woc) obj2).E((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((voc) obj2).E((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

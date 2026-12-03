@@ -1,5 +1,5 @@
 package defpackage;
-public final class jt1 implements ij7 {
+public final class jt1 implements hj7 {
     public final bw1 a;
 
     public jt1(bw1 bw1Var) {

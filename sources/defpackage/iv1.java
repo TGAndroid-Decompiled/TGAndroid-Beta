@@ -1,3 +1,3 @@
 package defpackage;
-public final class iv1 extends vg6 {
+public final class iv1 extends ug6 {
 }

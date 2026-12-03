@@ -1,51 +1,17 @@
 package defpackage;
+public final class mwd implements wv7 {
+    public static final mwd a = new Object();
 
-import java.io.Serializable;
-public final class mwd extends uwd implements Serializable {
-    public static final mwd b = new mwd((byte) 0);
-    public static final mwd c = new mwd((byte) 1);
-    public final byte a;
-
-    public mwd(byte b2) {
-        this.a = b2;
+    static {
+        ttb.y(ttb.o(sjd.class, new lid(1)));
     }
 
     @Override
-    public final uwd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+        throw new ClassCastException();
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class uj2 implements eoc {
+public final class uj2 implements doc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class uj2 implements eoc {
             case 0:
                 return;
             default:
-                ix8 ix8Var = (ix8) this.c;
-                ProfileActivity profileActivity = ix8Var.n;
+                hx8 hx8Var = (hx8) this.c;
+                ProfileActivity profileActivity = hx8Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                ix8Var.a(z);
+                hx8Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        ol.e3(new rj8(ix8Var, (byte) 14), 500L);
+                        ol.e3(new qj8(hx8Var, (byte) 14), 500L);
                         return;
                     } else {
-                        ix8Var.c();
+                        hx8Var.c();
                         return;
                     }
                 }
@@ -45,19 +45,19 @@ public final class uj2 implements eoc {
 
     @Override
     public final void b(float f, int i, int i2) {
-        e25 e25Var;
+        d25 d25Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((oy8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((ny8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                e25Var = ((e) ((ix8) view).n).glassEngine;
-                e25Var.g();
+                d25Var = ((e) ((hx8) view).n).glassEngine;
+                d25Var.g();
                 return;
         }
     }
@@ -77,12 +77,12 @@ public final class uj2 implements eoc {
     }
 
     public final void d() {
-        oy8 oy8Var = (oy8) this.c;
-        if (oy8Var.x0 != null) {
-            int currentItem = oy8Var.getCurrentItem();
-            int k = oy8Var.x0.k(currentItem) + oy8Var.x0.j();
+        ny8 ny8Var = (ny8) this.c;
+        if (ny8Var.x0 != null) {
+            int currentItem = ny8Var.getCurrentItem();
+            int k = ny8Var.x0.k(currentItem) + ny8Var.x0.j();
             if (currentItem != k) {
-                oy8Var.x(k, false);
+                ny8Var.x(k, false);
             }
         }
     }

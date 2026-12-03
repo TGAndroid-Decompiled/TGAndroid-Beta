@@ -27,18 +27,18 @@ public final class zc2 implements Runnable {
             default:
                 ld2 ld2Var = this.b;
                 zc2 zc2Var = ld2Var.Mb;
-                t87 t87Var = ld2Var.T5;
-                if (t87Var != null && (z2 = ld2Var.z2(t87Var)) != ld2Var.k3) {
+                s87 s87Var = ld2Var.T5;
+                if (s87Var != null && (z2 = ld2Var.z2(s87Var)) != ld2Var.k3) {
                     ld2Var.k3 = z2;
                     if (!z2) {
                         ol.e3(zc2Var, 1000L);
                         ld2Var.vb = true;
                         int M = ld2Var.e7 - ol.M(91.0f);
-                        ld2Var.h3 = new StaticLayout(TextUtils.ellipsize(pf6.M0(2131753951, null), xtb.H2, M, TextUtils.TruncateAt.END), xtb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        ld2Var.h3 = new StaticLayout(TextUtils.ellipsize(of6.M0(2131753951, null), wtb.H2, M, TextUtils.TruncateAt.END), wtb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     } else {
-                        t87 t87Var2 = ld2Var.T5;
+                        s87 s87Var2 = ld2Var.T5;
                         ld2Var.T5 = null;
-                        ld2Var.z3(t87Var2, ld2Var.L, ld2Var.G, ld2Var.F, ld2Var.H, false);
+                        ld2Var.z3(s87Var2, ld2Var.L, ld2Var.G, ld2Var.F, ld2Var.H, false);
                     }
                 }
                 if (ld2Var.k3) {

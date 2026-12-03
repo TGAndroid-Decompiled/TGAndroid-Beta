@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -63,7 +64,7 @@ public final class bl0 {
             int i4 = y;
             z = new ThreadPoolExecutor(i4, i4, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue());
         }
-        File file2 = new File(qe4.k(4), "acache");
+        File file2 = new File(pe4.k(4), "acache");
         boolean z3 = true;
         if (!v) {
             file2.mkdir();
@@ -82,14 +83,14 @@ public final class bl0 {
         }
         sb.append(str);
         if (i3 != 0) {
-            str2 = dn9.k(i3, "_fitz");
+            str2 = cn9.k(i3, "_fitz");
         } else {
             str2 = "";
         }
         File file3 = new File(file2, z00.k(sb, str2, ".pcache2"));
         this.m = file3;
         this.f = (i >= ol.M(60.0f) || i2 >= ol.M(60.0f)) ? false : z3;
-        if (mka.o() >= 2) {
+        if (lka.o() >= 2) {
             this.k = file3.exists();
             if (this.k) {
                 try {
@@ -100,14 +101,14 @@ public final class bl0 {
                             if (this.q && arrayList.isEmpty()) {
                                 randomAccessFile.seek(randomAccessFile.readInt());
                                 int readInt = randomAccessFile.readInt();
-                                d(randomAccessFile, readInt > 10000 ? 0 : readInt);
+                                e(randomAccessFile, readInt > 10000 ? 0 : readInt);
                                 if (arrayList.size() == 0) {
                                     this.q = false;
                                     this.k = false;
                                     file3.delete();
                                 } else {
                                     if (this.s != randomAccessFile) {
-                                        a();
+                                        b();
                                     }
                                     this.s = randomAccessFile;
                                 }
@@ -149,16 +150,35 @@ public final class bl0 {
         }
     }
 
-    public static void c() {
+    public static void a(CountDownLatch[] countDownLatchArr) {
+        for (CountDownLatch countDownLatch : countDownLatchArr) {
+            if (countDownLatch != null) {
+                boolean z2 = false;
+                while (true) {
+                    try {
+                        countDownLatch.await();
+                        break;
+                    } catch (InterruptedException unused) {
+                        z2 = true;
+                    }
+                }
+                if (z2) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+    }
+
+    public static void d() {
         int i = A - 1;
         A = i;
         if (i <= 0) {
             A = 0;
-            l79.U0.postRunnable(new rc((byte) 9));
+            k79.U0.postRunnable(new rc((byte) 9));
         }
     }
 
-    public final void a() {
+    public final void b() {
         RandomAccessFile randomAccessFile = this.s;
         if (randomAccessFile != null) {
             try {
@@ -169,11 +189,11 @@ public final class bl0 {
         }
     }
 
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl0.b():void");
+    public final void c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bl0.c():void");
     }
 
-    public final void d(RandomAccessFile randomAccessFile, int i) {
+    public final void e(RandomAccessFile randomAccessFile, int i) {
         if (i != 0) {
             byte[] bArr = new byte[i << 3];
             randomAccessFile.read(bArr);
@@ -187,7 +207,7 @@ public final class bl0 {
         }
     }
 
-    public final byte[] e(al0 al0Var) {
+    public final byte[] f(al0 al0Var) {
         boolean z2;
         byte[] bArr;
         if (this.f && Thread.currentThread().getName().startsWith("DispatchQueuePoolThreadSafety_")) {
@@ -216,7 +236,7 @@ public final class bl0 {
         return bArr2;
     }
 
-    public final int f(int i, Bitmap bitmap) {
+    public final int g(int i, Bitmap bitmap) {
         RandomAccessFile randomAccessFile;
         boolean z2;
         BitmapFactory.Options options;
@@ -230,7 +250,7 @@ public final class bl0 {
                             this.q = randomAccessFile.readBoolean();
                             if (this.q && this.e.isEmpty()) {
                                 randomAccessFile.seek(randomAccessFile.readInt());
-                                d(randomAccessFile, randomAccessFile.readInt());
+                                e(randomAccessFile, randomAccessFile.readInt());
                             }
                             if (this.e.size() == 0) {
                                 this.q = false;
@@ -252,7 +272,7 @@ public final class bl0 {
                         } catch (Throwable th) {
                             th = th;
                             randomAccessFile2 = randomAccessFile;
-                            ve4.g(th, false);
+                            ue4.g(th, false);
                             int i2 = this.n + 1;
                             this.n = i2;
                             if (i2 > 10) {
@@ -267,11 +287,11 @@ public final class bl0 {
                     if (this.e.size() != 0) {
                         al0 al0Var = (al0) this.e.get(Utilities.j(i, this.e.size() - 1, 0));
                         randomAccessFile.seek(al0Var.c);
-                        byte[] e2 = e(al0Var);
-                        randomAccessFile.readFully(e2, 0, al0Var.b);
+                        byte[] f = f(al0Var);
+                        randomAccessFile.readFully(f, 0, al0Var.b);
                         if (!this.r) {
                             if (this.s != randomAccessFile) {
-                                a();
+                                b();
                             }
                             this.s = randomAccessFile;
                         } else {
@@ -297,7 +317,7 @@ public final class bl0 {
                             options = this.t;
                             options.inBitmap = bitmap;
                         }
-                        BitmapFactory.decodeByteArray(e2, 0, al0Var.b, options);
+                        BitmapFactory.decodeByteArray(f, 0, al0Var.b, options);
                         if (z2) {
                             Utilities.extractAlpha(this.u, bitmap);
                         }
@@ -313,7 +333,7 @@ public final class bl0 {
         return -1;
     }
 
-    public final boolean g() {
+    public final boolean h() {
         if (this.q && this.k) {
             return false;
         }

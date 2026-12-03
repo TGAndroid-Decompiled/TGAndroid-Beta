@@ -1,86 +1,93 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class dne {
-    public static String a;
-
-    public static String a(LaunchActivity launchActivity) {
-        String str;
-        PackageManager packageManager;
-        ApplicationInfo applicationInfo;
-        String str2 = a;
-        if (str2 != null) {
-            return str2;
-        }
-        PackageManager packageManager2 = launchActivity.getPackageManager();
-        Intent intent = new Intent("android.intent.action.VIEW", Uri.parse("http://www.example.com"));
-        ResolveInfo resolveActivity = packageManager2.resolveActivity(intent, 0);
-        if (resolveActivity != null) {
-            str = resolveActivity.activityInfo.packageName;
-        } else {
-            str = null;
-        }
-        List<ResolveInfo> queryIntentActivities = packageManager2.queryIntentActivities(intent, 0);
-        ArrayList arrayList = new ArrayList();
-        for (ResolveInfo resolveInfo : queryIntentActivities) {
-            Intent intent2 = new Intent();
-            intent2.setAction("android.support.customtabs.action.CustomTabsService");
-            intent2.setPackage(resolveInfo.activityInfo.packageName);
-            if (packageManager2.resolveService(intent2, 0) != null) {
-                arrayList.add(resolveInfo.activityInfo.packageName);
+    public static void a(ArrayList arrayList) {
+        boolean z;
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            vr2 vr2Var = (vr2) obj;
+            q73 q73Var = new q73(vr2Var);
+            for (s59 s59Var : vr2Var.b) {
+                boolean z2 = vr2Var.e;
+                r73 r73Var = new r73(s59Var, z2);
+                if (!hashMap.containsKey(r73Var)) {
+                    hashMap.put(r73Var, new HashSet());
+                }
+                Set set = (Set) hashMap.get(r73Var);
+                if (!set.isEmpty() && !z2) {
+                    throw new IllegalArgumentException("Multiple components provide " + s59Var + ".");
+                }
+                set.add(q73Var);
             }
         }
-        if (arrayList.isEmpty()) {
-            a = null;
-        } else if (arrayList.size() == 1) {
-            a = (String) arrayList.get(0);
-        } else {
-            if (!TextUtils.isEmpty(str)) {
-                try {
-                    List<ResolveInfo> queryIntentActivities2 = launchActivity.getPackageManager().queryIntentActivities(intent, 64);
-                    if (queryIntentActivities2 != null && queryIntentActivities2.size() != 0) {
-                        for (ResolveInfo resolveInfo2 : queryIntentActivities2) {
-                            IntentFilter intentFilter = resolveInfo2.filter;
-                            if (intentFilter != null && intentFilter.countDataAuthorities() != 0 && intentFilter.countDataPaths() != 0 && resolveInfo2.activityInfo != null) {
-                                break;
+        for (Set<q73> set2 : hashMap.values()) {
+            for (q73 q73Var2 : set2) {
+                for (pg3 pg3Var : q73Var2.a.c) {
+                    if (pg3Var.c == 0) {
+                        s59 s59Var2 = pg3Var.a;
+                        if (pg3Var.b == 2) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        Set<q73> set3 = (Set) hashMap.get(new r73(s59Var2, z));
+                        if (set3 != null) {
+                            for (q73 q73Var3 : set3) {
+                                q73Var2.b.add(q73Var3);
+                                q73Var3.c.add(q73Var2);
                             }
                         }
                     }
-                } catch (RuntimeException unused) {
-                    Log.e("CustomTabsHelper", "Runtime exception while getting specialized handlers");
-                }
-                if (arrayList.contains(str)) {
-                    a = str;
                 }
             }
-            if (arrayList.contains("com.android.chrome")) {
-                a = "com.android.chrome";
-            } else if (arrayList.contains("com.chrome.beta")) {
-                a = "com.chrome.beta";
-            } else if (arrayList.contains("com.chrome.dev")) {
-                a = "com.chrome.dev";
-            } else if (arrayList.contains("com.google.android.apps.chrome")) {
-                a = "com.google.android.apps.chrome";
+        }
+        HashSet hashSet = new HashSet();
+        for (Set set4 : hashMap.values()) {
+            hashSet.addAll(set4);
+        }
+        HashSet hashSet2 = new HashSet();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            q73 q73Var4 = (q73) it.next();
+            if (q73Var4.c.isEmpty()) {
+                hashSet2.add(q73Var4);
             }
         }
-        try {
-            if ("com.sec.android.app.sbrowser".equalsIgnoreCase(a) && (applicationInfo = (packageManager = a.b.getPackageManager()).getApplicationInfo("com.android.chrome", 0)) != null && applicationInfo.enabled) {
-                packageManager.getPackageInfo("com.android.chrome", 1);
-                a = "com.android.chrome";
+        while (!hashSet2.isEmpty()) {
+            q73 q73Var5 = (q73) hashSet2.iterator().next();
+            hashSet2.remove(q73Var5);
+            i++;
+            Iterator it2 = q73Var5.b.iterator();
+            while (it2.hasNext()) {
+                q73 q73Var6 = (q73) it2.next();
+                q73Var6.c.remove(q73Var5);
+                if (q73Var6.c.isEmpty()) {
+                    hashSet2.add(q73Var6);
+                }
             }
-        } catch (Throwable unused2) {
         }
-        return a;
+        if (i == arrayList.size()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        Iterator it3 = hashSet.iterator();
+        while (it3.hasNext()) {
+            q73 q73Var7 = (q73) it3.next();
+            if (!q73Var7.c.isEmpty() && !q73Var7.b.isEmpty()) {
+                arrayList2.add(q73Var7.a);
+            }
+        }
+        throw new RuntimeException("Dependency cycle detected: " + Arrays.toString(arrayList2.toArray()));
     }
 }

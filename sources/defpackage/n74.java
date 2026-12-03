@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class n74 extends c4 {
-    public static final Parcelable.Creator<n74> CREATOR = new vkd((byte) 12);
+    public static final Parcelable.Creator<n74> CREATOR = new ukd((byte) 12);
     public String a;
     public String b;
 
@@ -14,7 +14,7 @@ public final class n74 extends c4 {
         }
         if (obj instanceof n74) {
             n74 n74Var = (n74) obj;
-            if (q1f.a(this.a, n74Var.a) && q1f.a(this.b, n74Var.b)) {
+            if (p1f.a(this.a, n74Var.a) && p1f.a(this.b, n74Var.b)) {
                 return true;
             }
         }
@@ -27,9 +27,9 @@ public final class n74 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.l(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

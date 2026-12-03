@@ -1,67 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class bb9 extends FrameLayout {
-    public final id0 a;
-    public final TextView b;
-    public wa9 c;
+import android.os.SystemClock;
+public final class bb9 implements Runnable {
+    public final byte a;
+    public final db9 b;
 
-    public bb9(int i, stb stbVar, Context context) {
-        super(context);
-        this.a = new id0(i, this, ol.M(24.0f), ol.M(10.0f), ol.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        vub.X(textView, xtb.E8, stbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(ol.M(16.0f), 0, ol.M(68.0f), 0);
-        addView(textView, tye.g());
+    public bb9(db9 db9Var, byte b) {
+        this.a = b;
+        this.b = db9Var;
     }
 
-    public final qfc a(e eVar, long j, int i, byte[] bArr, int i2, qic qicVar) {
-        wa9 wa9Var = this.c;
-        if (wa9Var != null) {
-            return wa9Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        db9 db9Var = this.b;
+        switch (b) {
+            case 0:
+                db9Var.s0 = false;
+                db9Var.A0 = false;
+                db9Var.w0 = SystemClock.elapsedRealtime();
+                db9Var.v0 = true;
+                db9Var.x0 = false;
+                db9Var.K.c(false);
+                db9Var.L.c(false);
+                db9Var.M.c(false);
+                ((ngb) db9Var.a).e(true);
+                return;
+            case 1:
+                db9Var.R = System.currentTimeMillis();
+                db9Var.S = 0L;
+                db9Var.s0 = true;
+                ((ngb) db9Var.a).a.K0.a(0L, true);
+                return;
+            case 2:
+                if (!db9Var.s0 && !db9Var.b()) {
+                    if (!((ngb) db9Var.a).a.Z()) {
+                        db9Var.x0 = false;
+                        db9Var.K.c(false);
+                        db9Var.L.c(false);
+                        db9Var.M.c(false);
+                        return;
+                    }
+                    db9Var.A0 = true;
+                    db9Var.B0 = true;
+                    ((ngb) db9Var.a).f(new bb9(db9Var, (byte) 4), true);
+                    return;
+                }
+                return;
+            case 3:
+                if (!db9Var.s0 && !db9Var.b()) {
+                    sgb sgbVar = ((ngb) db9Var.a).a.C0;
+                    if (sgbVar != null) {
+                        sgbVar.toggleDual();
+                    }
+                    db9Var.d(360.0f);
+                    db9Var.x0 = false;
+                    db9Var.K.c(false);
+                    db9Var.L.c(false);
+                    db9Var.M.c(false);
+                    return;
+                }
+                return;
+            default:
+                db9Var.R = System.currentTimeMillis();
+                db9Var.s0 = true;
+                cb9 cb9Var = db9Var.a;
+                db9Var.S = 0L;
+                ((ngb) cb9Var).a.K0.a(0L, true);
+                return;
         }
-        ab9 ab9Var = new ab9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new ua9(this, (byte) 0), qicVar);
-        ol.e3(new ua9(ab9Var, (byte) 1), 1000L);
-        wa9 wa9Var2 = new wa9(eVar, new va9(ab9Var, (byte) 0), i2);
-        this.c = wa9Var2;
-        wa9Var2.g3.r = false;
-        wa9Var2.j(new ck1(this, ab9Var, (byte) 10));
-        return this.c;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - ol.M(11.0f);
-        id0 id0Var = this.a;
-        id0Var.setBounds(width - ((int) id0Var.c.d.f.a), ol.M(12.0f), getWidth() - ol.M(11.0f), ol.M(24.0f) + ol.M(12.0f));
-        id0Var.c(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
     }
 }

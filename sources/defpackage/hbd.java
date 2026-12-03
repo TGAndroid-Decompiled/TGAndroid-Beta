@@ -1,29 +1,36 @@
 package defpackage;
+public final class hbd {
+    public final byte a;
+    public final long b;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class hbd {
-    public static final int a = 0;
-
-    static {
-        hbd.class.getClassLoader();
+    public hbd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof hbd) {
+                hbd hbdVar = (hbd) obj;
+                if (this.a == hbdVar.a && this.b == hbdVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return true;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return my6.p(sb, this.b, "}");
     }
 }

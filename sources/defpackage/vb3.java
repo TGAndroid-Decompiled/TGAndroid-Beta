@@ -3,25 +3,25 @@ package defpackage;
 import android.text.TextUtils;
 public final class vb3 {
     public final String a;
-    public final dr4 b;
-    public final dr4 c;
+    public final cr4 b;
+    public final cr4 c;
     public final byte d;
     public final int e;
 
-    public vb3(String str, dr4 dr4Var, dr4 dr4Var2, int i, int i2) {
+    public vb3(String str, cr4 cr4Var, cr4 cr4Var2, int i, int i2) {
         boolean z;
         if (i != 0 && i2 != 0) {
             z = false;
         } else {
             z = true;
         }
-        w2f.f(z);
-        w2f.f(!TextUtils.isEmpty(str));
+        v2f.f(z);
+        v2f.f(!TextUtils.isEmpty(str));
         this.a = str;
-        dr4Var.getClass();
-        this.b = dr4Var;
-        dr4Var2.getClass();
-        this.c = dr4Var2;
+        cr4Var.getClass();
+        this.b = cr4Var;
+        cr4Var2.getClass();
+        this.c = cr4Var2;
         this.d = i;
         this.e = i2;
     }

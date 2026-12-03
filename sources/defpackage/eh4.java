@@ -1,55 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class eh4 implements md, cc9 {
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class eh4 implements Comparator {
     public final byte a;
-    public final hi4 b;
+    public final LongSparseIntArray b;
 
-    public eh4(hi4 hi4Var, byte b) {
+    public eh4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = longSparseIntArray;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        hi4 hi4Var = this.b;
-        xh4 xh4Var = (xh4) hi4Var.Q.get(i);
-        if (xh4Var != null && (view instanceof vgc)) {
-            vgc vgcVar = (vgc) view;
-            hi4Var.B0(xh4Var, vgcVar.getName(), vgcVar.getCurrentObject(), xh4Var.g);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                hi4Var.w0();
-                return;
-            case 1:
-            default:
-                hi4Var.finishFragment();
-                return;
-            case 2:
-                pd pdVar2 = null;
-                if (hi4Var.getParentActivity() != null) {
-                    pd pdVar3 = new pd(3, null, hi4Var.getParentActivity());
-                    pdVar3.j0 = false;
-                    pdVar3.show();
-                    pdVar2 = pdVar3;
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i > i2) {
+                    return 1;
                 }
-                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = hi4Var.r.a;
-                hi4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new py3(hi4Var, pdVar2, (byte) 2));
-                return;
-            case 3:
-                hi4Var.w0();
-                return;
+                if (i >= i2) {
+                    return 0;
+                }
+                return -1;
+            case 1:
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 > i4) {
+                    return 1;
+                }
+                if (i3 >= i4) {
+                    return 0;
+                }
+                return -1;
+            default:
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 < i6) {
+                    return 1;
+                }
+                if (i5 <= i6) {
+                    return 0;
+                }
+                return -1;
         }
     }
 }

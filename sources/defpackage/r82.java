@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class r82 extends lc9 {
+public final class r82 extends kc9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public String e;
@@ -16,8 +16,8 @@ public final class r82 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 0) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f == 0) {
             return true;
         }
         return false;
@@ -46,26 +46,26 @@ public final class r82 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r82.t(pd9, int):void");
+    public final void t(defpackage.od9 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r82.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View g69Var;
+    public final od9 x(ViewGroup viewGroup, int i) {
+        View f69Var;
         Context context = this.c;
         if (i != 0) {
             if (i != 1) {
-                g69Var = new View(context);
-                g69Var.setTag(-33024);
+                f69Var = new View(context);
+                f69Var.setTag(-33024);
             } else {
-                g69Var = new View(context);
-                g69Var.setLayoutParams(new bd9(-1, ol.M(56.0f)));
-                g69Var.setTag(-33024);
+                f69Var = new View(context);
+                f69Var.setLayoutParams(new ad9(-1, ol.M(56.0f)));
+                f69Var.setTag(-33024);
             }
         } else {
-            g69Var = new g69(this.f.c, context, false);
+            f69Var = new f69(this.f.c, context, false);
         }
-        return new pd9(g69Var);
+        return new od9(f69Var);
     }
 }

@@ -1,19 +1,67 @@
 package defpackage;
+public final class qn7 {
+    public int[] a;
+    public int b;
 
-import java.util.LinkedHashMap;
-public final class qn7 extends b43 {
-    public qn7(b43 b43Var) {
-        super((byte) 0);
-        b43Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) b43Var.a);
+    public final boolean equals(Object obj) {
+        if (obj instanceof qn7) {
+            qn7 qn7Var = (qn7) obj;
+            int i = qn7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = qn7Var.a;
+                cv5 a = v3f.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 <= i4) {
+                    while (iArr[i3] == iArr2[i3]) {
+                        if (i3 != i4) {
+                            i3++;
+                        } else {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final Object b(a43 a43Var) {
-        return ((LinkedHashMap) this.a).get(a43Var);
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
+        }
+        return i2;
     }
 
-    public qn7() {
-        this(z33.b);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 < i) {
+                int i3 = iArr[i2];
+                if (i2 == -1) {
+                    sb.append((CharSequence) "...");
+                    break;
+                }
+                if (i2 != 0) {
+                    sb.append((CharSequence) ", ");
+                }
+                sb.append(i3);
+                i2++;
+            } else {
+                sb.append((CharSequence) "]");
+                break;
+            }
+        }
+        return sb.toString();
     }
 }

@@ -1,19 +1,32 @@
 package defpackage;
-public abstract class q3e {
-    public static int a(int i) {
-        if (i != 0) {
-            if (i != 90) {
-                if (i != 180) {
-                    if (i == 270) {
-                        return 3;
-                    }
-                    of6.i(dn9.k(i, "Invalid rotation: "));
-                    return 0;
-                }
-                return 2;
-            }
-            return 1;
+
+import java.util.Arrays;
+public final class q3e {
+    public final ugf a;
+    public final Boolean b;
+    public final vnf c;
+
+    public q3e(myd mydVar) {
+        this.a = (ugf) mydVar.b;
+        this.b = (Boolean) mydVar.c;
+        this.c = (vnf) mydVar.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return 0;
+        if (!(obj instanceof q3e)) {
+            return false;
+        }
+        q3e q3eVar = (q3e) obj;
+        if (p1f.a(this.a, q3eVar.a) && p1f.a(this.b, q3eVar.b) && p1f.a(null, null) && p1f.a(this.c, q3eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

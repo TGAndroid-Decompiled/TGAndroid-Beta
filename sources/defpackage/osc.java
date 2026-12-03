@@ -1,19 +1,7 @@
 package defpackage;
 
-import org.webrtc.VideoFrame;
-public abstract class osc {
-    public static final int[] a;
-
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-    }
+import java.nio.ByteBuffer;
+public final class osc {
+    public ByteBuffer a;
+    public int[] b;
 }

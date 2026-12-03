@@ -5,8 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
-public abstract class rl extends ia6 implements ta4 {
-    public final ua4 Q0;
+public abstract class rl extends ha6 implements sa4 {
+    public final ta4 Q0;
     public Picture R0;
     public float S0;
     public int T0;
@@ -14,7 +14,7 @@ public abstract class rl extends ia6 implements ta4 {
 
     public rl(Context context) {
         super(context);
-        this.Q0 = new ua4(0, this, j63.h, 320L, 1.0f);
+        this.Q0 = new ta4(0, this, j63.h, 320L, 1.0f);
         this.T0 = 0;
     }
 
@@ -52,18 +52,18 @@ public abstract class rl extends ia6 implements ta4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        ua4 ua4Var = this.Q0;
+        ta4 ta4Var = this.Q0;
         if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            ua4Var.c(0.0f);
+            ta4Var.c(0.0f);
             this.R0 = picture;
             this.S0 = getTranslationX();
             super.setLayerType(0, null);
-            ua4Var.a(1.0f);
+            ta4Var.a(1.0f);
         } else {
-            ua4Var.c(1.0f);
+            ta4Var.c(1.0f);
             if (this.R0 != null) {
                 this.R0 = null;
                 super.setLayerType(this.T0, this.U0);

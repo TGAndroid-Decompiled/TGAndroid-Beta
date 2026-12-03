@@ -1,94 +1,83 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.app.Activity;
+import android.view.MotionEvent;
 import android.view.View;
-public final class l6b implements cc9, ta4 {
-    public final p7b a;
+public final class l6b extends voc {
+    public boolean W;
+    public final o7b a0;
 
-    public l6b(p7b p7bVar) {
-        this.a = p7bVar;
+    public l6b(o7b o7bVar, Activity activity) {
+        super(activity, null);
+        this.a0 = o7bVar;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        this.a.t0();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            o7b o7bVar = this.a0;
+            if (o7bVar.k0 != null) {
+                View currentView = getCurrentView();
+                jk1 jk1Var = o7bVar.k0;
+                if (currentView == jk1Var) {
+                    boolean H = jk1Var.H(motionEvent.getX() - o7bVar.k0.getX(), motionEvent.getY() - o7bVar.k0.getY());
+                    jk1Var.Q0 = H;
+                    if (H && jk1Var.a1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.W = z;
+                    }
+                }
+            }
+            z = false;
+            this.W = z;
+        }
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
+            }
+            this.W = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.W = false;
+            }
+            throw th;
+        }
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        final p7b p7bVar = this.a;
-        pd[] pdVarArr = p7bVar.h0;
-        u6b u6bVar = p7bVar.X;
-        int i2 = u6bVar.J;
-        if (i >= i2 && i <= u6bVar.K) {
-            final t87 t87Var = ((m7b) p7bVar.z0.get(i - i2)).b;
-            if (!t87Var.w4()) {
-                cy5 K = cy5.K(p7bVar, view);
-                K.b(2131232386, pf6.M0(2131743187, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        t87 t87Var2 = t87Var;
-                        p7b p7bVar2 = p7bVar;
-                        switch (b) {
-                            case 0:
-                                p7bVar2.presentFragment(new cb7(t87Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", p7bVar2.b);
-                                bundle.putInt("message_id", t87Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                p7bVar2.presentFragment(new bw1(bundle), false);
-                                return;
-                        }
-                    }
-                }, false);
-                K.b(2131232263, pf6.M0(2131743188, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        t87 t87Var2 = t87Var;
-                        p7b p7bVar2 = p7bVar;
-                        switch (b) {
-                            case 0:
-                                p7bVar2.presentFragment(new cb7(t87Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", p7bVar2.b);
-                                bundle.putInt("message_id", t87Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                p7bVar2.presentFragment(new bw1(bundle), false);
-                                return;
-                        }
-                    }
-                }, false);
-                K.Z(p7bVar.T.Z0(view, false));
-                K.c0();
-                return true;
-            }
-        } else {
-            int i3 = u6bVar.V;
-            if (i >= i3 && i <= u6bVar.W) {
-                ((i7b) p7bVar.R.get(i - i3)).c(p7bVar.a, p7bVar, pdVarArr, true);
-                return true;
-            }
-            int i4 = u6bVar.S;
-            if (i >= i4 && i <= u6bVar.T) {
-                ((i7b) p7bVar.P.get(i - i4)).c(p7bVar.a, p7bVar, pdVarArr, true);
-                return true;
-            }
-            int i5 = u6bVar.Y;
-            if (i >= i5 && i <= u6bVar.Z) {
-                ((i7b) p7bVar.Q.get(i - i5)).c(p7bVar.a, p7bVar, pdVarArr, true);
-                return true;
-            }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final void G(float f, int i) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && A(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void t() {
+        o7b o7bVar = this.a0;
+        o7bVar.p0(o7bVar.i0.getCurrentPosition(), true);
+        o7bVar.q0(false, 0.0f);
+    }
+
+    @Override
+    public final void v(boolean z) {
+        o7b o7bVar = this.a0;
+        float positionAnimated = o7bVar.i0.getPositionAnimated();
+        o7bVar.q0(!z, positionAnimated);
+        if (!z) {
+            o7bVar.p0(Math.round(positionAnimated), true);
+        }
     }
 }

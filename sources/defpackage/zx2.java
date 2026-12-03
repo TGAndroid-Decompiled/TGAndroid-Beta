@@ -18,9 +18,9 @@ public final class zx2 implements Runnable {
                 return;
             case 1:
                 oy2Var.A.g0(null);
-                p28 p28Var = oy2Var.C;
-                if (p28Var != null) {
-                    p28Var.a();
+                o28 o28Var = oy2Var.C;
+                if (o28Var != null) {
+                    o28Var.a();
                     oy2Var.z.removeView(oy2Var.C);
                     oy2Var.C = null;
                     return;

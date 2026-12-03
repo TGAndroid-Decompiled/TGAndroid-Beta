@@ -10,11 +10,11 @@ public final class mf implements DialogInterface.OnCancelListener {
     public final Object c;
     public final Object d;
 
-    public mf(int i, int[] iArr, ok5 ok5Var) {
+    public mf(int i, int[] iArr, nk5 nk5Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = ok5Var;
+        this.d = nk5Var;
     }
 
     @Override
@@ -38,16 +38,16 @@ public final class mf implements DialogInterface.OnCancelListener {
                 }
                 return;
             case 1:
-                ok5 ok5Var = (ok5) obj;
+                nk5 nk5Var = (nk5) obj;
                 String str = LaunchActivity.C1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (ok5Var != null) {
-                    ok5Var.run();
+                if (nk5Var != null) {
+                    nk5Var.run();
                     return;
                 }
                 return;
             default:
-                ((zg7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((yg7) obj2).getConnectionsManager().cancelRequest(i, true);
                 ((e) obj).setVisibleDialog(null);
                 return;
         }

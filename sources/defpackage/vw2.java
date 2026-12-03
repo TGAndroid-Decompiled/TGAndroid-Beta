@@ -36,7 +36,7 @@ public final class vw2 implements RequestDelegate {
                         ix2Var.getUserConfig().u(false);
                         ol.d3(new mw2(ix2Var, (byte) 7));
                         if (d21.a) {
-                            ve4.b("load contacts don't change");
+                            ue4.b("load contacts don't change");
                             return;
                         }
                         return;
@@ -48,46 +48,46 @@ public final class vw2 implements RequestDelegate {
                 }
                 return;
             case 1:
-                vg6 vg6Var = (vg6) obj;
+                ug6 ug6Var = (ug6) obj;
                 if (tLObject != null) {
-                    ol.d3(new kg2(vg6Var, tLObject, this.b, (byte) 28));
+                    ol.d3(new kg2(ug6Var, tLObject, this.b, (byte) 28));
                     return;
                 }
                 return;
             case 2:
-                jh6 jh6Var = (jh6) obj;
+                ih6 ih6Var = (ih6) obj;
                 if (tL_error == null) {
-                    ol.d3(new kg2(jh6Var, this.b, tLObject, (byte) 1));
+                    ol.d3(new kg2(ih6Var, this.b, tLObject, (byte) 1));
                     return;
                 }
                 return;
             case 3:
-                ol.d3(new zt6((xy9) obj, tLObject, this.b, (byte) 24));
+                ol.d3(new yt6((wy9) obj, tLObject, this.b, (byte) 24));
                 return;
             case 4:
-                h3a h3aVar = (h3a) obj;
+                g3a g3aVar = (g3a) obj;
                 if (j != 0) {
-                    h3aVar.getMessagesStorage().r1(j);
+                    g3aVar.getMessagesStorage().r1(j);
                     return;
                 }
                 return;
             case 5:
-                dda ddaVar = (dda) obj;
+                cda cdaVar = (cda) obj;
                 if (tL_error == null) {
-                    ddaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    cdaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
                 }
                 if (j != 0) {
-                    ddaVar.getMessagesStorage().r1(j);
+                    cdaVar.getMessagesStorage().r1(j);
                     return;
                 }
                 return;
             case 6:
-                ol.d3(new ebb((xbb) obj, this.b, tLObject, (byte) 0));
+                ol.d3(new dbb((wbb) obj, this.b, tLObject, (byte) 0));
                 return;
             default:
-                q4c q4cVar = (q4c) obj;
-                q4cVar.getClass();
-                ol.d3(new ebb(q4cVar, this.b, tLObject, (byte) 7));
+                p4c p4cVar = (p4c) obj;
+                p4cVar.getClass();
+                ol.d3(new dbb(p4cVar, this.b, tLObject, (byte) 7));
                 return;
         }
     }

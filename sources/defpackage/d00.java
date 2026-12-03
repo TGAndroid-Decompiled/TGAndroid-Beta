@@ -18,9 +18,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.a;
-public final class d00 extends lz0 implements wy4 {
+public final class d00 extends lz0 implements vy4 {
     public static final w51[] g2 = new w51[1];
-    public static final dpb[] h2 = new dpb[1];
+    public static final cpb[] h2 = new cpb[1];
     public final TL_stars.StarGift O1;
     public final long P1;
     public final LinearLayout Q1;
@@ -30,18 +30,18 @@ public final class d00 extends lz0 implements wy4 {
     public final w51 U1;
     public final w51 V1;
     public final w51 W1;
-    public final dpb X1;
+    public final cpb X1;
     public final p Y1;
     public final TableRow Z1;
     public final a61 a2;
-    public final na6 b2;
-    public final na6 c2;
-    public ty4 d2;
+    public final ma6 b2;
+    public final ma6 c2;
+    public sy4 d2;
     public final CharSequence e2;
-    public lfc f2;
+    public kfc f2;
 
-    public d00(Context context, stb stbVar, long j, TL_stars.StarGift starGift, n05 n05Var) {
-        super(context, null, false, false, 1, stbVar);
+    public d00(Context context, rtb rtbVar, long j, TL_stars.StarGift starGift, m05 m05Var) {
+        super(context, null, false, false, 1, rtbVar);
         boolean z;
         TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState;
         ArrayList<TL_stars.StarGiftAuctionRound> arrayList;
@@ -64,51 +64,51 @@ public final class d00 extends lz0 implements wy4 {
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setClickable(true);
-        a aVar = new a(context, stbVar);
+        a aVar = new a(context, rtbVar);
         aVar.L(-1, false);
         aVar.setOccupyStatusBar(false);
-        T0(aVar, context, stbVar, starGift);
+        T0(aVar, context, rtbVar, starGift);
         FrameLayout frameLayout = new FrameLayout(context);
         this.R1 = frameLayout;
-        frameLayout.addView(aVar, tye.o(-1, -2));
+        frameLayout.addView(aVar, sye.o(-1, -2));
         linearLayout.addView(frameLayout);
-        b15 b15Var = new b15(this.a, stbVar, context);
-        b15Var.d0 = true;
-        b15Var.h(starGift, false, false, false, false, false);
-        b15Var.setImageSize(ol.M(100.0f));
-        b15Var.setImageLayer(7);
-        b15Var.K.setVisibility(8);
-        frameLayout.addView(b15Var, tye.d(130, 130.0f, 17, 0.0f, 18.0f, 0.0f, 14.0f));
+        a15 a15Var = new a15(this.a, rtbVar, context);
+        a15Var.d0 = true;
+        a15Var.h(starGift, false, false, false, false, false);
+        a15Var.setImageSize(ol.M(100.0f));
+        a15Var.setImageLayer(7);
+        a15Var.K.setVisibility(8);
+        frameLayout.addView(a15Var, sye.d(130, 130.0f, 17, 0.0f, 18.0f, 0.0f, 14.0f));
         TextView textView = new TextView(context);
         textView.setTypeface(ol.o());
         textView.setGravity(17);
         textView.setText(str2);
         textView.setTextSize(1, 20.0f);
-        int i3 = xtb.G6;
-        vub.X(textView, i3, stbVar);
-        linearLayout.addView(textView, tye.t(-1, -2, 17, 20, 0, 20, 6));
-        na6 na6Var = new na6(context, null);
-        this.b2 = na6Var;
-        na6Var.setGravity(17);
-        na6Var.setText(TextUtils.concat(ol.T2(pf6.G(starGift.gifts_per_round, "Gift2AuctionInfo2", str2)), " ", ol.F2(ol.O2(pf6.M0(2131750310, null), -1, 0, new wz(context, stbVar, starGift, (byte) 0), null), true, ol.M(2.6666667f), ol.M(1.0f))));
-        na6Var.setTextSize(1, 14.0f);
-        vub.X(na6Var, i3, stbVar);
-        int i4 = xtb.J6;
-        vub.G(na6Var, i4, stbVar);
-        linearLayout.addView(na6Var, tye.t(-1, -2, 17, 20, 0, 20, 4));
-        epb epbVar = new epb(context, stbVar);
-        String M0 = pf6.M0(2131750276, null);
+        int i3 = wtb.G6;
+        uub.X(textView, i3, rtbVar);
+        linearLayout.addView(textView, sye.t(-1, -2, 17, 20, 0, 20, 6));
+        ma6 ma6Var = new ma6(context, null);
+        this.b2 = ma6Var;
+        ma6Var.setGravity(17);
+        ma6Var.setText(TextUtils.concat(ol.T2(of6.G(starGift.gifts_per_round, "Gift2AuctionInfo2", str2)), " ", ol.F2(ol.O2(of6.M0(2131750310, null), -1, 0, new wz(context, rtbVar, starGift, (byte) 0), null), true, ol.M(2.6666667f), ol.M(1.0f))));
+        ma6Var.setTextSize(1, 14.0f);
+        uub.X(ma6Var, i3, rtbVar);
+        int i4 = wtb.J6;
+        uub.G(ma6Var, i4, rtbVar);
+        linearLayout.addView(ma6Var, sye.t(-1, -2, 17, 20, 0, 20, 4));
+        dpb dpbVar = new dpb(context, rtbVar);
+        String M0 = of6.M0(2131750276, null);
         w51[] w51VarArr = g2;
-        epbVar.g(M0, "", null, w51VarArr);
+        dpbVar.g(M0, "", null, w51VarArr);
         this.T1 = w51VarArr[0];
-        epbVar.g(pf6.M0(2131750277, null), "", null, w51VarArr);
+        dpbVar.g(of6.M0(2131750277, null), "", null, w51VarArr);
         this.U1 = w51VarArr[0];
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.setClipChildren(false);
         frameLayout2.setClipToPadding(false);
-        frameLayout2.addView(epbVar, tye.e(-1, -2, 119));
-        this.Y1 = new p(this, new fk5[1], frameLayout2, (byte) 3);
-        TableRow g = epbVar.g(pf6.M0(2131749351, null), "", null, w51VarArr);
+        frameLayout2.addView(dpbVar, sye.e(-1, -2, 119));
+        this.Y1 = new p(this, new ek5[1], frameLayout2, (byte) 3);
+        TableRow g = dpbVar.g(of6.M0(2131749351, null), "", null, w51VarArr);
         this.Z1 = g;
         g.setOnClickListener(new View.OnClickListener(this) {
             public final d00 b;
@@ -123,7 +123,7 @@ public final class d00 extends lz0 implements wy4 {
                 d00 d00Var = this.b;
                 switch (b) {
                     case 0:
-                        new dq8(40, (stb) null, d00Var.getContext()).show();
+                        new cq8(40, (rtb) null, d00Var.getContext()).show();
                         return;
                     default:
                         d00Var.V0();
@@ -132,134 +132,134 @@ public final class d00 extends lz0 implements wy4 {
             }
         });
         this.V1 = w51VarArr[0];
-        dpb[] dpbVarArr = h2;
-        epbVar.g("", "", dpbVarArr, w51VarArr);
+        cpb[] cpbVarArr = h2;
+        dpbVar.g("", "", cpbVarArr, w51VarArr);
         this.W1 = w51VarArr[0];
-        this.X1 = dpbVarArr[0];
-        linearLayout.addView(frameLayout2, tye.k(16.0f, 16.0f, 14.0f, 18.0f, -1, -2));
-        na6 na6Var2 = new na6(context, stbVar);
-        this.c2 = na6Var2;
-        na6Var2.setGravity(17);
-        na6Var2.setTextSize(1, 16.0f);
-        vub.X(na6Var2, i4, stbVar);
-        vub.G(na6Var2, i4, stbVar);
-        na6Var2.setOnClickListener(new c0(this, new boolean[1], stbVar, (byte) 9));
-        e5f.b(na6Var2, 0.02f, 1.5f);
+        this.X1 = cpbVarArr[0];
+        linearLayout.addView(frameLayout2, sye.k(16.0f, 16.0f, 14.0f, 18.0f, -1, -2));
+        ma6 ma6Var2 = new ma6(context, rtbVar);
+        this.c2 = ma6Var2;
+        ma6Var2.setGravity(17);
+        ma6Var2.setTextSize(1, 16.0f);
+        uub.X(ma6Var2, i4, rtbVar);
+        uub.G(ma6Var2, i4, rtbVar);
+        ma6Var2.setOnClickListener(new c0(this, new boolean[1], rtbVar, (byte) 9));
+        d5f.b(ma6Var2, 0.02f, 1.5f);
         if (starGift.sticker != null) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
             z = false;
-            spannableStringBuilder.setSpan(new om(starGift.sticker, na6Var2.getPaint().getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new om(starGift.sticker, ma6Var2.getPaint().getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
             this.e2 = spannableStringBuilder;
         } else {
             z = false;
             this.e2 = "";
         }
-        a61 a61Var = new a61(stbVar, context, true);
+        a61 a61Var = new a61(rtbVar, context, true);
         this.a2 = a61Var;
         a61Var.f();
         final int i5 = z;
-        a61Var.setOnClickListener(new yz(this, j, context, stbVar, n05Var, (byte) 0));
-        FrameLayout.LayoutParams d = tye.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        a61Var.setOnClickListener(new yz(this, j, context, rtbVar, m05Var, (byte) 0));
+        FrameLayout.LayoutParams d = sye.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i6 = d.leftMargin;
         int i7 = this.s0;
         d.leftMargin = i6 + i7;
         d.rightMargin += i7;
         this.b.addView(a61Var, d);
-        mc9 mc9Var = this.j1;
+        lc9 lc9Var = this.j1;
         int i8 = this.s0;
-        mc9Var.setPadding(i8, i5, i8, ol.M(64.0f));
+        lc9Var.setPadding(i8, i5, i8, ol.M(64.0f));
         this.f2.O(i5);
-        ty4 l = xy4.c(this.a).l(j2, this);
+        sy4 l = wy4.c(this.a).l(j2, this);
         this.d2 = l;
         if (l != null && (tL_starGiftAuctionState2 = l.f) != null) {
             if (tL_starGiftAuctionState2.start_date > ConnectionsManager.getInstance(this.a).getCurrentTime()) {
-                epbVar.g(pf6.M0(2131750284, null), pf6.E(this.d2.f.total_rounds, ','), null, null);
+                dpbVar.g(of6.M0(2131750284, null), of6.E(this.d2.f.total_rounds, ','), null, null);
             } else {
-                String M02 = pf6.M0(2131750285, null);
-                String E = pf6.E(this.d2.f.current_round, ',');
-                String E2 = pf6.E(this.d2.f.total_rounds, ',');
+                String M02 = of6.M0(2131750285, null);
+                String E = of6.E(this.d2.f.current_round, ',');
+                String E2 = of6.E(this.d2.f.total_rounds, ',');
                 Object[] objArr = new Object[2];
                 objArr[i5] = E;
                 objArr[1] = E2;
-                epbVar.g(M02, pf6.a0(null, null, 2131747542, objArr), null, null);
+                dpbVar.g(M02, of6.a0(null, null, 2131747542, objArr), null, null);
             }
         }
-        ty4 ty4Var = this.d2;
-        if (ty4Var != null && (tL_starGiftAuctionState = ty4Var.f) != null && (arrayList = tL_starGiftAuctionState.rounds) != null) {
+        sy4 sy4Var = this.d2;
+        if (sy4Var != null && (tL_starGiftAuctionState = sy4Var.f) != null && (arrayList = tL_starGiftAuctionState.rounds) != null) {
             int size = arrayList.size();
             for (int i9 = i5; i9 < size; i9++) {
                 TL_stars.StarGiftAuctionRound starGiftAuctionRound = this.d2.f.rounds.get(i9);
                 int i10 = size - 1;
-                ty4 ty4Var2 = this.d2;
+                sy4 sy4Var2 = this.d2;
                 if (i9 < i10) {
                     i = 1;
-                    i2 = ty4Var2.f.rounds.get(i9 + 1).num - 1;
+                    i2 = sy4Var2.f.rounds.get(i9 + 1).num - 1;
                 } else {
                     i = 1;
-                    i2 = ty4Var2.f.total_rounds;
+                    i2 = sy4Var2.f.total_rounds;
                 }
                 int i11 = starGiftAuctionRound.num;
                 if (i11 == i2) {
                     Object[] objArr2 = new Object[i];
                     objArr2[i5] = Integer.valueOf(i11);
-                    a0 = pf6.a0(null, null, 2131750283, objArr2);
+                    a0 = of6.a0(null, null, 2131750283, objArr2);
                 } else {
                     Integer valueOf = Integer.valueOf(i11);
                     Integer valueOf2 = Integer.valueOf(i2);
                     Object[] objArr3 = new Object[2];
                     objArr3[i5] = valueOf;
                     objArr3[i] = valueOf2;
-                    a0 = pf6.a0(null, null, 2131750281, objArr3);
+                    a0 = of6.a0(null, null, 2131750281, objArr3);
                 }
                 int i12 = starGiftAuctionRound.num;
                 int i13 = starGiftAuctionRound.duration;
                 if (i12 == i2) {
-                    String c0 = pf6.c0(i13);
-                    String c02 = pf6.c0(starGiftAuctionRound.current_window);
+                    String c0 = of6.c0(i13);
+                    String c02 = of6.c0(starGiftAuctionRound.current_window);
                     Integer valueOf3 = Integer.valueOf(starGiftAuctionRound.extend_top);
                     Object[] objArr4 = new Object[3];
                     objArr4[i5] = c0;
                     objArr4[1] = c02;
                     objArr4[2] = valueOf3;
-                    G = pf6.a0(null, null, 2131750282, objArr4);
+                    G = of6.a0(null, null, 2131750282, objArr4);
                 } else {
-                    G = pf6.G(i13 / 60, "Gift2AuctionTableCurrentRoundsTwoDuration", new Object[i5]);
+                    G = of6.G(i13 / 60, "Gift2AuctionTableCurrentRoundsTwoDuration", new Object[i5]);
                 }
-                epbVar.g(a0, G, null, null);
+                dpbVar.g(a0, G, null, null);
             }
         }
-        ty4 ty4Var3 = this.d2;
-        if (ty4Var3 != null && ty4Var3.h != null) {
-            b00 b00Var = new b00(this, context, stbVar, new tz(this, i5), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1));
-            b00Var.d(new sza(1, 1));
+        sy4 sy4Var3 = this.d2;
+        if (sy4Var3 != null && sy4Var3.h != null) {
+            b00 b00Var = new b00(this, context, rtbVar, new tz(this, i5), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1), new v10((byte) 1));
+            b00Var.d(new rza(1, 1));
             b00Var.setPreviewingAttributes(this.d2.h);
             b00Var.removeView(b00Var.Q);
-            this.R1.addView(b00Var, i5, tye.e(-1, 288, 48));
+            this.R1.addView(b00Var, i5, sye.e(-1, 288, 48));
             TextView textView2 = new TextView(context);
             this.S1 = textView2;
             textView2.setGravity(17);
             textView2.setTypeface(ol.o());
             textView2.setTextColor(-1);
             textView2.setTextSize(1, 12.0f);
-            ty4 ty4Var4 = this.d2;
-            if (ty4Var4.g != null) {
-                textView2.setText(pf6.M0(2131750316, null));
-            } else if (ty4Var4.g(ConnectionsManager.getInstance(ygc.t0).getCurrentTime())) {
-                textView2.setText(pf6.M0(2131750079, null));
+            sy4 sy4Var4 = this.d2;
+            if (sy4Var4.g != null) {
+                textView2.setText(of6.M0(2131750316, null));
+            } else if (sy4Var4.g(ConnectionsManager.getInstance(xgc.t0).getCurrentTime())) {
+                textView2.setText(of6.M0(2131750079, null));
             } else {
-                textView2.setText(pf6.M0(2131750080, null));
+                textView2.setText(of6.M0(2131750080, null));
             }
-            textView2.setBackground(xtb.Z(i5, 285212671, 13, 13));
+            textView2.setBackground(wtb.Z(i5, 285212671, 13, 13));
             textView2.setPadding(ol.M(12.0f), i5, ol.M(12.0f), i5);
-            TextView l2 = op8.l(this.R1, textView2, tye.d(-2, 26.0f, 81, 16.0f, 0.0f, 16.0f, 77.0f), context);
+            TextView l2 = np8.l(this.R1, textView2, sye.d(-2, 26.0f, 81, 16.0f, 0.0f, 16.0f, 77.0f), context);
             l2.setTypeface(ol.o());
             l2.setTextSize(1, 21.0f);
             l2.setText(str2);
             l2.setGravity(17);
             l2.setTextColor(-1);
-            TextView l3 = op8.l(this.R1, l2, tye.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 40.0f), context);
+            TextView l3 = np8.l(this.R1, l2, sye.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 40.0f), context);
             l3.setTextSize(1, 13.0f);
-            l3.setText(ol.F2(pf6.M0(2131750303, null), i5, ol.M(2.6666667f), ol.M(1.0f)));
+            l3.setText(ol.F2(of6.M0(2131750303, null), i5, ol.M(2.6666667f), ol.M(1.0f)));
             l3.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
             l3.setGravity(17);
             l3.setTextColor(-1342177281);
@@ -276,7 +276,7 @@ public final class d00 extends lz0 implements wy4 {
                     d00 d00Var = this.b;
                     switch (b) {
                         case 0:
-                            new dq8(40, (stb) null, d00Var.getContext()).show();
+                            new cq8(40, (rtb) null, d00Var.getContext()).show();
                             return;
                         default:
                             d00Var.V0();
@@ -284,69 +284,69 @@ public final class d00 extends lz0 implements wy4 {
                     }
                 }
             });
-            e5f.b(l3, 0.02f, 1.5f);
-            this.R1.addView(l3, tye.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
-            b15Var.setVisibility(8);
+            d5f.b(l3, 0.02f, 1.5f);
+            this.R1.addView(l3, sye.d(-1, -2.0f, 87, 16.0f, 0.0f, 16.0f, 12.0f));
+            a15Var.setVisibility(8);
             textView.setVisibility(8);
             this.b2.setVisibility(8);
-            na6 na6Var3 = new na6(context, stbVar);
-            na6Var3.setGravity(17);
-            na6Var3.setTextSize(1, 16.0f);
-            int i14 = xtb.J6;
-            vub.X(na6Var3, i14, stbVar);
-            vub.G(na6Var3, i14, stbVar);
-            na6Var3.setOnClickListener(new c0(this, context, stbVar, (byte) 8));
-            e5f.b(na6Var3, 0.02f, 1.5f);
-            this.Q1.addView(na6Var3, tye.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
-            df0 df0Var = new df0(zyb.c(TL_stars.starGiftAttributeModel.class, this.d2.h));
+            ma6 ma6Var3 = new ma6(context, rtbVar);
+            ma6Var3.setGravity(17);
+            ma6Var3.setTextSize(1, 16.0f);
+            int i14 = wtb.J6;
+            uub.X(ma6Var3, i14, rtbVar);
+            uub.G(ma6Var3, i14, rtbVar);
+            ma6Var3.setOnClickListener(new c0(this, context, rtbVar, (byte) 8));
+            d5f.b(ma6Var3, 0.02f, 1.5f);
+            this.Q1.addView(ma6Var3, sye.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+            df0 df0Var = new df0(yyb.c(TL_stars.starGiftAttributeModel.class, this.d2.h));
             long j3 = starGift.upgrade_variants;
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
             for (int i15 = i5; i15 < 3; i15++) {
                 TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) df0Var.b();
                 if (stargiftattributemodel != null) {
                     spannableStringBuilder2.append('*');
-                    spannableStringBuilder2.setSpan(new om(stargiftattributemodel.document, na6Var3.getPaint().getFontMetricsInt()), i15, i15 + 1, 33);
+                    spannableStringBuilder2.setSpan(new om(stargiftattributemodel.document, ma6Var3.getPaint().getFontMetricsInt()), i15, i15 + 1, 33);
                 }
             }
-            String E3 = pf6.E(j3, ',');
+            String E3 = of6.E(j3, ',');
             Object[] objArr5 = new Object[2];
             objArr5[i5] = spannableStringBuilder2;
             objArr5[1] = E3;
-            na6Var3.setText(ol.F2(pf6.V(null, null, 2131750271, objArr5), true, ol.M(2.6666667f), ol.M(1.0f)));
+            ma6Var3.setText(ol.F2(of6.V(null, null, 2131750271, objArr5), true, ol.M(2.6666667f), ol.M(1.0f)));
         }
-        this.Q1.addView(this.c2, tye.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
+        this.Q1.addView(this.c2, sye.k(16.0f, 0.0f, 14.0f, 18.0f, -1, -2));
         X0(i5);
     }
 
-    public static void T0(a aVar, Context context, stb stbVar, TL_stars.StarGift starGift) {
-        aVar.setActionBarMenuOnItemClick(new c00(stbVar, context, starGift));
+    public static void T0(a aVar, Context context, rtb rtbVar, TL_stars.StarGift starGift) {
+        aVar.setActionBarMenuOnItemClick(new c00(rtbVar, context, starGift));
         r7 a = aVar.w().a(0, 2131231250);
-        a.setContentDescription(pf6.M0(2131754834, "AccDescrMoreOptions"));
-        a.e(4, 2131232193, pf6.M0(2131748074, null));
-        a.e(3, 2131231812, pf6.M0(2131751719, null));
-        a.e(2, 2131232371, pf6.M0(2131745173, null));
+        a.setContentDescription(of6.M0(2131754834, "AccDescrMoreOptions"));
+        a.e(4, 2131232193, of6.M0(2131748074, null));
+        a.e(3, 2131231812, of6.M0(2131751719, null));
+        a.e(2, 2131232371, of6.M0(2131745173, null));
     }
 
-    public static void U0(Context context, stb stbVar, int i, long j, long j2, n05 n05Var) {
-        xy4 c = xy4.c(i);
-        ug ugVar = new ug(context, stbVar, i, j, n05Var);
-        ty4 b = c.b(j2);
+    public static void U0(Context context, rtb rtbVar, int i, long j, long j2, m05 m05Var) {
+        wy4 c = wy4.c(i);
+        ug ugVar = new ug(context, rtbVar, i, j, m05Var);
+        sy4 b = c.b(j2);
         if (b != null) {
             ugVar.a(b, null);
             return;
         }
-        ry4 ry4Var = new ry4(c, ugVar, j2, (byte) 0);
+        qy4 qy4Var = new qy4(c, ugVar, j2, (byte) 0);
         TL_stars.TL_inputStarGiftAuction tL_inputStarGiftAuction = new TL_stars.TL_inputStarGiftAuction();
         tL_inputStarGiftAuction.gift_id = j2;
         TL_payments.TL_getStarGiftAuctionState tL_getStarGiftAuctionState = new TL_payments.TL_getStarGiftAuctionState();
         tL_getStarGiftAuctionState.auction = tL_inputStarGiftAuction;
         tL_getStarGiftAuctionState.version = 0;
-        c.getConnectionsManager().sendRequestTyped(tL_getStarGiftAuctionState, new pc((byte) 0), new gg2(c, ry4Var, (byte) 14));
+        c.getConnectionsManager().sendRequestTyped(tL_getStarGiftAuctionState, new pc((byte) 0), new gg2(c, qy4Var, (byte) 14));
     }
 
-    public static void W0(stb stbVar, Context context, TL_stars.StarGift starGift) {
+    public static void W0(rtb rtbVar, Context context, TL_stars.StarGift starGift) {
         if (context != null && starGift != null) {
-            ky0 h = dn9.h(1, null, context, false);
+            ky0 h = cn9.h(1, null, context, false);
             xx0 xx0Var = h.w0;
             LinearLayout linearLayout = new LinearLayout(context);
             linearLayout.setOrientation(1);
@@ -357,67 +357,67 @@ public final class d00 extends lz0 implements wy4 {
             imageView.setImageResource(2131231122);
             ShapeDrawable shapeDrawable = new ShapeDrawable(new OvalShape());
             Paint paint = shapeDrawable.getPaint();
-            int i = xtb.Fi;
-            paint.setColor(xtb.v0(i, stbVar));
-            rub M = vub.M(i);
+            int i = wtb.Fi;
+            paint.setColor(wtb.v0(i, rtbVar));
+            qub M = uub.M(i);
             imageView.setBackground(shapeDrawable);
-            vub.j(imageView, shapeDrawable, M, null, stbVar);
-            linearLayout.addView(imageView, tye.t(80, 80, 17, 0, 21, 0, 16));
+            uub.j(imageView, shapeDrawable, M, null, rtbVar);
+            linearLayout.addView(imageView, sye.t(80, 80, 17, 0, 21, 0, 16));
             TextView textView = new TextView(context);
             textView.setTypeface(ol.o());
             textView.setGravity(17);
-            textView.setText(pf6.M0(2131749756, null));
+            textView.setText(of6.M0(2131749756, null));
             textView.setTextSize(1, 20.0f);
-            int i2 = xtb.G6;
-            vub.X(textView, i2, stbVar);
-            linearLayout.addView(textView, tye.t(-1, -2, 17, 20, 0, 20, 6));
+            int i2 = wtb.G6;
+            uub.X(textView, i2, rtbVar);
+            linearLayout.addView(textView, sye.t(-1, -2, 17, 20, 0, 20, 6));
             TextView textView2 = new TextView(context);
             textView2.setGravity(17);
-            jg4.u(14.0f, 2131749755, 1, textView2, null);
-            vub.X(textView2, i2, stbVar);
-            linearLayout.addView(textView2, tye.t(-1, -2, 17, 20, 0, 20, 16));
-            eq8 eq8Var = new eq8(context, stbVar);
+            ig4.u(14.0f, 2131749755, 1, textView2, null);
+            uub.X(textView2, i2, rtbVar);
+            linearLayout.addView(textView2, sye.t(-1, -2, 17, 20, 0, 20, 16));
+            dq8 dq8Var = new dq8(context, rtbVar);
             int i3 = starGift.gifts_per_round;
-            eq8Var.a.l(pf6.G(i3, "GiftAuctionInfo1Header", Integer.valueOf(i3)), false);
+            dq8Var.a.l(of6.G(i3, "GiftAuctionInfo1Header", Integer.valueOf(i3)), false);
             int i4 = starGift.gifts_per_round;
-            eq8Var.b.setText(pf6.G(i4, "GiftAuctionInfo1Text", Integer.valueOf(i4)));
-            eq8Var.d.setVisibility(8);
-            ImageView imageView2 = eq8Var.c;
+            dq8Var.b.setText(of6.G(i4, "GiftAuctionInfo1Text", Integer.valueOf(i4)));
+            dq8Var.d.setVisibility(8);
+            ImageView imageView2 = dq8Var.c;
             imageView2.setImageResource(2131231910);
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-            vub.s(imageView2, i2, stbVar, mode);
-            linearLayout.addView(eq8Var, tye.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            eq8 eq8Var2 = new eq8(context, stbVar);
-            eq8Var2.a.l(pf6.M0(2131749762, null), false);
-            eq8Var2.b.setText(pf6.G(starGift.gifts_per_round, "GiftAuctionInfo2Text", new Object[0]));
-            eq8Var2.d.setVisibility(8);
-            ImageView imageView3 = eq8Var2.c;
+            uub.s(imageView2, i2, rtbVar, mode);
+            linearLayout.addView(dq8Var, sye.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            dq8 dq8Var2 = new dq8(context, rtbVar);
+            dq8Var2.a.l(of6.M0(2131749762, null), false);
+            dq8Var2.b.setText(of6.G(starGift.gifts_per_round, "GiftAuctionInfo2Text", new Object[0]));
+            dq8Var2.d.setVisibility(8);
+            ImageView imageView3 = dq8Var2.c;
             imageView3.setImageResource(2131231780);
-            vub.s(imageView3, i2, stbVar, mode);
-            linearLayout.addView(eq8Var2, tye.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
-            eq8 eq8Var3 = new eq8(context, stbVar);
-            eq8Var3.a.l(pf6.M0(2131749758, null), false);
-            eq8Var3.b.setText(pf6.M0(2131749757, null));
-            eq8Var3.d.setVisibility(8);
-            ImageView imageView4 = eq8Var3.c;
+            uub.s(imageView3, i2, rtbVar, mode);
+            linearLayout.addView(dq8Var2, sye.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
+            dq8 dq8Var3 = new dq8(context, rtbVar);
+            dq8Var3.a.l(of6.M0(2131749758, null), false);
+            dq8Var3.b.setText(of6.M0(2131749757, null));
+            dq8Var3.d.setVisibility(8);
+            ImageView imageView4 = dq8Var3.c;
             imageView4.setImageResource(2131231773);
-            vub.s(imageView4, i2, stbVar, mode);
-            linearLayout.addView(eq8Var3, tye.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
-            a61 a61Var = new a61(stbVar, context, true);
+            uub.s(imageView4, i2, rtbVar, mode);
+            linearLayout.addView(dq8Var3, sye.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
+            a61 a61Var = new a61(rtbVar, context, true);
             a61Var.setOnClickListener(new vz(xx0Var, (byte) 0));
-            a61Var.i(q0b.f2(pf6.M0(2131743529, null)), false, true);
-            linearLayout.addView(a61Var, tye.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
+            a61Var.i(p0b.f2(of6.M0(2131743529, null)), false, true);
+            linearLayout.addView(a61Var, sye.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
             h.N = linearLayout;
             h.show();
         }
     }
 
     @Override
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 11), this.H0);
-        this.f2 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
+    public final kc9 B0(lc9 lc9Var) {
+        kfc kfcVar = new kfc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 11), this.H0);
+        this.f2 = kfcVar;
+        kfcVar.r = false;
+        return kfcVar;
     }
 
     @Override
@@ -427,9 +427,9 @@ public final class d00 extends lz0 implements wy4 {
 
     public final void V0() {
         TL_stars.TL_starGiftAuctionStateFinished tL_starGiftAuctionStateFinished;
-        ty4 ty4Var = this.d2;
-        if (ty4Var != null && (tL_starGiftAuctionStateFinished = ty4Var.g) != null && ty4Var.d.title != null) {
-            this.Y1.a(this.V1, pf6.a0(null, null, 2131750242, Long.valueOf(tL_starGiftAuctionStateFinished.average_price), this.d2.d.title));
+        sy4 sy4Var = this.d2;
+        if (sy4Var != null && (tL_starGiftAuctionStateFinished = sy4Var.g) != null && sy4Var.d.title != null) {
+            this.Y1.a(this.V1, of6.a0(null, null, 2131750242, Long.valueOf(tL_starGiftAuctionStateFinished.average_price), this.d2.d.title));
         }
     }
 
@@ -439,13 +439,13 @@ public final class d00 extends lz0 implements wy4 {
 
     @Override
     public final void dismiss() {
-        xy4.c(this.a).n(this.P1, this);
+        wy4.c(this.a).n(this.P1, this);
         super.dismiss();
     }
 
     @Override
-    public final void q(ty4 ty4Var) {
-        this.d2 = ty4Var;
+    public final void q(sy4 sy4Var) {
+        this.d2 = sy4Var;
         X0(true);
     }
 }

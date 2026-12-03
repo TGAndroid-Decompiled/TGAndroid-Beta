@@ -1,64 +1,32 @@
 package defpackage;
-public final class f5c extends yd3 {
-    public Runnable F;
-    public int G;
-    public final r5c H;
 
-    public f5c(r5c r5cVar) {
-        this.H = r5cVar;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class f5c extends ed9 {
+    public final byte a;
+    public final q5c b;
+
+    public f5c(q5c q5cVar, byte b) {
+        this.a = b;
+        this.b = q5cVar;
     }
 
     @Override
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                ol.r(runnable);
-                this.F = null;
-            }
-        }
-    }
-
-    @Override
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            ol.r(runnable);
-            this.F = null;
-        }
-        e5c e5cVar = new e5c(this, (byte) 0);
-        this.F = e5cVar;
-        ol.d3(e5cVar);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            ol.r(runnable);
-        }
-        e5c e5cVar = new e5c(this, (byte) 1);
-        this.F = e5cVar;
-        ol.d3(e5cVar);
-    }
-
-    @Override
-    public final void z(pd9 pd9Var) {
-        r5c r5cVar = this.H;
-        o5c o5cVar = r5cVar.d1;
-        if (o5cVar == pd9Var.a) {
-            o5cVar.setTranslationX(0.0f);
-            w4c w4cVar = r5cVar.P;
-            if (w4cVar != null) {
-                w4cVar.G.clear();
-            }
-            o5c o5cVar2 = r5cVar.d1;
-            if (op8.A(o5cVar2)) {
-                o5cVar2.setTopicIcon(o5cVar2.d5);
-            }
-            r5cVar.d1 = null;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        us3 us3Var;
+        byte b = this.a;
+        q5c q5cVar = this.b;
+        switch (b) {
+            case 0:
+                q5cVar.z0();
+                return;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (us3Var = q5cVar.i1) != null) {
+                    us3Var.f(i, i2);
+                    q5cVar.y0();
+                    return;
+                }
+                return;
         }
     }
 }

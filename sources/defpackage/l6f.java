@@ -1,16 +1,16 @@
 package defpackage;
-public final class l6f implements xv7 {
-    public static final l6f a = new Object();
-    public static final ld4 b = new ld4("errorCode", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("durationMs", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("subjectSegmenterOptions", z00.n(utb.p(qtd.class, new lrd(3))));
+public abstract class l6f {
+    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l6f.a(java.lang.String, long, long, long):long");
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        umf umfVar = (umf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, umfVar.a);
-        yv7Var.a(c, umfVar.b);
-        yv7Var.a(d, umfVar.c);
+    public static int b(int i, int i2, String str) {
+        int i3;
+        if ((i2 & 8) != 0) {
+            i3 = Integer.MAX_VALUE;
+        } else {
+            i3 = 2097150;
+        }
+        return (int) a(str, i, 1L, i3);
     }
 }

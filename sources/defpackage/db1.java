@@ -44,19 +44,19 @@ public final class db1 implements Runnable {
                     lb1Var.Z.setDuration(Math.abs(lb1Var.a0 - lb1Var.b0) * 300.0f);
                     lb1Var.Z.setInterpolator(j63.f);
                     lb1Var.Z.start();
-                    nva nvaVar = lb1Var.c0;
-                    if (nvaVar != null) {
-                        nvaVar.d();
+                    mva mvaVar = lb1Var.c0;
+                    if (mvaVar != null) {
+                        mvaVar.d();
                     }
                     boolean z = lb1Var.P;
                     float f3 = lb1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    nva nvaVar2 = new nva(new pn4(f3 * 500.0f));
-                    lb1Var.c0 = nvaVar2;
-                    nvaVar2.b(new fb1(lb1Var, (byte) 0));
-                    lb1Var.c0.m = new ova(500.0f);
+                    mva mvaVar2 = new mva(new on4(f3 * 500.0f));
+                    lb1Var.c0 = mvaVar2;
+                    mvaVar2.b(new fb1(lb1Var, (byte) 0));
+                    lb1Var.c0.m = new nva(500.0f);
                     lb1Var.c0.m.a(1.0f);
                     lb1Var.c0.m.b(500.0f);
                     lb1Var.c0.h();
@@ -96,11 +96,11 @@ public final class db1 implements Runnable {
                 lb1Var.d0();
                 return;
             case 7:
-                lb1Var.W = new gw8();
+                lb1Var.W = new fw8();
                 Context context = a.b;
                 ?? obj = new Object();
                 obj.a = 256;
-                lb1Var.X = new xf0(new vmd(context, (h3f) obj));
+                lb1Var.X = new xf0(new umd(context, (g3f) obj));
                 return;
             default:
                 if (lb1Var.h.getTag() != null) {

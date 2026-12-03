@@ -1,17 +1,32 @@
 package defpackage;
-public final class c4f implements xv7 {
-    public static final c4f a = new Object();
+public final class c4f implements k5f {
+    public k5f[] a;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (k5f k5fVar : this.a) {
+            if (k5fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final z7f zzb(Class cls) {
+        k5f[] k5fVarArr;
+        String str;
+        for (k5f k5fVar : this.a) {
+            if (k5fVar.zza(cls)) {
+                return k5fVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

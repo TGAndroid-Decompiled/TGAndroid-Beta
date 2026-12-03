@@ -1,63 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class iu7 implements Runnable {
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class iu7 implements ToDoubleFunction {
     public final byte a;
-    public final NotificationsCustomSettingsActivity b;
-    public final View c;
-    public final int d;
 
-    public iu7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
+    public iu7(byte b) {
         this.a = b;
-        this.b = notificationsCustomSettingsActivity;
-        this.c = view;
-        this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        View view = this.c;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
-        switch (b) {
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
             case 0:
-                ArrayList arrayList = notificationsCustomSettingsActivity.J;
-                if (view instanceof wqb) {
-                    if (i >= 0 && i < arrayList.size()) {
-                        ((ou7) arrayList.get(i)).h = notificationsCustomSettingsActivity.g0();
-                    }
-                    ((wqb) view).b(notificationsCustomSettingsActivity.g0(), pf6.M0(2131748732, "LedColor"), true);
-                    return;
-                }
-                notificationsCustomSettingsActivity.q0(true);
-                return;
+                return ((TLRPC.TL_topPeer) obj).rating;
             case 1:
-                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
-                if (view instanceof osb) {
-                    if (i >= 0 && i < arrayList2.size()) {
-                        ((ou7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.h0();
-                    }
-                    osb osbVar = (osb) view;
-                    osbVar.c(pf6.M0(2131746812, "PopupNotification"), notificationsCustomSettingsActivity.h0(), true, osbVar.h);
-                    return;
-                }
-                notificationsCustomSettingsActivity.q0(true);
-                return;
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return xwa.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return xwa.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return xwa.U0((TL_stars.starGiftAttributeModel) obj);
             default:
-                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
-                if (view instanceof osb) {
-                    if (i >= 0 && i < arrayList3.size()) {
-                        ((ou7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.i0();
-                    }
-                    osb osbVar2 = (osb) view;
-                    osbVar2.c(pf6.M0(2131747620, "NotificationsImportance"), notificationsCustomSettingsActivity.i0(), true, osbVar2.h);
-                    return;
-                }
-                notificationsCustomSettingsActivity.q0(true);
-                return;
+                return ((cmc) obj).a;
         }
     }
 }

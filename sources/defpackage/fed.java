@@ -1,23 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fed extends c4 {
-    public static final Parcelable.Creator<fed> CREATOR = new kcd((byte) 11);
-    public final int a;
-    public final sed b;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class fed {
+    public final byte a;
 
-    public fed(int i, sed sedVar) {
+    public fed(int i) {
         this.a = i;
-        this.b = sedVar;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.k(parcel, 2, this.b, i);
-        w4f.s(parcel, r);
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(pib pibVar, boolean z);
+
+    public abstract void d(cdd cddVar);
 }

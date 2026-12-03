@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class hj0 extends rp5 {
+public final class hj0 extends qp5 {
     public final byte[] b;
 
     public hj0(String str, byte[] bArr) {

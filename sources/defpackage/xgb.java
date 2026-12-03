@@ -1,28 +1,58 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
-public final class xgb extends ImageSpan {
-    public final Drawable a;
+import android.view.View;
+public final class xgb extends View {
+    public final boolean a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final nhb w;
 
-    public xgb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
+    public xgb(nhb nhbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = nhbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        nhb nhbVar = this.w;
+        float f = nhbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
+            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
+        }
         canvas.save();
-        canvas.translate(0.0f, ol.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.translate(this.r, this.s);
+        nhbVar.j1.draw(canvas);
         canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
     }
 }

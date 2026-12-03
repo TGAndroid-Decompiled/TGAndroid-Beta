@@ -14,7 +14,7 @@ import org.webrtc.DtmfSender;
 import org.webrtc.EglThread;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
-public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, jv4, wx4, Vector.TLDeserializer, w8c, js2, zb6, ac6, md, Continuation {
+public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, iv4, vx4, Vector.TLDeserializer, v8c, js2, yb6, zb6, md, Continuation {
     public final byte a;
 
     public xt3(byte b) {
@@ -47,8 +47,8 @@ public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLife
             case 14:
                 return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
             default:
-                f66 f66Var = ExecutorsRegistrar.a;
-                return mec.a;
+                e66 e66Var = ExecutorsRegistrar.a;
+                return lec.a;
         }
     }
 
@@ -59,10 +59,10 @@ public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLife
 
     @Override
     public final Object apply(Object obj) {
-        hfa hfaVar = (hfa) obj;
-        String P = ifa.b.P(hfaVar);
+        gfa gfaVar = (gfa) obj;
+        String P = hfa.b.P(gfaVar);
         P.getClass();
-        hfaVar.getClass();
+        gfaVar.getClass();
         Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
         byte[] bytes = P.getBytes(ll1.a);
         bytes.getClass();
@@ -70,8 +70,8 @@ public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLife
     }
 
     @Override
-    public final void b(Object obj, dn4 dn4Var) {
-        ((hl8) obj).c(new gl8(dn4Var));
+    public final void b(Object obj, cn4 cn4Var) {
+        ((gl8) obj).c(new fl8(cn4Var));
     }
 
     @Override
@@ -93,13 +93,13 @@ public final class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLife
 
     @Override
     public final void invoke(Object obj) {
-        hl8 hl8Var = (hl8) obj;
+        gl8 gl8Var = (gl8) obj;
         switch (this.a) {
             case 17:
-                hl8Var.F(new f84(2, new RuntimeException("Player release timed out."), 1003));
+                gl8Var.F(new f84(2, new RuntimeException("Player release timed out."), 1003));
                 return;
             default:
-                hl8Var.onRenderedFirstFrame();
+                gl8Var.onRenderedFirstFrame();
                 return;
         }
     }

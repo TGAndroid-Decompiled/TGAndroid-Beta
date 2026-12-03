@@ -27,7 +27,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.zip.Deflater;
 import org.telegram.messenger.a;
-public final class dy implements hq6, cf9 {
+public final class dy implements gq6, bf9 {
     public final byte a;
     public boolean b;
     public Object c;
@@ -40,7 +40,7 @@ public final class dy implements hq6, cf9 {
         try {
             this.d = File.createTempFile("paint", ".bin", a.b.getCacheDir());
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         if (((File) this.d) != null) {
             try {
@@ -56,26 +56,26 @@ public final class dy implements hq6, cf9 {
                 deflater.end();
                 fileOutputStream.close();
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
         }
     }
 
     @Override
     public final void accept(Object obj, Object obj2) {
-        wb6 wb6Var;
+        vb6 vb6Var;
         boolean z;
-        bzd bzdVar = (bzd) obj;
+        azd azdVar = (azd) obj;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         synchronized (this) {
-            wb6Var = ((yb6) this.c).b;
+            vb6Var = ((xb6) this.c).b;
             z = this.b;
-            ((yb6) this.c).b = null;
+            ((xb6) this.c).b = null;
         }
-        if (wb6Var == null) {
+        if (vb6Var == null) {
             taskCompletionSource.setResult(Boolean.FALSE);
         } else {
-            mpf.U3(bzdVar, wb6Var, z, taskCompletionSource);
+            lpf.U3(azdVar, vb6Var, z, taskCompletionSource);
         }
     }
 
@@ -110,23 +110,23 @@ public final class dy implements hq6, cf9 {
     @Override
     public final ey a(qp qpVar) {
         MediaCodec mediaCodec;
-        kq6 gyVar;
+        jq6 gyVar;
         int i;
         ey eyVar;
-        String str = ((mq6) qpVar.a).a;
+        String str = ((lq6) qpVar.a).a;
         ey eyVar2 = null;
         try {
             Trace.beginSection("createCodec:" + str);
             mediaCodec = MediaCodec.createByCodecName(str);
             try {
                 if (this.b && Build.VERSION.SDK_INT >= 36) {
-                    gyVar = new yc9(mediaCodec, (byte) 14);
+                    gyVar = new xc9(mediaCodec, (byte) 14);
                     i = 4;
                 } else {
                     gyVar = new gy(mediaCodec, (HandlerThread) ((cy) this.d).get());
                     i = 0;
                 }
-                eyVar = new ey(mediaCodec, (HandlerThread) ((cy) this.c).get(), gyVar, (gm6) qpVar.f);
+                eyVar = new ey(mediaCodec, (HandlerThread) ((cy) this.c).get(), gyVar, (fm6) qpVar.f);
             } catch (Exception e) {
                 e = e;
             }
@@ -137,7 +137,7 @@ public final class dy implements hq6, cf9 {
         try {
             Trace.endSection();
             Surface surface = (Surface) qpVar.d;
-            if (surface == null && ((mq6) qpVar.a).h && Build.VERSION.SDK_INT >= 35) {
+            if (surface == null && ((lq6) qpVar.a).h && Build.VERSION.SDK_INT >= 35) {
                 i |= 8;
             }
             eyVar.p((MediaFormat) qpVar.b, surface, (MediaCrypto) qpVar.e, i);
@@ -157,32 +157,32 @@ public final class dy implements hq6, cf9 {
     }
 
     public final void d(Canvas canvas, float f, float f2, float f3, float f4, int i, Shader shader, int i2) {
-        nm4 nm4Var = (nm4) this.c;
+        mm4 mm4Var = (mm4) this.c;
         float f5 = ((tm) this.d).c;
         if (f5 > 0.0f && f2 > f) {
-            TextPaint textPaint = nm4Var.a;
-            TextPaint textPaint2 = nm4Var.a;
+            TextPaint textPaint = mm4Var.a;
+            TextPaint textPaint2 = mm4Var.a;
             if (Math.abs(textPaint.getTextSize() - f4) > 0.1f) {
-                nm4Var.w(f4);
+                mm4Var.w(f4);
             }
-            nm4Var.u(i);
-            float c = nm4Var.c();
+            mm4Var.u(i);
+            float c = mm4Var.c();
             if (c > 0.0f) {
                 float min = Math.min(1.0f, (f2 - f) / c);
                 int ceil = (int) Math.ceil(f4);
-                if (pf6.a0) {
+                if (of6.a0) {
                     f = f2 - (c * min);
                 }
                 canvas.save();
                 canvas.translate(f, f3);
                 canvas.scale(min, min);
-                nm4Var.setBounds(0, -ceil, ol.M(4000.0f), ceil);
-                nm4Var.C = (int) (i2 * f5);
+                mm4Var.setBounds(0, -ceil, ol.M(4000.0f), ceil);
+                mm4Var.C = (int) (i2 * f5);
                 Shader shader2 = textPaint2.getShader();
                 if (shader != null) {
                     textPaint2.setShader(shader);
                 }
-                nm4Var.draw(canvas);
+                mm4Var.draw(canvas);
                 if (shader != null) {
                     textPaint2.setShader(shader2);
                 }
@@ -203,20 +203,20 @@ public final class dy implements hq6, cf9 {
     }
 
     public final void f() {
-        fz9 fz9Var = (fz9) this.c;
-        h76 m = fz9Var.m();
-        if (m.b == w66.b) {
-            m.a(new ib9(fz9Var, (byte) 0));
+        ez9 ez9Var = (ez9) this.c;
+        g76 m = ez9Var.m();
+        if (m.b == v66.b) {
+            m.a(new hb9(ez9Var, (byte) 0));
             final ap apVar = (ap) this.d;
             if (!apVar.c) {
-                m.a(new c76() {
+                m.a(new b76() {
                     @Override
-                    public final void b(f76 f76Var, v66 v66Var) {
-                        v66 v66Var2 = v66.ON_START;
+                    public final void b(e76 e76Var, u66 u66Var) {
+                        u66 u66Var2 = u66.ON_START;
                         ap apVar2 = ap.this;
-                        if (v66Var == v66Var2) {
+                        if (u66Var == u66Var2) {
                             apVar2.e = true;
-                        } else if (v66Var == v66.ON_STOP) {
+                        } else if (u66Var == u66.ON_STOP) {
                             apVar2.e = false;
                         }
                     }
@@ -225,10 +225,10 @@ public final class dy implements hq6, cf9 {
                 this.b = true;
                 return;
             }
-            knb.g("SavedStateRegistry was already attached.");
+            jnb.g("SavedStateRegistry was already attached.");
             return;
         }
-        knb.g("Restarter must be created only during owner's initialization stage");
+        jnb.g("Restarter must be created only during owner's initialization stage");
     }
 
     public final void g(Bundle bundle) {
@@ -236,8 +236,8 @@ public final class dy implements hq6, cf9 {
         if (!this.b) {
             f();
         }
-        h76 m = ((fz9) this.c).m();
-        if (m.b.compareTo(w66.d) < 0) {
+        g76 m = ((ez9) this.c).m();
+        if (m.b.compareTo(v66.d) < 0) {
             ap apVar = (ap) this.d;
             if (apVar.c) {
                 if (!apVar.d) {
@@ -250,14 +250,14 @@ public final class dy implements hq6, cf9 {
                     apVar.d = true;
                     return;
                 }
-                knb.g("SavedStateRegistry was already restored.");
+                jnb.g("SavedStateRegistry was already restored.");
                 return;
             }
-            knb.g("You must call performAttach() before calling performRestore(Bundle).");
+            jnb.g("You must call performAttach() before calling performRestore(Bundle).");
             return;
         }
-        w66 w66Var = m.b;
-        throw new IllegalStateException(("performRestore cannot be called when owner is " + w66Var).toString());
+        v66 v66Var = m.b;
+        throw new IllegalStateException(("performRestore cannot be called when owner is " + v66Var).toString());
     }
 
     public final void h(Bundle bundle) {
@@ -267,12 +267,12 @@ public final class dy implements hq6, cf9 {
         if (bundle3 != null) {
             bundle2.putAll(bundle3);
         }
-        yx9 yx9Var = (yx9) apVar.f;
-        wx9 wx9Var = new wx9(yx9Var);
-        yx9Var.c.put(wx9Var, Boolean.FALSE);
-        while (wx9Var.hasNext()) {
-            Map.Entry entry = (Map.Entry) wx9Var.next();
-            bundle2.putBundle((String) entry.getKey(), ((ez9) entry.getValue()).c());
+        xx9 xx9Var = (xx9) apVar.f;
+        vx9 vx9Var = new vx9(xx9Var);
+        xx9Var.c.put(vx9Var, Boolean.FALSE);
+        while (vx9Var.hasNext()) {
+            Map.Entry entry = (Map.Entry) vx9Var.next();
+            bundle2.putBundle((String) entry.getKey(), ((dz9) entry.getValue()).c());
         }
         if (!bundle2.isEmpty()) {
             bundle.putBundle("androidx.lifecycle.BundlableSavedStateRegistry.key", bundle2);
@@ -281,16 +281,16 @@ public final class dy implements hq6, cf9 {
 
     public final void i(CharSequence charSequence, boolean z) {
         boolean z2;
-        nm4 nm4Var = (nm4) this.c;
+        mm4 mm4Var = (mm4) this.c;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         boolean z3 = !isEmpty;
         if (!isEmpty) {
-            if (z && this.b && !pf6.a0) {
+            if (z && this.b && !of6.a0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            nm4Var.t(charSequence, z2, true);
+            mm4Var.t(charSequence, z2, true);
         }
         if (this.b != z3) {
             this.b = z3;
@@ -298,118 +298,118 @@ public final class dy implements hq6, cf9 {
                 ((tm) this.d).f(z3, true);
             }
         }
-        nm4Var.invalidateSelf();
+        mm4Var.invalidateSelf();
     }
 
-    public final synchronized yb6 j() {
-        return (yb6) this.c;
+    public final synchronized xb6 j() {
+        return (xb6) this.c;
     }
 
     public final byte[] k() {
-        zjd zjdVar;
-        xv7 xv7Var;
-        dwd dwdVar;
-        xv7 xv7Var2;
-        ztd ztdVar;
-        xv7 xv7Var3;
+        yjd yjdVar;
+        wv7 wv7Var;
+        cwd cwdVar;
+        wv7 wv7Var2;
+        ytd ytdVar;
+        wv7 wv7Var3;
         switch (this.a) {
             case 13:
-                raf rafVar = raf.h;
-                hea heaVar = (hea) this.c;
-                ((x3f) this.d).h = false;
-                x3f x3fVar = (x3f) this.d;
-                x3fVar.f = Boolean.FALSE;
-                heaVar.a = new j4f(x3fVar);
+                qaf qafVar = qaf.h;
+                gea geaVar = (gea) this.c;
+                ((w3f) this.d).h = false;
+                w3f w3fVar = (w3f) this.d;
+                w3fVar.f = Boolean.FALSE;
+                geaVar.a = new i4f(w3fVar);
                 try {
-                    raf.n();
-                    pte pteVar = new pte(heaVar);
-                    hkd hkdVar = new hkd((byte) 0);
-                    rafVar.a(hkdVar);
-                    HashMap hashMap = new HashMap(hkdVar.b);
-                    HashMap hashMap2 = new HashMap(hkdVar.c);
+                    qaf.n();
+                    ote oteVar = new ote(geaVar);
+                    gkd gkdVar = new gkd((byte) 0);
+                    qafVar.a(gkdVar);
+                    HashMap hashMap = new HashMap(gkdVar.b);
+                    HashMap hashMap2 = new HashMap(gkdVar.c);
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                     try {
-                        zjdVar = new zjd(byteArrayOutputStream, hashMap, hashMap2);
-                        xv7Var = (xv7) hashMap.get(pte.class);
+                        yjdVar = new yjd(byteArrayOutputStream, hashMap, hashMap2);
+                        wv7Var = (wv7) hashMap.get(ote.class);
                     } catch (IOException unused) {
                     }
-                    if (xv7Var != null) {
-                        xv7Var.a(pteVar, zjdVar);
+                    if (wv7Var != null) {
+                        wv7Var.a(oteVar, yjdVar);
                         return byteArrayOutputStream.toByteArray();
                     }
-                    throw new RuntimeException("No encoder for ".concat(String.valueOf(pte.class)));
+                    throw new RuntimeException("No encoder for ".concat(String.valueOf(ote.class)));
                 } catch (UnsupportedEncodingException e) {
                     throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
                 }
             case 14:
-                kj5 kj5Var = kj5.r;
+                jj5 jj5Var = jj5.r;
                 qp qpVar = (qp) this.c;
-                ((x3f) this.d).h = false;
-                x3f x3fVar2 = (x3f) this.d;
-                x3fVar2.f = Boolean.FALSE;
-                qpVar.a = new mcf(x3fVar2);
+                ((w3f) this.d).h = false;
+                w3f w3fVar2 = (w3f) this.d;
+                w3fVar2.f = Boolean.FALSE;
+                qpVar.a = new lcf(w3fVar2);
                 try {
-                    xgf.D0();
-                    x4f x4fVar = new x4f(qpVar);
-                    hkd hkdVar2 = new hkd((byte) 2);
-                    kj5Var.i(hkdVar2);
-                    HashMap hashMap3 = new HashMap(hkdVar2.b);
-                    HashMap hashMap4 = new HashMap(hkdVar2.c);
+                    wgf.D0();
+                    w4f w4fVar = new w4f(qpVar);
+                    gkd gkdVar2 = new gkd((byte) 2);
+                    jj5Var.i(gkdVar2);
+                    HashMap hashMap3 = new HashMap(gkdVar2.b);
+                    HashMap hashMap4 = new HashMap(gkdVar2.c);
                     ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
                     try {
-                        dwdVar = new dwd(byteArrayOutputStream2, hashMap3, hashMap4);
-                        xv7Var2 = (xv7) hashMap3.get(x4f.class);
+                        cwdVar = new cwd(byteArrayOutputStream2, hashMap3, hashMap4);
+                        wv7Var2 = (wv7) hashMap3.get(w4f.class);
                     } catch (IOException unused2) {
                     }
-                    if (xv7Var2 != null) {
-                        xv7Var2.a(x4fVar, dwdVar);
+                    if (wv7Var2 != null) {
+                        wv7Var2.a(w4fVar, cwdVar);
                         return byteArrayOutputStream2.toByteArray();
                     }
-                    throw new RuntimeException("No encoder for ".concat(String.valueOf(x4f.class)));
+                    throw new RuntimeException("No encoder for ".concat(String.valueOf(w4f.class)));
                 } catch (UnsupportedEncodingException e2) {
                     throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e2);
                 }
             default:
-                kqf kqfVar = kqf.E;
-                zf4 zf4Var = (zf4) this.c;
-                ((x3f) this.d).h = false;
-                x3f x3fVar3 = (x3f) this.d;
-                x3fVar3.f = Boolean.FALSE;
-                zf4Var.a = new jof(x3fVar3);
+                jqf jqfVar = jqf.E;
+                yf4 yf4Var = (yf4) this.c;
+                ((w3f) this.d).h = false;
+                w3f w3fVar3 = (w3f) this.d;
+                w3fVar3.f = Boolean.FALSE;
+                yf4Var.a = new iof(w3fVar3);
                 try {
-                    kqf.T();
-                    ahf ahfVar = new ahf(zf4Var);
-                    hkd hkdVar3 = new hkd((byte) 1);
-                    kqfVar.A(hkdVar3);
-                    HashMap hashMap5 = new HashMap(hkdVar3.b);
-                    HashMap hashMap6 = new HashMap(hkdVar3.c);
+                    jqf.T();
+                    zgf zgfVar = new zgf(yf4Var);
+                    gkd gkdVar3 = new gkd((byte) 1);
+                    jqfVar.A(gkdVar3);
+                    HashMap hashMap5 = new HashMap(gkdVar3.b);
+                    HashMap hashMap6 = new HashMap(gkdVar3.c);
                     ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
                     try {
-                        ztdVar = new ztd(byteArrayOutputStream3, hashMap5, hashMap6);
-                        xv7Var3 = (xv7) hashMap5.get(ahf.class);
+                        ytdVar = new ytd(byteArrayOutputStream3, hashMap5, hashMap6);
+                        wv7Var3 = (wv7) hashMap5.get(zgf.class);
                     } catch (IOException unused3) {
                     }
-                    if (xv7Var3 != null) {
-                        xv7Var3.a(ahfVar, ztdVar);
+                    if (wv7Var3 != null) {
+                        wv7Var3.a(zgfVar, ytdVar);
                         return byteArrayOutputStream3.toByteArray();
                     }
-                    throw new RuntimeException("No encoder for ".concat(String.valueOf(ahf.class)));
+                    throw new RuntimeException("No encoder for ".concat(String.valueOf(zgf.class)));
                 } catch (UnsupportedEncodingException e3) {
                     throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e3);
                 }
         }
     }
 
-    public dy(jd4 jd4Var, yb6 yb6Var) {
+    public dy(id4 id4Var, xb6 xb6Var) {
         this.a = (byte) 12;
-        this.d = jd4Var;
+        this.d = id4Var;
         this.b = true;
-        this.c = yb6Var;
+        this.c = xb6Var;
     }
 
-    public dy(qsa qsaVar, Object obj, byte b) {
+    public dy(psa psaVar, Object obj, byte b) {
         this.a = b;
-        this.d = qsaVar;
+        this.d = psaVar;
         this.c = obj;
     }
 
@@ -424,23 +424,23 @@ public final class dy implements hq6, cf9 {
         this.a = (byte) 14;
         this.d = new Object();
         this.c = qpVar;
-        xgf.D0();
+        wgf.D0();
         this.b = i;
     }
 
-    public dy(zf4 zf4Var, int i) {
+    public dy(yf4 yf4Var, int i) {
         this.a = (byte) 16;
         this.d = new Object();
-        this.c = zf4Var;
-        kqf.T();
+        this.c = yf4Var;
+        jqf.T();
         this.b = i;
     }
 
-    public dy(hea heaVar, int i) {
+    public dy(gea geaVar, int i) {
         this.a = (byte) 13;
         this.d = new Object();
-        this.c = heaVar;
-        raf.n();
+        this.c = geaVar;
+        qaf.n();
         this.b = i;
     }
 
@@ -448,23 +448,23 @@ public final class dy implements hq6, cf9 {
         this.a = (byte) 5;
     }
 
-    public dy(fz9 fz9Var) {
+    public dy(ez9 ez9Var) {
         this.a = (byte) 8;
-        this.c = fz9Var;
+        this.c = ez9Var;
         this.d = new ap();
     }
 
     public dy(View view, float f) {
         this.a = (byte) 3;
-        nm4 nm4Var = new nm4(view, (byte) 0);
-        this.c = nm4Var;
-        nm4Var.w(f);
+        mm4 mm4Var = new mm4(view, (byte) 0);
+        this.c = mm4Var;
+        mm4Var.w(f);
         j63 j63Var = j63.h;
-        nm4Var.m(0.3f, 420L, 6.0f, j63Var);
-        nm4Var.B = 0.2f;
-        nm4Var.K = true;
-        nm4Var.N = ol.M(4000.0f);
-        nm4Var.L = true;
+        mm4Var.m(0.3f, 420L, 6.0f, j63Var);
+        mm4Var.B = 0.2f;
+        mm4Var.K = true;
+        mm4Var.N = ol.M(4000.0f);
+        mm4Var.L = true;
         tm tmVar = new tm(view, 0L, 220L, j63Var);
         this.d = tmVar;
         tmVar.e(true, 0.0f);
@@ -480,7 +480,7 @@ public final class dy implements hq6, cf9 {
         this.a = (byte) 2;
         ph0Var.getClass();
         this.c = ph0Var;
-        this.d = new qw6();
+        this.d = new pw6();
     }
 
     public dy(String str) {
@@ -511,9 +511,9 @@ public final class dy implements hq6, cf9 {
         this.d = cn0Var;
     }
 
-    public dy(otc otcVar) {
+    public dy(ntc ntcVar) {
         this.a = (byte) 10;
-        this.d = otcVar;
+        this.d = ntcVar;
         this.c = new int[2];
     }
 }

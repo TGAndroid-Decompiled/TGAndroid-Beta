@@ -88,10 +88,10 @@ public final class g04 extends FrameLayout {
         if (!this.d) {
             return;
         }
-        int v0 = xtb.v0(xtb.h5, o04Var.H0);
+        int v0 = wtb.v0(wtb.h5, o04Var.H0);
         Paint paint = this.a;
         paint.setColor(v0);
-        xtb.m(paint);
+        wtb.m(paint);
         this.b.reset();
         float y0 = o04Var.y0();
         if (y0 <= o04Var.b.getPaddingTop()) {
@@ -143,12 +143,12 @@ public final class g04 extends FrameLayout {
             this.c = Boolean.valueOf(z2);
             o04Var.E0(z2);
         }
-        xtb.s0.setColor(xtb.v0(xtb.zj, o04Var.H0));
-        xtb.s0.setAlpha((int) (zze.a(S1 / ol.M(f), 0.0f, 1.0f) * xtb.s0.getAlpha()));
+        wtb.s0.setColor(wtb.v0(wtb.zj, o04Var.H0));
+        wtb.s0.setAlpha((int) (yze.a(S1 / ol.M(f), 0.0f, 1.0f) * wtb.s0.getAlpha()));
         int M4 = ol.M(36.0f);
         float M5 = S1 + ol.M(10.0f);
         rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, ol.M(4.0f) + M5);
-        canvas2.drawRoundRect(rectF, ol.M(f2), ol.M(f2), xtb.s0);
+        canvas2.drawRoundRect(rectF, ol.M(f2), ol.M(f2), wtb.s0);
         View view = o04Var.o1;
         if (!twVar.canScrollVertically(1) && o04Var.r1.getVisibility() != 0) {
             i = 4;
@@ -194,7 +194,7 @@ public final class g04 extends FrameLayout {
                         f3 = f8;
                         dm dmVar = (dm) o04Var.h1.get(omVar.getDocumentId());
                         if (dmVar != null) {
-                            int v02 = xtb.v0(xtb.G6, o04Var.H0);
+                            int v02 = wtb.v0(wtb.G6, o04Var.H0);
                             if (v02 == o04Var.K1 && (porterDuffColorFilter = o04Var.J1) != null) {
                                 f4 = f9;
                             } else {
@@ -207,7 +207,7 @@ public final class g04 extends FrameLayout {
                             ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
                             if (arrayList4 == null) {
                                 if (!arrayList.isEmpty()) {
-                                    arrayList4 = (ArrayList) jg4.l(1, arrayList);
+                                    arrayList4 = (ArrayList) ig4.l(1, arrayList);
                                 } else {
                                     arrayList4 = new ArrayList();
                                 }
@@ -266,7 +266,7 @@ public final class g04 extends FrameLayout {
                 }
                 if (f04Var == null) {
                     if (!arrayList2.isEmpty()) {
-                        f04Var = (f04) jg4.l(1, arrayList2);
+                        f04Var = (f04) ig4.l(1, arrayList2);
                     } else {
                         f04Var = new f04(this);
                         f04Var.l(7);

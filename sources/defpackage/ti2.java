@@ -13,7 +13,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.ContextThemeWrapper;
 public final class ti2 extends Drawable {
-    public final stb a;
+    public final rtb a;
     public final Paint b = new Paint(1);
     public final Paint c;
     public final Drawable d;
@@ -27,7 +27,7 @@ public final class ti2 extends Drawable {
     public boolean l;
     public final tm m;
 
-    public ti2(ContextThemeWrapper contextThemeWrapper, int i, stb stbVar) {
+    public ti2(ContextThemeWrapper contextThemeWrapper, int i, rtb rtbVar) {
         Paint paint = new Paint(1);
         this.c = paint;
         this.e = new RectF();
@@ -41,7 +41,7 @@ public final class ti2 extends Drawable {
         this.i = path;
         this.m = new tm(new be2(this, (byte) 6), 320L, j63.h, 0);
         vn vnVar = new vn(this, (byte) 2);
-        this.a = stbVar;
+        this.a = rtbVar;
         this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
         this.j = contextThemeWrapper.getResources().getDrawable(2131231943).mutate();
         paint.setColor(-1);
@@ -147,7 +147,7 @@ public final class ti2 extends Drawable {
         }
         if (d > 0.0f) {
             canvas2.save();
-            int v0 = xtb.v0(xtb.Fi, this.a);
+            int v0 = wtb.v0(wtb.Fi, this.a);
             int i4 = this.k;
             Drawable drawable2 = this.j;
             if (i4 != v0) {

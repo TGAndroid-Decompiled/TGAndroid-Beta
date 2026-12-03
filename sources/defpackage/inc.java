@@ -1,23 +1,36 @@
 package defpackage;
 
-import android.view.ContentInfo;
+import android.util.SparseArray;
 import android.view.View;
-import j$.util.Objects;
-public abstract class inc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
-    }
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class inc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public static yx2 b(View view, yx2 yx2Var) {
-        ContentInfo e = yx2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(2131296697);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                qkc.c();
+            }
         }
-        if (performReceiveContent == e) {
-            return yx2Var;
-        }
-        return new yx2(new wx2(performReceiveContent));
+        return null;
     }
 }

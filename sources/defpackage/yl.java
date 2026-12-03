@@ -34,7 +34,7 @@ public final class yl implements Runnable {
                 HashSet hashSet = new HashSet(arrayList);
                 if (tLObject instanceof Vector) {
                     ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    pj7.a0(i).a.c(new vl(zlVar, arrayList2, (byte) 1));
+                    oj7.a0(i).a.c(new vl(zlVar, arrayList2, (byte) 1));
                     zlVar.d(arrayList2);
                     for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                         if (arrayList2.get(i2) instanceof TLRPC.Document) {

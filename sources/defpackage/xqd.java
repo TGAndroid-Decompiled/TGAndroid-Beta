@@ -1,29 +1,36 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class xqd extends znd {
-    public final brd h;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class xqd extends twd implements Serializable {
+    public final Comparator a;
 
-    public xqd(brd brdVar) {
-        super((byte) 1);
-        this.h = brdVar;
+    public xqd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public final Object get(int i) {
-        brd brdVar = this.h;
-        agf.a(i, brdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = brdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
     @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xqd) {
+            return this.a.equals(((xqd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

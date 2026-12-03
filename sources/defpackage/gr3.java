@@ -1,5 +1,5 @@
 package defpackage;
-public final class gr3 extends fz5 {
+public final class gr3 extends ez5 {
     public final fr3 e;
 
     public gr3(fr3 fr3Var) {

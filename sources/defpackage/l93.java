@@ -13,7 +13,7 @@ public final class l93 {
     public byte h;
 
     public final m93 a() {
-        w2f.l(this.a, "The uri must be set.");
+        v2f.l(this.a, "The uri must be set.");
         return new m93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

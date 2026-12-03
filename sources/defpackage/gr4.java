@@ -1,94 +1,151 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class gr4 extends URLSpan {
-    public static final int e = 0;
-    public final String a;
-    public final TLRPC.TL_messageEntityFormattedDate b;
-    public final psb c;
-    public final boolean d;
+import java.util.ArrayList;
+public final class gr4 extends Drawable {
+    public static bmb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final bmb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public gr4(gr4 gr4Var, boolean z) {
-        super(gr4Var.a);
-        this.a = gr4Var.a;
-        this.b = gr4Var.b;
-        this.c = gr4Var.c;
-        this.d = z;
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
     }
 
-    public static CharSequence a(CharSequence charSequence, boolean z) {
-        String str;
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            gr4[] gr4VarArr = (gr4[]) spanned.getSpans(0, spanned.length(), gr4.class);
-            int length = gr4VarArr.length;
-            ?? r4 = 0;
-            int i = 0;
-            while (i < length) {
-                gr4 gr4Var = gr4VarArr[i];
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = gr4Var.b;
-                if (tL_messageEntityFormattedDate.flags != 0 && (gr4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
-                    if (r4 == 0) {
-                        charSequence = new SpannableStringBuilder(spanned);
-                        r4 = charSequence;
-                    }
-                    int spanStart = r4.getSpanStart(gr4Var);
-                    int spanEnd = r4.getSpanEnd(gr4Var);
-                    if (spanStart >= 0 && spanEnd >= spanStart) {
-                        if (z) {
-                            str = pf6.A(gr4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
-                        } else {
-                            str = gr4Var.a;
-                        }
-                        r4.removeSpan(gr4Var);
-                        r4.replace(spanStart, spanEnd, str);
-                        r4.setSpan(new gr4(gr4Var, z), spanStart, str.length() + spanStart, 33);
-                    }
-                }
-                i++;
-                r4 = r4;
+    public gr4(int i) {
+        bmb bmbVar = j;
+        if (bmbVar == null) {
+            bmbVar = cmb.g(2131624291, -1);
+            j = bmbVar;
+        }
+        bmb clone = bmbVar.clone();
+        SparseArray sparseArray = clone.r;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(ol.M(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
+    }
+
+    public static int a(int i, int i2) {
+        int abs = Math.abs(Color.red(i) - Color.red(i2));
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
+    }
+
+    public final void b(int i) {
+        int[] iArr;
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr2 = k;
+        int a = a(iArr2[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr2[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
             }
         }
-        return charSequence;
-    }
-
-    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
-        return a(spannableStringBuilder, false);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        psb psbVar = this.c;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        }
-        if (i == color) {
-            z = true;
+        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
+        if (wtb.I.o()) {
+            iArr = new int[]{lo2.f(0.2f, iArr3[0], -1), lo2.f(0.2f, iArr3[1], -1)};
         } else {
-            z = false;
+            iArr = iArr3;
         }
-        textPaint.setUnderlineText(z);
-    }
-
-    public gr4(String str, psb psbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
-        super(str);
-        this.a = str;
-        this.b = tL_messageEntityFormattedDate;
-        this.c = psbVar;
-        this.d = false;
+        this.h = iArr;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.r.put(0, paint);
+        this.g.setColor(lo2.f(0.1f, iArr[1], -1));
+        this.f.setColor(lo2.f(0.1f, iArr[0], -16777216));
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        bmb bmbVar = this.a;
+        bmbVar.setBounds(bounds);
+        bmbVar.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

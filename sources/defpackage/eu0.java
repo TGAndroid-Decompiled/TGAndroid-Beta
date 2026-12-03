@@ -43,16 +43,16 @@ public final class eu0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((r34) ((o34) obj).c.b).G.d1).cancelRequest(i, true);
                 return;
             case 6:
-                ConnectionsManager.getInstance(((ed5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((dd5) obj).j1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((vg6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((ug6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((h3a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((g3a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ((vwb) obj).d0(i);
+                ((uwb) obj).d0(i);
                 return;
         }
     }

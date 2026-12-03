@@ -25,7 +25,7 @@ public final class to {
             return false;
         }
         to toVar = (to) obj;
-        if (!q1f.a(this.b, toVar.b) || !q1f.a(this.c, toVar.c) || !q1f.a(this.d, toVar.d)) {
+        if (!p1f.a(this.b, toVar.b) || !p1f.a(this.c, toVar.c) || !p1f.a(this.d, toVar.d)) {
             return false;
         }
         return true;

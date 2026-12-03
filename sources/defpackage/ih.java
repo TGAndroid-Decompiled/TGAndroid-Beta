@@ -26,7 +26,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
-public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycleLock.NativePointerCallable, bdc {
+public final class ih implements md, mf9, ac9, Continuation, iw2, NativeLifecycleLock.NativePointerCallable, adc {
     public final byte a;
     public final boolean b;
     public final Object c;
@@ -50,13 +50,13 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         int[] iArr = (int[]) this.d;
         String str = LaunchActivity.C1;
-        TLRPC.UserFull Y1 = zg7.s1(launchActivity.P).Y1(user.id);
+        TLRPC.UserFull Y1 = yg7.s1(launchActivity.P).Y1(user.id);
         if (Y1 != null && Y1.video_calls_available) {
             z = true;
         } else {
             z = false;
         }
-        brc.m(user, this.b, z, launchActivity, Y1, k5.a(iArr[0]));
+        arc.m(user, this.b, z, launchActivity, Y1, k5.a(iArr[0]));
     }
 
     @Override
@@ -73,11 +73,11 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
 
     @Override
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        q0b q0bVar = (q0b) this.c;
+        p0b p0bVar = (p0b) this.c;
         TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
         gettmppassword.password = tL_inputCheckPasswordSRP;
         gettmppassword.period = 600;
-        ConnectionsManager.getInstance(q0bVar.a).sendRequest(gettmppassword, new kya(q0bVar, (TwoStepVerificationActivity) this.d, this.b, (byte) 0));
+        ConnectionsManager.getInstance(p0bVar.a).sendRequest(gettmppassword, new jya(p0bVar, (TwoStepVerificationActivity) this.d, this.b, (byte) 0));
     }
 
     @Override
@@ -87,7 +87,7 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
         int i3;
         boolean z;
         final ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.c;
-        stb stbVar = (stb) this.d;
+        rtb rtbVar = (rtb) this.d;
         ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
         HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
         w22 w22Var = chatAttachAlertPhotoLayout.d;
@@ -100,7 +100,7 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                 } else {
                     eVar = eVar2;
                 }
-                if (eVar == null || (view instanceof dw4)) {
+                if (eVar == null || (view instanceof cw4)) {
                     return;
                 }
                 h72 h72Var = chatAttachAlertPhotoLayout.S;
@@ -148,26 +148,26 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                         List<Object> allPhotosArray = chatAttachAlertPhotoLayout.getAllPhotosArray();
                         if (i2 >= 0 && i2 < allPhotosArray.size()) {
                             boolean z5 = true;
-                            if (allPhotosArray.get(i2) instanceof ls6) {
-                                final ls6 ls6Var = (ls6) allPhotosArray.get(i2);
-                                if (!ls6Var.h()) {
-                                    chatAttachAlertPhotoLayout.y1 = ls6Var;
+                            if (allPhotosArray.get(i2) instanceof ks6) {
+                                final ks6 ks6Var = (ks6) allPhotosArray.get(i2);
+                                if (!ks6Var.h()) {
+                                    chatAttachAlertPhotoLayout.y1 = ks6Var;
                                     final int i4 = i2;
-                                    ls6Var.j(new Runnable() {
+                                    ks6Var.j(new Runnable() {
                                         @Override
                                         public final void run() {
                                             boolean z6 = ChatAttachAlertPhotoLayout.J1;
                                             ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = ChatAttachAlertPhotoLayout.this;
                                             w22 w22Var2 = chatAttachAlertPhotoLayout2.d;
-                                            ls6 ls6Var2 = chatAttachAlertPhotoLayout2.y1;
-                                            ls6 ls6Var3 = ls6Var;
-                                            if (ls6Var2 == ls6Var3) {
+                                            ks6 ks6Var2 = chatAttachAlertPhotoLayout2.y1;
+                                            ks6 ks6Var3 = ks6Var;
+                                            if (ks6Var2 == ks6Var3) {
                                                 chatAttachAlertPhotoLayout2.y1 = null;
                                                 if (!w22Var2.W0 && w22Var2.isShowing() && w22Var2.H1 == chatAttachAlertPhotoLayout2 && !PhotoViewer.r0().V0()) {
                                                     List<Object> allPhotosArray2 = chatAttachAlertPhotoLayout2.getAllPhotosArray();
                                                     int size = allPhotosArray2.size();
                                                     int i5 = i4;
-                                                    if (i5 < size && allPhotosArray2.get(i5) == ls6Var3) {
+                                                    if (i5 < size && allPhotosArray2.get(i5) == ks6Var3) {
                                                         chatAttachAlertPhotoLayout2.x1.h(f, f2, i, view);
                                                     }
                                                 }
@@ -178,11 +178,11 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                                 }
                             }
                             q22 q22Var = w22Var.d3;
-                            if (q22Var != null && q22Var.z0() && (allPhotosArray.get(i2) instanceof ls6)) {
-                                ls6 ls6Var2 = (ls6) allPhotosArray.get(i2);
+                            if (q22Var != null && q22Var.z0() && (allPhotosArray.get(i2) instanceof ks6)) {
+                                ks6 ks6Var2 = (ks6) allPhotosArray.get(i2);
                                 hashMap.clear();
-                                if (ls6Var2 != null) {
-                                    chatAttachAlertPhotoLayout.e0(ls6Var2, -1);
+                                if (ks6Var2 != null) {
+                                    chatAttachAlertPhotoLayout.e0(ks6Var2, -1);
                                 }
                                 w22Var.B();
                                 w22Var.d3.t0(7, true, true, 0, 0, 0L, w22Var.w0(), false, 0L);
@@ -192,7 +192,7 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                                 hashMap.clear();
                                 return;
                             }
-                            PhotoViewer.r0().T1(null, eVar, stbVar);
+                            PhotoViewer.r0().T1(null, eVar, rtbVar);
                             PhotoViewer.r0().U1(w22Var);
                             PhotoViewer r0 = PhotoViewer.r0();
                             int i5 = w22Var.W2;
@@ -220,26 +220,26 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                             }
                             if (hashMap.size() > 0 && arrayList.size() > 0) {
                                 Object obj = hashMap.get(arrayList.get(0));
-                                if (obj instanceof ls6) {
-                                    ((ls6) obj).a = w22Var.j0().getText();
+                                if (obj instanceof ks6) {
+                                    ((ks6) obj).a = w22Var.j0().getText();
                                 }
-                                if (obj instanceof ps6) {
-                                    ((ps6) obj).I = w22Var.j0().getText();
+                                if (obj instanceof os6) {
+                                    ((os6) obj).I = w22Var.j0().getText();
                                 }
                             }
                             if (w22Var.R0 != null) {
-                                if (allPhotosArray.get(i2) instanceof ls6) {
-                                    z = ((ls6) allPhotosArray.get(i2)).b;
+                                if (allPhotosArray.get(i2) instanceof ks6) {
+                                    z = ((ks6) allPhotosArray.get(i2)).b;
                                 } else {
                                     z = false;
                                 }
                                 w22Var.R0.e = z;
                             }
-                            if (!(allPhotosArray.get(i2) instanceof ls6) || !((ls6) allPhotosArray.get(i2)).M) {
+                            if (!(allPhotosArray.get(i2) instanceof ks6) || !((ks6) allPhotosArray.get(i2)).M) {
                                 z5 = false;
                             }
                             Object obj2 = allPhotosArray.get(i2);
-                            if (!(obj2 instanceof ls6) || !chatAttachAlertPhotoLayout.m0((ls6) obj2)) {
+                            if (!(obj2 instanceof ks6) || !chatAttachAlertPhotoLayout.m0((ks6) obj2)) {
                                 if (z5) {
                                     chatAttachAlertPhotoLayout.I0(i2, false);
                                 }
@@ -274,18 +274,18 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                 } else {
                     z = false;
                 }
-                brc.m(user, z2, z, eVar.getParentActivity(), Y1, eVar.getAccountInstance());
+                arc.m(user, z2, z, eVar.getParentActivity(), Y1, eVar.getAccountInstance());
                 return;
             case 1:
                 s51 s51Var = (s51) this.c;
                 boolean z3 = this.b;
-                cec cecVar = (cec) this.d;
+                bec becVar = (bec) this.d;
                 if (!z3) {
                     arrayList = s51Var.k;
                 } else {
                     arrayList = s51Var.j;
                 }
-                arrayList.remove(Long.valueOf(cecVar.y));
+                arrayList.remove(Long.valueOf(becVar.y));
                 s51Var.e.run();
                 return;
             case 2:
@@ -313,10 +313,10 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
             case 7:
             case 9:
             default:
-                b68 b68Var = (b68) this.c;
+                a68 a68Var = (a68) this.c;
                 boolean z6 = this.b;
-                b68Var.B1();
-                b68Var.c1((TLRPC.TL_secureRequiredType) this.d, null, null, true, new r48(b68Var, (byte) 4), new u48(b68Var, (byte) 6), z6);
+                a68Var.B1();
+                a68Var.c1((TLRPC.TL_secureRequiredType) this.d, null, null, true, new q48(a68Var, (byte) 4), new t48(a68Var, (byte) 6), z6);
                 return;
             case 4:
                 ((nf1) this.c).a.o0((TLRPC.TL_username) this.d, this.b, true);
@@ -328,25 +328,25 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                 ib2Var.i3.b0();
                 return;
             case 8:
-                hi4 hi4Var = (hi4) this.c;
-                xh4 xh4Var = (xh4) this.d;
+                gi4 gi4Var = (gi4) this.c;
+                wh4 wh4Var = (wh4) this.d;
                 boolean z8 = this.b;
-                short s = xh4Var.j;
+                short s = wh4Var.j;
                 if (s > 0) {
-                    hi4Var.E &= ~s;
+                    gi4Var.E &= ~s;
                 } else {
                     if (z8) {
-                        arrayList2 = hi4Var.G;
+                        arrayList2 = gi4Var.G;
                     } else {
-                        arrayList2 = hi4Var.H;
+                        arrayList2 = gi4Var.H;
                     }
-                    arrayList2.remove(Long.valueOf(xh4Var.h));
+                    arrayList2.remove(Long.valueOf(wh4Var.h));
                 }
-                hi4Var.m0();
-                hi4Var.C0();
-                hi4Var.l0(true);
+                gi4Var.m0();
+                gi4Var.C0();
+                gi4Var.l0(true);
                 if (z8) {
-                    hi4Var.t0(1, false);
+                    gi4Var.t0(1, false);
                     return;
                 }
                 return;
@@ -377,9 +377,9 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
                     return;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = pf6.M0(2131745785, null);
-                    alertDialog$Builder.a.U = pf6.M0(2131747917, "NoMailInstalled");
-                    alertDialog$Builder.j(pf6.M0(2131747545, "OK"), null);
+                    alertDialog$Builder.a.S = of6.M0(2131745785, null);
+                    alertDialog$Builder.a.U = of6.M0(2131747917, "NoMailInstalled");
+                    alertDialog$Builder.j(of6.M0(2131747545, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);
                     return;
                 }
@@ -390,8 +390,8 @@ public final class ih implements md, nf9, bc9, Continuation, iw2, NativeLifecycl
     public final Object then(Task task) {
         Context context = (Context) this.c;
         Intent intent = (Intent) this.d;
-        if (o2f.a() && ((Integer) task.getResult()).intValue() == 402) {
-            return n17.r(context, intent, this.b).continueWith(new pc((byte) 1), new xt3((byte) 21));
+        if (n2f.a() && ((Integer) task.getResult()).intValue() == 402) {
+            return m17.r(context, intent, this.b).continueWith(new pc((byte) 1), new xt3((byte) 21));
         }
         return task;
     }

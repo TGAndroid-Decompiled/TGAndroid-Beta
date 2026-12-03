@@ -1,61 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Callable;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayDeque;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class n6c implements Callable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.util.concurrent.TimeUnit;
+public final class n6c {
+    public final Context a;
+    public final yj7 b;
+    public final xs9 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final l6c g;
+    public final bt d = new kra(0);
+    public boolean f = false;
 
-    public n6c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+    public n6c(yj7 yj7Var, l6c l6cVar, xs9 xs9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = yj7Var;
+        this.g = l6cVar;
+        this.c = xs9Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override
-    public final Object call() {
-        m6c m6cVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
-            case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                zj7 zj7Var = (zj7) this.d;
-                cl4 cl4Var = (cl4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                ll4 ll4Var = (ll4) this.g;
-                synchronized (m6c.class) {
-                    WeakReference weakReference = m6c.d;
-                    if (weakReference != null) {
-                        m6cVar = (m6c) weakReference.get();
-                    } else {
-                        m6cVar = null;
-                    }
-                    if (m6cVar == null) {
-                        m6c m6cVar2 = new m6c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        m6cVar2.b();
-                        m6c.d = new WeakReference(m6cVar2);
-                        m6cVar = m6cVar2;
-                    }
-                }
-                return new o6c(zj7Var, m6cVar, new ys9(cl4Var, firebaseMessaging, ll4Var), context, scheduledThreadPoolExecutor);
-            default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (jic) this.g);
-                return lambda$emulateSendNFT$23;
+    public static boolean a() {
+        if (!Log.isLoggable("FirebaseMessaging", 3)) {
+            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
+                return false;
+            }
+            return true;
         }
+        return true;
+    }
+
+    public final void b(x3c x3cVar) {
+        synchronized (this.d) {
+            String str = x3cVar.c;
+            if (!this.d.containsKey(str)) {
+                return;
+            }
+            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(null);
+            }
+            if (arrayDeque.isEmpty()) {
+                this.d.remove(str);
+            }
+        }
+    }
+
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
+
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n6c.d():boolean");
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new p6c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

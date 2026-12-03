@@ -4,11 +4,11 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class c82 implements s34 {
-    public final qic a;
+    public final pic a;
     public final d51 b;
 
-    public c82(qic qicVar, d51 d51Var) {
-        this.a = qicVar;
+    public c82(pic picVar, d51 d51Var) {
+        this.a = picVar;
         this.b = d51Var;
     }
 
@@ -59,13 +59,13 @@ public final class c82 implements s34 {
 
     @Override
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new pm8(null, document));
+        this.a.a(new om8(null, document));
         this.b.W(true);
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
-        this.a.a(new pm8(obj, document));
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, int i) {
+        this.a.a(new om8(obj, document));
         this.b.W(true);
     }
 
@@ -75,7 +75,7 @@ public final class c82 implements s34 {
     }
 
     @Override
-    public final void g(bcc bccVar) {
+    public final void g(acc accVar) {
     }
 
     @Override

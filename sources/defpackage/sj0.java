@@ -1,5 +1,5 @@
 package defpackage;
-public final class sj0 implements aw7 {
+public final class sj0 implements zv7 {
     public final byte a;
     public final zj0 b;
 

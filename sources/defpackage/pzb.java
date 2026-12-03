@@ -1,15 +1,20 @@
 package defpackage;
-public class pzb extends fy5 {
-    public String e;
+public final class pzb extends ey5 {
+    public final StringBuilder e;
+
+    public pzb() {
+        super(4, (byte) 2);
+        this.e = new StringBuilder();
+    }
 
     @Override
-    public final fy5 s() {
-        this.e = null;
+    public final ey5 s() {
+        ey5.t(this.e);
         return this;
     }
 
     @Override
-    public String toString() {
-        return this.e;
+    public final String toString() {
+        return "<!--" + this.e.toString() + "-->";
     }
 }

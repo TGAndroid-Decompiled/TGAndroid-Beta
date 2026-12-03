@@ -1,17 +1,20 @@
 package defpackage;
-public final class ime implements xv7 {
-    public static final ime a = new Object();
+public interface ime {
+    void a(Object obj, byte[] bArr, int i, int i2, np6 np6Var);
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
-    }
+    boolean b(kde kdeVar, kde kdeVar2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    int c(kde kdeVar);
+
+    boolean d(Object obj);
+
+    int e(kde kdeVar);
+
+    void f(Object obj, gxd gxdVar);
+
+    kde zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

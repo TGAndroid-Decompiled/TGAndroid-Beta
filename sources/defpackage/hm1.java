@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
-public final class hm1 implements qic {
+public final class hm1 implements pic {
     public final byte a;
     public final bw1 b;
 
@@ -91,9 +91,9 @@ public final class hm1 implements qic {
                 }
             case 5:
                 Long l = (Long) obj;
-                j7c j7cVar = bw1Var.g2;
-                if (j7cVar != null) {
-                    j7cVar.k(l.longValue(), true);
+                i7c i7cVar = bw1Var.g2;
+                if (i7cVar != null) {
+                    i7cVar.k(l.longValue(), true);
                     return;
                 }
                 return;
@@ -102,15 +102,15 @@ public final class hm1 implements qic {
                 os2Var.c.add(((r7) obj).getIconView());
                 return;
             case 7:
-                eb7 eb7Var = (eb7) obj;
+                db7 db7Var = (db7) obj;
                 bw1 bw1Var2 = this.b;
-                bw1Var2.y5 = eb7Var;
-                bw1Var2.H5.k.suggested_post = eb7Var.c();
+                bw1Var2.y5 = db7Var;
+                bw1Var2.H5.k.suggested_post = db7Var.c();
                 bw1Var2.ac(true, null, bw1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 return;
             case 8:
             case 9:
-                bw1Var.fc((eb7) obj);
+                bw1Var.fc((db7) obj);
                 return;
             default:
                 int intValue = ((Integer) obj).intValue();

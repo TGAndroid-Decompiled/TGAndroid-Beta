@@ -30,11 +30,11 @@ public final class xm0 implements Runnable {
                 }
                 return;
             case 1:
-                dda.B(i).q0(bda.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                cda.B(i).q0(ada.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
                 try {
-                    SQLitePreparedStatement executeFast = pj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = oj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
                     executeFast.requery();
                     executeFast.bindLong(1, j);
                     executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
@@ -42,7 +42,7 @@ public final class xm0 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:
@@ -53,15 +53,15 @@ public final class xm0 implements Runnable {
                         return;
                     }
                     long j2 = -j;
-                    if (ne2.V(zg7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new oo8(j2));
+                    if (ne2.V(yg7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new no8(j2));
                         return;
                     }
                     Bundle bundle = new Bundle();
                     bundle.putLong("chat_id", j2);
                     bundle.putInt("type", 3);
                     rh2 rh2Var = new rh2(bundle);
-                    rh2Var.B0(zg7.s1(i).N0(j2));
+                    rh2Var.B0(yg7.s1(i).N0(j2));
                     S2.presentFragment(rh2Var);
                     return;
                 }

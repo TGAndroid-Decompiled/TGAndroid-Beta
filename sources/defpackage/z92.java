@@ -25,7 +25,7 @@ public final class z92 implements Runnable {
             case 3:
                 if (ha2Var.Q && !ha2Var.P) {
                     ha2Var.P = true;
-                    es7.e().k(99, 512);
+                    ds7.e().k(99, 512);
                     ha2Var.c.setVisibility(0);
                     ha2Var.c.setLayerType(2, null);
                     ha2Var.j0(ha2Var.R.e);
@@ -37,7 +37,7 @@ public final class z92 implements Runnable {
                 k11.u(ha2Var.getParentActivity(), "https://t.me/stickers");
                 return;
             case 5:
-                k11.u(ha2Var.getParentActivity(), pf6.M0(2131752373, null));
+                k11.u(ha2Var.getParentActivity(), of6.M0(2131752373, null));
                 return;
             default:
                 ha2Var.e0(false);

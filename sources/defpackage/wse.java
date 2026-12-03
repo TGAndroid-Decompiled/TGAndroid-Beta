@@ -1,4 +1,5 @@
 package defpackage;
-public interface wse {
-    byte[] a(int i, int i2, byte[] bArr);
+
+import android.os.IInterface;
+public interface wse extends IInterface {
 }

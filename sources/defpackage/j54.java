@@ -10,23 +10,23 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class j54 extends LinearLayout implements ptb {
-    public final stb a;
+public final class j54 extends LinearLayout implements otb {
+    public final rtb a;
     public final FrameLayout[] b;
     public final af0[] c;
     public final FrameLayout[] d;
     public final FrameLayout[] e;
     public final float[] f;
     public final int[] h;
-    public qic n;
-    public cec r;
+    public pic n;
+    public bec r;
     public int s;
     public ValueAnimator w;
     public int x;
     public static final int[] y = {2131624295, 2131624293, 2131624294};
     public static final int[] E = {2131743626, 2131743627, 2131743623};
 
-    public j54(Context context, stb stbVar) {
+    public j54(Context context, rtb rtbVar) {
         super(context);
         int i = 3;
         this.b = new FrameLayout[3];
@@ -37,7 +37,7 @@ public final class j54 extends LinearLayout implements ptb {
         this.h = new int[3];
         int i2 = -1;
         this.s = -1;
-        this.a = stbVar;
+        this.a = rtbVar;
         ?? r5 = 0;
         setOrientation(0);
         setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
@@ -46,35 +46,35 @@ public final class j54 extends LinearLayout implements ptb {
         while (i3 < i) {
             FrameLayout frameLayout = new FrameLayout(context);
             frameLayout.setClipChildren(r5);
-            e5f.b(frameLayout, 0.05f, 1.25f);
+            d5f.b(frameLayout, 0.05f, 1.25f);
             frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, tye.p(r5, i2, 1.0f, 119));
+            addView(frameLayout, sye.p(r5, i2, 1.0f, 119));
             this.b[i3] = frameLayout;
             af0 af0Var = new af0(context);
-            af0Var.setImageDrawable(new l79(y[i3], ol.M(160.0f), ol.M(160.0f)));
-            frameLayout.addView(af0Var, tye.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            af0Var.setImageDrawable(new k79(y[i3], ol.M(160.0f), ol.M(160.0f)));
+            frameLayout.addView(af0Var, sye.d(160, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
             this.c[i3] = af0Var;
             FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = u6f.b(context, 14.0f, xtb.z6, true, null);
+            TextView b = t6f.b(context, 14.0f, wtb.z6, true, null);
             int[] iArr = E;
-            b.setText(pf6.M0(iArr[i3], null));
+            b.setText(of6.M0(iArr[i3], null));
             b.setSingleLine();
             b.setPadding(ol.M(10.0f), r5, ol.M(10.0f), r5);
-            frameLayout2.addView(b, tye.e(-2, -2, 17));
+            frameLayout2.addView(b, sye.e(-2, -2, 17));
             FrameLayout frameLayout3 = new FrameLayout(context);
             frameLayout3.setPadding(ol.M(10.0f), r5, ol.M(10.0f), r5);
             int M = ol.M(13.0f);
-            int i4 = xtb.Fi;
-            ShapeDrawable b0 = xtb.b0(M, xtb.v0(i4, stbVar));
-            rub M2 = vub.M(i4);
+            int i4 = wtb.Fi;
+            ShapeDrawable b0 = wtb.b0(M, wtb.v0(i4, rtbVar));
+            qub M2 = uub.M(i4);
             frameLayout3.setBackground(b0);
-            vub.j(frameLayout3, b0, M2, null, stbVar);
-            frameLayout2.addView(frameLayout3, tye.e(-2, 26, 17));
-            TextView b2 = u6f.b(context, 14.0f, xtb.g6, true, null);
-            b2.setText(pf6.M0(iArr[i3], null));
+            uub.j(frameLayout3, b0, M2, null, rtbVar);
+            frameLayout2.addView(frameLayout3, sye.e(-2, 26, 17));
+            TextView b2 = t6f.b(context, 14.0f, wtb.g6, true, null);
+            b2.setText(of6.M0(iArr[i3], null));
             b2.setSingleLine();
-            frameLayout3.addView(b2, tye.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, tye.e(-2, 26, 49));
+            frameLayout3.addView(b2, sye.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, sye.e(-2, 26, 49));
             this.d[i3] = frameLayout2;
             this.e[i3] = frameLayout3;
             i3++;
@@ -88,9 +88,9 @@ public final class j54 extends LinearLayout implements ptb {
 
     public final void a() {
         for (int i = 0; i < 3; i++) {
-            int i2 = xtb.C6;
-            stb stbVar = this.a;
-            int f = lo2.f(this.f[i], xtb.v0(i2, stbVar), xtb.v0(xtb.Fi, stbVar));
+            int i2 = wtb.C6;
+            rtb rtbVar = this.a;
+            int f = lo2.f(this.f[i], wtb.v0(i2, rtbVar), wtb.v0(wtb.Fi, rtbVar));
             int[] iArr = this.h;
             if (f != iArr[i]) {
                 iArr[i] = f;
@@ -103,7 +103,7 @@ public final class j54 extends LinearLayout implements ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.C6));
+        hashSet.add(Integer.valueOf(wtb.C6));
     }
 
     public final void b(int i, boolean z) {
@@ -126,7 +126,7 @@ public final class j54 extends LinearLayout implements ptb {
                 }
                 FrameLayout[] frameLayoutArr = this.e;
                 if (z) {
-                    op8.t(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), j63.h, 320L);
+                    np8.t(frameLayoutArr[i2].animate().scaleX(f2).scaleY(f2).alpha(f2), j63.h, 320L);
                 } else {
                     frameLayoutArr[i2].animate().cancel();
                     frameLayoutArr[i2].setScaleX(f2);
@@ -155,12 +155,12 @@ public final class j54 extends LinearLayout implements ptb {
                 }
                 a();
             }
-            l79 y2 = this.c[i].getImageReceiver().y();
+            k79 y2 = this.c[i].getImageReceiver().y();
             if (y2 != null) {
-                if (y2.o() > 0.8f) {
-                    y2.O(false, 0.0f);
+                if (y2.p() > 0.8f) {
+                    y2.P(false, 0.0f);
                 }
-                y2.C(true);
+                y2.D(true);
             }
         }
     }
@@ -190,7 +190,7 @@ public final class j54 extends LinearLayout implements ptb {
             }
             a();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

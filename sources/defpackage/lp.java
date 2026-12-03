@@ -35,6 +35,6 @@ public final class lp extends ContentFrameLayout {
 
     @Override
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(wxd.a(getContext(), i));
+        setBackgroundDrawable(vxd.a(getContext(), i));
     }
 }

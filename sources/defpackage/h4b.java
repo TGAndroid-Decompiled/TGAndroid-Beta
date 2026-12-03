@@ -1,18 +1,30 @@
 package defpackage;
-public final class h4b implements as7 {
-    public final boolean[] a;
-    public final ky0[] b;
 
-    public h4b(boolean[] zArr, ky0[] ky0VarArr) {
-        this.a = zArr;
-        this.b = ky0VarArr;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class h4b extends ClickableSpan {
+    public final ky0[] a;
+    public final long b;
+
+    public h4b(ky0[] ky0VarArr, long j) {
+        this.a = ky0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ky0 ky0Var;
-        if (i == es7.B3 && this.a[0] && (ky0Var = this.b[0]) != null) {
-            ky0Var.dismiss();
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(bw1.ga(this.b));
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

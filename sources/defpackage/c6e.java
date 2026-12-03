@@ -1,17 +1,24 @@
 package defpackage;
-public final class c6e implements xv7 {
-    public static final c6e a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class c6e extends c4 {
+    public static final Parcelable.Creator<c6e> CREATOR = new z0e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public c6e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.o(parcel, 3, this.b, i);
+        v4f.s(parcel, r);
     }
 }

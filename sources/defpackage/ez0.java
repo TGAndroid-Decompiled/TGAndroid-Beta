@@ -62,7 +62,7 @@ public final class ez0 extends View {
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public nqb h0;
+    public mqb h0;
     public boolean i0;
     public eg0 j0;
     public no3 k0;
@@ -91,9 +91,9 @@ public final class ez0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         az0 az0Var = new az0(this, this);
         this.w = az0Var;
-        knc.l(this, az0Var);
+        jnc.l(this, az0Var);
         setImportantForAccessibility(2);
-        cnc.i(this, new ah0(this, (byte) 16));
+        bnc.i(this, new ah0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -312,7 +312,7 @@ public final class ez0 extends View {
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float B = ny6.B(1.0f, this.e, ol.M(50.0f), rectF3.top);
+                float B = my6.B(1.0f, this.e, ol.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, B, rectF3.right, ol.M(50.0f) + B);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -507,16 +507,16 @@ public final class ez0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new nqb(pf6.M0(2131753084, null), 14.0f, ol.o());
+            this.h0 = new mqb(of6.M0(2131753084, null), 14.0f, ol.o());
         }
-        if (this.j0 == null || this.i0 != xtb.I.o()) {
-            boolean o = xtb.I.o();
+        if (this.j0 == null || this.i0 != wtb.I.o()) {
+            boolean o = wtb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = xtb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                i0 = wtb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = i0;
             } else {
-                i0 = xtb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                i0 = wtb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = i0;
             }
             i0.setCallback(this);
@@ -612,7 +612,7 @@ public final class ez0 extends View {
             this.O = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (xtb.I.o()) {
+            if (wtb.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;

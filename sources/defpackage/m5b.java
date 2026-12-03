@@ -1,22 +1,21 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
-public final class m5b extends ProfileActivity {
-    public final boolean b7;
-    public final w5b c7;
+public final class m5b extends bw1 {
+    public final boolean Nd;
+    public final v5b Od;
 
-    public m5b(w5b w5bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = w5bVar;
-        this.b7 = z;
+    public m5b(v5b v5bVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Od = v5bVar;
+        this.Nd = z;
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        if (!this.b7) {
-            this.c7.show();
+        if (!this.Nd) {
+            this.Od.show();
         }
     }
 }

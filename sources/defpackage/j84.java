@@ -1,5 +1,5 @@
 package defpackage;
-public final class j84 implements zb6, kv2 {
+public final class j84 implements yb6, kv2 {
     public final byte a;
     public final float b;
 
@@ -12,19 +12,19 @@ public final class j84 implements zb6, kv2 {
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        ul8 ul8Var = (ul8) obj;
+        tl8 tl8Var = (tl8) obj;
         switch (b) {
             case 1:
-                ul8Var.e(f);
+                tl8Var.e(f);
                 return;
             default:
-                ul8Var.R(f);
+                tl8Var.R(f);
                 return;
         }
     }
 
     @Override
     public final void invoke(Object obj) {
-        ((hl8) obj).q(this.b);
+        ((gl8) obj).q(this.b);
     }
 }

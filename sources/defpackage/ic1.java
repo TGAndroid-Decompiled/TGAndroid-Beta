@@ -2,8 +2,8 @@ package defpackage;
 public final class ic1 extends zl0 {
     public final byte s;
 
-    public ic1(int i, stb stbVar) {
-        super(i, stbVar);
+    public ic1(int i, rtb rtbVar) {
+        super(i, rtbVar);
         this.s = (byte) 2;
     }
 
@@ -57,8 +57,8 @@ public final class ic1 extends zl0 {
         }
     }
 
-    public ic1(stb stbVar, int i, float f, byte b) {
-        super(stbVar, i, f);
+    public ic1(rtb rtbVar, int i, float f, byte b) {
+        super(rtbVar, i, f);
         this.s = b;
     }
 }

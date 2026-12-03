@@ -1,100 +1,35 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
 public abstract class j0f {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        int i;
-        if (!z) {
-            i = 2130968755;
-        } else {
-            i = 2130968615;
-        }
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, i));
-        if (g(contextThemeWrapper, 2130968876) != 0) {
-            return new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper));
-        }
-        return contextThemeWrapper;
-    }
-
-    public static int b(Context context) {
-        if (lo2.g(-1, f(context, 2130968731)) >= 3.0d) {
-            return -1;
-        }
-        return -570425344;
-    }
-
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842803, typedValue, true)) {
-            return typedValue.getFloat();
-        }
-        return 0.5f;
-    }
-
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = wxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        obtainStyledAttributes.recycle();
-        return a;
-    }
-
-    public static int e(Context context) {
-        if (h(context)) {
-            if (b(context) == -570425344) {
-                return 2131755314;
+    public static el8 a(el8 el8Var, el8 el8Var2) {
+        if (el8Var != null) {
+            cn4 cn4Var = el8Var.a;
+            if (el8Var2 != null) {
+                dl8 dl8Var = new dl8();
+                for (int i = 0; i < cn4Var.a.size(); i++) {
+                    if (el8Var2.a(cn4Var.a(i))) {
+                        dl8Var.a.b(cn4Var.a(i));
+                    }
+                }
+                return dl8Var.b();
             }
-            return 2131755315;
-        } else if (b(context) == -570425344) {
-            return 2131755316;
-        } else {
-            return 2131755313;
         }
+        return el8.b;
     }
 
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        if (typedValue.resourceId != 0) {
-            return context.getResources().getColor(typedValue.resourceId);
+    public static void b(il8 il8Var, u07 u07Var) {
+        int i = u07Var.b;
+        long j = u07Var.c;
+        is5 is5Var = u07Var.a;
+        if (i == -1) {
+            if (il8Var.m0(20)) {
+                il8Var.N0(is5Var);
+            } else if (!is5Var.isEmpty()) {
+                il8Var.D0((bx6) is5Var.get(0));
+            }
+        } else if (il8Var.m0(20)) {
+            il8Var.T(is5Var, u07Var.b, j);
+        } else if (!is5Var.isEmpty()) {
+            il8Var.r((bx6) is5Var.get(0), j);
         }
-        return typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
-        }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(2130968817, typedValue, true) && typedValue.data != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        int i;
-        if (!progressBar.isIndeterminate()) {
-            return;
-        }
-        if (h(context)) {
-            i = 2131099757;
-        } else {
-            i = 2131099756;
-        }
-        progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(i), PorterDuff.Mode.SRC_IN);
     }
 }

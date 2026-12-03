@@ -1,33 +1,26 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
-public final class al4 implements me0 {
-    public static final AtomicReference a = new AtomicReference();
+public final class al4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
+
+    public al4(Context context) {
+        this.a = context;
+    }
 
     @Override
-    public final void a(boolean z) {
-        synchronized (cl4.k) {
-            ArrayList arrayList = new ArrayList(cl4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                cl4 cl4Var = (cl4) obj;
-                if (cl4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = cl4Var.i.iterator();
-                    while (it.hasNext()) {
-                        cl4 cl4Var2 = ((zk4) it.next()).a;
-                        if (!z) {
-                            ((gd3) cl4Var2.h.get()).c();
-                        }
-                    }
-                }
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (bl4.k) {
+            Iterator it = ((vs) bl4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((bl4) it.next()).e();
             }
         }
+        this.a.unregisterReceiver(this);
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public final class nrf extends hgf {
-    public final boolean i(Object obj) {
-        if (hgf.f.d(this, null, hgf.h)) {
-            hgf.d(this);
-            return true;
-        }
-        return false;
+
+import java.util.concurrent.Executor;
+public final class nrf {
+    public final Executor a;
+    public final Runnable b;
+
+    public nrf(Runnable runnable, Executor executor) {
+        this.a = executor;
+        this.b = runnable;
     }
 }

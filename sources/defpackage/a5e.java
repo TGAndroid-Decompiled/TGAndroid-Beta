@@ -1,44 +1,24 @@
 package defpackage;
-public abstract class a5e {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
-            }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
-        }
-        of6.i(dn9.k(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class a5e extends c4 {
+    public static final Parcelable.Creator<a5e> CREATOR = new z0e((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public a5e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a5e.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
-    }
-
-    public static int d(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
-        }
-        if (obj instanceof short[]) {
-            return ((short[]) obj)[i] & 65535;
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

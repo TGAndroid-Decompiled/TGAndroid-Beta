@@ -22,7 +22,7 @@ public final class lh3 {
         this.a = mh3Var;
     }
 
-    public final void a(int i, t87 t87Var, TLRPC.Chat chat) {
+    public final void a(int i, s87 s87Var, TLRPC.Chat chat) {
         int i2;
         int i3;
         int i4;
@@ -31,8 +31,8 @@ public final class lh3 {
         boolean z;
         int i5;
         boolean z2;
-        if (t87Var != null && chat != null) {
-            i2 = t87Var.e1();
+        if (s87Var != null && chat != null) {
+            i2 = s87Var.e1();
         } else {
             i2 = 0;
         }
@@ -42,20 +42,20 @@ public final class lh3 {
             this.d = false;
             this.e = false;
             this.b = i2;
-            TextPaint textPaint = xtb.E0[0];
+            TextPaint textPaint = wtb.E0[0];
             if (chat != null) {
-                ArrayList l = zg7.s1(i).h4.l(chat.id);
+                ArrayList l = yg7.s1(i).h4.l(chat.id);
                 if (l != null && !l.isEmpty()) {
                     ArrayList arrayList2 = new ArrayList(l);
                     Collections.sort(arrayList2, Comparator$CC.comparingInt(new um((byte) 4)));
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    if (t87Var != null && !ne2.p0(chat)) {
-                        j = t87.b2(i, t87Var.k, true, false);
+                    if (s87Var != null && !ne2.p0(chat)) {
+                        j = s87.b2(i, s87Var.k, true, false);
                         i4 = 1;
                         arrayList = arrayList2;
-                        TLRPC.TL_forumTopic f = zg7.s1(i).h4.f(chat.id, j);
+                        TLRPC.TL_forumTopic f = yg7.s1(i).h4.f(chat.id, j);
                         if (f != null) {
-                            CharSequence k = kr4.k(f, textPaint, null);
+                            CharSequence k = jr4.k(f, textPaint, null);
                             spannableStringBuilder.append(k);
                             if (f.unread_count > 0) {
                                 i5 = k.length();
@@ -63,7 +63,7 @@ public final class lh3 {
                                 i5 = 0;
                             }
                             this.c = k.length();
-                            if (t87Var.O3()) {
+                            if (s87Var.O3()) {
                                 this.d = false;
                                 z2 = false;
                             } else {
@@ -106,7 +106,7 @@ public final class lh3 {
                             dd0Var.h = false;
                             dd0Var.c(n);
                             this.f.put(Long.valueOf(n), dd0Var);
-                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(uh3.k(ygc.t0, n));
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(uh3.k(xgc.t0, n));
                             valueOf.insert(0, (CharSequence) "  ");
                             valueOf.setSpan(dd0Var, 0, i4, 33);
                             spannableStringBuilder.append((CharSequence) valueOf);
@@ -130,24 +130,24 @@ public final class lh3 {
                                     }
                                 }
                                 textPaint = textPaint2;
-                                spannableStringBuilder.append(kr4.k((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
+                                spannableStringBuilder.append(jr4.k((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
                                 z3 = false;
                             }
                         }
                     }
                     if (i5 > 0) {
                         Typeface o = ol.o();
-                        int i8 = xtb.X8;
+                        int i8 = wtb.X8;
                         ?? metricAffectingSpan = new MetricAffectingSpan();
                         metricAffectingSpan.a = o;
                         metricAffectingSpan.c = i8;
-                        metricAffectingSpan.b = xtb.w0(null, i8, false);
+                        metricAffectingSpan.b = wtb.w0(null, i8, false);
                         spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
                     }
                     this.g = spannableStringBuilder;
-                } else if (!zg7.s1(i).h4.e(chat.id)) {
-                    zg7.s1(i).h4.n(0, chat.id, true);
-                    this.g = pf6.M0(2131748522, null);
+                } else if (!yg7.s1(i).h4.e(chat.id)) {
+                    yg7.s1(i).h4.n(0, chat.id, true);
+                    this.g = of6.M0(2131748522, null);
                     this.e = true;
                 } else {
                     if (ne2.p0(chat)) {
@@ -155,7 +155,7 @@ public final class lh3 {
                     } else {
                         i3 = 2131747855;
                     }
-                    this.g = pf6.M0(i3, null);
+                    this.g = of6.M0(i3, null);
                 }
             }
         }

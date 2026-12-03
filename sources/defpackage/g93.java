@@ -3,7 +3,7 @@ package defpackage;
 import android.net.Uri;
 import java.util.Map;
 public interface g93 extends y83 {
-    void addTransferListener(t8c t8cVar);
+    void addTransferListener(s8c s8cVar);
 
     void close();
 

@@ -1,4 +1,4 @@
 package defpackage;
 public interface qic {
-    void a(Object obj);
+    Object a(Object obj);
 }

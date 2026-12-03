@@ -1,46 +1,17 @@
 package defpackage;
-public final class atd extends htd {
-    public final transient int r;
-    public final transient int s;
-    public final htd w;
+public final class atd implements wv7 {
+    public static final atd a = new Object();
 
-    public atd(htd htdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = htdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        ybf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final htd subList(int i, int i2) {
-        ybf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

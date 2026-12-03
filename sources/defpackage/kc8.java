@@ -1,35 +1,18 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
 import org.telegram.ui.ActionBar.a;
-public final class kc8 extends NestedScrollView {
-    public View W;
-    public final rc8 a0;
+public final class kc8 extends a {
+    public final qc8 I1;
 
-    public kc8(rc8 rc8Var, Activity activity) {
-        super(activity);
-        this.a0 = rc8Var;
+    public kc8(qc8 qc8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = qc8Var;
     }
 
     @Override
-    public final int c(Rect rect) {
-        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
-            int c = super.c(rect);
-            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
-            if (currentActionBarHeight > 0) {
-                return op8.B(10.0f, currentActionBarHeight, c);
-            }
-            return c;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        this.W = view2;
-        super.requestChildFocus(view, view2);
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

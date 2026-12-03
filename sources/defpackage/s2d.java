@@ -1,230 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class s2d extends lc9 {
-    public qzc E;
-    public final WallpapersListActivity F;
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final HashMap e = new HashMap();
-    public boolean f = true;
-    public String h;
-    public String n;
-    public String r;
-    public int s;
-    public int w;
-    public boolean x;
-    public String y;
+import java.math.RoundingMode;
+public final class s2d implements t2d {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+    public final ga4 a;
+    public final u7c b;
+    public final rt9 c;
+    public final int d;
+    public final byte[] e;
+    public final c38 f;
+    public final int g;
+    public final cr4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public s2d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.F = wallpapersListActivity;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f != 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(String str, boolean z) {
+    public s2d(ga4 ga4Var, u7c u7cVar, rt9 rt9Var) {
         int i;
-        if (str != null && this.n != null) {
-            str = ny6.o(this.n, " ", str, new StringBuilder("#color"));
-        }
-        qzc qzcVar = this.E;
-        if (qzcVar != null) {
-            ol.r(qzcVar);
-            this.E = null;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        HashMap hashMap = this.e;
-        ArrayList arrayList = this.d;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        if (isEmpty) {
-            arrayList.clear();
-            hashMap.clear();
-            this.f = true;
-            this.h = null;
-            if (this.s != 0) {
-                i = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
-                this.s = 0;
-            }
-            wallpapersListActivity.L.c();
-        } else {
-            wallpapersListActivity.L.b();
-            if (z) {
-                arrayList.clear();
-                hashMap.clear();
-                this.f = true;
-                F(str, "", true);
-                this.h = str;
-                f();
+        this.a = ga4Var;
+        this.b = u7cVar;
+        this.c = rt9Var;
+        int i2 = rt9Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        c38 c38Var = new c38((byte[]) rt9Var.f);
+        c38Var.t();
+        int t = c38Var.t();
+        this.d = t;
+        int i3 = rt9Var.a;
+        int i4 = rt9Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (rt9Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = gic.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new c38((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
+            br4 br4Var = new br4();
+            br4Var.s = ik7.n("audio/raw");
+            br4Var.i = i6;
+            br4Var.j = i6;
+            br4Var.t = (max << 1) * i3;
+            br4Var.M = i3;
+            int i7 = rt9Var.e;
+            if (i7 == 0) {
+                i = -1;
             } else {
-                qzc qzcVar2 = new qzc(this, str, (byte) 3);
-                this.E = qzcVar2;
-                ol.e3(qzcVar2, 500L);
+                i = i7 << 2;
             }
-        }
-        f();
-    }
-
-    public final void F(String str, String str2, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10 = this.s;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        if (i10 != 0) {
-            i9 = ((e) wallpapersListActivity).currentAccount;
-            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
-            this.s = 0;
-        }
-        this.y = str;
-        i = ((e) wallpapersListActivity).currentAccount;
-        zg7 s1 = zg7.s1(i);
-        i2 = ((e) wallpapersListActivity).currentAccount;
-        TLObject c2 = s1.c2(zg7.s1(i2).q3);
-        if (!(c2 instanceof TLRPC.User)) {
-            if (z && !this.x) {
-                this.x = true;
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                i7 = ((e) wallpapersListActivity).currentAccount;
-                tL_contacts_resolveUsername.username = zg7.s1(i7).q3;
-                i8 = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i8).sendRequest(tL_contacts_resolveUsername, new iv9(this, (byte) 26));
-                return;
-            }
+            br4Var.N = i;
+            br4Var.O = i2;
+            br4Var.P = 2;
+            this.h = new cr4(br4Var);
             return;
         }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.query = z00.i("#wallpaper ", str);
-        i3 = ((e) wallpapersListActivity).currentAccount;
-        tL_messages_getInlineBotResults.bot = zg7.s1(i3).q1((TLRPC.User) c2);
-        tL_messages_getInlineBotResults.offset = str2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        int i11 = this.w + 1;
-        this.w = i11;
-        i4 = ((e) wallpapersListActivity).currentAccount;
-        this.s = ConnectionsManager.getInstance(i4).sendRequest(tL_messages_getInlineBotResults, new j32(this, i11, (byte) 10));
-        i5 = ((e) wallpapersListActivity).currentAccount;
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
-        int i12 = this.s;
-        i6 = ((e) wallpapersListActivity).classGuid;
-        connectionsManager.bindRequestToGuid(i12, i6);
+        throw f38.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final int b() {
-        if (TextUtils.isEmpty(this.h)) {
-            return 2;
-        }
-        return (int) Math.ceil(this.d.size() / this.F.O);
+    public final boolean a(defpackage.bd3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s2d.a(bd3, long):boolean");
     }
 
     @Override
-    public final int d(int i) {
-        if (TextUtils.isEmpty(this.h)) {
-            if (i == 0) {
-                return 2;
-            }
-            return 1;
-        }
-        return 0;
+    public final void b(long j) {
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
-        boolean z;
-        Object obj;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
-        if (i2 != 0) {
-            if (i2 == 2) {
-                ((h95) view).setText(pf6.M0(2131745530, null));
-                return;
-            }
-            return;
-        }
-        q1d q1dVar = (q1d) view;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        int i3 = i * wallpapersListActivity.O;
-        ArrayList arrayList = this.d;
-        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.O);
-        byte b = wallpapersListActivity.O;
-        boolean z2 = true;
-        if (i3 == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i3 / b != ceil - 1) {
-            z2 = false;
-        }
-        q1dVar.d(b, z, z2);
-        for (int i4 = 0; i4 < wallpapersListActivity.O; i4++) {
-            int i5 = i3 + i4;
-            if (i5 < arrayList.size()) {
-                obj = arrayList.get(i5);
-            } else {
-                obj = null;
-            }
-            q1dVar.e(obj, wallpapersListActivity.r ? 1 : 0, i4, "");
-        }
+    public final void c(int i, long j) {
+        x2d x2dVar = new x2d(this.c, this.d, i, j);
+        this.a.m0(x2dVar);
+        cr4 cr4Var = this.h;
+        u7c u7cVar = this.b;
+        u7cVar.g(cr4Var);
+        u7cVar.d(x2dVar.e);
     }
 
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        FrameLayout t32Var;
-        Context context = this.c;
-        if (i != 0) {
-            t32Var = null;
-            if (i != 1) {
-                if (i == 2) {
-                    t32Var = new h95(context, null);
-                }
-            } else {
-                ?? nubVar = new nub(context, null, (byte) 14);
-                nubVar.setItemAnimator(null);
-                nubVar.setLayoutAnimation(null);
-                ls lsVar = new ls((byte) 20);
-                nubVar.setPadding(ol.M(7.0f), 0, ol.M(7.0f), 0);
-                nubVar.setClipToPadding(false);
-                lsVar.i1(0);
-                nubVar.setLayoutManager(lsVar);
-                nubVar.setAdapter(new ly0(this, (byte) 12));
-                nubVar.setOnItemClickListener(new r2d(this, (byte) 0));
-                t32Var = nubVar;
-            }
-        } else {
-            t32Var = new t32(this, context, (byte) 2);
-            t32Var.setTag(-33024);
-        }
-        if (i == 1) {
-            t32Var.setLayoutParams(new bd9(-1, ol.M(60.0f)));
-        } else {
-            t32Var.setLayoutParams(new bd9(-1, -2));
-        }
-        return new pd9(t32Var);
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        rt9 rt9Var = this.c;
+        long j3 = rt9Var.b;
+        String str = gic.a;
+        long b0 = j + gic.b0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * rt9Var.a;
+        this.b.a(b0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

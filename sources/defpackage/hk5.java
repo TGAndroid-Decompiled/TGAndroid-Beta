@@ -1,85 +1,194 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-public final class hk5 {
-    public static final hk5 d;
-    public static final hk5 e;
-    public static final hk5 f;
-    public static final hk5 h;
-    public static final hk5 n;
-    public static final hk5 r;
-    public static final hk5 s;
-    public static final hk5 w;
-    public static final hk5 x;
-    public static final hk5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.TimeZone;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.NumberTextView;
+public final class hk5 extends mfc {
+    public final pic e;
+    public boolean n;
+    public String r;
+    public NumberTextView s;
+    public r7 x;
+    public s8b y;
+    public ArrayList f = x0e.a(new wl3(this, (byte) 18));
+    public final ArrayList h = new ArrayList();
+    public final HashSet w = new HashSet();
 
-    static {
-        hk5 hk5Var = new hk5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = hk5Var;
-        hk5 hk5Var2 = new hk5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = hk5Var2;
-        hk5 hk5Var3 = new hk5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = hk5Var3;
-        hk5 hk5Var4 = new hk5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = hk5Var4;
-        hk5 hk5Var5 = new hk5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = hk5Var5;
-        hk5 hk5Var6 = new hk5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = hk5Var6;
-        hk5 hk5Var7 = new hk5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = hk5Var7;
-        hk5 hk5Var8 = new hk5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = hk5Var8;
-        hk5 hk5Var9 = new hk5();
-        x = hk5Var9;
-        y = new hk5[]{hk5Var, hk5Var2, hk5Var3, hk5Var4, hk5Var5, hk5Var6, hk5Var7, hk5Var8, hk5Var9};
+    public hk5(kt ktVar, pic picVar) {
+        this.e = picVar;
     }
 
-    public hk5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static hk5 valueOf(String str) {
-        return (hk5) Enum.valueOf(hk5.class, str);
-    }
-
-    public static hk5[] values() {
-        return (hk5[]) y.clone();
-    }
-
-    public final void a() {
-        zg7.e1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences e1 = zg7.e1();
-        String str = this.a;
-        zg7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (zg7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 < 1.0f) {
-                if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                    return true;
+    @Override
+    public final void Z(ArrayList arrayList, kfc kfcVar) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getDefault());
+        int i = 5;
+        int i2 = 2;
+        if (TextUtils.isEmpty(this.r)) {
+            ArrayList arrayList2 = this.f;
+            if (arrayList2 != null) {
+                int i3 = 0;
+                for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                    l11 l11Var = (l11) this.f.get(size);
+                    calendar.setTimeInMillis(l11Var.b);
+                    int i4 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
+                    if (i3 != i4) {
+                        arrayList.add(bec.s(of6.u(l11Var.b / 1000, false)));
+                        i3 = i4;
+                    }
+                    String str = this.r;
+                    int i5 = bb.b;
+                    bec L = bec.L(bb.class);
+                    L.A = 3;
+                    L.r = false;
+                    L.I = l11Var;
+                    L.n = str;
+                    arrayList.add(L);
                 }
-            } else {
-                return true;
             }
+        } else {
+            ArrayList arrayList3 = this.h;
+            int size2 = arrayList3.size() - 1;
+            int i6 = 0;
+            while (size2 >= 0) {
+                l11 l11Var2 = (l11) arrayList3.get(size2);
+                calendar.setTimeInMillis(l11Var2.b);
+                int i7 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
+                if (i6 != i7) {
+                    arrayList.add(bec.s(of6.u(l11Var2.b / 1000, false)));
+                    i6 = i7;
+                }
+                String str2 = this.r;
+                int i8 = bb.b;
+                bec L2 = bec.L(bb.class);
+                L2.A = 3;
+                L2.r = false;
+                L2.I = l11Var2;
+                L2.n = str2;
+                arrayList.add(L2);
+                size2--;
+                i = 5;
+                i2 = 2;
+            }
+            if (this.n) {
+                arrayList.add(bec.p(32));
+                arrayList.add(bec.p(32));
+                arrayList.add(bec.p(32));
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            arrayList.add(bec.D(null));
+        }
+    }
+
+    @Override
+    public final CharSequence a0() {
+        return of6.M0(2131742464, null);
+    }
+
+    @Override
+    public final void b0(bec becVar, View view) {
+        if (becVar.I(bb.class) && !this.actionBar.B()) {
+            finishFragment();
+            this.e.a((l11) becVar.I);
+        }
+    }
+
+    @Override
+    public final boolean c0(bec becVar, View view) {
+        return false;
+    }
+
+    @Override
+    public final View createView(Context context) {
+        int i;
+        this.fragmentView = super.createView(context);
+        a aVar = this.actionBar;
+        int i2 = wtb.d6;
+        uub.h(i2, getResourceProvider(), aVar);
+        this.actionBar.setActionModeColor(wtb.w0(null, i2, false));
+        this.actionBar.setBackButtonImage(2131231246);
+        a aVar2 = this.actionBar;
+        int i3 = wtb.G6;
+        uub.l(aVar2, 5, i3, getResourceProvider());
+        uub.l(this.actionBar, 3, wtb.z8, getResourceProvider());
+        uub.l(this.actionBar, 1, i3, getResourceProvider());
+        uub.b(this.actionBar, i3, getResourceProvider(), true);
+        this.actionBar.setCastShadows(true);
+        this.actionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 28));
+        r6 t = this.actionBar.t(null);
+        NumberTextView numberTextView = new NumberTextView(t.getContext());
+        this.s = numberTextView;
+        numberTextView.setTextSize(18);
+        this.s.setTypeface(ol.o());
+        this.s.setTextColor(getThemedColor(wtb.y8));
+        this.s.setOnTouchListener(new d12((byte) 11));
+        t.addView(this.s, sye.m(1.0f, 0, -1, 65, 0, 0));
+        r7 b = this.actionBar.w().b(0, 2131232506, getResourceProvider());
+        b.N();
+        b.I = new zm0(this);
+        this.x = b;
+        b.setSearchFieldHint(of6.M0(2131745551, null));
+        this.x.setContentDescription(of6.M0(2131745551, null));
+        EditTextBoldCursor searchField = this.x.getSearchField();
+        uub.X(searchField, i3, getResourceProvider());
+        uub.D(searchField, wtb.Jj, getResourceProvider());
+        uub.v(searchField, i3, getResourceProvider());
+        s8b s8bVar = new s8b(context, null, 1, null);
+        this.y = s8bVar;
+        if (TextUtils.isEmpty(this.r)) {
+            i = 2131742462;
+        } else {
+            i = 2131742461;
+        }
+        s8bVar.d.setText(of6.M0(i, null));
+        this.y.e.setVisibility(8);
+        this.y.e(false, false);
+        this.y.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(this.y, sye.c(-1.0f, -1));
+        this.a.setEmptyView(this.y);
+        this.a.j(new gq2(this, (byte) 21));
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        if (ol.B(getThemedColor(wtb.d6)) > 0.721f) {
+            return true;
         }
         return false;
     }
 
-    public hk5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.setActionModeColor(wtb.w0(null, wtb.d6, false));
+            }
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
+        try {
+            NumberTextView numberTextView = this.s;
+            if (numberTextView != null) {
+                numberTextView.setTextColor(getThemedColor(wtb.y8));
+            }
+            r7 r7Var = this.x;
+            if (r7Var != null && r7Var.getSearchField() != null) {
+                this.x.getSearchField().setCursorColor(getThemedColor(wtb.G6));
+            }
+        } catch (Exception e2) {
+            ue4.g(e2, true);
+        }
     }
 }

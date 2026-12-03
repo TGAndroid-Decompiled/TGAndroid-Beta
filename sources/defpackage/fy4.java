@@ -1,20 +1,25 @@
 package defpackage;
+public final class fy4 extends gy4 {
+    public fy4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
+        }
+    }
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class fy4 extends o43 {
-    public final Context e;
-    public e43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final n33 i;
-
-    public fy4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public fy4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        nf6.i("type must not be empty");
+        throw null;
     }
 }

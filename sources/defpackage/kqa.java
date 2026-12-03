@@ -1,8 +1,11 @@
 package defpackage;
+
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 public interface kqa {
-    float d0();
+    float b(RecyclerView recyclerView);
 
-    int h0();
+    RecyclerView i(View view);
 
-    void t(boolean z);
+    void q(RecyclerView recyclerView);
 }

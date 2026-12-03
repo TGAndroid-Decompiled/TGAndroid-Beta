@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class ym0 implements qic {
+public final class ym0 implements pic {
     public final byte a;
 
     public ym0(xi1 xi1Var) {
@@ -21,8 +21,8 @@ public final class ym0 implements qic {
 
     @Override
     public final void a(Object obj) {
-        t87 messageObject;
-        t87 messageObject2;
+        s87 messageObject;
+        s87 messageObject2;
         int i;
         switch (this.a) {
             case 0:
@@ -58,8 +58,8 @@ public final class ym0 implements qic {
                 return;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof g69) {
-                    ((g69) view4).c.invalidate();
+                if (view4 instanceof f69) {
+                    ((f69) view4).c.invalidate();
                     return;
                 }
                 return;
@@ -91,10 +91,10 @@ public final class ym0 implements qic {
                 ((View) obj).invalidate();
                 return;
             case 13:
-                ((e95) obj).a();
+                ((d95) obj).a();
                 return;
             case 14:
-                ((e95) obj).b();
+                ((d95) obj).b();
                 return;
             case 15:
                 ((Boolean) obj).getClass();
@@ -111,13 +111,13 @@ public final class ym0 implements qic {
                 return;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof d57) {
-                    d57 d57Var = (d57) view8;
-                    d57Var.b.invalidate();
-                    d57Var.c.invalidate();
+                if (view8 instanceof c57) {
+                    c57 c57Var = (c57) view8;
+                    c57Var.b.invalidate();
+                    c57Var.c.invalidate();
                     return;
-                } else if (view8 instanceof g69) {
-                    ((g69) view8).c.invalidate();
+                } else if (view8 instanceof f69) {
+                    ((f69) view8).c.invalidate();
                     return;
                 } else {
                     view8.invalidate();
@@ -133,7 +133,7 @@ public final class ym0 implements qic {
                     }
                     return;
                 }
-                ol.d3(new rk6((byte) 7));
+                ol.d3(new qk6((byte) 7));
                 return;
             case 20:
                 SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
@@ -153,32 +153,32 @@ public final class ym0 implements qic {
                 return;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof g69) {
-                    ((g69) view9).d.a(false, true);
+                if (view9 instanceof f69) {
+                    ((f69) view9).d.a(false, true);
                     return;
                 }
                 return;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = pf6.D0().B.f;
-                hashSet.addAll(pj9.c0());
-                SharedPreferences.Editor edit = zg7.e1().edit();
+                String str = of6.D0().B.f;
+                hashSet.addAll(oj9.c0());
+                SharedPreferences.Editor edit = yg7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                pj9.s = false;
+                oj9.s = false;
                 for (int i2 = 0; i2 < 4; i2++) {
                     try {
-                        zg7.s1(i2).j4.f();
+                        yg7.s1(i2).j4.f();
                     } catch (Exception unused) {
                     }
                 }
                 return;
             case 25:
-                es7 e = es7.e();
+                ds7 e = ds7.e();
                 if (((Boolean) obj).booleanValue()) {
                     i = 99;
                 } else {
@@ -196,15 +196,15 @@ public final class ym0 implements qic {
                 return;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof r8b) {
-                    ((r8b) view11).a(true);
+                if (view11 instanceof q8b) {
+                    ((q8b) view11).a(true);
                     return;
                 }
                 return;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof r8b) {
-                    ((r8b) view12).c(true);
+                if (view12 instanceof q8b) {
+                    ((q8b) view12).c(true);
                     return;
                 }
                 return;

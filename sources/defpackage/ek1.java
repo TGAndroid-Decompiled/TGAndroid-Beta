@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class ek1 extends ooc {
+public final class ek1 extends noc {
     public final Activity a;
     public final int b;
     public final int c;
-    public final stb d;
+    public final rtb d;
     public final ArrayList e = new ArrayList();
     public final fk1 f;
 
-    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, stb stbVar) {
+    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, rtb rtbVar) {
         this.f = fk1Var;
         this.a = activity;
         this.b = i;
         this.c = i2;
-        this.d = stbVar;
+        this.d = rtbVar;
         i();
     }
 
@@ -42,9 +42,9 @@ public final class ek1 extends ooc {
             if (h != 1) {
                 return "";
             }
-            return pf6.M0(2131748095, null);
+            return of6.M0(2131748095, null);
         }
-        return pf6.M0(2131748096, null);
+        return of6.M0(2131748096, null);
     }
 
     @Override
@@ -52,7 +52,7 @@ public final class ek1 extends ooc {
         if (i >= 0) {
             ArrayList arrayList = this.e;
             if (i < arrayList.size()) {
-                return ((cec) arrayList.get(i)).A;
+                return ((bec) arrayList.get(i)).A;
             }
             return 1;
         }
@@ -64,10 +64,10 @@ public final class ek1 extends ooc {
         arrayList.clear();
         fk1 fk1Var = this.f;
         if (!fk1Var.n.isEmpty()) {
-            arrayList.add(cec.E(1));
+            arrayList.add(bec.E(1));
         }
         if (!fk1Var.r.isEmpty()) {
-            arrayList.add(cec.E(0));
+            arrayList.add(bec.E(0));
         }
     }
 }

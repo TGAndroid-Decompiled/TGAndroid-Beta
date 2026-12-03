@@ -41,7 +41,7 @@ public final class qw3 implements DialogInterface.OnClickListener {
             default:
                 ThemeActivity themeActivity = (ThemeActivity) obj;
                 themeActivity.getClass();
-                SharedPreferences.Editor edit = zg7.e1().edit();
+                SharedPreferences.Editor edit = yg7.e1().edit();
                 edit.putInt("sortContactsBy", i);
                 edit.commit();
                 f0 f0Var = themeActivity.a;

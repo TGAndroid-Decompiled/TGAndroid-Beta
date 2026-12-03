@@ -19,7 +19,7 @@ public final class ar2 extends n3 {
         int i = this.c;
         Object obj = this.b;
         br2 br2Var = this.d;
-        if (i != -1 && i < br2Var.size() && o1f.a(obj, br2Var.g(this.c))) {
+        if (i != -1 && i < br2Var.size() && n1f.a(obj, br2Var.g(this.c))) {
             return;
         }
         Object obj2 = br2.w;

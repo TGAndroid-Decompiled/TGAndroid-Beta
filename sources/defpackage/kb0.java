@@ -36,6 +36,6 @@ public final class kb0 {
         sb.append(", elapsedRealtime=");
         sb.append(this.b);
         sb.append(", uptimeMillis=");
-        return ny6.p(sb, this.c, "}");
+        return my6.p(sb, this.c, "}");
     }
 }

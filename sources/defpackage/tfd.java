@@ -1,3 +1,12 @@
 package defpackage;
-public final class tfd extends nad {
+
+import java.util.Arrays;
+public final class tfd implements jo {
+    public final boolean equals(Object obj) {
+        return obj instanceof tfd;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{tfd.class});
+    }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class jte implements xv7 {
-    public static final jte a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class jte {
+    public static final java.lang.Object a(defpackage.exb r4, defpackage.w93 r5, java.lang.Throwable r6, defpackage.wy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jte.a(exb, w93, java.lang.Throwable, wy2):java.lang.Object");
     }
 }

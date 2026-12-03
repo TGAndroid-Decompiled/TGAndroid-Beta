@@ -70,13 +70,13 @@ public final class cc1 extends Drawable {
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return xtb.w0(null, xtb.Sh, false);
+                    return wtb.w0(null, wtb.Sh, false);
                 }
-                return lo2.f(0.5f, lo2.f(0.5f, xtb.w0(null, xtb.Zh, false), xtb.w0(null, xtb.ai, false)), xtb.w0(null, xtb.bi, false));
+                return lo2.f(0.5f, lo2.f(0.5f, wtb.w0(null, wtb.Zh, false), wtb.w0(null, wtb.ai, false)), wtb.w0(null, wtb.bi, false));
             }
-            return lo2.f(0.5f, xtb.w0(null, xtb.Qh, false), xtb.w0(null, xtb.Rh, false));
+            return lo2.f(0.5f, wtb.w0(null, wtb.Qh, false), wtb.w0(null, wtb.Rh, false));
         }
-        return lo2.f(0.5f, xtb.w0(null, xtb.Oh, false), xtb.w0(null, xtb.Ph, false));
+        return lo2.f(0.5f, wtb.w0(null, wtb.Oh, false), wtb.w0(null, wtb.Ph, false));
     }
 
     public final void a(int i) {
@@ -114,7 +114,7 @@ public final class cc1 extends Drawable {
         float f6 = ((bc1Var.d - f4) * f5) + f4;
         float f7 = 1.0f;
         float f8 = 0.0f;
-        float z = utb.z(f5, 1.0f, 0.0f, this.d * bc1Var.e);
+        float z = ttb.z(f5, 1.0f, 0.0f, this.d * bc1Var.e);
         float[] fArr = bc1Var.u;
         float[] fArr2 = bc1Var.v;
         float[] fArr3 = bc1Var.w;
@@ -142,7 +142,7 @@ public final class cc1 extends Drawable {
                     }
                     float f12 = f8;
                     float f13 = fArr[i8];
-                    fArr2[i8] = jg4.A((fArr[i9] + fArr[i3]) * 0.5f, f13, f10, f13);
+                    fArr2[i8] = ig4.A((fArr[i9] + fArr[i3]) * 0.5f, f13, f10, f13);
                     i8 = i10;
                     f7 = f11;
                     f8 = f12;
@@ -291,7 +291,7 @@ public final class cc1 extends Drawable {
                 min = Math.min(40L, Math.max(0L, elapsedRealtime - this.t));
             }
             this.t = elapsedRealtime;
-            boolean e = gc6.e(512);
+            boolean e = fc6.e(512);
             bc1 bc1Var = this.r;
             bc1 bc1Var2 = this.q;
             if (e && min > 0) {
@@ -334,8 +334,8 @@ public final class cc1 extends Drawable {
             float f7 = 1.0f - (this.v * 0.7f);
             float f8 = bc1Var2.f;
             float f9 = this.e;
-            float z = utb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-            float z2 = utb.z((float) Math.sin(this.s + bc1Var.b), 0.5f, 0.5f, f9 * bc1Var.f * f7);
+            float z = ttb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+            float z2 = ttb.z((float) Math.sin(this.s + bc1Var.b), 0.5f, 0.5f, f9 * bc1Var.f * f7);
             c(canvas, this.q, exactCenterX, exactCenterY, z);
             c(canvas, this.r, exactCenterX, exactCenterY, z2);
             if (this.E < 1.0f) {
@@ -347,7 +347,7 @@ public final class cc1 extends Drawable {
     public final void f(float f) {
         float f2;
         this.w = f;
-        if (!gc6.e(512)) {
+        if (!fc6.e(512)) {
             return;
         }
         float f3 = this.w - this.v;
@@ -365,7 +365,7 @@ public final class cc1 extends Drawable {
         }
         this.A = i;
         int e = e(i);
-        if (z && this.B != 0 && gc6.e(512)) {
+        if (z && this.B != 0 && fc6.e(512)) {
             this.C = this.B;
             this.D = e;
             this.E = 0.0f;

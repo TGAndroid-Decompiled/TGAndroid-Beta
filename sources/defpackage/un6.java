@@ -1,99 +1,61 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import android.content.Context;
+import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
-public final class un6 extends spe {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final co6 l;
+public final class un6 extends LinearLayout implements zr7 {
+    public final af0 a;
+    public final int b;
 
-    public un6(co6 co6Var) {
-        this.l = co6Var;
+    public un6(Context context) {
+        super(context);
+        this.b = xgc.t0;
+        setPadding(0, ol.M(12.0f), 0, ol.M(12.0f));
+        setOrientation(1);
+        af0 af0Var = new af0(context);
+        this.a = af0Var;
+        addView(af0Var, sye.t(104, 104, 49, 0, 2, 0, 0));
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public final void a() {
+        boolean z;
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet q0 = gw6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = gw6.d0(i).o0("tg_placeholders_android");
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(cr5.b(document), "104_104", "tgs", mr3.f(document, wtb.a7, 1.0f, null), tL_messages_stickerSet);
+            return;
+        }
+        gw6 d0 = gw6.d0(i);
+        if (tL_messages_stickerSet == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        d0.e1("tg_placeholders_android", false, z);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ds7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        ds7.f(this.b).b(this, ds7.y0);
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
-        int i5 = this.b;
-        co6 co6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = co6Var.E) && i2 < co6Var.F) || (i2 >= co6Var.I && i2 < co6Var.J))) {
-            if (i2 >= i4 && i2 < co6Var.F) {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) co6Var.j0.get(i2 - i4);
-            } else {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) co6Var.k0.get(i2 - co6Var.I);
-            }
-            int i6 = this.b;
-            if (i >= i6 && i < this.c) {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
-            } else {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
-            }
-            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
-        }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = co6Var.V) && i2 < co6Var.W) {
-            if (i - i7 == i2 - i3) {
-                return true;
-            }
-            return false;
-        }
-        int i8 = this.h.get(i, -1);
-        int i9 = this.i.get(i2, -1);
-        if (i8 >= 0 && i8 == i9) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        co6 co6Var = this.l;
-        f(1, co6Var.r, sparseIntArray);
-        f(2, co6Var.s, sparseIntArray);
-        f(3, co6Var.w, sparseIntArray);
-        f(4, co6Var.x, sparseIntArray);
-        f(5, co6Var.y, sparseIntArray);
-        f(6, co6Var.M, sparseIntArray);
-        f(7, co6Var.O, sparseIntArray);
-        f(8, co6Var.P, sparseIntArray);
-        f(9, co6Var.R, sparseIntArray);
-        f(10, co6Var.S, sparseIntArray);
-        f(11, co6Var.T, sparseIntArray);
-        f(12, co6Var.Q, sparseIntArray);
-        f(13, co6Var.G, sparseIntArray);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ds7.f(this.b).n(this, ds7.y0);
     }
 }

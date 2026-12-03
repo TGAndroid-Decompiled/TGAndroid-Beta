@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class do2 extends ooc {
+public final class do2 extends noc {
     public final byte a;
     public final Object b;
 
@@ -68,14 +68,14 @@ public final class do2 extends ooc {
                 za3Var.e.add(wa3Var);
                 return wa3Var;
             case 3:
-                return (View) ((vo7) obj).i1.get(i);
+                return (View) ((uo7) obj).i1.get(i);
             default:
-                h98 h98Var = (h98) obj;
+                g98 g98Var = (g98) obj;
                 if (i == 1) {
-                    return h98Var.h;
+                    return g98Var.h;
                 }
                 if (i == 0) {
-                    return h98Var.n;
+                    return g98Var.n;
                 }
                 return null;
         }
@@ -96,7 +96,7 @@ public final class do2 extends ooc {
             case 2:
                 return 4;
             case 3:
-                return ((vo7) obj).i1.size();
+                return ((uo7) obj).i1.size();
             default:
                 return 2;
         }
@@ -108,11 +108,11 @@ public final class do2 extends ooc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return pf6.M0(2131747383, null).toUpperCase();
+                        return of6.M0(2131747383, null).toUpperCase();
                     }
-                    return pf6.M0(2131747382, null).toUpperCase();
+                    return of6.M0(2131747382, null).toUpperCase();
                 }
-                return pf6.M0(2131747377, null).toUpperCase();
+                return of6.M0(2131747377, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class do2 extends ooc {
                             if (i != 3) {
                                 return "";
                             }
-                            return pf6.M0(2131748038, null);
+                            return of6.M0(2131748038, null);
                         }
-                        return pf6.M0(2131748036, null);
+                        return of6.M0(2131748036, null);
                     }
-                    return pf6.M0(2131748039, null);
+                    return of6.M0(2131748039, null);
                 }
-                return pf6.M0(2131748040, null);
+                return of6.M0(2131748040, null);
         }
     }
 

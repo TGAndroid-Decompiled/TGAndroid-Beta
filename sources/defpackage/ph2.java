@@ -49,7 +49,7 @@ public final class ph2 implements Runnable {
                 } else {
                     cp1Var = new cp1(qh2Var2, str, arrayList, arrayList2, (byte) 11);
                 }
-                c1a c1aVar = qh2Var2.h;
+                b1a b1aVar = qh2Var2.h;
                 if (i != 0) {
                     z = true;
                 } else {
@@ -60,7 +60,7 @@ public final class ph2 implements Runnable {
                 } else {
                     j = 0;
                 }
-                c1aVar.h(str, z, false, true, false, false, j, false, rh2Var.O, 1, 0L, cp1Var);
+                b1aVar.h(str, z, false, true, false, false, j, false, rh2Var.O, 1, 0L, cp1Var);
                 return;
         }
     }

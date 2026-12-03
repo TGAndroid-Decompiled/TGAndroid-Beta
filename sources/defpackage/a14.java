@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.widget.LinearLayout;
 import java.util.HashMap;
-public abstract class a14 extends m0a {
+public abstract class a14 extends l0a {
     public static final int[] e0 = {2131232134, 2131232126, 2131232128, 2131232125, 2131232136, 2131232130, 2131232131, 2131232127};
     public static final int[] f0 = {2131624099, 2131624094, 2131624096, 2131624093, 2131624100, 2131624097, 2131624098, 2131624095};
     public final x04 E;
@@ -36,16 +36,16 @@ public abstract class a14 extends m0a {
     public final boolean h;
     public boolean n;
     public tm r;
-    public final stb s;
+    public final rtb s;
     public final boolean w;
     public final x04 x;
     public final x04 y;
 
-    public a14(Context context, stb stbVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
+    public a14(Context context, rtb rtbVar, boolean z, boolean z2, boolean z3, boolean z4, int i, Runnable runnable, int i2, boolean z5) {
         super(context);
         int i3;
         boolean z6;
-        this.h = !ygc.h(ygc.t0).p();
+        this.h = !xgc.h(xgc.t0).p();
         this.n = true;
         this.H = new HashMap();
         this.K = 0.0f;
@@ -62,7 +62,7 @@ public abstract class a14 extends m0a {
         this.c0 = true;
         this.d0 = 11.0f;
         this.w = z4;
-        this.s = stbVar;
+        this.s = rtbVar;
         this.R = runnable;
         this.T = i;
         this.Q = i2;
@@ -79,7 +79,7 @@ public abstract class a14 extends m0a {
             x04 x04Var = new x04(this, context, 2131232135, false);
             this.x = x04Var;
             linearLayout.addView(x04Var);
-            x04Var.setContentDescription(pf6.M0(2131754751, null));
+            x04Var.setContentDescription(of6.M0(2131754751, null));
         }
         if (i == 3) {
             i3 = 2131232134;
@@ -92,7 +92,7 @@ public abstract class a14 extends m0a {
             x04 x04Var2 = new x04(this, context, i3, false);
             this.y = x04Var2;
             linearLayout2.addView(x04Var2);
-            x04Var2.setContentDescription(pf6.M0(2131746075, null));
+            x04Var2.setContentDescription(of6.M0(2131746075, null));
             x04Var2.a = -934918565L;
         }
         if (z2) {
@@ -100,7 +100,7 @@ public abstract class a14 extends m0a {
             x04 x04Var3 = new x04(this, context, 2131232129, false);
             this.E = x04Var3;
             linearLayout3.addView(x04Var3);
-            x04Var3.setContentDescription(pf6.M0(2131751132, null));
+            x04Var3.setContentDescription(of6.M0(2131751132, null));
             x04Var3.setAlpha(0.0f);
             x04Var3.a = 98352451L;
         }
@@ -132,7 +132,7 @@ public abstract class a14 extends m0a {
             x04 x04Var5 = new x04(this, context, 2131232762, true);
             this.F = x04Var5;
             linearLayout5.addView(x04Var5);
-            x04Var5.setContentDescription(pf6.M0(2131745210, null));
+            x04Var5.setContentDescription(of6.M0(2131745210, null));
             x04Var5.a = 1434631203L;
             x04Var5.setAlpha(0.0f);
         }
@@ -142,21 +142,21 @@ public abstract class a14 extends m0a {
     public static String f(int i) {
         switch (i) {
             case 0:
-                return pf6.M0(2131751152, null);
+                return of6.M0(2131751152, null);
             case 1:
-                return pf6.M0(2131751151, null);
+                return of6.M0(2131751151, null);
             case 2:
-                return pf6.M0(2131751150, null);
+                return of6.M0(2131751150, null);
             case 3:
-                return pf6.M0(2131751149, null);
+                return of6.M0(2131751149, null);
             case 4:
-                return pf6.M0(2131751148, null);
+                return of6.M0(2131751148, null);
             case 5:
-                return pf6.M0(2131751147, null);
+                return of6.M0(2131751147, null);
             case 6:
-                return pf6.M0(2131751146, null);
+                return of6.M0(2131751146, null);
             case 7:
-                return pf6.M0(2131751145, null);
+                return of6.M0(2131751145, null);
             default:
                 return null;
         }
@@ -171,7 +171,7 @@ public abstract class a14 extends m0a {
     }
 
     public ColorFilter getEmojiColorFilter() {
-        return xtb.n0(this.s);
+        return wtb.n0(this.s);
     }
 
     public abstract boolean h(int i);
@@ -314,15 +314,15 @@ public abstract class a14 extends m0a {
 
     public final int k() {
         boolean z = this.P;
-        stb stbVar = this.s;
+        rtb rtbVar = this.s;
         if (z) {
-            return lo2.o(xtb.v0(xtb.Nl, stbVar), 12);
+            return lo2.o(wtb.v0(wtb.Nl, rtbVar), 12);
         }
         int i = this.T;
         if (i != 5 && i != 7) {
-            return xtb.p1(0.18f, xtb.v0(xtb.Ef, stbVar));
+            return wtb.p1(0.18f, wtb.v0(wtb.Ef, rtbVar));
         }
-        return xtb.p1(0.09f, this.Q);
+        return wtb.p1(0.09f, this.Q);
     }
 
     public final void l(boolean z) {
@@ -350,7 +350,7 @@ public abstract class a14 extends m0a {
                     if (z) {
                         f = 1.0f;
                     }
-                    animate.alpha(f).setDuration(200L).setInterpolator(j63.h).withEndAction(new xgc((byte) 16, this, z)).start();
+                    animate.alpha(f).setDuration(200L).setInterpolator(j63.h).withEndAction(new wgc((byte) 16, this, z)).start();
                 }
                 this.b.requestLayout();
                 this.a0 = false;

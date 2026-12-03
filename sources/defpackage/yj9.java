@@ -1,9 +1,9 @@
 package defpackage;
-public final class yj9 extends fz5 {
-    public final gz5 e;
+public final class yj9 extends ez5 {
+    public final vb1 e;
 
-    public yj9(gz5 gz5Var) {
-        this.e = gz5Var;
+    public yj9(vb1 vb1Var) {
+        this.e = vb1Var;
     }
 
     @Override
@@ -13,13 +13,6 @@ public final class yj9 extends fz5 {
 
     @Override
     public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof or2;
-        gz5 gz5Var = this.e;
-        if (z) {
-            gz5Var.resumeWith(k4f.a(((or2) v).a));
-        } else {
-            gz5Var.resumeWith(wld.a(v));
-        }
+        this.e.resumeWith(ffc.a);
     }
 }

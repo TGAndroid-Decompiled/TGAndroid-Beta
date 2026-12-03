@@ -2,30 +2,35 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class mwc extends lxc {
-    public final ywc m0;
+import android.widget.FrameLayout;
+public final class mwc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final et1 d;
+    public final xwc e;
 
-    public mwc(ywc ywcVar, Context context) {
+    public mwc(xwc xwcVar, Context context) {
         super(context);
-        this.m0 = ywcVar;
+        this.e = xwcVar;
+        this.d = new et1(this, (byte) 9);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        ywc ywcVar = this.m0;
-        if (ywcVar.r > 0 && getMeasuredHeight() > ywcVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ywcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
     @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        ywc ywcVar = this.m0;
-        ywcVar.c1(ywcVar.F0);
-        ywcVar.d1(fArr);
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.b1();
     }
 }

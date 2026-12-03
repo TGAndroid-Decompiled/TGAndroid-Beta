@@ -1,17 +1,27 @@
 package defpackage;
-public final class me7 implements jic {
+public final class me7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final lv2 b;
+    public final int c;
 
-    public me7(Object obj, Object obj2, byte b) {
+    public me7(lv2 lv2Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = lv2Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(java.lang.Object r31, java.lang.Object r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me7.a(java.lang.Object, java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        lv2 lv2Var = this.b;
+        switch (b) {
+            case 0:
+                lv2Var.accept(Integer.valueOf(i));
+                return;
+            default:
+                lv2Var.accept(Integer.valueOf(i));
+                return;
+        }
     }
 }

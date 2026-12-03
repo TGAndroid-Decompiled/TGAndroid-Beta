@@ -1,3 +1,10 @@
 package defpackage;
-public final class wxe extends nad implements q7f {
+
+import java.util.logging.Logger;
+public abstract class wxe {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(wxe.class.getName());
+    }
 }

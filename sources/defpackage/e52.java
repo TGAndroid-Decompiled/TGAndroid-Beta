@@ -42,12 +42,12 @@ public final class e52 implements Runnable {
                 if (!p52Var.W) {
                     float f = p52Var.y0;
                     if (f < 1.0f && p52Var.x0 == null) {
-                        nva nvaVar = new nva(new pn4(f));
-                        p52Var.x0 = nvaVar;
-                        ova ovaVar = new ova(1.0f);
-                        ovaVar.a(0.55f);
-                        ovaVar.b(65.0f);
-                        nvaVar.m = ovaVar;
+                        mva mvaVar = new mva(new on4(f));
+                        p52Var.x0 = mvaVar;
+                        nva nvaVar = new nva(1.0f);
+                        nvaVar.a(0.55f);
+                        nvaVar.b(65.0f);
+                        mvaVar.m = nvaVar;
                         p52Var.x0.f(0.001f);
                         p52Var.x0.b(new f20(p52Var, (byte) 3));
                         p52Var.x0.a(new fx0(p52Var, (byte) 5));

@@ -85,27 +85,27 @@ public final class rn1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 5:
-                qo4 qo4Var = (qo4) obj;
-                WindowManager.LayoutParams layoutParams = qo4Var.f;
+                po4 po4Var = (po4) obj;
+                WindowManager.LayoutParams layoutParams = po4Var.f;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qo4Var.E = floatValue5;
+                po4Var.E = floatValue5;
                 layoutParams.x = (int) floatValue5;
-                qo4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                qo4Var.v();
+                po4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                po4Var.v();
                 return;
             case 6:
-                ((cn8) obj).S.setTranslationY(ol.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((bn8) obj).S.setTranslationY(ol.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 7:
-                r29 r29Var = (r29) obj;
+                q29 q29Var = (q29) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float S13 = ol.S1(0.0f, f, floatValue6);
-                r29Var.a.setTranslationX(S13);
-                r29Var.b.setTranslationX(S13);
-                ImageView imageView = r29Var.c;
+                q29Var.a.setTranslationX(S13);
+                q29Var.b.setTranslationX(S13);
+                ImageView imageView = q29Var.c;
                 imageView.setTranslationX(S13);
-                di2 di2Var = r29Var.f;
-                if (pf6.a0) {
+                di2 di2Var = q29Var.f;
+                if (of6.a0) {
                     i = ol.M(32.0f);
                 } else {
                     i = -ol.M(32.0f);
@@ -122,20 +122,20 @@ public final class rn1 implements ValueAnimator.AnimatorUpdateListener {
                 imageView.setAlpha(f3);
                 return;
             case 8:
-                dvc dvcVar = (dvc) obj;
-                dvcVar.getClass();
-                dvcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                dvcVar.a.invalidate();
+                cvc cvcVar = (cvc) obj;
+                cvcVar.getClass();
+                cvcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                cvcVar.a.invalidate();
                 return;
             default:
-                pzc pzcVar = (pzc) obj;
+                ozc ozcVar = (ozc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pzcVar.c = pzcVar.c();
-                pzcVar.d = f * floatValue7;
+                ozcVar.c = ozcVar.c();
+                ozcVar.d = f * floatValue7;
                 if (floatValue7 > 0.0f) {
                     z = true;
                 }
-                pzcVar.s = z;
+                ozcVar.s = z;
                 return;
         }
     }

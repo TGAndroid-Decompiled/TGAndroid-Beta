@@ -30,7 +30,7 @@ public final class ex implements xg0, bz0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public wa8 w;
+    public va8 w;
     public float x;
     public float y;
 
@@ -40,7 +40,7 @@ public final class ex implements xg0, bz0 {
         eVar.getResourceProvider();
         dx dxVar = new dx(this, eVar.getContext());
         this.c = dxVar;
-        new n16(dxVar, true, new jg2(this, (byte) 4));
+        new m16(dxVar, true, new jg2(this, (byte) 4));
     }
 
     public final void A() {
@@ -95,17 +95,17 @@ public final class ex implements xg0, bz0 {
         vy0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        if (mVar != null && mka.r0) {
+        if (mVar != null && lka.r0) {
             w0 = mVar.getActionBarColor();
         } else {
-            w0 = xtb.w0(null, xtb.Gl, false);
+            w0 = wtb.w0(null, wtb.Gl, false);
         }
         vy0Var.q = w0;
         m mVar2 = oVar.v0[0];
-        if (mVar2 != null && mka.r0) {
+        if (mVar2 != null && lka.r0) {
             w02 = mVar2.getBackgroundColor();
         } else {
-            w02 = xtb.w0(null, xtb.Gl, false);
+            w02 = wtb.w0(null, wtb.Gl, false);
         }
         vy0Var.r = w02;
         vy0Var.n = true;
@@ -127,7 +127,7 @@ public final class ex implements xg0, bz0 {
             vy0Var.h = vy0Var.c.getHeight();
         }
         vy0Var.i = y();
-        vy0Var.D = xtb.I.o();
+        vy0Var.D = wtb.I.o();
         return vy0Var;
     }
 
@@ -168,8 +168,8 @@ public final class ex implements xg0, bz0 {
             min = (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         }
         if (this.G && min > 0.25f) {
-            if (!mka.r0) {
-                f = xtb.w0(null, xtb.Gl, false);
+            if (!lka.r0) {
+                f = wtb.w0(null, wtb.Gl, false);
             } else {
                 o oVar = this.L;
                 if (oVar.v0[0].getVisibility() == 0) {
@@ -240,7 +240,7 @@ public final class ex implements xg0, bz0 {
 
     @Override
     public final void n(Runnable runnable) {
-        this.w = (wa8) runnable;
+        this.w = (va8) runnable;
     }
 
     public final void o() {
@@ -305,7 +305,7 @@ public final class ex implements xg0, bz0 {
                 try {
                     qy0Var.show();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         } else {
@@ -390,9 +390,9 @@ public final class ex implements xg0, bz0 {
         if (this.e == null) {
             ol.C2(this.c);
         }
-        wa8 wa8Var = this.w;
-        if (wa8Var != null) {
-            wa8Var.run();
+        va8 va8Var = this.w;
+        if (va8Var != null) {
+            va8Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -427,7 +427,7 @@ public final class ex implements xg0, bz0 {
         qy0 qy0Var2 = this.e;
         boolean z = false;
         if (qy0Var2 != null) {
-            int e = qy0Var2.a.e(xtb.w0(null, xtb.a7, false));
+            int e = qy0Var2.a.e(wtb.w0(null, wtb.a7, false));
             qy0Var2.d.setColor(e);
             qy0Var2.c.invalidate();
             ol.p3(qy0Var2, e, true, null);
@@ -439,7 +439,7 @@ public final class ex implements xg0, bz0 {
             return;
         }
         LaunchActivity.H1.H(true, true, true);
-        if (ol.B(e(xtb.w0(null, xtb.a7, false))) >= 0.721f) {
+        if (ol.B(e(wtb.w0(null, wtb.a7, false))) >= 0.721f) {
             z = true;
         }
         ol.k3(dxVar, z);
@@ -447,8 +447,8 @@ public final class ex implements xg0, bz0 {
 
     public final int v() {
         float translationX;
-        if (!mka.r0) {
-            return xtb.w0(null, xtb.Jl, false);
+        if (!lka.r0) {
+            return wtb.w0(null, wtb.Jl, false);
         }
         o oVar = this.L;
         if (oVar.v0[0].getVisibility() != 0) {
@@ -473,7 +473,7 @@ public final class ex implements xg0, bz0 {
         } else {
             height = view.getHeight();
         }
-        return dn9.f(20.0f, y(), M + height);
+        return cn9.f(20.0f, y(), M + height);
     }
 
     public final int y() {

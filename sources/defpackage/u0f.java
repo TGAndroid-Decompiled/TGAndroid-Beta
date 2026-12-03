@@ -1,36 +1,17 @@
 package defpackage;
+public final class u0f implements wv7 {
+    public static final u0f a = new Object();
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public abstract class u0f {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((w7c) obj).a.g.t;
-            if (jk7.m(str2)) {
-                return "video/mp4";
-            }
-            if (jk7.i(str2)) {
-                z = true;
-            } else if (jk7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    static {
+        ttb.y(ttb.p(ptd.class, new krd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (z) {
-            return "audio/mp4";
-        }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
+        throw new ClassCastException();
     }
 }

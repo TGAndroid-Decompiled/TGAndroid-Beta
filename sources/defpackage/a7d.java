@@ -1,15 +1,16 @@
 package defpackage;
-public final class a7d implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class a7d {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final z6d g = new z6d(this, (byte) 0);
 
-    public a7d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a7d.run():void");
+    public a7d(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

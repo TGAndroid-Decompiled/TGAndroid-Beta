@@ -48,27 +48,27 @@ public final class sc2 extends AccessibilityNodeProvider {
         return null;
     }
 
-    public final np9 b(int[] iArr, int i) {
-        rq9 rq9Var;
+    public final mp9 b(int[] iArr, int i) {
+        qq9 qq9Var;
         int i2;
-        t87 t87Var = this.a.T5;
-        if (t87Var != null && (rq9Var = t87Var.y2) != null) {
-            ArrayList arrayList = rq9Var.g;
+        s87 s87Var = this.a.T5;
+        if (s87Var != null && (qq9Var = s87Var.y2) != null) {
+            ArrayList arrayList = qq9Var.g;
             int i3 = i - 6000;
             if (i3 >= 0) {
                 int i4 = 0;
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    np9 np9Var = (np9) arrayList.get(i5);
-                    if (np9Var.T()) {
-                        if (np9Var.r == null) {
+                    mp9 mp9Var = (mp9) arrayList.get(i5);
+                    if (mp9Var.T()) {
+                        if (mp9Var.r == null) {
                             i2 = 0;
                         } else {
                             i2 = 1;
                         }
-                        int D = np9Var.D() + i2 + i4;
+                        int D = mp9Var.D() + i2 + i4;
                         if (i3 < D) {
                             iArr[0] = i3 - i4;
-                            return np9Var;
+                            return mp9Var;
                         }
                         i4 = D;
                     }

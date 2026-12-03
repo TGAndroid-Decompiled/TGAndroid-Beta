@@ -84,7 +84,7 @@ public final class do3 implements Runnable {
                 }
                 lo3Var2.j = false;
                 if (z5) {
-                    zg7.e1().edit().putLong("tinyasr_checked_" + lo3Var2.a, System.currentTimeMillis()).apply();
+                    yg7.e1().edit().putLong("tinyasr_checked_" + lo3Var2.a, System.currentTimeMillis()).apply();
                 }
                 boolean z6 = DictationAsr.z(lo3Var2);
                 synchronized (lo3Var2.m) {

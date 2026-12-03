@@ -1,599 +1,654 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.BitmapDrawable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadioButton;
-public final class rfb extends FrameLayout implements ptb {
-    public boolean E;
-    private Path F;
-    public Paint G;
-    public final stb a;
-    public final oc0 b;
-    public final af0 c;
-    public final ura d;
-    public final ura e;
-    public final di2 f;
-    public final RadioButton h;
-    public final Paint n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public final boolean[] x;
-    public long y;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class rfb extends ky0 implements zr7 {
+    public static final int T1 = 0;
+    public boolean A1;
+    public boolean B1;
+    public int C1;
+    public int D1;
+    public boolean E1;
+    public HashMap F1;
+    public int G1;
+    public final Paint H1;
+    public ArrayList I1;
+    public zeb J1;
+    public pic K1;
+    public dfb L1;
+    public pic M1;
+    public yfb N1;
+    public final boolean O1;
+    public boolean P1;
+    public boolean Q1;
+    public BitmapDrawable R1;
+    public wfb S1;
+    public is1 h1;
+    public TLRPC.InputPeer i1;
+    public final ArrayList j1;
+    public final HashMap k1;
+    public int l1;
+    public final ArrayList m1;
+    public final ArrayList n1;
+    public final HashMap o1;
+    public int p1;
+    public final HashSet q1;
+    public boolean r1;
+    public boolean s1;
+    public boolean t1;
+    public boolean u1;
+    public boolean v1;
+    public boolean w1;
+    public int x1;
+    public int y1;
+    public final ArrayList z1;
 
-    public rfb(Context context, stb stbVar) {
-        super(context);
-        int i;
-        oc0 oc0Var = new oc0((stb) null);
-        this.b = oc0Var;
-        this.n = new Paint(1);
-        this.r = false;
-        this.s = true;
-        this.w = true;
-        this.x = new boolean[1];
-        this.a = stbVar;
-        oc0Var.r = ol.M(40.0f);
-        af0 af0Var = new af0(context);
-        this.c = af0Var;
-        af0Var.setRoundRadius(ol.M(20.0f));
-        addView(af0Var);
-        ura uraVar = new ura(context);
-        this.d = uraVar;
-        uraVar.setTypeface(ol.o());
-        uraVar.setTextSize(16);
-        int i2 = xtb.j5;
-        vub.W(uraVar, i2, stbVar);
-        if (pf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public rfb(Context context, int i, w73 w73Var) {
+        super(1, (rtb) w73Var, context, true);
+        boolean z;
+        char c;
+        boolean z2 = true;
+        ArrayList arrayList = new ArrayList();
+        this.j1 = arrayList;
+        HashMap hashMap = new HashMap();
+        this.k1 = hashMap;
+        char c2 = 0;
+        this.l1 = 0;
+        ArrayList arrayList2 = new ArrayList();
+        this.m1 = arrayList2;
+        ArrayList arrayList3 = new ArrayList();
+        this.n1 = arrayList3;
+        HashMap hashMap2 = new HashMap();
+        this.o1 = hashMap2;
+        this.p1 = 0;
+        this.q1 = new HashSet();
+        this.r1 = true;
+        this.s1 = true;
+        this.t1 = false;
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = 0;
+        this.y1 = 1;
+        this.z1 = new ArrayList();
+        this.C1 = 1;
+        this.D1 = 4;
+        this.F1 = new HashMap();
+        this.G1 = 86400;
+        this.H1 = new Paint(1);
+        this.O1 = true;
+        this.P1 = false;
+        this.G1 = i;
+        String string = yg7.s1(this.a).Y3.getString("story_prv_contacts", null);
+        if (string != null) {
+            String[] split = string.split(",");
+            arrayList3.clear();
+            for (String str : split) {
+                try {
+                    arrayList3.add(Long.valueOf(Long.parseLong(str)));
+                } catch (Exception unused) {
+                }
+            }
         }
-        uraVar.setGravity(i);
-        es7.i(uraVar);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.e = uraVar2;
-        uraVar2.setTextSize(14);
-        vub.W(uraVar2, i2, stbVar);
-        uraVar2.setGravity(pf6.a0 ? 5 : 3);
-        es7.i(uraVar2);
-        addView(uraVar2);
-        di2 di2Var = new di2(21, stbVar, context);
-        this.f = di2Var;
-        int i3 = xtb.B5;
-        int i4 = xtb.j7;
-        di2Var.b(i3, i4, xtb.C5);
-        di2Var.setDrawUnchecked(true);
-        di2Var.setDrawBackgroundAsArc(10);
-        addView(di2Var);
-        di2Var.a(false, false);
-        di2Var.setVisibility(8);
-        RadioButton radioButton = new RadioButton(context);
-        this.h = radioButton;
-        radioButton.setSize(ol.M(20.0f));
-        vub.O(radioButton, i4, xtb.E5, stbVar);
-        addView(radioButton);
-        radioButton.setVisibility(8);
-        f();
+        String string2 = yg7.s1(this.a).Y3.getString("story_prv_grpcontacts", null);
+        if (string2 != null) {
+            String[] split2 = string2.split(";");
+            hashMap2.clear();
+            int i2 = 0;
+            while (i2 < split2.length) {
+                String[] split3 = split2[i2].split(",");
+                if (split3.length > 0) {
+                    try {
+                        long parseLong = Long.parseLong(split3[c2]);
+                        z = z2;
+                        ArrayList arrayList4 = new ArrayList();
+                        c = c2;
+                        for (int i3 = z; i3 < split3.length; i3++) {
+                            arrayList4.add(Long.valueOf(Long.parseLong(split3[i3])));
+                        }
+                        hashMap2.put(Long.valueOf(parseLong), arrayList4);
+                    } catch (Exception unused2) {
+                    }
+                    i2++;
+                    c2 = c;
+                    z2 = z;
+                }
+                z = z2;
+                c = c2;
+                i2++;
+                c2 = c;
+                z2 = z;
+            }
+        }
+        boolean z3 = z2;
+        ?? r23 = c2;
+        String string3 = yg7.s1(this.a).Y3.getString("story_prv_everyoneexcept", null);
+        if (string3 != null) {
+            String[] split4 = string3.split(",");
+            arrayList.clear();
+            for (int i4 = r23 == true ? 1 : 0; i4 < split4.length; i4++) {
+                try {
+                    arrayList.add(Long.valueOf(Long.parseLong(split4[i4])));
+                } catch (Exception unused3) {
+                }
+            }
+        }
+        String string4 = yg7.s1(this.a).Y3.getString("story_prv_grpeveryoneexcept", null);
+        if (string4 != null) {
+            String[] split5 = string4.split(";");
+            hashMap.clear();
+            for (int i5 = r23 == true ? 1 : 0; i5 < split5.length; i5++) {
+                String[] split6 = split5[i5].split(",");
+                if (split6.length > 0) {
+                    try {
+                        long parseLong2 = Long.parseLong(split6[r23 == true ? 1 : 0]);
+                        ArrayList arrayList5 = new ArrayList();
+                        for (int i6 = z3; i6 < split6.length; i6++) {
+                            arrayList5.add(Long.valueOf(Long.parseLong(split6[i6])));
+                        }
+                        hashMap.put(Long.valueOf(parseLong2), arrayList5);
+                    } catch (Exception unused4) {
+                    }
+                }
+            }
+        }
+        String string5 = yg7.s1(this.a).Y3.getString("story_prv_excluded", null);
+        if (string5 != null) {
+            String[] split7 = string5.split(",");
+            arrayList2.clear();
+            for (int i7 = r23 == true ? 1 : 0; i7 < split7.length; i7++) {
+                try {
+                    arrayList2.add(Long.valueOf(Long.parseLong(split7[i7])));
+                } catch (Exception unused5) {
+                }
+            }
+        }
+        this.p1 = H0(arrayList3, hashMap2).size();
+        this.l1 = H0(arrayList, hashMap).size();
+        this.s1 = !yg7.s1(this.a).Y3.getBoolean("story_noforwards", r23);
+        this.t1 = yg7.s1(this.a).Y3.getBoolean("story_keep", z3);
+        F0(context);
+        this.h1.setAdapter(new seb(this, context, (byte) 0));
+        oj7 a0 = oj7.a0(this.a);
+        a0.a.c(new heb(this, a0, (byte) 2));
+        yg7.s1(this.a).O1().R();
+        yg7.s1(this.a).O1().T();
     }
 
-    private void setSubtitle(CharSequence charSequence) {
-        ura uraVar = this.e;
-        ura uraVar2 = this.d;
-        if (charSequence == null) {
-            uraVar2.setTranslationY(0.0f);
-            uraVar.setVisibility(8);
+    public static HashSet H0(ArrayList arrayList, HashMap hashMap) {
+        HashSet hashSet = new HashSet();
+        if (arrayList != null) {
+            hashSet.addAll(arrayList);
+        }
+        if (hashMap != null) {
+            for (ArrayList arrayList2 : hashMap.values()) {
+                hashSet.addAll(arrayList2);
+            }
+        }
+        return hashSet;
+    }
+
+    public final void A0() {
+        View[] viewPages;
+        ffb ffbVar;
+        for (View view : this.h1.getViewPages()) {
+            if ((view instanceof mfb) && (ffbVar = ((mfb) view).y) != null) {
+                ol.u1(ffbVar.b);
+            }
+        }
+    }
+
+    public final void B0(pfb pfbVar, Runnable runnable, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        if (this.I1 != null) {
+            yg7 s1 = yg7.s1(this.a);
+            for (int i = 0; i < this.I1.size(); i++) {
+                String str = (String) this.I1.get(i);
+                TLObject c2 = s1.c2(str);
+                if (c2 instanceof TLRPC.User) {
+                    TLRPC.User user = (TLRPC.User) c2;
+                    TLRPC.User X1 = s1.X1(Long.valueOf(user.id));
+                    if (X1 != null) {
+                        user = X1;
+                    }
+                    if (!user.bot && !pfbVar.b(user)) {
+                        arrayList.add(str);
+                    }
+                }
+            }
+        }
+        a61 a61Var = null;
+        if (!arrayList.isEmpty() && !z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            for (int i2 = 0; i2 < Math.min(2, arrayList.size()); i2++) {
+                if (i2 > 0) {
+                    spannableStringBuilder.append((CharSequence) ", ");
+                }
+                SpannableString spannableString = new SpannableString("@" + ((String) arrayList.get(i2)));
+                spannableString.setSpan(new ydc(ol.o()), 0, spannableString.length(), 33);
+                spannableStringBuilder.append((CharSequence) spannableString);
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
+            String M0 = of6.M0(2131744129, null);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.S = M0;
+            pdVar.U = ol.H2(of6.M0(2131744128, null), spannableStringBuilder, "%s");
+            alertDialog$Builder.j(of6.M0(2131746459, null), new n98(this, pfbVar, runnable, (byte) 16));
+            np8.y(null, 2131752562, alertDialog$Builder, null);
             return;
         }
-        uraVar2.setTranslationY(ol.M(-9.0f));
-        uraVar.setTranslationY(ol.M(12.0f));
-        uraVar.l(charSequence, false);
-        uraVar.setVisibility(0);
+        View view = this.h1.getViewPages()[0];
+        if (view instanceof mfb) {
+            a61Var = ((mfb) view).w;
+        }
+        if (a61Var != null) {
+            a61Var.setLoading(true);
+        }
+        zeb zebVar = this.J1;
+        if (zebVar != null) {
+            zebVar.c(pfbVar, this.r1, this.s1, this.t1, this.w1, this.i1, this.x1, new heb(a61Var, runnable, (byte) 4), new ncb(a61Var, (byte) 5));
+        } else {
+            runnable.run();
+        }
     }
 
-    public final void a(int i, TLRPC.Chat chat) {
-        long j;
-        float f;
-        String lowerCase;
-        int i2;
-        int i3;
-        float f2;
-        int i4;
-        if (chat == null) {
-            j = 0;
-        } else {
-            j = -chat.id;
-        }
-        this.y = j;
-        oc0 oc0Var = this.b;
-        oc0Var.p(chat);
-        if (ne2.c0(chat)) {
-            f = 12.0f;
-        } else {
-            f = 20.0f;
-        }
-        int M = ol.M(f);
-        af0 af0Var = this.c;
-        af0Var.setRoundRadius(M);
-        af0Var.g(chat, oc0Var);
-        String str = chat.title;
-        ura uraVar = this.d;
-        uraVar.l(z00.f(uraVar, str, false, null, 0), false);
-        boolean[] zArr = this.x;
-        zArr[0] = false;
-        String str2 = "Members";
-        if (this.r) {
-            if (i <= 0) {
-                i = chat.participants_count;
+    public final ArrayList C0() {
+        ArrayList D0 = D0();
+        int i = 0;
+        while (i < D0.size()) {
+            TLObject tLObject = (TLObject) D0.get(i);
+            if ((tLObject instanceof TLRPC.User) && !((TLRPC.User) tLObject).close_friend) {
+                D0.remove(i);
+                i--;
             }
-            boolean V = ne2.V(chat);
-            if (i >= 1) {
-                if (V) {
-                    str2 = "Subscribers";
+            i++;
+        }
+        return D0;
+    }
+
+    public final ArrayList D0() {
+        TLRPC.User X1;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = ix2.r(this.a).f0;
+        if (arrayList2 == null || arrayList2.isEmpty()) {
+            ix2.r(this.a).A(0L, false);
+        }
+        yg7 s1 = yg7.s1(this.a);
+        if (arrayList2 != null) {
+            for (int i = 0; i < arrayList2.size(); i++) {
+                TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i);
+                if (tL_contact != null && (X1 = s1.X1(Long.valueOf(tL_contact.user_id))) != null && !lhc.D(X1) && !X1.bot && X1.id != 777000) {
+                    arrayList.add(X1);
                 }
-                lowerCase = pf6.G(i, str2, new Object[0]);
+            }
+        }
+        return arrayList;
+    }
+
+    @Override
+    public final void E() {
+        ds7.f(this.a).n(this, ds7.N);
+        ds7.f(this.a).n(this, ds7.b3);
+        ds7.f(this.a).n(this, ds7.d3);
+        super.E();
+    }
+
+    public final int E0(TLRPC.Chat chat) {
+        Integer num;
+        int i;
+        TLRPC.ChatFull N0 = yg7.s1(this.a).N0(chat.id);
+        if (N0 != null && (i = N0.participants_count) > 0) {
+            return i;
+        }
+        HashMap hashMap = this.F1;
+        if (hashMap != null && (num = (Integer) hashMap.get(Long.valueOf(chat.id))) != null) {
+            return num.intValue();
+        }
+        return chat.participants_count;
+    }
+
+    public final void F0(Context context) {
+        t31.a(this.c, new nz((byte) 14));
+        ds7.f(this.a).b(this, ds7.N);
+        ds7.f(this.a).b(this, ds7.b3);
+        ds7.f(this.a).b(this, ds7.d3);
+        int i = wtb.h5;
+        this.H1.setColor(wtb.v0(i, this.H0));
+        I(i);
+        this.b = new yeb(this, context);
+        is1 is1Var = new is1((byte) 8, context, this);
+        this.h1 = is1Var;
+        int i2 = this.s0;
+        is1Var.setPadding(i2, 0, i2, 0);
+        this.b.addView(this.h1, sye.e(-1, -1, 119));
+    }
+
+    public final void G0(boolean z) {
+        View[] viewPages;
+        this.P1 = z;
+        is1 is1Var = this.h1;
+        if (is1Var != null) {
+            for (View view : is1Var.getViewPages()) {
+                if (view instanceof mfb) {
+                    mfb mfbVar = (mfb) view;
+                    mfbVar.h(false);
+                    mfbVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void I0(int i) {
+        View[] viewPages;
+        this.y1 = i;
+        is1 is1Var = this.h1;
+        if (is1Var != null) {
+            for (View view : is1Var.getViewPages()) {
+                if (view instanceof mfb) {
+                    ((mfb) view).f(false);
+                }
+            }
+        }
+    }
+
+    public final void J0(Bitmap bitmap) {
+        BitmapDrawable bitmapDrawable;
+        View[] viewPages;
+        if (bitmap == null) {
+            bitmapDrawable = null;
+        } else {
+            bitmapDrawable = new BitmapDrawable(bitmap);
+        }
+        this.R1 = bitmapDrawable;
+        is1 is1Var = this.h1;
+        if (is1Var != null) {
+            for (View view : is1Var.getViewPages()) {
+                if (view instanceof mfb) {
+                    mfb mfbVar = (mfb) view;
+                    mfbVar.h(false);
+                    mfbVar.f(false);
+                }
+            }
+        }
+    }
+
+    public final void K0() {
+        this.A1 = true;
+        View[] viewPages = this.h1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof mfb) {
+            mfb mfbVar = (mfb) view;
+            mfbVar.b(mfbVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof mfb) {
+            mfb mfbVar2 = (mfb) view2;
+            mfbVar2.b(mfbVar2.a);
+        }
+    }
+
+    public final void L0(TLRPC.InputPeer inputPeer) {
+        this.i1 = inputPeer;
+        this.q1.clear();
+        View[] viewPages = this.h1.getViewPages();
+        View view = viewPages[0];
+        if (view instanceof mfb) {
+            mfb mfbVar = (mfb) view;
+            mfbVar.b(mfbVar.a);
+        }
+        View view2 = viewPages[1];
+        if (view2 instanceof mfb) {
+            mfb mfbVar2 = (mfb) view2;
+            mfbVar2.b(mfbVar2.a);
+        }
+    }
+
+    public final void M0(pfb pfbVar) {
+        if (pfbVar != null) {
+            HashMap hashMap = pfbVar.d;
+            int i = pfbVar.a;
+            ArrayList arrayList = pfbVar.c;
+            this.D1 = i;
+            if (i == 2) {
+                ArrayList arrayList2 = this.m1;
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+            } else if (i == 3) {
+                ArrayList arrayList3 = this.n1;
+                arrayList3.clear();
+                arrayList3.addAll(arrayList);
+                HashMap hashMap2 = this.o1;
+                hashMap2.clear();
+                hashMap2.putAll(hashMap);
+                this.p1 = H0(arrayList3, hashMap2).size();
+            } else if (i == 4) {
+                ArrayList arrayList4 = this.j1;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList);
+                HashMap hashMap3 = this.k1;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap);
+                this.l1 = H0(arrayList4, hashMap3).size();
+            }
+            if (i == 5) {
+                this.E1 = true;
+                this.C1 = 5;
+                ArrayList arrayList5 = this.z1;
+                arrayList5.clear();
+                arrayList5.addAll(pfbVar.f);
+                this.h1.setPosition(1);
+            }
+            View[] viewPages = this.h1.getViewPages();
+            View view = viewPages[0];
+            if (view instanceof mfb) {
+                mfb mfbVar = (mfb) view;
+                mfbVar.b(mfbVar.a);
+            }
+            View view2 = viewPages[1];
+            if (view2 instanceof mfb) {
+                mfb mfbVar2 = (mfb) view2;
+                mfbVar2.b(mfbVar2.a);
+            }
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        is1 is1Var = this.h1;
+        if (is1Var != null) {
+            int i3 = 0;
+            if (i == ds7.N) {
+                View[] viewPages = is1Var.getViewPages();
+                View view = viewPages[0];
+                if (view instanceof mfb) {
+                    ((mfb) view).h(true);
+                }
+                View view2 = viewPages[1];
+                if (view2 instanceof mfb) {
+                    ((mfb) view2).h(true);
+                }
+            } else if (i == ds7.b3) {
+                View[] viewPages2 = is1Var.getViewPages();
+                while (i3 < viewPages2.length) {
+                    View view3 = viewPages2[i3];
+                    if (view3 instanceof mfb) {
+                        mfb mfbVar = (mfb) view3;
+                        int i4 = mfbVar.a;
+                        if (i4 == 6) {
+                            mfbVar.a(true);
+                        } else if (i4 == 0) {
+                            mfbVar.h(true);
+                        }
+                    }
+                    i3++;
+                }
+            } else if (i == ds7.d3) {
+                View[] viewPages3 = is1Var.getViewPages();
+                while (i3 < viewPages3.length) {
+                    View view4 = viewPages3[i3];
+                    if (view4 instanceof mfb) {
+                        mfb mfbVar2 = (mfb) view4;
+                        if (mfbVar2.a == 0) {
+                            mfbVar2.h(true);
+                        }
+                    }
+                    i3++;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        pfb pfbVar;
+        pfb pfbVar2;
+        pic picVar = this.K1;
+        ArrayList arrayList = this.m1;
+        HashMap hashMap = this.k1;
+        ArrayList arrayList2 = this.j1;
+        HashMap hashMap2 = this.o1;
+        ArrayList arrayList3 = this.n1;
+        if (picVar != null) {
+            int i = this.D1;
+            if (i == 3) {
+                pfbVar2 = new pfb(this.D1, this.a, new ArrayList(H0(arrayList3, hashMap2)));
+                ArrayList arrayList4 = pfbVar2.c;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList3);
+                HashMap hashMap3 = pfbVar2.d;
+                hashMap3.clear();
+                hashMap3.putAll(hashMap2);
+            } else if (i == 4) {
+                pfbVar2 = new pfb(this.D1, this.a, new ArrayList(H0(arrayList2, hashMap)));
+                ArrayList arrayList5 = pfbVar2.c;
+                arrayList5.clear();
+                arrayList5.addAll(arrayList2);
+                HashMap hashMap4 = pfbVar2.d;
+                hashMap4.clear();
+                hashMap4.putAll(hashMap);
             } else {
-                if (V) {
-                    i4 = 2131751347;
+                int i2 = this.a;
+                if (i == 2) {
+                    pfbVar = new pfb(i, i2, arrayList);
                 } else {
-                    i4 = 2131754872;
+                    pfbVar = new pfb(i, i2, (ArrayList) null);
                 }
-                lowerCase = pf6.M0(i4, null);
+                pfbVar2 = pfbVar;
             }
-        } else if (ne2.T(chat) && !chat.megagroup) {
-            if (i >= 1) {
-                lowerCase = pf6.H(',', "Subscribers", i - 1);
-            } else if (!ne2.t0(chat)) {
-                lowerCase = pf6.M0(2131752291, null).toLowerCase();
-            } else {
-                lowerCase = pf6.M0(2131752280, null).toLowerCase();
+            this.K1.a(pfbVar2);
+            this.K1 = null;
+        }
+        t31.h(this.c);
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap2.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(";");
             }
-        } else if (i >= 1) {
-            lowerCase = pf6.H(',', "Members", i - 1);
-        } else if (chat.has_geo) {
-            lowerCase = pf6.M0(2131748385, null);
-        } else if (!ne2.t0(chat)) {
-            lowerCase = pf6.M0(2131748384, null).toLowerCase();
-        } else {
-            lowerCase = pf6.M0(2131748381, null).toLowerCase();
+            sb.append(entry.getKey());
+            sb.append(",");
+            sb.append(TextUtils.join(",", (Iterable) entry.getValue()));
         }
-        setSubtitle(lowerCase);
-        if (zArr[0]) {
-            i2 = xtb.n5;
-        } else {
-            i2 = xtb.r5;
+        StringBuilder sb2 = new StringBuilder();
+        for (Map.Entry entry2 : hashMap.entrySet()) {
+            if (sb2.length() > 0) {
+                sb2.append(";");
+            }
+            sb2.append(entry2.getKey());
+            sb2.append(",");
+            sb2.append(TextUtils.join(",", (Iterable) entry2.getValue()));
         }
-        vub.W(this.e, i2, this.a);
-        if (this.s) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        this.f.setVisibility(i3);
-        this.h.setVisibility(8);
-        if (i > 200) {
-            f2 = 0.3f;
-        } else {
-            f2 = 1.0f;
-        }
-        b(false, f2);
+        yg7.s1(this.a).Y3.edit().putString("story_prv_everyoneexcept", TextUtils.join(",", arrayList2)).putString("story_prv_grpeveryoneexcept", sb2.toString()).putString("story_prv_contacts", TextUtils.join(",", arrayList3)).putString("story_prv_grpcontacts", sb.toString()).putString("story_prv_excluded", TextUtils.join(",", arrayList)).putBoolean("story_noforwards", !this.s1).putBoolean("story_keep", this.t1).apply();
+        super.dismiss();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.G6));
-    }
-
-    public final void b(boolean z, float f) {
-        RadioButton radioButton = this.h;
-        di2 di2Var = this.f;
-        if (z) {
-            if (Math.abs(di2Var.getAlpha() - f) > 0.1d) {
-                di2Var.animate().cancel();
-                di2Var.animate().alpha(f).start();
-            }
-            if (Math.abs(radioButton.getAlpha() - f) > 0.1d) {
-                radioButton.animate().cancel();
-                radioButton.animate().alpha(f).start();
-                return;
-            }
-            return;
-        }
-        di2Var.animate().cancel();
-        di2Var.setAlpha(f);
-        radioButton.animate().cancel();
-        radioButton.setAlpha(f);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        di2 di2Var = this.f;
-        if (di2Var.getVisibility() == 0) {
-            di2Var.a(z, z2);
-        }
-        RadioButton radioButton = this.h;
-        if (radioButton.getVisibility() == 0) {
-            radioButton.a(z, z2);
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        boolean z3;
-        this.r = z;
-        if (z2 != this.s) {
-            this.s = z2;
-            f();
-        }
-        if (!this.s) {
-            this.h.setVisibility(8);
-            this.f.setVisibility(8);
-        }
-        if (!this.E && (this.s || !this.r)) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        setWillNotDraw(z3);
-    }
-
-    public final void e(int i, int i2, TLRPC.User user) {
-        stb stbVar = this.a;
-        ura uraVar = this.d;
-        ura uraVar2 = this.e;
-        oc0 oc0Var = this.b;
-        int i3 = 0;
-        if (i == 4) {
-            uraVar.l(pf6.M0(2131744168, null), false);
-            if (i2 == 1 && user != null) {
-                setSubtitle(g(z00.f(uraVar2, pf6.a0(null, null, 2131744164, mhc.r(user)), false, null, 0)));
-            } else if (i2 > 0) {
-                setSubtitle(g(pf6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
-            } else {
-                setSubtitle(g(pf6.M0(2131744169, null)));
-            }
-            vub.W(uraVar2, xtb.n5, stbVar);
-            oc0Var.f(7);
-            oc0Var.h(-15292942, -15630089);
-        } else if (i == 2) {
-            uraVar.l(pf6.M0(2131744170, null), false);
-            if (i2 == 1 && user != null) {
-                setSubtitle(g(z00.f(uraVar2, pf6.a0(null, null, 2131744164, mhc.r(user)), false, null, 0)));
-            } else if (i2 > 0) {
-                setSubtitle(g(pf6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
-            } else {
-                setSubtitle(g(pf6.M0(2131744169, null)));
-            }
-            vub.W(uraVar2, xtb.n5, stbVar);
-            oc0Var.f(4);
-            oc0Var.h(-3905294, -6923014);
-        } else if (i == 1) {
-            uraVar.l(pf6.M0(2131744172, null), false);
-            if (i2 == 1 && user != null) {
-                setSubtitle(g(z00.f(uraVar2, mhc.r(user), false, null, 0)));
-            } else if (i2 > 0) {
-                setSubtitle(g(pf6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
-            } else {
-                setSubtitle(g(pf6.M0(2131744171, null)));
-            }
-            vub.W(uraVar2, xtb.n5, stbVar);
-            oc0Var.f(15);
-            oc0Var.h(-7808710, -13781445);
-        } else if (i == 3) {
-            uraVar.l(pf6.M0(2131744160, null), false);
-            if (i2 == 1 && user != null) {
-                setSubtitle(g(z00.f(uraVar2, mhc.r(user), false, null, 0)));
-            } else if (i2 > 0) {
-                setSubtitle(g(pf6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
-            } else {
-                setSubtitle(g(pf6.M0(2131744159, null)));
-            }
-            vub.W(uraVar2, xtb.n5, stbVar);
-            oc0Var.f(6);
-            oc0Var.h(-18621, -618956);
-        }
-        this.f.setVisibility(8);
-        if (!this.s) {
-            i3 = 8;
-        }
-        this.h.setVisibility(i3);
-        af0 af0Var = this.c;
-        af0Var.setImageDrawable(oc0Var);
-        af0Var.setRoundRadius(ol.M(20.0f));
-    }
-
-    public final void f() {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        int i3;
-        float f3;
-        float f4;
-        int i4;
-        int i5;
-        float f5;
-        int i6;
-        int i7;
-        int i8 = 3;
-        if (pf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        int i9 = i | 16;
-        boolean z = this.s;
-        if (z) {
-            f = 53.0f;
-        } else {
-            f = 16.0f;
-        }
-        if (z) {
-            f2 = 53.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        this.c.setLayoutParams(tye.d(40, 40.0f, i9, f, 0.0f, f2, 0.0f));
-        boolean z2 = pf6.a0;
-        if (z2) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i10 = i2 | 16;
-        int i11 = 68;
-        float f6 = 20.0f;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            if (this.s) {
-                i3 = 105;
-            } else {
-                i3 = 68;
-            }
-            f3 = i3;
-        }
-        if (z2) {
-            if (this.s) {
-                i7 = 105;
-            } else {
-                i7 = 68;
-            }
-            f4 = i7;
-        } else {
-            f4 = 20.0f;
-        }
-        this.d.setLayoutParams(tye.d(-1, -2.0f, i10, f3, 0.0f, f4, 0.0f));
-        boolean z3 = pf6.a0;
-        if (z3) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i12 = i4 | 16;
-        if (z3) {
-            f5 = 20.0f;
-        } else {
-            if (this.s) {
-                i5 = 105;
-            } else {
-                i5 = 68;
-            }
-            f5 = i5;
-        }
-        if (z3) {
-            if (this.s) {
-                i11 = 105;
-            }
-            f6 = i11;
-        }
-        this.e.setLayoutParams(tye.d(-1, -2.0f, i12, f5, 0.0f, f6, 0.0f));
-        if (pf6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        this.f.setLayoutParams(tye.d(24, 24.0f, i6 | 16, 13.0f, 0.0f, 14.0f, 0.0f));
-        if (pf6.a0) {
-            i8 = 5;
-        }
-        this.h.setLayoutParams(tye.d(22, 22.0f, i8 | 16, 14.0f, 0.0f, 15.0f, 0.0f));
-    }
-
-    public final SpannableStringBuilder g(CharSequence charSequence) {
-        SpannableString spannableString = new SpannableString(">");
-        Drawable drawable = getContext().getResources().getDrawable(2131230878);
-        mo2 mo2Var = new mo2(2, drawable);
-        drawable.setBounds(0, ol.M(1.0f), ol.M(11.0f), ol.M(12.0f));
-        spannableString.setSpan(mo2Var, 0, spannableString.length(), 33);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append(charSequence).append((CharSequence) " ").append((CharSequence) spannableString);
-        return spannableStringBuilder;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (this.E) {
-            int v0 = xtb.v0(xtb.d7, this.a);
-            Paint paint2 = this.n;
-            paint2.setColor(v0);
-            if (pf6.a0) {
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, getHeight() - 1, getWidth() - ol.M(105.0f), getHeight(), paint2);
-            } else {
-                canvas2 = canvas;
-                canvas2.drawRect(ol.M(105.0f), getHeight() - 1, getWidth(), getHeight(), paint2);
-            }
-        } else {
-            canvas2 = canvas;
-        }
-        Path path = this.F;
-        if (path != null && (paint = this.G) != null && !this.s && this.r && this.w) {
-            canvas2.drawPath(path, paint);
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rfb.onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int measuredWidth;
-        float f2;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r && !this.s) {
-            f = 62.0f;
-        } else {
-            f = 56.0f;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(f), 1073741824));
-        if (!this.s && this.r) {
-            Path path = this.F;
-            if (path == null) {
-                this.F = new Path();
-            } else {
-                path.rewind();
-            }
-            if (pf6.a0) {
-                measuredWidth = ol.M(31.0f);
-            } else {
-                measuredWidth = getMeasuredWidth() - ol.M(31.0f);
-            }
-            float f3 = measuredWidth;
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            if (pf6.a0) {
-                f2 = -1.0f;
-            } else {
-                f2 = 1.0f;
-            }
-            this.F.moveTo(f3, measuredHeight - ol.M(6.0f));
-            this.F.lineTo((f2 * ol.M(6.0f)) + f3, measuredHeight);
-            this.F.lineTo(f3, measuredHeight + ol.M(6.0f));
-            if (this.G == null) {
-                Paint paint = new Paint(1);
-                this.G = paint;
-                paint.setStyle(Paint.Style.STROKE);
-                this.G.setStrokeCap(Paint.Cap.ROUND);
-            }
-            this.G.setStrokeWidth(ol.O(1.86f));
-            this.G.setColor(xtb.p1(0.3f, xtb.v0(xtb.G6, this.a)));
-        }
-    }
-
-    public void set(Object obj) {
-        int i;
-        boolean z = obj instanceof TLRPC.User;
-        ura uraVar = this.d;
-        if (z) {
-            uraVar.setTypeface(ol.o());
-            uraVar.setTranslationX(0.0f);
-            setUser((TLRPC.User) obj);
-        } else if (obj instanceof TLRPC.Chat) {
-            uraVar.setTypeface(ol.o());
-            uraVar.setTranslationX(0.0f);
-            a(0, (TLRPC.Chat) obj);
-        } else if (obj instanceof String) {
-            uraVar.setTypeface(null);
-            int i2 = -ol.M(52.0f);
-            if (pf6.a0) {
-                i = -1;
-            } else {
-                i = 1;
-            }
-            uraVar.setTranslationX(i2 * i);
-            uraVar.l((String) obj, false);
-        }
-    }
-
-    public void setDivider(boolean z) {
-        boolean z2;
-        this.E = z;
-        if (!z && (this.s || !this.r)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        setWillNotDraw(z2);
-    }
-
-    public void setRedCheckbox(boolean z) {
-        int i;
-        if (z) {
-            i = xtb.nk;
-        } else {
-            i = xtb.B5;
-        }
-        this.f.b(i, xtb.j7, xtb.C5);
-    }
-
-    public void setUser(TLRPC.User user) {
-        long j;
-        int i;
-        if (user == null) {
-            j = 0;
-        } else {
-            j = user.id;
-        }
-        this.y = j;
-        oc0 oc0Var = this.b;
-        oc0Var.q(user);
-        int M = ol.M(20.0f);
-        af0 af0Var = this.c;
-        af0Var.setRoundRadius(M);
-        af0Var.g(user, oc0Var);
-        String r = mhc.r(user);
-        ura uraVar = this.d;
-        int i2 = 0;
-        uraVar.l(z00.f(uraVar, r, false, null, 0), false);
-        boolean[] zArr = this.x;
-        zArr[0] = false;
-        boolean z = this.r;
-        stb stbVar = this.a;
-        ura uraVar2 = this.e;
-        if (z) {
-            setSubtitle(pf6.M0(2131742987, null));
-            vub.W(uraVar2, xtb.r5, stbVar);
-        } else {
-            setSubtitle(pf6.d0(ygc.t0, user, zArr, null));
-            if (zArr[0]) {
-                i = xtb.n5;
-            } else {
-                i = xtb.r5;
-            }
-            vub.W(uraVar2, i, stbVar);
-        }
-        if (!this.s) {
-            i2 = 8;
-        }
-        di2 di2Var = this.f;
-        di2Var.setVisibility(i2);
-        di2Var.setAlpha(1.0f);
-        this.h.setVisibility(8);
-    }
-
-    @Override
-    public final void updateColors() {
+    public final void l0() {
+        super.l0();
         try {
-            Paint paint = this.G;
-            if (paint != null) {
-                paint.setColor(xtb.p1(0.3f, xtb.v0(xtb.G6, this.a)));
-                invalidate();
+            this.H1.setColor(wtb.v0(wtb.h5, this.H0));
+            ViewGroup viewGroup = this.b;
+            if (viewGroup != null) {
+                viewGroup.invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.h1.getCurrentPosition() > 0) {
+            A0();
+            is1 is1Var = this.h1;
+            is1Var.D(is1Var.getCurrentPosition() - 1);
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
+    public final boolean z() {
+        View currentView = this.h1.getCurrentView();
+        if (currentView instanceof mfb) {
+            return ((mfb) currentView).T;
+        }
+        return true;
+    }
+
+    public final void z0(boolean z) {
+        View[] viewPages;
+        this.u1 = z;
+        is1 is1Var = this.h1;
+        if (is1Var != null) {
+            for (View view : is1Var.getViewPages()) {
+                if (view instanceof mfb) {
+                    ((mfb) view).f(false);
+                }
+            }
+        }
+    }
+
+    public rfb(Context context, rtb rtbVar) {
+        super(1, rtbVar, context, true);
+        this.j1 = new ArrayList();
+        this.k1 = new HashMap();
+        this.l1 = 0;
+        this.m1 = new ArrayList();
+        this.n1 = new ArrayList();
+        this.o1 = new HashMap();
+        this.p1 = 0;
+        this.q1 = new HashSet();
+        this.r1 = true;
+        this.s1 = true;
+        this.t1 = false;
+        this.u1 = true;
+        this.v1 = true;
+        this.w1 = false;
+        this.x1 = 0;
+        this.y1 = 1;
+        this.z1 = new ArrayList();
+        this.C1 = 1;
+        this.D1 = 4;
+        this.F1 = new HashMap();
+        this.G1 = 86400;
+        this.H1 = new Paint(1);
+        this.O1 = true;
+        this.P1 = false;
+        F0(context);
+        this.h1.setAdapter(new seb(this, context, (byte) 1));
     }
 }

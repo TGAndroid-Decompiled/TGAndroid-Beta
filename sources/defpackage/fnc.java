@@ -1,28 +1,15 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
 import android.view.View;
 public abstract class fnc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
     }
 
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

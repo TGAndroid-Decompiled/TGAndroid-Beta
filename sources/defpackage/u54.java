@@ -18,7 +18,7 @@ public final class u54 extends FrameLayout {
         setWillNotDraw(false);
         t54 t54Var = new t54(activity);
         this.a = t54Var;
-        addView(t54Var, tye.e(52, 52, 5));
+        addView(t54Var, sye.e(52, 52, 5));
         TransitionSet transitionSet = new TransitionSet();
         this.b = transitionSet;
         transitionSet.setOrdering(0);

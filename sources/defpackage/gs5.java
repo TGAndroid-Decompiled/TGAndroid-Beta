@@ -1,13 +1,14 @@
 package defpackage;
-public final class gs5 extends bs5 {
-    @Override
-    public final cs5 a(Object obj) {
-        c(obj);
-        return this;
+public final class gs5 extends v2 {
+    public final is5 d;
+
+    public gs5(is5 is5Var, int i) {
+        super(is5Var.size(), i);
+        this.d = is5Var;
     }
 
-    public final te9 f() {
-        this.c = true;
-        return js5.o(this.b, this.a);
+    @Override
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class h6 implements lw7, md, b25 {
+public final class h6 implements kw7, md, a25 {
     public final byte a;
     public final e b;
 
@@ -13,7 +13,7 @@ public final class h6 implements lw7, md, b25 {
 
     @Override
     public final int g() {
-        return this.b.getThemedColor(xtb.a7);
+        return this.b.getThemedColor(wtb.a7);
     }
 
     @Override
@@ -22,8 +22,8 @@ public final class h6 implements lw7, md, b25 {
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
+    public final d9d p0(View view, d9d d9dVar) {
         byte b = this.a;
-        return this.b.onInsetsInternal(view, e9dVar);
+        return this.b.onInsetsInternal(view, d9dVar);
     }
 }

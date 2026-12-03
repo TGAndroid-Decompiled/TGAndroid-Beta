@@ -74,7 +74,7 @@ public final class ez3 extends PopupWindow {
             super.showAsDropDown(view, i, i2);
             a(view);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

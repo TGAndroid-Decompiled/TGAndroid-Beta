@@ -1,50 +1,24 @@
 package defpackage;
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-public final class i36 implements Predicate {
-    public final byte a;
-    public final String b;
+import android.view.View;
+import org.telegram.ui.LanguageSelectActivity;
+public final class i36 extends yd3 {
+    public final LanguageSelectActivity F;
 
-    public i36(String str, byte b) {
-        this.a = b;
-        this.b = str;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+    public i36(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                if (str2 == null || !str2.equals(str)) {
-                    return false;
-                }
-                return true;
+    public final void P(od9 od9Var) {
+        View view;
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        lc9 lc9Var = languageSelectActivity.b;
+        int i = lc9Var.D1;
+        if (i != -1 && (view = lc9Var.E1) != null) {
+            lc9Var.s1(i, view);
+            lc9Var.invalidate();
         }
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class cp2 implements oic, nj7 {
+public final class cp2 implements nic, mj7 {
     public final gp2 a;
 
     @Override
@@ -18,6 +18,6 @@ public final class cp2 implements oic, nj7 {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.b0((cec) obj);
+        this.a.b0((bec) obj);
     }
 }

@@ -1,49 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import android.util.Log;
-public final class q45 {
-    public static q45 b;
-    public final Context a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class q45 extends c4 {
+    public static final Parcelable.Creator<q45> CREATOR = new dgd((byte) 16);
+    public final boolean a;
 
-    public q45(Context context) {
-        this.a = context.getApplicationContext();
+    public q45(boolean z) {
+        this.a = z;
     }
 
-    public static q45 a(Context context) {
-        q45 q45Var;
-        v2f.h(context);
-        synchronized (q45.class) {
-            q45Var = b;
-            if (q45Var == null) {
-                pgf.a(context);
-                q45Var = new q45(context);
-                b = q45Var;
-            }
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof q45) || this.a != ((q45) obj).a) {
+            return false;
         }
-        return q45Var;
+        return true;
     }
 
-    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q45.b(android.content.pm.PackageInfo, boolean):boolean");
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public static eye c(PackageInfo packageInfo, eye... eyeVarArr) {
-        Signature[] signatureArr = packageInfo.signatures;
-        if (signatureArr != null) {
-            if (signatureArr.length != 1) {
-                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
-                return null;
-            }
-            l3f l3fVar = new l3f(packageInfo.signatures[0].toByteArray());
-            for (int i = 0; i < eyeVarArr.length; i++) {
-                if (eyeVarArr[i].equals(l3fVar)) {
-                    return eyeVarArr[i];
-                }
-            }
-        }
-        return null;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

@@ -1,28 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class sr9 extends bec {
-    public static final int b = 0;
+import org.telegram.tgnet.tl.TL_iv;
+public final class sr9 {
+    public final TL_iv.PageBlock a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
 
-    static {
-        bec.h(new bec());
+    public sr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        this.a = pageBlock;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((ur9) view).d((jl0) cecVar.H, (rr9) cecVar.I, cecVar.s);
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        ur9 ur9Var = new ur9(context, stbVar);
-        ur9Var.setBackground(new em9(xtb.v0(xtb.d6, stbVar)));
-        return ur9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public sr9(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, false, false);
     }
 }

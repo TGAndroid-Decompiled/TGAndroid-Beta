@@ -1,82 +1,55 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class n5d extends BufferedOutputStream {
-    public final void a(m5d m5dVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (m5dVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (m5dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (m5dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (m5dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (m5dVar.e & 15));
-        byte[] bArr2 = m5dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = m5dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
+import java.util.ArrayList;
+public abstract class n5d extends Thread {
+    public final h5d a;
+
+    public n5d(String str, h5d h5dVar, int i) {
+        super(str);
+        this.a = h5dVar;
+    }
+
+    public abstract void a();
+
+    @Override
+    public final void run() {
+        pk4 pk4Var = this.a.d;
+        int i = 0;
+        if (pk4Var != null) {
+            ArrayList arrayList = (ArrayList) pk4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                k75 k75Var = (k75) obj;
+                try {
+                    try {
+                        k75Var.getClass();
+                    } catch (Throwable unused) {
+                        k75Var.getClass();
+                    }
+                } catch (Throwable unused2) {
                 }
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        nk7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = m5dVar.g;
-        if (bArr5 == null) {
-            return;
+        a();
+        if (pk4Var != null) {
+            ArrayList arrayList2 = (ArrayList) pk4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                k75 k75Var2 = (k75) obj2;
+                try {
+                    try {
+                        k75Var2.getClass();
+                    } catch (Throwable unused3) {
+                        k75Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
-        }
-        write(bArr6);
     }
 }

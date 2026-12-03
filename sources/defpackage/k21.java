@@ -24,8 +24,8 @@ public final class k21 implements View.OnLayoutChangeListener {
             x21Var.onShow();
             e eVar = t31Var.g;
             boolean z = this.a;
-            if (z && (eVar instanceof joc)) {
-                eVar = ((joc) eVar).c0();
+            if (z && (eVar instanceof ioc)) {
+                eVar = ((ioc) eVar).c0();
             }
             FrameLayout frameLayout = t31Var.h;
             if (eVar == null || (p21Var = eVar.getBulletinDelegate()) == null) {
@@ -42,8 +42,8 @@ public final class k21 implements View.OnLayoutChangeListener {
                 p21Var = new wg0(eVar, (byte) 1);
                 t31Var.q = p21Var;
             }
-            nva nvaVar = t31Var.d;
-            if (nvaVar == null || !nvaVar.f) {
+            mva mvaVar = t31Var.d;
+            if (mvaVar == null || !mvaVar.f) {
                 if (p21Var != null) {
                     i9 = p21Var.e(t31Var.a);
                 } else {
@@ -58,7 +58,7 @@ public final class k21 implements View.OnLayoutChangeListener {
             if (eVar != null) {
                 eVar.setupBulletinGlass(t31Var);
             }
-            if (zg7.e1().getBoolean("view_animations", true) && !t31Var.t) {
+            if (yg7.e1().getBoolean("view_animations", true) && !t31Var.t) {
                 if (x21Var != null && t31Var.r == null) {
                     t31Var.r = x21Var.createTransition();
                 }

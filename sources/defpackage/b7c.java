@@ -1,49 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class b7c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+import android.animation.ValueAnimator;
+public final class b7c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final d7c b;
 
-    public b7c(Context context) {
-        this.a = z00.e(context, 2131231911);
+    public b7c(d7c d7cVar, byte b) {
+        this.a = b;
+        this.b = d7cVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Paint paint = this.b;
-        canvas.drawRoundRect(this.c, ol.M(10.0f), ol.M(10.0f), paint);
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - ol.M(12.0f);
-        int centerY = rect.centerY() - ol.M(12.0f);
-        this.a.setBounds(centerX, centerY, ol.M(24.0f) + centerX, ol.M(24.0f) + centerY);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d7c d7cVar = this.b;
+        switch (b) {
+            case 0:
+                no4 no4Var = d7cVar.f;
+                no4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                no4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                no4Var.invalidate();
+                return;
+            default:
+                d7cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d7cVar.h();
+                return;
+        }
     }
 }

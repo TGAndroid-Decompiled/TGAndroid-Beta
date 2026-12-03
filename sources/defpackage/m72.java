@@ -13,7 +13,7 @@ public final class m72 {
     public TextPaint C;
     public final n72 O;
     public n72 a;
-    public ls6 b;
+    public ks6 b;
     public ImageReceiver c;
     public ImageReceiver d;
     public boolean e;
@@ -21,7 +21,7 @@ public final class m72 {
     public float m;
     public float n;
     public float o;
-    public eva s;
+    public dva s;
     public Bitmap v;
     public RectF f = null;
     public final RectF g = new RectF();
@@ -72,7 +72,7 @@ public final class m72 {
             RectF e = e(c());
             float f2 = 1.0f - S1;
             float f3 = S1 + 1.0f;
-            e.set(ny6.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, ny6.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
+            e.set(my6.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, my6.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
             return e;
         }
         RectF rectF = this.y;
@@ -92,13 +92,13 @@ public final class m72 {
         return m72Var;
     }
 
-    public final void d(j72 j72Var, l87 l87Var, boolean z) {
+    public final void d(j72 j72Var, k87 k87Var, boolean z) {
         float f;
         float f2;
         float f3;
         RectF rectF = this.g;
-        if (j72Var != null && l87Var != null) {
-            this.i = l87Var.l;
+        if (j72Var != null && k87Var != null) {
+            this.i = k87Var.l;
             RectF rectF2 = this.q;
             if (z) {
                 float c = c();
@@ -113,16 +113,16 @@ public final class m72 {
                 this.j = ol.S1(this.j, this.k, c);
                 this.h = SystemClock.elapsedRealtime();
             }
-            float f4 = l87Var.o;
+            float f4 = k87Var.o;
             float f5 = j72Var.b;
             float f6 = f4 / f5;
-            float f7 = l87Var.n;
+            float f7 = k87Var.n;
             float f8 = j72Var.a;
             float f9 = f7 / f8;
             this.k = 1.0f;
-            rectF.set(f6, f9, (l87Var.e / f5) + f6, (l87Var.f / f8) + f9);
+            rectF.set(f6, f9, (k87Var.e / f5) + f6, (k87Var.f / f8) + f9);
             float M = ol.M(2.0f);
-            float M2 = ol.M(mka.T0 - 1);
+            float M2 = ol.M(lka.T0 - 1);
             int i = this.i;
             if ((i & 5) == 5) {
                 f = M2;
@@ -209,11 +209,11 @@ public final class m72 {
         return rectF2;
     }
 
-    public final void f(ls6 ls6Var) {
+    public final void f(ks6 ks6Var) {
         o72 o72Var = this.O.z;
-        this.b = ls6Var;
-        if (ls6Var.b) {
-            this.r = ol.h0(ls6Var.E, false, false);
+        this.b = ks6Var;
+        if (ks6Var.b) {
+            this.r = ol.h0(ks6Var.E, false, false);
         } else {
             this.r = null;
         }
@@ -222,28 +222,28 @@ public final class m72 {
             this.c = new ImageReceiver(o72Var);
             this.d = new ImageReceiver(o72Var);
             imageReceiver = this.c;
-            imageReceiver.h1 = new f11(this, ls6Var, (byte) 27);
+            imageReceiver.h1 = new f11(this, ks6Var, (byte) 27);
         }
         ImageReceiver imageReceiver2 = imageReceiver;
-        int i = ls6Var.C;
-        String str = ls6Var.c;
+        int i = ks6Var.C;
+        String str = ks6Var.c;
         if (str != null) {
-            imageReceiver2.Z(dr5.g(str), null, null, null, xtb.R4, 0L, null, null, 0);
-        } else if (ls6Var.I != null) {
-            if (ls6Var.b) {
-                StringBuilder m = dn9.m(i, "vthumb://", ":");
-                m.append(ls6Var.I);
-                imageReceiver2.Z(dr5.g(m.toString()), null, null, null, xtb.R4, 0L, null, null, 0);
+            imageReceiver2.Z(cr5.g(str), null, null, null, wtb.R4, 0L, null, null, 0);
+        } else if (ks6Var.I != null) {
+            if (ks6Var.b) {
+                StringBuilder m = cn9.m(i, "vthumb://", ":");
+                m.append(ks6Var.I);
+                imageReceiver2.Z(cr5.g(m.toString()), null, null, null, wtb.R4, 0L, null, null, 0);
                 this.c.u0 = true;
                 return;
             }
-            imageReceiver2.o0(ls6Var.J, 0, true);
+            imageReceiver2.o0(ks6Var.J, 0, true);
             ImageReceiver imageReceiver3 = this.c;
-            StringBuilder m2 = dn9.m(i, "thumb://", ":");
-            m2.append(ls6Var.I);
-            imageReceiver3.Z(dr5.g(m2.toString()), null, null, null, xtb.R4, 0L, null, null, 0);
+            StringBuilder m2 = cn9.m(i, "thumb://", ":");
+            m2.append(ks6Var.I);
+            imageReceiver3.Z(cr5.g(m2.toString()), null, null, null, wtb.R4, 0L, null, null, 0);
         } else {
-            imageReceiver2.g0(xtb.R4);
+            imageReceiver2.g0(wtb.R4);
         }
     }
 }

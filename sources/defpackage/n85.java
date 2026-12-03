@@ -1,19 +1,51 @@
 package defpackage;
 
+import org.json.JSONObject;
 import org.telegram.tgnet.tl.TL_wallet;
 public final class n85 {
-    public final String a;
-    public final String b;
-    public final String c;
+    public final TL_wallet.tonConnectSession a;
+    public final int b;
+    public final int c;
     public final String d;
-    public TL_wallet.tonConnectSession e;
-    public boolean f;
+    public final String e;
+    public final q85 f;
+    public final byte[] g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final int l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public Runnable r;
 
-    public n85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
-        this.e = tonconnectsession;
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
+    public n85(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
+        q85 q85Var;
+        this.a = tonconnectpending.session;
+        this.b = tonconnectrequest.msg_id;
+        this.c = tonconnectrequest.expires;
+        tonconnectrequest.body.clone();
+        this.i = tonconnectrequest.trace_id;
+        this.d = jSONObject.getString("id");
+        this.e = jSONObject.optString("method");
+        int optInt = jSONObject.optInt("errorCode", -1);
+        this.l = optInt;
+        String str2 = null;
+        this.j = jSONObject.optString("errorMessage", null);
+        if (optInt < 0 && jSONObject.has("transaction")) {
+            q85Var = new q85(jSONObject.getJSONObject("transaction"));
+        } else {
+            q85Var = null;
+        }
+        this.f = q85Var;
+        if (optInt < 0 && jSONObject.has("data")) {
+            str2 = jSONObject.getJSONObject("data").toString();
+        }
+        this.k = str2;
+        this.h = str;
+        this.g = (byte[]) bArr.clone();
     }
 }

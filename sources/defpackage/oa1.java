@@ -11,7 +11,7 @@ import org.webrtc.RendererCommon;
 public final class oa1 extends ViewGroup {
     public final na1 E;
     public final FrameLayout a;
-    public final ksc b;
+    public final jsc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -37,19 +37,19 @@ public final class oa1 extends ViewGroup {
         frameLayout.setOutlineProvider(new am0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
         frameLayout.setElevation(ol.M(2.0f));
-        ksc kscVar = new ksc(launchActivity, false, true, false, false);
-        this.b = kscVar;
+        jsc jscVar = new jsc(launchActivity, false, true, false, false);
+        this.b = jscVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        jsc jscVar = kscVar.d;
-        jscVar.setScalingType(scalingType);
-        jscVar.setEnableHardwareScaler(true);
-        jscVar.setMirror(true);
-        kscVar.b0 = (byte) 0;
-        View view = kscVar.h;
+        isc iscVar = jscVar.d;
+        iscVar.setScalingType(scalingType);
+        iscVar.setEnableHardwareScaler(true);
+        iscVar.setMirror(true);
+        jscVar.b0 = (byte) 0;
+        View view = jscVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(kscVar);
+        frameLayout.addView(jscVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);

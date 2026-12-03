@@ -7,24 +7,24 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Shader;
 public final class qs2 extends ps2 {
-    public final dia d;
+    public final cia d;
 
     public qs2() {
         super((byte) 0);
-        this.d = new dia(Shader.TileMode.CLAMP);
+        this.d = new cia(Shader.TileMode.CLAMP);
     }
 
     @Override
-    public final void F(Canvas canvas, t1d t1dVar) {
+    public final void F(Canvas canvas, s1d s1dVar) {
         Paint paint = (Paint) this.a;
-        boolean f = f(t1dVar.c(), t1dVar);
-        Bitmap a = t1dVar.a();
-        dia diaVar = this.d;
-        boolean c = f | diaVar.c(a);
-        diaVar.d.setLocalMatrix(t1dVar.c);
+        boolean f = f(s1dVar.c(), s1dVar);
+        Bitmap a = s1dVar.a();
+        cia ciaVar = this.d;
+        boolean c = f | ciaVar.c(a);
+        ciaVar.d.setLocalMatrix(s1dVar.c);
         if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(diaVar.d, ((dia) this.b).d, PorterDuff.Mode.SRC_OVER));
+            paint.setShader(new ComposeShader(ciaVar.d, ((cia) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        c(canvas, t1dVar);
+        c(canvas, s1dVar);
     }
 }

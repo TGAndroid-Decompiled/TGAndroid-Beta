@@ -1,4 +1,28 @@
 package defpackage;
-public abstract class x9e extends mad implements hhe {
-    public static final int b = 0;
+
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class x9e implements IInterface {
+    public final IBinder a;
+
+    public x9e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

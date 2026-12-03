@@ -1,125 +1,128 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.math.RoundingMode;
 public final class ryb {
     public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    public ryb(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new Object());
-        }
+    public ryb(long j) {
+        g(j);
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        qyb qybVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            qyb qybVar2 = (qyb) arrayList.get(i2);
-            paint.setAlpha((int) (qybVar2.f * 255.0f * f2));
-            canvas.drawPoint(qybVar2.a, qybVar2.b, paint);
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (!arrayList2.isEmpty()) {
-                arrayList2.remove(i);
-                qybVar = (qyb) arrayList2.get(i);
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = gic.a;
+            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
+                j = j4;
             } else {
-                qybVar = new Object();
+                j = j5;
             }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                qybVar.a = ol.S1(this.g, centerX, f3);
-                qybVar.b = ol.S1(this.h, centerY, f3);
+        }
+        long j6 = j;
+        String str2 = gic.a;
+        return a(gic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = gic.a;
+            long b0 = gic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= b0) {
+                j = j4;
             } else {
-                qybVar.a = centerX;
-                qybVar.b = centerY;
+                j = j5;
             }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            qybVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double d4 = nextInt;
-            qyb qybVar3 = qybVar;
-            qybVar3.d = (float) op8.d(d4, d2, Math.sin(nextInt) * d3);
-            qybVar3.f = 1.0f;
-            qybVar3.h = 0.0f;
-            if (this.b) {
-                qybVar3.g = secureRandom.nextInt(200) + 600;
-                qybVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                qybVar3.g = secureRandom.nextInt(100) + 400;
-                qybVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(qybVar3);
-            i3++;
-            sin = d3;
-            i = 0;
+        }
+        long j6 = j;
+        String str2 = gic.a;
+        return a(gic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
             z = true;
+        } else {
+            z = false;
         }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            qyb qybVar4 = (qyb) arrayList.get(i4);
-            float f4 = qybVar4.h;
-            float f5 = qybVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(qybVar4);
-                }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                qybVar4.f = 1.0f - ol.F.getInterpolation(f4 / f5);
-                float f6 = qybVar4.a;
-                float f7 = qybVar4.c;
-                float f8 = qybVar4.e;
-                float f9 = (float) min;
-                qybVar4.a = ny6.d(f7 * f8, f9, 200.0f, f6);
-                qybVar4.b = (((qybVar4.d * f8) * f9) / 200.0f) + qybVar4.b;
-                qybVar4.h += f9;
-            }
-            i4++;
-        }
-        this.a = elapsedRealtime;
+        return z;
     }
 
-    public ryb() {
-        this(40);
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
+        } else {
+            j2 = -9223372036854775807L;
+        }
+        this.b = j2;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        v2f.p(z2);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

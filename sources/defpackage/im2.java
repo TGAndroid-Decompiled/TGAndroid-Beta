@@ -21,7 +21,7 @@ public abstract class im2 {
             c2 = 'L';
         }
         Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = hic.a;
+        String str2 = gic.a;
         StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
         int length = iArr.length;
         while (length > 0 && iArr[length - 1] == 0) {
@@ -33,13 +33,13 @@ public abstract class im2 {
         return sb.toString();
     }
 
-    public static Pair b(dr4 dr4Var) {
+    public static Pair b(cr4 cr4Var) {
         boolean z;
-        hm2 d2 = d(dr4Var);
+        hm2 d2 = d(cr4Var);
         if (d2 != null && (z = d2.c)) {
-            w2f.p(z);
+            v2f.p(z);
             Integer valueOf = Integer.valueOf(d2.a);
-            w2f.p(z);
+            v2f.p(z);
             return new Pair(valueOf, Integer.valueOf(d2.b));
         }
         return null;
@@ -49,13 +49,13 @@ public abstract class im2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.im2.c(java.lang.String, java.lang.String[], sn2):hm2");
     }
 
-    public static defpackage.hm2 d(defpackage.dr4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.im2.d(dr4):hm2");
+    public static defpackage.hm2 d(defpackage.cr4 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.im2.d(cr4):hm2");
     }
 
-    public static boolean e(dr4 dr4Var) {
-        if (Objects.equals(dr4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : dr4Var.w) {
+    public static boolean e(cr4 cr4Var) {
+        if (Objects.equals(cr4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : cr4Var.w) {
                 int length = bArr.length;
                 byte[] bArr2 = d;
                 if (length >= bArr2.length) {

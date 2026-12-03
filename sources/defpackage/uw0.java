@@ -1,5 +1,5 @@
 package defpackage;
-public final class uw0 implements p32, wx4, md {
+public final class uw0 implements p32, vx4, md {
     public final ux0 a;
 
     public uw0(ux0 ux0Var) {

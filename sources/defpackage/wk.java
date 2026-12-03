@@ -51,13 +51,13 @@ public final class wk implements PixelCopy.OnPixelCopyFinishedListener {
                 }
                 return;
             default:
-                jo6 jo6Var = (jo6) this.b;
+                io6 io6Var = (io6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                jo6Var.h = false;
-                if (!jo6Var.i && i == 0) {
-                    jo6Var.f = jo6Var.e;
-                    jo6Var.e = bitmap2;
-                    jo6Var.a.run();
+                io6Var.h = false;
+                if (!io6Var.i && i == 0) {
+                    io6Var.f = io6Var.e;
+                    io6Var.e = bitmap2;
+                    io6Var.a.run();
                     return;
                 }
                 return;

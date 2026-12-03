@@ -1,43 +1,69 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewParent;
-public final class mr4 implements Runnable {
-    public final byte a;
-    public final nr4 b;
+import android.view.ViewConfiguration;
+public abstract class mr4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public lr4 e;
+    public lr4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public mr4(nr4 nr4Var, byte b) {
-        this.a = b;
-        this.b = nr4Var;
+    public mr4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        lr4 lr4Var = this.f;
+        View view = this.d;
+        if (lr4Var != null) {
+            view.removeCallbacks(lr4Var);
+        }
+        lr4 lr4Var2 = this.e;
+        if (lr4Var2 != null) {
+            view.removeCallbacks(lr4Var2);
+        }
+    }
+
+    public abstract eqa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        eqa b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nr4 nr4Var = this.b;
-        switch (b) {
-            case 0:
-                ViewParent parent = nr4Var.d.getParent();
-                if (parent != null) {
-                    parent.requestDisallowInterceptTouchEvent(true);
-                    return;
-                }
-                return;
-            default:
-                nr4Var.a();
-                View view = nr4Var.d;
-                if (view.isEnabled() && !view.isLongClickable() && nr4Var.c()) {
-                    view.getParent().requestDisallowInterceptTouchEvent(true);
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                    view.onTouchEvent(obtain);
-                    obtain.recycle();
-                    nr4Var.h = true;
-                    return;
-                }
-                return;
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mr4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        lr4 lr4Var = this.e;
+        if (lr4Var != null) {
+            this.d.removeCallbacks(lr4Var);
         }
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

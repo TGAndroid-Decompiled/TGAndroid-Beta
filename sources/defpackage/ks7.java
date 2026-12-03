@@ -1,17 +1,46 @@
 package defpackage;
 
 import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class ks7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+public final class ks7 extends zs7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
+
+    @Override
+    public final void b(o41 o41Var) {
+        Context context = (Context) o41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) o41Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                js7.a(bigContentTitle, iwe.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
+        }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                is7.a(bigContentTitle, iwe.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            js7.c(bigContentTitle, false);
+            js7.b(bigContentTitle, null);
+        }
     }
 
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
-    }
-
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

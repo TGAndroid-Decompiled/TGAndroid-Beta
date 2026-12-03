@@ -1,38 +1,26 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class jk5 extends gj2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+import java.util.List;
+public final class jk5 extends oh0 {
+    public final List d;
+    public final long e;
 
-    @Override
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + 16384) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, 16384);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            coe.a(this.r);
-        }
+    public jk5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
     @Override
-    public final void e() {
-        this.w = true;
+    public final long a() {
+        b();
+        return this.e + ((xk5) this.d.get((int) this.c)).e;
+    }
+
+    @Override
+    public final long i() {
+        b();
+        xk5 xk5Var = (xk5) this.d.get((int) this.c);
+        return this.e + xk5Var.e + xk5Var.c;
     }
 }

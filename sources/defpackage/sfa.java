@@ -1,369 +1,67 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.content.Context;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.DesugarCollections;
-import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Stack;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-import java.util.function.Predicate;
+import android.os.Bundle;
+import android.os.SystemClock;
 public final class sfa {
-    public final z13 a;
-    public final c23 b;
-    public final oa3 c;
-    public final aj2 d;
-    public final ns2 e;
-    public final tp5 f;
-    public final o17 g;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final ffa d;
 
-    public sfa(z13 z13Var, c23 c23Var, oa3 oa3Var, aj2 aj2Var, ns2 ns2Var, tp5 tp5Var, o17 o17Var) {
-        this.a = z13Var;
-        this.b = c23Var;
-        this.c = oa3Var;
-        this.d = aj2Var;
-        this.e = ns2Var;
-        this.f = tp5Var;
-        this.g = o17Var;
+    static {
+        String str = gic.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    public static q90 a(q90 q90Var, aj2 aj2Var, ns2 ns2Var, Map map) {
-        Map unmodifiableMap;
-        p90 a = q90Var.a();
-        String b = ((we4) aj2Var.c).b();
-        if (b != null) {
-            a.e = new da0(b);
-        } else if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", "No log data to include with this event.", null);
+    public sfa(int i, Bundle bundle, long j, ffa ffaVar) {
+        boolean z = true;
+        if (ffaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        boolean isEmpty = map.isEmpty();
-        qk4 qk4Var = (qk4) ns2Var.d;
-        if (isEmpty) {
-            unmodifiableMap = ((r16) ((AtomicMarkableReference) qk4Var.b).getReference()).a();
+        v2f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (ffaVar == null && i < 0) {
+            ffaVar = new ffa(i);
+        }
+        this.d = ffaVar;
+    }
+
+    public static sfa a(Bundle bundle) {
+        ffa ffaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = gic.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(ffa.d, 1000);
+            String string = bundle2.getString(ffa.e, "");
+            Bundle o2 = gic.o(bundle2.getBundle(ffa.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            ffaVar = new ffa(string, i2, o2);
+        } else if (i != 0) {
+            ffaVar = new ffa(i);
         } else {
-            HashMap hashMap = new HashMap(((r16) ((AtomicMarkableReference) qk4Var.b).getReference()).a());
-            int i = 0;
-            for (Map.Entry entry : map.entrySet()) {
-                String b2 = r16.b(1024, (String) entry.getKey());
-                if (hashMap.size() >= 64 && !hashMap.containsKey(b2)) {
-                    i++;
-                } else {
-                    hashMap.put(b2, r16.b(1024, (String) entry.getValue()));
-                }
-            }
-            if (i > 0) {
-                Log.w("FirebaseCrashlytics", "Ignored " + i + " keys when adding event specific keys. Maximum allowable: 1024", null);
-            }
-            unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
+            ffaVar = null;
         }
-        List f = f(unmodifiableMap);
-        List f2 = f(((r16) ((AtomicMarkableReference) ((qk4) ns2Var.e).b).getReference()).a());
-        if (!f.isEmpty() || !f2.isEmpty()) {
-            r90 a2 = q90Var.c.a();
-            a2.b = f;
-            a2.c = f2;
-            a.c = a2.a();
+        ffa ffaVar2 = ffaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
         }
-        return a.a();
+        return new sfa(i, o, j, ffaVar2);
     }
 
-    public static u13 b(q90 q90Var, ns2 ns2Var) {
-        List g = ((fj2) ns2Var.f).g();
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < g.size(); i++) {
-            ks9 ks9Var = (ks9) g.get(i);
-            ks9Var.getClass();
-            ?? obj = new Object();
-            hb0 hb0Var = (hb0) ks9Var;
-            String str = hb0Var.e;
-            if (str != null) {
-                String str2 = hb0Var.b;
-                if (str2 != null) {
-                    obj.a = new ga0(str2, str);
-                    String str3 = hb0Var.c;
-                    if (str3 != null) {
-                        obj.b = str3;
-                        obj.c = hb0Var.d;
-                        obj.d = hb0Var.f;
-                        obj.e = (byte) (obj.e | 1);
-                        arrayList.add(obj.a());
-                    } else {
-                        h7d.j("Null parameterKey");
-                        return null;
-                    }
-                } else {
-                    h7d.j("Null rolloutId");
-                    return null;
-                }
-            } else {
-                h7d.j("Null variantId");
-                return null;
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return q90Var;
-        }
-        p90 a = q90Var.a();
-        a.f = new ha0(arrayList);
-        return a.a();
-    }
-
-    public static String c(InputStream inputStream) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            byte[] bArr = new byte[8192];
-            while (true) {
-                int read = bufferedInputStream.read(bArr);
-                if (read != -1) {
-                    byteArrayOutputStream.write(bArr, 0, read);
-                } else {
-                    String byteArrayOutputStream2 = byteArrayOutputStream.toString(StandardCharsets.UTF_8.name());
-                    byteArrayOutputStream.close();
-                    bufferedInputStream.close();
-                    return byteArrayOutputStream2;
-                }
-            }
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public static sfa d(Context context, tp5 tp5Var, zf4 zf4Var, pr prVar, aj2 aj2Var, ns2 ns2Var, em4 em4Var, gd1 gd1Var, em4 em4Var2, q03 q03Var, o17 o17Var) {
-        z13 z13Var = new z13(context, tp5Var, prVar, em4Var, gd1Var);
-        c23 c23Var = new c23(zf4Var, gd1Var, q03Var);
-        a23 a23Var = oa3.b;
-        gbc.b(context);
-        return new sfa(z13Var, c23Var, new oa3(new ch9(gbc.a().c(new o61(oa3.c, oa3.d)).a("FIREBASE_CRASHLYTICS_REPORT", new q54("json"), oa3.e), gd1Var.c(), em4Var2)), aj2Var, ns2Var, tp5Var, o17Var);
-    }
-
-    public static List f(Map map) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.ensureCapacity(map.size());
-        for (Map.Entry entry : map.entrySet()) {
-            String str = (String) entry.getKey();
-            if (str != null) {
-                String str2 = (String) entry.getValue();
-                if (str2 != null) {
-                    arrayList.add(new e90(str, str2));
-                } else {
-                    h7d.j("Null value");
-                    return null;
-                }
-            } else {
-                h7d.j("Null key");
-                return null;
-            }
-        }
-        Collections.sort(arrayList, new pq7((byte) 25));
-        return DesugarCollections.unmodifiableList(arrayList);
-    }
-
-    public final ApplicationExitInfo e(String str, List list, Predicate predicate) {
-        long lastModified = this.b.b.b(str, "start-time").lastModified();
-        for (Object obj : list) {
-            ApplicationExitInfo b = dx9.b(obj);
-            if (b.getTimestamp() >= lastModified && predicate.test(b)) {
-                return b;
-            }
-        }
-        return null;
-    }
-
-    public final void g(Throwable th, Thread thread, String str, h74 h74Var, boolean z) {
-        Boolean bool;
-        Iterator<Map.Entry<Thread, StackTraceElement[]>> it;
-        boolean equals = str.equals("crash");
-        long j = h74Var.b;
-        z13 z13Var = this.a;
-        Context context = z13Var.a;
-        int i = context.getResources().getConfiguration().orientation;
-        em4 em4Var = z13Var.d;
-        Stack stack = new Stack();
-        for (Throwable th2 = th; th2 != null; th2 = th2.getCause()) {
-            stack.push(th2);
-        }
-        hea heaVar = null;
-        while (!stack.isEmpty()) {
-            Throwable th3 = (Throwable) stack.pop();
-            heaVar = new hea(th3.getLocalizedMessage(), th3.getClass().getName(), em4Var.o(th3.getStackTrace()), heaVar);
-        }
-        ?? obj = new Object();
-        obj.b = str;
-        obj.a = j;
-        boolean z2 = true;
-        obj.g = (byte) (obj.g | 1);
-        n13 b = vt8.a.b(context);
-        int i2 = ((aa0) b).c;
-        if (i2 > 0) {
-            if (i2 == 100) {
-                z2 = false;
-            }
-            bool = Boolean.valueOf(z2);
-        } else {
-            bool = null;
-        }
-        ArrayList a = vt8.a(context);
-        ArrayList arrayList = new ArrayList();
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) heaVar.c;
-        String name = thread.getName();
-        if (name != null) {
-            List d = z13.d(stackTraceElementArr, 4);
-            if (d != null) {
-                arrayList.add(new x90(name, 4, d));
-                if (z) {
-                    Iterator<Map.Entry<Thread, StackTraceElement[]>> it2 = Thread.getAllStackTraces().entrySet().iterator();
-                    while (it2.hasNext()) {
-                        Map.Entry<Thread, StackTraceElement[]> next = it2.next();
-                        Thread key = next.getKey();
-                        if (!key.equals(thread)) {
-                            StackTraceElement[] o = em4Var.o(next.getValue());
-                            String name2 = key.getName();
-                            if (name2 != null) {
-                                it = it2;
-                                List d2 = z13.d(o, 0);
-                                if (d2 != null) {
-                                    arrayList.add(new x90(name2, 0, d2));
-                                } else {
-                                    h7d.j("Null frames");
-                                    return;
-                                }
-                            } else {
-                                h7d.j("Null name");
-                                return;
-                            }
-                        } else {
-                            it = it2;
-                        }
-                        it2 = it;
-                    }
-                }
-                List unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-                v90 c = z13.c(heaVar, 0);
-                w90 e = z13.e();
-                List a2 = z13Var.a();
-                if (a2 != null) {
-                    obj.c = new s90(new t90(unmodifiableList, c, null, null, e, a2), null, null, bool, b, a, i);
-                    obj.d = z13Var.b(i);
-                    q90 a3 = obj.a();
-                    Map map = h74Var.c;
-                    aj2 aj2Var = this.d;
-                    ns2 ns2Var = this.e;
-                    u13 b2 = b(a(a3, aj2Var, ns2Var, map), ns2Var);
-                    if (!z) {
-                        ((e23) this.g.c).a(new qf7(this, b2, h74Var, equals, (byte) 14));
-                        return;
-                    } else {
-                        this.b.e(b2, h74Var.a, equals);
-                        return;
-                    }
-                }
-                h7d.j("Null binaries");
-                return;
-            }
-            h7d.j("Null frames");
-            return;
-        }
-        h7d.j("Null name");
-    }
-
-    public final Task h(Executor executor, String str) {
-        boolean z;
-        TaskCompletionSource taskCompletionSource;
-        ArrayList c = this.b.c();
-        ArrayList arrayList = new ArrayList();
-        int size = c.size();
-        int i = 0;
-        while (i < size) {
-            int i2 = i + 1;
-            File file = (File) c.get(i);
-            try {
-                a23 a23Var = c23.g;
-                String f = c23.f(file);
-                a23Var.getClass();
-                arrayList.add(new a90(a23.j(f), file.getName(), file));
-            } catch (IOException e) {
-                Log.w("FirebaseCrashlytics", "Could not load report file " + file + "; deleting", e);
-                file.delete();
-            }
-            i = i2;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            a90 a90Var = (a90) obj;
-            if (str == null || str.equals(a90Var.b)) {
-                oa3 oa3Var = this.c;
-                z80 z80Var = a90Var.a;
-                if (z80Var.f == null || z80Var.g == null) {
-                    hl4 b = this.f.b(true);
-                    z80 z80Var2 = a90Var.a;
-                    String str2 = b.a;
-                    y80 a = z80Var2.a();
-                    a.e = str2;
-                    z80 a2 = a.a();
-                    String str3 = b.b;
-                    y80 a3 = a2.a();
-                    a3.f = str3;
-                    a90Var = new a90(a3.a(), a90Var.b, a90Var.c);
-                }
-                if (str != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ch9 ch9Var = oa3Var.a;
-                synchronized (ch9Var.f) {
-                    taskCompletionSource = new TaskCompletionSource();
-                    if (z) {
-                        ((AtomicInteger) ch9Var.i.b).getAndIncrement();
-                        if (ch9Var.f.size() < ch9Var.e) {
-                            lhe lheVar = lhe.b;
-                            lheVar.h("Enqueueing report: " + a90Var.b);
-                            lheVar.h("Queue size: " + ch9Var.f.size());
-                            ch9Var.g.execute(new wz1(ch9Var, a90Var, taskCompletionSource, (byte) 1));
-                            lheVar.h("Closing task for report: " + a90Var.b);
-                            taskCompletionSource.trySetResult(a90Var);
-                        } else {
-                            ch9Var.a();
-                            String str4 = "Dropping report due to queue being full: " + a90Var.b;
-                            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                                Log.d("FirebaseCrashlytics", str4, null);
-                            }
-                            ((AtomicInteger) ch9Var.i.c).getAndIncrement();
-                            taskCompletionSource.trySetResult(a90Var);
-                        }
-                    } else {
-                        ch9Var.b(a90Var, taskCompletionSource);
-                    }
-                }
-                arrayList2.add(taskCompletionSource.getTask().continueWith(executor, new dx9(this)));
-            }
-        }
-        return Tasks.whenAll(arrayList2);
+    public sfa(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

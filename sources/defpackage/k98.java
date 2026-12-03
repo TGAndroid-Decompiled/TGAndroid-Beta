@@ -2,29 +2,35 @@ package defpackage;
 
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-public final class k98 implements NativeLifecycleLock.NativeRunnable {
+import org.webrtc.RTCStatsCollectorCallback;
+public final class k98 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
-    public final boolean c;
+    public final RTCStatsCollectorCallback c;
 
-    public k98(PeerConnection peerConnection, boolean z, byte b) {
+    public k98(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = z;
+        this.c = rTCStatsCollectorCallback;
+    }
+
+    @Override
+    public final void run(long j) {
+        byte b = this.a;
+        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
+                return;
+            default:
+                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
+                return;
+        }
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
-                return;
-            default:
-                peerConnection.lambda$setAudioPlayout$10(z);
-                return;
-        }
+        this.b.lambda$getStats$33(this.c);
     }
 }

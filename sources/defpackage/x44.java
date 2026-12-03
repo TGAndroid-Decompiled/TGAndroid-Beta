@@ -31,7 +31,7 @@ public final class x44 implements jz2, Serializable {
     }
 
     @Override
-    public final Object fold(Object obj, av4 av4Var) {
+    public final Object fold(Object obj, zu4 zu4Var) {
         return obj;
     }
 }

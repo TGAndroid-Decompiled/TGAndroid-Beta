@@ -6,7 +6,7 @@ import android.os.Build;
 import android.util.Pair;
 import android.view.View;
 import java.util.ArrayList;
-public final class k14 implements a25, cc9, f0a, ta4 {
+public final class k14 implements z15, bc9, e0a, sa4 {
     public final byte a;
     public final r44 b;
 
@@ -16,7 +16,7 @@ public final class k14 implements a25, cc9, f0a, ta4 {
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         this.b.S();
     }
 
@@ -40,7 +40,7 @@ public final class k14 implements a25, cc9, f0a, ta4 {
                     r44Var.i0.G0();
                     r44Var.q0.k(i, 0);
                     if (i != r44Var.s0 && i != r44Var.t0) {
-                        ArrayList arrayList = zg7.s1(i7).y3;
+                        ArrayList arrayList = yg7.s1(i7).y3;
                         r44Var.k0.H((String) arrayList.get(i - r44Var.u0));
                         int i8 = i - r44Var.u0;
                         if (i8 > 0) {
@@ -63,7 +63,7 @@ public final class k14 implements a25, cc9, f0a, ta4 {
                             x34Var.g1(i2, 0);
                         }
                         if (i == r44Var.t0) {
-                            ArrayList arrayList2 = zg7.s1(i7).y3;
+                            ArrayList arrayList2 = yg7.s1(i7).y3;
                             if (!arrayList2.isEmpty()) {
                                 z34Var.a((String) arrayList2.get(0), true);
                             }
@@ -81,7 +81,7 @@ public final class k14 implements a25, cc9, f0a, ta4 {
                 z14 z14Var = r44Var.E0;
                 if (!r44Var.T0) {
                     if (i == r44Var.I1) {
-                        r44Var.u1.g(new bcc(r44Var.getContext(), new m24(r44Var), r44Var.y1, r44Var.z1, r44Var.A1, null, r44Var.a2));
+                        r44Var.u1.g(new acc(r44Var.getContext(), new m24(r44Var), r44Var.y1, r44Var.z1, r44Var.A1, null, r44Var.a2));
                         return;
                     }
                     if (d24Var != null && (e44Var = d24Var.r) != null && e44Var.getSelectedCategory() != null) {
@@ -173,13 +173,13 @@ public final class k14 implements a25, cc9, f0a, ta4 {
         ez3 ez3Var = r44Var.C1;
         if (view instanceof a44) {
             a44 a44Var = (a44) view;
-            pd9 pd9Var = null;
+            od9 od9Var = null;
             if (a44Var.c) {
                 View G = e34Var.G(view);
                 if (G != null) {
-                    pd9Var = e34Var.U(G);
+                    od9Var = e34Var.U(G);
                 }
-                if (pd9Var != null && pd9Var.b() <= r44Var.getRecentEmoji().size()) {
+                if (od9Var != null && od9Var.b() <= r44Var.getRecentEmoji().size()) {
                     r44Var.u1.n();
                 }
                 e34Var.H1(view);
@@ -354,7 +354,7 @@ public final class k14 implements a25, cc9, f0a, ta4 {
         r44 r44Var = this.b;
         us3 us3Var = r44Var.k2;
         if (Build.VERSION.SDK_INT >= 31 && us3Var != null) {
-            if (b0e.a(i, 4)) {
+            if (a0e.a(i, 4)) {
                 us3Var.h(r44Var.n2.e());
             }
             us3Var.e(r44Var.l2, r44Var.getWidth(), r44Var.getHeight());

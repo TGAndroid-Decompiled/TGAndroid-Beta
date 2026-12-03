@@ -3,9 +3,9 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-public final class x83 extends ulb implements av4 {
+public final class x83 extends tlb implements zu4 {
     public Iterator a;
-    public dpa b;
+    public cpa b;
     public Object c;
     public byte d;
     public Object e;
@@ -27,7 +27,7 @@ public final class x83 extends ulb implements av4 {
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((x83) create(obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((x83) create(obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override

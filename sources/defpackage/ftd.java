@@ -1,10 +1,38 @@
 package defpackage;
-public final class ftd extends mad {
-    public final qif b;
+public abstract class ftd {
+    public static final int[] a;
+    public static final int[] b;
 
-    public ftd(qif qifVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = qifVar;
+    static {
+        int[] iArr = new int[pwd.values().length];
+        b = iArr;
+        try {
+            iArr[pwd.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[pwd.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            pwd pwdVar = pwd.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[np8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

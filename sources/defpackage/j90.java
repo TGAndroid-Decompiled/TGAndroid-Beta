@@ -42,7 +42,7 @@ public final class j90 {
         if ((this.m & 4) == 0) {
             sb.append(" generatorType");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

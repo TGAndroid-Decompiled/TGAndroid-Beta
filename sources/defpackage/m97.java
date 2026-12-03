@@ -1,32 +1,37 @@
 package defpackage;
 
-import android.view.View;
-public final class m97 implements ac9 {
-    public final p97 a;
+import android.content.Context;
+public final class m97 extends ld2 {
+    public final vr Pd;
 
-    public m97(p97 p97Var) {
-        this.a = p97Var;
+    public m97(vr vrVar, Context context, int i, n17 n17Var, rtb rtbVar) {
+        super(context, i, false, n17Var, rtbVar);
+        this.Pd = vrVar;
     }
 
     @Override
-    public final void c(int i, View view) {
-        p97 p97Var = this.a;
-        if (p97Var.a == 1 && p97Var.r.f.size() > 1) {
-            int e1 = ((t87) p97Var.r.f.get(i)).e1();
-            boolean z = p97Var.r.g.get(e1, false);
-            boolean z2 = !z;
-            if (p97Var.r.g.size() != 1 || !z) {
-                v87 v87Var = p97Var.r;
-                if (z) {
-                    v87Var.g.delete(e1);
-                } else {
-                    v87Var.g.put(e1, z2);
-                }
-                if (view instanceof ld2) {
-                    ((ld2) view).o3(z2, z2, true);
-                }
-                p97Var.l(true);
-            }
-        }
+    public final void invalidate() {
+        super.invalidate();
+        ((o97) this.Pd.d).f.invalidate();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = o97.e0;
+        ((o97) this.Pd.d).h(this);
+    }
+
+    @Override
+    public final void z3(s87 s87Var, n87 n87Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.z3(s87Var, n87Var, z, z2, z3, z4);
+        int i = o97.e0;
+        ((o97) this.Pd.d).h(this);
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((o97) this.Pd.d).f.invalidate();
     }
 }

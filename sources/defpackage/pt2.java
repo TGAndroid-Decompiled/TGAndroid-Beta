@@ -45,7 +45,7 @@ public final class pt2 extends tt2 {
         try {
             this.f = sharedPreferences.getBoolean(e(), this.d);
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             this.f = this.d;
         }
     }

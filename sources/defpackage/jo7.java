@@ -1,66 +1,37 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.util.List;
-import java.util.logging.Level;
-public final class jo7 implements Runnable {
-    public final InputStream a;
-    public final Socket b;
-    public final qo7 c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class jo7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
 
-    public jo7(qo7 qo7Var, InputStream inputStream, Socket socket) {
-        this.c = qo7Var;
-        this.a = inputStream;
-        this.b = socket;
-    }
-
-    @Override
-    public final void run() {
-        OutputStream outputStream;
-        InputStream inputStream = this.a;
-        qo7 qo7Var = this.c;
-        Socket socket = this.b;
-        OutputStream outputStream2 = null;
-        try {
-            try {
-                outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
+    public jo7(String str) {
+        String str2;
+        String str3;
+        this.a = str;
+        str2 = "";
+        if (str != null) {
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            if (matcher2.find()) {
+                str3 = matcher2.group(2);
+            } else {
+                str3 = null;
             }
-        } catch (Exception e) {
-            e = e;
+            this.b = str3;
+        } else {
+            this.b = "UTF-8";
         }
-        try {
-            mo7 mo7Var = new mo7(qo7Var, new fj2((byte) 2), this.a, outputStream, socket.getInetAddress());
-            while (!socket.isClosed()) {
-                mo7Var.c();
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
             }
-            qo7.c(outputStream);
-        } catch (Exception e2) {
-            e = e2;
-            outputStream2 = outputStream;
-            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                qo7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
-            }
-            qo7.c(outputStream2);
-            qo7.c(inputStream);
-            qo7.c(socket);
-            ((List) qo7Var.c.c).remove(this);
-        } catch (Throwable th2) {
-            th = th2;
-            outputStream2 = outputStream;
-            qo7.c(outputStream2);
-            qo7.c(inputStream);
-            qo7.c(socket);
-            ((List) qo7Var.c.c).remove(this);
-            throw th;
         }
-        qo7.c(inputStream);
-        qo7.c(socket);
-        ((List) qo7Var.c.c).remove(this);
     }
 }

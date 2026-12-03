@@ -1,266 +1,46 @@
 package defpackage;
-public final class xre implements xv7 {
-    public static final xre a = new Object();
-    public static final ld4 b = new ld4("systemInfo", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("eventName", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("isThickClient", z00.n(utb.p(qtd.class, new lrd(37))));
-    public static final ld4 e = new ld4("clientType", z00.n(utb.p(qtd.class, new lrd(61))));
-    public static final ld4 f = new ld4("modelDownloadLogEvent", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 g = new ld4("customModelLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(20))));
-    public static final ld4 h = new ld4("customModelInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(4))));
-    public static final ld4 i = new ld4("customModelCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(29))));
-    public static final ld4 j = new ld4("onDeviceFaceDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(5))));
-    public static final ld4 k = new ld4("onDeviceFaceLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(59))));
-    public static final ld4 l = new ld4("onDeviceTextDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(6))));
-    public static final ld4 m = new ld4("onDeviceTextDetectionLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(79))));
-    public static final ld4 n = new ld4("onDeviceBarcodeDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(7))));
-    public static final ld4 o = new ld4("onDeviceBarcodeLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(58))));
-    public static final ld4 p = new ld4("onDeviceImageLabelCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(48))));
-    public static final ld4 q = new ld4("onDeviceImageLabelLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(49))));
-    public static final ld4 r = new ld4("onDeviceImageLabelDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(18))));
-    public static final ld4 s = new ld4("onDeviceObjectCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(26))));
-    public static final ld4 t = new ld4("onDeviceObjectLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(27))));
-    public static final ld4 u = new ld4("onDeviceObjectInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(28))));
-    public static final ld4 v = new ld4("onDevicePoseDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(44))));
-    public static final ld4 w = new ld4("onDeviceSegmentationLogEvent", z00.n(utb.p(qtd.class, new lrd(45))));
-    public static final ld4 x = new ld4("onDeviceSmartReplyLogEvent", z00.n(utb.p(qtd.class, new lrd(19))));
-    public static final ld4 y = new ld4("onDeviceLanguageIdentificationLogEvent", z00.n(utb.p(qtd.class, new lrd(21))));
-    public static final ld4 z = new ld4("onDeviceTranslationLogEvent", z00.n(utb.p(qtd.class, new lrd(22))));
-    public static final ld4 A = new ld4("cloudFaceDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(8))));
-    public static final ld4 B = new ld4("cloudCropHintDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(9))));
-    public static final ld4 C = new ld4("cloudDocumentTextDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(10))));
-    public static final ld4 D = new ld4("cloudImagePropertiesDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(11))));
-    public static final ld4 E = new ld4("cloudImageLabelDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(12))));
-    public static final ld4 F = new ld4("cloudLandmarkDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(13))));
-    public static final ld4 G = new ld4("cloudLogoDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(14))));
-    public static final ld4 H = new ld4("cloudSafeSearchDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(15))));
-    public static final ld4 I = new ld4("cloudTextDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(16))));
-    public static final ld4 J = new ld4("cloudWebSearchDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(17))));
-    public static final ld4 K = new ld4("automlImageLabelingCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(23))));
-    public static final ld4 L = new ld4("automlImageLabelingLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(24))));
-    public static final ld4 M = new ld4("automlImageLabelingInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(25))));
-    public static final ld4 N = new ld4("isModelDownloadedLogEvent", z00.n(utb.p(qtd.class, new lrd(39))));
-    public static final ld4 O = new ld4("deleteModelLogEvent", z00.n(utb.p(qtd.class, new lrd(40))));
-    public static final ld4 P = new ld4("aggregatedAutomlImageLabelingInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(30))));
-    public static final ld4 Q = new ld4("aggregatedCustomModelInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(31))));
-    public static final ld4 R = new ld4("aggregatedOnDeviceFaceDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(32))));
-    public static final ld4 S = new ld4("aggregatedOnDeviceBarcodeDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(33))));
-    public static final ld4 T = new ld4("aggregatedOnDeviceImageLabelDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(34))));
-    public static final ld4 U = new ld4("aggregatedOnDeviceObjectInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(35))));
-    public static final ld4 V = new ld4("aggregatedOnDeviceTextDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(36))));
-    public static final ld4 W = new ld4("aggregatedOnDevicePoseDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(46))));
-    public static final ld4 X = new ld4("aggregatedOnDeviceSegmentationLogEvent", z00.n(utb.p(qtd.class, new lrd(47))));
-    public static final ld4 Y = new ld4("pipelineAccelerationInferenceEvents", z00.n(utb.p(qtd.class, new lrd(69))));
-    public static final ld4 Z = new ld4("remoteConfigLogEvent", z00.n(utb.p(qtd.class, new lrd(42))));
-    public static final ld4 a0 = new ld4("inputImageConstructionLogEvent", z00.n(utb.p(qtd.class, new lrd(50))));
-    public static final ld4 b0 = new ld4("leakedHandleEvent", z00.n(utb.p(qtd.class, new lrd(51))));
-    public static final ld4 c0 = new ld4("cameraSourceLogEvent", z00.n(utb.p(qtd.class, new lrd(52))));
-    public static final ld4 d0 = new ld4("imageLabelOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(53))));
-    public static final ld4 e0 = new ld4("languageIdentificationOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(54))));
-    public static final ld4 f0 = new ld4("faceDetectionOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(60))));
-    public static final ld4 g0 = new ld4("documentDetectionOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(85))));
-    public static final ld4 h0 = new ld4("documentCroppingOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(86))));
-    public static final ld4 i0 = new ld4("documentEnhancementOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(87))));
-    public static final ld4 j0 = new ld4("nlClassifierOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(55))));
-    public static final ld4 k0 = new ld4("nlClassifierClientLibraryLogEvent", z00.n(utb.p(qtd.class, new lrd(56))));
-    public static final ld4 l0 = new ld4("accelerationAllowlistLogEvent", z00.n(utb.p(qtd.class, new lrd(57))));
-    public static final ld4 m0 = new ld4("toxicityDetectionCreateEvent", z00.n(utb.p(qtd.class, new lrd(62))));
-    public static final ld4 n0 = new ld4("toxicityDetectionLoadEvent", z00.n(utb.p(qtd.class, new lrd(63))));
-    public static final ld4 o0 = new ld4("toxicityDetectionInferenceEvent", z00.n(utb.p(qtd.class, new lrd(64))));
-    public static final ld4 p0 = new ld4("barcodeDetectionOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(65))));
-    public static final ld4 q0 = new ld4("customImageLabelOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(66))));
-    public static final ld4 r0 = new ld4("codeScannerScanApiEvent", z00.n(utb.p(qtd.class, new lrd(67))));
-    public static final ld4 s0 = new ld4("codeScannerOptionalModuleEvent", z00.n(utb.p(qtd.class, new lrd(68))));
-    public static final ld4 t0 = new ld4("onDeviceExplicitContentCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(70))));
-    public static final ld4 u0 = new ld4("onDeviceExplicitContentLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(71))));
-    public static final ld4 v0 = new ld4("onDeviceExplicitContentInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(72))));
-    public static final ld4 w0 = new ld4("aggregatedOnDeviceExplicitContentLogEvent", z00.n(utb.p(qtd.class, new lrd(73))));
-    public static final ld4 x0 = new ld4("onDeviceFaceMeshCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(74))));
-    public static final ld4 y0 = new ld4("onDeviceFaceMeshLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(75))));
-    public static final ld4 z0 = new ld4("onDeviceFaceMeshLogEvent", z00.n(utb.p(qtd.class, new lrd(76))));
-    public static final ld4 A0 = new ld4("aggregatedOnDeviceFaceMeshLogEvent", z00.n(utb.p(qtd.class, new lrd(77))));
-    public static final ld4 B0 = new ld4("smartReplyOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(78))));
-    public static final ld4 C0 = new ld4("textDetectionOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(80))));
-    public static final ld4 D0 = new ld4("onDeviceImageQualityAnalysisCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(81))));
-    public static final ld4 E0 = new ld4("onDeviceImageQualityAnalysisLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(82))));
-    public static final ld4 F0 = new ld4("onDeviceImageQualityAnalysisLogEvent", z00.n(utb.p(qtd.class, new lrd(83))));
-    public static final ld4 G0 = new ld4("aggregatedOnDeviceImageQualityAnalysisLogEvent", z00.n(utb.p(qtd.class, new lrd(84))));
-    public static final ld4 H0 = new ld4("imageQualityAnalysisOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(88))));
-    public static final ld4 I0 = new ld4("imageCaptioningOptionalModuleLogEvent", z00.n(utb.p(qtd.class, new lrd(89))));
-    public static final ld4 J0 = new ld4("onDeviceImageCaptioningCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(90))));
-    public static final ld4 K0 = new ld4("onDeviceImageCaptioningLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(91))));
-    public static final ld4 L0 = new ld4("onDeviceImageCaptioningInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(92))));
-    public static final ld4 M0 = new ld4("aggregatedOnDeviceImageCaptioningInferenceLogEvent", z00.n(utb.p(qtd.class, new lrd(93))));
-    public static final ld4 N0 = new ld4("onDeviceDocumentDetectionCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(94))));
-    public static final ld4 O0 = new ld4("onDeviceDocumentDetectionLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(95))));
-    public static final ld4 P0 = new ld4("onDeviceDocumentDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(96))));
-    public static final ld4 Q0 = new ld4("aggregatedOnDeviceDocumentDetectionLogEvent", z00.n(utb.p(qtd.class, new lrd(97))));
-    public static final ld4 R0 = new ld4("onDeviceDocumentCroppingCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(98))));
-    public static final ld4 S0 = new ld4("onDeviceDocumentCroppingLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(99))));
-    public static final ld4 T0 = new ld4("onDeviceDocumentCroppingLogEvent", z00.n(utb.p(qtd.class, new lrd(100))));
-    public static final ld4 U0 = new ld4("aggregatedOnDeviceDocumentCroppingLogEvent", z00.n(utb.p(qtd.class, new lrd(101))));
-    public static final ld4 V0 = new ld4("onDeviceDocumentEnhancementCreateLogEvent", z00.n(utb.p(qtd.class, new lrd(102))));
-    public static final ld4 W0 = new ld4("onDeviceDocumentEnhancementLoadLogEvent", z00.n(utb.p(qtd.class, new lrd(103))));
-    public static final ld4 X0 = new ld4("onDeviceDocumentEnhancementLogEvent", z00.n(utb.p(qtd.class, new lrd(104))));
-    public static final ld4 Y0 = new ld4("aggregatedOnDeviceDocumentEnhancementLogEvent", z00.n(utb.p(qtd.class, new lrd(105))));
-    public static final ld4 Z0 = new ld4("scannerAutoZoomEvent", z00.n(utb.p(qtd.class, new lrd(106))));
-    public static final ld4 a1 = new ld4("lowLightAutoExposureComputationEvent", z00.n(utb.p(qtd.class, new lrd(107))));
-    public static final ld4 b1 = new ld4("lowLightFrameProcessEvent", z00.n(utb.p(qtd.class, new lrd(108))));
-    public static final ld4 c1 = new ld4("lowLightSceneDetectionEvent", z00.n(utb.p(qtd.class, new lrd(109))));
-    public static final ld4 d1 = new ld4("onDeviceStainRemovalLogEvent", z00.n(utb.p(qtd.class, new lrd(110))));
-    public static final ld4 e1 = new ld4("aggregatedOnDeviceStainRemovalLogEvent", z00.n(utb.p(qtd.class, new lrd(111))));
-    public static final ld4 f1 = utb.j(112, ld4.a("stainRemovalOptionalModuleLogEvent"));
-    public static final ld4 g1 = utb.j(113, ld4.a("onDeviceShadowRemovalLogEvent"));
-    public static final ld4 h1 = utb.j(114, ld4.a("aggregatedOnDeviceShadowRemovalLogEvent"));
-    public static final ld4 i1 = utb.j(115, ld4.a("shadowRemovalOptionalModuleLogEvent"));
-    public static final ld4 j1 = utb.j(116, ld4.a("onDeviceDigitalInkSegmentationLogEvent"));
-    public static final ld4 k1 = utb.j(117, ld4.a("onDeviceDocumentScannerStartLogEvent"));
-    public static final ld4 l1 = utb.j(118, ld4.a("onDeviceDocumentScannerFinishLogEvent"));
-    public static final ld4 m1 = utb.j(119, ld4.a("onDeviceDocumentScannerUiStartLogEvent"));
-    public static final ld4 n1 = utb.j(120, ld4.a("onDeviceDocumentScannerUiFinishLogEvent"));
-    public static final ld4 o1 = utb.j(121, ld4.a("documentScannerUiOptionalModuleSessionStartLogEvent"));
-    public static final ld4 p1 = utb.j(122, ld4.a("documentScannerUiOptionalModuleSessionFinishLogEvent"));
-    public static final ld4 q1 = utb.j(123, ld4.a("onDeviceDocumentScannerUiCreateLogEvent"));
-    public static final ld4 r1 = utb.j(124, ld4.a("onDeviceSubjectSegmentationCreateLogEvent"));
-    public static final ld4 s1 = utb.j(125, ld4.a("onDeviceSubjectSegmentationLoadLogEvent"));
-    public static final ld4 t1 = utb.j(126, ld4.a("onDeviceSubjectSegmentationInferenceLogEvent"));
-    public static final ld4 u1 = utb.j(127, ld4.a("aggregatedOnDeviceSubjectSegmentationLogEvent"));
-    public static final ld4 v1 = utb.j(128, ld4.a("subjectSegmentationOptionalModuleLogEvent"));
-    public static final ld4 w1 = utb.j(129, ld4.a("documentScannerUiModuleScreenViewEvent"));
-    public static final ld4 x1 = utb.j(130, ld4.a("documentScannerUiModuleScreenClickEvent"));
-    public static final ld4 y1 = utb.j(131, ld4.a("documentScannerUiModuleScreenErrorEvent"));
+public abstract class xre {
+    public static xc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, wc4 wc4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 > 0.0f && max < min) {
+            float f6 = f2 - f;
+            if (min - max >= Math.min(f6, f5) / 2.0f) {
+                return new xc4(j, i, j2, max - f, min - f, f6, f5, wc4Var);
+            }
+            return null;
+        }
+        return null;
+    }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ahf ahfVar = (ahf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ahfVar.a);
-        yv7Var.a(c, ahfVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, ahfVar.c);
-        yv7Var.a(f, null);
-        yv7Var.a(g, null);
-        yv7Var.a(h, null);
-        yv7Var.a(i, null);
-        yv7Var.a(j, null);
-        yv7Var.a(k, null);
-        yv7Var.a(l, null);
-        yv7Var.a(m, null);
-        yv7Var.a(n, null);
-        yv7Var.a(o, null);
-        yv7Var.a(p, null);
-        yv7Var.a(q, null);
-        yv7Var.a(r, null);
-        yv7Var.a(s, null);
-        yv7Var.a(t, null);
-        yv7Var.a(u, null);
-        yv7Var.a(v, null);
-        yv7Var.a(w, null);
-        yv7Var.a(x, null);
-        yv7Var.a(y, null);
-        yv7Var.a(z, null);
-        yv7Var.a(A, null);
-        yv7Var.a(B, null);
-        yv7Var.a(C, null);
-        yv7Var.a(D, null);
-        yv7Var.a(E, null);
-        yv7Var.a(F, null);
-        yv7Var.a(G, null);
-        yv7Var.a(H, null);
-        yv7Var.a(I, null);
-        yv7Var.a(J, null);
-        yv7Var.a(K, null);
-        yv7Var.a(L, null);
-        yv7Var.a(M, null);
-        yv7Var.a(N, null);
-        yv7Var.a(O, null);
-        yv7Var.a(P, null);
-        yv7Var.a(Q, null);
-        yv7Var.a(R, null);
-        yv7Var.a(S, null);
-        yv7Var.a(T, null);
-        yv7Var.a(U, null);
-        yv7Var.a(V, null);
-        yv7Var.a(W, null);
-        yv7Var.a(X, null);
-        yv7Var.a(Y, null);
-        yv7Var.a(Z, null);
-        yv7Var.a(a0, null);
-        yv7Var.a(b0, null);
-        yv7Var.a(c0, null);
-        yv7Var.a(d0, null);
-        yv7Var.a(e0, null);
-        yv7Var.a(f0, null);
-        yv7Var.a(g0, null);
-        yv7Var.a(h0, null);
-        yv7Var.a(i0, null);
-        yv7Var.a(j0, null);
-        yv7Var.a(k0, null);
-        yv7Var.a(l0, null);
-        yv7Var.a(m0, null);
-        yv7Var.a(n0, null);
-        yv7Var.a(o0, null);
-        yv7Var.a(p0, null);
-        yv7Var.a(q0, null);
-        yv7Var.a(r0, null);
-        yv7Var.a(s0, null);
-        yv7Var.a(t0, null);
-        yv7Var.a(u0, null);
-        yv7Var.a(v0, null);
-        yv7Var.a(w0, null);
-        yv7Var.a(x0, null);
-        yv7Var.a(y0, null);
-        yv7Var.a(z0, null);
-        yv7Var.a(A0, null);
-        yv7Var.a(B0, null);
-        yv7Var.a(C0, null);
-        yv7Var.a(D0, null);
-        yv7Var.a(E0, null);
-        yv7Var.a(F0, null);
-        yv7Var.a(G0, null);
-        yv7Var.a(H0, null);
-        yv7Var.a(I0, null);
-        yv7Var.a(J0, null);
-        yv7Var.a(K0, null);
-        yv7Var.a(L0, null);
-        yv7Var.a(M0, null);
-        yv7Var.a(N0, null);
-        yv7Var.a(O0, null);
-        yv7Var.a(P0, null);
-        yv7Var.a(Q0, null);
-        yv7Var.a(R0, null);
-        yv7Var.a(S0, null);
-        yv7Var.a(T0, null);
-        yv7Var.a(U0, null);
-        yv7Var.a(V0, null);
-        yv7Var.a(W0, null);
-        yv7Var.a(X0, null);
-        yv7Var.a(Y0, null);
-        yv7Var.a(Z0, null);
-        yv7Var.a(a1, null);
-        yv7Var.a(b1, null);
-        yv7Var.a(c1, null);
-        yv7Var.a(d1, null);
-        yv7Var.a(e1, null);
-        yv7Var.a(f1, null);
-        yv7Var.a(g1, null);
-        yv7Var.a(h1, null);
-        yv7Var.a(i1, null);
-        yv7Var.a(j1, null);
-        yv7Var.a(k1, null);
-        yv7Var.a(l1, null);
-        yv7Var.a(m1, null);
-        yv7Var.a(n1, null);
-        yv7Var.a(o1, null);
-        yv7Var.a(p1, null);
-        yv7Var.a(q1, null);
-        yv7Var.a(r1, ahfVar.d);
-        yv7Var.a(s1, ahfVar.e);
-        yv7Var.a(t1, ahfVar.f);
-        yv7Var.a(u1, ahfVar.g);
-        yv7Var.a(v1, null);
-        yv7Var.a(w1, null);
-        yv7Var.a(x1, null);
-        yv7Var.a(y1, null);
+    public static String b(String str, boolean z) {
+        String str2;
+        if (str != null) {
+            if (str.indexOf(58) <= 0) {
+                str2 = "";
+            } else {
+                str2 = str.substring(0, str.indexOf(58)).toLowerCase();
+            }
+            String lowerCase = str.toLowerCase();
+            if (!str.startsWith("@") && !str2.equals("tg")) {
+                if (!str2.equals("http") && !str2.equals("https") && !str2.equals("tonsite")) {
+                    return null;
+                }
+                String str3 = lowerCase.substring(str2.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+                if (!str3.equals("telegra.ph") && !str3.equals("te.legra.ph") && !str3.equals("graph.org")) {
+                    if (!str3.equals("telegram.org") || !lowerCase.matches(".*telegram\\.org/(faq|privacy|blog).*")) {
+                        if (!z) {
+                            return "external";
+                        }
+                        return "in_app";
+                    }
+                    return "iv";
+                }
+                return "iv";
+            }
+            return "in_app";
+        }
+        return null;
     }
 }

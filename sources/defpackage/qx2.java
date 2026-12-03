@@ -194,7 +194,7 @@ public final class qx2 extends pg0 {
                 }
             }
             FileInputStream fileInputStream = this.d;
-            String str = hic.a;
+            String str = gic.a;
             int read = fileInputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.e;

@@ -1,22 +1,25 @@
 package defpackage;
 
-import java.io.FileInputStream;
-public final class df4 extends xy2 {
-    public Object a;
-    public FileInputStream b;
-    public Object c;
-    public final ef4 d;
-    public int e;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public class df4 implements il2 {
+    public final File a;
+    public final eea b;
+    public final AtomicBoolean c;
 
-    public df4(ef4 ef4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.d = ef4Var;
+    public df4(File file, eea eeaVar) {
+        eeaVar.getClass();
+        this.a = file;
+        this.b = eeaVar;
+        this.c = new AtomicBoolean(false);
+    }
+
+    public static java.lang.Object a(defpackage.df4 r7, defpackage.xy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.df4.a(df4, xy2):java.lang.Object");
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return ef4.a(this.d, this);
+    public final void close() {
+        this.c.set(true);
     }
 }

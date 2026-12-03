@@ -1,19 +1,23 @@
 package defpackage;
-public final class op4 extends xy2 {
-    public pp4 a;
-    public Object b;
-    public final pp4 c;
-    public int d;
 
-    public op4(pp4 pp4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = pp4Var;
+import java.io.Serializable;
+public final class op4 implements fp4 {
+    public final byte a = 0;
+    public final fp4 b;
+    public final Serializable c;
+
+    public op4(fp4 fp4Var, yd9 yd9Var) {
+        this.b = fp4Var;
+        this.c = yd9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public final java.lang.Object c(java.lang.Object r10, defpackage.wy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.op4.c(java.lang.Object, wy2):java.lang.Object");
+    }
+
+    public op4(u93 u93Var, fp4 fp4Var) {
+        this.c = u93Var;
+        this.b = fp4Var;
     }
 }

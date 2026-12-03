@@ -19,16 +19,16 @@ public final class uo0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                b41.b0(bw1Var).I(2131624223, pf6.M0(2131744735, null), ol.T2(pf6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                b41.b0(bw1Var).I(2131624223, of6.M0(2131744735, null), ol.T2(of6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 return;
             case 1:
                 bw1Var.getMessagesController().d3(0, j, true);
                 return;
             case 2:
                 bw1Var.e6.put(j, 0);
-                j7c j7cVar = bw1Var.g2;
-                if (j7cVar != null) {
-                    j7cVar.setAllTopicsHidden(false);
+                i7c i7cVar = bw1Var.g2;
+                if (i7cVar != null) {
+                    i7cVar.setAllTopicsHidden(false);
                 }
                 if (j == bw1Var.s4) {
                     bw1Var.D0.J(false);
@@ -37,7 +37,7 @@ public final class uo0 implements Runnable {
                 return;
             case 3:
                 bw1 bw1Var2 = this.b;
-                t31 v = b41.v(bw1Var2.getParentActivity(), bw1Var2, null, 1, this.c, 1, bw1Var2.getThemedColor(xtb.wj), bw1Var2.getThemedColor(xtb.yj), 5000, true, null);
+                t31 v = b41.v(bw1Var2.getParentActivity(), bw1Var2, null, 1, this.c, 1, bw1Var2.getThemedColor(wtb.wj), bw1Var2.getThemedColor(wtb.yj), 5000, true, null);
                 v.k = true;
                 v.k(true);
                 return;
@@ -51,7 +51,7 @@ public final class uo0 implements Runnable {
                 bw1Var.g9(j);
                 return;
             default:
-                bw1Var.presentFragment(new ProfileActivity(ny6.k(j, "user_id"), null));
+                bw1Var.presentFragment(new ProfileActivity(my6.k(j, "user_id"), null));
                 return;
         }
     }

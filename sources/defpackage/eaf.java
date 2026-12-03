@@ -1,17 +1,28 @@
 package defpackage;
-public final class eaf implements xv7 {
-    public static final eaf a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+import org.xmlpull.v1.XmlPullParser;
+public abstract class eaf {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
+            return true;
+        }
+        return false;
     }
 }

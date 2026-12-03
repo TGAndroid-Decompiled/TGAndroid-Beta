@@ -1,3 +1,3 @@
 package defpackage;
-public interface rlb {
+public final class rlb extends IllegalArgumentException {
 }

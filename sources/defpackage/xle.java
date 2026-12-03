@@ -1,123 +1,169 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class xle extends l3e implements RandomAccess {
-    public static final Object[] d;
-    public static final xle e;
-    public Object[] b;
-    public int c;
+import java.io.ByteArrayInputStream;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+public class xle implements Iterable, Serializable {
+    public static final xle c = new xle(goe.a);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        Object[] objArr = new Object[0];
-        d = objArr;
-        e = new xle(objArr, 0, false);
+        int i = ike.a;
     }
 
-    public xle(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
+    public xle(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            Object[] objArr = this.b;
-            int length = objArr.length;
-            if (i2 < length) {
-                System.arraycopy(objArr, i, objArr, i3, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
-                System.arraycopy(this.b, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-                this.b = objArr2;
+    public static int n(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) < 0) {
+            if (i >= 0) {
+                if (i2 < i) {
+                    xt3.g(z00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+                    return 0;
+                }
+                xt3.g(z00.h(i2, i3, "End index: ", " >= "));
+                return 0;
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
+            return 0;
         }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+        return i4;
     }
 
-    @Override
-    public final Object get(int i) {
-        i(i);
+    public static xle o(int i, byte[] bArr) {
+        n(0, i, bArr.length);
+        byte[] bArr2 = new byte[i];
+        System.arraycopy(bArr, 0, bArr2, 0, i);
+        return new xle(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof xle) && k() == ((xle) obj).k()) {
+                if (k() != 0) {
+                    if (obj instanceof xle) {
+                        xle xleVar = (xle) obj;
+                        int i = this.a;
+                        int i2 = xleVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int k = k();
+                            if (k <= xleVar.k()) {
+                                if (k <= xleVar.k()) {
+                                    byte[] bArr = xleVar.b;
+                                    int j = j() + k;
+                                    int j2 = j();
+                                    int j3 = xleVar.j();
+                                    while (j2 < j) {
+                                        if (this.b[j2] == bArr[j3]) {
+                                            j2++;
+                                            j3++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                nf6.i(z00.h(k, xleVar.k(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            g7d.c(k, k());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
         return this.b[i];
     }
 
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final jee zzd(int i) {
-        Object[] copyOf;
-        if (i >= this.c) {
-            if (i == 0) {
-                copyOf = d;
-            } else {
-                copyOf = Arrays.copyOf(this.b, i);
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int k = k();
+            int j = j();
+            byte[] bArr = goe.a;
+            int i2 = k;
+            for (int i3 = j; i3 < j + k; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
             }
-            return new xle(copyOf, this.c, true);
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
         }
-        zf8.d();
-        return null;
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
     }
 
     @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i == length) {
-            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
-            this.b = objArr;
+    public final Iterator iterator() {
+        return new i61(this);
+    }
+
+    public int j() {
+        return 0;
+    }
+
+    public int k() {
+        return this.b.length;
+    }
+
+    public void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public final ByteArrayInputStream m() {
+        return new ByteArrayInputStream(this.b, j(), k());
+    }
+
+    public final byte[] p() {
+        int k = k();
+        if (k == 0) {
+            return goe.a;
         }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        byte[] bArr = new byte[k];
+        l(k, bArr);
+        return bArr;
+    }
+
+    public final String toString() {
+        xle gleVar;
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int k = k();
+        if (k() <= 50) {
+            concat = sdf.a(this);
+        } else {
+            int n = n(0, 47, k());
+            if (n == 0) {
+                gleVar = c;
+            } else {
+                gleVar = new gle(this.b, j(), n);
+            }
+            concat = sdf.a(gleVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(k);
+        sb.append(" contents=\"");
+        return z00.k(sb, concat, "\">");
     }
 }

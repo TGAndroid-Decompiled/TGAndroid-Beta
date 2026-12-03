@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class rwe {
-    public static wy2 a(wy2 wy2Var) {
-        xy2 xy2Var;
-        wy2 intercepted;
-        wy2Var.getClass();
-        if (wy2Var instanceof xy2) {
-            xy2Var = (xy2) wy2Var;
-        } else {
-            xy2Var = null;
+public final class rwe implements wv7 {
+    public static final rwe a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (xy2Var != null && (intercepted = xy2Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return wy2Var;
+        throw new ClassCastException();
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
-public abstract class vg1 extends psa {
+public abstract class vg1 extends osa {
     public final xg1 q0;
 
     public vg1(xg1 xg1Var, Context context) {

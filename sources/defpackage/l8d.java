@@ -1,75 +1,71 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-public final class l8d extends o8d {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final ya4 f = new ya4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+public final class l8d extends WindowInsetsAnimation$Callback {
+    public final b8d a;
+    public List b;
+    public ArrayList c;
+    public final HashMap d;
 
-    public static void e(View view, p8d p8dVar) {
-        c8d i = i(view);
-        if (i != null) {
-            i.b(p8dVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), p8dVar);
-            }
-        }
+    public l8d(b8d b8dVar) {
+        super(0);
+        this.d = new HashMap();
+        this.a = b8dVar;
     }
 
-    public static void f(View view, p8d p8dVar, e9d e9dVar, boolean z) {
-        c8d i = i(view);
-        if (i != null) {
-            i.a = e9dVar;
-            if (!z) {
-                i.c(p8dVar);
-                z = true;
+    public final o8d a(WindowInsetsAnimation windowInsetsAnimation) {
+        HashMap hashMap = this.d;
+        o8d o8dVar = (o8d) hashMap.get(windowInsetsAnimation);
+        if (o8dVar == null) {
+            o8dVar = new o8d(0, null, 0L);
+            if (Build.VERSION.SDK_INT >= 30) {
+                o8dVar.a = new m8d(windowInsetsAnimation);
             }
+            hashMap.put(windowInsetsAnimation, o8dVar);
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), p8dVar, e9dVar, z);
-            }
-        }
+        return o8dVar;
     }
 
-    public static void g(View view, e9d e9dVar, List list) {
-        c8d i = i(view);
-        if (i != null) {
-            i.d(e9dVar, list);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), e9dVar, list);
-            }
-        }
+    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.b(a(windowInsetsAnimation));
+        this.d.remove(windowInsetsAnimation);
     }
 
-    public static void h(View view, p8d p8dVar, jpb jpbVar) {
-        c8d i = i(view);
-        if (i != null) {
-            i.e(p8dVar, jpbVar);
-        } else if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), p8dVar, jpbVar);
-            }
-        }
+    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
+        this.a.c(a(windowInsetsAnimation));
     }
 
-    public static c8d i(View view) {
-        Object tag = view.getTag(2131296700);
-        if (tag instanceof k8d) {
-            return ((k8d) tag).a;
+    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            ArrayList arrayList2 = new ArrayList(list.size());
+            this.c = arrayList2;
+            this.b = DesugarCollections.unmodifiableList(arrayList2);
+        } else {
+            arrayList.clear();
         }
-        return null;
+        for (int size = list.size() - 1; size >= 0; size--) {
+            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
+            o8d a = a(windowInsetsAnimation);
+            a.a.d(windowInsetsAnimation.getFraction());
+            this.c.add(a);
+        }
+        d9d h = d9d.h(null, windowInsets);
+        this.a.d(h, this.b);
+        return h.g();
+    }
+
+    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
+        ipb e = this.a.e(a(windowInsetsAnimation), new ipb(bounds));
+        e.getClass();
+        te3.d();
+        return te3.a(((eu5) e.b).d(), ((eu5) e.c).d());
     }
 }

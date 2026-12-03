@@ -1,3 +1,5 @@
 package defpackage;
-public final class ghe extends nad implements xse {
+
+import android.os.IInterface;
+public interface ghe extends IInterface {
 }

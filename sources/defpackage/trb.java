@@ -1,219 +1,277 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class trb extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public RadioButton c;
-    public boolean d;
-    public int e;
-    public float f;
-    public boolean h;
-    public byte n;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import j$.util.Objects;
+import java.io.IOException;
+public final class trb extends sh0 implements Handler.Callback {
+    public final qaf K;
+    public final rb3 L;
+    public n63 M;
+    public final xt8 N;
+    public boolean O;
+    public byte P;
+    public ekb Q;
+    public jkb R;
+    public kkb S;
+    public kkb T;
+    public int U;
+    public final Handler V;
+    public final o84 W;
+    public final dm4 X;
+    public boolean Y;
+    public boolean Z;
+    public cr4 a0;
+    public long b0;
+    public long c0;
 
-    static {
-        new cn("animationProgress", (byte) 19);
+    public trb(o84 o84Var, Looper looper) {
+        super(3);
+        Handler handler;
+        xt8 xt8Var = gkb.A;
+        this.W = o84Var;
+        if (looper == null) {
+            handler = null;
+        } else {
+            String str = gic.a;
+            handler = new Handler(looper, this);
+        }
+        this.V = handler;
+        this.N = xt8Var;
+        this.K = new qaf((byte) 16);
+        this.L = new rb3(1, 0);
+        this.X = new dm4((byte) 3, false);
+        this.c0 = -9223372036854775807L;
+        this.b0 = -9223372036854775807L;
     }
 
-    public void setAnimationProgress(float f) {
-        this.f = f;
-        getMeasuredWidth();
-        ol.M(40.0f);
-        getMeasuredHeight();
+    @Override
+    public final void B(long r23, long r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.trb.B(long, long):void");
     }
 
-    public final void b(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.c.a(false, false);
-        this.d = z;
-        textView2.setVisibility(0);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setPadding(0, 0, 0, 0);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = ol.M(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z);
-    }
-
-    public final void c() {
+    @Override
+    public final int G(cr4 cr4Var) {
         int i;
-        int i2;
-        float f;
-        float f2;
-        int i3;
-        int i4;
-        float f3;
-        RadioButton radioButton = this.c;
-        TextView textView = this.b;
-        TextView textView2 = this.a;
-        byte b = this.n;
-        boolean z = this.h;
-        boolean z2 = pf6.a0;
-        if (z == z2) {
+        boolean equals = Objects.equals(cr4Var.t, "application/x-media3-cues");
+        String str = cr4Var.t;
+        if (!equals) {
+            xt8 xt8Var = this.N;
+            xt8Var.getClass();
+            if (!((lpf) xt8Var.b).k(cr4Var) && !Objects.equals(str, "application/cea-608") && !Objects.equals(str, "application/x-mp4-cea-608") && !Objects.equals(str, "application/cea-708")) {
+                if (ik7.l(str)) {
+                    return my6.a(1, 0, 0, 0);
+                }
+                return my6.a(0, 0, 0, 0);
+            }
+        }
+        if (cr4Var.X == 0) {
+            i = 4;
+        } else {
+            i = 2;
+        }
+        return my6.a(i, 0, 0, 0);
+    }
+
+    public final void K() {
+        boolean z;
+        if (!Objects.equals(this.a0.t, "application/cea-608") && !Objects.equals(this.a0.t, "application/x-mp4-cea-608") && !Objects.equals(this.a0.t, "application/cea-708")) {
+            z = false;
+        } else {
+            z = true;
+        }
+        String str = this.a0.t;
+        if (z) {
             return;
         }
-        this.h = z2;
-        int i5 = 3;
-        if (z2) {
-            i = 5;
+        jnb.g(a6f.a("Legacy decoding is disabled, can't handle %s samples (expected %s).", str, "application/x-media3-cues"));
+    }
+
+    public final void L() {
+        gs5 gs5Var = is5.b;
+        m63 m63Var = new m63(N(this.b0), se9.e);
+        Handler handler = this.V;
+        if (handler != null) {
+            handler.obtainMessage(1, m63Var).sendToTarget();
         } else {
-            i = 3;
+            P(m63Var);
         }
-        textView2.setGravity(i | 16);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        boolean z3 = pf6.a0;
-        if (z3) {
-            i2 = 5;
+    }
+
+    public final long M() {
+        if (this.U == -1) {
+            return Long.MAX_VALUE;
+        }
+        this.S.getClass();
+        if (this.U >= this.S.g()) {
+            return Long.MAX_VALUE;
+        }
+        return this.S.d(this.U);
+    }
+
+    public final long N(long j) {
+        boolean z;
+        if (j != -9223372036854775807L) {
+            z = true;
         } else {
-            i2 = 3;
+            z = false;
         }
-        layoutParams.gravity = i2 | 48;
-        float f4 = 64.0f;
-        if (z3) {
-            f = b;
-        } else {
-            f = 64.0f;
+        v2f.p(z);
+        return j - this.w;
+    }
+
+    public final void O() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.trb.O():void");
+    }
+
+    public final void P(m63 m63Var) {
+        se9 se9Var = m63Var.a;
+        o84 o84Var = this.W;
+        o84Var.a.m.e(27, new iw3(se9Var, (byte) 14));
+        t84 t84Var = o84Var.a;
+        t84Var.e0 = m63Var;
+        t84Var.m.e(27, new iw3(m63Var, (byte) 11));
+    }
+
+    public final void Q() {
+        this.R = null;
+        this.U = -1;
+        kkb kkbVar = this.S;
+        if (kkbVar != null) {
+            kkbVar.release();
+            this.S = null;
         }
-        layoutParams.leftMargin = ol.M(f);
-        if (pf6.a0) {
-            f2 = 64.0f;
-        } else {
-            f2 = b;
+        kkb kkbVar2 = this.T;
+        if (kkbVar2 != null) {
+            kkbVar2.release();
+            this.T = null;
         }
-        layoutParams.rightMargin = ol.M(f2);
-        textView2.setLayoutParams(layoutParams);
-        if (pf6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        boolean z4 = pf6.a0;
-        if (z4) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        layoutParams2.gravity = i4 | 48;
-        if (z4) {
-            f3 = b;
-        } else {
-            f3 = 64.0f;
-        }
-        layoutParams2.leftMargin = ol.M(f3);
-        if (!pf6.a0) {
-            f4 = b;
-        }
-        layoutParams2.rightMargin = ol.M(f4);
-        textView.setLayoutParams(layoutParams2);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
-        if (pf6.a0) {
-            i5 = 5;
-        }
-        layoutParams3.gravity = i5 | 16;
-        radioButton.setLayoutParams(layoutParams3);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (pf6.a0) {
-                M = 0.0f;
+    public final boolean handleMessage(Message message) {
+        if (message.what == 1) {
+            P((m63) message.obj);
+            return true;
+        }
+        jnb.c();
+        return false;
+    }
+
+    @Override
+    public final String l() {
+        return "TextRenderer";
+    }
+
+    @Override
+    public final boolean n() {
+        return this.Z;
+    }
+
+    @Override
+    public final boolean o() {
+        cr4 cr4Var = this.a0;
+        if (cr4Var != null) {
+            if (Objects.equals(cr4Var.t, "application/x-media3-cues")) {
+                n63 n63Var = this.M;
+                n63Var.getClass();
+                if (n63Var.a(this.b0) == Long.MIN_VALUE) {
+                    try {
+                        jy9 jy9Var = this.r;
+                        jy9Var.getClass();
+                        jy9Var.g();
+                        return true;
+                    } catch (IOException unused) {
+                        return false;
+                    }
+                }
+            } else if (!this.Z) {
+                if (this.Y) {
+                    kkb kkbVar = this.S;
+                    long j = this.b0;
+                    if (kkbVar == null || kkbVar.g() <= 0 || kkbVar.d(kkbVar.g() - 1) <= j) {
+                        kkb kkbVar2 = this.T;
+                        long j2 = this.b0;
+                        if ((kkbVar2 == null || kkbVar2.g() <= 0 || kkbVar2.d(kkbVar2.g() - 1) <= j2) && this.R != null) {
+                            return false;
+                        }
+                    }
+                }
             } else {
-                M = ol.M(64.0f);
+                return false;
             }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (pf6.a0) {
-                i = ol.M(64.0f);
+        }
+        return true;
+    }
+
+    @Override
+    public final void q() {
+        this.a0 = null;
+        this.c0 = -9223372036854775807L;
+        L();
+        this.b0 = -9223372036854775807L;
+        if (this.Q != null) {
+            Q();
+            ekb ekbVar = this.Q;
+            ekbVar.getClass();
+            ekbVar.release();
+            this.Q = null;
+            this.P = (byte) 0;
+        }
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.b0 = j;
+        n63 n63Var = this.M;
+        if (n63Var != null) {
+            n63Var.clear();
+        }
+        L();
+        this.Y = false;
+        this.Z = false;
+        this.c0 = -9223372036854775807L;
+        cr4 cr4Var = this.a0;
+        if (cr4Var != null && !Objects.equals(cr4Var.t, "application/x-media3-cues")) {
+            if (this.P != 0) {
+                Q();
+                ekb ekbVar = this.Q;
+                ekbVar.getClass();
+                ekbVar.release();
+                this.Q = null;
+                this.P = (byte) 0;
+                O();
+                return;
+            }
+            Q();
+            ekb ekbVar2 = this.Q;
+            ekbVar2.getClass();
+            ekbVar2.flush();
+            ekbVar2.a(this.x);
+        }
+    }
+
+    @Override
+    public final void y(cr4[] cr4VarArr, long j, long j2, r37 r37Var) {
+        n63 fj2Var;
+        cr4 cr4Var = cr4VarArr[0];
+        this.a0 = cr4Var;
+        if (!Objects.equals(cr4Var.t, "application/x-media3-cues")) {
+            K();
+            if (this.Q != null) {
+                this.P = (byte) 1;
+                return;
             } else {
-                i = 0;
+                O();
+                return;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
         }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        TextView textView = this.b;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setCheckable(true);
-        RadioButton radioButton = this.c;
-        accessibilityNodeInfo.setChecked(radioButton.f);
-        if (radioButton.f) {
-            i = 2131747606;
+        if (this.a0.U == 1) {
+            fj2Var = new b77();
         } else {
-            i = 2131747608;
+            fj2Var = new fj2((byte) 3);
         }
-        accessibilityNodeInfo.setContentDescription(pf6.M0(i, null));
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (!TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.b.getVisibility() == 0) {
-            f = 64.0f;
-        } else {
-            f = this.e;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(f) + (this.d ? 1 : 0), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setHeight(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+        this.M = fj2Var;
     }
 }

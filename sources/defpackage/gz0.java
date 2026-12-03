@@ -6,7 +6,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class gz0 extends psa {
+public final class gz0 extends osa {
     public final byte q0;
     public boolean r0;
     public final Object s0;
@@ -228,11 +228,11 @@ public final class gz0 extends psa {
                 int size8 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size7, size8);
                 int paddingTop3 = size8 - getPaddingTop();
-                sg5 sg5Var = (sg5) obj;
-                aVar3 = ((e) sg5Var).actionBar;
+                rg5 rg5Var = (rg5) obj;
+                aVar3 = ((e) rg5Var).actionBar;
                 measureChildWithMargins(aVar3, i, 0, i2, 0);
                 if (R() > ol.M(20.0f)) {
-                    nw3 nw3Var3 = sg5Var.c;
+                    nw3 nw3Var3 = rg5Var.c;
                     if (!nw3Var3.e) {
                         this.r0 = true;
                         nw3Var3.k();
@@ -243,9 +243,9 @@ public final class gz0 extends psa {
                 while (i6 < childCount4) {
                     View childAt4 = getChildAt(i6);
                     if (childAt4 != null && childAt4.getVisibility() != 8) {
-                        aVar4 = ((e) sg5Var).actionBar;
+                        aVar4 = ((e) rg5Var).actionBar;
                         if (childAt4 != aVar4) {
-                            nw3 nw3Var4 = sg5Var.c;
+                            nw3 nw3Var4 = rg5Var.c;
                             if (nw3Var4 != null && nw3Var4.n(childAt4)) {
                                 if (!ol.E && !ol.P1()) {
                                     childAt4.measure(View.MeasureSpec.makeMeasureSpec(size7, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt4.getLayoutParams().height, 1073741824));
@@ -273,29 +273,29 @@ public final class gz0 extends psa {
                 int size10 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size9, size10);
                 int paddingTop4 = size10 - getPaddingTop();
-                cn8 cn8Var = (cn8) obj;
+                bn8 bn8Var = (bn8) obj;
                 int i9 = i;
-                measureChildWithMargins(cn8.e0(cn8Var), i9, 0, i2, 0);
+                measureChildWithMargins(bn8.e0(bn8Var), i9, 0, i2, 0);
                 int R = R();
-                if (R > ol.M(20.0f) && !cn8Var.Q && !cn8Var.C0) {
+                if (R > ol.M(20.0f) && !bn8Var.Q && !bn8Var.C0) {
                     this.r0 = true;
-                    cn8Var.n0();
+                    bn8Var.n0();
                     this.r0 = false;
                 }
                 if (R <= ol.M(20.0f) && !ol.E && !ol.P1()) {
-                    i5 = cn8Var.W;
+                    i5 = bn8Var.W;
                 } else {
                     i5 = 0;
                 }
-                if (R > ol.M(20.0f) && cn8Var.C0) {
+                if (R > ol.M(20.0f) && bn8Var.C0) {
                     i5 = ol.M(120.0f);
                 }
                 int i10 = i5;
                 int childCount5 = getChildCount();
                 while (i6 < childCount5) {
                     View childAt5 = getChildAt(i6);
-                    if (childAt5 != null && childAt5.getVisibility() != 8 && childAt5 != cn8.f0(cn8Var)) {
-                        r44 r44Var = cn8Var.S;
+                    if (childAt5 != null && childAt5.getVisibility() != 8 && childAt5 != bn8.f0(bn8Var)) {
+                        r44 r44Var = bn8Var.S;
                         if (r44Var != null && r44Var == childAt5) {
                             if (!ol.E && !ol.P1()) {
                                 childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt5.getLayoutParams().height, 1073741824));
@@ -310,7 +310,7 @@ public final class gz0 extends psa {
                             } else {
                                 childAt5.measure(View.MeasureSpec.makeMeasureSpec(size9, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (paddingTop4 - ol.m), 1073741824));
                             }
-                        } else if (cn8Var.c == childAt5) {
+                        } else if (bn8Var.c == childAt5) {
                             childAt5.measure(i9, View.MeasureSpec.makeMeasureSpec(paddingTop4 - i10, 1073741824));
                         } else {
                             measureChildWithMargins(childAt5, i9, 0, i2, 0);

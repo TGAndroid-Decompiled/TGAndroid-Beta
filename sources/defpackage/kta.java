@@ -1,57 +1,46 @@
 package defpackage;
+public final class kta implements xj7 {
+    public final float a;
+    public final short b;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class kta extends w86 {
-    public final j63 r;
-    public int s;
-    public float t;
-
-    public kta(Context context) {
-        super(context);
-        this.r = j63.f;
-        this.t = 1.0f;
+    public kta(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final void g(View view, kd9 kd9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            kd9Var.b(-j, -k, m, this.r);
+    public final cr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && kta.class == obj.getClass()) {
+                kta ktaVar = (kta) obj;
+                if (this.a == ktaVar.a && this.b == ktaVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        ol.e3(new rk6(this, (byte) 28), Math.max(0, m));
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
     }
 
     @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(kd9 kd9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            ld9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            kd9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
-            return;
-        }
-        kd9Var.d = this.a;
-        h();
+    public final void b(hx6 hx6Var) {
     }
 }

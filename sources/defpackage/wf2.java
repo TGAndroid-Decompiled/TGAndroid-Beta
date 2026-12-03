@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class wf2 implements mwb {
+public final class wf2 implements lwb {
     public final byte a;
     public final xf2 b;
 

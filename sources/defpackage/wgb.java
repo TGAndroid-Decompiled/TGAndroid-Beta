@@ -1,32 +1,28 @@
 package defpackage;
-public final class wgb implements in4 {
-    public final ohb a;
 
-    public wgb(ohb ohbVar) {
-        this.a = ohbVar;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class wgb extends ImageSpan {
+    public final Drawable a;
+
+    public wgb(Drawable drawable, Drawable drawable2) {
+        super(drawable);
+        this.a = drawable2;
     }
 
     @Override
-    public final void setInvert(float f) {
-        boolean z;
-        ohb ohbVar = this.a;
-        nhb nhbVar = ohbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ol.k3(nhbVar, z);
-        nhb nhbVar2 = ohbVar.n;
-        if (i > 0) {
-            z2 = true;
-        }
-        ol.n3(nhbVar2, z2);
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(0.0f, ol.M(1.0f) + ((i5 - i3) / 2));
+        this.a.setAlpha(paint.getAlpha());
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
     }
 
     @Override
-    public final void invalidate() {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
     }
 }

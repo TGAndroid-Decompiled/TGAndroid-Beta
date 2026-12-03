@@ -1,5 +1,5 @@
 package defpackage;
-public final class cd1 implements hdb, id1 {
+public final class cd1 implements gdb, id1 {
     public final byte a;
     public final ed1 b;
 

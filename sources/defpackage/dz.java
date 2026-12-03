@@ -10,7 +10,7 @@ public final class dz implements Map.Entry, Cloneable {
         try {
             return (dz) super.clone();
         } catch (CloneNotSupportedException e) {
-            knb.h(e);
+            jnb.h(e);
             return null;
         }
     }

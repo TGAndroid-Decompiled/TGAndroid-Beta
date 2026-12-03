@@ -1,53 +1,133 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-public abstract class ekd {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class ekd extends AbstractSet {
+    public final byte a;
+    public final br2 b;
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    } else if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
+    public ekd(br2 br2Var, byte b) {
+        this.a = b;
+        this.b = br2Var;
+    }
+
+    @Override
+    public final void clear() {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                br2Var.clear();
+                return;
+            default:
+                br2Var.clear();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = br2Var.n();
+                if (n != null) {
+                    return n.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int x = br2Var.x(entry.getKey());
+                    if (x != -1) {
+                        Object[] objArr = br2Var.e;
+                        objArr.getClass();
+                        if (off.a(objArr[x], entry.getValue())) {
+                            return true;
                         }
                     }
                 }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                ve4.g(e, true);
-            }
+                return false;
+            default:
+                return br2Var.containsKey(obj);
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = br2Var.n();
+                if (n != null) {
+                    return n.entrySet().iterator();
+                }
+                return new tjd(br2Var, (byte) 1);
+            default:
+                Map n2 = br2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().iterator();
+                }
+                return new tjd(br2Var, (byte) 0);
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                Map n = br2Var.n();
+                if (n != null) {
+                    return n.entrySet().remove(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    if (!br2Var.t()) {
+                        int w = br2Var.w();
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        Object obj2 = br2Var.b;
+                        obj2.getClass();
+                        int[] iArr = br2Var.c;
+                        iArr.getClass();
+                        Object[] objArr = br2Var.d;
+                        objArr.getClass();
+                        Object[] objArr2 = br2Var.e;
+                        objArr2.getClass();
+                        int a = abf.a(key, value, w, obj2, iArr, objArr, objArr2);
+                        if (a != -1) {
+                            br2Var.r(a, w);
+                            br2Var.h--;
+                            br2Var.f += 32;
+                            return true;
+                        }
                     }
                 }
-            }
+                return false;
+            default:
+                Map n2 = br2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().remove(obj);
+                }
+                if (br2Var.z(obj) != br2.y) {
+                    return true;
+                }
+                return false;
         }
-        return false;
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                return br2Var.size();
+            default:
+                return br2Var.size();
+        }
     }
 }

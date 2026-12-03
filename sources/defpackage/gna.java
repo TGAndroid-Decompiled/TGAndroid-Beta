@@ -1,162 +1,157 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class gna extends lc9 {
+public final class gna extends kc9 {
     public final Context c;
-    public TLRPC.ChatFull d;
-    public ArrayList e;
-    public final uoa f;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public final toa r;
 
-    public gna(uoa uoaVar, Context context) {
-        this.f = uoaVar;
+    public gna(toa toaVar, Context context) {
+        this.r = toaVar;
         this.c = context;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
+        if (i != 14 && i != 25) {
+            return false;
+        }
         return true;
+    }
+
+    public final void E(long j) {
+        e eVar = this.r.y1;
+        if (!this.e) {
+            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
+            TLRPC.InputUser o1 = eVar.getMessagesController().o1(F());
+            tL_messages_getCommonChats.user_id = o1;
+            if (o1 instanceof TLRPC.TL_inputUserEmpty) {
+                return;
+            }
+            tL_messages_getCommonChats.limit = 100;
+            tL_messages_getCommonChats.max_id = j;
+            this.e = true;
+            f();
+            this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new hv9(this, (byte) 2));
+            eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+        }
+    }
+
+    public final long F() {
+        toa toaVar = this.r;
+        long j = toaVar.m1;
+        if (uh3.B(j)) {
+            return toaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id;
+        }
+        return j;
+    }
+
+    public final boolean G() {
+        TLRPC.User X1;
+        if (!this.d.isEmpty() && (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) != null && !X1.bot && !X1.self && !lhc.z(X1)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public final int b() {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
             return 1;
         }
-        TLRPC.ChatFull chatFull2 = this.d;
-        if (chatFull2 != null) {
-            return chatFull2.participants.participants.size();
+        int size = arrayList.size();
+        if (!arrayList.isEmpty()) {
+            if (G()) {
+                size++;
+            }
+            if (!this.h) {
+                return size + 1;
+            }
+            return size;
         }
-        return 0;
+        return size;
     }
 
     @Override
     public final int d(int i) {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 20;
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 15;
         }
-        return 21;
+        if (G()) {
+            if (i == 0) {
+                return 25;
+            }
+            i--;
+        }
+        if (i < arrayList.size()) {
+            return 14;
+        }
+        return 16;
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
-        TLRPC.ChatParticipant chatParticipant;
-        String str;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        uoa uoaVar = this.f;
-        e eVar = uoaVar.y1;
-        View view = pd9Var.a;
-        if (view instanceof vgc) {
-            vgc vgcVar = (vgc) view;
-            boolean isEmpty = this.e.isEmpty();
-            TLRPC.ChatFull chatFull = this.d;
-            if (!isEmpty) {
-                chatParticipant = chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue());
+    public final void t(od9 od9Var, int i) {
+        int i2 = od9Var.f;
+        View view = od9Var.a;
+        boolean z = false;
+        if (i2 == 14) {
+            if (view instanceof k09) {
+                k09 k09Var = (k09) view;
+                if (G()) {
+                    i--;
+                }
+                ArrayList arrayList = this.d;
+                k09Var.y((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
+                if (i != arrayList.size() - 1 || !this.h) {
+                    z = true;
+                }
+                k09Var.N = z;
+            }
+        } else if (i2 == 25 && (view instanceof hn6)) {
+            ((hn6) view).b(2131232184, 5, of6.a0(null, null, 2131751702, lhc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
+        }
+    }
+
+    @Override
+    public final od9 x(ViewGroup viewGroup, int i) {
+        k09 k09Var;
+        toa toaVar = this.r;
+        rtb rtbVar = toaVar.I1;
+        Context context = this.c;
+        if (i != 14) {
+            if (i != 15) {
+                if (i != 25) {
+                    kn4 kn4Var = new kn4(context, rtbVar);
+                    kn4Var.setIsSingleCell(true);
+                    kn4Var.x = false;
+                    kn4Var.setViewType(1);
+                    k09Var = kn4Var;
+                } else {
+                    hn6 hn6Var = new hn6(context);
+                    hn6Var.a(wtb.v6, wtb.u6);
+                    hn6Var.setTextLeft(ol.C);
+                    k09Var = hn6Var;
+                }
             } else {
-                chatParticipant = chatFull.participants.participants.get(i);
+                ji G = toa.G(6, toaVar.m1, rtbVar, context);
+                G.setLayoutParams(new ad9(-1, -1));
+                return new od9(G);
             }
-            if (chatParticipant != null) {
-                boolean z9 = true;
-                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    String str2 = channelParticipant.rank;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = pf6.M0(2131752389, "ChannelCreator");
-                        }
-                        z7 = true;
-                        z8 = true;
-                        z6 = false;
-                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = pf6.M0(2131752487, "ChannelAdmin");
-                        }
-                        if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
-                            z6 = true;
-                        } else {
-                            z6 = false;
-                        }
-                        z7 = true;
-                        z8 = false;
-                    } else {
-                        z6 = false;
-                        z7 = false;
-                        z8 = false;
-                    }
-                    boolean z10 = z8;
-                    z3 = z6;
-                    z = z7;
-                    z2 = z10;
-                    str = str2;
-                } else {
-                    String str3 = chatParticipant.rank;
-                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = pf6.M0(2131752389, "ChannelCreator");
-                        }
-                        str = str3;
-                        z = true;
-                        z2 = true;
-                        z3 = false;
-                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = pf6.M0(2131752487, "ChannelAdmin");
-                        }
-                        if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        z3 = z4;
-                        str = str3;
-                        z = true;
-                        z2 = false;
-                    } else {
-                        str = str3;
-                        z = false;
-                        z2 = false;
-                        z3 = false;
-                    }
-                }
-                TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
-                if (mhc.D(X1) && ne2.h(eVar.getMessagesController().M0(Long.valueOf(-uoaVar.m1)))) {
-                    z5 = true;
-                } else {
-                    z5 = false;
-                }
-                vgcVar.a(str, z, z2, z5, new mw5(this, X1, str, z, z2, z3, (byte) 2));
-                if (i == this.d.participants.participants.size() - 1) {
-                    z9 = false;
-                }
-                vgcVar.d(X1, null, null, z9);
-            }
+        } else {
+            k09Var = new k09(context, rtbVar);
         }
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        uoa uoaVar = this.f;
-        if (i == 20) {
-            ji G = uoa.G(7, uoaVar.m1, uoaVar.I1, this.c);
-            G.setLayoutParams(new bd9(-1, -1));
-            return new pd9(G);
-        }
-        vgc vgcVar = new vgc(9, 0, uoaVar.I1, this.c, true, false);
-        vgcVar.setLayoutParams(new bd9(-1, -2));
-        return new pd9(vgcVar);
+        return my6.h(k09Var, k09Var, -1, -2);
     }
 }

@@ -16,7 +16,7 @@ public final class w52 implements lv2 {
         c62 c62Var = this.b;
         switch (b) {
             case 0:
-                c62Var.h0((h45) obj);
+                c62Var.h0((g45) obj);
                 return;
             default:
                 c62Var.o0((Location) obj);

@@ -29,18 +29,18 @@ public abstract class kp {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof qlb) {
-            qlb qlbVar = (qlb) menuItem;
-            lra lraVar = (lra) this.b;
-            if (lraVar == null) {
-                lraVar = new lra(0);
-                this.b = lraVar;
+        if (menuItem instanceof plb) {
+            plb plbVar = (plb) menuItem;
+            kra kraVar = (kra) this.b;
+            if (kraVar == null) {
+                kraVar = new kra(0);
+                this.b = kraVar;
             }
-            MenuItem menuItem2 = (MenuItem) lraVar.get(qlbVar);
+            MenuItem menuItem2 = (MenuItem) kraVar.get(plbVar);
             if (menuItem2 == null) {
-                l67 l67Var = new l67((Context) this.a, qlbVar);
-                ((lra) this.b).put(qlbVar, l67Var);
-                return l67Var;
+                k67 k67Var = new k67((Context) this.a, plbVar);
+                ((kra) this.b).put(plbVar, k67Var);
+                return k67Var;
             }
             return menuItem2;
         }

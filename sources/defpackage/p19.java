@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class p19 implements ud1 {
+public abstract class p19 implements wd1 {
 }

@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.TextView;
 public final class kb2 extends TextView {
-    public w0b a;
+    public v0b a;
     private final Path b;
 
     public kb2(Context context) {
@@ -29,23 +29,23 @@ public final class kb2 extends TextView {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        w0b w0bVar = new w0b(10);
-        this.a = w0bVar;
-        w0bVar.N = 100;
-        w0bVar.I = false;
-        w0bVar.L = true;
-        w0bVar.G = false;
-        w0bVar.J = true;
-        w0bVar.H = true;
-        w0bVar.r = (byte) 1;
-        w0bVar.w = 0.98f;
-        w0bVar.v = 0.98f;
-        w0bVar.u = 0.98f;
-        w0bVar.g = false;
-        w0bVar.o = 0.0f;
-        w0bVar.x = (short) 750;
-        w0bVar.y = (short) 750;
-        w0bVar.c();
+        v0b v0bVar = new v0b(10);
+        this.a = v0bVar;
+        v0bVar.N = 100;
+        v0bVar.I = false;
+        v0bVar.L = true;
+        v0bVar.G = false;
+        v0bVar.J = true;
+        v0bVar.H = true;
+        v0bVar.r = (byte) 1;
+        v0bVar.w = 0.98f;
+        v0bVar.v = 0.98f;
+        v0bVar.u = 0.98f;
+        v0bVar.g = false;
+        v0bVar.o = 0.0f;
+        v0bVar.x = (short) 750;
+        v0bVar.y = (short) 750;
+        v0bVar.c();
         RectF rectF = ol.P;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
         this.a.a.set(rectF);

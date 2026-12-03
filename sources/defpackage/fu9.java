@@ -1,52 +1,33 @@
 package defpackage;
-
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 public final class fu9 implements Runnable {
-    public final byte a = 2;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final su9 b;
+    public final Exception c;
 
-    public fu9(int i, a61 a61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, ky0[] ky0VarArr) {
-        this.e = a61Var;
-        this.f = ky0VarArr;
-        this.d = i;
-        this.b = z;
-        this.h = starsSubscription;
-        this.c = z2;
-        this.n = tLObject;
+    public fu9(su9 su9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = su9Var;
+        this.c = exc;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fu9.run():void");
-    }
-
-    public fu9(tu9 tu9Var, nt9 nt9Var, boolean z, File file, boolean z2, int i, pu9 pu9Var) {
-        this.e = tu9Var;
-        this.f = nt9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = pu9Var;
-    }
-
-    public fu9(dda ddaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = ddaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
+        byte b = this.a;
+        Exception exc = this.c;
+        su9 su9Var = this.b;
+        switch (b) {
+            case 0:
+                su9Var.h(exc);
+                return;
+            case 1:
+                su9Var.h(exc);
+                return;
+            case 2:
+                su9Var.h(exc);
+                return;
+            default:
+                su9Var.h(exc);
+                return;
+        }
     }
 }

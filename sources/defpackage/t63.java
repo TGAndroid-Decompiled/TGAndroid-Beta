@@ -17,38 +17,38 @@ public final class t63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                clb clbVar = (clb) obj;
-                clbVar.a = true;
-                clbVar.notifyDataSetChanged();
+                blb blbVar = (blb) obj;
+                blbVar.a = true;
+                blbVar.notifyDataSetChanged();
                 return;
             case 1:
-                qb6 qb6Var = (qb6) obj;
-                if (qb6Var.P.isShowing()) {
-                    qb6Var.h();
+                pb6 pb6Var = (pb6) obj;
+                if (pb6Var.P.isShowing()) {
+                    pb6Var.h();
                     return;
                 }
                 return;
             case 2:
-                ix8 ix8Var = (ix8) obj;
-                ProfileActivity profileActivity = ix8Var.n;
+                hx8 hx8Var = (hx8) obj;
+                ProfileActivity profileActivity = hx8Var.n;
                 int realCount = profileActivity.o0.getRealCount();
                 if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
                     profileActivity.B0 = (byte) 1;
                 }
-                ix8Var.a(false);
-                ix8Var.b(1.0f);
+                hx8Var.a(false);
+                hx8Var.b(1.0f);
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        ol.e3(new rj8(ix8Var, (byte) 14), 500L);
+                        ol.e3(new qj8(hx8Var, (byte) 14), 500L);
                         return;
                     } else {
-                        ix8Var.c();
+                        hx8Var.c();
                         return;
                     }
                 }
                 return;
             default:
-                ((goc) obj).f();
+                ((foc) obj).f();
                 return;
         }
     }
@@ -59,19 +59,19 @@ public final class t63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                clb clbVar = (clb) obj;
-                clbVar.a = false;
-                clbVar.notifyDataSetInvalidated();
+                blb blbVar = (blb) obj;
+                blbVar.a = false;
+                blbVar.notifyDataSetInvalidated();
                 return;
             case 1:
-                ((qb6) obj).dismiss();
+                ((pb6) obj).dismiss();
                 return;
             case 2:
             default:
                 super.onInvalidated();
                 return;
             case 3:
-                ((goc) obj).f();
+                ((foc) obj).f();
                 return;
         }
     }

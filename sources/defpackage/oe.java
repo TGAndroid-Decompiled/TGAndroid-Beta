@@ -27,14 +27,14 @@ public final class oe implements Runnable {
     public final Object f;
     public final Object h;
 
-    public oe(int i, long j, ky0 ky0Var, stb stbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public oe(int i, long j, ky0 ky0Var, rtb rtbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.a = (byte) 1;
         this.b = i;
         this.e = context;
         this.c = j;
         this.f = connectedbotstarref;
         this.d = ky0Var;
-        this.h = stbVar;
+        this.h = rtbVar;
     }
 
     @Override
@@ -55,9 +55,9 @@ public final class oe implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.h;
                 if (tLObject instanceof TLRPC.Updates) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    zg7.s1(i2).i4(updates.users, false);
-                    zg7.s1(i2).b4(updates.chats, false);
-                    ArrayList y0 = zg7.y0(updates, TL_update.TL_updateGroupCall.class);
+                    yg7.s1(i2).i4(updates.users, false);
+                    yg7.s1(i2).b4(updates.chats, false);
+                    ArrayList y0 = yg7.y0(updates, TL_update.TL_updateGroupCall.class);
                     int size = y0.size();
                     int i3 = 0;
                     while (i3 < size) {
@@ -68,7 +68,7 @@ public final class oe implements Runnable {
                     Utilities.d.c(new ue(i2, updates, (byte) 0));
                     if (groupCall != null && LaunchActivity.H1 != null) {
                         ky0Var.dismiss();
-                        dda.B(i2).q0(bda.a(j3, groupCall.invite_link));
+                        cda.B(i2).q0(ada.a(j3, groupCall.invite_link));
                         e S = LaunchActivity.S();
                         if (S != null) {
                             if (S instanceof bw1) {
@@ -86,8 +86,8 @@ public final class oe implements Runnable {
                     return;
                 } else if (tLObject instanceof TL_phone.groupCall) {
                     TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-                    zg7.s1(i2).i4(groupcall.users, false);
-                    zg7.s1(i2).b4(groupcall.chats, false);
+                    yg7.s1(i2).i4(groupcall.users, false);
+                    yg7.s1(i2).b4(groupcall.chats, false);
                     if (LaunchActivity.H1 == null) {
                         a61Var.setLoading(false);
                         return;
@@ -97,11 +97,11 @@ public final class oe implements Runnable {
                     tL_inputGroupCall.id = groupCall2.id;
                     tL_inputGroupCall.access_hash = groupCall2.access_hash;
                     ky0Var.dismiss();
-                    brc.g(LaunchActivity.H1, i2, tL_inputGroupCall, false, groupcall.call, null);
-                    dda.B(i2).q0(bda.a(j3, groupcall.call.invite_link));
+                    arc.g(LaunchActivity.H1, i2, tL_inputGroupCall, false, groupcall.call, null);
+                    cda.B(i2).q0(ada.a(j3, groupcall.call.invite_link));
                     return;
                 } else if (tL_error != null) {
-                    op8.u(ky0Var.E, null, tL_error, false);
+                    np8.u(ky0Var.E, null, tL_error, false);
                     return;
                 } else {
                     return;
@@ -111,10 +111,10 @@ public final class oe implements Runnable {
                 Context context = (Context) this.e;
                 long j4 = this.c;
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) this.f;
-                iu0.g(i4).f(context, j4, connectedbotstarref.bot_id, new eh1(i4, j4, (ky0) this.d, (stb) this.h, context, connectedbotstarref));
+                iu0.g(i4).f(context, j4, connectedbotstarref.bot_id, new eh1(i4, j4, (ky0) this.d, (rtb) this.h, context, connectedbotstarref));
                 return;
             case 2:
-                final da7 da7Var = (da7) this.f;
+                final ca7 ca7Var = (ca7) this.f;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.h;
                 TLObject tLObject2 = (TLObject) this.e;
                 long j5 = this.c;
@@ -140,7 +140,7 @@ public final class oe implements Runnable {
                             long j8 = tL_readParticipantDate.user_id;
                             Long valueOf = Long.valueOf(j8);
                             if (j6 != j8) {
-                                zg7.s1(i5).X1(valueOf);
+                                yg7.s1(i5).X1(valueOf);
                                 arrayList3.add(new Pair(valueOf, Integer.valueOf(i7)));
                                 arrayList.add(valueOf);
                             }
@@ -150,7 +150,7 @@ public final class oe implements Runnable {
                                 Long l = (Long) obj2;
                                 if (j6 != l.longValue()) {
                                     if (l.longValue() > j7) {
-                                        zg7.s1(i5).X1(l);
+                                        yg7.s1(i5).X1(l);
                                         num2 = num;
                                         arrayList3.add(new Pair(l, num2));
                                         arrayList.add(l);
@@ -162,7 +162,7 @@ public final class oe implements Runnable {
                                     } else {
                                         num2 = num;
                                         j = j6;
-                                        zg7.s1(i5).M0(Long.valueOf(-l.longValue()));
+                                        yg7.s1(i5).M0(Long.valueOf(-l.longValue()));
                                         arrayList3.add(new Pair(l, num2));
                                         arrayList2.add(l);
                                         i6++;
@@ -183,24 +183,24 @@ public final class oe implements Runnable {
                     if (arrayList.isEmpty()) {
                         for (int i8 = 0; i8 < arrayList3.size(); i8++) {
                             Pair pair = (Pair) arrayList3.get(i8);
-                            da7Var.a.add((Long) pair.first);
-                            da7Var.b.add((Integer) pair.second);
-                            da7Var.c.add((TLObject) hashMap.get(pair.first));
+                            ca7Var.a.add((Long) pair.first);
+                            ca7Var.b.add((Integer) pair.second);
+                            ca7Var.c.add((TLObject) hashMap.get(pair.first));
                         }
-                        da7Var.b();
+                        ca7Var.b();
                         return;
                     } else if (ne2.T(chat)) {
                         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-                        tL_channels_getParticipants.limit = zg7.s1(i5).l4.W0.f();
+                        tL_channels_getParticipants.limit = yg7.s1(i5).l4.X0.f();
                         tL_channels_getParticipants.offset = 0;
                         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
-                        tL_channels_getParticipants.channel = zg7.s1(i5).h1(chat.id);
+                        tL_channels_getParticipants.channel = yg7.s1(i5).h1(chat.id);
                         ConnectionsManager.getInstance(i5).sendRequest(tL_channels_getParticipants, new RequestDelegate() {
                             @Override
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (r5) {
                                     case 0:
-                                        final da7 da7Var2 = da7Var;
+                                        final ca7 ca7Var2 = ca7Var;
                                         final int i9 = i5;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList4 = arrayList3;
@@ -213,50 +213,50 @@ public final class oe implements Runnable {
                                                 HashMap hashMap3 = hashMap2;
                                                 int i11 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                da7 da7Var3 = da7Var2;
+                                                ca7 ca7Var3 = ca7Var2;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject4;
                                                             for (int i12 = 0; i12 < tL_channels_channelParticipants.users.size(); i12++) {
                                                                 TLRPC.User user = tL_channels_channelParticipants.users.get(i12);
-                                                                zg7.s1(i11).h4(user, false, false);
+                                                                yg7.s1(i11).h4(user, false, false);
                                                                 hashMap3.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i10 < arrayList5.size()) {
                                                                 Pair pair2 = (Pair) arrayList5.get(i10);
-                                                                da7Var3.a.add((Long) pair2.first);
-                                                                da7Var3.b.add((Integer) pair2.second);
-                                                                da7Var3.c.add((TLObject) hashMap3.get(pair2.first));
+                                                                ca7Var3.a.add((Long) pair2.first);
+                                                                ca7Var3.b.add((Integer) pair2.second);
+                                                                ca7Var3.c.add((TLObject) hashMap3.get(pair2.first));
                                                                 i10++;
                                                             }
                                                         }
-                                                        da7Var3.b();
+                                                        ca7Var3.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject4;
                                                             for (int i13 = 0; i13 < tL_messages_chatFull.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_messages_chatFull.users.get(i13);
-                                                                zg7.s1(i11).h4(user2, false, false);
+                                                                yg7.s1(i11).h4(user2, false, false);
                                                                 hashMap3.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i10 < arrayList5.size()) {
                                                                 Pair pair3 = (Pair) arrayList5.get(i10);
-                                                                da7Var3.a.add((Long) pair3.first);
-                                                                da7Var3.b.add((Integer) pair3.second);
-                                                                da7Var3.c.add((TLObject) hashMap3.get(pair3.first));
+                                                                ca7Var3.a.add((Long) pair3.first);
+                                                                ca7Var3.b.add((Integer) pair3.second);
+                                                                ca7Var3.c.add((TLObject) hashMap3.get(pair3.first));
                                                                 i10++;
                                                             }
                                                         }
-                                                        da7Var3.b();
+                                                        ca7Var3.b();
                                                         return;
                                                 }
                                             }
                                         });
                                         return;
                                     default:
-                                        final da7 da7Var3 = da7Var;
+                                        final ca7 ca7Var3 = ca7Var;
                                         final int i10 = i5;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList5 = arrayList3;
@@ -269,43 +269,43 @@ public final class oe implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i11 = i10;
                                                 TLObject tLObject4 = tLObject3;
-                                                da7 da7Var32 = da7Var3;
+                                                ca7 ca7Var32 = ca7Var3;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject4;
                                                             for (int i12 = 0; i12 < tL_channels_channelParticipants.users.size(); i12++) {
                                                                 TLRPC.User user = tL_channels_channelParticipants.users.get(i12);
-                                                                zg7.s1(i11).h4(user, false, false);
+                                                                yg7.s1(i11).h4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair2.first);
-                                                                da7Var32.b.add((Integer) pair2.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ca7Var32.a.add((Long) pair2.first);
+                                                                ca7Var32.b.add((Integer) pair2.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject4;
                                                             for (int i13 = 0; i13 < tL_messages_chatFull.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_messages_chatFull.users.get(i13);
-                                                                zg7.s1(i11).h4(user2, false, false);
+                                                                yg7.s1(i11).h4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair3.first);
-                                                                da7Var32.b.add((Integer) pair3.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ca7Var32.a.add((Long) pair3.first);
+                                                                ca7Var32.b.add((Integer) pair3.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                 }
                                             }
@@ -323,7 +323,7 @@ public final class oe implements Runnable {
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (r5) {
                                     case 0:
-                                        final da7 da7Var2 = da7Var;
+                                        final ca7 ca7Var2 = ca7Var;
                                         final int i9 = i5;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList4 = arrayList3;
@@ -336,50 +336,50 @@ public final class oe implements Runnable {
                                                 HashMap hashMap32 = hashMap2;
                                                 int i11 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                da7 da7Var32 = da7Var2;
+                                                ca7 ca7Var32 = ca7Var2;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject4;
                                                             for (int i12 = 0; i12 < tL_channels_channelParticipants.users.size(); i12++) {
                                                                 TLRPC.User user = tL_channels_channelParticipants.users.get(i12);
-                                                                zg7.s1(i11).h4(user, false, false);
+                                                                yg7.s1(i11).h4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair2.first);
-                                                                da7Var32.b.add((Integer) pair2.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ca7Var32.a.add((Long) pair2.first);
+                                                                ca7Var32.b.add((Integer) pair2.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject4;
                                                             for (int i13 = 0; i13 < tL_messages_chatFull.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_messages_chatFull.users.get(i13);
-                                                                zg7.s1(i11).h4(user2, false, false);
+                                                                yg7.s1(i11).h4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair3.first);
-                                                                da7Var32.b.add((Integer) pair3.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ca7Var32.a.add((Long) pair3.first);
+                                                                ca7Var32.b.add((Integer) pair3.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                 }
                                             }
                                         });
                                         return;
                                     default:
-                                        final da7 da7Var3 = da7Var;
+                                        final ca7 ca7Var3 = ca7Var;
                                         final int i10 = i5;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList5 = arrayList3;
@@ -392,43 +392,43 @@ public final class oe implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i11 = i10;
                                                 TLObject tLObject4 = tLObject3;
-                                                da7 da7Var32 = da7Var3;
+                                                ca7 ca7Var32 = ca7Var3;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject4;
                                                             for (int i12 = 0; i12 < tL_channels_channelParticipants.users.size(); i12++) {
                                                                 TLRPC.User user = tL_channels_channelParticipants.users.get(i12);
-                                                                zg7.s1(i11).h4(user, false, false);
+                                                                yg7.s1(i11).h4(user, false, false);
                                                                 hashMap32.put(Long.valueOf(user.id), user);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair2.first);
-                                                                da7Var32.b.add((Integer) pair2.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                ca7Var32.a.add((Long) pair2.first);
+                                                                ca7Var32.b.add((Integer) pair2.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject4;
                                                             for (int i13 = 0; i13 < tL_messages_chatFull.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_messages_chatFull.users.get(i13);
-                                                                zg7.s1(i11).h4(user2, false, false);
+                                                                yg7.s1(i11).h4(user2, false, false);
                                                                 hashMap32.put(Long.valueOf(user2.id), user2);
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                da7Var32.a.add((Long) pair3.first);
-                                                                da7Var32.b.add((Integer) pair3.second);
-                                                                da7Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                ca7Var32.a.add((Long) pair3.first);
+                                                                ca7Var32.b.add((Integer) pair3.second);
+                                                                ca7Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        da7Var32.b();
+                                                        ca7Var32.b();
                                                         return;
                                                 }
                                             }
@@ -440,42 +440,42 @@ public final class oe implements Runnable {
                         return;
                     }
                 }
-                da7Var.b();
+                ca7Var.b();
                 return;
             case 3:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.f;
                 String str = (String) this.h;
                 int i9 = this.b;
                 long j9 = this.c;
-                ((bxa) this.e).run();
+                ((axa) this.e).run();
                 if (((Boolean) this.d).booleanValue()) {
                     i = 2131749471;
                 } else {
                     i = 2131749472;
                 }
-                gy7.v(tL_starGiftUnique, pf6.a0(null, null, i, str));
+                fy7.v(tL_starGiftUnique, of6.a0(null, null, i, str));
                 String str2 = tL_starGiftUnique.slug;
                 if (!TextUtils.isEmpty(str2)) {
-                    ol.e3(new vw1(i9, 0, j9, str2, true), gy7.b[0]);
+                    ol.e3(new vw1(i9, 0, j9, str2, true), fy7.b[0]);
                     return;
                 }
                 return;
             case 4:
-                ((dy8) this.f).c((TLObject) this.e, (pj7) this.d, this.c, this.b, (ArrayList) this.h);
+                ((cy8) this.f).c((TLObject) this.e, (oj7) this.d, this.c, this.b, (ArrayList) this.h);
                 return;
             case 5:
-                ((xoa) this.e).f((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
+                ((woa) this.e).f((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
                 return;
             default:
-                t87 t87Var = (t87) this.e;
+                s87 s87Var = (s87) this.e;
                 TLRPC.Message message = (TLRPC.Message) this.f;
                 String str3 = (String) this.d;
                 int[] iArr = (int[]) this.h;
                 int i10 = this.b;
                 long j10 = this.c;
-                HashMap hashMap2 = s8c.Q;
+                HashMap hashMap2 = r8c.Q;
                 if (hashMap2 != null) {
-                    hashMap2.remove(Integer.valueOf(s8c.v(t87Var)));
+                    hashMap2.remove(Integer.valueOf(r8c.v(s87Var)));
                 }
                 message.voiceTranscription = str3;
                 if (iArr.length <= 0) {
@@ -486,19 +486,19 @@ public final class oe implements Runnable {
                 message.voiceTranscriptionFinal = true;
                 message.voiceTranscriptionOpen = true;
                 message.voiceTranscriptionId = 0L;
-                s8c.u(t87Var);
-                pj7 a0 = pj7.a0(i10);
-                a0.a.c(new uz(a0, t87Var.e1(), j10, message, str3, (byte) 6));
-                es7 f = es7.f(i10);
+                r8c.u(s87Var);
+                oj7 a0 = oj7.a0(i10);
+                a0.a.c(new uz(a0, s87Var.e1(), j10, message, str3, (byte) 6));
+                ds7 f = ds7.f(i10);
                 Boolean bool = Boolean.TRUE;
-                f.k(116, t87Var, null, null, bool, bool);
+                f.k(116, s87Var, null, null, bool, bool);
                 return;
         }
     }
 
-    public oe(da7 da7Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
+    public oe(ca7 ca7Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 2;
-        this.f = da7Var;
+        this.f = ca7Var;
         this.h = tL_error;
         this.e = tLObject;
         this.c = j;
@@ -506,19 +506,19 @@ public final class oe implements Runnable {
         this.d = chat;
     }
 
-    public oe(dy8 dy8Var, TLObject tLObject, pj7 pj7Var, long j, int i, ArrayList arrayList) {
+    public oe(cy8 cy8Var, TLObject tLObject, oj7 oj7Var, long j, int i, ArrayList arrayList) {
         this.a = (byte) 4;
-        this.f = dy8Var;
+        this.f = cy8Var;
         this.e = tLObject;
-        this.d = pj7Var;
+        this.d = oj7Var;
         this.c = j;
         this.b = i;
         this.h = arrayList;
     }
 
-    public oe(xoa xoaVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
+    public oe(woa woaVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 5;
-        this.e = xoaVar;
+        this.e = woaVar;
         this.f = arrayList;
         this.b = i;
         this.c = j;

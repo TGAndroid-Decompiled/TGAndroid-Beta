@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class t10 implements jic {
+public final class t10 implements iic {
     public final byte a;
     public final f30 b;
 

@@ -83,7 +83,7 @@ public class pl1 {
                 Matcher matcher = compile.matcher(optJSONObject.getString(ol1Var2.c));
                 if (matcher.matches()) {
                     if (!TextUtils.isEmpty(matcher.group(1))) {
-                        ol1Var2.g = z6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                        ol1Var2.g = y6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
                     }
                     int parseColor = Color.parseColor(matcher.group(2));
                     ol1Var2.h = parseColor;
@@ -205,7 +205,7 @@ public class pl1 {
             if (((ol1) this.d.get(i2)).f < this.f) {
                 this.f = ((ol1) this.d.get(i2)).f;
             }
-            ((ol1) this.d.get(i2)).b = new em4(((ol1) this.d.get(i2)).a);
+            ((ol1) this.d.get(i2)).b = new dm4(((ol1) this.d.get(i2)).a);
         }
         long j3 = this.k;
         this.c = new String[((int) ((j2 - j) / j3)) + 10];

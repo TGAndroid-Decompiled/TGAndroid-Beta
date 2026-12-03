@@ -1006,7 +1006,7 @@ public final class v01 {
                 this.e = b;
             }
         }
-        StringBuilder o = op8.o(j, "listener resync at server time ", ", fetching from ");
+        StringBuilder o = np8.o(j, "listener resync at server time ", ", fetching from ");
         o.append(this.e);
         k01Var.c(o.toString());
         w();

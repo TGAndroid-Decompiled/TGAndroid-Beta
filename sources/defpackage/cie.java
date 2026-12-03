@@ -1,26 +1,31 @@
 package defpackage;
-public final class cie extends dfe {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class cie extends tie {
+    public final char[] e;
 
-    public cie(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public cie(whe wheVar) {
+        super(wheVar, (Character) null);
+        this.e = new char[512];
+        if (wheVar.b.length == 16) {
+            for (int i = 0; i < 256; i++) {
+                char[] cArr = this.e;
+                char[] cArr2 = wheVar.b;
+                cArr[i] = cArr2[i >>> 4];
+                cArr[i | 256] = cArr2[i & 15];
+            }
+            return;
+        }
+        yf8.d();
+        throw null;
     }
 
     @Override
-    public final Object get(int i) {
-        ddf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        xbf.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
+        }
     }
 }

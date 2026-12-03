@@ -1,13 +1,19 @@
 package defpackage;
-public final class f16 {
-    public static final f16[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    f16 EF5;
 
-    public static f16 valueOf(String str) {
-        return (f16) Enum.valueOf(f16.class, str);
+import android.os.Bundle;
+public final class f16 extends b71 {
+    public final rl3 f;
+
+    public f16(Bundle bundle, rl3 rl3Var) {
+        super(bundle);
+        this.f = rl3Var;
     }
 
-    public static f16[] values() {
-        return (f16[]) a.clone();
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2) {
+            this.f.removeSelfFromStack();
+        }
     }
 }

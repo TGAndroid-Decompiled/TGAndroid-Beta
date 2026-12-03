@@ -1,17 +1,18 @@
 package defpackage;
-public final class y2e implements xv7 {
-    public static final y2e a = new Object();
 
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.io.Closeable;
+public abstract class y2e {
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                gre.a(th, th2);
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,58 +1,17 @@
 package defpackage;
+public final class hrd implements wv7 {
+    public static final hrd a = new Object();
 
-import java.util.Set;
-public abstract class hrd extends ypd implements Set, j$.util.Set {
-    public transient pqd b;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return i2;
-    }
-
-    @Override
-    public pqd k() {
-        pqd pqdVar = this.b;
-        if (pqdVar == null) {
-            pqd n = n();
-            this.b = n;
-            return n;
-        }
-        return pqdVar;
-    }
-
-    public pqd n() {
-        Object[] array = toArray(ypd.a);
-        dqd dqdVar = pqd.b;
-        return pqd.o(array.length, array);
+        throw new ClassCastException();
     }
 }

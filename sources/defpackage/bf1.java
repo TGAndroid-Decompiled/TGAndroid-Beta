@@ -1,5 +1,5 @@
 package defpackage;
-public final class bf1 extends kkb implements Comparable {
+public final class bf1 extends jkb implements Comparable {
     public long s;
 
     @Override

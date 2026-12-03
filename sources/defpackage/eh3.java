@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class eh3 extends kcb {
+public final class eh3 extends jcb {
     public final mh3 S;
 
     public eh3(mh3 mh3Var) {
@@ -25,14 +25,14 @@ public final class eh3 extends kcb {
             int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
             int i2 = mh3Var.G0;
             if (i > 0) {
-                TLRPC.User X1 = zg7.s1(i2).X1(Long.valueOf(j));
+                TLRPC.User X1 = yg7.s1(i2).X1(Long.valueOf(j));
                 if (X1 != null && X1.linked_community_id != 0) {
                     rl3Var.showDialog(new nq2(rl3Var, X1.linked_community_id));
                     return true;
                 }
                 return false;
             }
-            TLRPC.Chat M0 = zg7.s1(i2).M0(Long.valueOf(-j));
+            TLRPC.Chat M0 = yg7.s1(i2).M0(Long.valueOf(-j));
             if (M0 != null && M0.linked_community_id != 0) {
                 rl3Var.showDialog(new nq2(rl3Var, M0.linked_community_id));
                 return true;

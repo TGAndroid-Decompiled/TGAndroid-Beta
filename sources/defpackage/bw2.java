@@ -48,7 +48,7 @@ import org.webrtc.RtpReceiver;
 import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 import org.webrtc.StatsObserver;
-public final class bw2 implements md, Continuation, OnFailureListener, omb, if3, tic, pp3, ew6, SuccessContinuation, bc9, yx, kv2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
+public final class bw2 implements md, Continuation, OnFailureListener, nmb, if3, sic, pp3, dw6, SuccessContinuation, ac9, yx, kv2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -86,34 +86,34 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
 
     @Override
     public final void accept(Object obj) {
-        ((w37) obj).k(((wp) this.b).b, (s37) this.c, (gx6) this.d);
+        ((v37) obj).k(((wp) this.b).b, (r37) this.c, (fx6) this.d);
     }
 
     @Override
-    public final vb6 apply(Object obj) {
+    public final ub6 apply(Object obj) {
         byte b = this.a;
         Object obj2 = this.d;
         Object obj3 = this.c;
         Object obj4 = this.b;
         switch (b) {
             case 16:
-                v17 v17Var = (v17) obj4;
-                Handler handler = v17Var.l;
-                mr6 mr6Var = new mr6(v17Var, (u07) obj3, new jl6(v17Var, (b37) obj2, (v07) obj, (byte) 11));
-                tfa tfaVar = new tfa(0);
-                String str = hic.a;
+                u17 u17Var = (u17) obj4;
+                Handler handler = u17Var.l;
+                lr6 lr6Var = new lr6(u17Var, (t07) obj3, new il6(u17Var, (a37) obj2, (u07) obj, (byte) 11));
+                sfa sfaVar = new sfa(0);
+                String str = gic.a;
                 ?? obj5 = new Object();
-                hic.X(handler, new uyb((Object) obj5, mr6Var, tfaVar, (byte) 9));
+                gic.X(handler, new tyb((Object) obj5, lr6Var, sfaVar, (byte) 9));
                 return obj5;
             default:
-                v17 v17Var2 = (v17) obj4;
-                u07 u07Var = (u07) obj3;
-                Handler handler2 = v17Var2.l;
-                mr6 mr6Var2 = new mr6(v17Var2, u07Var, new l27(v17Var2, (k37) obj2, u07Var, (List) obj, (byte) 1));
-                tfa tfaVar2 = new tfa(0);
-                String str2 = hic.a;
+                u17 u17Var2 = (u17) obj4;
+                t07 t07Var = (t07) obj3;
+                Handler handler2 = u17Var2.l;
+                lr6 lr6Var2 = new lr6(u17Var2, t07Var, new k27(u17Var2, (j37) obj2, t07Var, (List) obj, (byte) 1));
+                sfa sfaVar2 = new sfa(0);
+                String str2 = gic.a;
                 ?? obj6 = new Object();
-                hic.X(handler2, new uyb((Object) obj6, mr6Var2, tfaVar2, (byte) 9));
+                gic.X(handler2, new tyb((Object) obj6, lr6Var2, sfaVar2, (byte) 9));
                 return obj6;
         }
     }
@@ -136,7 +136,7 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
         switch (b) {
             case 8:
                 qy3 qy3Var = (qy3) obj3;
-                hw6 hw6Var = (hw6) obj;
+                gw6 gw6Var = (gw6) obj;
                 ArrayList arrayList6 = qy3Var.h;
                 SparseIntArray sparseIntArray = qy3Var.E;
                 ArrayList arrayList7 = qy3Var.n;
@@ -166,9 +166,9 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                     if (ry3Var.a == 0) {
                         hashSet.clear();
                         for (int i7 = 0; i7 < arrayList5.size(); i7++) {
-                            dw6 dw6Var = (dw6) arrayList5.get(i7);
-                            String str2 = dw6Var.a;
-                            if (str2 != null && !str2.startsWith("animated_") && (arrayList4 = (ArrayList) qy3Var.d.get(dw6Var.a)) != null) {
+                            cw6 cw6Var = (cw6) arrayList5.get(i7);
+                            String str2 = cw6Var.a;
+                            if (str2 != null && !str2.startsWith("animated_") && (arrayList4 = (ArrayList) qy3Var.d.get(cw6Var.a)) != null) {
                                 hashSet.addAll(arrayList4);
                             }
                         }
@@ -180,13 +180,13 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                         i = 0;
                         i2 = 1;
                     } else {
-                        HashMap hashMap = hw6Var.e0;
+                        HashMap hashMap = gw6Var.e0;
                         int i9 = 0;
                         while (i9 < arrayList5.size()) {
-                            dw6 dw6Var2 = (dw6) arrayList5.get(i9);
+                            cw6 cw6Var2 = (cw6) arrayList5.get(i9);
                             int i10 = i4;
-                            String str3 = dw6Var2.a;
-                            if (str3 != null && !str3.startsWith("animated_") && (arrayList3 = (ArrayList) hashMap.get(dw6Var2.a)) != null && !arrayList3.isEmpty()) {
+                            String str3 = cw6Var2.a;
+                            if (str3 != null && !str3.startsWith("animated_") && (arrayList3 = (ArrayList) hashMap.get(cw6Var2.a)) != null && !arrayList3.isEmpty()) {
                                 i3 = i6;
                                 for (int i11 = i10; i11 < arrayList3.size(); i11++) {
                                     TLRPC.Document document = (TLRPC.Document) arrayList3.get(i11);
@@ -204,11 +204,11 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                         }
                         i = i4;
                         i2 = i6;
-                        ArrayList arrayList10 = hw6Var.t0[i];
+                        ArrayList arrayList10 = gw6Var.t0[i];
                         int i12 = i;
                         while (i12 < arrayList5.size()) {
-                            dw6 dw6Var3 = (dw6) arrayList5.get(i12);
-                            String str4 = dw6Var3.a;
+                            cw6 cw6Var3 = (cw6) arrayList5.get(i12);
+                            String str4 = cw6Var3.a;
                             if (str4 != null && !str4.startsWith("animated_")) {
                                 for (int i13 = i; i13 < arrayList10.size(); i13++) {
                                     TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList10.get(i13);
@@ -222,8 +222,8 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                                         arrayList2 = arrayList11;
                                     }
                                     for (int i14 = i; i14 < arrayList2.size(); i14++) {
-                                        String V = t87.V(arrayList2.get(i14), null, null);
-                                        if (V != null && V.contains(dw6Var3.a)) {
+                                        String V = s87.V(arrayList2.get(i14), null, null);
+                                        if (V != null && V.contains(cw6Var3.a)) {
                                             arrayList9.add(arrayList2.get(i14));
                                             qy3Var.y++;
                                         }
@@ -291,7 +291,7 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                 if (l44Var.x.N == l44Var.b) {
                     int size2 = arrayList5.size();
                     while (i4 < size2) {
-                        String str5 = ((dw6) arrayList5.get(i4)).a;
+                        String str5 = ((cw6) arrayList5.get(i4)).a;
                         ArrayList arrayList12 = (ArrayList) hashMap2.get(str5);
                         if (arrayList12 != null && !arrayList12.isEmpty() && !hashMap3.containsKey(arrayList12)) {
                             hashMap3.put(arrayList12, str5);
@@ -315,13 +315,13 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
         int size = arrayList.size();
         int i2 = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            zg7.s1(lg3Var.a).f0(-lg3Var.P1.id, ((Integer) arrayList.get(i3)).intValue(), d);
+            yg7.s1(lg3Var.a).f0(-lg3Var.P1.id, ((Integer) arrayList.get(i3)).intValue(), d);
         }
         int size2 = arrayList2.size();
         while (i2 < size2) {
             Object obj = arrayList2.get(i2);
             i2++;
-            zg7.s1(lg3Var.a).f0(lg3Var.T1, ((Integer) obj).intValue(), d);
+            yg7.s1(lg3Var.a).f0(lg3Var.T1, ((Integer) obj).intValue(), d);
         }
     }
 
@@ -360,10 +360,10 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
 
     public final boolean d(TLRPC.Message message) {
         p pVar = (p) this.b;
-        ro5 ro5Var = (ro5) this.c;
+        qo5 qo5Var = (qo5) this.c;
         Activity activity = (Activity) this.d;
-        if (t87.B1(message.peer_id) == pVar.m0.id && (message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
-            ol.d3(new l27(pVar, ro5Var, activity, message, (byte) 16));
+        if (s87.B1(message.peer_id) == pVar.m0.id && (message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
+            ol.d3(new k27(pVar, qo5Var, activity, message, (byte) 16));
             return true;
         }
         return false;
@@ -376,17 +376,17 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
 
     @Override
     public final void h(float f, float f2, int i, View view) {
-        ((ed5) this.b).e1((LaunchActivity) this.c, (le2) this.d, view, i);
+        ((dd5) this.b).e1((LaunchActivity) this.c, (le2) this.d, view, i);
     }
 
     @Override
-    public final te9 l(int i, r7c r7cVar, int[] iArr) {
+    public final se9 l(int i, q7c q7cVar, int[] iArr) {
         gf3 gf3Var = (gf3) this.b;
         String str = (String) this.c;
         String str2 = (String) this.d;
-        gs5 p = js5.p();
-        for (int i2 = 0; i2 < r7cVar.a; i2++) {
-            p.c(new hf3(i, r7cVar, i2, gf3Var, iArr[i2], str, str2));
+        fs5 p = is5.p();
+        for (int i2 = 0; i2 < q7cVar.a; i2++) {
+            p.c(new hf3(i, q7cVar, i2, gf3Var, iArr[i2], str, str2));
         }
         return p.f();
     }
@@ -396,16 +396,16 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
         qe3 qe3Var = (qe3) this.b;
         qb0 qb0Var = (qb0) this.c;
         oa0 oa0Var = (oa0) this.d;
-        nx9 nx9Var = qe3Var.d;
-        nx9Var.getClass();
-        wr8 wr8Var = qb0Var.c;
+        mx9 mx9Var = qe3Var.d;
+        mx9Var.getClass();
+        vr8 vr8Var = qb0Var.c;
         String str = oa0Var.a;
         String str2 = qb0Var.a;
-        String c = lze.c("SQLiteEventStore");
+        String c = kze.c("SQLiteEventStore");
         if (Log.isLoggable(c, 3)) {
-            Log.d(c, "Storing event with priority=" + wr8Var + ", name=" + str + " for destination " + str2);
+            Log.d(c, "Storing event with priority=" + vr8Var + ", name=" + str + " for destination " + str2);
         }
-        ((Long) nx9Var.c(new o98(nx9Var, oa0Var, qb0Var, (byte) 8))).getClass();
+        ((Long) mx9Var.c(new n98(mx9Var, oa0Var, qb0Var, (byte) 8))).getClass();
         qe3Var.a.F(qb0Var, 1, false);
         return null;
     }
@@ -432,64 +432,64 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
             case 3:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
                 dataSettingsActivity.getClass();
-                mka.d0 = (String) obj2;
-                mka.x();
-                mka.a = false;
+                lka.d0 = (String) obj2;
+                lka.x();
+                lka.a = false;
                 dataSettingsActivity.s0(dataSettingsActivity.n);
-                cr5.z().e(new a93(dataSettingsActivity, (byte) 2));
+                br5.z().e(new a93(dataSettingsActivity, (byte) 2));
                 ((AlertDialog$Builder) obj).a.M0.run();
                 return;
             case 11:
                 EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) obj;
                 ol.u1(editTextBoldCursor2);
                 ((AlertDialog$Builder) obj2).a.M0.run();
-                dh4 dh4Var = ((bh4) obj3).F.c;
-                dh4Var.d.title = editTextBoldCursor2.getText().toString();
-                dh4Var.i0(true);
-                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = dh4Var.d;
-                if (dh4Var.F != 0) {
-                    dh4Var.getConnectionsManager().cancelRequest(dh4Var.F, true);
-                    dh4Var.F = 0;
+                ch4 ch4Var = ((ah4) obj3).F.c;
+                ch4Var.d.title = editTextBoldCursor2.getText().toString();
+                ch4Var.i0(true);
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = ch4Var.d;
+                if (ch4Var.F != 0) {
+                    ch4Var.getConnectionsManager().cancelRequest(ch4Var.F, true);
+                    ch4Var.F = 0;
                 }
                 TL_chatlists.TL_chatlists_editExportedInvite tL_chatlists_editExportedInvite = new TL_chatlists.TL_chatlists_editExportedInvite();
                 TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
                 tL_chatlists_editExportedInvite.chatlist = tL_inputChatlistDialogFilter;
-                tL_inputChatlistDialogFilter.filter_id = dh4Var.c.a;
-                tL_chatlists_editExportedInvite.slug = dh4Var.e0();
+                tL_inputChatlistDialogFilter.filter_id = ch4Var.c.a;
+                tL_chatlists_editExportedInvite.slug = ch4Var.e0();
                 tL_chatlists_editExportedInvite.revoked = tL_exportedChatlistInvite.revoked;
                 tL_chatlists_editExportedInvite.flags |= 2;
                 tL_chatlists_editExportedInvite.title = tL_exportedChatlistInvite.title;
-                dh4Var.F = dh4Var.getConnectionsManager().sendRequest(tL_chatlists_editExportedInvite, new og4(dh4Var, (byte) 0));
-                qic qicVar = dh4Var.y;
-                if (qicVar != null) {
-                    qicVar.a(tL_exportedChatlistInvite);
+                ch4Var.F = ch4Var.getConnectionsManager().sendRequest(tL_chatlists_editExportedInvite, new ng4(ch4Var, (byte) 0));
+                pic picVar = ch4Var.y;
+                if (picVar != null) {
+                    picVar.a(tL_exportedChatlistInvite);
                     return;
                 }
                 return;
             case 14:
                 EditTextBoldCursor editTextBoldCursor3 = (EditTextBoldCursor) obj;
                 ol.u1(editTextBoldCursor3);
-                ((fc5) obj3).b.P2.z(editTextBoldCursor3.getText().toString());
+                ((ec5) obj3).b.P2.z(editTextBoldCursor3.getText().toString());
                 ((AlertDialog$Builder) obj2).a.M0.run();
                 return;
             case 15:
-                j86 j86Var = (j86) obj3;
+                i86 i86Var = (i86) obj3;
                 ArrayList arrayList = (ArrayList) obj;
                 TLRPC.User user2 = (TLRPC.User) obj2;
-                j86Var.dismiss();
+                i86Var.dismiss();
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i2);
-                    zg7.s1(j86Var.a).Z3(chat, false);
-                    zg7.s1(j86Var.a).d0(chat.id, user2);
+                    yg7.s1(i86Var.a).Z3(chat, false);
+                    yg7.s1(i86Var.a).d0(chat.id, user2);
                 }
                 return;
             case 19:
-                p57 p57Var = (p57) obj3;
+                o57 o57Var = (o57) obj3;
                 TLRPC.User user3 = (TLRPC.User) obj2;
                 ((boolean[]) obj)[0] = true;
                 if (user3 != null) {
-                    zg7.s1(p57Var.f).X3.edit().putBoolean("inlinegeo_" + user3.id, true).commit();
-                    p57Var.G();
+                    yg7.s1(o57Var.f).X3.edit().putBoolean("inlinegeo_" + user3.id, true).commit();
+                    o57Var.G();
                     return;
                 }
                 return;
@@ -503,7 +503,7 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
 
     @Override
     public final void onFailure(Exception exc) {
-        hy4 gy4Var;
+        gy4 fy4Var;
         CancellationSignal cancellationSignal = (CancellationSignal) this.b;
         Executor executor = (Executor) this.c;
         e43 e43Var = (e43) this.d;
@@ -511,20 +511,20 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
         if (exc instanceof no) {
             int statusCode = ((no) exc).getStatusCode();
             if (statusCode == 16) {
-                gy4Var = new ey4(exc.getMessage());
+                fy4Var = new dy4(exc.getMessage());
             } else if (o43.b.contains(Integer.valueOf(statusCode))) {
-                gy4Var = new iy4(exc.getMessage());
+                fy4Var = new hy4(exc.getMessage());
             } else {
-                gy4Var = new gy4("Get digital credential failed, failure: " + exc, (byte) 2);
+                fy4Var = new fy4("Get digital credential failed, failure: " + exc, (byte) 2);
             }
         } else {
-            gy4Var = new gy4("Get digital credential failed, failure: " + exc, (byte) 2);
+            fy4Var = new fy4("Get digital credential failed, failure: " + exc, (byte) 2);
         }
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (c53.a(cancellationSignal)) {
             return;
         }
-        executor.execute(new y43(e43Var, gy4Var, (byte) 0));
+        executor.execute(new y43(e43Var, fy4Var, (byte) 0));
     }
 
     @Override
@@ -553,13 +553,13 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
         String str = (String) this.c;
         j30 j30Var = (j30) this.d;
         String str2 = (String) obj;
-        gw8 c = FirebaseMessaging.c(firebaseMessaging.b);
-        cl4 cl4Var = firebaseMessaging.a;
-        cl4Var.a();
-        if ("[DEFAULT]".equals(cl4Var.b)) {
+        fw8 c = FirebaseMessaging.c(firebaseMessaging.b);
+        bl4 bl4Var = firebaseMessaging.a;
+        bl4Var.a();
+        if ("[DEFAULT]".equals(bl4Var.b)) {
             d = "";
         } else {
-            d = cl4Var.d();
+            d = bl4Var.d();
         }
         String a = firebaseMessaging.i.a();
         synchronized (c) {
@@ -571,13 +571,13 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
             }
         }
         if (firebaseMessaging.d.r() || j30Var == null || !str2.equals((String) j30Var.b)) {
-            cl4 cl4Var2 = firebaseMessaging.a;
-            cl4Var2.a();
-            String str3 = cl4Var2.b;
+            bl4 bl4Var2 = firebaseMessaging.a;
+            bl4Var2.a();
+            String str3 = bl4Var2.b;
             if ("[DEFAULT]".equals(str3)) {
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     StringBuilder sb = new StringBuilder("Invoking onNewToken for app: ");
-                    cl4Var2.a();
+                    bl4Var2.a();
                     sb.append(str3);
                     Log.d("FirebaseMessaging", sb.toString());
                 }
@@ -589,7 +589,7 @@ public final class bw2 implements md, Continuation, OnFailureListener, omb, if3,
                 } else {
                     intent.setAction("com.google.firebase.messaging.NEW_TOKEN");
                 }
-                new n17(firebaseMessaging.b, (byte) 1).O(intent);
+                new m17(firebaseMessaging.b, (byte) 1).O(intent);
             }
         }
         return Tasks.forResult(str2);

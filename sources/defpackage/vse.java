@@ -1,3 +1,4 @@
 package defpackage;
-public final class vse extends nbe {
+public interface vse {
+    byte[] a(int i, int i2, byte[] bArr);
 }

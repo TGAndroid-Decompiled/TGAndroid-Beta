@@ -1,37 +1,13 @@
 package defpackage;
+public abstract class rpd {
+    public static final ab4 a;
+    public static final ab4[] b;
 
-import java.util.Iterator;
-public final class rpd extends hmd {
-    public final transient xpd h;
-    public final transient upd n;
-
-    public rpd(xpd xpdVar, upd updVar) {
-        super((byte) 0);
-        this.h = xpdVar;
-        this.n = updVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        ab4 ab4Var = new ab4("sms_code_autofill", 2L);
+        ab4 ab4Var2 = new ab4("sms_code_browser", 2L);
+        ab4 ab4Var3 = new ab4("sms_retrieve", 1L);
+        a = ab4Var3;
+        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("user_consent", 3L)};
     }
 }

@@ -1,36 +1,47 @@
 package defpackage;
+public final class b3e extends v2e {
+    public static final b3e e = new b3e(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-import java.io.IOException;
-import java.nio.charset.Charset;
-public abstract class b3e {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            lde ldeVar = (lde) this;
-            int e = ldeVar.e();
-            byte[] bArr = new byte[e];
-            l7e l7eVar = new l7e(e, bArr);
-            jme a = rle.c.a(ldeVar.getClass());
-            hxd hxdVar = l7eVar.a;
-            hxd hxdVar2 = hxdVar;
-            if (hxdVar == null) {
-                ?? obj = new Object();
-                Charset charset = qee.a;
-                obj.a = l7eVar;
-                l7eVar.a = obj;
-                hxdVar2 = obj;
-            }
-            a.f(ldeVar, hxdVar2);
-            if (e - l7eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            rkc.f(jg4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    public b3e(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public abstract int b(jme jmeVar);
+    @Override
+    public final Object get(int i) {
+        vcf.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
+    }
 }

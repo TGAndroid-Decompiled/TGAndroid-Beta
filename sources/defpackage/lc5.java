@@ -1,47 +1,83 @@
 package defpackage;
 
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.LaunchActivity;
-public final class lc5 extends ura {
-    public LinearGradient N0;
-    public int O0;
-    public final Matrix P0;
-    public float Q0;
-    public float R0;
-    public float S0;
-    public float T0;
-    public float U0;
-    public long V0;
-    public final ed5 W0;
+public final class lc5 extends lc9 {
+    public final LongSparseIntArray f3;
+    public final dd5 g3;
 
-    public lc5(ed5 ed5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.W0 = ed5Var;
-        this.P0 = new Matrix();
-        this.Q0 = -1.0f;
+    public lc5(dd5 dd5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.g3 = dd5Var;
+        this.f3 = new LongSparseIntArray();
     }
 
     @Override
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.O0) {
-            float f = textWidth;
-            this.U0 = 1.3f * f;
-            float f2 = f * 2.0f;
-            int w0 = xtb.w0(null, xtb.Zh, false);
-            int w02 = xtb.w0(null, xtb.bi, false);
-            int i2 = xtb.ai;
-            this.N0 = new LinearGradient(0.0f, getTextHeight(), f2, 0.0f, new int[]{w0, w02, xtb.w0(null, i2, false), xtb.w0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.N0);
-            this.O0 = textWidth;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc5.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.g3.I4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        tc5 tc5Var = this.g3.M1;
+        HashSet hashSet = tc5Var.I;
+        dd5 dd5Var = tc5Var.L;
+        HashSet hashSet2 = tc5Var.H;
+        if (tc5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(tc5Var.q);
+            hashSet.clear();
+            hashSet.addAll(tc5Var.p);
+            tc5Var.J = 0.0f;
+            tc5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
+            }
+            lc5 lc5Var = dd5Var.F1;
+            int childCount = lc5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = lc5Var.getChildAt(i6);
+                od9 H = lc5Var.H(childAt);
+                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
+                    tc5Var.J = Math.max(tc5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    tc5Var.K = Math.min(tc5Var.K, Math.max(0.0f, childAt.getY()));
+                }
+            }
+            tc5Var.F = 0.0f;
+            lc5Var.invalidate();
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc5.onDraw(android.graphics.Canvas):void");
+    public final void setVisibility(int i) {
+        boolean z;
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof kd5) {
+                    kd5 kd5Var = (kd5) childAt;
+                    if (childAt.isAttachedToWindow() && i == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    this.g3.z0(kd5Var, z);
+                }
+            }
+        }
+        super.setVisibility(i);
     }
 }

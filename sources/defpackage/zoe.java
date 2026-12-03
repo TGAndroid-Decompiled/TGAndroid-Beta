@@ -1,31 +1,35 @@
 package defpackage;
-public abstract class zoe {
-    public static final Object a(long j, wy2 wy2Var) {
-        if (j > 0) {
-            vb1 vb1Var = new vb1(1, rwe.a(wy2Var));
-            vb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(vb1Var.e).b(j, vb1Var);
-            }
-            Object q = vb1Var.q();
-            if (q == sz2.a) {
-                return q;
-            }
-        }
-        return gfc.a;
-    }
 
-    public static final vf3 b(jz2 jz2Var) {
-        vf3 vf3Var;
-        hz2 hz2Var = jz2Var.get(gl2.b);
-        if (hz2Var instanceof vf3) {
-            vf3Var = (vf3) hz2Var;
-        } else {
-            vf3Var = null;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+public abstract class zoe {
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        if (vf3Var == null) {
-            return ad3.a;
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
+            }
+            if (bool2.booleanValue()) {
+                if (!n2f.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return vf3Var;
+        return true;
     }
 }

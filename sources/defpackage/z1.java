@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 public abstract class z1 implements oz0 {
     static final boolean $assertionsDisabled = false;
-    private static ii6 LOG = ii6.a(z1.class);
+    private static hi6 LOG = hi6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
     f93 dataSource;
@@ -25,10 +25,10 @@ public abstract class z1 implements oz0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(mx5.d(getType()));
+            byteBuffer.put(lx5.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(mx5.d(getType()));
+            byteBuffer.put(lx5.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -72,8 +72,8 @@ public abstract class z1 implements oz0 {
     public final synchronized void c() {
         if (!this.isRead) {
             try {
-                ii6 ii6Var = LOG;
-                ii6Var.b("mem mapping " + getType());
+                hi6 hi6Var = LOG;
+                hi6Var.b("mem mapping " + getType());
                 throw null;
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -88,7 +88,7 @@ public abstract class z1 implements oz0 {
         int i3 = 16;
         if (this.isRead) {
             if (this.isParsed) {
-                ByteBuffer allocate = ByteBuffer.allocate(f2e.a(getSize()));
+                ByteBuffer allocate = ByteBuffer.allocate(e2e.a(getSize()));
                 a(allocate);
                 getContent(allocate);
                 ByteBuffer byteBuffer = this.deadBytes;
@@ -139,7 +139,7 @@ public abstract class z1 implements oz0 {
     }
 
     public String getPath() {
-        return k68.a(this, "");
+        return j68.a(this, "");
     }
 
     @Override
@@ -209,8 +209,8 @@ public abstract class z1 implements oz0 {
 
     public final synchronized void parseDetails() {
         c();
-        ii6 ii6Var = LOG;
-        ii6Var.b("parsing details of " + getType());
+        hi6 hi6Var = LOG;
+        hi6Var.b("parsing details of " + getType());
         ByteBuffer byteBuffer = this.content;
         if (byteBuffer != null) {
             this.isParsed = true;

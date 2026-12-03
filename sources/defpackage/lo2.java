@@ -164,7 +164,7 @@ public abstract class lo2 {
             dArr[2] = (d4 + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
             return;
         }
-        of6.i("outXyz must have a length of 3.");
+        nf6.i("outXyz must have a length of 3.");
     }
 
     public static int e(double d, double d2, double d3) {
@@ -257,7 +257,7 @@ public abstract class lo2 {
             dArr[2] = (n2 - n3) * 200.0d;
             return;
         }
-        of6.i("outLab must have a length of 3.");
+        nf6.i("outLab must have a length of 3.");
     }
 
     public static int k(int i, int i2) {
@@ -292,7 +292,7 @@ public abstract class lo2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        of6.i("alpha must be between 0 and 255.");
+        nf6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

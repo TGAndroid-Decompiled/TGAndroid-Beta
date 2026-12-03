@@ -27,12 +27,12 @@ public final class cm1 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         em1 em1Var = this.i;
-        t87 t87Var = em1Var.Q0;
+        s87 s87Var = em1Var.Q0;
         ArrayList arrayList = this.f;
-        if (t87Var != null && t87Var.N0) {
+        if (s87Var != null && s87Var.N0) {
             arrayList.clear();
         } else {
-            fva.b(em1Var, staticLayout, -1, i, null, arrayList);
+            eva.b(em1Var, staticLayout, -1, i, null, arrayList);
         }
         this.h = om.update(0, (View) em1Var, false, this.h, this.d);
     }

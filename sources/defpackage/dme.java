@@ -1,44 +1,23 @@
 package defpackage;
-public final class dme {
-    public final b3e a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public dme(b3e b3eVar, String str, Object[] objArr) {
-        this.a = b3eVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            } else {
-                this.d = i | (charAt2 << i3);
-                return;
-            }
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dme extends c4 {
+    public static final Parcelable.Creator<dme> CREATOR = new y9e((byte) 17);
+    public final int a;
+    public final s0e b;
+
+    public dme(int i, s0e s0eVar) {
+        this.a = i;
+        this.b = s0eVar;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.k(parcel, 3, this.b, i);
+        v4f.s(parcel, r);
     }
 }

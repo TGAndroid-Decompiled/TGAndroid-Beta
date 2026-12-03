@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-public final class yl3 extends grb {
+public final class yl3 extends frb {
     public long E;
     public int F;
     public int G;

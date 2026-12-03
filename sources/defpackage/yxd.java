@@ -1,8 +1,17 @@
 package defpackage;
+public final class yxd implements wv7 {
+    public static final yxd a = new Object();
 
-import java.util.List;
-public interface yxd extends List {
-    List c();
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
+    }
 
-    yxd g();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

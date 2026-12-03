@@ -1,21 +1,39 @@
 package defpackage;
+public final class mxb implements jy9 {
+    public final jy9 a;
+    public final long b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mxb extends c4 {
-    public static final Parcelable.Creator<mxb> CREATOR = new zse((byte) 23);
-    public long a;
-    public long b;
+    public mxb(jy9 jy9Var, long j) {
+        this.a = jy9Var;
+        this.b = j;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        long j = this.a;
-        w4f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        w4f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        w4f.s(parcel, r);
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override
+    public final void g() {
+        this.a.g();
+    }
+
+    @Override
+    public final boolean i() {
+        return this.a.i();
+    }
+
+    @Override
+    public final int m(long j) {
+        return this.a.m(j - this.b);
+    }
+
+    @Override
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
+        int p = this.a.p(dm4Var, rb3Var, i);
+        if (p == -4) {
+            rb3Var.e += this.b;
+        }
+        return p;
     }
 }

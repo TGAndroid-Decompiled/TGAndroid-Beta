@@ -56,11 +56,11 @@ public final class vh2 implements Runnable {
                         bi2Var.c.g3.O(true);
                         return;
                     }
-                    c1a c1aVar = bi2Var.d;
+                    b1a b1aVar = bi2Var.d;
                     bi2Var.E = obj;
                     int i = bi2Var.F;
                     bi2Var.F = i + 1;
-                    c1aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                    b1aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
                     return;
                 }
                 return;

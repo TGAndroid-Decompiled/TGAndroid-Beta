@@ -23,7 +23,7 @@ public final class hz implements View.OnClickListener {
                 int e = (int) szVar.c2.e();
                 if (value < e) {
                     ol.A3(szVar.R1);
-                    z00.v(pf6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new b41(szVar.c, szVar.H0), 2131624068, 36);
+                    z00.v(of6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new b41(szVar.c, szVar.H0), 2131624068, 36);
                     return;
                 }
                 szVar.W0(value);

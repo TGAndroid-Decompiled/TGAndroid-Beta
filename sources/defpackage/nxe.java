@@ -1,12 +1,19 @@
 package defpackage;
-public final class nxe {
-    public final x7f a;
-    public final cxe b;
-    public final fwe c;
-
-    public nxe(nyd nydVar) {
-        this.a = (x7f) nydVar.b;
-        this.b = (cxe) nydVar.c;
-        this.c = (fwe) nydVar.d;
+public abstract class nxe {
+    public static onc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (onc) newInstance;
+        } catch (IllegalAccessException e) {
+            cx9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            cx9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            cx9.f("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

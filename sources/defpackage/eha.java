@@ -1,57 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-public final class eha extends bec {
-    static {
-        bec.h(new bec());
-    }
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class eha extends LinearLayout implements otb {
+    public final rtb a;
+    public final ma6 b;
+    public final ma6 c;
+    public final a61 d;
+    public final a61 e;
 
-    public static cec i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        cec L = cec.L(eha.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
-    }
-
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        fha fhaVar = (fha) view;
-        CharSequence charSequence = cecVar.m;
-        CharSequence charSequence2 = cecVar.n;
-        CharSequence charSequence3 = cecVar.o;
-        View.OnClickListener onClickListener = cecVar.E;
-        CharSequence charSequence4 = cecVar.p;
-        View.OnClickListener onClickListener2 = cecVar.F;
-        a61 a61Var = fhaVar.e;
-        na6 na6Var = fhaVar.b;
-        int i = 0;
-        na6Var.setText(sx3.m(charSequence, na6Var.getPaint().getFontMetricsInt(), false, null, 0));
-        na6 na6Var2 = fhaVar.c;
-        na6Var2.setText(sx3.m(charSequence2, na6Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        a61 a61Var2 = fhaVar.d;
-        if (TextUtils.isEmpty(charSequence3)) {
-            i = 8;
-        }
-        a61Var2.setVisibility(i);
-        a61Var2.setText(charSequence3);
-        a61Var2.setOnClickListener(onClickListener);
-        a61Var.setText(charSequence4);
-        a61Var.setOnClickListener(onClickListener2);
+    public eha(Context context, rtb rtbVar) {
+        super(context);
+        this.a = rtbVar;
+        setOrientation(1);
+        int i = wtb.G6;
+        ma6 a = t6f.a(context, 15.0f, i, true, rtbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, sye.t(-1, -2, 55, 32, 20, 32, 0));
+        ma6 a2 = t6f.a(context, 13.0f, i, false, rtbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, sye.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        a61 i2 = ttb.i(24, rtbVar, context, true);
+        this.d = i2;
+        a61 i3 = ttb.i(24, rtbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, sye.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
+        linearLayout.addView(i3, sye.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
+        addView(linearLayout, sye.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new fha(context, stbVar);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.G6));
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final void updateColors() {
+        int i = wtb.G6;
+        rtb rtbVar = this.a;
+        this.b.setTextColor(wtb.v0(i, rtbVar));
+        this.c.setTextColor(wtb.v0(i, rtbVar));
     }
 }

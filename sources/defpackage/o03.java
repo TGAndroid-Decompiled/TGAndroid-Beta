@@ -20,34 +20,34 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
-public final class o03 extends lz0 implements ta4 {
+public final class o03 extends lz0 implements sa4 {
     public static final int i2 = 0;
-    public final ua4 O1;
+    public final ta4 O1;
     public final cn0 P1;
     public final HashMap Q1;
     public final ArrayList R1;
     public final ArrayList S1;
     public String T1;
-    public lfc U1;
+    public kfc U1;
     public final a61 V1;
     public final t8 W1;
     public final gp0 X1;
-    public final nt4 Y1;
-    public final h95 Z1;
+    public final mt4 Y1;
+    public final g95 Z1;
     public final HashMap a2;
-    public sfd b2;
+    public rfd b2;
     public int c2;
     public final int d2;
     public final FrameLayout e2;
     public HashSet f2;
     public final Rect g2;
-    public ug5 h2;
+    public tg5 h2;
 
-    public o03(Context context, stb stbVar) {
-        super(stbVar, context, true);
+    public o03(Context context, rtb rtbVar) {
+        super(rtbVar, context, true);
         String country;
         j63 j63Var = j63.h;
-        this.O1 = new ua4(3, this, j63Var, 350L);
+        this.O1 = new ta4(3, this, j63Var, 350L);
         this.P1 = new cn0(4, this, j63Var, 320L, false);
         this.Q1 = new HashMap();
         this.R1 = new ArrayList();
@@ -58,72 +58,72 @@ public final class o03 extends lz0 implements ta4 {
         this.h = false;
         this.B1 = false;
         this.r1 = false;
-        this.d2 = zg7.s1(this.a).l4.S.f();
+        this.d2 = yg7.s1(this.a).l4.T.f();
         ol.T(getWindow());
-        mc9 mc9Var = this.j1;
+        lc9 lc9Var = this.j1;
         int i = this.s0;
-        mc9Var.setPadding(i, 0, i, ol.M(68.0f) + ol.n);
+        lc9Var.setPadding(i, 0, i, ol.M(68.0f) + ol.n);
         this.j1.setClipToPadding(false);
         this.j1.j(new gq2(this, (byte) 4));
-        this.j1.setOnItemClickListener(new l03(this, stbVar, context));
-        a61 a61Var = new a61(stbVar, context, true);
+        this.j1.setOnItemClickListener(new l03(this, rtbVar, context));
+        a61 a61Var = new a61(rtbVar, context, true);
         this.V1 = a61Var;
         a61Var.f();
         a61Var.setCountFilled(true);
-        a61Var.setText(pf6.M0(2131745661, null));
+        a61Var.setText(of6.M0(2131745661, null));
         a61Var.setOnClickListener(new i03(this, (byte) 0));
         t8 t8Var = new t8(this, context);
         this.W1 = t8Var;
-        vub.X(t8Var, xtb.Ji, stbVar);
-        t8Var.setText(pf6.M0(2131745661, null));
+        uub.X(t8Var, wtb.Ji, rtbVar);
+        t8Var.setText(of6.M0(2131745661, null));
         t8Var.setTypeface(ol.o());
         t8Var.setTextSize(1, 14.0f);
         t8Var.setGravity(17);
         t8Var.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
         t8Var.setVisibility(8);
-        e5f.a(t8Var);
-        this.k1.w().addView(t8Var, tye.t(-2, 48, 16, 12, 0, 12, 0));
+        d5f.a(t8Var);
+        this.k1.w().addView(t8Var, sye.t(-2, 48, 16, 12, 0, 12, 0));
         t8Var.setOnClickListener(new i03(this, (byte) 1));
-        jt4 jt4Var = new jt4(context, stbVar);
-        String M0 = pf6.M0(2131746841, null);
-        l7 l7Var = jt4Var.r;
+        it4 it4Var = new it4(context, rtbVar);
+        String M0 = of6.M0(2131746841, null);
+        l7 l7Var = it4Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new b7(this, (byte) 16));
-        nt4 nt4Var = new nt4(context, this.a);
-        this.Y1 = nt4Var;
-        nt4Var.setDelegate(new j03(this));
-        gp0 gp0Var = new gp0(this, stbVar, context);
+        mt4 mt4Var = new mt4(context, this.a);
+        this.Y1 = mt4Var;
+        mt4Var.setDelegate(new j03(this));
+        gp0 gp0Var = new gp0(this, rtbVar, context);
         this.X1 = gp0Var;
         int i3 = this.s0;
         gp0Var.setPadding(i3, 0, i3, 0);
-        gp0Var.addView(jt4Var, tye.d(-1, 40.0f, 48, 10.0f, 0.0f, 10.0f, 0.0f));
-        gp0Var.addView(nt4Var, tye.d(-1, 144.0f, 48, -3.0f, 40.0f, -3.0f, 0.0f));
-        h95 h95Var = new h95(18, stbVar, context);
-        this.Z1 = h95Var;
-        h95Var.setTranslationY(ol.M(48.0f));
-        h95Var.b(pf6.M0(2131745525, null), pf6.M0(2131751414, null), new i03(this, (byte) 2));
-        gp0Var.addView(h95Var, tye.e(-1, 32, 48));
-        this.b.addView(gp0Var, tye.e(-1, 216, 48));
+        gp0Var.addView(it4Var, sye.d(-1, 40.0f, 48, 10.0f, 0.0f, 10.0f, 0.0f));
+        gp0Var.addView(mt4Var, sye.d(-1, 144.0f, 48, -3.0f, 40.0f, -3.0f, 0.0f));
+        g95 g95Var = new g95(18, rtbVar, context);
+        this.Z1 = g95Var;
+        g95Var.setTranslationY(ol.M(48.0f));
+        g95Var.b(of6.M0(2131745525, null), of6.M0(2131751414, null), new i03(this, (byte) 2));
+        gp0Var.addView(g95Var, sye.e(-1, 32, 48));
+        this.b.addView(gp0Var, sye.e(-1, 216, 48));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(ol.M(10.0f) + this.s0, ol.M(10.0f), ol.M(10.0f) + this.s0, ol.M(10.0f) + ol.n);
-        frameLayout.addView(a61Var, tye.c(48.0f, -1));
-        this.b.addView(frameLayout, tye.e(-1, -2, 80));
+        frameLayout.addView(a61Var, sye.c(48.0f, -1));
+        this.b.addView(frameLayout, sye.e(-1, -2, 80));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e2 = frameLayout2;
         frameLayout2.setTranslationY((-ol.n) - ol.M(68.0f));
-        this.b.addView(frameLayout2, tye.e(-1, 150, 80));
+        this.b.addView(frameLayout2, sye.e(-1, 150, 80));
         yd3 yd3Var = new yd3();
         yd3Var.n(350L);
         yd3Var.o(j63Var);
         yd3Var.C = false;
         yd3Var.m = false;
         this.j1.setItemAnimator(yd3Var);
-        this.j1.i(new m03(this, stbVar));
+        this.j1.i(new m03(this, rtbVar));
         jg2 jg2Var = new jg2(this, (byte) 28);
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(ygc.t0);
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(xgc.t0);
         TLRPC.TL_help_getCountriesList tL_help_getCountriesList = new TLRPC.TL_help_getCountriesList();
-        if (pf6.D0().B != null) {
-            country = pf6.D0().B.c();
+        if (of6.D0().B != null) {
+            country = of6.D0().B.c();
         } else {
             country = Locale.getDefault().getCountry();
         }
@@ -131,32 +131,32 @@ public final class o03 extends lz0 implements ta4 {
         connectionsManager.sendRequest(tL_help_getCountriesList, new ff(jg2Var, (byte) 5));
         by0 by0Var = this.c;
         j03 j03Var = new j03(this);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(by0Var, j03Var);
+        WeakHashMap weakHashMap = jnc.a;
+        bnc.i(by0Var, j03Var);
     }
 
     @Override
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, true, new ba2(this, (byte) 13), this.H0);
-        this.U1 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
+    public final kc9 B0(lc9 lc9Var) {
+        kfc kfcVar = new kfc(lc9Var, getContext(), this.a, 0, true, new ba2(this, (byte) 13), this.H0);
+        this.U1 = kfcVar;
+        kfcVar.r = false;
+        return kfcVar;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         if (i == 3) {
             T0();
             this.Z1.setTranslationY(ol.M(48.0f) + f);
             this.X1.invalidate();
         } else if (i == 4) {
-            rs4.d(this.W1, f);
+            qs4.d(this.W1, f);
         }
     }
 
     @Override
     public final CharSequence E0() {
-        return pf6.M0(2131753273, null);
+        return of6.M0(2131753273, null);
     }
 
     public final void T0() {
@@ -170,23 +170,23 @@ public final class o03 extends lz0 implements ta4 {
             z = true;
         }
         rect.set(0, M, this.b.getMeasuredWidth(), measuredHeight);
-        mc9 mc9Var = this.j1;
-        mc9Var.setClipBounds(rect);
+        lc9 lc9Var = this.j1;
+        lc9Var.setClipBounds(rect);
         if (z) {
-            mc9Var.invalidate();
+            lc9Var.invalidate();
         }
     }
 
     public final void U0() {
-        mc9 mc9Var;
+        lc9 lc9Var;
         float f = ol.q.y;
         int i = 0;
         while (true) {
-            mc9Var = this.j1;
-            if (i >= mc9Var.getChildCount()) {
+            lc9Var = this.j1;
+            if (i >= lc9Var.getChildCount()) {
                 break;
             }
-            View childAt = mc9Var.getChildAt(i);
+            View childAt = lc9Var.getChildAt(i);
             if (RecyclerView.S(childAt) >= 1 && childAt.getY() < f) {
                 f = childAt.getY();
             }
@@ -196,7 +196,7 @@ public final class o03 extends lz0 implements ta4 {
         gp0 gp0Var = this.X1;
         if (gp0Var.getTranslationY() != max) {
             gp0Var.setTranslationY(max);
-            mc9Var.invalidate();
+            lc9Var.invalidate();
         }
     }
 
@@ -229,10 +229,10 @@ public final class o03 extends lz0 implements ta4 {
                     }
                 }
                 if (tL_help_country != null) {
-                    ug5 ug5Var = new ug5(getContext(), tL_help_country);
-                    ug5Var.setOnClickListener(new i03(this, (byte) 3));
-                    this.Y1.a(ug5Var);
-                    hashMap2.put(tL_help_country.iso2, ug5Var);
+                    tg5 tg5Var = new tg5(getContext(), tL_help_country);
+                    tg5Var.setOnClickListener(new i03(this, (byte) 3));
+                    this.Y1.a(tg5Var);
+                    hashMap2.put(tL_help_country.iso2, tg5Var);
                 }
             }
         }
@@ -241,23 +241,23 @@ public final class o03 extends lz0 implements ta4 {
     }
 
     public final void W0(View view) {
-        ug5 ug5Var = (ug5) view;
-        if (ug5Var.E) {
+        tg5 tg5Var = (tg5) view;
+        if (tg5Var.E) {
             this.h2 = null;
-            this.Y1.c(ug5Var);
-            String countryIso2 = ug5Var.getCountryIso2();
+            this.Y1.c(tg5Var);
+            String countryIso2 = tg5Var.getCountryIso2();
             HashMap hashMap = this.a2;
             hashMap.remove(countryIso2);
             this.V1.c(hashMap.size(), true);
             this.U1.O(true);
             return;
         }
-        ug5 ug5Var2 = this.h2;
-        if (ug5Var2 != null) {
-            ug5Var2.a();
+        tg5 tg5Var2 = this.h2;
+        if (tg5Var2 != null) {
+            tg5Var2.a();
         }
-        this.h2 = ug5Var;
-        ug5Var.b();
+        this.h2 = tg5Var;
+        tg5Var.b();
     }
 
     @Override

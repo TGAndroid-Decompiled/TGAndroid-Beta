@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class il3 implements vi4 {
+public final class il3 implements ui4 {
     public final Context a;
     public final rl3 b;
 
@@ -15,31 +15,31 @@ public final class il3 implements vi4 {
     }
 
     @Override
-    public final void I(wi4 wi4Var, boolean z) {
+    public final void I(vi4 vi4Var, boolean z) {
         int i;
         int i2;
         rl3 rl3Var = this.b;
         int i3 = rl3Var.f0[0].h;
-        int i4 = wi4Var.a;
+        int i4 = vi4Var.a;
         if (i3 != i4) {
-            if (wi4Var.f) {
+            if (vi4Var.f) {
                 rl3Var.A0.n(i4);
                 i2 = ((e) rl3Var).currentAccount;
-                rl3Var.showDialog(new j86(3, i2, null, this.a, rl3Var));
+                rl3Var.showDialog(new i86(3, i2, null, this.a, rl3Var));
                 return;
             }
             ArrayList T0 = rl3Var.getMessagesController().T0();
-            if (!wi4Var.e && ((i = wi4Var.a) < 0 || i >= T0.size())) {
+            if (!vi4Var.e && ((i = vi4Var.a) < 0 || i >= T0.size())) {
                 return;
             }
             ql3 ql3Var = rl3Var.f0[1];
-            ql3Var.h = wi4Var.a;
+            ql3Var.h = vi4Var.a;
             ql3Var.setVisibility(0);
             ql3[] ql3VarArr = rl3Var.f0;
             ql3VarArr[1].setTranslationX(ql3VarArr[0].getMeasuredWidth());
             rl3Var.j5(false);
             rl3Var.n5(true);
-            rl3Var.F5(wi4Var.a, true);
+            rl3Var.F5(vi4Var.a, true);
             rl3Var.k3 = z;
         }
     }
@@ -84,24 +84,24 @@ public final class il3 implements vi4 {
         return !this.b.l2;
     }
 
-    public final void c(fg7 fg7Var) {
-        boolean c = fg7Var.c();
+    public final void c(eg7 eg7Var) {
+        boolean c = eg7Var.c();
         rl3 rl3Var = this.b;
         if (c) {
-            iq4.W0(rl3Var, fg7Var.a, null);
+            hq4.W0(rl3Var, eg7Var.a, null);
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rl3Var.getParentActivity());
-        String M0 = pf6.M0(2131750747, null);
+        String M0 = of6.M0(2131750747, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.M0(2131750746, null);
-        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(pf6.M0(2131751555, null), new e92(this, fg7Var, (byte) 27));
+        pdVar.U = of6.M0(2131750746, null);
+        alertDialog$Builder.g(of6.M0(2131752562, null), null);
+        alertDialog$Builder.j(of6.M0(2131751555, null), new e92(this, eg7Var, (byte) 27));
         rl3Var.showDialog(pdVar);
         TextView textView = (TextView) pdVar.c(-1);
         if (textView != null) {
-            vub.X(textView, xtb.q7, rl3Var.getResourceProvider());
+            uub.X(textView, wtb.q7, rl3Var.getResourceProvider());
         }
     }
 
@@ -111,14 +111,14 @@ public final class il3 implements vi4 {
     }
 
     @Override
-    public final boolean k(defpackage.yi4 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il3.k(yi4):boolean");
+    public final boolean k(defpackage.xi4 r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.il3.k(xi4):boolean");
     }
 
     @Override
     public final boolean o() {
-        cy5 cy5Var = this.b.M0;
-        if (cy5Var != null && cy5Var.G()) {
+        by5 by5Var = this.b.M0;
+        if (by5Var != null && by5Var.G()) {
             return true;
         }
         return false;
@@ -126,7 +126,7 @@ public final class il3 implements vi4 {
 
     @Override
     public final void p(int i) {
-        c((fg7) this.b.getMessagesController().T0().get(i));
+        c((eg7) this.b.getMessagesController().T0().get(i));
     }
 
     @Override
@@ -158,7 +158,7 @@ public final class il3 implements vi4 {
             }
             ArrayList T0 = rl3Var.getMessagesController().T0();
             if (i >= 0 && i < T0.size()) {
-                return ((fg7) rl3Var.getMessagesController().T0().get(i)).d;
+                return ((eg7) rl3Var.getMessagesController().T0().get(i)).d;
             }
             return 0;
         }

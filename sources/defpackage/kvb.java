@@ -1,13 +1,12 @@
 package defpackage;
-public final class kvb extends yd3 {
-    public final nwb F;
 
-    public kvb(nwb nwbVar) {
-        this.F = nwbVar;
-    }
-
+import android.view.MotionEvent;
+public final class kvb extends wsa {
     @Override
-    public final void P(pd9 pd9Var) {
-        this.F.w0.m1();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

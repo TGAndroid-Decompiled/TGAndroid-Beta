@@ -76,7 +76,7 @@ public final class sv1 extends n7 {
             } else {
                 i = 2131745551;
             }
-            r7Var.setSearchFieldHint(pf6.M0(i, null));
+            r7Var.setSearchFieldHint(of6.M0(i, null));
             bw1Var.h3.setVisibility(0);
             ImageView imageView = bw1Var.i3;
             if (imageView != null) {
@@ -97,7 +97,7 @@ public final class sv1 extends n7 {
         int i;
         int i2;
         int i3;
-        t87 t87Var;
+        s87 s87Var;
         TLRPC.Chat chat;
         bw1 bw1Var = this.b;
         bw1Var.H3 = false;
@@ -127,7 +127,7 @@ public final class sv1 extends n7 {
         } else {
             i = 2131745551;
         }
-        r7Var.setSearchFieldHint(pf6.M0(i, null));
+        r7Var.setSearchFieldHint(of6.M0(i, null));
         bw1Var.k0.setSearchFieldCaption(null);
         bw1Var.zd.a(false, true);
         bw1Var.Ad.a(false, true);
@@ -195,27 +195,27 @@ public final class sv1 extends n7 {
             }
         }
         int i4 = bw1Var.g4;
-        if (i4 == 3 || i4 == 8 || ((bw1Var.s4 == 0 && !mhc.B(bw1Var.f)) || ((t87Var = bw1Var.m4) != null && t87Var.M1() < 10))) {
+        if (i4 == 3 || i4 == 8 || ((bw1Var.s4 == 0 && !lhc.B(bw1Var.f)) || ((s87Var = bw1Var.m4) != null && s87Var.M1() < 10))) {
             bw1Var.k0.setVisibility(8);
         }
         bw1Var.r0 = false;
         bw1Var.Dd();
-        hw6 mediaDataController = bw1Var.getMediaDataController();
+        gw6 mediaDataController = bw1Var.getMediaDataController();
         mediaDataController.Z0.clear();
         mediaDataController.a1.clear();
         mediaDataController.b1.clear();
         if (bw1Var.d4 == 3) {
             i3 = ((e) bw1Var).currentAccount;
-            xi5.a(i3).b(3).a();
+            wi5.a(i3).b(3).a();
         } else {
             i2 = ((e) bw1Var).currentAccount;
-            xi5 a = xi5.a(i2);
+            wi5 a = wi5.a(i2);
             a.b.a();
             a.c.a();
         }
-        dh7 dh7Var = bw1Var.b4;
-        if (dh7Var != null) {
-            dh7Var.f();
+        ch7 ch7Var = bw1Var.b4;
+        if (ch7Var != null) {
+            ch7Var.f();
         }
         bw1Var.db();
         bw1Var.Pc(false);
@@ -253,7 +253,7 @@ public final class sv1 extends n7 {
         bw1Var.H3 = true;
         bw1Var.dd();
         bw1Var.qd();
-        if (((bw1Var.s4 != 0 && bw1Var.g4 != 3) || mhc.B(bw1Var.f)) && !bw1Var.cd) {
+        if (((bw1Var.s4 != 0 && bw1Var.g4 != 3) || lhc.B(bw1Var.f)) && !bw1Var.cd) {
             bw1Var.Ba(null);
         }
         if (bw1Var.k5) {
@@ -264,13 +264,13 @@ public final class sv1 extends n7 {
                 ol.W2(parentActivity, i);
             }
             ol.e3(new ap1(this, (byte) 12), 500L);
-            fk5 fk5Var = bw1Var.v2;
-            if (fk5Var != null) {
-                fk5Var.f(true);
+            ek5 ek5Var = bw1Var.v2;
+            if (ek5Var != null) {
+                ek5Var.f(true);
             }
-            fk5 fk5Var2 = bw1Var.x2;
-            if (fk5Var2 != null) {
-                fk5Var2.f(true);
+            ek5 ek5Var2 = bw1Var.x2;
+            if (ek5Var2 != null) {
+                ek5Var2.f(true);
             }
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, 1.0f);
@@ -295,7 +295,7 @@ public final class sv1 extends n7 {
     }
 
     @Override
-    public final void j(kk4 kk4Var) {
+    public final void j(jk4 jk4Var) {
         bw1 bw1Var = this.b;
         zs1 zs1Var = bw1Var.D1;
         if (zs1Var != null) {
@@ -315,7 +315,7 @@ public final class sv1 extends n7 {
         int i2;
         int i3;
         int i4;
-        stb stbVar;
+        rtb rtbVar;
         bw1 bw1Var = this.b;
         boolean z = false;
         bw1Var.nd(0, 0, -1);
@@ -329,8 +329,8 @@ public final class sv1 extends n7 {
             bw1Var.d6();
             if (bw1Var.I3.contains("@")) {
                 String str2 = bw1Var.I3;
-                stbVar = ((e) bw1Var).resourceProvider;
-                bw1Var.presentFragment(new oi5(str2, stbVar));
+                rtbVar = ((e) bw1Var).resourceProvider;
+                bw1Var.presentFragment(new ni5(str2, rtbVar));
                 return;
             }
             if (bw1Var.J3 == null) {
@@ -351,15 +351,15 @@ public final class sv1 extends n7 {
             bw1Var.J3 = bw1Var.I3;
             bw1Var.d5(true);
             i2 = ((e) bw1Var).currentAccount;
-            xi5.a(i2).c(bw1Var.J3);
+            wi5.a(i2).c(bw1Var.J3);
             bw1Var.I1.f.O(true);
             View currentView = bw1Var.F1.getCurrentView();
             if (bw1Var.d4 == 3) {
                 i4 = ((e) bw1Var).currentAccount;
-                xi5.a(i4).b(3).a();
+                wi5.a(i4).b(3).a();
             } else {
                 i3 = ((e) bw1Var).currentAccount;
-                xi5 a = xi5.a(i3);
+                wi5 a = wi5.a(i3);
                 a.b.a();
                 a.c.a();
             }
@@ -386,7 +386,7 @@ public final class sv1 extends n7 {
         if (ks1Var3 != null) {
             ks1Var3.b(z);
         }
-        hw6 mediaDataController = bw1Var.getMediaDataController();
+        gw6 mediaDataController = bw1Var.getMediaDataController();
         String str3 = bw1Var.I3;
         long j = bw1Var.l6;
         long j2 = bw1Var.d7;
@@ -405,7 +405,7 @@ public final class sv1 extends n7 {
         bw1Var.c6();
         if (bw1Var.C3) {
             bw1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, bw1Var.M6, true, true);
-        } else if (bw1Var.D3 == null && bw1Var.E3 == null && bw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), pf6.M0(2131745481, null))) {
+        } else if (bw1Var.D3 == null && bw1Var.E3 == null && bw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), of6.M0(2131745481, null))) {
             bw1Var.i3.callOnClick();
         }
         if (bw1Var.J3 != null) {

@@ -1,48 +1,20 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ltd extends hrd {
-    public final transient qid c;
-    public final transient Object[] d;
-    public final transient int e;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ltd extends c4 {
+    public static final Parcelable.Creator<ltd> CREATOR = new rrd((byte) 10);
+    public final int a;
 
-    public ltd(qid qidVar, Object[] objArr, int i) {
-        this.c = qidVar;
-        this.d = objArr;
-        this.e = i;
+    public ltd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final pqd n() {
-        return new etd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.s(parcel, r);
     }
 }

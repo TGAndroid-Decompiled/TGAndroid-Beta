@@ -13,7 +13,7 @@ public final class if1 extends EditTextBoldCursor {
     }
 
     @Override
-    public final stb getResourcesProvider() {
+    public final rtb getResourcesProvider() {
         byte b = this.N1;
         jf1 jf1Var = this.O1;
         switch (b) {

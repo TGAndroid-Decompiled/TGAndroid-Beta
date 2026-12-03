@@ -4,7 +4,7 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-public final class ef1 implements ekb {
+public final class ef1 implements dkb {
     public final List a;
 
     public ef1(ArrayList arrayList) {
@@ -27,7 +27,7 @@ public final class ef1 implements ekb {
         } else {
             z = false;
         }
-        w2f.f(z);
+        v2f.f(z);
         return 0L;
     }
 

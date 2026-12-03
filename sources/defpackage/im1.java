@@ -25,7 +25,7 @@ public final class im1 implements Runnable {
                     bw1Var.getMessagesController().L4(str, bw1Var.f);
                     return;
                 } else {
-                    bw1Var.getSendMessagesHelper().q0(bda.b("/start", bw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    bw1Var.getSendMessagesHelper().q0(ada.b("/start", bw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     return;
                 }
             case 1:
@@ -41,12 +41,12 @@ public final class im1 implements Runnable {
                 bw1 bw1Var2 = this.b;
                 String str2 = this.c;
                 bw1Var2.getClass();
-                bw1Var2.presentFragment(new k0d(str2));
+                bw1Var2.presentFragment(new j0d(str2));
                 return;
             case 5:
                 bw1 bw1Var3 = this.b;
                 String str3 = this.c;
-                String str4 = bw1Var3.getMessagesController().l4.P1.f;
+                String str4 = bw1Var3.getMessagesController().l4.Q1.f;
                 if (TextUtils.isEmpty(str4)) {
                     str4 = "https://tonviewer.com/";
                 } else if (!str4.endsWith("/")) {
@@ -61,7 +61,7 @@ public final class im1 implements Runnable {
             case 7:
                 bw1 bw1Var4 = this.b;
                 ol.g(this.c);
-                b41.b0(bw1Var4).i(pf6.M0(2131747009, null)).j();
+                b41.b0(bw1Var4).i(of6.M0(2131747009, null)).j();
                 return;
             case 8:
                 this.b.W8(this.c);
@@ -72,7 +72,7 @@ public final class im1 implements Runnable {
             case 10:
                 bw1 bw1Var5 = this.b;
                 ol.g(this.c);
-                b41.b0(bw1Var5).i(pf6.M0(2131747009, null)).j();
+                b41.b0(bw1Var5).i(of6.M0(2131747009, null)).j();
                 return;
             default:
                 k11.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

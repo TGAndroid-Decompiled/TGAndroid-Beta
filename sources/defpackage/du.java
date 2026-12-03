@@ -62,9 +62,9 @@ public final class du implements Runnable {
         this.n = mw0Var;
     }
 
-    public du(al6 al6Var, String str, ej0 ej0Var, List list, String str2, String str3, int i) {
+    public du(zk6 zk6Var, String str, ej0 ej0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = al6Var;
+        this.e = zk6Var;
         this.b = str;
         this.f = ej0Var;
         this.c = list;
@@ -73,20 +73,20 @@ public final class du implements Runnable {
         this.d = i;
     }
 
-    public du(l57 l57Var, int i, ArrayList arrayList, am6 am6Var, TLRPC.TL_error tL_error, TLObject tLObject, zg7 zg7Var) {
+    public du(k57 k57Var, int i, ArrayList arrayList, zl6 zl6Var, TLRPC.TL_error tL_error, TLObject tLObject, yg7 yg7Var) {
         this.a = (byte) 14;
-        this.e = l57Var;
+        this.e = k57Var;
         this.d = i;
         this.f = arrayList;
-        this.b = am6Var;
+        this.b = zl6Var;
         this.h = tL_error;
         this.c = tLObject;
-        this.n = zg7Var;
+        this.n = yg7Var;
     }
 
-    public du(as7 as7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public du(zr7 zr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = as7Var;
+        this.e = zr7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -95,14 +95,14 @@ public final class du implements Runnable {
         this.b = str;
     }
 
-    public du(rla rlaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, stb stbVar, e eVar) {
+    public du(qla qlaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, rtb rtbVar, e eVar) {
         this.a = (byte) 16;
-        this.e = rlaVar;
+        this.e = qlaVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = stbVar;
+        this.h = rtbVar;
         this.n = eVar;
     }
 
@@ -128,15 +128,15 @@ public final class du implements Runnable {
         this.n = obj6;
     }
 
-    public du(TLObject tLObject, pd pdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, stb stbVar, bg5 bg5Var) {
+    public du(TLObject tLObject, pd pdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, rtb rtbVar, ag5 ag5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = pdVar;
         this.f = context;
         this.d = i;
         this.b = exportgroupcallinvite;
-        this.h = stbVar;
-        this.n = bg5Var;
+        this.h = rtbVar;
+        this.n = ag5Var;
     }
 
     public du(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, po1 po1Var) {
@@ -150,15 +150,15 @@ public final class du implements Runnable {
         this.n = po1Var;
     }
 
-    public du(c cVar, xtc xtcVar, uu2 uu2Var, ArrayList arrayList, ArrayList arrayList2, int i, rtc rtcVar) {
+    public du(c cVar, wtc wtcVar, uu2 uu2Var, ArrayList arrayList, ArrayList arrayList2, int i, qtc qtcVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = xtcVar;
+        this.f = wtcVar;
         this.c = uu2Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = rtcVar;
+        this.n = qtcVar;
     }
 
     public du(LaunchActivity launchActivity, TLObject tLObject, int i, rl3 rl3Var, e eVar, TLRPC.User user, String str) {
@@ -172,24 +172,24 @@ public final class du implements Runnable {
         this.b = str;
     }
 
-    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, pd pdVar, ok5 ok5Var, String str) {
+    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, pd pdVar, nk5 nk5Var, String str) {
         this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = pdVar;
-        this.n = ok5Var;
+        this.n = nk5Var;
         this.b = str;
     }
 
-    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, ok5 ok5Var, int i, String str) {
+    public du(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, nk5 nk5Var, int i, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = ok5Var;
+        this.n = nk5Var;
         this.d = i;
         this.b = str;
     }

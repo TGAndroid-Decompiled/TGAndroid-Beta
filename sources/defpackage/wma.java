@@ -1,56 +1,40 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class wma implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final int b;
-    public final KeyEvent.Callback c;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class wma implements pka {
+    public final toa a;
 
-    public wma(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = i;
+    public wma(toa toaVar) {
+        this.a = toaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                uoa uoaVar = (uoa) callback;
-                uoaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                uoaVar.N(i);
-                return true;
-            default:
-                yhc yhcVar = (yhc) callback;
-                s1a s1aVar = yhcVar.j1;
-                s1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = s1aVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = s1aVar.getChildAt(i2);
-                    s1aVar.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && s1aVar.getAdapter() == yhcVar.k1 && (childAt instanceof h95)) {
-                            childAt = ((h95) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay((int) ((Math.min(s1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / s1aVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                return true;
+    public final void a(TLRPC.WebPage webPage, s87 s87Var) {
+        toa toaVar = this.a;
+        lx3.D0(toaVar.y1, s87Var, toaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    }
+
+    @Override
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        toa toaVar = this.a;
+        e eVar = toaVar.y1;
+        if (z) {
+            ky0 i = np8.i(eVar.getParentActivity(), false, 1, null);
+            i.O = str;
+            i.P = false;
+            CharSequence[] charSequenceArr = {of6.M0(2131747531, "Open"), of6.M0(2131751724, "Copy")};
+            vh vhVar = new vh(this, str, (byte) 13);
+            i.L = charSequenceArr;
+            i.K = vhVar;
+            eVar.showDialog(i);
+            return;
         }
+        toaVar.Y0(str);
     }
 }

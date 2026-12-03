@@ -1,7 +1,7 @@
 package defpackage;
 
 import sun.misc.Unsafe;
-public final class li2 extends fz5 {
+public final class li2 extends ez5 {
     public final vb1 e;
 
     public li2(vb1 vb1Var) {
@@ -17,7 +17,7 @@ public final class li2 extends fz5 {
     public final void l(Throwable th) {
         Unsafe unsafe;
         Unsafe unsafe2;
-        pz5 j = j();
+        oz5 j = j();
         vb1 vb1Var = this.e;
         Throwable p = vb1Var.p(j);
         if (vb1Var.w()) {
@@ -25,14 +25,14 @@ public final class li2 extends fz5 {
             long j2 = zq3.n;
             loop0: while (true) {
                 Object objectVolatile = qx.a.getObjectVolatile(zq3Var, j2);
-                iu5 iu5Var = rdc.b;
-                if (pv5.a(objectVolatile, iu5Var)) {
+                hu5 hu5Var = qdc.b;
+                if (ov5.a(objectVolatile, hu5Var)) {
                     do {
                         unsafe = qx.a;
-                        if (unsafe.compareAndSwapObject(zq3Var, zq3.n, iu5Var, p)) {
+                        if (unsafe.compareAndSwapObject(zq3Var, zq3.n, hu5Var, p)) {
                             return;
                         }
-                    } while (unsafe.getObjectVolatile(zq3Var, j2) == iu5Var);
+                    } while (unsafe.getObjectVolatile(zq3Var, j2) == hu5Var);
                 } else if (objectVolatile instanceof Throwable) {
                     return;
                 } else {

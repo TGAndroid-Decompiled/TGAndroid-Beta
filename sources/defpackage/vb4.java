@@ -1,192 +1,115 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
-import java.util.HashSet;
-public final class vb4 extends TextView implements ptb {
-    public bm a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final wb4 w;
+import java.util.ArrayList;
+public final class vb4 extends ViewGroup implements zr7 {
+    public static final int e = 0;
+    public final rtb a;
+    public final TextView b;
+    public final int c;
+    public ArrayList d;
 
-    public vb4(wb4 wb4Var, Context context) {
+    public vb4(int i, rtb rtbVar, Context context) {
         super(context);
-        this.w = wb4Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int M = ol.M(14.0f);
-        int p1 = xtb.p1(0.25f, xtb.v0(xtb.n6, wb4Var.a));
-        setForeground(xtb.i0(M, M, M, M, 0, p1, p1));
+        this.a = rtbVar;
+        this.c = i;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setText(of6.M0(2131747978, null));
+        textView.setTextSize(13.0f);
+        textView.setTypeface(ol.o());
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(1);
+        uub.X(textView, wtb.G6, rtbVar);
+        addView(textView);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
-            return;
-        }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.f = f;
-            b();
-            invalidate();
-            return;
-        }
-        float f2 = this.f;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.setDuration(280L);
-        this.e.setInterpolator(j63.h);
-        this.e.addUpdateListener(new gt1(this, (byte) 29));
-        this.e.start();
-    }
-
-    public final void b() {
-        this.r = true;
-        int i = xtb.n6;
-        stb stbVar = this.w.a;
-        int f = lo2.f(this.f, xtb.v0(i, stbVar), xtb.v0(xtb.Ji, stbVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        for (int i3 = 1; i3 < getChildCount(); i3++) {
+            getChildAt(i3).invalidate();
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        bm bmVar = this.a;
-        if (bmVar != null) {
-            bmVar.a();
-        }
+        ds7.e().b(this, ds7.l4);
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (isSelected()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.f = f;
-        b();
-        bm bmVar = this.a;
-        if (bmVar != null) {
-            bmVar.b();
-        }
+        ds7.e().n(this, ds7.l4);
         super.onDetachedFromWindow();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f;
-        int i = xtb.n6;
-        stb stbVar = this.w.a;
-        int v0 = xtb.v0(i, stbVar);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.c.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.c.addRoundRect(rectF, ol.M(14.0f), ol.M(14.0f), direction);
-        canvas.save();
-        canvas.clipPath(this.c);
-        int p1 = xtb.p1(0.1f, v0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f2 = this.h;
-            if (f2 < 0.0f) {
-                f2 = getWidth() / 2.0f;
-            }
-            if (this.h < 0.0f) {
-                f = getHeight() / 2.0f;
-            } else {
-                f = this.n;
-            }
-            this.c.rewind();
-            this.c.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
-            canvas.clipPath(this.c);
-            paint.setColor(xtb.v0(xtb.Fi, stbVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
+        canvas.drawLine(ol.M(14.0f), getHeight() - 1, getWidth() - ol.M(14.0f), getHeight() - 1, wtb.j0);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        this.b.layout(ol.M(14.0f), ol.M(11.0f), getWidth() - ol.M(14.0f), ol.M(31.0f));
+        int width = getWidth() - ol.M(28.0f);
+        int childCount = getChildCount();
+        int M = ol.M(36.0f);
+        for (int i7 = 1; i7 < childCount; i7 = i5) {
+            int i8 = 0;
+            i5 = i7;
+            while (i5 < childCount) {
+                int measuredWidth = getChildAt(i5).getMeasuredWidth();
+                if (i8 != 0) {
+                    measuredWidth = cn9.w(5.0f, i8, measuredWidth);
+                }
+                if (i8 > 0 && measuredWidth > width) {
+                    break;
+                }
+                i5++;
+                i8 = measuredWidth;
             }
-            int p1 = xtb.p1(0.25f, xtb.v0(xtb.n6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                xtb.F1(getForeground(), p1, true);
+            int width2 = (getWidth() - i8) / 2;
+            for (int i9 = i7; i9 < i5; i9++) {
+                if (of6.a0) {
+                    i6 = ((i7 + i5) - 1) - i9;
+                } else {
+                    i6 = i9;
+                }
+                View childAt = getChildAt(i6);
+                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, ol.M(28.0f) + M);
+                width2 = cn9.w(5.0f, childAt.getMeasuredWidth(), width2);
             }
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+            M += ol.M(34.0f);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - ol.M(28.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), 1073741824));
+        int M2 = ol.M(36.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 1; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(28.0f), 1073741824));
+            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
+                M2 = ol.M(34.0f) + M2;
+                i4 = 0;
+            }
+            i4 = cn9.w(5.0f, childAt.getMeasuredWidth(), i4);
         }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        if (getChildCount() > 1) {
+            i3 = ol.M(28.0f);
+        }
+        setMeasuredDimension(size, ol.M(13.0f) + M2 + i3);
     }
 }

@@ -1,58 +1,102 @@
 package defpackage;
 
-import java.util.Locale;
-public final class uk8 {
-    public static final uk8 d = new uk8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
-
-    static {
-        String str = hic.a;
-        e = "0";
-        f = "1";
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import java.util.List;
+public abstract class uk8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    public uk8(float f2, float f3) {
-        boolean z;
-        if (f2 > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.f(z);
-        w2f.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && uk8.class == obj.getClass()) {
-            uk8 uk8Var = (uk8) obj;
-            if (this.a == uk8Var.a && this.b == uk8Var.b) {
-                return true;
-            }
-        }
-        return false;
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
     }
 
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = hic.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
     }
 
-    public uk8(float f2) {
-        this(f2, 1.0f);
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
+    }
+
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
+    }
+
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
+    }
+
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
+    }
+
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
+    }
+
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
+    }
+
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
+    }
+
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
+    }
+
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
+    }
+
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
+    }
+
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
+    }
+
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
+    }
+
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
+    }
+
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
+    }
+
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
+    }
+
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
+    }
+
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
+    }
+
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

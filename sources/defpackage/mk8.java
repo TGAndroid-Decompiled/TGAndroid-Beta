@@ -1,8 +1,20 @@
 package defpackage;
-public final class mk8 extends qk8 {
+
+import android.media.MediaRouter;
+public final class mk8 extends wz6 {
+    public final MediaRouter.RouteInfo a;
+
+    public mk8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
+    }
+
     @Override
-    public void u(ok8 ok8Var, az6 az6Var) {
-        super.u(ok8Var, az6Var);
-        az6Var.a.putInt("deviceType", ok8Var.a.getDeviceType());
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

@@ -188,9 +188,9 @@ public abstract class j64 extends FrameLayout {
     }
 
     public i64 a() {
-        b99 b99Var = new b99(this, getContext(), (byte) 0);
-        b99Var.r = new RectF();
-        return b99Var;
+        a99 a99Var = new a99(this, getContext(), (byte) 0);
+        a99Var.r = new RectF();
+        return a99Var;
     }
 
     public final float b() {
@@ -230,8 +230,8 @@ public abstract class j64 extends FrameLayout {
                 ol.r(this.K);
                 e(f9, f10);
                 if (z) {
-                    float a = yze.a(f, f2, f3, f4);
-                    float a2 = yze.a(this.b, this.c, this.d, this.e);
+                    float a = xze.a(f, f2, f3, f4);
+                    float a2 = xze.a(this.b, this.c, this.d, this.e);
                     if (a2 > 0.0f) {
                         j(a / a2);
                     }
@@ -267,7 +267,7 @@ public abstract class j64 extends FrameLayout {
                 }
                 h64 h64Var5 = this.H;
                 if (h64Var5 != null) {
-                    if (dn9.x(getHeight(), 2.0f, scaleX, this.I.y) < ol.M(66.0f)) {
+                    if (cn9.x(getHeight(), 2.0f, scaleX, this.I.y) < ol.M(66.0f)) {
                         z3 = true;
                     } else {
                         z3 = false;
@@ -282,7 +282,7 @@ public abstract class j64 extends FrameLayout {
                     h64Var6.d(z4);
                 }
                 h64 h64Var7 = this.H;
-                if ((h64Var7 == null || h64Var7.o()) && !z && yze.a(f5, f6, ((View) getParent()).getWidth() / 2.0f, ((View) getParent()).getHeight() - ol.M(76.0f)) < ol.M(32.0f)) {
+                if ((h64Var7 == null || h64Var7.o()) && !z && xze.a(f5, f6, ((View) getParent()).getWidth() / 2.0f, ((View) getParent()).getHeight() - ol.M(76.0f)) < ol.M(32.0f)) {
                     z2 = true;
                 } else {
                     z2 = false;
@@ -362,7 +362,7 @@ public abstract class j64 extends FrameLayout {
         canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
         if (getParent() instanceof View) {
             View view = (View) getParent();
-            if (this instanceof zu9) {
+            if (this instanceof yu9) {
                 float f = this.p0;
                 canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
             } else {
@@ -528,8 +528,8 @@ public abstract class j64 extends FrameLayout {
         return getScaleX();
     }
 
-    public jb9 getSelectionBounds() {
-        return new jb9(0.0f, 0.0f, 0.0f, 0.0f);
+    public ib9 getSelectionBounds() {
+        return new ib9(0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     public float getStickyPaddingBottom() {
@@ -597,7 +597,7 @@ public abstract class j64 extends FrameLayout {
         float f3 = f * f2;
         this.j0 = f3;
         float i = Utilities.i(Math.max(f3, 0.1f), getMaxScale(), getMinScale());
-        if (!(this instanceof c99)) {
+        if (!(this instanceof b99)) {
             boolean z2 = false;
             if (i < getMaxScale() && i > getMinScale()) {
                 z = false;

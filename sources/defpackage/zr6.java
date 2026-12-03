@@ -1,26 +1,92 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class zr6 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final float c;
+import android.graphics.SurfaceTexture;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
+public final class zr6 implements jlc {
+    public final int a;
+    public final s87 b;
+    public final int[] c;
+    public final boolean d;
+    public final MediaController e;
 
-    public zr6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
+    public zr6(MediaController mediaController, int i, s87 s87Var, int[] iArr, boolean z) {
+        this.e = mediaController;
+        this.a = i;
+        this.b = s87Var;
+        this.c = iArr;
+        this.d = z;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                return;
+    public final void onError(llc llcVar, Exception exc) {
+        ue4.g(exc, true);
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        ConcurrentHashMap concurrentHashMap = MediaController.W1;
+        MediaController mediaController = this.e;
+        mediaController.D();
+        ux uxVar = mediaController.M0;
+        if (uxVar != null && !uxVar.d) {
+            mediaController.N0 = true;
+            uxVar.setDrawingReady(true);
+            mediaController.O0.setTag(1);
         }
+        if (mediaController.F0 != null && so.w()) {
+            mediaController.F0.s0(true);
+        }
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        MediaController mediaController = this.e;
+        if (this.a != mediaController.n0) {
+            return;
+        }
+        mediaController.K0(this.b, this.c, this.d, z, i);
+    }
+
+    @Override
+    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
+            return false;
+        }
+        PhotoViewer.r0().T2 = surfaceTexture;
+        return true;
+    }
+
+    @Override
+    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        float f2;
+        if (i2 == 0) {
+            f2 = 1.0f;
+        } else {
+            f2 = (i * f) / i2;
+        }
+        MediaController mediaController = this.e;
+        mediaController.P0 = f2;
+        ux uxVar = mediaController.M0;
+        if (uxVar != null) {
+            uxVar.a(f2, 0);
+        }
+    }
+
+    @Override
+    public final void onSeekFinished(bk bkVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(bk bkVar) {
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(bk bkVar) {
     }
 }

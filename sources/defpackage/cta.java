@@ -1,37 +1,39 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class cta implements Runnable {
     public final byte a;
-    public final eta b;
+    public final TLRPC.Document b;
+    public final int c;
+    public final s87 d;
+    public final ld2 e;
+    public final TLRPC.TL_messages_stickerSet f;
 
-    public cta(eta etaVar, byte b) {
+    public cta(TLRPC.Document document, int i, s87 s87Var, ld2 ld2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
         this.a = b;
-        this.b = etaVar;
+        this.b = document;
+        this.c = i;
+        this.d = s87Var;
+        this.e = ld2Var;
+        this.f = tL_messages_stickerSet;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        eta etaVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        ld2 ld2Var = this.e;
+        s87 s87Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
         switch (b) {
             case 0:
-                etaVar.W0 = false;
-                if (!etaVar.Z0 && etaVar.X0) {
-                    etaVar.x(true);
-                    return;
-                }
-                return;
-            case 1:
-                etaVar.W0 = false;
-                return;
-            case 2:
-                etaVar.Z0 = false;
-                if (!etaVar.W0 && etaVar.X0) {
-                    etaVar.x(true);
-                    return;
-                }
+                ms3.q(i).a(pe4.s(null, document), s87Var, ld2Var);
+                pe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
                 return;
             default:
-                etaVar.Z0 = false;
+                ms3.q(i).a(pe4.s(null, document), s87Var, ld2Var);
+                pe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
                 return;
         }
     }

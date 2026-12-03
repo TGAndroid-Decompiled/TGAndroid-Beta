@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import j$.util.Objects;
 import org.telegram.ui.ProfileActivity;
-public final class bh0 implements tm5 {
+public final class bh0 implements sm5 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -20,9 +20,9 @@ public final class bh0 implements tm5 {
     }
 
     @Override
-    public final void a(nkb nkbVar, RectF rectF) {
+    public final void a(mkb mkbVar, RectF rectF) {
         byte b = this.a;
-        nkbVar.b = true;
+        mkbVar.b = true;
     }
 
     @Override
@@ -36,12 +36,12 @@ public final class bh0 implements tm5 {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                y3a y3aVar = (y3a) obj2;
-                rl0.a(y3aVar, canvas, rectF3, y3aVar, (FrameLayout) obj);
+                x3a x3aVar = (x3a) obj2;
+                rl0.a(x3aVar, canvas, rectF3, x3aVar, (FrameLayout) obj);
                 return;
             case 1:
-                mc9 mc9Var = (mc9) obj2;
-                rl0.a(mc9Var, canvas, rectF3, mc9Var, (FrameLayout) obj);
+                lc9 lc9Var = (lc9) obj2;
+                rl0.a(lc9Var, canvas, rectF3, lc9Var, (FrameLayout) obj);
                 return;
             case 2:
                 ((yt0) obj2).f.d(canvas, rectF3, (rd) obj);
@@ -55,36 +55,36 @@ public final class bh0 implements tm5 {
                 int childCount = za3Var.a.getChildCount();
                 for (int i = 0; i < childCount; i++) {
                     View childAt = za3Var.a.getChildAt(i);
-                    if (childAt instanceof mc9) {
-                        mc9 mc9Var2 = (mc9) childAt;
-                        rl0.a(mc9Var2, canvas, rectF3, mc9Var2, b6Var);
+                    if (childAt instanceof lc9) {
+                        lc9 lc9Var2 = (lc9) childAt;
+                        rl0.a(lc9Var2, canvas, rectF3, lc9Var2, b6Var);
                     }
                 }
                 return;
             case 5:
-                ((oi5) obj2).n.w(canvas, rectF3, (FrameLayout) obj);
+                ((ni5) obj2).n.w(canvas, rectF3, (FrameLayout) obj);
                 return;
             case 6:
-                ((dq6) obj2).S.w(canvas, rectF3, (a66) obj);
+                ((cq6) obj2).S.w(canvas, rectF3, (z56) obj);
                 return;
             case 7:
-                xq7 xq7Var = (xq7) obj2;
-                a66 a66Var = (a66) obj;
-                uq7[] uq7VarArr = xq7Var.b;
-                int length = uq7VarArr.length;
+                wq7 wq7Var = (wq7) obj2;
+                z56 z56Var = (z56) obj;
+                tq7[] tq7VarArr = wq7Var.b;
+                int length = tq7VarArr.length;
                 int i2 = 0;
                 while (i2 < length) {
-                    uq7 uq7Var = uq7VarArr[i2];
-                    tq7 tq7Var = uq7Var.g;
-                    if (tq7Var != null && tq7Var.H && tq7Var.getVisibility() == 0 && tq7Var.getAlpha() > 0.0f) {
-                        float alpha = tq7Var.getAlpha();
-                        if (uq7Var != uq7VarArr[2]) {
-                            if (xq7Var.x.getVisibility() == 0 && xq7Var.x.getAlpha() > 0.0f) {
-                                alpha *= xq7Var.x.getAlpha();
+                    tq7 tq7Var = tq7VarArr[i2];
+                    sq7 sq7Var = tq7Var.g;
+                    if (sq7Var != null && sq7Var.H && sq7Var.getVisibility() == 0 && sq7Var.getAlpha() > 0.0f) {
+                        float alpha = sq7Var.getAlpha();
+                        if (tq7Var != tq7VarArr[2]) {
+                            if (wq7Var.x.getVisibility() == 0 && wq7Var.x.getAlpha() > 0.0f) {
+                                alpha *= wq7Var.x.getAlpha();
                             }
                         }
                         rectF2 = rectF3;
-                        rl0.b(tq7Var, canvas, rectF2, tq7Var, a66Var, (int) (Math.min(1.0f, alpha) * 255.0f));
+                        rl0.b(sq7Var, canvas, rectF2, sq7Var, z56Var, (int) (Math.min(1.0f, alpha) * 255.0f));
                         i2++;
                         rectF3 = rectF2;
                     }
@@ -95,27 +95,27 @@ public final class bh0 implements tm5 {
                 return;
             case 8:
                 ProfileActivity profileActivity = (ProfileActivity) obj2;
-                nnc nncVar = (nnc) obj;
+                mnc mncVar = (mnc) obj;
                 RectF rectF4 = ProfileActivity.Z6;
                 Paint paint = profileActivity.T6;
                 ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                qw8 qw8Var = profileActivity.O;
-                if (qw8Var != null && qw8Var.getParent() == profileActivity.a) {
+                pw8 pw8Var = profileActivity.O;
+                if (pw8Var != null && pw8Var.getParent() == profileActivity.a) {
                     f = profileActivity.W5;
                 } else {
                     f = 0.0f;
                 }
                 int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
                 if (i3 < 0) {
-                    sx8 sx8Var = profileActivity.d1;
+                    rx8 rx8Var = profileActivity.d1;
                     RectF rectF5 = ProfileActivity.Z6;
-                    if (zoc.c(sx8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
+                    if (yoc.c(rx8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
                         rl0.a(new js0(profileActivity, (byte) 8), canvas, rectF3, profileActivity.d1, viewGroup);
                     }
-                    iv8 iv8Var = profileActivity.a;
-                    Objects.requireNonNull(iv8Var);
-                    rl0.a(new js0(iv8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
-                    nncVar.e(canvas, rectF3);
+                    hv8 hv8Var = profileActivity.a;
+                    Objects.requireNonNull(hv8Var);
+                    rl0.a(new js0(hv8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
+                    mncVar.e(canvas, rectF3);
                 }
                 if (f > 0.0f) {
                     if (i3 < 0) {
@@ -123,7 +123,7 @@ public final class bh0 implements tm5 {
                     } else {
                         f2 = Float.MAX_VALUE;
                     }
-                    paint.setColor(xtb.v0(xtb.a7, profileActivity.A0));
+                    paint.setColor(wtb.v0(wtb.a7, profileActivity.A0));
                     paint.setAlpha((int) (f * 255.0f));
                     canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f2), paint);
                 }
@@ -133,10 +133,10 @@ public final class bh0 implements tm5 {
                 ProfileActivity.F1(profileActivity.n0, canvas, rectF3, viewGroup);
                 return;
             case 9:
-                ((f5b) obj2).V.d(canvas, rectF3, (c4b) obj);
+                ((e5b) obj2).V.d(canvas, rectF3, (b4b) obj);
                 return;
             default:
-                ((pnb) obj2).V.d(canvas, rectF3, (c4b) obj);
+                ((onb) obj2).V.d(canvas, rectF3, (b4b) obj);
                 return;
         }
     }

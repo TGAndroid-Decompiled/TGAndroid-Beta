@@ -1,17 +1,11 @@
 package defpackage;
-public final class l1f implements xv7 {
-    public static final l1f a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class l1f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                g7d.j(cn9.k(i2, "at index "));
+                return;
+            }
         }
-        throw new ClassCastException();
     }
 }

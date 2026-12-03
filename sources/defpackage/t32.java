@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.content.Context;
-public final class t32 extends q1d {
+public final class t32 extends p1d {
     public final byte x;
-    public final lc9 y;
+    public final kc9 y;
 
     public t32(jz0 jz0Var, Context context) {
         super(context, 1);
@@ -14,20 +14,20 @@ public final class t32 extends q1d {
     @Override
     public final void a(int i, Object obj) {
         byte b = this.x;
-        lc9 lc9Var = this.y;
+        kc9 kc9Var = this.y;
         switch (b) {
             case 0:
-                lv2 lv2Var = ((u32) ((jz0) lc9Var).f).O;
+                lv2 lv2Var = ((u32) ((jz0) kc9Var).f).O;
                 if (lv2Var != null) {
                     lv2Var.accept(obj);
                     return;
                 }
                 return;
             case 1:
-                ((q2d) lc9Var).d.F0(this, obj, i);
+                ((p2d) kc9Var).d.F0(this, obj, i);
                 return;
             default:
-                ((s2d) lc9Var).F.presentFragment(new nwb(obj, null, true));
+                ((r2d) kc9Var).F.presentFragment(new mwb(obj, null, true));
                 return;
         }
     }
@@ -36,15 +36,15 @@ public final class t32 extends q1d {
     public final boolean b(Object obj, int i) {
         switch (this.x) {
             case 1:
-                return ((q2d) this.y).d.G0(this, obj, i);
+                return ((p2d) this.y).d.G0(this, obj, i);
             default:
                 return super.b(obj, i);
         }
     }
 
-    public t32(lc9 lc9Var, Context context, byte b) {
+    public t32(kc9 kc9Var, Context context, byte b) {
         super(context, 5);
         this.x = b;
-        this.y = lc9Var;
+        this.y = kc9Var;
     }
 }

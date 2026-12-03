@@ -91,11 +91,11 @@ public final class o32 extends GestureDetector.SimpleOnGestureListener {
             default:
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             case 2:
-                mo8 mo8Var = (mo8) viewGroup;
-                if (!mo8Var.f && !mo8Var.h && f >= 600.0f) {
-                    mo8Var.e = false;
-                    mo8Var.h = false;
-                    mo8Var.a(0.0f, f / 6000.0f);
+                lo8 lo8Var = (lo8) viewGroup;
+                if (!lo8Var.f && !lo8Var.h && f >= 600.0f) {
+                    lo8Var.e = false;
+                    lo8Var.h = false;
+                    lo8Var.a(0.0f, f / 6000.0f);
                 }
                 return false;
         }

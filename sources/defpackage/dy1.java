@@ -7,8 +7,8 @@ public final class dy1 extends c02 {
     public final ChatActivityEnterView A0;
     public final byte z0 = 0;
 
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar) {
-        super(2131231508, stbVar, context, true);
+    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, rtb rtbVar) {
+        super(2131231508, rtbVar, context, true);
         this.A0 = chatActivityEnterView;
     }
 
@@ -41,8 +41,8 @@ public final class dy1 extends c02 {
     public final boolean d() {
         switch (this.z0) {
             case 0:
-                ta7 ta7Var = this.A0.M0;
-                if ((ta7Var != null && !ta7Var.u0) || this.w > 0) {
+                sa7 sa7Var = this.A0.M0;
+                if ((sa7Var != null && !sa7Var.u0) || this.w > 0) {
                     return true;
                 }
                 return false;
@@ -75,8 +75,8 @@ public final class dy1 extends c02 {
         }
     }
 
-    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, stb stbVar) {
-        super(i, stbVar, activity, true);
+    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, rtb rtbVar) {
+        super(i, rtbVar, activity, true);
         this.A0 = chatActivityEnterView;
     }
 }

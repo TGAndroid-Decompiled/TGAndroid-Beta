@@ -7,10 +7,10 @@ public final class kr3 extends y1 {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new ym6();
+                this.b = new xm6();
                 return;
             default:
-                this.b = new ym6();
+                this.b = new xm6();
                 return;
         }
     }
@@ -38,7 +38,7 @@ public final class kr3 extends y1 {
             case 0:
                 return (jr3) el0Var;
             default:
-                return (gtb) el0Var;
+                return (ftb) el0Var;
         }
     }
 

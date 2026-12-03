@@ -1,5 +1,5 @@
 package defpackage;
-public final class iy implements x19 {
+public final class iy implements w19 {
     public final byte a;
 
     public iy(int i) {
@@ -8,15 +8,15 @@ public final class iy implements x19 {
 
     @Override
     public final Class annotationType() {
-        return x19.class;
+        return w19.class;
     }
 
     @Override
     public final boolean equals(Object obj) {
         if (this != obj) {
-            if (obj instanceof x19) {
-                x19 x19Var = (x19) obj;
-                if (this.a == x19Var.tag() && w19.a.equals(x19Var.intEncoding())) {
+            if (obj instanceof w19) {
+                w19 w19Var = (w19) obj;
+                if (this.a == w19Var.tag() && v19.a.equals(w19Var.intEncoding())) {
                     return true;
                 }
                 return false;
@@ -28,12 +28,12 @@ public final class iy implements x19 {
 
     @Override
     public final int hashCode() {
-        return (this.a ^ 14552422) + (w19.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (v19.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final w19 intEncoding() {
-        return w19.a;
+    public final v19 intEncoding() {
+        return v19.a;
     }
 
     @Override
@@ -43,6 +43,6 @@ public final class iy implements x19 {
 
     @Override
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + w19.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + v19.a + ')';
     }
 }

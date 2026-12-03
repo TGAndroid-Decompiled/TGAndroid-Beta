@@ -1,15 +1,13 @@
 package defpackage;
+public final class exb implements fp4 {
+    public final Throwable a;
 
-import android.os.Handler;
-import android.os.Looper;
-public abstract class exb {
-    public static final Handler a = new Handler(Looper.getMainLooper());
+    public exb(Throwable th) {
+        this.a = th;
+    }
 
-    public static void a(Runnable runnable) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            runnable.run();
-        } else {
-            a.post(runnable);
-        }
+    @Override
+    public final Object c(Object obj, wy2 wy2Var) {
+        throw this.a;
     }
 }

@@ -34,11 +34,11 @@ public final class yy1 implements TextWatcher {
                 }
                 return;
             case 1:
-                kj6 kj6Var = (kj6) view;
-                ImageView imageView = kj6Var.f;
+                jj6 jj6Var = (jj6) view;
+                ImageView imageView = jj6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (kj6Var.E) {
+                        if (jj6Var.E) {
                             imageView.callOnClick();
                         }
                         ol.U3(imageView, true, 0.1f, true, true);
@@ -52,13 +52,13 @@ public final class yy1 implements TextWatcher {
                 }
                 return;
             case 2:
-                zy8 zy8Var = (zy8) view;
+                yy8 yy8Var = (yy8) view;
                 if (!this.b && editable.length() > 12) {
                     this.b = true;
                     editable.delete(12, editable.length());
-                    ol.A3(zy8Var);
+                    ol.A3(yy8Var);
                     try {
-                        zy8Var.performHapticFeedback(3, 2);
+                        yy8Var.performHapticFeedback(3, 2);
                     } catch (Exception unused) {
                     }
                     this.b = false;
@@ -66,21 +66,21 @@ public final class yy1 implements TextWatcher {
                 }
                 return;
             default:
-                qrb qrbVar = (qrb) view;
-                orb orbVar = qrbVar.s0;
-                if (this.b && qrbVar.y0 > 0 && qrbVar.z0 > 0 && !qrbVar.B0 && orbVar.getLayout() != null) {
-                    int height = orbVar.getLayout().getHeight();
+                prb prbVar = (prb) view;
+                nrb nrbVar = prbVar.s0;
+                if (this.b && prbVar.y0 > 0 && prbVar.z0 > 0 && !prbVar.B0 && nrbVar.getLayout() != null) {
+                    int height = nrbVar.getLayout().getHeight();
                     float f = ol.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * qrbVar.getBaseFontSize()), qrbVar.z0, qrbVar.y0)) != qrbVar.getBaseFontSize()) {
-                        qrbVar.setBaseFontSize(j);
-                        Runnable runnable = qrbVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * prbVar.getBaseFontSize()), prbVar.z0, prbVar.y0)) != prbVar.getBaseFontSize()) {
+                        prbVar.setBaseFontSize(j);
+                        Runnable runnable = prbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                qrbVar.t();
+                prbVar.t();
                 return;
         }
     }
@@ -112,9 +112,9 @@ public final class yy1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public yy1(kj6 kj6Var, boolean z) {
+    public yy1(jj6 jj6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = kj6Var;
+        this.c = jj6Var;
         this.b = z;
     }
 

@@ -36,17 +36,17 @@ public final class yq0 extends og0 {
 
     public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
         this.a.get(j2, 0L);
-        getNotificationCenter().k(es7.T5, new xq0(j, joinChatBotResult));
+        getNotificationCenter().k(ds7.T5, new xq0(j, joinChatBotResult));
         HashSet hashSet = ux0.b1;
         if (hashSet != null) {
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
                 ux0 ux0Var = (ux0) it.next();
-                x5d x5dVar = ux0Var.x0;
-                if (x5dVar != null && x5dVar.g == 5) {
-                    long j3 = x5dVar.b;
+                w5d w5dVar = ux0Var.x0;
+                if (w5dVar != null && w5dVar.g == 5) {
+                    long j3 = w5dVar.b;
                     if (j3 == j || j3 == 0) {
-                        TLObject tLObject = x5dVar.q;
+                        TLObject tLObject = w5dVar.q;
                         if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
                             ux0Var.m(false);
                             return;
@@ -64,7 +64,7 @@ public final class yq0 extends og0 {
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
         if (!z) {
-            if (!q5f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
+            if (!p5f.b(this.currentAccount, j2) && !getMessagesController().T3.contains(Long.valueOf(j2))) {
                 qj.n(Q, X1, new wq0(this, j, j2, j3), new rc((byte) 10));
                 return;
             } else {
@@ -74,7 +74,7 @@ public final class yq0 extends og0 {
         }
         this.a.put(j3, j2);
         e Q2 = LaunchActivity.Q();
-        x5d b2 = x5d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
+        w5d b2 = w5d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
         b2.d = j3;
         ux0 ux0Var = new ux0(LaunchActivity.H1, null);
         ux0Var.B(false);

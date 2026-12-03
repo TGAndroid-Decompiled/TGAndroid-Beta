@@ -15,16 +15,16 @@ public final class gs3 extends ImageView {
     public boolean d;
     public boolean e;
     public sj2 f;
-    public zfb h;
+    public yfb h;
     public fs3 n;
-    public wdb r;
+    public vdb r;
     public ds3 s;
     public Uri w;
     public boolean x;
     public boolean y;
 
     public final void a() {
-        zfb zfbVar = this.h;
+        yfb yfbVar = this.h;
         int i = Build.VERSION.SDK_INT;
         if ((i <= 28 || d21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
             Activity X = ol.X(getContext());
@@ -40,7 +40,7 @@ public final class gs3 extends ImageView {
                     try {
                         new File(this.w.toString()).delete();
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                     this.w = null;
                 }
@@ -56,22 +56,22 @@ public final class gs3 extends ImageView {
                 ds3Var.a(true);
                 this.s = null;
             }
-            if (zfbVar != null) {
+            if (yfbVar != null) {
                 this.e = true;
-                zfbVar.a(new as3(this, (byte) 0));
+                yfbVar.a(new as3(this, (byte) 0));
             }
             d();
-            if (zfbVar == null) {
+            if (yfbVar == null) {
                 b();
             }
         }
     }
 
     public final void b() {
-        wdb wdbVar;
-        if (this.e && (wdbVar = this.r) != null) {
+        vdb vdbVar;
+        if (this.e && (vdbVar = this.r) != null) {
             this.e = false;
-            if (wdbVar.D()) {
+            if (vdbVar.D()) {
                 this.d = true;
                 fs3 fs3Var = new fs3(getContext());
                 this.n = fs3Var;
@@ -83,7 +83,7 @@ public final class gs3 extends ImageView {
                 this.d = false;
                 File r0 = ol.r0("png", false);
                 if (r0 == null) {
-                    this.n.b(2131624012, 3500, pf6.N0("UnknownError"));
+                    this.n.b(2131624012, 3500, of6.N0("UnknownError"));
                     this.c = false;
                     d();
                     return;
@@ -154,9 +154,9 @@ public final class gs3 extends ImageView {
         }
     }
 
-    public void setEntry(wdb wdbVar) {
+    public void setEntry(vdb vdbVar) {
         this.w = null;
-        this.r = wdbVar;
+        this.r = vdbVar;
         ds3 ds3Var = this.s;
         if (ds3Var != null) {
             ds3Var.a(true);
@@ -167,7 +167,7 @@ public final class gs3 extends ImageView {
             fs3Var.a();
             this.n = null;
         }
-        if (wdbVar == null) {
+        if (vdbVar == null) {
             this.c = false;
             d();
         }

@@ -1,17 +1,17 @@
 package defpackage;
+public final class p2f implements wv7 {
+    public static final p2f a = new Object();
 
-import java.util.ArrayList;
-public abstract class p2f {
-    public static final void a(int i, int i2, bea beaVar) {
-        beaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(beaVar.g(i4));
-            }
-            i3 >>>= 1;
+    static {
+        ttb.y(ttb.p(ptd.class, new krd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        throw new ok7(beaVar.a(), arrayList);
+        throw new ClassCastException();
     }
 }

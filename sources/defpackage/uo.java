@@ -24,7 +24,7 @@ public final class uo extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof uo) {
             uo uoVar = (uo) obj;
-            if (q1f.a(this.a, uoVar.a) && this.c == uoVar.c && this.b == uoVar.b) {
+            if (p1f.a(this.a, uoVar.a) && this.c == uoVar.c && this.b == uoVar.b) {
                 return true;
             }
             return false;
@@ -38,7 +38,7 @@ public final class uo extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return ny6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return my6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override
@@ -49,10 +49,10 @@ public final class uo extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.q(parcel, 2, 4);
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

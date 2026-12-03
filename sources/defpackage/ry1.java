@@ -18,11 +18,11 @@ public final class ry1 extends Property {
             case 1:
                 return Float.valueOf(((ld2) obj).Ad);
             case 2:
-                return Float.valueOf(((ni8) obj).a);
+                return Float.valueOf(((mi8) obj).a);
             case 3:
-                return Float.valueOf(((r99) obj).w);
+                return Float.valueOf(((q99) obj).w);
             default:
-                return Float.valueOf(((rwb) obj).h);
+                return Float.valueOf(((qwb) obj).h);
         }
     }
 
@@ -36,15 +36,15 @@ public final class ry1 extends Property {
                 ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 return;
             case 2:
-                ((ni8) obj).b(((Float) obj2).floatValue());
+                ((mi8) obj).b(((Float) obj2).floatValue());
                 return;
             case 3:
-                ((r99) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((q99) obj).setTransitionProgress(((Float) obj2).floatValue());
                 return;
             default:
-                rwb rwbVar = (rwb) obj;
-                rwbVar.h = ((Float) obj2).floatValue();
-                rwbVar.invalidate();
+                qwb qwbVar = (qwb) obj;
+                qwbVar.h = ((Float) obj2).floatValue();
+                qwbVar.invalidate();
                 return;
         }
     }

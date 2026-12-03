@@ -33,15 +33,15 @@ public final class s03 implements Callable {
             return Tasks.forResult(null);
         }
         u03Var.c.A();
-        sfa sfaVar = u03Var.m;
+        rfa rfaVar = u03Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        sfaVar.g(this.b, this.c, "crash", new h74(e, j2, b54.a), true);
+        rfaVar.g(this.b, this.c, "crash", new h74(e, j2, b54.a), true);
         try {
-            zf4 zf4Var = u03Var.g;
-            if (!new File((File) zf4Var.c, ".ae" + j).createNewFile()) {
+            yf4 yf4Var = u03Var.g;
+            if (!new File((File) yf4Var.c, ".ae" + j).createNewFile()) {
                 throw new IOException("Create new file failed.");
             }
         } catch (IOException e2) {

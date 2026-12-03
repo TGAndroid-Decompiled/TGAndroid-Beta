@@ -1,6 +1,28 @@
 package defpackage;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class bcf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public static boolean a(rga rgaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof xod) {
+            collection = ((xod) collection).zza();
+        }
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > rgaVar.size()) {
+            Iterator<E> it = rgaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= rgaVar.remove(obj);
+        }
+        return z;
     }
 }

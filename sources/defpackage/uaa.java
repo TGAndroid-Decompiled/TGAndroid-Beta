@@ -1,36 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.TLRPC;
 public final class uaa implements Runnable {
     public final byte a;
-    public final dda b;
-    public final TL_update.TL_updateNewChannelMessage c;
-    public final long d;
+    public final cda b;
+    public final TLRPC.Updates c;
 
-    public uaa(dda ddaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
+    public uaa(cda cdaVar, TLRPC.Updates updates, byte b) {
         this.a = b;
-        this.b = ddaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+        this.b = cdaVar;
+        this.c = updates;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        dda ddaVar = this.b;
+        TLRPC.Updates updates = this.c;
+        cda cdaVar = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ddaVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
+                cdaVar.getMessagesController().X3(updates, false);
                 return;
             default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ddaVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
+                cdaVar.getMessagesController().X3(updates, false);
                 return;
         }
     }

@@ -326,36 +326,36 @@ public class MrzRecognizer {
         return c - '0';
     }
 
-    public static void f(String str, hm7 hm7Var) {
+    public static void f(String str, gm7 gm7Var) {
         int i;
         try {
             int parseInt = Integer.parseInt(str.substring(0, 2));
-            hm7Var.i = parseInt;
+            gm7Var.i = parseInt;
             int i2 = (Calendar.getInstance().get(1) % 100) - 5;
-            int i3 = hm7Var.i;
+            int i3 = gm7Var.i;
             if (parseInt < i2) {
                 i = i3 + 2000;
             } else {
                 i = i3 + 1900;
             }
-            hm7Var.i = i;
-            hm7Var.j = Integer.parseInt(str.substring(2, 4));
-            hm7Var.k = Integer.parseInt(str.substring(4));
+            gm7Var.i = i;
+            gm7Var.j = Integer.parseInt(str.substring(2, 4));
+            gm7Var.k = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
 
     private static native int[] findCornerPoints(Bitmap bitmap);
 
-    public static void g(String str, hm7 hm7Var) {
+    public static void g(String str, gm7 gm7Var) {
         try {
             if ("<<<<<<".equals(str)) {
-                hm7Var.o = true;
+                gm7Var.o = true;
                 return;
             }
-            hm7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
-            hm7Var.g = Integer.parseInt(str.substring(2, 4));
-            hm7Var.h = Integer.parseInt(str.substring(4));
+            gm7Var.f = Integer.parseInt(str.substring(0, 2)) + 2000;
+            gm7Var.g = Integer.parseInt(str.substring(2, 4));
+            gm7Var.h = Integer.parseInt(str.substring(4));
         } catch (NumberFormatException unused) {
         }
     }
@@ -370,10 +370,10 @@ public class MrzRecognizer {
         return 2;
     }
 
-    public static hm7 i(Bitmap bitmap) {
+    public static gm7 i(Bitmap bitmap) {
         of0 of0Var;
         byte b;
-        xf0 xf0Var = new xf0(new vmd(a.b, (h3f) new Object()));
+        xf0 xf0Var = new xf0(new umd(a.b, (g3f) new Object()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);
@@ -478,8 +478,8 @@ public class MrzRecognizer {
         return null;
     }
 
-    public static defpackage.hm7 j(android.graphics.Bitmap r34) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MrzRecognizer.j(android.graphics.Bitmap):hm7");
+    public static defpackage.gm7 j(android.graphics.Bitmap r34) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MrzRecognizer.j(android.graphics.Bitmap):gm7");
     }
 
     public static String k(String str) {

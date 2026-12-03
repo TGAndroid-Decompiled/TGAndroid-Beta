@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class wr0 extends zc9 {
+public final class wr0 extends yc9 {
     public final byte a;
     public final ds0 b;
 
@@ -13,7 +13,7 @@ public final class wr0 extends zc9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -23,28 +23,28 @@ public final class wr0 extends zc9 {
         ds0 ds0Var = this.b;
         switch (b) {
             case 0:
-                if (view instanceof yoa) {
-                    yoa yoaVar = (yoa) view;
+                if (view instanceof xoa) {
+                    xoa xoaVar = (xoa) view;
                     ds0Var.f.getClass();
-                    int S = RecyclerView.S(yoaVar);
+                    int S = RecyclerView.S(xoaVar);
                     int i = ds0Var.h.J;
                     if (S < i) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    yoaVar.b0 = z;
+                    xoaVar.b0 = z;
                     int i2 = S % i;
                     if (i2 == 0) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    yoaVar.W = z2;
+                    xoaVar.W = z2;
                     if (i2 != i - 1) {
                         z5 = false;
                     }
-                    yoaVar.a0 = z5;
+                    xoaVar.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
@@ -57,28 +57,28 @@ public final class wr0 extends zc9 {
                 rect.right = 0;
                 return;
             default:
-                if (view instanceof yoa) {
-                    yoa yoaVar2 = (yoa) view;
+                if (view instanceof xoa) {
+                    xoa xoaVar2 = (xoa) view;
                     ds0Var.r.getClass();
-                    int S2 = RecyclerView.S(yoaVar2);
+                    int S2 = RecyclerView.S(xoaVar2);
                     int i3 = ds0Var.s.J;
                     if (S2 < i3) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    yoaVar2.b0 = z3;
+                    xoaVar2.b0 = z3;
                     int i4 = S2 % i3;
                     if (i4 == 0) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    yoaVar2.W = z4;
+                    xoaVar2.W = z4;
                     if (i4 != i3 - 1) {
                         z5 = false;
                     }
-                    yoaVar2.a0 = z5;
+                    xoaVar2.a0 = z5;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;

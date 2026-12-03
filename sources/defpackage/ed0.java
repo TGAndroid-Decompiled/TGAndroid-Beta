@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class ed0 {
     public oc0 a;
-    public tf5 b;
+    public sf5 b;
     public long c;
     public long d;
     public ImageReceiver e;

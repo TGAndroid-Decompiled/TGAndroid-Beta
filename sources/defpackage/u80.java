@@ -9,7 +9,7 @@ public final class u80 {
             this.b = j;
             return;
         }
-        h7d.j("Null status");
+        g7d.j("Null status");
         throw null;
     }
 
@@ -17,7 +17,7 @@ public final class u80 {
         if (obj != this) {
             if (obj instanceof u80) {
                 u80 u80Var = (u80) obj;
-                if (op8.c(this.a, u80Var.a) && this.b == u80Var.b) {
+                if (np8.c(this.a, u80Var.a) && this.b == u80Var.b) {
                     return true;
                 }
                 return false;
@@ -29,7 +29,7 @@ public final class u80 {
 
     public final int hashCode() {
         long j = this.b;
-        return ((op8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        return ((np8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
@@ -55,6 +55,6 @@ public final class u80 {
         }
         sb.append(str);
         sb.append(", nextRequestWaitMillis=");
-        return ny6.p(sb, this.b, "}");
+        return my6.p(sb, this.b, "}");
     }
 }

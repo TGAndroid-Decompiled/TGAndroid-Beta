@@ -1,49 +1,145 @@
 package defpackage;
 
 import android.app.AlertDialog;
+import android.app.KeyguardManager;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.hardware.biometrics.BiometricPrompt;
 import android.hardware.fingerprint.FingerprintManager;
-public final class h75 extends FingerprintManager.AuthenticationCallback {
-    public final i75 a;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.LaunchActivity;
+public final class h75 {
+    public final CountDownLatch a = new CountDownLatch(1);
+    public volatile boolean b;
+    public String c;
+    public String d;
+    public LaunchActivity e;
+    public boolean f;
+    public int g;
+    public CancellationSignal h;
+    public AlertDialog i;
 
-    public h75(i75 i75Var) {
-        this.a = i75Var;
-    }
-
-    @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            i75 i75Var = this.a;
-            if (!i75Var.f) {
-                if (i == 5) {
-                    i75Var.c("AUTH_CANCELED");
-                } else {
-                    i75Var.a();
+    public final void a() {
+        if (!this.f && f()) {
+            this.f = true;
+            e();
+            try {
+                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
+                Intent intent = null;
+                if (keyguardManager != null) {
+                    intent = keyguardManager.createConfirmDeviceCredentialIntent(of6.M0(2131742528, null), null);
                 }
+                if (intent == null) {
+                    c("AUTH_UNAVAILABLE");
+                    return;
+                }
+                int i = xue.a;
+                int i2 = i + 1;
+                xue.a = i2;
+                this.g = i;
+                if (i2 > 22399) {
+                    xue.a = 22336;
+                }
+                this.e.startActivityForResult(intent, i);
+            } catch (Exception e) {
+                ue4.g(e, true);
+                c("AUTH_UNAVAILABLE");
             }
         }
     }
 
-    @Override
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(pf6.M0(2131742753, null));
+    public final void b() {
+        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
+        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
+            this.h = new CancellationSignal();
+            this.i = new AlertDialog.Builder(this.e).setTitle(of6.M0(2131742528, null)).setMessage(of6.M0(2131742547, null)).setNegativeButton(of6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
+                public final h75 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(DialogInterface dialogInterface, int i) {
+                    byte b = r2;
+                    h75 h75Var = this.b;
+                    switch (b) {
+                        case 0:
+                            h75Var.c("AUTH_CANCELED");
+                            return;
+                        default:
+                            h75Var.a();
+                            return;
+                    }
+                }
+            }).setPositiveButton(of6.M0(2131742509, null), new DialogInterface.OnClickListener(this) {
+                public final h75 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void onClick(DialogInterface dialogInterface, int i) {
+                    byte b = r2;
+                    h75 h75Var = this.b;
+                    switch (b) {
+                        case 0:
+                            h75Var.c("AUTH_CANCELED");
+                            return;
+                        default:
+                            h75Var.a();
+                            return;
+                    }
+                }
+            }).setOnCancelListener(new at0(this, (byte) 10)).show();
+            fingerprintManager.authenticate(null, this.h, 0, new g75(this), new Handler(Looper.getMainLooper()));
+            return;
         }
+        a();
     }
 
-    @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(charSequence);
+    public final void c(String str) {
+        CountDownLatch countDownLatch = this.a;
+        if (countDownLatch.getCount() == 0) {
+            return;
         }
+        this.c = str;
+        countDownLatch.countDown();
     }
 
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        i75 i75Var = this.a;
-        if (!i75Var.f) {
-            i75Var.c(null);
+    public final void d() {
+        this.h = new CancellationSignal();
+        new BiometricPrompt.Builder(this.e).setTitle(of6.M0(2131742528, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new f75(this));
+    }
+
+    public final void e() {
+        try {
+            CancellationSignal cancellationSignal = this.h;
+            if (cancellationSignal != null) {
+                cancellationSignal.cancel();
+            }
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
+        try {
+            AlertDialog alertDialog = this.i;
+            if (alertDialog != null) {
+                alertDialog.dismiss();
+            }
+        } catch (Exception e2) {
+            ue4.g(e2, true);
+        }
+        this.i = null;
+    }
+
+    public final boolean f() {
+        if (!this.b && this.a.getCount() != 0) {
+            return true;
+        }
+        return false;
     }
 }

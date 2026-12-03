@@ -1,20 +1,34 @@
 package defpackage;
-public final class ahf {
-    public final jof a;
-    public final ygf b;
-    public final egf c;
-    public final gmf d;
-    public final umf e;
-    public final rmf f;
-    public final b4e g;
+public final class ahf extends cqf {
+    private static final ahf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public ahf(zf4 zf4Var) {
-        this.a = (jof) zf4Var.a;
-        this.b = (ygf) zf4Var.b;
-        this.c = (egf) zf4Var.c;
-        this.d = (gmf) zf4Var.d;
-        this.e = (umf) zf4Var.e;
-        this.f = (rmf) zf4Var.f;
-        this.g = (b4e) zf4Var.h;
+    static {
+        ?? cqfVar = new cqf();
+        zzb = cqfVar;
+        cqf.e(ahf.class, cqfVar);
+    }
+
+    @Override
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new bqf(zzb);
+                }
+                return new cqf();
+            }
+            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", qdf.r, "zzf", khe.h});
+        }
+        return (byte) 1;
     }
 }

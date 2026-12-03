@@ -1,127 +1,50 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class ldc implements TextWatcher {
-    public final byte a;
-    public final pdc b;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class ldc extends d6 {
+    public final odc a;
 
-    public ldc(pdc pdcVar, byte b) {
-        this.a = b;
-        this.b = pdcVar;
+    public ldc(odc odcVar) {
+        this.a = odcVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        l79 l79Var;
-        byte b = this.a;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                if (!pdcVar.N) {
-                    byte b2 = pdcVar.P;
-                    if (b2 == 0) {
-                        l79 animatedDrawable = pdcVar.a.getAnimatedDrawable();
-                        if (pdcVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = pdcVar.n.getTransformationMethod();
-                            l79[] l79VarArr = pdcVar.g0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != l79VarArr[3] && animatedDrawable != (l79Var = l79VarArr[5])) {
-                                    pdcVar.a.setAnimation(l79Var);
-                                    pdcVar.g0[5].O(false, 0.0f);
-                                    pdcVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != l79VarArr[3]) {
-                                l79 l79Var2 = l79VarArr[2];
-                                if (animatedDrawable != l79Var2) {
-                                    pdcVar.a.setAnimation(l79Var2);
-                                    pdcVar.g0[2].K(49);
-                                    pdcVar.g0[2].O(false, 0.0f);
-                                    pdcVar.a.d();
-                                    return;
-                                } else if (l79Var2.b0 < 49) {
-                                    l79Var2.K(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != pdcVar.g0[3] || pdcVar.n.getTransformationMethod() != null) {
-                            l79[] l79VarArr2 = pdcVar.g0;
-                            if (animatedDrawable != l79VarArr2[5]) {
-                                l79VarArr2[2].K(-1);
-                                l79 l79Var3 = pdcVar.g0[2];
-                                if (animatedDrawable != l79Var3) {
-                                    pdcVar.a.setAnimation(l79Var3);
-                                    pdcVar.g0[2].I(49, false, false);
-                                }
-                                pdcVar.a.d();
-                                return;
-                            }
-                        }
-                        pdcVar.a.setAnimation(pdcVar.g0[4]);
-                        pdcVar.g0[4].O(false, 0.0f);
-                        pdcVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            pdcVar.g0[6].K((int) ((Math.min(1.0f, pdcVar.n.getLayout().getLineWidth(0) / pdcVar.n.getWidth()) * 142.0f) + 18.0f));
-                            pdcVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            ve4.g(e, true);
-                            return;
-                        }
-                    } else if (b2 == 8 && editable.length() > 0) {
-                        pdcVar.M0(true);
-                        return;
-                    } else {
-                        return;
-                    }
+    public final void b(int i) {
+        String M0;
+        qo5 qo5Var;
+        odc odcVar = this.a;
+        if (i == -1) {
+            if (odcVar.H >= 0) {
+                qo5Var = ((e) odcVar).parentLayout;
+                if (qo5Var.getFragmentStack().size() == 1) {
+                    odcVar.N0();
+                    return;
                 }
-                return;
-            default:
-                if (pdcVar.G) {
-                    if (pdcVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        ol.U3(pdcVar.F, true, 0.1f, true, true);
-                        return;
-                    } else if (pdcVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        ol.U3(pdcVar.F, false, 0.1f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+            }
+            odcVar.finishFragment();
+        } else if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(odcVar.getParentActivity());
+            TL_account.Password password = odcVar.V;
+            if (password != null && password.has_password) {
+                M0 = of6.M0(2131752559, null);
+            } else {
+                M0 = of6.M0(2131752551, null);
+            }
+            String M02 = of6.M0(2131752558, null);
+            String M03 = of6.M0(2131754946, null);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.U = M0;
+            pdVar.S = M02;
+            alertDialog$Builder.j(M03, new dzb(this, (byte) 3));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+            odcVar.showDialog(pdVar);
+            TextView textView = (TextView) pdVar.c(-1);
+            if (textView != null) {
+                uub.X(textView, wtb.q7, null);
+            }
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

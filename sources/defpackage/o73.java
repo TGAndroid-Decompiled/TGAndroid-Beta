@@ -13,7 +13,7 @@ public final class o73 extends Binder implements IInterface {
     public final byte a = 1;
     public final Object b;
 
-    public o73(raf rafVar) {
+    public o73(qaf qafVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -87,20 +87,20 @@ public final class o73 extends Binder implements IInterface {
                         if (i != 4) {
                             return false;
                         }
-                        fgf fgfVar = (fgf) zrd.a(parcel, fgf.CREATOR);
+                        egf egfVar = (egf) yrd.a(parcel, egf.CREATOR);
                         return true;
                     }
-                    Status status = (Status) zrd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) zrd.a(parcel, ParcelFileDescriptor.CREATOR);
+                    Status status = (Status) yrd.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) yrd.a(parcel, ParcelFileDescriptor.CREATOR);
                     return true;
                 }
-                ((qkf) this.b).a((Status) zrd.a(parcel, Status.CREATOR));
+                ((pkf) this.b).a((Status) yrd.a(parcel, Status.CREATOR));
                 return true;
         }
     }
 
-    public o73(qkf qkfVar) {
+    public o73(pkf pkfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = qkfVar;
+        this.b = pkfVar;
     }
 }

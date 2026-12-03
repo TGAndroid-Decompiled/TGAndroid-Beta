@@ -1,22 +1,22 @@
 package defpackage;
 public final class eh0 implements dh0 {
-    public final oqa a;
+    public final nqa a;
 
-    public eh0(oqa oqaVar) {
-        this.a = oqaVar;
+    public eh0(nqa nqaVar) {
+        this.a = nqaVar;
     }
 
     @Override
     public final void a(ru2 ru2Var) {
         boolean c = ru2Var.c();
-        oqa oqaVar = this.a;
+        nqa nqaVar = this.a;
         if (c) {
-            oqaVar.j(null, oqaVar.E);
+            nqaVar.j(null, nqaVar.E);
             return;
         }
-        v59 v59Var = oqaVar.u;
-        if (v59Var != null) {
-            ((v35) v59Var.b).onConnectionFailed(ru2Var);
+        u59 u59Var = nqaVar.u;
+        if (u59Var != null) {
+            ((u35) u59Var.b).onConnectionFailed(ru2Var);
         }
     }
 }

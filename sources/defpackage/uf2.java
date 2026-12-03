@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class uf2 extends nwb {
+public final class uf2 extends mwb {
     public final byte m2;
 
     public uf2(Object obj, Bitmap bitmap, boolean z, byte b) {

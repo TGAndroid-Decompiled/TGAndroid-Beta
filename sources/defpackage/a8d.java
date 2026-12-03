@@ -1,16 +1,12 @@
 package defpackage;
 
-import android.text.TextPaint;
-import java.util.ArrayList;
-public final class a8d {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+import android.view.View;
+public interface a8d {
+    void Q();
 
-    public a8d(ArrayList arrayList) {
-        this.a = arrayList;
-    }
+    View S();
 
-    public static defpackage.a8d a(java.lang.String r38, defpackage.ezb r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a8d.a(java.lang.String, ezb, float):a8d");
-    }
+    void p(d9d d9dVar);
+
+    void w();
 }

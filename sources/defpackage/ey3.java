@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class ey3 extends x86 {
+public final class ey3 extends w86 {
     public final byte q;
     public final Object r;
 
@@ -27,7 +27,7 @@ public final class ey3 extends x86 {
             default:
                 return;
             case 4:
-                ((y6a) obj).y1 = true;
+                ((x6a) obj).y1 = true;
                 return;
         }
     }
@@ -47,13 +47,13 @@ public final class ey3 extends x86 {
                 ((s24) obj).Q.g0 = false;
                 return;
             case 3:
-                ((m5a) obj).R.y1 = false;
+                ((l5a) obj).R.y1 = false;
                 return;
             case 4:
-                ((y6a) obj).y1 = false;
+                ((x6a) obj).y1 = false;
                 return;
             default:
-                ((m5a) obj).R.y1 = false;
+                ((l5a) obj).R.y1 = false;
                 return;
         }
     }

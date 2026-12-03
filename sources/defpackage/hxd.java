@@ -1,144 +1,250 @@
 package defpackage;
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import com.android.billingclient.api.ProxyBillingActivityV2;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.IOException;
-import java.util.ArrayDeque;
-public final class hxd implements r9, cf9, tje, igd {
-    public Object a;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.Set;
+public final class hxd extends evd {
+    public static final hxd y;
+    public final transient gtd x;
 
-    public hxd(Object obj) {
-        this.a = obj;
+    static {
+        mrd mrdVar = gtd.n;
+        y = new hxd(xwd.w, lwd.b);
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        int size = arrayDeque.size();
-        long c = c();
-        throw new IOException("data item not completed, stackSize: " + size + " scope: " + c);
+    public hxd(gtd gtdVar, Comparator comparator) {
+        super(comparator);
+        this.x = gtdVar;
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        aye ayeVar = new aye((TaskCompletionSource) obj2, (byte) 0);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        int i = isd.a;
-        obtain.writeStrongBinder(ayeVar);
-        obtain.writeInt(1);
-        ((n74) this.a).writeToParcel(obtain, 0);
-        ((y9e) ((ibf) obj).k()).a(obtain, 2);
+    public final gtd A() {
+        return this.x;
     }
 
-    public final void b(long j) {
-        long c = c();
-        if (c != j) {
-            if (c != -1) {
-                if (c == -2) {
-                    c = -2;
-                } else {
-                    return;
+    public final int F(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        if (binarySearch >= 0) {
+            if (z) {
+                return binarySearch + 1;
+            }
+            return binarySearch;
+        }
+        return ~binarySearch;
+    }
+
+    public final int G(Object obj, boolean z) {
+        obj.getClass();
+        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
+        if (binarySearch >= 0) {
+            if (z) {
+                return binarySearch;
+            }
+            return binarySearch + 1;
+        }
+        return ~binarySearch;
+    }
+
+    public final hxd H(int i, int i2) {
+        gtd gtdVar = this.x;
+        if (i == 0) {
+            if (i2 != gtdVar.size()) {
+                i = 0;
+            } else {
+                return this;
+            }
+        }
+        Comparator comparator = this.s;
+        if (i < i2) {
+            return new hxd(gtdVar.subList(i, i2), comparator);
+        }
+        return evd.E(comparator);
+    }
+
+    @Override
+    public final Object ceiling(Object obj) {
+        int G = G(obj, true);
+        gtd gtdVar = this.x;
+        if (G == gtdVar.size()) {
+            return null;
+        }
+        return gtdVar.get(G);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            try {
+                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
+                    return true;
+                }
+            } catch (ClassCastException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (collection instanceof kwd) {
+            collection = ((kwd) collection).zza();
+        }
+        Comparator comparator = this.s;
+        if (tcf.a(comparator, collection) && collection.size() > 1) {
+            mrd listIterator = this.x.listIterator(0);
+            Iterator it = collection.iterator();
+            if (listIterator.hasNext()) {
+                Object next = it.next();
+                Object next2 = listIterator.next();
+                while (true) {
+                    try {
+                        int compare = comparator.compare(next2, next);
+                        if (compare < 0) {
+                            if (!listIterator.hasNext()) {
+                                break;
+                            }
+                            next2 = listIterator.next();
+                        } else if (compare != 0) {
+                            break;
+                        } else if (!it.hasNext()) {
+                            return true;
+                        } else {
+                            next = it.next();
+                        }
+                    } catch (ClassCastException | NullPointerException unused) {
+                    }
                 }
             }
-            StringBuilder o = op8.o(j, "expected non-string scope or scope ", " but found ");
-            o.append(c);
-            throw new IOException(o.toString());
+            return false;
         }
-    }
-
-    public final long c() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
-            return 0L;
-        }
-        return ((Long) arrayDeque.peek()).longValue();
-    }
-
-    public final void d(int i, Object obj, bsf bsfVar) {
-        ppf ppfVar = (ppf) this.a;
-        ppfVar.i(i, 3);
-        bsfVar.g((rof) obj, ppfVar.a);
-        ppfVar.i(i, 4);
-    }
-
-    public final void e(int i, Object obj, jme jmeVar) {
-        l7e l7eVar = (l7e) this.a;
-        l7eVar.m(i, 3);
-        jmeVar.f((b3e) obj, l7eVar.a);
-        l7eVar.m(i, 4);
-    }
-
-    public final void f(int i, Object obj, bsf bsfVar) {
-        rof rofVar = (rof) obj;
-        ppf ppfVar = (ppf) this.a;
-        ppfVar.j((i << 3) | 2);
-        ppfVar.j(rofVar.a(bsfVar));
-        bsfVar.g(rofVar, ppfVar.a);
+        return super.containsAll(collection);
     }
 
     @Override
-    public final void g(Bitmap bitmap) {
-        ((srf) this.a).e(3, bitmap);
+    public final Iterator descendingIterator() {
+        return this.x.y().listIterator(0);
     }
 
     @Override
-    public final void h(Object obj) {
-        Bundle extras;
-        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.a;
-        q9 q9Var = (q9) obj;
-        Intent intent = q9Var.b;
-        int i = hsd.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.O;
-        if (resultReceiver != null) {
-            if (intent == null) {
-                extras = null;
-            } else {
-                extras = intent.getExtras();
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Set) {
+                Set set = (Set) obj;
+                gtd gtdVar = this.x;
+                if (gtdVar.size() == set.size()) {
+                    if (!isEmpty()) {
+                        Comparator comparator = this.s;
+                        if (tcf.a(comparator, set)) {
+                            Iterator it = set.iterator();
+                            try {
+                                mrd listIterator = gtdVar.listIterator(0);
+                                while (listIterator.hasNext()) {
+                                    Object next = listIterator.next();
+                                    Object next2 = it.next();
+                                    if (next2 != null) {
+                                        if (comparator.compare(next, next2) != 0) {
+                                        }
+                                    }
+                                }
+                                return true;
+                            } catch (ClassCastException | NoSuchElementException unused) {
+                            }
+                        } else {
+                            return containsAll(set);
+                        }
+                    } else {
+                        return true;
+                    }
+                }
             }
-            resultReceiver.send(i, extras);
+            return false;
         }
-        int i2 = q9Var.a;
-        if (i2 != -1 || i != 0) {
-            hsd.h("ProxyBillingActivityV2", "External offer dialog finished with resultCode: " + i2 + " and billing's responseCode: " + i);
-        }
-        proxyBillingActivityV2.finish();
-    }
-
-    public final void i(int i, Object obj, jme jmeVar) {
-        b3e b3eVar = (b3e) obj;
-        l7e l7eVar = (l7e) this.a;
-        l7eVar.o((i << 3) | 2);
-        l7eVar.o(b3eVar.b(jmeVar));
-        jmeVar.f(b3eVar, l7eVar.a);
+        return true;
     }
 
     @Override
-    public final dme zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            tje tjeVar = ((tje[]) this.a)[i];
-            if (tjeVar.zzc(cls)) {
-                return tjeVar.zzb(cls);
-            }
+    public final Object first() {
+        if (!isEmpty()) {
+            return this.x.get(0);
         }
-        rkc.e("No factory is available for message type: ".concat(cls.getName()));
+        u95.m();
         return null;
     }
 
     @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (((tje[]) this.a)[i].zzc(cls)) {
-                return true;
-            }
+    public final Object floor(Object obj) {
+        int F = F(obj, true) - 1;
+        if (F == -1) {
+            return null;
         }
-        return false;
+        return this.x.get(F);
+    }
+
+    @Override
+    public final Object higher(Object obj) {
+        int G = G(obj, false);
+        gtd gtdVar = this.x;
+        if (G == gtdVar.size()) {
+            return null;
+        }
+        return gtdVar.get(G);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.x.listIterator(0);
+    }
+
+    @Override
+    public final Object last() {
+        if (!isEmpty()) {
+            gtd gtdVar = this.x;
+            return gtdVar.get(gtdVar.size() - 1);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final Object lower(Object obj) {
+        int F = F(obj, false) - 1;
+        if (F == -1) {
+            return null;
+        }
+        return this.x.get(F);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.x.p(objArr);
+    }
+
+    @Override
+    public final int q() {
+        return this.x.q();
+    }
+
+    @Override
+    public final int s() {
+        return this.x.s();
+    }
+
+    @Override
+    public final int size() {
+        return this.x.size();
+    }
+
+    @Override
+    public final ufc u() {
+        return this.x.listIterator(0);
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.x.v();
     }
 }

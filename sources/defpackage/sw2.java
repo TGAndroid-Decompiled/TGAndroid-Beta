@@ -23,7 +23,7 @@ public final class sw2 implements Runnable {
 
     @Override
     public final void run() {
-        q55 q55Var;
+        p55 p55Var;
         String p;
         byte b = this.a;
         boolean z = this.b;
@@ -34,7 +34,7 @@ public final class sw2 implements Runnable {
                 ix2 ix2Var = (ix2) obj2;
                 HashMap hashMap = (HashMap) obj;
                 if (d21.a) {
-                    ve4.b("sync contacts by alert");
+                    ue4.b("sync contacts by alert");
                 }
                 ix2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
                 return;
@@ -47,8 +47,8 @@ public final class sw2 implements Runnable {
                     boolean z3 = this.d;
                     if (z || z2 || z3) {
                         rl3Var.B0 = true;
-                        if (z && ot7.z0(activity)) {
-                            i2f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new a82(new ty1(rl3Var, activity, (byte) 13), (byte) 3));
+                        if (z && nt7.z0(activity)) {
+                            h2f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new a82(new ty1(rl3Var, activity, (byte) 13), (byte) 3));
                             return;
                         } else if (z2 && rl3Var.W1 && rl3Var.getUserConfig().V && activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
                             pd pdVar = qj.v(activity, new oi3(rl3Var, (byte) 0)).a;
@@ -57,7 +57,7 @@ public final class sw2 implements Runnable {
                             return;
                         } else if (z3 && activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
                             if (activity instanceof rh0) {
-                                pd x = ((rh0) activity).x(2131624121, pf6.M0(2131747013, null));
+                                pd x = ((rh0) activity).x(2131624121, of6.M0(2131747013, null));
                                 rl3Var.V1 = x;
                                 rl3Var.showDialog(x);
                                 return;
@@ -73,37 +73,37 @@ public final class sw2 implements Runnable {
                 return;
             default:
                 c cVar = (c) obj2;
-                jic jicVar = (jic) obj;
+                iic iicVar = (iic) obj;
                 c.S("getSecretPhrase: ready!");
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
                 if (cVar.c.f(tL_walletState.public_key)) {
                     c.S("getSecretPhrase: device has secured phrase, requesting");
-                    d75 d75Var = cVar.c;
+                    c75 c75Var = cVar.c;
                     byte[] bArr = tL_walletState.public_key;
-                    o62 o62Var = new o62(cVar, jicVar, z, (byte) 2);
+                    o62 o62Var = new o62(cVar, iicVar, z, (byte) 2);
                     if (bArr == null) {
                         p = "";
                     } else {
-                        d75Var.getClass();
-                        p = d75.p(bArr);
+                        c75Var.getClass();
+                        p = c75.p(bArr);
                     }
-                    d75.i.execute(new hg2(d75Var, d75Var.l(), p, true, (qic) o62Var));
+                    c75.i.execute(new hg2(c75Var, c75Var.l(), p, true, (pic) o62Var));
                     return;
                 } else if (!tL_walletState.backup_enabled) {
                     c.m("getSecretPhrase: no server backup!");
-                    jicVar.a(null, "NO_LOCAL_BACKUP");
+                    iicVar.a(null, "NO_LOCAL_BACKUP");
                     return;
                 } else {
                     c.S("getSecretPhrase: exportSecretPhrase through password request");
                     int i = cVar.a;
                     sb sbVar = new sb((byte) 5);
-                    np0 np0Var = new np0(cVar, jicVar, (byte) 2);
+                    np0 np0Var = new np0(cVar, iicVar, (byte) 2);
                     if (!z) {
-                        q55Var = null;
+                        p55Var = null;
                     } else {
-                        q55Var = new q55(cVar, jicVar);
+                        p55Var = new p55(cVar, iicVar);
                     }
-                    i68.a(i, sbVar, null, null, null, np0Var, this.c, this.d, new f54((vl4) null, q55Var));
+                    h68.a(i, sbVar, null, null, null, np0Var, this.c, this.d, new f54((ul4) null, p55Var));
                     return;
                 }
         }

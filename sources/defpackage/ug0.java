@@ -24,18 +24,18 @@ public class ug0 {
             byte[] bArr = rg0Var.g;
             if (charValue < bArr.length && bArr[charValue] != -1) {
                 z = false;
-                w2f.h(z, "Padding character %s was already in alphabet", ch);
+                v2f.h(z, "Padding character %s was already in alphabet", ch);
                 this.b = ch;
             }
         }
         z = true;
-        w2f.h(z, "Padding character %s was already in alphabet", ch);
+        v2f.h(z, "Padding character %s was already in alphabet", ch);
         this.b = ch;
     }
 
     public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
         boolean z;
-        w2f.n(i, i + i2, bArr.length);
+        v2f.n(i, i + i2, bArr.length);
         rg0 rg0Var = this.a;
         int i3 = rg0Var.f;
         int i4 = rg0Var.d;
@@ -45,7 +45,7 @@ public class ug0 {
         } else {
             z = false;
         }
-        w2f.f(z);
+        v2f.f(z);
         long j = 0;
         for (int i6 = 0; i6 < i2; i6++) {
             j = (j | (bArr[i + i6] & 255)) << 8;
@@ -66,7 +66,7 @@ public class ug0 {
 
     public void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        w2f.n(0, i, bArr.length);
+        v2f.n(0, i, bArr.length);
         while (i2 < i) {
             rg0 rg0Var = this.a;
             a(i2, Math.min(rg0Var.f, i - i2), sb, bArr);

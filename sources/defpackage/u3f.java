@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class u3f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+public final class u3f implements wv7 {
+    public static final u3f a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

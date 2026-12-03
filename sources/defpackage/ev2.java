@@ -39,7 +39,7 @@ public final class ev2 implements Runnable {
                 return;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) serializable;
-                qic qicVar = (qic) obj;
+                pic picVar = (pic) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -61,7 +61,7 @@ public final class ev2 implements Runnable {
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                ol.d3(new d78(qicVar, createBitmap, (byte) 25));
+                ol.d3(new c78(picVar, createBitmap, (byte) 25));
                 return;
         }
     }

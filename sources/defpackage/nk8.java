@@ -1,20 +1,13 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public final class nk8 extends xz6 {
+public final class nk8 {
     public final MediaRouter.RouteInfo a;
+    public final String b;
+    public az6 c;
 
-    public nk8(MediaRouter.RouteInfo routeInfo) {
+    public nk8(MediaRouter.RouteInfo routeInfo, String str) {
         this.a = routeInfo;
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+        this.b = str;
     }
 }

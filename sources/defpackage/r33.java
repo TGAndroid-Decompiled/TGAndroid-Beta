@@ -12,7 +12,7 @@ public final class r33 extends a33 {
             } catch (Exception unused) {
             }
         }
-        of6.i("registrationResponseJson must not be empty, and must be a valid JSON");
+        nf6.i("registrationResponseJson must not be empty, and must be a valid JSON");
         throw null;
     }
 }

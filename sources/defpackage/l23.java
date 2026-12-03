@@ -11,29 +11,29 @@ public final class l23 implements Runnable {
     public final ky0 G;
     public final boolean[] a;
     public final int[] b;
-    public final et6 c;
+    public final dt6 c;
     public final String[] d;
     public final a61 e;
     public final bw3 f;
     public final TreeSet h;
     public final dx2 n;
-    public final grb r;
-    public final stb s;
+    public final frb r;
+    public final rtb s;
     public final int[] w;
     public final Runnable[] x;
     public final int[] y;
 
-    public l23(boolean[] zArr, int[] iArr, et6 et6Var, String[] strArr, a61 a61Var, bw3 bw3Var, TreeSet treeSet, dx2 dx2Var, grb grbVar, stb stbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, ge geVar, ky0 ky0Var) {
+    public l23(boolean[] zArr, int[] iArr, dt6 dt6Var, String[] strArr, a61 a61Var, bw3 bw3Var, TreeSet treeSet, dx2 dx2Var, frb frbVar, rtb rtbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, ge geVar, ky0 ky0Var) {
         this.a = zArr;
         this.b = iArr;
-        this.c = et6Var;
+        this.c = dt6Var;
         this.d = strArr;
         this.e = a61Var;
         this.f = bw3Var;
         this.h = treeSet;
         this.n = dx2Var;
-        this.r = grbVar;
-        this.s = stbVar;
+        this.r = frbVar;
+        this.s = rtbVar;
         this.w = iArr2;
         this.x = runnableArr;
         this.y = iArr3;
@@ -54,7 +54,7 @@ public final class l23 implements Runnable {
             a61Var.setLoading(false);
             a61Var.setEnabled(false);
             String charSequence = this.f.getText().toString();
-            StringBuilder r = jg4.r(charSequence);
+            StringBuilder r = ig4.r(charSequence);
             String str = "bot";
             boolean a = p23.a(charSequence, "bot");
             final TreeSet treeSet = this.h;
@@ -67,11 +67,11 @@ public final class l23 implements Runnable {
                 return;
             }
             int length = sb.length();
-            final grb grbVar = this.r;
-            final stb stbVar = this.s;
+            final frb frbVar = this.r;
+            final rtb rtbVar = this.s;
             if (length >= 4 && sb.length() <= 32) {
-                grbVar.setText(pf6.M0(2131743307, null));
-                vub.X(grbVar.getTextView(), xtb.B6, stbVar);
+                frbVar.setText(of6.M0(2131743307, null));
+                uub.X(frbVar.getTextView(), wtb.B6, rtbVar);
                 final int[] iArr = this.w;
                 final int i2 = iArr[0];
                 final Runnable[] runnableArr = this.x;
@@ -101,10 +101,10 @@ public final class l23 implements Runnable {
                                 final dx2 dx2Var2 = dx2Var;
                                 final TreeSet treeSet2 = treeSet;
                                 final ge geVar2 = geVar;
-                                final stb stbVar2 = stbVar;
-                                final grb grbVar2 = grbVar;
+                                final rtb rtbVar2 = rtbVar;
+                                final frb frbVar2 = frbVar;
                                 final ky0 ky0Var2 = ky0Var;
-                                iArr4[0] = connectionsManager.sendRequestTyped(checkusername, pcVar, new jic() {
+                                iArr4[0] = connectionsManager.sendRequestTyped(checkusername, pcVar, new iic() {
                                     @Override
                                     public final void a(Object obj, Object obj2) {
                                         String str3;
@@ -132,19 +132,19 @@ public final class l23 implements Runnable {
                                                 int i7 = i6;
                                                 TreeSet treeSet3 = treeSet2;
                                                 ge geVar3 = geVar2;
-                                                stb stbVar3 = stbVar2;
-                                                CharSequence d = p23.d(i7, str4, treeSet3, str5, geVar3, stbVar3);
+                                                rtb rtbVar3 = rtbVar2;
+                                                CharSequence d = p23.d(i7, str4, treeSet3, str5, geVar3, rtbVar3);
                                                 if (d != null) {
                                                     M0 = d;
                                                 } else {
-                                                    M0 = pf6.M0(2131751684, null);
+                                                    M0 = of6.M0(2131751684, null);
                                                 }
-                                                grb grbVar3 = grbVar2;
-                                                grbVar3.setText(M0);
-                                                vub.X(grbVar3.getTextView(), xtb.q7, stbVar3);
+                                                frb frbVar3 = frbVar2;
+                                                frbVar3.setText(M0);
+                                                uub.X(frbVar3.getTextView(), wtb.q7, rtbVar3);
                                                 if (d == null && tL_error != null) {
                                                     a61Var3.setEnabled(true);
-                                                    op8.u(ky0Var2.E, stbVar3, tL_error, false);
+                                                    np8.u(ky0Var2.E, rtbVar3, tL_error, false);
                                                 }
                                             }
                                         }
@@ -163,8 +163,8 @@ public final class l23 implements Runnable {
             } else {
                 i = 2131743296;
             }
-            grbVar.setText(pf6.M0(i, null));
-            vub.X(grbVar.getTextView(), xtb.q7, stbVar);
+            frbVar.setText(of6.M0(i, null));
+            uub.X(frbVar.getTextView(), wtb.q7, rtbVar);
         }
     }
 }

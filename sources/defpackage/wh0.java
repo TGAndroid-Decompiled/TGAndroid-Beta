@@ -11,7 +11,7 @@ public abstract class wh0 implements nx2, Iterator, Closeable {
     public ArrayList b;
 
     static {
-        ii6.a(wh0.class);
+        hi6.a(wh0.class);
     }
 
     public final void a(oz0 oz0Var) {
@@ -78,7 +78,7 @@ public abstract class wh0 implements nx2, Iterator, Closeable {
             return oz0Var;
         }
         this.a = vh0Var;
-        v95.m();
+        u95.m();
         return null;
     }
 

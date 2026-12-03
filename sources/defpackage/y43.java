@@ -2,12 +2,12 @@ package defpackage;
 public final class y43 implements Runnable {
     public final byte a;
     public final e43 b;
-    public final hy4 c;
+    public final gy4 c;
 
-    public y43(e43 e43Var, hy4 hy4Var, byte b) {
+    public y43(e43 e43Var, gy4 gy4Var, byte b) {
         this.a = b;
         this.b = e43Var;
-        this.c = hy4Var;
+        this.c = gy4Var;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class y43 implements Runnable {
                 return;
             case 1:
                 if (obj == null) {
-                    obj = new gy4("No provider data returned", (byte) 2);
+                    obj = new fy4("No provider data returned", (byte) 2);
                 }
                 e43Var.a(obj);
                 return;

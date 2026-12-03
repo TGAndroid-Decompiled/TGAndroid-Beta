@@ -10,7 +10,7 @@ public final class oz3 extends Editable.Factory {
     public final Editable newEditable(CharSequence charSequence) {
         Class cls = c;
         if (cls != null) {
-            return new cua(cls, charSequence);
+            return new bua(cls, charSequence);
         }
         return super.newEditable(charSequence);
     }

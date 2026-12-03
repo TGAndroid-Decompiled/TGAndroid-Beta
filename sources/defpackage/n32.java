@@ -11,7 +11,7 @@ public final class n32 implements ru3 {
     }
 
     @Override
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    public final void a(mva mvaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -27,24 +27,24 @@ public final class n32 implements ru3 {
                 q32Var.h = f3;
                 return;
             case 1:
-                nw9 nw9Var = (nw9) obj;
-                ow9 ow9Var = nw9Var.P;
-                if (ow9Var.l0 == nvaVar) {
-                    ow9Var.l0 = null;
+                mw9 mw9Var = (mw9) obj;
+                nw9 nw9Var = mw9Var.P;
+                if (nw9Var.l0 == mvaVar) {
+                    nw9Var.l0 = null;
                     if (!z) {
-                        nw9Var.k(f3);
+                        mw9Var.k(f3);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                ohb ohbVar = (ohb) obj;
+                nhb nhbVar = (nhb) obj;
                 if (!z) {
-                    ohbVar.N0.setTranslationY(f3);
-                    ohbVar.N0.L = false;
-                    ohbVar.p2 = null;
-                    ohbVar.q2 = null;
+                    nhbVar.N0.setTranslationY(f3);
+                    nhbVar.N0.L = false;
+                    nhbVar.p2 = null;
+                    nhbVar.q2 = null;
                     return;
                 }
                 return;

@@ -1,20 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class bna extends jw1 {
-    public final uoa f;
-
-    public bna(uoa uoaVar, Context context, ro5 ro5Var, Bundle bundle) {
-        super(context, ro5Var, bundle);
-        this.f = uoaVar;
-    }
-
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class bna extends ViewOutlineProvider {
     @Override
-    public final void b(boolean z) {
-        r7 r7Var = this.f.q0;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), ol.M(24.0f) + view.getHeight(), ol.M(24.0f));
     }
 }

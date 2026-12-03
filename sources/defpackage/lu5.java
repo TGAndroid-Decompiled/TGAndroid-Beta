@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.os.SystemClock;
 import org.telegram.ui.Components.r;
-public final class lu5 implements ValueAnimator.AnimatorUpdateListener {
+public final class lu5 implements Runnable {
     public final byte a;
     public final r b;
 
@@ -12,22 +12,40 @@ public final class lu5 implements ValueAnimator.AnimatorUpdateListener {
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        ru9 ru9Var;
         byte b = this.a;
         r rVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
+                ru9 ru9Var2 = rVar.S;
+                if (ru9Var2 != null && ru9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                int i = r.N0;
+                rVar.k();
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                tu9 tu9Var = rVar.Q;
-                if (tu9Var != null) {
-                    tu9Var.y(floatValue2);
-                    return;
+                int i2 = r.N0;
+                su9 su9Var = rVar.Q;
+                if (su9Var != null && (ru9Var = rVar.S) != null) {
+                    if (ru9Var.a == 3) {
+                        rVar.r();
+                        return;
+                    } else if (ru9Var.e) {
+                        su9Var.p();
+                        return;
+                    } else {
+                        return;
+                    }
                 }
                 return;
         }

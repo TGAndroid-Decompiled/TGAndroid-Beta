@@ -37,18 +37,18 @@ public final class hm implements ValueAnimator.AnimatorUpdateListener {
             case 1:
                 vl1 vl1Var = (vl1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vl1Var.k = jg4.A(f3, f4, floatValue2, f4);
-                vl1Var.l = jg4.A(f, f2, floatValue2, f2);
+                vl1Var.k = ig4.A(f3, f4, floatValue2, f4);
+                vl1Var.l = ig4.A(f, f2, floatValue2, f2);
                 vl1Var.a.a(f3, f, false);
                 return;
             case 2:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 int i = ChatActivityEnterView.Y7;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float A = jg4.A(f3, f4, floatValue3, f4);
-                pda pdaVar = chatActivityEnterView.q0;
-                if (pdaVar != null) {
-                    pdaVar.setAlpha(((f - f2) * floatValue3) + f2);
+                float A = ig4.A(f3, f4, floatValue3, f4);
+                oda odaVar = chatActivityEnterView.q0;
+                if (odaVar != null) {
+                    odaVar.setAlpha(((f - f2) * floatValue3) + f2);
                     chatActivityEnterView.q0.setTranslationX(A);
                 }
                 chatActivityEnterView.R0.setTranslationX(A);
@@ -57,20 +57,20 @@ public final class hm implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 3:
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qv4 qv4Var = ((wn3) ((vn3) obj).b).a;
-                qv4Var.d = jg4.A(f3, f4, floatValue4, f4);
-                qv4Var.i = jg4.A(f, f2, floatValue4, f2);
+                pv4 pv4Var = ((wn3) ((vn3) obj).b).a;
+                pv4Var.d = ig4.A(f3, f4, floatValue4, f4);
+                pv4Var.i = ig4.A(f, f2, floatValue4, f2);
                 return;
             default:
                 wc1 wc1Var = (wc1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zt9 zt9Var = wc1Var.a;
-                zt9Var.setScaleX(ol.S1(f4, f3, floatValue5));
-                zt9Var.setScaleY(ol.S1(f4, f3, floatValue5));
-                zt9Var.setTranslationX(f2 * floatValue5);
-                zt9Var.setTranslationY(f * floatValue5);
+                yt9 yt9Var = wc1Var.a;
+                yt9Var.setScaleX(ol.S1(f4, f3, floatValue5));
+                yt9Var.setScaleY(ol.S1(f4, f3, floatValue5));
+                yt9Var.setTranslationX(f2 * floatValue5);
+                yt9Var.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                zt9Var.setAlpha(f5);
+                yt9Var.setAlpha(f5);
                 wc1Var.s = f5;
                 wc1Var.invalidate();
                 return;

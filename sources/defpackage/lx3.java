@@ -37,13 +37,13 @@ public final class lx3 extends ky0 {
     public int F1;
     public final int G1;
     public final gx3 H1;
-    public sj8 I1;
+    public rj8 I1;
     public View J1;
     public int K1;
     public int L1;
-    public final if9 M1;
+    public final hf9 M1;
     public final hx3 h1;
-    public final z4d i1;
+    public final y4d i1;
     public View j1;
     public final FrameLayout k1;
     public WebChromeClient.CustomViewCallback l1;
@@ -69,12 +69,12 @@ public final class lx3 extends ky0 {
         this.u1 = new int[2];
         this.B1 = -2;
         this.H1 = new gx3(this);
-        this.M1 = new if9(this, (byte) 28);
+        this.M1 = new hf9(this, (byte) 28);
         this.U = true;
         this.t0 = false;
         this.u0 = false;
         this.G1 = i3;
-        if (op8.A(activity)) {
+        if (np8.A(activity)) {
             this.o1 = activity;
         }
         this.A1 = str4;
@@ -94,7 +94,7 @@ public final class lx3 extends ky0 {
         frameLayout.setBackgroundColor(-16777216);
         frameLayout.setFitsSystemWindows(true);
         frameLayout.setOnTouchListener(new d12((byte) 7));
-        this.c.addView(frameLayout, tye.c(-1.0f, -1));
+        this.c.addView(frameLayout, sye.c(-1.0f, -1));
         frameLayout.setVisibility(4);
         gd gdVar = new gd((byte) 17, activity, this);
         this.r1 = gdVar;
@@ -109,70 +109,70 @@ public final class lx3 extends ky0 {
         CookieManager.getInstance().setAcceptThirdPartyCookies(hx3Var, true);
         hx3Var.setWebChromeClient(new dv(this, (byte) 1));
         hx3Var.setWebViewClient(new ev(this, (byte) 1));
-        gdVar.addView(hx3Var, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
-        z4d z4dVar = new z4d(activity, true, new ix3(this));
-        this.i1 = z4dVar;
-        z4dVar.setVisibility(4);
-        gdVar.addView(z4dVar, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 74));
+        gdVar.addView(hx3Var, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        y4d y4dVar = new y4d(activity, true, new ix3(this));
+        this.i1 = y4dVar;
+        y4dVar.setVisibility(4);
+        gdVar.addView(y4dVar, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 74));
         View view = new View(activity);
         this.m1 = view;
         view.setBackgroundColor(-16777216);
         view.setVisibility(4);
-        gdVar.addView(view, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        gdVar.addView(view, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
         RadialProgressView radialProgressView = new RadialProgressView(activity, null);
         this.n1 = radialProgressView;
         radialProgressView.setVisibility(4);
-        gdVar.addView(radialProgressView, tye.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, ((z ? 22 : 0) + 84) / 2));
+        gdVar.addView(radialProgressView, sye.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, ((z ? 22 : 0) + 84) / 2));
         if (z) {
             TextView textView = new TextView(activity);
             f = 18.0f;
             textView.setTextSize(1, 16.0f);
-            vub.X(textView, xtb.j5, null);
+            uub.X(textView, wtb.j5, null);
             textView.setText(str2);
             textView.setSingleLine(true);
             textView.setTypeface(ol.o());
             textView.setEllipsize(TextUtils.TruncateAt.END);
             textView.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-            gdVar.addView(textView, tye.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+            gdVar.addView(textView, sye.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
         } else {
             f = 18.0f;
         }
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
-        vub.X(textView2, xtb.p5, null);
+        uub.X(textView2, wtb.p5, null);
         textView2.setText(str);
         textView2.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView2.setEllipsize(truncateAt);
         textView2.setPadding(ol.M(f), 0, ol.M(f), 0);
-        gdVar.addView(textView2, tye.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
+        gdVar.addView(textView2, sye.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
         View view2 = new View(activity);
-        vub.h(xtb.K5, null, view2);
+        uub.h(wtb.K5, null, view2);
         gdVar.addView(view2, new FrameLayout.LayoutParams(-1, 1, 83));
         ((FrameLayout.LayoutParams) view2.getLayoutParams()).bottomMargin = ol.M(48.0f);
         FrameLayout frameLayout2 = new FrameLayout(activity);
-        vub.h(xtb.h5, null, frameLayout2);
-        gdVar.addView(frameLayout2, tye.e(-1, 48, 83));
+        uub.h(wtb.h5, null, frameLayout2);
+        gdVar.addView(frameLayout2, sye.e(-1, 48, 83));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(1.0f);
-        frameLayout2.addView(linearLayout, tye.e(-2, -1, 53));
+        frameLayout2.addView(linearLayout, sye.e(-2, -1, 53));
         TextView textView3 = new TextView(activity);
         textView3.setTextSize(1, 14.0f);
-        int i4 = xtb.o5;
-        vub.X(textView3, i4, null);
+        int i4 = wtb.o5;
+        uub.X(textView3, i4, null);
         textView3.setGravity(17);
         textView3.setSingleLine(true);
         textView3.setEllipsize(truncateAt);
-        int i5 = xtb.I5;
-        eg0 f0 = xtb.f0(xtb.w0(null, i5, false), 0, -1);
-        rub M = vub.M(i5);
+        int i5 = wtb.I5;
+        eg0 f0 = wtb.f0(wtb.w0(null, i5, false), 0, -1);
+        qub M = uub.M(i5);
         textView3.setBackground(f0);
-        vub.j(textView3, f0, null, M, null);
+        uub.j(textView3, f0, null, M, null);
         textView3.setPadding(ol.M(f), 0, ol.M(f), 0);
-        textView3.setText(pf6.M0(2131751998, null).toUpperCase());
+        textView3.setText(of6.M0(2131751998, null).toUpperCase());
         textView3.setTypeface(ol.o());
-        frameLayout2.addView(textView3, tye.r(-2, -1, 51));
+        frameLayout2.addView(textView3, sye.r(-2, -1, 51));
         textView3.setOnClickListener(new View.OnClickListener(this) {
             public final lx3 b;
 
@@ -190,7 +190,7 @@ public final class lx3 extends ky0 {
                         return;
                     case 1:
                         hx3 hx3Var2 = lx3Var.h1;
-                        sj8 a = ee3.b().a();
+                        rj8 a = ee3.b().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -211,7 +211,7 @@ public final class lx3 extends ky0 {
                         try {
                             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", lx3Var.y1));
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                         Activity activity2 = lx3Var.o1;
                         if (activity2 instanceof LaunchActivity) {
@@ -229,22 +229,22 @@ public final class lx3 extends ky0 {
         LinearLayout linearLayout2 = new LinearLayout(activity);
         this.p1 = linearLayout2;
         linearLayout2.setVisibility(4);
-        frameLayout2.addView(linearLayout2, tye.e(-2, -1, 17));
+        frameLayout2.addView(linearLayout2, sye.e(-2, -1, 17));
         ImageView imageView = new ImageView(activity);
         this.s1 = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(2131231280);
-        imageView.setContentDescription(pf6.M0(2131754803, null));
+        imageView.setContentDescription(of6.M0(2131754803, null));
         imageView.setEnabled(false);
         imageView.setAlpha(0.5f);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        vub.s(imageView, i4, null, mode);
-        eg0 f02 = xtb.f0(xtb.w0(null, i5, false), 0, -1);
-        rub M2 = vub.M(i5);
+        uub.s(imageView, i4, null, mode);
+        eg0 f02 = wtb.f0(wtb.w0(null, i5, false), 0, -1);
+        qub M2 = uub.M(i5);
         imageView.setBackground(f02);
-        vub.j(imageView, f02, null, M2, null);
-        linearLayout2.addView(imageView, tye.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
+        uub.j(imageView, f02, null, M2, null);
+        linearLayout2.addView(imageView, sye.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final lx3 b;
 
@@ -262,7 +262,7 @@ public final class lx3 extends ky0 {
                         return;
                     case 1:
                         hx3 hx3Var2 = lx3Var.h1;
-                        sj8 a = ee3.b().a();
+                        rj8 a = ee3.b().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -283,7 +283,7 @@ public final class lx3 extends ky0 {
                         try {
                             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", lx3Var.y1));
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                         Activity activity2 = lx3Var.o1;
                         if (activity2 instanceof LaunchActivity) {
@@ -315,7 +315,7 @@ public final class lx3 extends ky0 {
                         return;
                     case 1:
                         hx3 hx3Var2 = lx3Var.h1;
-                        sj8 a = ee3.b().a();
+                        rj8 a = ee3.b().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -336,7 +336,7 @@ public final class lx3 extends ky0 {
                         try {
                             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", lx3Var.y1));
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                         Activity activity2 = lx3Var.o1;
                         if (activity2 instanceof LaunchActivity) {
@@ -354,44 +354,44 @@ public final class lx3 extends ky0 {
         ImageView imageView2 = new ImageView(activity);
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(2131232111);
-        imageView2.setContentDescription(pf6.M0(2131751719, null));
-        vub.s(imageView2, i4, null, mode);
-        eg0 f03 = xtb.f0(xtb.w0(null, i5, false), 0, -1);
-        rub M3 = vub.M(i5);
+        imageView2.setContentDescription(of6.M0(2131751719, null));
+        uub.s(imageView2, i4, null, mode);
+        eg0 f03 = wtb.f0(wtb.w0(null, i5, false), 0, -1);
+        qub M3 = uub.M(i5);
         imageView2.setBackground(f03);
-        vub.j(imageView2, f03, null, M3, null);
-        linearLayout2.addView(imageView2, tye.e(48, 48, 51));
+        uub.j(imageView2, f03, null, M3, null);
+        linearLayout2.addView(imageView2, sye.e(48, 48, 51));
         imageView2.setOnClickListener(onClickListener);
         TextView textView4 = new TextView(activity);
         this.q1 = textView4;
         textView4.setTextSize(1, 14.0f);
-        vub.X(textView4, i4, null);
+        uub.X(textView4, i4, null);
         textView4.setGravity(17);
         textView4.setSingleLine(true);
         textView4.setEllipsize(truncateAt);
-        eg0 f04 = xtb.f0(xtb.w0(null, i5, false), 0, -1);
-        rub M4 = vub.M(i5);
+        eg0 f04 = wtb.f0(wtb.w0(null, i5, false), 0, -1);
+        qub M4 = uub.M(i5);
         textView4.setBackground(f04);
-        vub.j(textView4, f04, null, M4, null);
+        uub.j(textView4, f04, null, M4, null);
         textView4.setPadding(ol.M(f), 0, ol.M(f), 0);
-        textView4.setText(pf6.M0(2131751724, null).toUpperCase());
+        textView4.setText(of6.M0(2131751724, null).toUpperCase());
         textView4.setTypeface(ol.o());
-        linearLayout.addView(textView4, tye.e(-2, -1, 51));
+        linearLayout.addView(textView4, sye.e(-2, -1, 51));
         textView4.setOnClickListener(onClickListener);
         TextView textView5 = new TextView(activity);
         textView5.setTextSize(1, 14.0f);
-        vub.X(textView5, i4, null);
+        uub.X(textView5, i4, null);
         textView5.setGravity(17);
         textView5.setSingleLine(true);
         textView5.setEllipsize(truncateAt);
-        eg0 f05 = xtb.f0(xtb.w0(null, i5, false), 0, -1);
-        rub M5 = vub.M(i5);
+        eg0 f05 = wtb.f0(wtb.w0(null, i5, false), 0, -1);
+        qub M5 = uub.M(i5);
         textView5.setBackground(f05);
-        vub.j(textView5, f05, null, M5, null);
+        uub.j(textView5, f05, null, M5, null);
         textView5.setPadding(ol.M(f), 0, ol.M(f), 0);
-        textView5.setText(pf6.M0(2131747512, null).toUpperCase());
+        textView5.setText(of6.M0(2131747512, null).toUpperCase());
         textView5.setTypeface(ol.o());
-        linearLayout.addView(textView5, tye.e(-2, -1, 51));
+        linearLayout.addView(textView5, sye.e(-2, -1, 51));
         textView5.setOnClickListener(new View.OnClickListener(this) {
             public final lx3 b;
 
@@ -409,7 +409,7 @@ public final class lx3 extends ky0 {
                         return;
                     case 1:
                         hx3 hx3Var2 = lx3Var.h1;
-                        sj8 a = ee3.b().a();
+                        rj8 a = ee3.b().a();
                         if (a != null) {
                             a.b();
                             Objects.requireNonNull(view3);
@@ -430,7 +430,7 @@ public final class lx3 extends ky0 {
                         try {
                             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", lx3Var.y1));
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                         Activity activity2 = lx3Var.o1;
                         if (activity2 instanceof LaunchActivity) {
@@ -445,20 +445,20 @@ public final class lx3 extends ky0 {
                 }
             }
         });
-        boolean z2 = z4d.a(str4) || z4d.a(str3);
-        z4dVar.setVisibility(z2 ? 0 : 4);
+        boolean z2 = y4d.a(str4) || y4d.a(str3);
+        y4dVar.setVisibility(z2 ? 0 : 4);
         if (z2) {
-            v4d v4dVar = z4dVar.g0;
-            v4dVar.setVisibility(4);
+            u4d u4dVar = y4dVar.g0;
+            u4dVar.setVisibility(4);
             b = 0;
-            v4dVar.d(false, false);
-            z4dVar.j(true, false);
+            u4dVar.d(false, false);
+            y4dVar.j(true, false);
         } else {
             b = 0;
         }
         this.x0 = new jx3(this, z2);
         this.v1 = new fx3(b, a.b, this);
-        String e = z4d.e(str4);
+        String e = y4d.e(str4);
         if (e != null || !z2) {
             radialProgressView.setVisibility(b);
             hx3Var.setVisibility(b);
@@ -468,13 +468,13 @@ public final class lx3 extends ky0 {
             }
             textView4.setVisibility(4);
             hx3Var.setKeepScreenOn(true);
-            z4dVar.setVisibility(4);
-            z4dVar.getControlsView().setVisibility(4);
-            z4dVar.getTextureView().setVisibility(4);
-            if (z4dVar.getTextureImageView() != null) {
-                z4dVar.getTextureImageView().setVisibility(4);
+            y4dVar.setVisibility(4);
+            y4dVar.getControlsView().setVisibility(4);
+            y4dVar.getTextureView().setVisibility(4);
+            if (y4dVar.getTextureImageView() != null) {
+                y4dVar.getTextureImageView().setVisibility(4);
             }
-            if (e != null && "disabled".equals(zg7.s1(this.a).l4.R0.f)) {
+            if (e != null && "disabled".equals(yg7.s1(this.a).l4.S0.f)) {
                 imageView.setVisibility(8);
             }
         }
@@ -489,21 +489,21 @@ public final class lx3 extends ky0 {
         N1 = this;
     }
 
-    public static void D0(e eVar, t87 t87Var, bi8 bi8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
+    public static void D0(e eVar, s87 s87Var, ai8 ai8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
         String str5;
         TLRPC.MessageMedia messageMedia;
         lx3 lx3Var = N1;
         if (lx3Var != null) {
             lx3Var.z0();
         }
-        if (t87Var != null && (messageMedia = t87Var.k.media) != null && messageMedia.webpage != null) {
-            str5 = z4d.e(str4);
+        if (s87Var != null && (messageMedia = s87Var.k.media) != null && messageMedia.webpage != null) {
+            str5 = y4d.e(str4);
         } else {
             str5 = null;
         }
         if (str5 != null) {
             PhotoViewer.r0().T1(null, eVar, null);
-            PhotoViewer.r0().m1(t87Var, null, null, null, null, null, null, 0, bi8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
+            PhotoViewer.r0().m1(s87Var, null, null, null, null, null, null, 0, ai8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
             return;
         }
         lx3 lx3Var2 = new lx3(eVar.getParentActivity(), str, str2, str3, str4, i, i2, i3);
@@ -525,8 +525,8 @@ public final class lx3 extends ky0 {
         ImageView imageView;
         if (this.h1 != null && C0()) {
             if (this.J1 != this.h1) {
-                z4d z4dVar = this.i1;
-                if (z4dVar.V && (imageView = z4dVar.e0) != null) {
+                y4d y4dVar = this.i1;
+                if (y4dVar.V && (imageView = y4dVar.e0) != null) {
                     imageView.callOnClick();
                     return;
                 }
@@ -536,7 +536,7 @@ public final class lx3 extends ky0 {
                 try {
                     this.o1.startService(new Intent(a.b, BringAppForegroundService.class));
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
             }
             if (this.t1) {
@@ -553,21 +553,21 @@ public final class lx3 extends ky0 {
             } else {
                 i = 0;
             }
-            gdVar.addView(hx3Var, 0, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
+            gdVar.addView(hx3Var, 0, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, i + 84));
             this.d0 = true;
             show();
             y0();
         }
     }
 
-    public final jb9 B0(boolean z, float f) {
-        sj8 sj8Var;
-        qo4 qo4Var;
+    public final ib9 B0(boolean z, float f) {
+        rj8 rj8Var;
+        po4 po4Var;
         RectF rectF = new RectF();
-        if (!z && (sj8Var = this.I1) != null && (qo4Var = sj8Var.e) != null) {
-            qo4Var.g(rectF);
+        if (!z && (rj8Var = this.I1) != null && (po4Var = rj8Var.e) != null) {
+            po4Var.g(rectF);
         } else {
-            qo4.k(rectF, 1000, Math.round(1000.0f / f));
+            po4.k(rectF, 1000, Math.round(1000.0f / f));
         }
         ?? obj = new Object();
         obj.a = rectF.left;
@@ -578,8 +578,8 @@ public final class lx3 extends ky0 {
     }
 
     public final boolean C0() {
-        sj8 sj8Var = this.I1;
-        if (sj8Var != null && sj8Var.g()) {
+        rj8 rj8Var = this.I1;
+        if (rj8Var != null && rj8Var.g()) {
             return true;
         }
         return false;
@@ -596,35 +596,35 @@ public final class lx3 extends ky0 {
     }
 
     public final void E0(View view, int i, int i2) {
-        sj8 a = ee3.b().a();
+        rj8 a = ee3.b().a();
         if (a != null) {
             a.b();
         }
         this.J1 = view;
         this.K1 = i;
         this.L1 = i2;
-        sj8 h = ee3.b().h(this.M1);
+        rj8 h = ee3.b().h(this.M1);
         this.I1 = h;
         h.i(this.o1, null, true);
     }
 
     public final void F0() {
-        z4d z4dVar = this.i1;
-        View aspectRatioView = z4dVar.getAspectRatioView();
+        y4d y4dVar = this.i1;
+        View aspectRatioView = y4dVar.getAspectRatioView();
         int[] iArr = this.u1;
         aspectRatioView.getLocationInWindow(iArr);
         iArr[0] = iArr[0] - M();
-        if (!z4dVar.f() && !this.E1) {
-            TextureView textureView = z4dVar.getTextureView();
+        if (!y4dVar.f() && !this.E1) {
+            TextureView textureView = y4dVar.getTextureView();
             textureView.setTranslationX(iArr[0]);
             textureView.setTranslationY(iArr[1]);
-            ImageView textureImageView = z4dVar.getTextureImageView();
+            ImageView textureImageView = y4dVar.getTextureImageView();
             if (textureImageView != null) {
                 textureImageView.setTranslationX(iArr[0]);
                 textureImageView.setTranslationY(iArr[1]);
             }
         }
-        View controlsView = z4dVar.getControlsView();
+        View controlsView = y4dVar.getControlsView();
         if (controlsView.getParent() == this.c) {
             controlsView.setTranslationY(iArr[1]);
         } else {
@@ -634,20 +634,20 @@ public final class lx3 extends ky0 {
 
     @Override
     public final void W(Configuration configuration) {
-        z4d z4dVar = this.i1;
-        if (z4dVar.getVisibility() == 0 && z4dVar.x && !z4dVar.f()) {
+        y4d y4dVar = this.i1;
+        if (y4dVar.getVisibility() == 0 && y4dVar.x && !y4dVar.f()) {
             int i = configuration.orientation;
-            boolean z = z4dVar.U;
+            boolean z = y4dVar.U;
             if (i == 2) {
                 if (!z && !z) {
-                    z4dVar.U = true;
-                    z4dVar.m();
-                    z4dVar.l(false);
+                    y4dVar.U = true;
+                    y4dVar.m();
+                    y4dVar.l(false);
                 }
             } else if (z && z) {
-                z4dVar.U = false;
-                z4dVar.m();
-                z4dVar.l(false);
+                y4dVar.U = false;
+                y4dVar.m();
+                y4dVar.l(false);
             }
         }
     }
@@ -659,28 +659,28 @@ public final class lx3 extends ky0 {
             int i2 = i - 1;
             this.F1 = i2;
             if (i2 == 0) {
-                z4d z4dVar = this.i1;
-                TextureView textureView = z4dVar.d;
-                ImageView imageView = z4dVar.e;
+                y4d y4dVar = this.i1;
+                TextureView textureView = y4dVar.d;
+                ImageView imageView = y4dVar.e;
                 if (imageView != null) {
                     try {
                         int width = textureView.getWidth();
                         int height = textureView.getHeight();
                         Bitmap.Config config = Bitmap.Config.ARGB_8888;
                         Bitmap a = ld1.a(width, height);
-                        z4dVar.h = a;
-                        z4dVar.n.getBitmap(a);
+                        y4dVar.h = a;
+                        y4dVar.n.getBitmap(a);
                     } catch (Throwable th) {
-                        Bitmap bitmap = z4dVar.h;
+                        Bitmap bitmap = y4dVar.h;
                         if (bitmap != null) {
                             bitmap.recycle();
-                            z4dVar.h = null;
+                            y4dVar.h = null;
                         }
-                        ve4.g(th, true);
+                        ue4.g(th, true);
                     }
-                    if (z4dVar.h != null) {
+                    if (y4dVar.h != null) {
                         imageView.setVisibility(0);
-                        imageView.setImageBitmap(z4dVar.h);
+                        imageView.setImageBitmap(y4dVar.h);
                     } else {
                         imageView.setImageDrawable(null);
                     }
@@ -709,12 +709,12 @@ public final class lx3 extends ky0 {
     @Override
     public final boolean e0(View view) {
         int M;
-        z4d z4dVar = this.i1;
-        if (view == z4dVar.getControlsView()) {
+        y4d y4dVar = this.i1;
+        if (view == y4dVar.getControlsView()) {
             ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            layoutParams.width = z4dVar.getMeasuredWidth();
-            int measuredHeight = z4dVar.getAspectRatioView().getMeasuredHeight();
-            if (z4dVar.U) {
+            layoutParams.width = y4dVar.getMeasuredWidth();
+            int measuredHeight = y4dVar.getAspectRatioView().getMeasuredHeight();
+            if (y4dVar.U) {
                 M = 0;
             } else {
                 M = ol.M(10.0f);
@@ -725,18 +725,18 @@ public final class lx3 extends ky0 {
     }
 
     public final void y0() {
-        sj8 sj8Var = this.I1;
-        if (sj8Var != null) {
+        rj8 rj8Var = this.I1;
+        if (rj8Var != null) {
             this.I1 = null;
-            sj8Var.a(new ym0((byte) 10));
-            sj8Var.h();
+            rj8Var.a(new ym0((byte) 10));
+            rj8Var.h();
         }
     }
 
     @Override
     public final boolean z() {
-        z4d z4dVar = this.i1;
-        if (z4dVar.getVisibility() == 0 && z4dVar.U) {
+        y4d y4dVar = this.i1;
+        if (y4dVar.getVisibility() == 0 && y4dVar.U) {
             return false;
         }
         return true;
@@ -750,14 +750,14 @@ public final class lx3 extends ky0 {
             hx3Var.loadUrl("about:blank");
             hx3Var.destroy();
         }
-        sj8 sj8Var = this.I1;
-        if (sj8Var != null) {
+        rj8 rj8Var = this.I1;
+        if (rj8Var != null) {
             this.I1 = null;
-            sj8Var.b();
+            rj8Var.b();
         }
-        z4d z4dVar = this.i1;
-        if (z4dVar != null) {
-            z4dVar.b();
+        y4d y4dVar = this.i1;
+        if (y4dVar != null) {
+            y4dVar.b();
         }
         N1 = null;
         E();

@@ -12,7 +12,7 @@ public abstract class h81 extends g81 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
         return !(this instanceof p81);
     }
 

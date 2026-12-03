@@ -1,12 +1,24 @@
 package defpackage;
-public final class d47 {
-    public final ph0 a;
-    public final y37 b;
-    public final c47 c;
 
-    public d47(ph0 ph0Var, y37 y37Var, c47 c47Var) {
-        this.a = ph0Var;
-        this.b = y37Var;
-        this.c = c47Var;
+import java.util.ArrayList;
+public final class d47 implements w37 {
+    public final kp6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public d47(ph0 ph0Var, boolean z) {
+        this.a = new kp6(ph0Var, z);
+    }
+
+    @Override
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override
+    public final wxb b() {
+        return this.a.o;
     }
 }

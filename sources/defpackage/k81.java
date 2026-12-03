@@ -16,7 +16,7 @@ public final class k81 extends g81 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
         return true;
     }
 
@@ -39,13 +39,13 @@ public final class k81 extends g81 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         boolean z;
         String G;
         float f;
         boolean z2;
-        if (pd9Var.f == 1) {
-            w71 w71Var = (w71) pd9Var.a;
+        if (od9Var.f == 1) {
+            w71 w71Var = (w71) od9Var.a;
             ArrayList arrayList = this.e;
             r71 r71Var = ((n81) arrayList.get(i)).c;
             u81 u81Var = this.h;
@@ -57,7 +57,7 @@ public final class k81 extends g81 {
                 z = false;
             }
             if (r71Var.a == Long.MAX_VALUE) {
-                G = pf6.M0(2131752620, null);
+                G = of6.M0(2131752620, null);
                 w71Var.getImageView().getAvatarDrawable().f(14);
                 w71Var.getImageView().g(null, w71Var.getImageView().getAvatarDrawable());
             } else {
@@ -97,26 +97,26 @@ public final class k81 extends g81 {
                 }
                 di2 di2Var = new di2(21, w71Var.b, w71Var.getContext());
                 w71Var.n = di2Var;
-                di2Var.b(-1, xtb.d6, xtb.k7);
+                di2Var.b(-1, wtb.d6, wtb.k7);
                 w71Var.n.setDrawUnchecked(false);
                 int i2 = 3;
                 w71Var.n.setDrawBackgroundAsArc(3);
                 di2 di2Var2 = w71Var.n;
-                if (pf6.a0) {
+                if (of6.a0) {
                     i2 = 5;
                 }
-                w71Var.addView(di2Var2, tye.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                w71Var.addView(di2Var2, sye.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             w71Var.n.a(contains, z);
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         w71 w71Var = null;
         if (i == 1) {
             w71Var = new w71(this.h.getContext(), null);
         }
-        return new pd9(w71Var);
+        return new od9(w71Var);
     }
 }

@@ -1,86 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
-public final class bx4 extends ky0 {
-    public final ax4 h1;
-    public ValueAnimator i1;
-    public nva j1;
-    public Boolean k1;
-    public qic l1;
+import java.util.Arrays;
+public final class bx4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final dw4 d;
+    public dw4[] e;
+    public int f;
+    public int g = -1;
 
-    public bx4(Context context, stb stbVar, String str, float f) {
-        super(1, stbVar, context, false);
-        H(-14737633);
-        ax4 ax4Var = new ax4(ygc.t0, context, new w73(), f, str);
-        this.h1 = ax4Var;
-        ax4Var.H.setVisibility(8);
-        ax4Var.setMultipleOnClick(false);
-        ax4Var.setOnBackClickListener(new yw4(this, (byte) 0));
-        ax4Var.setOnSelectListener(new zw4(this, (byte) 0));
-        psa psaVar = new psa(context, null);
-        this.b = psaVar;
-        int i = this.s0;
-        psaVar.setPadding(i, 0, i, 0);
-        this.b.addView(ax4Var);
+    public bx4(int i, int i2, String str, dw4 dw4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = dw4Var;
+        this.e = new dw4[Math.max(1, i3)];
     }
 
-    @Override
-    public final void dismiss() {
-        y0(false, new yw4(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h1.h()) {
-            dismiss();
-            return true;
+    public final void a(dw4 dw4Var) {
+        if (dw4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        int i = this.f;
+        dw4[] dw4VarArr = this.e;
+        if (i == dw4VarArr.length) {
+            dw4VarArr = (dw4[]) Arrays.copyOf(dw4VarArr, i << 1);
+            this.e = dw4VarArr;
+        }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        dw4VarArr[i2] = dw4Var;
     }
 
-    @Override
-    public final void show() {
-        super.show();
-        y0(true, null);
-    }
-
-    public final void y0(boolean z, yw4 yw4Var) {
-        float height;
-        ax4 ax4Var = this.h1;
-        float translationY = ax4Var.getTranslationY();
-        if (z) {
-            height = 0.0f;
+    public final aw4 b(boolean z) {
+        dw4[] dw4VarArr;
+        int i;
+        int i2;
+        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
+            dw4[] dw4VarArr2 = this.e;
+            dw4VarArr = dx4.e(dw4VarArr2, i, dw4VarArr2, i, i2);
         } else {
-            height = (this.b.getHeight() - ax4Var.h()) + (ol.n * 2.5f);
+            int i3 = this.f;
+            dw4[] dw4VarArr3 = this.e;
+            if (i3 == dw4VarArr3.length) {
+                dw4VarArr = dw4VarArr3;
+            } else {
+                dw4VarArr = (dw4[]) Arrays.copyOf(dw4VarArr3, i3);
+            }
         }
-        this.k1 = Boolean.valueOf(z);
-        if (z) {
-            nva nvaVar = new nva(ax4Var, nva.p, height);
-            this.j1 = nvaVar;
-            nvaVar.m.a(0.75f);
-            this.j1.m.b(350.0f);
-            this.j1.a(new rk(this, height, yw4Var));
-            this.j1.h();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.i1 = ofFloat;
-        ofFloat.addUpdateListener(new yh4(this, (byte) 7));
-        this.i1.addListener(new v5(this, yw4Var, (byte) 25));
-        this.i1.setDuration(450L);
-        this.i1.setInterpolator(j63.h);
-        this.i1.start();
-    }
-
-    @Override
-    public final boolean z() {
-        return !this.h1.x;
-    }
-
-    public final void z0() {
-        super.dismiss();
+        return new aw4(this.a, this.b, this.c, this.d, dw4VarArr);
     }
 }

@@ -49,7 +49,7 @@ public final class s30 implements Runnable {
                     file = (File) ((r30) aj2Var3.c).d.remove(Long.valueOf(j3));
                 }
                 if (file != null) {
-                    ((r30) aj2Var3.c).a.post(new q30(aj2Var3, j3, (rr6) aj2Var3.b, file, (byte) 0));
+                    ((r30) aj2Var3.c).a.post(new q30(aj2Var3, j3, (qr6) aj2Var3.b, file, (byte) 0));
                     return;
                 }
                 return;

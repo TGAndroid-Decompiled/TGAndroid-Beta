@@ -29,13 +29,13 @@ public final class iq0 {
         this.n = jq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = zg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
+        TLRPC.User X1 = yg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(mhc.r(X1));
+        request.setTitle(lhc.r(X1));
         if (TextUtils.isEmpty(str2)) {
             y = "Downloading file...";
         } else {
-            y = jg4.y("Downloading ", str2, "...");
+            y = ig4.y("Downloading ", str2, "...");
         }
         request.setDescription(y);
         request.setNotificationVisibility(0);

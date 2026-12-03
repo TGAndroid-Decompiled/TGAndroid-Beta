@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.ComponentName;
 public final class vi2 implements Comparable {
-    public final xpa a;
+    public final wpa a;
     public final ComponentName b;
 
-    public vi2(xpa xpaVar, ComponentName componentName) {
-        this.a = xpaVar;
+    public vi2(wpa wpaVar, ComponentName componentName) {
+        this.a = wpaVar;
         this.b = componentName;
     }
 

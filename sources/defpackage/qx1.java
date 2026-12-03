@@ -81,9 +81,9 @@ public final class qx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                f1b f1bVar = chatActivityEnterView.L5;
-                if (f1bVar != null) {
-                    f1bVar.a();
+                e1b e1bVar = chatActivityEnterView.L5;
+                if (e1bVar != null) {
+                    e1bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

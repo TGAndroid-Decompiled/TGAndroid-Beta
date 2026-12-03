@@ -1,40 +1,29 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 public final class nrc implements Runnable {
     public final byte a;
     public final VoIPService b;
-    public final int c;
+    public final TLRPC.GroupCallParticipant c;
 
-    public nrc(VoIPService voIPService, int i, byte b) {
+    public nrc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = i;
+        this.c = groupCallParticipant;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                return;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                return;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                return;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                return;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 return;
             default:
-                voIPService.lambda$updateConnectionState$78(i);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 return;
         }
     }

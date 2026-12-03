@@ -10,6 +10,6 @@ public final class wd0 extends xy2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return fzd.c(null, this);
+        return ezd.c(null, this);
     }
 }

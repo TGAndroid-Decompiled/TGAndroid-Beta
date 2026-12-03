@@ -1,16 +1,42 @@
 package defpackage;
-public interface u2b {
-    void a();
 
-    int b(int i);
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class u2b {
+    public final long a;
+    public final int b;
 
-    int c();
+    public u2b(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 
-    void d();
+    public static u2b a(int i, long j) {
+        return new u2b(j, i);
+    }
 
-    int e();
+    public static u2b b(s87 s87Var) {
+        if (s87Var == null) {
+            return null;
+        }
+        TLRPC.Message message = s87Var.k;
+        if (message != null && ((message.isThreadMessage || s87Var.k3()) && s87Var.k.fwd_from != null)) {
+            return new u2b(s87Var.Z0(), s87Var.k.fwd_from.saved_from_msg_id);
+        }
+        return new u2b(s87.B0(s87Var.k), s87Var.e1());
+    }
 
-    Object get(int i);
+    public final boolean equals(Object obj) {
+        if (obj instanceof u2b) {
+            u2b u2bVar = (u2b) obj;
+            if (u2bVar.a == this.a && u2bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    int indexOf(Object obj);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    }
 }

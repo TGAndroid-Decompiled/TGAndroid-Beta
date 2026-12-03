@@ -1,14 +1,4 @@
 package defpackage;
 public abstract class hqd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4[] c;
-
-    static {
-        bb4 bb4Var = new bb4("EXECUTE", 1L);
-        a = bb4Var;
-        bb4 bb4Var2 = new bb4("INIT", 1L);
-        b = bb4Var2;
-        c = new bb4[]{bb4Var, bb4Var2};
-    }
+    public static final ab4[] a = {new ab4("app_client", 4), new ab4("carrier_auth", 1), new ab4("wear3_oem_companion", 1), new ab4("wear_consent", 2), new ab4("wear_consent_recordoptin", 1), new ab4("wear_consent_supervised", 1), new ab4("wear_fast_pair_account_key_sync", 1), new ab4("wear_get_related_configs", 1), new ab4("wear_get_node_id", 1), new ab4("wear_retry_connection", 1), new ab4("wear_set_cloud_sync_setting_by_node", 1), new ab4("wear_update_config", 1), new ab4("wear_update_connection_retry_strategy", 1), new ab4("wearable_services", 1)};
 }

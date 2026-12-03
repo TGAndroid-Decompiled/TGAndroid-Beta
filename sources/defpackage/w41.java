@@ -46,10 +46,10 @@ public final class w41 {
         c(null);
     }
 
-    public final void c(qic qicVar) {
+    public final void c(pic picVar) {
         boolean z;
-        if (qicVar != null) {
-            this.d.add(qicVar);
+        if (picVar != null) {
+            this.d.add(picVar);
         }
         if (!this.e) {
             if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
@@ -70,12 +70,12 @@ public final class w41 {
             ArrayList arrayList = this.d;
             if (i < arrayList.size()) {
                 if (arrayList.get(i) != null) {
-                    ((qic) arrayList.get(i)).a(this.c);
+                    ((pic) arrayList.get(i)).a(this.c);
                 }
                 i++;
             } else {
                 arrayList.clear();
-                es7.f(this.a).k(es7.b4, new Object[0]);
+                ds7.f(this.a).k(ds7.b4, new Object[0]);
                 return;
             }
         }

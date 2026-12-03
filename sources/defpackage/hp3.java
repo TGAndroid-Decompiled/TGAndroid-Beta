@@ -29,7 +29,7 @@ public abstract class hp3 {
         if (f5 <= 0.0f) {
             return g(f2, f3, f4);
         }
-        return g(f2 - (0.04f * f5), utb.B(f5, 0.4f, 1.0f, f3), (f5 * 12.0f) + f4);
+        return g(f2 - (0.04f * f5), ttb.B(f5, 0.4f, 1.0f, f3), (f5 * 12.0f) + f4);
     }
 
     public static int b(double d2) {
@@ -75,7 +75,7 @@ public abstract class hp3 {
     public static void f() {
         if (!d) {
             d = true;
-            SharedPreferences e1 = zg7.e1();
+            SharedPreferences e1 = yg7.e1();
             e = e1.getInt("dict_glow_day2_preset", 0);
             e1.getBoolean("dict_glow_day2_contrast", true);
             c = e1.getInt("dict_glow_day2_rimMode", 1);

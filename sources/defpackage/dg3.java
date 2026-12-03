@@ -1,25 +1,25 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-public final class dg3 extends ora implements fkb {
+public final class dg3 extends nra implements ekb {
     public final String r;
-    public final okb s;
+    public final nkb s;
 
-    public dg3(String str, okb okbVar) {
-        super(new kkb[2], new lkb[2]);
+    public dg3(String str, nkb nkbVar) {
+        super(new jkb[2], new kkb[2]);
         this.r = str;
         q(1024);
-        this.s = okbVar;
+        this.s = nkbVar;
     }
 
     @Override
     public final rb3 f() {
-        return new kkb();
+        return new jkb();
     }
 
     @Override
     public final tb3 g() {
-        return new tra(this);
+        return new sra(this);
     }
 
     @Override
@@ -34,29 +34,29 @@ public final class dg3 extends ora implements fkb {
 
     @Override
     public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        kkb kkbVar = (kkb) rb3Var;
-        lkb lkbVar = (lkb) tb3Var;
+        jkb jkbVar = (jkb) rb3Var;
+        kkb kkbVar = (kkb) tb3Var;
         try {
-            ByteBuffer byteBuffer = kkbVar.c;
+            ByteBuffer byteBuffer = jkbVar.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();
             int limit = byteBuffer.limit();
-            okb okbVar = this.s;
+            nkb nkbVar = this.s;
             if (z) {
-                okbVar.reset();
+                nkbVar.reset();
             }
-            ekb s = okbVar.s(0, limit, array);
-            long j = kkbVar.e;
-            long j2 = kkbVar.r;
-            lkbVar.timeUs = j;
-            lkbVar.a = s;
+            dkb s = nkbVar.s(0, limit, array);
+            long j = jkbVar.e;
+            long j2 = jkbVar.r;
+            kkbVar.timeUs = j;
+            kkbVar.a = s;
             if (j2 != Long.MAX_VALUE) {
                 j = j2;
             }
-            lkbVar.b = j;
-            lkbVar.shouldBeSkipped = false;
+            kkbVar.b = j;
+            kkbVar.shouldBeSkipped = false;
             return null;
-        } catch (gkb e) {
+        } catch (fkb e) {
             return e;
         }
     }

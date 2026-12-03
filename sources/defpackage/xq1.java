@@ -4,8 +4,8 @@ import android.app.Activity;
 public final class xq1 extends em1 {
     public final bw1 z2;
 
-    public xq1(bw1 bw1Var, stb stbVar, Activity activity) {
-        super(stbVar, activity, false);
+    public xq1(bw1 bw1Var, rtb rtbVar, Activity activity) {
+        super(rtbVar, activity, false);
         this.z2 = bw1Var;
     }
 

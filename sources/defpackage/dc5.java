@@ -1,29 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class dc5 implements as7 {
-    public final long a;
-    public final LaunchActivity b;
-    public final k5 c;
+public final class dc5 extends yja {
+    public final dd5 Q2;
 
-    public dc5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public dc5(dd5 dd5Var, Context context, String str, String str2, String str3, String str4) {
+        super(context, null, str, str2, false, str3, str4, true);
+        this.Q2 = dd5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        le2 le2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            es7.e().n(this, es7.u2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && (le2Var = sharedInstance.groupCall) != null && (groupCall = le2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
-                ed5.N0(this.b, this.c, null, null, false, null);
-            }
+    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = zl6Var.m();
+        dd5 dd5Var = this.Q2;
+        if (m == 1) {
+            dd5Var.X0().m(((TLRPC.Dialog) zl6Var.n(0)).id, Integer.valueOf(i), 41);
+        } else {
+            dd5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(zl6Var.m()), null, null);
         }
     }
 }

@@ -3,14 +3,14 @@ package defpackage;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 public final class i61 implements Iterator {
-    public final byte a = 4;
+    public final byte a = 5;
     public int b = 0;
     public final int c;
     public final Object d;
 
-    public i61(pod podVar) {
-        this.d = podVar;
-        this.c = podVar.size();
+    public i61(ood oodVar) {
+        this.d = oodVar;
+        this.c = oodVar.size();
     }
 
     @Override
@@ -61,13 +61,13 @@ public final class i61 implements Iterator {
                     this.b = i2 + 1;
                     return Byte.valueOf(((l61) obj).m(i2));
                 }
-                v95.m();
+                u95.m();
                 return null;
             case 1:
                 try {
                     int i3 = this.b;
                     this.b = i3 + 1;
-                    return Byte.valueOf(((pod) obj).j(i3));
+                    return Byte.valueOf(((ood) obj).j(i3));
                 } catch (IndexOutOfBoundsException e) {
                     throw new NoSuchElementException(e.getMessage());
                 }
@@ -75,33 +75,33 @@ public final class i61 implements Iterator {
                 int i4 = this.b;
                 if (i4 < i) {
                     this.b = i4 + 1;
-                    return Byte.valueOf(((i6e) obj).i(i4));
+                    return Byte.valueOf(((h6e) obj).i(i4));
                 }
-                v95.m();
+                u95.m();
                 return null;
             case 3:
                 int i5 = this.b;
                 if (i5 < i) {
                     this.b = i5 + 1;
-                    return Byte.valueOf(((yle) obj).i(i5));
+                    return Byte.valueOf(((xle) obj).i(i5));
                 }
-                v95.m();
+                u95.m();
                 return null;
             case 4:
                 int i6 = this.b;
                 if (i6 < i) {
                     this.b = i6 + 1;
-                    return Byte.valueOf(((aue) obj).k(i6));
+                    return Byte.valueOf(((zte) obj).k(i6));
                 }
-                v95.m();
+                u95.m();
                 return null;
             default:
                 int i7 = this.b;
                 if (i7 < i) {
                     this.b = i7 + 1;
-                    return Byte.valueOf(((fpf) obj).i(i7));
+                    return Byte.valueOf(((epf) obj).i(i7));
                 }
-                v95.m();
+                u95.m();
                 return null;
         }
     }
@@ -124,24 +124,24 @@ public final class i61 implements Iterator {
         }
     }
 
-    public i61(i6e i6eVar) {
-        this.d = i6eVar;
-        this.c = i6eVar.j();
+    public i61(h6e h6eVar) {
+        this.d = h6eVar;
+        this.c = h6eVar.j();
     }
 
-    public i61(yle yleVar) {
-        this.d = yleVar;
-        this.c = yleVar.k();
+    public i61(xle xleVar) {
+        this.d = xleVar;
+        this.c = xleVar.k();
     }
 
-    public i61(fpf fpfVar) {
-        this.d = fpfVar;
-        this.c = fpfVar.j();
+    public i61(epf epfVar) {
+        this.d = epfVar;
+        this.c = epfVar.j();
     }
 
-    public i61(aue aueVar) {
-        this.d = aueVar;
-        this.c = aueVar.i();
+    public i61(zte zteVar) {
+        this.d = zteVar;
+        this.c = zteVar.i();
     }
 
     public i61(l61 l61Var) {

@@ -1,5 +1,5 @@
 package defpackage;
-public final class g22 implements osa {
+public final class g22 implements nsa {
     public final w22 a;
 
     public g22(w22 w22Var) {

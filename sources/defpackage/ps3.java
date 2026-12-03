@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class ps3 extends View implements as7, ptb {
+public final class ps3 extends View implements zr7, otb {
     public boolean E;
     public int F;
     public final Paint a;
@@ -23,8 +23,8 @@ public final class ps3 extends View implements as7, ptb {
     public float h;
     public final ImageReceiver n;
     public final ImageReceiver r;
-    public final l79 s;
-    public final l79 w;
+    public final k79 s;
+    public final k79 w;
     public boolean x;
     public int y;
 
@@ -40,15 +40,15 @@ public final class ps3 extends View implements as7, ptb {
         this.c = i;
         imageReceiver.y = true;
         imageReceiver2.y = true;
-        l79 l79Var = new l79(2131624005, ol.M(28.0f), ol.M(28.0f), true, null);
-        this.s = l79Var;
-        l79 l79Var2 = new l79(2131624004, ol.M(28.0f), ol.M(28.0f), true, null);
-        this.w = l79Var2;
-        imageReceiver.g0(l79Var);
-        imageReceiver2.g0(l79Var2);
+        k79 k79Var = new k79(2131624005, ol.M(28.0f), ol.M(28.0f), true, null);
+        this.s = k79Var;
+        k79 k79Var2 = new k79(2131624004, ol.M(28.0f), ol.M(28.0f), true, null);
+        this.w = k79Var2;
+        imageReceiver.g0(k79Var);
+        imageReceiver2.g0(k79Var2);
         imageReceiver.M(1);
-        l79Var.F(1);
-        l79Var.start();
+        k79Var.G(1);
+        k79Var.start();
     }
 
     public final void a() {
@@ -68,8 +68,8 @@ public final class ps3 extends View implements as7, ptb {
         }
         arrayList.clear();
         for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            String S0 = ((t87) arrayList2.get(i3)).S0();
-            if (qe4.H(i).U(S0)) {
+            String S0 = ((s87) arrayList2.get(i3)).S0();
+            if (pe4.H(i).U(S0)) {
                 os3 os3Var = (os3) hashMap.get(S0);
                 if (os3Var == null) {
                     os3Var = new os3(this, S0);
@@ -93,7 +93,7 @@ public final class ps3 extends View implements as7, ptb {
 
     public final void b() {
         float f;
-        pj7.a0(this.c);
+        oj7.a0(this.c);
         int i = 0;
         long j = 0;
         long j2 = 0;
@@ -130,7 +130,7 @@ public final class ps3 extends View implements as7, ptb {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.e5) {
+        if (i == ds7.e5) {
             a();
             b();
         }
@@ -140,7 +140,7 @@ public final class ps3 extends View implements as7, ptb {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         a();
-        es7.f(this.c).b(this, es7.e5);
+        ds7.f(this.c).b(this, ds7.e5);
         this.n.I();
         this.r.I();
     }
@@ -158,7 +158,7 @@ public final class ps3 extends View implements as7, ptb {
                 i++;
             } else {
                 arrayList.clear();
-                es7.f(i2).n(this, es7.e5);
+                ds7.f(i2).n(this, ds7.e5);
                 this.n.K();
                 this.r.K();
                 return;
@@ -171,20 +171,20 @@ public final class ps3 extends View implements as7, ptb {
         super.onDraw(canvas);
         if (getAlpha() != 0.0f) {
             int i = this.y;
-            int i2 = xtb.v8;
-            int w0 = xtb.w0(null, i2, false);
+            int i2 = wtb.v8;
+            int w0 = wtb.w0(null, i2, false);
             ImageReceiver imageReceiver = this.r;
             ImageReceiver imageReceiver2 = this.n;
             Paint paint = this.a;
             Paint paint2 = this.b;
             if (i != w0) {
-                this.y = xtb.w0(null, i2, false);
-                paint.setColor(xtb.w0(null, i2, false));
-                paint2.setColor(xtb.w0(null, i2, false));
-                int w02 = xtb.w0(null, i2, false);
+                this.y = wtb.w0(null, i2, false);
+                paint.setColor(wtb.w0(null, i2, false));
+                paint2.setColor(wtb.w0(null, i2, false));
+                int w02 = wtb.w0(null, i2, false);
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
                 imageReceiver2.p1 = new PorterDuffColorFilter(w02, mode);
-                imageReceiver.p1 = new PorterDuffColorFilter(xtb.w0(null, i2, false), mode);
+                imageReceiver.p1 = new PorterDuffColorFilter(wtb.w0(null, i2, false), mode);
                 paint2.setAlpha(100);
             }
             float f = this.f;
@@ -223,9 +223,9 @@ public final class ps3 extends View implements as7, ptb {
                 imageReceiver2.h(canvas, null);
             }
             if (this.e == 1.0f && !this.x && this.s.b0 == 0) {
-                l79 l79Var = this.w;
-                l79Var.I(0, false, false);
-                l79Var.start();
+                k79 k79Var = this.w;
+                k79Var.J(0, false, false);
+                k79Var.start();
                 this.x = true;
             }
             canvas.restore();
@@ -263,14 +263,14 @@ public final class ps3 extends View implements as7, ptb {
 
     @Override
     public final void updateColors() {
-        l79 l79Var;
-        l79 l79Var2 = this.s;
-        if (l79Var2 != null && (l79Var = this.w) != null) {
-            int w0 = xtb.w0(null, xtb.v8, false);
-            if (w0 != this.F || l79Var2.getColorFilter() == null) {
+        k79 k79Var;
+        k79 k79Var2 = this.s;
+        if (k79Var2 != null && (k79Var = this.w) != null) {
+            int w0 = wtb.w0(null, wtb.v8, false);
+            if (w0 != this.F || k79Var2.getColorFilter() == null) {
                 this.F = w0;
-                l79Var2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-                l79Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC));
+                k79Var2.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+                k79Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC));
                 invalidate();
             }
         }

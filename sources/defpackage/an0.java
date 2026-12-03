@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.NumberTextView;
-public final class an0 extends nfc {
+public final class an0 extends mfc {
     public db f;
     public final kt h;
     public final gt n;
@@ -33,7 +33,7 @@ public final class an0 extends nfc {
         }
         String lowerCase = str.toLowerCase();
         String lowerCase2 = str2.toLowerCase();
-        if (!lowerCase.startsWith(lowerCase2) && !dn9.t(" ", lowerCase2, lowerCase) && !dn9.t(".", lowerCase2, lowerCase)) {
+        if (!lowerCase.startsWith(lowerCase2) && !cn9.t(" ", lowerCase2, lowerCase) && !cn9.t(".", lowerCase2, lowerCase)) {
             String J3 = ol.J3(lowerCase);
             String J32 = ol.J3(lowerCase2);
             if (!J3.startsWith(J32) && !J3.contains(" ".concat(J32)) && !J3.contains(".".concat(J32))) {
@@ -44,7 +44,7 @@ public final class an0 extends nfc {
     }
 
     @Override
-    public final void Z(ArrayList arrayList, lfc lfcVar) {
+    public final void Z(ArrayList arrayList, kfc kfcVar) {
         CharSequence charSequence;
         TLRPC.WebPage webPage;
         String str;
@@ -61,24 +61,24 @@ public final class an0 extends nfc {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                t87 t87Var = (t87) obj;
-                String a = fb.a(t87Var);
+                s87 s87Var = (s87) obj;
+                String a = fb.a(s87Var);
                 if (!TextUtils.isEmpty(a) && !a.startsWith("#") && !a.startsWith("$") && !a.startsWith("@")) {
                     hashSet.add(a);
                     int i2 = bb.b;
-                    cec L = cec.L(bb.class);
+                    bec L = bec.L(bb.class);
                     L.A = 3;
                     L.r = false;
-                    L.I = t87Var;
-                    L.M(i0(t87Var));
+                    L.I = s87Var;
+                    L.M(i0(s87Var));
                     arrayList.add(L);
                 }
             }
             charSequence = null;
             if (!dbVar.f) {
-                arrayList.add(cec.q(arrayList.size(), 32));
-                arrayList.add(cec.q(arrayList.size(), 32));
-                arrayList.add(cec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
             }
         } else {
             charSequence = null;
@@ -88,13 +88,13 @@ public final class an0 extends nfc {
             while (i3 < size2) {
                 Object obj2 = arrayList3.get(i3);
                 i3++;
-                t87 t87Var2 = (t87) obj2;
-                String a2 = fb.a(t87Var2);
+                s87 s87Var2 = (s87) obj2;
+                String a2 = fb.a(s87Var2);
                 if (!TextUtils.isEmpty(a2) && !a2.startsWith("#") && !a2.startsWith("$") && !a2.startsWith("@")) {
                     hashSet.add(a2);
                     String K0 = ol.K0(a2, true);
-                    o4d b = ka4.c().b(K0);
-                    TLRPC.Message message = t87Var2.k;
+                    n4d b = ja4.c().b(K0);
+                    TLRPC.Message message = s87Var2.k;
                     if (message != null && (messageMedia = message.media) != null) {
                         webPage = messageMedia.webpage;
                     } else {
@@ -115,12 +115,12 @@ public final class an0 extends nfc {
                     if (k0(K0, this.w) || k0(str, this.w) || k0(str2, this.w)) {
                         String str3 = this.w;
                         int i4 = bb.b;
-                        cec L2 = cec.L(bb.class);
+                        bec L2 = bec.L(bb.class);
                         L2.A = 3;
                         L2.r = false;
-                        L2.I = t87Var2;
+                        L2.I = s87Var2;
                         L2.n = str3;
-                        L2.M(i0(t87Var2));
+                        L2.M(i0(s87Var2));
                         arrayList.add(L2);
                     }
                 }
@@ -131,48 +131,48 @@ public final class an0 extends nfc {
             while (i5 < size3) {
                 Object obj3 = arrayList4.get(i5);
                 i5++;
-                t87 t87Var3 = (t87) obj3;
-                String a3 = fb.a(t87Var3);
+                s87 s87Var3 = (s87) obj3;
+                String a3 = fb.a(s87Var3);
                 if (!TextUtils.isEmpty(a3) && !a3.startsWith("#") && !a3.startsWith("$") && !a3.startsWith("@")) {
                     hashSet.add(a3);
                     String str4 = this.w;
                     int i6 = bb.b;
-                    cec L3 = cec.L(bb.class);
+                    bec L3 = bec.L(bb.class);
                     L3.A = 3;
                     L3.r = false;
-                    L3.I = t87Var3;
+                    L3.I = s87Var3;
                     L3.n = str4;
-                    L3.M(i0(t87Var3));
+                    L3.M(i0(s87Var3));
                     arrayList.add(L3);
                 }
             }
             if (!this.f.f) {
-                arrayList.add(cec.q(arrayList.size(), 32));
-                arrayList.add(cec.q(arrayList.size(), 32));
-                arrayList.add(cec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
+                arrayList.add(bec.q(arrayList.size(), 32));
             }
         }
         if (!arrayList.isEmpty()) {
-            arrayList.add(cec.D(charSequence));
+            arrayList.add(bec.D(charSequence));
         }
     }
 
     @Override
-    public final void b0(cec cecVar, View view) {
-        if (cecVar.I(bb.class)) {
+    public final void b0(bec becVar, View view) {
+        if (becVar.I(bb.class)) {
             if (this.actionBar.B()) {
-                g0(cecVar, view);
+                g0(becVar, view);
                 return;
             }
             finishFragment();
-            this.n.a(fb.a((t87) cecVar.I));
+            this.n.a(fb.a((s87) becVar.I));
         }
     }
 
     @Override
-    public final boolean c0(cec cecVar, View view) {
-        if (cecVar.I(bb.class)) {
-            g0(cecVar, view);
+    public final boolean c0(bec becVar, View view) {
+        if (becVar.I(bb.class)) {
+            g0(becVar, view);
             return true;
         }
         return false;
@@ -182,16 +182,16 @@ public final class an0 extends nfc {
     public final View createView(Context context) {
         this.fragmentView = super.createView(context);
         a aVar = this.actionBar;
-        int i = xtb.d6;
-        vub.h(i, getResourceProvider(), aVar);
-        this.actionBar.setActionModeColor(xtb.w0(null, i, false));
+        int i = wtb.d6;
+        uub.h(i, getResourceProvider(), aVar);
+        this.actionBar.setActionModeColor(wtb.w0(null, i, false));
         this.actionBar.setBackButtonImage(2131231246);
         a aVar2 = this.actionBar;
-        int i2 = xtb.G6;
-        vub.l(aVar2, 5, i2, getResourceProvider());
-        vub.l(this.actionBar, 3, xtb.z8, getResourceProvider());
-        vub.l(this.actionBar, 1, i2, getResourceProvider());
-        vub.b(this.actionBar, i2, getResourceProvider(), true);
+        int i2 = wtb.G6;
+        uub.l(aVar2, 5, i2, getResourceProvider());
+        uub.l(this.actionBar, 3, wtb.z8, getResourceProvider());
+        uub.l(this.actionBar, 1, i2, getResourceProvider());
+        uub.b(this.actionBar, i2, getResourceProvider(), true);
         this.actionBar.setCastShadows(true);
         this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 7));
         r6 t = this.actionBar.t(null);
@@ -199,46 +199,46 @@ public final class an0 extends nfc {
         this.x = numberTextView;
         numberTextView.setTextSize(18);
         this.x.setTypeface(ol.o());
-        this.x.setTextColor(getThemedColor(xtb.y8));
+        this.x.setTextColor(getThemedColor(wtb.y8));
         this.x.setOnTouchListener(new p8((byte) 16));
-        t.addView(this.x, tye.m(1.0f, 0, -1, 65, 0, 0));
-        this.s = t.h(2131296500, 2131232232, ol.M(54.0f), pf6.M0(2131754873, null));
-        t.h(2131296496, 2131232116, ol.M(54.0f), pf6.M0(2131751555, null));
+        t.addView(this.x, sye.m(1.0f, 0, -1, 65, 0, 0));
+        this.s = t.h(2131296500, 2131232232, ol.M(54.0f), of6.M0(2131754873, null));
+        t.h(2131296496, 2131232116, ol.M(54.0f), of6.M0(2131751555, null));
         r7 b = this.actionBar.w().b(0, 2131232506, getResourceProvider());
         b.N();
         b.I = new zm0(this);
         this.r = b;
-        b.setSearchFieldHint(pf6.M0(2131745551, null));
-        this.r.setContentDescription(pf6.M0(2131745551, null));
+        b.setSearchFieldHint(of6.M0(2131745551, null));
+        this.r.setContentDescription(of6.M0(2131745551, null));
         EditTextBoldCursor searchField = this.r.getSearchField();
-        vub.X(searchField, i2, getResourceProvider());
-        vub.D(searchField, xtb.Jj, getResourceProvider());
-        vub.v(searchField, i2, getResourceProvider());
+        uub.X(searchField, i2, getResourceProvider());
+        uub.D(searchField, wtb.Jj, getResourceProvider());
+        uub.v(searchField, i2, getResourceProvider());
         this.a.j(new y(this, (byte) 6));
-        t8b t8bVar = new t8b(context, null, 1, null);
-        t8bVar.d.setText(pf6.M0(2131742463, null));
-        t8bVar.e.setVisibility(8);
-        t8bVar.e(false, false);
-        t8bVar.setAnimateLayoutChange(true);
-        ((FrameLayout) this.fragmentView).addView(t8bVar, tye.c(-1.0f, -1));
-        this.a.setEmptyView(t8bVar);
+        s8b s8bVar = new s8b(context, null, 1, null);
+        s8bVar.d.setText(of6.M0(2131742463, null));
+        s8bVar.e.setVisibility(8);
+        s8bVar.e(false, false);
+        s8bVar.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(s8bVar, sye.c(-1.0f, -1));
+        this.a.setEmptyView(s8bVar);
         return this.fragmentView;
     }
 
-    public final void g0(cec cecVar, View view) {
+    public final void g0(bec becVar, View view) {
         cb cbVar = (cb) view;
-        t87 t87Var = (t87) cecVar.I;
-        boolean i0 = i0(t87Var);
+        s87 s87Var = (s87) becVar.I;
+        boolean i0 = i0(s87Var);
         HashSet hashSet = this.y;
         boolean z = false;
         if (i0) {
-            if (t87Var != null) {
-                hashSet.remove(Integer.valueOf(t87Var.e1()));
+            if (s87Var != null) {
+                hashSet.remove(Integer.valueOf(s87Var.e1()));
             }
             cbVar.setChecked(false);
         } else {
-            if (t87Var != null) {
-                hashSet.add(Integer.valueOf(t87Var.e1()));
+            if (s87Var != null) {
+                hashSet.add(Integer.valueOf(s87Var.e1()));
             }
             cbVar.setChecked(true);
         }
@@ -262,7 +262,7 @@ public final class an0 extends nfc {
         if (hashSet.size() != 1) {
             return;
         }
-        long e = ygc.h(this.currentAccount).e();
+        long e = xgc.h(this.currentAccount).e();
         int intValue = ((Integer) hashSet.iterator().next()).intValue();
         finishFragment();
         kt ktVar = this.h;
@@ -272,9 +272,9 @@ public final class an0 extends nfc {
         ol.e3(new xm0(e, intValue, (byte) 0), 80L);
     }
 
-    public final boolean i0(t87 t87Var) {
-        if (t87Var != null) {
-            if (this.y.contains(Integer.valueOf(t87Var.e1()))) {
+    public final boolean i0(s87 s87Var) {
+        if (s87Var != null) {
+            if (this.y.contains(Integer.valueOf(s87Var.e1()))) {
                 return true;
             }
             return false;
@@ -284,14 +284,14 @@ public final class an0 extends nfc {
 
     @Override
     public final boolean isLightStatusBar() {
-        if (ol.B(getThemedColor(xtb.d6)) > 0.721f) {
+        if (ol.B(getThemedColor(wtb.d6)) > 0.721f) {
             return true;
         }
         return false;
     }
 
     public final void j0(HashSet hashSet) {
-        zg7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, ygc.h(this.currentAccount).e(), 0, true, 0);
+        yg7.s1(this.currentAccount).X(new ArrayList(hashSet), null, null, xgc.h(this.currentAccount).e(), 0, true, 0);
         this.e.b(new ArrayList(hashSet));
         db dbVar = this.f;
         if (dbVar != null) {
@@ -320,18 +320,18 @@ public final class an0 extends nfc {
             super.onThemeColorsChanged();
             a aVar = this.actionBar;
             if (aVar != null) {
-                aVar.setActionModeColor(xtb.w0(null, xtb.d6, false));
+                aVar.setActionModeColor(wtb.w0(null, wtb.d6, false));
             }
             NumberTextView numberTextView = this.x;
             if (numberTextView != null) {
-                numberTextView.setTextColor(getThemedColor(xtb.y8));
+                numberTextView.setTextColor(getThemedColor(wtb.y8));
             }
             r7 r7Var = this.r;
             if (r7Var != null && r7Var.getSearchField() != null) {
-                this.r.getSearchField().setCursorColor(getThemedColor(xtb.G6));
+                this.r.getSearchField().setCursorColor(getThemedColor(wtb.G6));
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

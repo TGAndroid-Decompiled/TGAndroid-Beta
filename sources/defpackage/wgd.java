@@ -1,55 +1,64 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class wgd extends mad {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class wgd extends c4 {
+    public static final Parcelable.Creator<wgd> CREATOR = new dgd((byte) 10);
+    public double a;
+    public boolean b;
+    public int c;
+    public is d;
+    public int e;
+    public mld f;
+    public double h;
 
-    public wgd(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof wgd)) {
+            return false;
+        }
+        wgd wgdVar = (wgd) obj;
+        if (this.a == wgdVar.a && this.b == wgdVar.b && this.c == wgdVar.c && qe1.d(this.d, wgdVar.d) && this.e == wgdVar.e) {
+            mld mldVar = this.f;
+            if (qe1.d(mldVar, mldVar) && this.h == wgdVar.h) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
+    }
+
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
     @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                q6f.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void R(Status status, u68 u68Var) {
-        switch (this.b) {
-            case 0:
-                int i = k80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(u68Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(rxd.a(status));
-                    return;
-                }
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                q6f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        double d = this.a;
+        v4f.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        v4f.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        v4f.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        v4f.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        v4f.s(parcel, r);
     }
 }

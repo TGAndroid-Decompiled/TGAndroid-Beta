@@ -1,20 +1,17 @@
 package defpackage;
-public enum wve implements hid {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class wve implements wv7 {
+    public static final wve a = new Object();
 
-    wve(int i) {
-        this.a = i;
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

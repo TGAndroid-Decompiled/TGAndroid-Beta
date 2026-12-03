@@ -1,5 +1,5 @@
 package defpackage;
-public final class t93 extends ulb implements av4 {
+public final class t93 extends tlb implements zu4 {
     public final byte a;
     public boolean b;
     public final Object c;
@@ -18,19 +18,19 @@ public final class t93 extends ulb implements av4 {
             case 0:
                 return new t93((na3) obj2, wy2Var, (byte) 0);
             default:
-                return new t93((xy5) obj2, wy2Var, (byte) 1);
+                return new t93((wy5) obj2, wy2Var, (byte) 1);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((t93) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((t93) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((t93) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((t93) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
@@ -44,40 +44,40 @@ public final class t93 extends ulb implements av4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                     } else {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     this.b = true;
                     if (((na3) obj2).e(this) == sz2Var) {
                         return sz2Var;
                     }
                 }
-                return gfc.a;
+                return ffc.a;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                     } else {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                 } else {
-                    k4f.b(obj);
-                    fp4 data = ((xy5) obj2).c.a.getData();
+                    j4f.b(obj);
+                    ep4 data = ((wy5) obj2).c.a.getData();
                     this.b = true;
-                    obj = rte.b(data, this);
+                    obj = qte.b(data, this);
                     if (obj == sz2Var) {
                         return sz2Var;
                     }
                 }
-                tn7 tn7Var = (tn7) obj;
-                if (tn7Var != null) {
-                    return tn7Var.a();
+                sn7 sn7Var = (sn7) obj;
+                if (sn7Var != null) {
+                    return sn7Var.a();
                 }
                 return b54.a;
         }

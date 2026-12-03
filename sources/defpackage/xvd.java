@@ -1,19 +1,17 @@
 package defpackage;
+public final class xvd implements wv7 {
+    public static final xvd a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class xvd extends iye {
-    public final TaskCompletionSource b;
-
-    public xvd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void t(fhe fheVar) {
-        q6f.a(fheVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

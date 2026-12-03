@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.drawable.Animatable;
-public final class gn extends lxd {
+public final class gn extends kxd {
     public final byte a;
     public final Animatable b;
 

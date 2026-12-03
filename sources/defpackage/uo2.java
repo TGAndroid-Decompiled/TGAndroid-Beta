@@ -9,7 +9,7 @@ public abstract class uo2 {
     static {
         Map map;
         try {
-            Field declaredField = yl5.class.getDeclaredField("a");
+            Field declaredField = xl5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

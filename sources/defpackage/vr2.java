@@ -23,8 +23,8 @@ public final class vr2 {
         this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    public static ur2 a(t59 t59Var) {
-        return new ur2(t59Var, new t59[0]);
+    public static ur2 a(s59 s59Var) {
+        return new ur2(s59Var, new s59[0]);
     }
 
     public static ur2 b(Class cls) {
@@ -35,10 +35,10 @@ public final class vr2 {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(t59.a(cls));
+        hashSet.add(s59.a(cls));
         for (Class cls2 : clsArr) {
-            x2f.a(cls2, "Null interface");
-            hashSet.add(t59.a(cls2));
+            w2f.a(cls2, "Null interface");
+            hashSet.add(s59.a(cls2));
         }
         return new vr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new tr2(obj, (byte) 0), hashSet3);
     }

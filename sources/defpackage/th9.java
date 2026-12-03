@@ -1,62 +1,43 @@
 package defpackage;
-public final class th9 implements Runnable {
-    public final byte a;
-    public final yi9 b;
-    public final qfc[] c;
-    public final cy5 d;
 
-    public th9(yi9 yi9Var, qfc[] qfcVarArr, cy5 cy5Var, byte b) {
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class th9 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xi9 b;
+
+    public th9(xi9 xi9Var, byte b) {
         this.a = b;
-        this.b = yi9Var;
-        this.c = qfcVarArr;
-        this.d = cy5Var;
+        this.b = xi9Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
         byte b = this.a;
-        cy5 cy5Var = this.d;
-        qfc[] qfcVarArr = this.c;
-        yi9 yi9Var = this.b;
+        xi9 xi9Var = this.b;
         switch (b) {
             case 0:
-                pi9 pi9Var = yi9Var.e;
-                if (!pi9Var.l.isEmpty()) {
-                    pi9Var.l.clear();
-                    pi9Var.p();
-                    qfc qfcVar = qfcVarArr[0];
-                    if (qfcVar != null) {
-                        qfcVar.g3.O(true);
-                    }
-                    cy5Var.y0 = true;
-                    return;
-                }
-                return;
-            case 1:
-                pi9 pi9Var2 = yi9Var.e;
-                if (!pi9Var2.k.isEmpty()) {
-                    pi9Var2.k.clear();
-                    pi9Var2.p();
-                    qfc qfcVar2 = qfcVarArr[0];
-                    if (qfcVar2 != null) {
-                        qfcVar2.g3.O(true);
-                    }
-                    cy5Var.y0 = true;
-                    return;
-                }
+                xi9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi9Var.u0();
                 return;
             default:
-                pi9 pi9Var3 = yi9Var.e;
-                if (!pi9Var3.m.isEmpty()) {
-                    pi9Var3.m.clear();
-                    pi9Var3.p();
-                    qfc qfcVar3 = qfcVarArr[0];
-                    if (qfcVar3 != null) {
-                        qfcVar3.g3.O(true);
-                    }
-                    cy5Var.y0 = true;
-                    return;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi9Var.U = floatValue;
+                xi9Var.S.setAlpha(floatValue);
+                xi9Var.S.setScaleX(ol.S1(0.6f, 1.0f, floatValue));
+                xi9Var.S.setScaleY(ol.S1(0.6f, 1.0f, floatValue));
+                FrameLayout frameLayout = xi9Var.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
                 }
+                frameLayout.setVisibility(i);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) xi9Var.S.getLayoutParams();
+                layoutParams.rightMargin = ol.V1(floatValue, -xi9Var.S.getMeasuredWidth(), ol.M(-4.0f));
+                xi9Var.S.setLayoutParams(layoutParams);
                 return;
         }
     }

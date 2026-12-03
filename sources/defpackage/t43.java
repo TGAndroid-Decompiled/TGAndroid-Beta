@@ -29,35 +29,35 @@ public final class t43 extends o43 {
         this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 2);
     }
 
-    public static r33 e(e39 e39Var) {
+    public static r33 e(d39 d39Var) {
         JSONObject jSONObject;
         try {
-            z50 z50Var = e39Var.f;
-            yle yleVar = e39Var.c;
+            z50 z50Var = d39Var.f;
+            xle xleVar = d39Var.c;
             try {
                 JSONObject jSONObject2 = new JSONObject();
-                if (yleVar != null && yleVar.p().length > 0) {
-                    jSONObject2.put("rawId", lzd.b(yleVar.p()));
+                if (xleVar != null && xleVar.p().length > 0) {
+                    jSONObject2.put("rawId", kzd.b(xleVar.p()));
                 }
-                String str = e39Var.n;
+                String str = d39Var.n;
                 if (str != null) {
                     jSONObject2.put("authenticatorAttachment", str);
                 }
-                String str2 = e39Var.b;
+                String str2 = d39Var.b;
                 if (str2 != null && z50Var == null) {
                     jSONObject2.put("type", str2);
                 }
-                String str3 = e39Var.a;
+                String str3 = d39Var.a;
                 if (str3 != null) {
                     jSONObject2.put("id", str3);
                 }
                 String str4 = "response";
-                x50 x50Var = e39Var.e;
+                x50 x50Var = d39Var.e;
                 boolean z = true;
                 if (x50Var != null) {
                     jSONObject = x50Var.b();
                 } else {
-                    y50 y50Var = e39Var.d;
+                    y50 y50Var = d39Var.d;
                     if (y50Var != null) {
                         jSONObject = y50Var.b();
                     } else {
@@ -83,7 +83,7 @@ public final class t43 extends o43 {
                 if (jSONObject != null) {
                     jSONObject2.put(str4, jSONObject);
                 }
-                v50 v50Var = e39Var.h;
+                v50 v50Var = d39Var.h;
                 if (v50Var != null) {
                     jSONObject2.put("clientExtensionResults", v50Var.b());
                 } else if (z) {
@@ -103,15 +103,15 @@ public final class t43 extends o43 {
         }
     }
 
-    public final g39 d(q33 q33Var) {
+    public final f39 d(q33 q33Var) {
         Double d;
         u50 u50Var;
         b60 b60Var;
         u50 u50Var2;
-        kd4 kd4Var;
-        r45 r45Var;
-        uhc uhcVar;
-        aj9 aj9Var;
+        jd4 jd4Var;
+        q45 q45Var;
+        thc thcVar;
+        zi9 zi9Var;
         az azVar;
         String str;
         String str2;
@@ -119,11 +119,11 @@ public final class t43 extends o43 {
         String str3;
         ArrayList arrayList;
         long j;
-        LinkedHashMap linkedHashMap = f39.a;
+        LinkedHashMap linkedHashMap = e39.a;
         String str4 = q33Var.d;
         Context context = this.e;
         context.getClass();
-        if (s35.e.c(context, t35.a) == 0) {
+        if (r35.e.c(context, s35.a) == 0) {
             PackageManager packageManager = context.getPackageManager();
             packageManager.getClass();
             if (Build.VERSION.SDK_INT >= 28) {
@@ -134,11 +134,11 @@ public final class t43 extends o43 {
                 j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
             }
             if (j > 241217000) {
-                return new g39(str4);
+                return new f39(str4);
             }
         }
         JSONObject jSONObject = new JSONObject(str4);
-        byte[] a = s3f.a(jSONObject);
+        byte[] a = r3f.a(jSONObject);
         JSONObject jSONObject2 = jSONObject.getJSONObject("user");
         String str5 = "id";
         String string = jSONObject2.getString("id");
@@ -154,7 +154,7 @@ public final class t43 extends o43 {
             if (decode.length != 0) {
                 string2.getClass();
                 if (string2.length() != 0) {
-                    m39 m39Var = new m39(string2, decode, optString, string3);
+                    l39 l39Var = new l39(string2, decode, optString, string3);
                     JSONObject jSONObject3 = jSONObject.getJSONObject("rp");
                     String string4 = jSONObject3.getString("id");
                     String optString2 = jSONObject3.optString("name", "");
@@ -167,14 +167,14 @@ public final class t43 extends o43 {
                     if (optString2.length() != 0) {
                         string4.getClass();
                         if (string4.length() != 0) {
-                            j39 j39Var = new j39(string4, optString2, optString3);
+                            i39 i39Var = new i39(string4, optString2, optString3);
                             JSONArray jSONArray2 = jSONObject.getJSONArray("pubKeyCredParams");
                             ArrayList arrayList2 = new ArrayList();
                             int length = jSONArray2.length();
                             int i2 = 0;
                             while (i2 < length) {
                                 JSONObject jSONObject4 = jSONArray2.getJSONObject(i2);
-                                LinkedHashMap linkedHashMap2 = f39.a;
+                                LinkedHashMap linkedHashMap2 = e39.a;
                                 int i3 = i2;
                                 int i4 = (int) jSONObject4.getLong("alg");
                                 String optString4 = jSONObject4.optString("type", "");
@@ -182,7 +182,7 @@ public final class t43 extends o43 {
                                 if (optString4.length() != 0) {
                                     try {
                                         r61.a(i4);
-                                        arrayList2.add(new i39(optString4, i4));
+                                        arrayList2.add(new h39(optString4, i4));
                                     } catch (Throwable unused) {
                                     }
                                     i2 = i3 + 1;
@@ -191,14 +191,14 @@ public final class t43 extends o43 {
                                 }
                             }
                             ArrayList arrayList3 = new ArrayList();
-                            LinkedHashMap linkedHashMap3 = f39.a;
+                            LinkedHashMap linkedHashMap3 = e39.a;
                             if (jSONObject.has("excludeCredentials")) {
                                 JSONArray jSONArray3 = jSONObject.getJSONArray("excludeCredentials");
                                 int length2 = jSONArray3.length();
                                 int i5 = 0;
                                 while (i5 < length2) {
                                     JSONObject jSONObject5 = jSONArray3.getJSONObject(i5);
-                                    LinkedHashMap linkedHashMap4 = f39.a;
+                                    LinkedHashMap linkedHashMap4 = e39.a;
                                     String string5 = jSONObject5.getString(str5);
                                     string5.getClass();
                                     byte[] decode2 = Base64.decode(string5, i);
@@ -219,7 +219,7 @@ public final class t43 extends o43 {
                                                         int i7 = i6;
                                                         arrayList.add(Transport.a(jSONArray4.getString(i6)));
                                                         i6 = i7 + 1;
-                                                    } catch (abc e) {
+                                                    } catch (zac e) {
                                                         throw new p33(new i1((byte) 4), e.getMessage());
                                                     }
                                                 }
@@ -229,7 +229,7 @@ public final class t43 extends o43 {
                                                 str3 = str5;
                                                 arrayList = null;
                                             }
-                                            arrayList3.add(new h39(string6, decode2, arrayList));
+                                            arrayList3.add(new g39(string6, decode2, arrayList));
                                             i5++;
                                             jSONArray3 = jSONArray;
                                             str5 = str3;
@@ -242,7 +242,7 @@ public final class t43 extends o43 {
                                     }
                                 }
                             }
-                            LinkedHashMap linkedHashMap5 = f39.a;
+                            LinkedHashMap linkedHashMap5 = e39.a;
                             String str6 = "none";
                             String optString5 = jSONObject.optString("attestation", "none");
                             optString5.getClass();
@@ -261,9 +261,9 @@ public final class t43 extends o43 {
                                 String optString6 = jSONObject6.optString("residentKey", "");
                                 optString6.getClass();
                                 if (optString6.length() > 0) {
-                                    aj9Var = aj9.a(optString6);
+                                    zi9Var = zi9.a(optString6);
                                 } else {
-                                    aj9Var = null;
+                                    zi9Var = null;
                                 }
                                 Boolean valueOf = Boolean.valueOf(optBoolean);
                                 String optString7 = jSONObject6.optString("authenticatorAttachment", "");
@@ -278,10 +278,10 @@ public final class t43 extends o43 {
                                 } else {
                                     str = azVar.a;
                                 }
-                                if (aj9Var == null) {
+                                if (zi9Var == null) {
                                     str2 = null;
                                 } else {
-                                    str2 = aj9Var.a;
+                                    str2 = zi9Var.a;
                                 }
                                 u50Var = null;
                                 b60Var = new b60(str, valueOf, null, str2);
@@ -294,25 +294,25 @@ public final class t43 extends o43 {
                                 String optString8 = jSONObject7.optString("appid", "");
                                 optString8.getClass();
                                 if (optString8.length() > 0) {
-                                    kd4Var = new kd4(optString8);
+                                    jd4Var = new jd4(optString8);
                                 } else {
-                                    kd4Var = u50Var;
+                                    jd4Var = u50Var;
                                 }
                                 if (jSONObject7.optBoolean("thirdPartyPayment", false)) {
-                                    r45Var = new r45(true);
+                                    q45Var = new q45(true);
                                 } else {
-                                    r45Var = u50Var;
+                                    q45Var = u50Var;
                                 }
                                 if (jSONObject7.optBoolean("uvm", false)) {
-                                    uhcVar = new uhc(true);
+                                    thcVar = new thc(true);
                                 } else {
-                                    uhcVar = u50Var;
+                                    thcVar = u50Var;
                                 }
-                                u50Var2 = new u50(kd4Var, null, uhcVar, null, null, null, null, null, r45Var, null, null, null);
+                                u50Var2 = new u50(jd4Var, null, thcVar, null, null, null, null, null, q45Var, null, null, null);
                             } else {
                                 u50Var2 = u50Var;
                             }
-                            return new g39(j39Var, m39Var, a, arrayList2, d, arrayList3, b60Var, null, null, a2.a, u50Var2, null, null);
+                            return new f39(i39Var, l39Var, a, arrayList2, d, arrayList3, b60Var, null, null, a2.a, u50Var2, null, null);
                         }
                         throw new JSONException("PublicKeyCredentialCreationOptions rp ID is missing or unexpectedly empty");
                     }

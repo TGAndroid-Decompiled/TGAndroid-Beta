@@ -1,30 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
+import java.lang.reflect.Method;
 public abstract class gre {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
-        }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = ny5.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = kk8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
                 }
+                return;
             }
-            return context.getString(2131689611);
+            th.addSuppressed(th2);
         }
-        return context.getString(2131689609);
     }
 }

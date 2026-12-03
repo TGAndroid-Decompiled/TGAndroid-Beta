@@ -1,12 +1,12 @@
 package defpackage;
 public final class bu9 {
-    public final short a;
-    public final int b;
-    public final int c;
+    public final long a;
+    public final long b;
+    public final String c;
 
-    public bu9(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public bu9(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
     }
 }

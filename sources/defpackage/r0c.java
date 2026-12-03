@@ -1,22 +1,22 @@
 package defpackage;
-public enum r0c extends q2c {
+public enum r0c extends p2c {
     public r0c() {
-        super("ScriptDataEscapedLessthanSign", 24);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
+    public final void c(zzb zzbVar, jl1 jl1Var) {
         if (jl1Var.o()) {
-            a0cVar.e();
-            a0cVar.h.append(jl1Var.i());
-            a0cVar.h("<" + jl1Var.i());
-            a0cVar.a(q2c.R);
-        } else if (jl1Var.m('/')) {
-            a0cVar.e();
-            a0cVar.a(q2c.P);
-        } else {
-            a0cVar.f('<');
-            a0cVar.c = q2c.L;
+            zzbVar.d(false);
+            uzb uzbVar = zzbVar.i;
+            char i = jl1Var.i();
+            uzbVar.getClass();
+            uzbVar.y(String.valueOf(i));
+            zzbVar.h.append(jl1Var.i());
+            zzbVar.a(p2c.Q);
+            return;
         }
+        zzbVar.h("</");
+        zzbVar.c = p2c.L;
     }
 }

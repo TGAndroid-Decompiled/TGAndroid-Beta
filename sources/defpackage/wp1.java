@@ -1,5 +1,5 @@
 package defpackage;
-public final class wp1 implements iic {
+public final class wp1 implements hic {
     public final byte a;
     public final Object b;
     public final Object c;

@@ -1,12 +1,22 @@
 package defpackage;
 
-import java.io.IOException;
-public final class fwd extends IOException {
-    public static fwd a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fwd extends hye {
+    public final TaskCompletionSource b;
+    public final nxd c;
+
+    public fwd(TaskCompletionSource taskCompletionSource, nxd nxdVar) {
+        this.b = taskCompletionSource;
+        this.c = nxdVar;
     }
 
-    public static fwd b() {
-        return new IOException("Failed to parse the message.");
+    @Override
+    public final void t(ehe eheVar) {
+        p6f.a(eheVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
+public final class sqe implements wv7 {
+    public static final sqe a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class sqe {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return hv3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return hv3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        gv3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

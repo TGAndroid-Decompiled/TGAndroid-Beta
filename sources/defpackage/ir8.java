@@ -2,16 +2,91 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ir8 extends View {
-    public final jr8 a;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ir8 extends FrameLayout {
+    public float a;
+    public final hr8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final wp8 w;
 
-    public ir8(jr8 jr8Var, Context context) {
+    public ir8(wp8 wp8Var, Context context) {
         super(context);
-        this.a = jr8Var;
+        this.w = wp8Var;
+        this.f = true;
+        hr8 hr8Var = new hr8(this, context);
+        this.b = hr8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(hr8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(hr8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(hr8Var, sye.e(-1, -2, 21));
+    }
+
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        hr8 hr8Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.h = f;
+            }
+            hr8Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
+                }
+                this.n = f2;
+            }
+            hr8Var.invalidate();
+        }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ir8.draw(android.graphics.Canvas):void");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        hr8 hr8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = hr8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = hr8Var.getLayoutParams();
+        int M = i3 - ol.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

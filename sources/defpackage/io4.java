@@ -1,59 +1,33 @@
 package defpackage;
-
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class io4 extends FrameLayout {
+public final class io4 implements Runnable {
     public final byte a;
-    public final qo4 b;
+    public final po4 b;
 
-    public io4(qo4 qo4Var, Activity activity, byte b) {
-        super(activity);
+    public io4(po4 po4Var, byte b) {
         this.a = b;
-        this.b = qo4Var;
+        this.b = po4Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        po4 po4Var = this.b;
+        switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                qo4 qo4Var = this.b;
-                n4a n4aVar = qo4Var.J;
-                if (n4aVar != null && n4aVar.a()) {
-                    qo4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    qo4Var.J.draw(canvas);
+                po4Var.t();
+                if (po4Var.b.g()) {
+                    ol.e3(this, 500L);
                     return;
                 }
                 return;
             default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.io4.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                qo4 qo4Var = this.b;
-                tkc tkcVar = qo4Var.I;
-                if (tkcVar.j) {
-                    tkcVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    tkcVar.draw(canvas);
+                if (po4Var.b.D()) {
+                    ol.e3(this, 1500L);
+                    return;
                 }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                qo4Var.b.w0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
+                po4Var.x = false;
+                po4Var.q(false);
+                po4Var.z = false;
                 return;
         }
     }

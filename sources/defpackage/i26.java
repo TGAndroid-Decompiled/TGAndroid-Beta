@@ -1,42 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.PointF;
 import org.telegram.tgnet.TLRPC;
-public final class i26 extends bw1 {
-    public final t26 Nd;
+import org.telegram.ui.PhotoViewer;
+public final class i26 extends p9b {
+    public final s26 A0;
 
-    public i26(t26 t26Var) {
-        super(null);
-        this.Nd = t26Var;
+    public i26(s26 s26Var, Context context, PointF pointF, float f, float f2, fsa fsaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, fsaVar, document, obj);
+        this.A0 = s26Var;
     }
 
     @Override
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return ol.X(this.Nd.getContext());
-    }
-
-    @Override
-    public final stb getResourceProvider() {
-        return this.Nd.K1;
-    }
-
-    @Override
-    public final TLRPC.User i() {
-        return ygc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final void q(k79 k79Var) {
+        PhotoViewer photoViewer = ((jh8) this.A0).n2;
+        llc llcVar = photoViewer.G2;
+        if (llcVar == null) {
+            return;
+        }
+        long S = llcVar.S();
+        long j = photoViewer.s8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        k79Var.Q(S - j2);
     }
 }

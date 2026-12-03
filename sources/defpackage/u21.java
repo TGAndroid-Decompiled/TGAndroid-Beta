@@ -11,7 +11,7 @@ public final class u21 implements su3 {
     }
 
     @Override
-    public final void a(nva nvaVar, float f, float f2) {
+    public final void a(mva mvaVar, float f, float f2) {
         byte b = this.a;
         x21 x21Var = this.b;
         lv2 lv2Var = this.c;

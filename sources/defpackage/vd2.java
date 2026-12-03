@@ -42,25 +42,25 @@ public final class vd2 {
             ArrayList arrayList3 = vd2Var.d;
             arrayList3.clear();
             while (i4 < i5) {
-                t87 t87Var = (t87) G.get(i4);
-                if (bw1Var.m4 != t87Var && t87Var.e1() > 0 && ((t87Var.k.action == null || t87Var.z()) && j - t87Var.E > 15000)) {
-                    t87Var.E = j;
-                    arrayList.add(t87Var);
+                s87 s87Var = (s87) G.get(i4);
+                if (bw1Var.m4 != s87Var && s87Var.e1() > 0 && ((s87Var.k.action == null || s87Var.z()) && j - s87Var.E > 15000)) {
+                    s87Var.E = j;
+                    arrayList.add(s87Var);
                 }
-                if (bw1Var.m4 != t87Var && t87Var.e1() > 0 && ((t87Var.q2() || ((messageMedia = t87Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (t87Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - t87Var.F > 30000)) {
-                    t87Var.F = j;
-                    arrayList2.add(t87Var);
+                if (bw1Var.m4 != s87Var && s87Var.e1() > 0 && ((s87Var.q2() || ((messageMedia = s87Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (s87Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - s87Var.F > 30000)) {
+                    s87Var.F = j;
+                    arrayList2.add(s87Var);
                 }
-                int i6 = t87Var.D;
-                if (i6 == 23 || i6 == 24 || t87Var.k.replyStory != null) {
+                int i6 = s87Var.D;
+                if (i6 == 23 || i6 == 24 || s87Var.k.replyStory != null) {
                     if (i6 != 23 && i6 != 24) {
-                        storyItem2 = t87Var.k.replyStory;
+                        storyItem2 = s87Var.k.replyStory;
                     } else {
-                        storyItem2 = t87Var.k.media.storyItem;
+                        storyItem2 = s87Var.k.media.storyItem;
                     }
                     if (storyItem2 != null && !(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && j - storyItem2.lastUpdateTime > 300000) {
                         storyItem2.lastUpdateTime = j;
-                        arrayList3.add(t87Var);
+                        arrayList3.add(s87Var);
                     }
                 }
                 i4++;
@@ -70,7 +70,7 @@ public final class vd2 {
                 TLRPC.TL_messages_getMessagesReactions tL_messages_getMessagesReactions = new TLRPC.TL_messages_getMessagesReactions();
                 tL_messages_getMessagesReactions.peer = bw1Var.getMessagesController().j1(a);
                 for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                    tL_messages_getMessagesReactions.id.add(Integer.valueOf(((t87) arrayList.get(i7)).e1()));
+                    tL_messages_getMessagesReactions.id.add(Integer.valueOf(((s87) arrayList.get(i7)).e1()));
                 }
                 Integer valueOf = Integer.valueOf(bw1Var.getConnectionsManager().sendRequest(tL_messages_getMessagesReactions, new RequestDelegate(vd2Var) {
                     public final vd2 b;
@@ -118,7 +118,7 @@ public final class vd2 {
                 TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
                 tL_messages_getExtendedMedia.peer = bw1Var.getMessagesController().j1(a2);
                 for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                    tL_messages_getExtendedMedia.id.add(Integer.valueOf(((t87) arrayList2.get(i8)).e1()));
+                    tL_messages_getExtendedMedia.id.add(Integer.valueOf(((s87) arrayList2.get(i8)).e1()));
                 }
                 arrayList5.add(Integer.valueOf(bw1Var.getConnectionsManager().sendRequest(tL_messages_getExtendedMedia, new RequestDelegate(vd2Var) {
                     public final vd2 b;
@@ -161,11 +161,11 @@ public final class vd2 {
                 int i9 = 0;
                 while (i9 < arrayList3.size()) {
                     TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-                    t87 t87Var2 = (t87) arrayList3.get(i9);
+                    s87 s87Var2 = (s87) arrayList3.get(i9);
                     new TL_stories.TL_storyItem();
-                    int i10 = t87Var2.D;
+                    int i10 = s87Var2.D;
                     if (i10 != 23 && i10 != 24) {
-                        TLRPC.Message message = t87Var2.k;
+                        TLRPC.Message message = s87Var2.k;
                         TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
                         if (messageReplyHeader != null) {
                             storyItem = message.replyStory;
@@ -175,7 +175,7 @@ public final class vd2 {
                             vd2Var = this;
                         }
                     } else {
-                        TLRPC.MessageMedia messageMedia2 = t87Var2.k.media;
+                        TLRPC.MessageMedia messageMedia2 = s87Var2.k.media;
                         TL_stories.StoryItem storyItem3 = messageMedia2.storyItem;
                         storyItem3.dialogId = messageMedia2.user_id;
                         storyItem = storyItem3;
@@ -183,7 +183,7 @@ public final class vd2 {
                     long j2 = storyItem.dialogId;
                     tL_stories_getStoriesByID.peer = bw1Var.getMessagesController().j1(j2);
                     tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
-                    arrayList5.add(Integer.valueOf(bw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new ng(vd2Var, storyItem.id, t87Var2, j2, (byte) 2))));
+                    arrayList5.add(Integer.valueOf(bw1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new ng(vd2Var, storyItem.id, s87Var2, j2, (byte) 2))));
                     i9++;
                     vd2Var = this;
                 }

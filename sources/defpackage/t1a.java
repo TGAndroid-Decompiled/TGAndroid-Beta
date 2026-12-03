@@ -1,41 +1,71 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public final class t1a extends yd3 {
-    @Override
-    public final boolean r(pd9 pd9Var, w59 w59Var, int i, int i2, int i3, int i4) {
-        z1a z1aVar;
-        y1a y1aVar;
-        View view = pd9Var.a;
-        if ((view instanceof z1a) && (y1aVar = (z1aVar = (z1a) view).a) != null) {
-            y1aVar.h = y1aVar.M;
-            y1aVar.f = y1aVar.N;
-            y1aVar.g = y1aVar.O;
-            z1aVar.b.e(true, 0.0f);
-            z1aVar.invalidate();
-        }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(pd9Var);
-        int i5 = i3 - translationX;
-        int i6 = i4 - translationY;
-        if (i5 == 0) {
-            if (i6 == 0) {
-                v(pd9Var);
-                return false;
-            }
-        } else {
-            view.setTranslationX(-i5);
-        }
-        if (i6 != 0) {
-            view.setTranslationY(-i6);
-        }
-        this.r.add(new xd3(pd9Var, translationX, translationY, i3, i4));
-        return true;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class t1a extends EditTextBoldCursor {
+    public final sl N1;
+    public int O1;
+    public final tn P1;
+    public final rtb Q1;
+
+    public t1a(Context context, rtb rtbVar) {
+        super(context);
+        this.Q1 = rtbVar;
+        this.N1 = new sl(this);
+        tn tnVar = new tn(false, true, true);
+        this.P1 = tnVar;
+        tnVar.n(0.2f, 160L, j63.h);
+        tnVar.w(ol.M(15.33f));
+        tnVar.setCallback(this);
+        tnVar.b = 5;
     }
 
     @Override
-    public final boolean t(pd9 pd9Var) {
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.O1 < 0) {
+            i = wtb.p7;
+        } else {
+            i = wtb.P5;
+        }
+        int a = this.N1.a(wtb.v0(i, this.Q1), false);
+        tn tnVar = this.P1;
+        tnVar.u(a);
+        tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        tnVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        tn tnVar = this.P1;
+        if (tnVar != null) {
+            this.O1 = 12 - charSequence.length();
+            tnVar.a();
+            if (this.O1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.O1);
+            }
+            tnVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
         return true;
     }
 }

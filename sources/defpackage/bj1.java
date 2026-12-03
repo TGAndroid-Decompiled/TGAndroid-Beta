@@ -20,13 +20,13 @@ public final class bj1 implements View.OnClickListener {
                 hj1Var.h0(view);
                 return;
             case 1:
-                tr5 tr5Var = hj1Var.x;
+                sr5 sr5Var = hj1Var.x;
                 if (hj1Var.E == null) {
                     z = false;
                 }
-                tr5Var.n(z, new yi1(hj1Var, (byte) 2), new o1(hj1Var, (byte) 11), 0);
-                hj1Var.L.H(0);
-                hj1Var.L.K(43);
+                sr5Var.n(z, new yi1(hj1Var, (byte) 2), new o1(hj1Var, (byte) 11), 0);
+                hj1Var.L.I(0);
+                hj1Var.L.L(43);
                 hj1Var.n.d();
                 return;
             case 2:

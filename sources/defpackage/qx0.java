@@ -6,8 +6,8 @@ import android.view.View;
 public final class qx0 extends wp0 {
     public final ux0 s;
 
-    public qx0(ux0 ux0Var, Context context, stb stbVar) {
-        super(context, stbVar);
+    public qx0(ux0 ux0Var, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.s = ux0Var;
     }
 

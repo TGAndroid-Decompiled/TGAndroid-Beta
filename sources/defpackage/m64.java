@@ -16,7 +16,7 @@ public final class m64 {
         if (!this.c) {
             synchronized (this) {
                 if (!this.c) {
-                    SharedPreferences sharedPreferences = mha.a;
+                    SharedPreferences sharedPreferences = lha.a;
                     String str = this.a;
                     Enum r2 = this.b;
                     String string = sharedPreferences.getString(str, r2.name());
@@ -37,6 +37,6 @@ public final class m64 {
     public final synchronized void b(Enum r3) {
         this.d = r3;
         this.c = true;
-        mha.a.edit().putString(this.a, r3.name()).apply();
+        lha.a.edit().putString(this.a, r3.name()).apply();
     }
 }

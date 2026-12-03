@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-public final class bc2 extends lc9 {
+public final class bc2 extends kc9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -20,16 +20,16 @@ public final class bc2 extends lc9 {
     }
 
     @Override
-    public final void A(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof ln6) {
-            ((ln6) view).a();
+    public final void A(od9 od9Var) {
+        View view = od9Var.a;
+        if (view instanceof kn6) {
+            ((kn6) view).a();
         }
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f != 1) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f != 1) {
             return true;
         }
         return false;
@@ -76,7 +76,7 @@ public final class bc2 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
         String K = ne2.K(chat, false);
         CharSequence charSequence = (CharSequence) this.e.get(i);
@@ -87,15 +87,15 @@ public final class bc2 extends lc9 {
                 charSequence = null;
             }
         }
-        ln6 ln6Var = (ln6) pd9Var.a;
-        ln6Var.setTag(Integer.valueOf(i));
-        ln6Var.c(chat, charSequence, charSequence2, false);
+        kn6 kn6Var = (kn6) od9Var.a;
+        kn6Var.setTag(Integer.valueOf(i));
+        kn6Var.c(chat, charSequence, charSequence2, false);
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        ln6 ln6Var = new ln6(this.c, 6, 2, false, null);
-        vub.h(xtb.d6, null, ln6Var);
-        return new pd9(ln6Var);
+    public final od9 x(ViewGroup viewGroup, int i) {
+        kn6 kn6Var = new kn6(this.c, 6, 2, false, null);
+        uub.h(wtb.d6, null, kn6Var);
+        return new od9(kn6Var);
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public abstract class lm3 extends lfc {
+public abstract class lm3 extends kfc {
     public final int Q;
     public final int R;
     public final ArrayList S;
@@ -21,16 +21,16 @@ public abstract class lm3 extends lfc {
     public String e0;
     public final bf3 f0;
 
-    public lm3(mc9 mc9Var, Activity activity, int i, int i2) {
-        super(mc9Var, activity, i, 0, false, null, null);
+    public lm3(lc9 lc9Var, Activity activity, int i, int i2) {
+        super(lc9Var, activity, i, 0, false, null, null);
         this.S = new ArrayList();
         this.T = new ArrayList();
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.Y = new ArrayList();
-        u2a u2aVar = (u2a) this;
-        this.f0 = new bf3(u2aVar, (byte) 12);
-        this.w = new ba2(u2aVar, (byte) 20);
+        t2a t2aVar = (t2a) this;
+        this.f0 = new bf3(t2aVar, (byte) 12);
+        this.w = new ba2(t2aVar, (byte) 20);
         this.Q = i;
         this.R = i2;
         O(false);
@@ -43,13 +43,13 @@ public abstract class lm3 extends lfc {
     public final void X() {
         ArrayList arrayList = new ArrayList();
         int i = this.Q;
-        ArrayList arrayList2 = zg7.s1(i).y;
+        ArrayList arrayList2 = yg7.s1(i).y;
         int size = arrayList2.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList2.get(i2);
             i2++;
-            TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
             if (M0 != null && ne2.V(M0) && ne2.t0(M0) && !ne2.r0(M0)) {
                 arrayList.add(M0);
                 if (arrayList.size() >= 100) {

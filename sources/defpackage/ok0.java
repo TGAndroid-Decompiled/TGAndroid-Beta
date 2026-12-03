@@ -32,7 +32,7 @@ public final class ok0 implements Cloneable {
             this.b = i3;
             return;
         }
-        of6.i("Num bits must be between 0 and 32");
+        nf6.i("Num bits must be between 0 and 32");
     }
 
     public final void c(int i) {

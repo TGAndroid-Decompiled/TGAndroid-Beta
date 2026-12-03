@@ -1,5 +1,14 @@
 package defpackage;
-public final class a1a {
-    public String a;
-    public int b;
+
+import java.util.ArrayList;
+public interface a1a {
+    boolean C1(int i);
+
+    zl6 D0();
+
+    void X1(ArrayList arrayList);
+
+    zl6 a1();
+
+    void o(int i);
 }

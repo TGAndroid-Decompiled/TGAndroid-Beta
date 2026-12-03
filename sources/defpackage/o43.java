@@ -22,7 +22,7 @@ public abstract class o43 {
         int length = numArr.length;
         if (length != 0) {
             if (length != 1) {
-                set = new LinkedHashSet(uo6.b(numArr.length));
+                set = new LinkedHashSet(to6.b(numArr.length));
                 for (Integer num : numArr) {
                     set.add(num);
                 }
@@ -45,13 +45,13 @@ public abstract class o43 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, av4 av4Var, Executor executor, e43 e43Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, zu4 zu4Var, Executor executor, e43 e43Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         e43Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = av4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = zu4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (!c53.a(cancellationSignal)) {
             executor.execute(new yw2(e43Var, invoke, (byte) 17));

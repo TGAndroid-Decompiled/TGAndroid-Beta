@@ -5,7 +5,7 @@ public final class ke2 {
     public long c;
 
     public final boolean a() {
-        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= zg7.s1(ygc.t0).a3) {
+        if (this.b && (System.currentTimeMillis() - this.c) / 1000 <= yg7.s1(xgc.t0).a3) {
             return true;
         }
         return false;

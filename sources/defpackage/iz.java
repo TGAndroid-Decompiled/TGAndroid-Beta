@@ -8,14 +8,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class iz implements jic {
+public final class iz implements iic {
     public final byte a;
     public final long b;
     public final Object c;
 
-    public iz(zg7 zg7Var, long j, mq0 mq0Var) {
+    public iz(yg7 yg7Var, long j, mq0 mq0Var) {
         this.a = (byte) 4;
-        this.c = zg7Var;
+        this.c = yg7Var;
         this.b = j;
     }
 
@@ -47,25 +47,25 @@ public final class iz implements jic {
                     } else {
                         i = 2131750259;
                     }
-                    String M0 = pf6.M0(i, null);
+                    String M0 = of6.M0(i, null);
                     TextView textView = p31Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(ol.o());
-                    String a0 = pf6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
+                    String a0 = of6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
                     TextView textView2 = p31Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     szVar.X0();
                     t31.f(frameLayout, p31Var, 2750).j();
-                    c3b.v(szVar.a, false).n(null, false, true);
+                    b3b.v(szVar.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     szVar.X0();
-                    new b41(frameLayout, szVar.H0).Q(2131624012, 36, pf6.a0(null, null, 2131743519, str)).j();
+                    new b41(frameLayout, szVar.H0).Q(2131624012, 36, of6.a0(null, null, 2131743519, str)).j();
                     return;
                 }
                 return;
@@ -85,21 +85,21 @@ public final class iz implements jic {
                 wq2.d(1, -j, eVar);
                 return;
             case 2:
-                xy4 xy4Var = (xy4) obj3;
+                wy4 wy4Var = (wy4) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = xy4Var.e;
+                LongSparseArray longSparseArray = wy4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    xy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
-                    xy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
+                    wy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
+                    wy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool3 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        xy4Var.j(j2, new oac(xy4Var, j2, tL_StarGiftAuctionState, (byte) 3));
+                        wy4Var.j(j2, new nac(wy4Var, j2, tL_StarGiftAuctionState, (byte) 3));
                         return;
                     }
-                    xy4Var.f(j2, tL_StarGiftAuctionState);
+                    wy4Var.f(j2, tL_StarGiftAuctionState);
                     return;
                 }
                 return;
@@ -113,10 +113,10 @@ public final class iz implements jic {
                 }
                 return;
             default:
-                zg7 zg7Var = (zg7) obj3;
+                yg7 yg7Var = (yg7) obj3;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (((TLRPC.Bool) obj) != null) {
-                    zg7Var.d3(0, j, true);
+                    yg7Var.d3(0, j, true);
                     return;
                 }
                 return;

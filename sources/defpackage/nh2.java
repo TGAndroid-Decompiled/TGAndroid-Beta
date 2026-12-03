@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
-public final class nh2 extends lc9 {
+public final class nh2 extends kc9 {
     public final Context c;
     public final rh2 d;
 
@@ -16,16 +16,16 @@ public final class nh2 extends lc9 {
     }
 
     @Override
-    public final void A(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof ln6) {
-            ((ln6) view).a();
+    public final void A(od9 od9Var) {
+        View view = od9Var.a;
+        if (view instanceof kn6) {
+            ((kn6) view).a();
         }
     }
 
     @Override
-    public final boolean D(defpackage.pd9 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh2.D(pd9):boolean");
+    public final boolean D(defpackage.od9 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh2.D(od9):boolean");
     }
 
     public final TLObject E(int i) {
@@ -117,17 +117,17 @@ public final class nh2 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh2.t(pd9, int):void");
+    public final void t(defpackage.od9 r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nh2.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         int i2;
         boolean z;
-        stb stbVar;
-        ssa ssaVar;
-        ssa ssaVar2;
+        rtb rtbVar;
+        rsa rsaVar;
+        rsa rsaVar2;
         int i3 = 2;
         int i4 = 0;
         Context context = this.c;
@@ -148,110 +148,110 @@ public final class nh2 extends lc9 {
                 } else {
                     z = false;
                 }
-                ln6 ln6Var = new ln6(this.c, i2, i3, z, null);
-                ln6Var.setDelegate(new mh2(this, (byte) 0));
-                ssaVar2 = ln6Var;
-                ssaVar = ssaVar2;
+                kn6 kn6Var = new kn6(this.c, i2, i3, z, null);
+                kn6Var.setDelegate(new mh2(this, (byte) 0));
+                rsaVar2 = kn6Var;
+                rsaVar = rsaVar2;
                 break;
             case 1:
-                ssaVar = new grb(context);
+                rsaVar = new frb(context);
                 break;
             case 2:
-                ssaVar = new in6(context);
+                rsaVar = new hn6(context);
                 break;
             case 3:
-                ssaVar = new fia(context, (dn9) null);
+                rsaVar = new eia(context, (cn9) null);
                 break;
             case 4:
-                grb grbVar = new grb(context);
+                frb frbVar = new frb(context);
                 if (rh2Var.s) {
-                    grbVar.setText(pf6.M0(2131747956, null));
-                    ssaVar = grbVar;
+                    frbVar.setText(of6.M0(2131747956, null));
+                    rsaVar = frbVar;
                     break;
                 } else if (rh2Var.w) {
-                    grbVar.setText(pf6.M0(2131747955, null));
-                    ssaVar = grbVar;
+                    frbVar.setText(of6.M0(2131747955, null));
+                    rsaVar = frbVar;
                     break;
                 } else {
-                    grbVar.setText(pf6.M0(2131747954, null));
-                    ssaVar = grbVar;
+                    frbVar.setText(of6.M0(2131747954, null));
+                    rsaVar = frbVar;
                     break;
                 }
             case 5:
-                gj5 gj5Var = new gj5(this.c, xtb.L6, 21, 11, false, null);
-                gj5Var.setHeight(43);
-                ssaVar2 = gj5Var;
-                ssaVar = ssaVar2;
+                fj5 fj5Var = new fj5(this.c, wtb.L6, 21, 11, false, null);
+                fj5Var.setHeight(43);
+                rsaVar2 = fj5Var;
+                rsaVar = rsaVar2;
                 break;
             case 6:
-                ssaVar = new osb(context);
+                rsaVar = new nsb(context);
                 break;
             case 7:
             case 14:
-                ssaVar = new tqb(context);
+                rsaVar = new sqb(context);
                 break;
             case 8:
-                stbVar = ((e) rh2Var).resourceProvider;
-                View h95Var = new h95(26, stbVar, context);
-                h95Var.setBackground(null);
-                ssaVar = h95Var;
+                rtbVar = ((e) rh2Var).resourceProvider;
+                View g95Var = new g95(26, rtbVar, context);
+                g95Var.setBackground(null);
+                rsaVar = g95Var;
                 break;
             case 9:
             default:
-                ssa ssaVar3 = new ssa(context, null);
-                ssaVar3.b(rh2Var.p1, null, pf6.M0(2131745020, "SlowmodeOff"), pf6.a0(null, null, 2131745019, 5), pf6.a0(null, null, 2131745019, 10), pf6.a0(null, null, 2131745019, 30), pf6.a0(null, null, 2131745021, 1), pf6.a0(null, null, 2131745021, 5), pf6.a0(null, null, 2131745021, 15), pf6.a0(null, null, 2131745024, 1));
-                ssaVar3.setCallback(new mh2(this, (byte) 1));
-                ssaVar = ssaVar3;
+                rsa rsaVar3 = new rsa(context, null);
+                rsaVar3.b(rh2Var.p1, null, of6.M0(2131745020, "SlowmodeOff"), of6.a0(null, null, 2131745019, 5), of6.a0(null, null, 2131745019, 10), of6.a0(null, null, 2131745019, 30), of6.a0(null, null, 2131745021, 1), of6.a0(null, null, 2131745021, 5), of6.a0(null, null, 2131745021, 15), of6.a0(null, null, 2131745024, 1));
+                rsaVar3.setCallback(new mh2(this, (byte) 1));
+                rsaVar = rsaVar3;
                 break;
             case 10:
-                ssaVar = new ue6(context, ol.M(40.0f), ol.M(120.0f));
+                rsaVar = new te6(context, ol.M(40.0f), ol.M(120.0f));
                 break;
             case 11:
-                ln4 ln4Var = new ln4(context, null);
-                ln4Var.setIsSingleCell(true);
-                ln4Var.setViewType(6);
-                ln4Var.x = false;
-                ln4Var.setUseHeaderOffset(false);
-                ln4Var.setPaddingLeft(ol.M(5.0f));
-                bd9 bd9Var = new bd9(-1, -1);
+                kn4 kn4Var = new kn4(context, null);
+                kn4Var.setIsSingleCell(true);
+                kn4Var.setViewType(6);
+                kn4Var.x = false;
+                kn4Var.setUseHeaderOffset(false);
+                kn4Var.setPaddingLeft(ol.M(5.0f));
+                ad9 ad9Var = new ad9(-1, -1);
                 int M = ol.M(12.0f);
-                ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin = M;
-                ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin = M;
-                ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = ol.M(30.0f);
-                ln4Var.setLayoutParams(bd9Var);
-                ssaVar = ln4Var;
+                ((ViewGroup.MarginLayoutParams) ad9Var).rightMargin = M;
+                ((ViewGroup.MarginLayoutParams) ad9Var).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) ad9Var).topMargin = ol.M(30.0f);
+                kn4Var.setLayoutParams(ad9Var);
+                rsaVar = kn4Var;
                 break;
             case 12:
-                qqb qqbVar = new qqb(23, rh2Var.getResourceProvider(), this.c, false, true);
-                qqbVar.w = (byte) 50;
-                ssaVar = qqbVar;
+                pqb pqbVar = new pqb(23, rh2Var.getResourceProvider(), this.c, false, true);
+                pqbVar.w = (byte) 50;
+                rsaVar = pqbVar;
                 break;
             case 13:
                 ii2 ii2Var = new ii2(this.c, 4, 21, false, rh2Var.getResourceProvider());
                 ii2Var.getCheckBoxRound().setDrawBackgroundAsArc(14);
-                ii2Var.getCheckBoxRound().b(xtb.V6, xtb.g7, xtb.k7);
+                ii2Var.getCheckBoxRound().b(wtb.V6, wtb.g7, wtb.k7);
                 ii2Var.setEnabled(true);
-                ssaVar = ii2Var;
+                rsaVar = ii2Var;
                 break;
             case 15:
-                ssa ssaVar4 = new ssa(context, null);
+                rsa rsaVar4 = new rsa(context, null);
                 Drawable[] drawableArr = {rh2Var.getParentActivity().getDrawable(2131231937), rh2Var.getParentActivity().getDrawable(2131231938), rh2Var.getParentActivity().getDrawable(2131231938), rh2Var.getParentActivity().getDrawable(2131231938), rh2Var.getParentActivity().getDrawable(2131231938)};
                 int i6 = rh2Var.s1;
                 if (i6 > 0) {
                     i4 = i6 - 1;
                 }
-                ssaVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
-                ssaVar4.setCallback(new mh2(this, (byte) 2));
-                ssaVar2 = ssaVar4;
-                ssaVar = ssaVar2;
+                rsaVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
+                rsaVar4.setCallback(new mh2(this, (byte) 2));
+                rsaVar2 = rsaVar4;
+                rsaVar = rsaVar2;
                 break;
             case 16:
-                ssaVar = new uqb(context, rh2Var.getResourceProvider());
+                rsaVar = new tqb(context, rh2Var.getResourceProvider());
                 break;
             case 17:
-                ssaVar = new usa(context, rh2Var.getResourceProvider());
+                rsaVar = new tsa(context, rh2Var.getResourceProvider());
                 break;
         }
-        return new pd9(ssaVar);
+        return new od9(rsaVar);
     }
 }

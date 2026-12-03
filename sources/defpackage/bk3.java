@@ -9,9 +9,9 @@ public final class bk3 extends c02 {
     public final Object A0;
     public final byte z0 = 3;
 
-    public bk3(do9 do9Var, Context context, stb stbVar) {
-        super(2131232714, stbVar, context, true);
-        this.A0 = do9Var;
+    public bk3(co9 co9Var, Context context, rtb rtbVar) {
+        super(2131232714, rtbVar, context, true);
+        this.A0 = co9Var;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class bk3 extends c02 {
             case 1:
                 return false;
             case 2:
-                return ((hm9) this.A0).i0();
+                return ((gm9) this.A0).i0();
             default:
                 return super.b();
         }
@@ -36,12 +36,12 @@ public final class bk3 extends c02 {
             case 1:
                 return true;
             case 2:
-                if (!((hm9) obj).M0 && this.w <= 0) {
+                if (!((gm9) obj).M0 && this.w <= 0) {
                     return false;
                 }
                 return true;
             case 3:
-                if (!((do9) obj).a0 && this.w <= 0) {
+                if (!((co9) obj).a0 && this.w <= 0) {
                     return false;
                 }
                 return true;
@@ -56,11 +56,11 @@ public final class bk3 extends c02 {
         Object obj = this.A0;
         switch (b) {
             case 1:
-                int i = xtb.qg;
+                int i = wtb.qg;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return ((PhotoViewer) obj).y0(i);
             case 4:
-                return xtb.v0(xtb.S5, ((zja) obj).H0);
+                return wtb.v0(wtb.S5, ((yja) obj).H0);
             default:
                 return super.getFillColor();
         }
@@ -85,7 +85,7 @@ public final class bk3 extends c02 {
         switch (this.z0) {
             case 0:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(pf6.G(((rl3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setText(of6.G(((rl3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
                 accessibilityNodeInfo.setClassName(Button.class.getName());
                 accessibilityNodeInfo.setLongClickable(true);
                 accessibilityNodeInfo.setClickable(true);
@@ -96,23 +96,23 @@ public final class bk3 extends c02 {
         }
     }
 
-    public bk3(hm9 hm9Var, Context context, int i, stb stbVar) {
-        super(i, stbVar, context, true);
-        this.A0 = hm9Var;
+    public bk3(gm9 gm9Var, Context context, int i, rtb rtbVar) {
+        super(i, rtbVar, context, true);
+        this.A0 = gm9Var;
     }
 
-    public bk3(zja zjaVar, Context context, stb stbVar) {
-        super(2131232714, stbVar, context, false);
-        this.A0 = zjaVar;
+    public bk3(yja yjaVar, Context context, rtb rtbVar) {
+        super(2131232714, rtbVar, context, false);
+        this.A0 = yjaVar;
     }
 
-    public bk3(rl3 rl3Var, Context context, stb stbVar) {
-        super(2131232714, stbVar, context, false);
+    public bk3(rl3 rl3Var, Context context, rtb rtbVar) {
+        super(2131232714, rtbVar, context, false);
         this.A0 = rl3Var;
     }
 
-    public bk3(PhotoViewer photoViewer, Context context, stb stbVar) {
-        super(2131232714, stbVar, context, false);
+    public bk3(PhotoViewer photoViewer, Context context, rtb rtbVar) {
+        super(2131232714, rtbVar, context, false);
         this.A0 = photoViewer;
     }
 }

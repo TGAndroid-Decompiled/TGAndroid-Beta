@@ -12,10 +12,10 @@ public final class m54 {
                 this.b = bArr;
                 return;
             }
-            h7d.j("bytes is null");
+            g7d.j("bytes is null");
             throw null;
         }
-        h7d.j("encoding is null");
+        g7d.j("encoding is null");
         throw null;
     }
 

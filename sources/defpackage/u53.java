@@ -28,7 +28,7 @@ public final class u53 implements ValueAnimator.AnimatorUpdateListener {
         a63 a63Var = this.b;
         switch (b) {
             case 0:
-                float A = jg4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float A = ig4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
                 float f4 = fArr[0];
                 float f5 = A / f4;
                 fArr[0] = f4 * f5;

@@ -1,23 +1,62 @@
 package defpackage;
-public final class qo5 {
-    public final wtb a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public sg h;
-    public tv1 i;
-    public tv1 j;
-    public wv1 k;
-    public zv1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
 
-    public qo5(wtb wtbVar, int i, boolean z, boolean z2) {
-        this.a = wtbVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-    }
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.FrameLayout;
+import java.util.List;
+import org.telegram.ui.ActionBar.e;
+public interface qo5 {
+    e getBackgroundFragment();
+
+    ky0 getBottomSheet();
+
+    List getFragmentStack();
+
+    e getLastFragment();
+
+    r77 getMessageDrawableOutMediaStart();
+
+    r77 getMessageDrawableOutStart();
+
+    FrameLayout getOverlayContainerView();
+
+    Activity getParentActivity();
+
+    List getPulledDialogs();
+
+    e getSafeLastFragment();
+
+    float getThemeAnimationValue();
+
+    ViewGroup getView();
+
+    Window getWindow();
+
+    void setBackgroundView(View view);
+
+    void setDelegate(mo5 mo5Var);
+
+    void setDrawerLayoutContainer(et3 et3Var);
+
+    void setFragmentPanTranslationOffset(int i);
+
+    void setFragmentStack(List list);
+
+    void setHighlightActionButtons(boolean z);
+
+    void setInBubbleMode(boolean z);
+
+    void setIsSheet(boolean z);
+
+    void setNavigationBarColor(int i);
+
+    void setPulledDialogs(List list);
+
+    void setRemoveActionBarExtraHeight(boolean z);
+
+    void setUseAlphaAnimations(boolean z);
+
+    void setWindow(Window window);
 }

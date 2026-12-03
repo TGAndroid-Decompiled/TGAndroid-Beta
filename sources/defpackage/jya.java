@@ -1,35 +1,31 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class jya implements Runnable {
+public final class jya implements RequestDelegate {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final p0b b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
 
-    public jya(q0b q0bVar, Runnable runnable, j11 j11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
-        this.a = (byte) 0;
-        this.b = runnable;
-        this.c = j11Var;
-        this.d = twoStepVerificationActivity;
+    public jya(p0b p0bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = p0bVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jya.run():void");
-    }
-
-    public jya(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    public jya(Object obj, Object obj2, Runnable runnable, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = runnable;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                ol.d3(new pya(this.b, tLObject, this.c, this.d, tL_error));
+                return;
+            default:
+                ol.d3(new pya(this.b, tL_error, this.c, tLObject, this.d));
+                return;
+        }
     }
 }

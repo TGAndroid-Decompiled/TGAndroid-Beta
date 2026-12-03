@@ -42,7 +42,7 @@ public final class mi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class mi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class mi0 {
             }
             this.h = true;
             this.g = false;
-            new jm5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+            new im5(new y0(this, runnable, (byte) 3)).execute("null");
         }
     }
 
@@ -98,7 +98,7 @@ public final class mi0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            es7.e().k(es7.U4, new Object[0]);
+            ds7.e().k(ds7.U4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new ki0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class mi0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qic(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new pic(this) {
                 public final mi0 b;
 
                 {
@@ -125,11 +125,11 @@ public final class mi0 {
                             return;
                         default:
                             mi0Var.k = ((Float) obj).floatValue();
-                            es7.e().k(298, new Object[0]);
+                            ds7.e().k(298, new Object[0]);
                             return;
                     }
                 }
-            }, new qic(this) {
+            }, new pic(this) {
                 public final mi0 b;
 
                 {
@@ -146,7 +146,7 @@ public final class mi0 {
                             return;
                         default:
                             mi0Var.k = ((Float) obj).floatValue();
-                            es7.e().k(298, new Object[0]);
+                            ds7.e().k(298, new Object[0]);
                             return;
                     }
                 }

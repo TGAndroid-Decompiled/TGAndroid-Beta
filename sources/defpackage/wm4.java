@@ -1,95 +1,78 @@
 package defpackage;
-public final class wm4 {
-    public final ij0 a;
-    public final mj0 b;
-    public jj0 c;
-    public final int d;
 
-    public wm4(kj0 kj0Var, mj0 mj0Var, long j, long j2, long j3, long j4, long j5, int i) {
-        this.b = mj0Var;
-        this.d = i;
-        this.a = new ij0(kj0Var, j, j2, j3, j4, j5);
+import java.util.List;
+public final class wm4 implements ea4 {
+    public ga4 f;
+    public u7c g;
+    public zj7 i;
+    public ym4 j;
+    public int k;
+    public int l;
+    public vm4 m;
+    public int n;
+    public long o;
+    public final byte[] a = new byte[42];
+    public final c38 b = new c38(0, new byte[32768]);
+    public final boolean c = false;
+    public final boolean d = false;
+    public final t21 e = new Object();
+    public byte h = 0;
+
+    @Override
+    public final int b(defpackage.fa4 r32, defpackage.t21 r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wm4.b(fa4, t21):int");
     }
 
-    public static int b(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static int c(bd3 bd3Var, long j, t21 t21Var) {
-        if (j == bd3Var.d) {
-            return 0;
+    @Override
+    public final boolean c(fa4 fa4Var) {
+        bd3 bd3Var = (bd3) fa4Var;
+        nse.a(bd3Var, false, false);
+        c38 c38Var = new c38(4);
+        bd3Var.d(c38Var.a, 0, 4, false);
+        if (c38Var.C() != 1716281667) {
+            return false;
         }
-        t21Var.a = j;
-        return 1;
+        return true;
     }
 
-    public final int a(bd3 bd3Var, t21 t21Var) {
-        boolean z;
-        while (true) {
-            jj0 jj0Var = this.c;
-            jj0Var.getClass();
-            long j = jj0Var.f;
-            long j2 = jj0Var.g;
-            long j3 = jj0Var.h;
-            int i = ((j2 - j) > this.d ? 1 : ((j2 - j) == this.d ? 0 : -1));
-            mj0 mj0Var = this.b;
-            if (i <= 0) {
-                this.c = null;
-                mj0Var.d();
-                return c(bd3Var, j, t21Var);
-            }
-            long j4 = j3 - bd3Var.d;
-            if (j4 >= 0 && j4 <= 262144) {
-                bd3Var.l((int) j4, false);
-                z = true;
-            } else {
-                z = false;
-            }
-            if (!z) {
-                return c(bd3Var, j3, t21Var);
-            }
-            bd3Var.f = 0;
-            lj0 b = mj0Var.b(bd3Var, jj0Var.b);
-            int i2 = b.a;
-            long j5 = b.b;
-            long j6 = b.c;
-            if (i2 != -3) {
-                if (i2 != -2) {
-                    if (i2 != -1) {
-                        if (i2 == 0) {
-                            long j7 = j6 - bd3Var.d;
-                            if (j7 >= 0 && j7 <= 262144) {
-                                bd3Var.l((int) j7, false);
-                            }
-                            this.c = null;
-                            mj0Var.d();
-                            return c(bd3Var, j6, t21Var);
-                        }
-                        knb.g("Invalid case");
-                        return 0;
-                    }
-                    jj0Var.e = j5;
-                    jj0Var.g = j6;
-                    jj0Var.h = jj0.a(jj0Var.b, jj0Var.d, j5, jj0Var.f, j6, jj0Var.c);
-                } else {
-                    jj0Var.d = j5;
-                    jj0Var.f = j6;
-                    jj0Var.h = jj0.a(jj0Var.b, j5, jj0Var.e, j6, jj0Var.g, jj0Var.c);
-                }
-            } else {
-                this.c = null;
-                mj0Var.d();
-                return c(bd3Var, j3, t21Var);
+    @Override
+    public final void d(long j, long j2) {
+        long j3 = 0;
+        if (j == 0) {
+            this.h = (byte) 0;
+        } else {
+            vm4 vm4Var = this.m;
+            if (vm4Var != null) {
+                vm4Var.d(j2);
             }
         }
+        if (j2 != 0) {
+            j3 = -1;
+        }
+        this.o = j3;
+        this.n = 0;
+        this.b.K(0);
     }
 
-    public final void d(long j) {
-        jj0 jj0Var = this.c;
-        if (jj0Var != null && jj0Var.a == j) {
-            return;
-        }
-        ij0 ij0Var = this.a;
-        this.c = new jj0(j, ij0Var.a.d(j), ij0Var.c, ij0Var.d, ij0Var.e, ij0Var.f);
+    @Override
+    public final List e() {
+        gs5 gs5Var = is5.b;
+        return se9.e;
+    }
+
+    @Override
+    public final void f(ga4 ga4Var) {
+        this.f = ga4Var;
+        this.g = ga4Var.e0(0, 1);
+        ga4Var.B();
+    }
+
+    @Override
+    public final ea4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

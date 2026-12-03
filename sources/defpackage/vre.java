@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class vre {
-    public static float a(float f) {
-        return 1.0f - zze.a(f, 0.0f, 1.0f);
+public final class vre implements wv7 {
+    public static final vre a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, new lud(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

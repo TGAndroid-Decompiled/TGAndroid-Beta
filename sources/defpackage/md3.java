@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Map;
-public final class md3 implements vo8 {
+public final class md3 implements uo8 {
     public final byte a;
 
     @Override
@@ -18,8 +18,8 @@ public final class md3 implements vo8 {
                 }
                 return true;
             default:
-                lv5 lv5Var = (lv5) obj;
-                if (!lv5Var.b.equals("com.apple.iTunes") || !lv5Var.c.equals("iTunSMPB")) {
+                kv5 kv5Var = (kv5) obj;
+                if (!kv5Var.b.equals("com.apple.iTunes") || !kv5Var.c.equals("iTunSMPB")) {
                     return false;
                 }
                 return true;

@@ -1,218 +1,155 @@
 package defpackage;
 
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.os.Bundle;
-import android.text.TextUtils;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-public final class aqb extends a17 {
-    public final bqb g;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.ui.LaunchActivity;
+public final class aqb {
+    public static volatile aqb p;
+    public final Context a;
+    public final n17 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final zl6 h = new zl6();
+    public final zl6 i = new zl6();
+    public final zl6 j = new zl6();
+    public final zl6 k = new zl6();
+    public final zl6 l = new zl6();
+    public final ArrayList o = new ArrayList();
 
-    public aqb(bqb bqbVar) {
-        super((byte) 1);
-        this.g = bqbVar;
-    }
-
-    @Override
-    public final void A(String str, Bundle bundle) {
-        t(str);
-    }
-
-    @Override
-    public final void G(long j) {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null) {
-            MediaController.y().j0(t87Var, (float) ((j / 1000.0d) / t87Var.L0()));
+    public aqb(Context context) {
+        this.a = context;
+        int i = xgc.t0;
+        this.c = i;
+        this.d = ol.b1(yg7.s1(i).X3, "auto_lastSelectedDialog", 0L);
+        n17 n17Var = new n17(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = n17Var;
+        a17 a17Var = (a17) n17Var.b;
+        a17Var.a.setFlags(3);
+        n17Var.q0(new zpb(this), null);
+        a17Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        a17Var.a.setExtras(bundle);
+        n17Var.n0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        s87 s87Var = MediaController.y().v0;
+        if (s87Var != null) {
+            r3 = MediaController.y().F() ? 2477828L : 2477830L;
+            if (s87Var.I3()) {
+                r3 |= 48;
+            }
         }
+        n17Var.u0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        n17Var.x0(lka.I0 ? 1 : 0);
+        ds7.e().a(new kx2(this, (byte) 4), ds7.f4);
     }
 
-    @Override
-    public final void M(int i) {
+    public static aqb a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (aqb.class) {
+                if (p == null) {
+                    p = new aqb(musicBrowserService.getApplicationContext());
+                }
+            }
+        }
+        return p;
+    }
+
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (lka.q.length() > 0) {
+            if (!lka.v) {
+                if ((lka.w != 0 && (i = lka.z) != 0 && i + lka.w <= elapsedRealtime) || elapsedRealtime + 5 < lka.z) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(String str, zp6 zp6Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new ypb(str, zp6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            oj7 a0 = oj7.a0(i);
+            a0.a.c(new p49(this, a0, i, (byte) 24));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                ue4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new iya(this, zp6Var, str, (byte) 24), j);
+                return;
+            }
+            ((MediaBrowserService.Result) zp6Var.b).sendResult(d(str));
+        }
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) zp6Var.b).sendResult(d(str));
+    }
+
+    public final java.util.ArrayList d(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aqb.d(java.lang.String):java.util.ArrayList");
+    }
+
+    public final void e(Runnable runnable, long j) {
+        zl6 zl6Var = this.l;
+        ArrayList arrayList = (ArrayList) zl6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        zl6Var.k(j, arrayList2);
+        int i = this.c;
+        oj7 a0 = oj7.a0(i);
+        a0.a.c(new tb7(this, a0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = lka.N0;
         int i2 = 2;
         if (i != 1) {
-            if (i != 2 && i != 3) {
+            if (i != 2) {
                 i2 = 0;
             } else {
                 i2 = 1;
             }
         }
-        mka.D(i2);
-        this.g.f();
-        ol.d3(new ocb(this, (byte) 18));
-    }
-
-    @Override
-    public final void P(int i) {
-        int i2 = 0;
-        boolean z = true;
-        if (i != 1 && i != 2) {
-            z = false;
-        }
-        if (z != mka.I0) {
-            MediaController y = MediaController.y();
-            if (z) {
-                i2 = 2;
-            }
-            y.m0(i2);
-        }
-        this.g.b.x0(mka.I0 ? 1 : 0);
-        ol.d3(new ocb(this, (byte) 18));
-    }
-
-    @Override
-    public final void S() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null && t87Var.I3()) {
-            MediaController.y().W(false);
-        }
-    }
-
-    @Override
-    public final void V() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null && t87Var.I3()) {
-            MediaController.y().X();
-        }
-    }
-
-    @Override
-    public final void Y(long j) {
-        MediaController.y().V((int) j);
-    }
-
-    @Override
-    public final void f(String str) {
-        int i;
-        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
-        bqb bqbVar = this.g;
-        if (equals) {
-            mka.D((mka.N0 + 1) % 3);
-            bqbVar.f();
-        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-            MediaController y = MediaController.y();
-            if (mka.I0) {
-                i = 0;
-            } else {
-                i = 2;
-            }
-            y.m0(i);
-            bqbVar.b.x0(mka.I0 ? 1 : 0);
-        }
-    }
-
-    @Override
-    public final void k() {
-        MediaController.y().T(MediaController.y().v0, true);
-    }
-
-    @Override
-    public final void n() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var == null) {
-            bqb bqbVar = this.g;
-            if (bqbVar.d != 0) {
-                q(ny6.p(new StringBuilder(), bqbVar.d, "_0"), null);
-                return;
-            }
-            return;
-        }
-        MediaController.y().U(t87Var);
-    }
-
-    @Override
-    public final void q(String str, Bundle bundle) {
-        String str2;
-        String str3;
-        bqb bqbVar = this.g;
-        o17 o17Var = bqbVar.b;
-        if (!TextUtils.isEmpty(str)) {
-            String[] split = str.split("_");
-            if (split.length == 2) {
-                try {
-                    long parseLong = Long.parseLong(split[0]);
-                    int parseInt = Integer.parseInt(split[1]);
-                    ArrayList arrayList = (ArrayList) bqbVar.j.f(parseLong);
-                    if (arrayList == null) {
-                        bqbVar.e(new jya(this, str, bundle, (byte) 25), parseLong);
-                        return;
-                    }
-                    ArrayList arrayList2 = (ArrayList) bqbVar.k.f(parseLong);
-                    if (parseInt >= 0 && parseInt < arrayList.size()) {
-                        bqbVar.d = parseLong;
-                        zg7.s1(bqbVar.c).X3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                        MediaController.y().p0(arrayList, (t87) arrayList.get(parseInt), 0L, false, null, 0L);
-                        o17Var.v0(arrayList2);
-                        if (uh3.D(parseLong)) {
-                            TLRPC.User user = (TLRPC.User) bqbVar.h.f(parseLong);
-                            if (user != null) {
-                                str3 = ix2.m(0, user.first_name, user.last_name);
-                            } else {
-                                str3 = "DELETED USER";
-                            }
-                            ((b17) o17Var.b).a.setQueueTitle(str3);
-                            return;
-                        }
-                        TLRPC.Chat chat = (TLRPC.Chat) bqbVar.i.f(-parseLong);
-                        if (chat != null) {
-                            str2 = chat.title;
-                        } else {
-                            str2 = "DELETED CHAT";
-                        }
-                        ((b17) o17Var.b).a.setQueueTitle(str2);
-                    }
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void t(String str) {
-        String str2;
-        String str3;
-        String str4;
-        bqb bqbVar = this.g;
-        ArrayList arrayList = bqbVar.g;
-        if (str != null && str.length() != 0) {
-            String lowerCase = str.toLowerCase();
-            for (int i = 0; i < arrayList.size(); i++) {
-                long longValue = ((Long) arrayList.get(i)).longValue();
-                if (uh3.D(longValue)) {
-                    TLRPC.User user = (TLRPC.User) bqbVar.h.f(longValue);
-                    if (user == null) {
-                        continue;
-                    } else {
-                        String str5 = user.first_name;
-                        if (str5 != null) {
-                            str3 = str5.toLowerCase();
-                        } else {
-                            str3 = null;
-                        }
-                        String str6 = user.last_name;
-                        if (str6 != null) {
-                            str4 = str6.toLowerCase();
-                        } else {
-                            str4 = null;
-                        }
-                        if ((str3 != null && str3.contains(lowerCase)) || (str4 != null && str4.contains(lowerCase))) {
-                            q(longValue + "_0", null);
-                            return;
-                        }
-                    }
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) bqbVar.i.f(-longValue);
-                    if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                        q(longValue + "_0", null);
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void x(String str, Bundle bundle) {
-        q(str, bundle);
+        this.b.w0(i2);
     }
 }

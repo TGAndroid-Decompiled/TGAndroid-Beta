@@ -1,5 +1,5 @@
 package defpackage;
-public final class ga3 extends ulb implements mu4 {
+public final class ga3 extends tlb implements lu4 {
     public Throwable a;
     public byte b;
     public final na3 c;
@@ -16,7 +16,7 @@ public final class ga3 extends ulb implements mu4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((ga3) create((wy2) obj)).invokeSuspend(gfc.a);
+        return ((ga3) create((wy2) obj)).invokeSuspend(ffc.a);
     }
 
     @Override

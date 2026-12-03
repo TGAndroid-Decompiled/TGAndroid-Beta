@@ -1,5 +1,5 @@
 package defpackage;
-public final class af3 implements vo8 {
+public final class af3 implements uo8 {
     public final lf3 a;
     public final gf3 b;
 

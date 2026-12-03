@@ -21,13 +21,13 @@ public final class pb1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((mi4) obj).b(false, true, true);
+                ((li4) obj).b(false, true, true);
                 return;
             case 2:
-                xu9 xu9Var = (xu9) obj;
-                synchronized (xu9Var.b) {
-                    xu9Var.m = true;
-                    xu9Var.b.notifyAll();
+                wu9 wu9Var = (wu9) obj;
+                synchronized (wu9Var.b) {
+                    wu9Var.m = true;
+                    wu9Var.b.notifyAll();
                 }
                 return;
             default:

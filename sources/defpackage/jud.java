@@ -1,22 +1,17 @@
 package defpackage;
+public final class jud implements wv7 {
+    public static final jud a = new Object();
 
-import java.util.AbstractMap;
-public final class jud extends htd {
-    public final pud r;
-
-    public jud(pud pudVar) {
-        super((byte) 4);
-        this.r = pudVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Object get(int i) {
-        xud xudVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(xudVar.c.x.get(i), xudVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.ui.ActionBar.e;
-public final class nw5 extends g96 {
-    public final sw5 N;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class nw5 implements RequestDelegate {
+    public final byte a;
+    public final qw5 b;
 
-    public nw5(sw5 sw5Var, Context context, e eVar, ky0 ky0Var, boolean z) {
-        super(context, eVar, ky0Var, false, z);
-        this.N = sw5Var;
+    public nw5(qw5 qw5Var, byte b) {
+        this.a = b;
+        this.b = qw5Var;
     }
 
     @Override
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        xw5 xw5Var = this.N.c;
-        by0 by0Var = xw5Var.c;
-        int i = xw5.d2;
-        t31 Q = new b41(by0Var, xw5Var.H0).Q(2131624029, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        qw5 qw5Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new ow5(qw5Var, tL_error, tLObject, (byte) 0));
+                return;
+            default:
+                ol.d3(new nk5(qw5Var, tL_error, (byte) 11));
+                return;
+        }
     }
 }

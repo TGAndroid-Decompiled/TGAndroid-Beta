@@ -1,104 +1,76 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.Parcelable;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Matcher;
-public final class xsf extends le9 {
-    public final ev9 a;
+import android.content.ContentResolver;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
+public abstract class xsf {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public xsf(ev9 ev9Var, Looper looper) {
-        super(looper);
-        this.a = ev9Var;
-        Looper.getMainLooper();
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (xsf.class) {
+            if (hashMap.containsKey(str)) {
+                Object obj2 = hashMap.get(str);
+                if (obj2 != null) {
+                    obj = obj2;
+                }
+                return obj;
+            }
+            return null;
+        }
     }
 
-    @Override
-    public final void handleMessage(Message message) {
-        ev9 ev9Var = this.a;
-        ev9Var.getClass();
-        if (message != null) {
-            Object obj = message.obj;
-            if (obj instanceof Intent) {
-                Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new msd());
-                if (intent.hasExtra("google.messenger")) {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
-                    if (parcelableExtra instanceof syd) {
-                        ev9Var.g = (syd) parcelableExtra;
-                    }
-                    if (parcelableExtra instanceof Messenger) {
-                        ev9Var.f = (Messenger) parcelableExtra;
-                    }
-                }
-                Intent intent2 = (Intent) message.obj;
-                String action = intent2.getAction();
-                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
-                        return;
-                    }
-                    return;
-                }
-                String stringExtra = intent2.getStringExtra("registration_id");
-                if (stringExtra == null) {
-                    stringExtra = intent2.getStringExtra("unregistered");
-                }
-                if (stringExtra == null) {
-                    String stringExtra2 = intent2.getStringExtra("error");
-                    if (stringExtra2 == null) {
-                        Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
-                        return;
-                    }
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
-                    }
-                    if (stringExtra2.startsWith("|")) {
-                        String[] split = stringExtra2.split("\\|");
-                        if (split.length > 2 && Objects.equals(split[1], "ID")) {
-                            String str = split[2];
-                            String str2 = split[3];
-                            if (str2.startsWith(":")) {
-                                str2 = str2.substring(1);
-                            }
-                            ev9Var.b(str, intent2.putExtra("error", str2).getExtras());
-                            return;
-                        }
-                        Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
-                        return;
-                    }
-                    lra lraVar = ev9Var.a;
-                    synchronized (lraVar) {
-                        for (int i = 0; i < lraVar.c; i++) {
-                            ev9Var.b((String) lraVar.f(i), intent2.getExtras());
-                        }
-                    }
-                    return;
-                }
-                Matcher matcher = ev9.j.matcher(stringExtra);
-                if (!matcher.matches()) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
-                        return;
-                    }
-                    return;
-                }
-                String group = matcher.group(1);
-                String group2 = matcher.group(2);
-                if (group != null) {
-                    Bundle extras = intent2.getExtras();
-                    extras.putString("registration_id", group2);
-                    ev9Var.b(group, extras);
-                    return;
-                }
-                return;
+    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xsf.b(android.content.ContentResolver, java.lang.String):java.lang.String");
+    }
+
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new pe1(null, (byte) 1));
+        } else if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
+    }
+
+    public static void d(Object obj, String str, String str2) {
+        synchronized (xsf.class) {
+            if (obj == k) {
+                f.put(str, str2);
             }
         }
-        Log.w("Rpc", "Dropping invalid message");
+    }
+
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (xsf.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
+        }
     }
 }

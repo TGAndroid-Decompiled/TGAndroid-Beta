@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 public final class xc3 {
     public final byte[] a = new byte[8];
     public final ArrayDeque b = new ArrayDeque();
-    public final djc c = new djc();
+    public final cjc c = new cjc();
     public nz3 d;
     public byte e;
     public int f;

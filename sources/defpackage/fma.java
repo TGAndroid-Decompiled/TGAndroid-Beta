@@ -1,46 +1,40 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class fma extends fd9 {
-    public final vla a;
-    public final wla b;
-    public final uoa c;
+import android.graphics.Point;
+import org.telegram.ui.ActionBar.e;
+public final class fma implements cc9 {
+    public final ula a;
+    public final toa b;
 
-    public fma(uoa uoaVar, vla vlaVar, wla wlaVar) {
-        this.c = uoaVar;
-        this.a = vlaVar;
-        this.b = wlaVar;
+    public fma(toa toaVar, ula ulaVar) {
+        this.b = toaVar;
+        this.a = ulaVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void g() {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = ol.q;
+            if (point.x > point.y) {
+                eVar.finishPreviewFragment();
+            }
         }
-        this.c.e1 = z;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        uoa uoaVar = this.c;
-        joa[] joaVarArr = uoaVar.w1;
-        wla wlaVar = this.b;
-        vla vlaVar = this.a;
-        uoaVar.z(vlaVar, (mc9) recyclerView, wlaVar);
-        if (i2 != 0 && ((i4 = uoaVar.n0[0].F) == 0 || i4 == 5)) {
-            joaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = vlaVar.F) == 0 || uoa.j0(i3))) {
-            uoa.m1(vlaVar, joaVarArr, true);
-        }
-        vlaVar.h.P0(true);
-        if (vlaVar.G != null) {
-            vlaVar.invalidate();
+    public final boolean mo17h(float r17, float r18, int r19, android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fma.mo17h(float, float, int, android.view.View):boolean");
+    }
+
+    @Override
+    public final void l(float f) {
+        e eVar = this.b.y1;
+        if (eVar != null) {
+            Point point = ol.q;
+            if (point.x > point.y) {
+                eVar.movePreviewFragment(f);
+            }
         }
     }
 }

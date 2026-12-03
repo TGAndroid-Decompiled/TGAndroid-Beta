@@ -1,5 +1,5 @@
 package defpackage;
-public enum r83 implements hv7 {
+public enum r83 implements gv7 {
     COLLECTION_UNKNOWN(0),
     COLLECTION_SDK_NOT_INSTALLED(1),
     COLLECTION_ENABLED(2),

@@ -2,9 +2,10 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 public final class ql3 extends FrameLayout {
     public static final int M = 0;
-    public qb9 E;
+    public pb9 E;
     public boolean F;
     public hk3 G;
     public cm3 H;
@@ -16,14 +17,14 @@ public final class ql3 extends FrameLayout {
     public wp b;
     public sj3 c;
     public wj3 d;
-    public iy5 e;
+    public hy5 e;
     public pl3 f;
     public int h;
     public vj3 n;
-    public e07 r;
+    public d07 r;
     public int s;
     public byte w;
-    public ln4 x;
+    public kn4 x;
     public qj3 y;
 
     public ql3(rl3 rl3Var, Context context) {
@@ -42,7 +43,7 @@ public final class ql3 extends FrameLayout {
     }
 
     public final void b(boolean z) {
-        if (!rl3.V0(this.L)) {
+        if (!((e) this.L).isPaused) {
             rj3 rj3Var = this.K;
             if (z) {
                 ol.r(rj3Var);
@@ -74,14 +75,14 @@ public final class ql3 extends FrameLayout {
             if (rl3Var.j3 && (ql3Var = rl3Var.f0[0]) == this) {
                 rl3Var.A0.j(Math.abs(ql3Var.getTranslationX()) / rl3Var.f0[0].getMeasuredWidth(), rl3Var.f0[1].h);
             }
-            rl3.a0(rl3Var).g();
+            ((e) rl3Var).glassEngine.g();
         }
     }
 
     @Override
     public void setTranslationY(float f) {
         if (getTranslationY() != f) {
-            rl3.Z(this.L).g();
+            ((e) this.L).glassEngine.g();
         }
         super.setTranslationY(f);
     }

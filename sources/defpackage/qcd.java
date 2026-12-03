@@ -1,22 +1,47 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class qcd extends icd {
-    public final WeakReference c;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class qcd implements t35, u35 {
+    public final rcd a;
 
-    public qcd(scd scdVar) {
-        super((byte) 1);
-        this.c = new WeakReference(scdVar);
+    public qcd(rcd rcdVar) {
+        this.a = rcdVar;
     }
 
     @Override
-    public final void U(led ledVar) {
-        scd scdVar = (scd) this.c.get();
-        if (scdVar == null) {
-            return;
+    public final void onConnected(Bundle bundle) {
+        rcd rcdVar = this.a;
+        u2f.h(rcdVar.I);
+        nqa nqaVar = rcdVar.w;
+        u2f.h(nqaVar);
+        nqaVar.B(new pcd(rcdVar));
+    }
+
+    @Override
+    public final void onConnectionFailed(ru2 ru2Var) {
+        boolean z;
+        rcd rcdVar = this.a;
+        ReentrantLock reentrantLock = rcdVar.b;
+        reentrantLock.lock();
+        try {
+            if (rcdVar.x && !ru2Var.b()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                rcdVar.f();
+                rcdVar.b();
+            } else {
+                rcdVar.g(ru2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-        ocd ocdVar = new ocd(this, scdVar, scdVar, ledVar);
-        tcd tcdVar = scdVar.a.e;
-        tcdVar.sendMessage(tcdVar.obtainMessage(1, ocdVar));
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
     }
 }

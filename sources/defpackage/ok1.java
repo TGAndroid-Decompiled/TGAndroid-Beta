@@ -8,7 +8,7 @@ public final class ok1 extends pk1 {
 
     public final boolean equals(Object obj) {
         if (obj instanceof ok1) {
-            if (pv5.a(this.a, ((ok1) obj).a)) {
+            if (ov5.a(this.a, ((ok1) obj).a)) {
                 return true;
             }
             return false;

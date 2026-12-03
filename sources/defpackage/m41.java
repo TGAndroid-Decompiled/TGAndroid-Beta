@@ -1,43 +1,43 @@
 package defpackage;
 
 import android.util.SparseArray;
-public final class m41 implements ha4 {
+public final class m41 implements ga4 {
     public static final t21 s = new Object();
-    public final fa4 a;
+    public final ea4 a;
     public final int b;
-    public final dr4 c;
+    public final cr4 c;
     public final SparseArray d = new SparseArray();
     public boolean e;
     public aj2 f;
     public long h;
-    public k4a n;
-    public dr4[] r;
+    public j4a n;
+    public cr4[] r;
 
-    public m41(fa4 fa4Var, int i, dr4 dr4Var) {
-        this.a = fa4Var;
+    public m41(ea4 ea4Var, int i, cr4 cr4Var) {
+        this.a = ea4Var;
         this.b = i;
-        this.c = dr4Var;
+        this.c = cr4Var;
     }
 
     @Override
     public final void B() {
         SparseArray sparseArray = this.d;
-        dr4[] dr4VarArr = new dr4[sparseArray.size()];
+        cr4[] cr4VarArr = new cr4[sparseArray.size()];
         for (int i = 0; i < sparseArray.size(); i++) {
-            dr4 dr4Var = ((k41) sparseArray.valueAt(i)).d;
-            dr4Var.getClass();
-            dr4VarArr[i] = dr4Var;
+            cr4 cr4Var = ((k41) sparseArray.valueAt(i)).d;
+            cr4Var.getClass();
+            cr4VarArr[i] = cr4Var;
         }
-        this.r = dr4VarArr;
+        this.r = cr4VarArr;
     }
 
     public final hj2 a() {
-        k4a k4aVar = this.n;
-        if (k4aVar instanceof hj2) {
-            return (hj2) k4aVar;
+        j4a j4aVar = this.n;
+        if (j4aVar instanceof hj2) {
+            return (hj2) j4aVar;
         }
-        if (k4aVar instanceof sp6) {
-            return ((sp6) k4aVar).a;
+        if (j4aVar instanceof rp6) {
+            return ((rp6) j4aVar).a;
         }
         return null;
     }
@@ -46,11 +46,11 @@ public final class m41 implements ha4 {
         this.f = aj2Var;
         this.h = j2;
         boolean z = this.e;
-        fa4 fa4Var = this.a;
+        ea4 ea4Var = this.a;
         if (!z) {
-            fa4Var.f(this);
+            ea4Var.f(this);
             if (j != -9223372036854775807L) {
-                fa4Var.d(0L, j);
+                ea4Var.d(0L, j);
             }
             this.e = true;
             return;
@@ -58,7 +58,7 @@ public final class m41 implements ha4 {
         if (j == -9223372036854775807L) {
             j = 0;
         }
-        fa4Var.d(0L, j);
+        ea4Var.d(0L, j);
         int i = 0;
         while (true) {
             SparseArray sparseArray = this.d;
@@ -68,11 +68,11 @@ public final class m41 implements ha4 {
                     k41Var.e = k41Var.c;
                 } else {
                     k41Var.f = j2;
-                    v7c R = aj2Var.R(k41Var.a);
+                    u7c R = aj2Var.R(k41Var.a);
                     k41Var.e = R;
-                    dr4 dr4Var = k41Var.d;
-                    if (dr4Var != null) {
-                        R.g(dr4Var);
+                    cr4 cr4Var = k41Var.d;
+                    if (cr4Var != null) {
+                        R.g(cr4Var);
                     }
                 }
                 i++;
@@ -83,9 +83,9 @@ public final class m41 implements ha4 {
     }
 
     @Override
-    public final v7c e0(int i, int i2) {
+    public final u7c e0(int i, int i2) {
         boolean z;
-        dr4 dr4Var;
+        cr4 cr4Var;
         SparseArray sparseArray = this.d;
         k41 k41Var = (k41) sparseArray.get(i);
         if (k41Var == null) {
@@ -94,24 +94,24 @@ public final class m41 implements ha4 {
             } else {
                 z = false;
             }
-            w2f.p(z);
+            v2f.p(z);
             if (i2 == this.b) {
-                dr4Var = this.c;
+                cr4Var = this.c;
             } else {
-                dr4Var = null;
+                cr4Var = null;
             }
-            k41Var = new k41(i, i2, dr4Var);
+            k41Var = new k41(i, i2, cr4Var);
             aj2 aj2Var = this.f;
             long j = this.h;
             if (aj2Var == null) {
                 k41Var.e = k41Var.c;
             } else {
                 k41Var.f = j;
-                v7c R = aj2Var.R(i2);
+                u7c R = aj2Var.R(i2);
                 k41Var.e = R;
-                dr4 dr4Var2 = k41Var.d;
-                if (dr4Var2 != null) {
-                    R.g(dr4Var2);
+                cr4 cr4Var2 = k41Var.d;
+                if (cr4Var2 != null) {
+                    R.g(cr4Var2);
                 }
             }
             sparseArray.put(i, k41Var);
@@ -120,7 +120,7 @@ public final class m41 implements ha4 {
     }
 
     @Override
-    public final void m0(k4a k4aVar) {
-        this.n = k4aVar;
+    public final void m0(j4a j4aVar) {
+        this.n = j4aVar;
     }
 }

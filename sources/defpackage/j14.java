@@ -59,7 +59,7 @@ public final class j14 implements Runnable {
             default:
                 r44Var.getClass();
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", ygc.h(r44Var.d1).e());
+                bundle.putLong("user_id", xgc.h(r44Var.d1).e());
                 r44Var.Z1.presentFragment(new bw1(bundle));
                 return;
         }

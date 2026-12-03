@@ -8,8 +8,8 @@ public final class l24 extends o04 {
     public final TLRPC.StickerSet M1;
     public final r44 N1;
 
-    public l24(r44 r44Var, e eVar, Context context, stb stbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, stbVar, arrayList);
+    public l24(r44 r44Var, e eVar, Context context, rtb rtbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, rtbVar, arrayList);
         this.N1 = r44Var;
         this.M1 = stickerSet;
     }

@@ -48,7 +48,7 @@ public final class go2 extends View {
                     if (i2 < 6) {
                         f = lo2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
                     } else {
-                        f = lo2.f(dn9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                        f = lo2.f(cn9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
                     }
                     this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
                 }

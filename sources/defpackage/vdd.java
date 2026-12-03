@@ -1,17 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class vdd extends BasePendingResult {
-    public final Status o;
+import com.google.android.gms.common.api.Scope;
+public abstract class vdd {
+    public static final lv5 a;
+    public static final mo b;
 
-    public vdd(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override
-    public final tj9 d(Status status) {
-        return this.o;
+    static {
+        ?? obj = new Object();
+        lv5 lv5Var = new lv5((byte) 2);
+        a = lv5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new mo("SignIn.API", lv5Var, obj);
     }
 }

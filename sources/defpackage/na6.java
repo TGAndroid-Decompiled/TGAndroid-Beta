@@ -1,265 +1,207 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.SpannableString;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
 import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.View;
 import android.view.ViewConfiguration;
-import android.widget.TextView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public class na6 extends TextView {
-    public static Field J;
-    public static Class K;
-    public static Method L;
-    public Object E;
-    public boolean F;
-    public boolean G;
-    public PorterDuffColorFilter H;
-    public int I;
-    public final boolean a;
-    public final ka6 b;
-    public final stb c;
-    public km d;
-    public oa6 e;
-    public ma6 f;
-    public ma6 h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public CharacterStyle w;
-    public int x;
-    public boolean y;
+import java.util.ArrayList;
+public final class na6 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !fc6.e(360928);
 
-    public na6(Context context, stb stbVar) {
-        super(context);
-        this.F = false;
-        this.G = true;
-        this.a = false;
-        this.b = new ka6(this);
-        this.c = stbVar;
+    public na6(CharacterStyle characterStyle, rtb rtbVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(wtb.v0(wtb.Ce, rtbVar));
+        this.j = f;
+        this.k = f2;
+        this.q = Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    public int a() {
-        return 0;
-    }
-
-    public final ClickableSpan b(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
-            return null;
+    public final boolean a(Canvas canvas) {
+        int M;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        float f;
+        float min;
+        boolean z5 = this.r;
+        if (z5) {
+            M = 0;
+        } else {
+            M = ol.M(4.0f);
         }
-        int textPaddingTop = i2 - getTextPaddingTop();
-        int lineForVertical = layout.getLineForVertical(textPaddingTop);
-        float paddingLeft = i - getPaddingLeft();
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, paddingLeft);
-        float lineLeft = layout.getLineLeft(lineForVertical);
-        if (lineLeft <= paddingLeft && layout.getLineWidth(lineForVertical) + lineLeft >= paddingLeft && textPaddingTop >= 0 && textPaddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !ol.B1()) {
-                return clickableSpanArr[0];
+        if (this.a != M) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
+        }
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
+            } else {
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
         }
-        return null;
-    }
-
-    public int c() {
-        return xtb.v0(xtb.Ce, this.c);
-    }
-
-    public int getTextPaddingTop() {
-        int paddingTop = getPaddingTop();
-        if (getGravity() == 17 && getLayout() != null) {
-            return Math.max(0, (((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2) + paddingTop;
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect == null && this.h > 0) {
+            RectF rectF = ol.P;
+            ((ca6) arrayList.get(0)).computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                RectF rectF2 = ol.P;
+                ((ca6) arrayList.get(i)).computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z2 = 0;
+            z3 = z5;
+            z4 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
+        } else {
+            z2 = 0;
+            z3 = z5;
+            z4 = true;
+            f = f3;
         }
-        return paddingTop;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (!this.y) {
-            this.y = true;
-            try {
-                if (K == null) {
-                    Field declaredField = TextView.class.getDeclaredField("mEditor");
-                    J = declaredField;
-                    declaredField.setAccessible(true);
-                    Class<?> cls = Class.forName("android.widget.Editor");
-                    K = cls;
-                    try {
-                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
-                        L = declaredMethod;
-                        declaredMethod.setAccessible(true);
-                    } catch (Exception unused) {
-                    }
-                }
-            } catch (Throwable th) {
-                ve4.g(th, true);
+        if (z3) {
+            for (int i2 = z2; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+            return z2;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.o;
+        if (j < 0) {
+            this.o = elapsedRealtime;
+            j = elapsedRealtime;
+        }
+        float interpolation = j63.f.getInterpolation(Math.min(1.0f, ((float) (elapsedRealtime - j)) / ((float) this.q)));
+        long j2 = this.p;
+        if (j2 < 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, Math.max(0.0f, ((float) ((elapsedRealtime - 75) - j2)) / 100.0f));
+        }
+        float f4 = 1.0f - min;
+        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * f4));
+        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * ol.M(5.0f));
+        for (int i3 = z2; i3 < this.h; i3++) {
+            ((ca6) arrayList.get(i3)).a();
+            canvas.drawPath((Path) arrayList.get(i3), this.c);
+        }
+        this.d.setAlpha((int) (this.f * 0.8f * f4));
+        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * ol.M(5.0f));
+        int i4 = (interpolation > 1.0f ? 1 : (interpolation == 1.0f ? 0 : -1));
+        if (i4 < 0) {
+            float f5 = interpolation * this.n;
+            canvas.save();
+            this.l.reset();
+            this.l.addCircle(f, f2, f5, Path.Direction.CW);
+            canvas.clipPath(this.l);
+            for (int i5 = z2; i5 < this.h; i5++) {
+                canvas.drawPath((Path) arrayList.get(i5), this.d);
+            }
+            canvas.restore();
+        } else {
+            for (int i6 = z2; i6 < this.h; i6++) {
+                canvas.drawPath((Path) arrayList.get(i6), this.d);
             }
         }
-        super.invalidate();
-        if (isHardwareAccelerated()) {
-            try {
-                if (L != null) {
-                    Object obj = this.E;
-                    if (obj == null) {
-                        obj = J.get(this);
-                        this.E = obj;
-                    }
-                    if (obj != null) {
-                        L.invoke(obj, null);
-                    }
-                }
-            } catch (Exception unused2) {
-            }
+        if (i4 >= 0 && this.p < 0) {
+            return z2;
         }
+        return z4;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d = om.update(a(), this, this.d, getLayout());
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        om.release(this, this.d);
-    }
-
-    @Override
-    public void onDraw(android.graphics.Canvas r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.na6.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        int i3 = this.x;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i));
+    public final ca6 b() {
+        ca6 ca6Var;
+        ArrayList arrayList = s;
+        if (!arrayList.isEmpty()) {
+            ca6Var = (ca6) arrayList.remove(0);
+        } else {
+            ca6Var = new ca6(true);
         }
-        super.onMeasure(i, i2);
-        this.d = om.update(a(), this, this.d, getLayout());
+        ca6Var.c = !this.r;
+        ca6Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(ca6Var);
+        this.h = arrayList2.size();
+        return ca6Var;
     }
 
-    @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        ka6 ka6Var = this.b;
-        if (ka6Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan b = b((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (b != null && motionEvent.getAction() == 0) {
-                oa6 oa6Var = new oa6(b, this.c, motionEvent.getX(), motionEvent.getY(), 0);
-                oa6Var.d(c());
-                this.e = oa6Var;
-                ka6Var.a(oa6Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.e.i);
-                int spanEnd = spannableString.getSpanEnd(this.e.i);
-                da6 b2 = this.e.b();
-                b2.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b2);
-                ol.e3(new pw5(this, oa6Var, b, (byte) 13), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                ka6Var.e(true);
-                oa6 oa6Var2 = this.e;
-                if (oa6Var2 != null && (characterStyle = oa6Var2.i) == b) {
-                    ma6 ma6Var = this.f;
-                    if (ma6Var != null) {
-                        ma6Var.a((ClickableSpan) characterStyle);
-                    } else if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.e = null;
-                    return true;
-                }
-                this.e = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                ka6Var.e(true);
-                this.e = null;
-            }
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        if (this.e != null || super.onTouchEvent(motionEvent)) {
-            return true;
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
+    }
+
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
         }
-        return false;
-    }
-
-    public void setDisablePaddingsOffset(boolean z) {
-        this.n = z;
-    }
-
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.r = z;
-    }
-
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.s = z;
-    }
-
-    public void setEmojiColor(int i) {
-        this.G = false;
-        this.H = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        invalidate();
-    }
-
-    public void setLoading(CharacterStyle characterStyle) {
-        if (this.w != characterStyle) {
-            ka6 ka6Var = this.b;
-            ka6Var.f();
-            this.w = characterStyle;
-            ve6 j = ka6.j(getLayout(), characterStyle, getPaddingTop());
-            if (j != null) {
-                int d = d(xtb.v0(xtb.Ce, this.c));
-                j.g(xtb.p1(0.8f, d), xtb.p1(1.3f, d), xtb.p1(1.0f, d), xtb.p1(4.0f, d));
-                j.x.setStrokeWidth(ol.O(1.25f));
-                ka6Var.b(j, null);
-            }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
         }
-    }
-
-    @Override
-    public void setMaxWidth(int i) {
-        this.x = i;
-    }
-
-    public void setOnLinkLongPressListener(ma6 ma6Var) {
-        this.h = ma6Var;
-    }
-
-    public void setOnLinkPressListener(ma6 ma6Var) {
-        this.f = ma6Var;
-    }
-
-    @Override
-    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.d = om.update(a(), this, this.d, getLayout());
-    }
-
-    public na6(Context context) {
-        this(context, null);
-    }
-
-    public na6(Context context, ka6 ka6Var, stb stbVar) {
-        super(context);
-        this.F = false;
-        this.G = true;
-        this.a = true;
-        this.b = ka6Var;
-        this.c = stbVar;
-    }
-
-    public int d(int i) {
-        return i;
     }
 }

@@ -3,9 +3,9 @@ public final class ef3 implements Comparable {
     public final boolean a;
     public final boolean b;
 
-    public ef3(dr4 dr4Var, int i) {
-        this.a = (dr4Var.e & 1) != 0;
-        this.b = ny6.c(i, false);
+    public ef3(cr4 cr4Var, int i) {
+        this.a = (cr4Var.e & 1) != 0;
+        this.b = my6.c(i, false);
     }
 
     @Override

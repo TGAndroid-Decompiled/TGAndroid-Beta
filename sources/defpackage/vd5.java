@@ -1,30 +1,44 @@
 package defpackage;
 
-import android.graphics.RenderNode;
 import android.view.View;
-import android.view.ViewGroup;
-public final class vd5 extends rd5 {
-    public final yd5 h;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+public final class vd5 extends yd3 {
+    public final xd5 F;
 
-    public vd5(yd5 yd5Var) {
-        this.h = yd5Var;
-        this.e = -1;
+    public vd5(xd5 xd5Var) {
+        this.F = xd5Var;
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        qd5 qd5Var = new qd5(viewGroup.getContext());
-        qd5Var.setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
-        pd5 pd5Var = new pd5(qd5Var);
-        yd5 yd5Var = this.h;
-        View view = yd5Var.X0;
-        RenderNode renderNode = yd5Var.V0;
-        float f = yd5Var.W0;
-        qd5 qd5Var2 = pd5Var.v;
-        qd5Var2.H = view;
-        qd5Var2.F = renderNode;
-        qd5Var2.G = f;
-        qd5Var2.setDelegate(yd5Var.Z0);
-        return pd5Var;
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override
+    public final void w(od9 od9Var) {
+        ea9 ea9Var;
+        wd5 wd5Var;
+        xd5 xd5Var = this.F;
+        ud5 ud5Var = xd5Var.T0;
+        int b = od9Var.b();
+        List list = ud5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) ud5Var.c.get(b);
+        }
+        if (groupCallMessage != null && (ea9Var = groupCallMessage.visibleReaction) != null) {
+            View view = od9Var.a;
+            if ((view instanceof pd5) && (wd5Var = xd5Var.Y0) != null) {
+                dd5 dd5Var = ((fb5) wd5Var).a;
+                aa9 aa9Var = new aa9(dd5Var.getContext(), null, dd5Var.z1, (pd5) view, null, 0.0f, 0.0f, ea9Var, dd5Var.a, 1, false);
+                aa9.B = aa9Var;
+                x99 x99Var = aa9Var.i;
+                x99Var.setTag(2131296593, 1);
+                dd5Var.c.addView(x99Var);
+                aa9Var.s = true;
+                aa9Var.y = System.currentTimeMillis();
+            }
+        }
     }
 }

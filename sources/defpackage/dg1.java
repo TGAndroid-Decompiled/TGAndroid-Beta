@@ -33,7 +33,7 @@ public final class dg1 implements Function {
                     }
                     return M0.title;
                 }
-                return mhc.l(xg1Var.getMessagesController().X1(l));
+                return lhc.l(xg1Var.getMessagesController().X1(l));
             default:
                 q90 q90Var = (q90) obj2;
                 d13 d13Var = (d13) obj;
@@ -51,7 +51,7 @@ public final class dg1 implements Function {
                     if (list2 == null) {
                         sb.append(" binaries");
                     }
-                    knb.g(wt2.o("Missing required properties:", sb));
+                    jnb.g(wt2.o("Missing required properties:", sb));
                     return null;
                 }
                 a2.a = new t90(list, v90Var, y03Var, d13Var, w90Var, list2);

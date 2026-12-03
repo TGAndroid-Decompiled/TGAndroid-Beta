@@ -1,17 +1,9 @@
 package defpackage;
-public final class owd implements xv7 {
-    public static final owd a = new Object();
-
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class owd {
+    public static final byte a(char c) {
+        if (c < '~') {
+            return yk1.b[c];
         }
-        throw new ClassCastException();
+        return (byte) 0;
     }
 }

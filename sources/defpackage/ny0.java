@@ -8,8 +8,8 @@ public abstract class ny0 extends lz0 {
     public FrameLayout P1;
     public a61 Q1;
 
-    public ny0(Context context, stb stbVar) {
-        super(context, null, false, false, stbVar);
+    public ny0(Context context, rtb rtbVar) {
+        super(context, null, false, false, rtbVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.O1 = linearLayout;
         linearLayout.setOrientation(1);

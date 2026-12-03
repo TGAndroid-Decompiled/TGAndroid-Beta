@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class qma extends ScrollSlidingTextTabStrip {
-    public final uoa q0;
+import android.view.View;
+public final class qma implements View.OnLayoutChangeListener {
+    public final toa a;
 
-    public qma(uoa uoaVar, Context context, stb stbVar) {
-        super(context, stbVar);
-        this.q0 = uoaVar;
+    public qma(toa toaVar) {
+        this.a = toaVar;
     }
 
     @Override
-    public final int e(int i) {
-        return this.q0.c1(i);
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        r7 r7Var = this.a.q0;
+        if (r7Var == null) {
+            return;
+        }
+        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
     }
 }

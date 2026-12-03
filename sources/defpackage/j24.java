@@ -1,5 +1,5 @@
 package defpackage;
-public final class j24 implements eoc {
+public final class j24 implements doc {
     public final boolean a;
     public final r44 b;
 
@@ -26,7 +26,7 @@ public final class j24 implements eoc {
             }
             if (r44Var.B1 != i2) {
                 r44Var.B1 = i2;
-                zg7.d1().edit().putInt("selected_page", i2).commit();
+                yg7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         if (i == 0) {

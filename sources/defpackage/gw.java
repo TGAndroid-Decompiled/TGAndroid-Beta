@@ -12,12 +12,12 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class gw extends FrameLayout implements vob, yrb {
-    public final sm5 a;
+public final class gw extends FrameLayout implements uob, xrb {
+    public final rm5 a;
     public final px b;
     public final fw c;
     public nw d;
-    public final wob e;
+    public final vob e;
     public int f;
     public int h;
     public int n;
@@ -25,21 +25,21 @@ public final class gw extends FrameLayout implements vob, yrb {
     public TL_iv.pageBlockTable s;
     public final ew w;
 
-    public gw(Activity activity, sm5 sm5Var, px pxVar) {
+    public gw(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
         this.w = new ew(this, (byte) 0);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
-        fw fwVar = new fw(this, activity, sm5Var);
+        fw fwVar = new fw(this, activity, rm5Var);
         this.c = fwVar;
         fwVar.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
         fwVar.setClipToPadding(false);
-        addView(fwVar, tye.c(-2.0f, -1));
-        wob wobVar = new wob(activity, this, ((o) sm5Var).Q0);
-        this.e = wobVar;
-        wobVar.setOrientation(0);
-        wobVar.setRowOrderPreserved(true);
-        fwVar.addView(wobVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(fwVar, sye.c(-2.0f, -1));
+        vob vobVar = new vob(activity, this, ((o) rm5Var).Q0);
+        this.e = vobVar;
+        vobVar.setOrientation(0);
+        vobVar.setRowOrderPreserved(true);
+        fwVar.addView(vobVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
@@ -50,13 +50,13 @@ public final class gw extends FrameLayout implements vob, yrb {
         } else {
             i = 1;
         }
-        wob wobVar = this.e;
-        int childCount = wobVar.getChildCount();
+        vob vobVar = this.e;
+        int childCount = vobVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            pob e = wobVar.e(i2);
-            oob oobVar = e.b;
-            if (oobVar != null) {
-                oobVar.l((ol.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            oob e = vobVar.e(i2);
+            nob nobVar = e.b;
+            if (nobVar != null) {
+                nobVar.l((ol.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -66,7 +66,7 @@ public final class gw extends FrameLayout implements vob, yrb {
     }
 
     @Override
-    public final oob c(TL_iv.pageTableCell pagetablecell, int i) {
+    public final nob c(TL_iv.pageTableCell pagetablecell, int i) {
         Layout.Alignment alignment;
         if (pagetablecell == null) {
             return null;
@@ -119,20 +119,20 @@ public final class gw extends FrameLayout implements vob, yrb {
     }
 
     @Override
-    public final void j(oob oobVar, int i) {
-        if (oobVar instanceof nw) {
-            sm5 sm5Var = this.a;
-            if (!sm5Var.F.isEmpty() && sm5Var.G != null) {
-                nw nwVar = (nw) oobVar;
+    public final void j(nob nobVar, int i) {
+        if (nobVar instanceof nw) {
+            rm5 rm5Var = this.a;
+            if (!rm5Var.F.isEmpty() && rm5Var.G != null) {
+                nw nwVar = (nw) nobVar;
                 String lowerCase = nwVar.d.getText().toString().toLowerCase();
                 int i2 = 0;
                 while (true) {
-                    int indexOf = lowerCase.indexOf(sm5Var.G, i2);
+                    int indexOf = lowerCase.indexOf(rm5Var.G, i2);
                     if (indexOf >= 0) {
-                        int length = sm5Var.G.length() + indexOf;
+                        int length = rm5Var.G.length() + indexOf;
                         if (indexOf == 0 || ol.J1(lowerCase.charAt(indexOf - 1))) {
                             StaticLayout staticLayout = nwVar.d;
-                            this.b.E.put(sm5Var.G + this.s + nwVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
+                            this.b.E.put(rm5Var.G + this.s + nwVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
                         }
                         i2 = length;
                     } else {
@@ -149,12 +149,12 @@ public final class gw extends FrameLayout implements vob, yrb {
         if (nwVar != null) {
             arrayList.add(nwVar);
         }
-        wob wobVar = this.e;
-        int childCount = wobVar.getChildCount();
+        vob vobVar = this.e;
+        int childCount = vobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            oob oobVar = wobVar.e(i).b;
-            if (oobVar != null) {
-                arrayList.add(oobVar);
+            nob nobVar = vobVar.e(i).b;
+            if (nobVar != null) {
+                arrayList.add(nobVar);
             }
         }
     }
@@ -166,12 +166,12 @@ public final class gw extends FrameLayout implements vob, yrb {
         if (nwVar != null) {
             nwVar.k(this);
         }
-        wob wobVar = this.e;
-        int childCount = wobVar.getChildCount();
+        vob vobVar = this.e;
+        int childCount = vobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            oob oobVar = wobVar.e(i).b;
-            if (oobVar != null) {
-                oobVar.k(this);
+            nob nobVar = vobVar.e(i).b;
+            if (nobVar != null) {
+                nobVar.k(this);
             }
         }
     }
@@ -183,12 +183,12 @@ public final class gw extends FrameLayout implements vob, yrb {
         if (nwVar != null) {
             nwVar.h(this);
         }
-        wob wobVar = this.e;
-        int childCount = wobVar.getChildCount();
+        vob vobVar = this.e;
+        int childCount = vobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            oob oobVar = wobVar.e(i).b;
-            if (oobVar != null) {
-                oobVar.h(this);
+            nob nobVar = vobVar.e(i).b;
+            if (nobVar != null) {
+                nobVar.h(this);
             }
         }
     }
@@ -199,22 +199,22 @@ public final class gw extends FrameLayout implements vob, yrb {
             return;
         }
         nw nwVar = this.d;
-        sm5 sm5Var = this.a;
+        rm5 rm5Var = this.a;
         if (nwVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            o.s(sm5Var, canvas, this, 0);
+            o.s(rm5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, sm5Var, this.s, getMeasuredHeight());
+        o.r(canvas, rm5Var, this.s, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -249,15 +249,15 @@ public final class gw extends FrameLayout implements vob, yrb {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            sm5 sm5Var = this.a;
+            rm5 rm5Var = this.a;
             if (i5 > 0) {
                 int M2 = ol.M(i5 * 14);
                 this.f = M2;
-                M = op8.C(sm5Var, 18.0f, M2);
+                M = np8.C(rm5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                sm5Var.getClass();
+                rm5Var.getClass();
                 this.n = ol.M(18.0f);
                 M = ol.M(36.0f);
             }
@@ -279,7 +279,7 @@ public final class gw extends FrameLayout implements vob, yrb {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - gwVar.f, 1073741824);
             fw fwVar = gwVar.c;
             fwVar.measure(makeMeasureSpec, 0);
-            i3 = dn9.w(8.0f, fwVar.getMeasuredHeight(), i4);
+            i3 = cn9.w(8.0f, fwVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = gwVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += ol.M(8.0f);
@@ -296,14 +296,14 @@ public final class gw extends FrameLayout implements vob, yrb {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         gw gwVar;
         MotionEvent motionEvent2;
-        wob wobVar = this.e;
-        int childCount = wobVar.getChildCount();
+        vob vobVar = this.e;
+        int childCount = vobVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            pob e = wobVar.e(i);
-            oob oobVar = e.b;
-            if (oobVar instanceof nw) {
-                nw nwVar = (nw) oobVar;
+            oob e = vobVar.e(i);
+            nob nobVar = e.b;
+            if (nobVar instanceof nw) {
+                nw nwVar = (nw) nobVar;
                 fw fwVar = this.c;
                 gw gwVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -332,22 +332,22 @@ public final class gw extends FrameLayout implements vob, yrb {
         boolean z;
         int i;
         this.s = pageblocktable;
-        int i2 = xtb.d6;
+        int i2 = wtb.d6;
         ((o) this.a).getClass();
-        ol.u3(this.c, xtb.w0(null, i2, false));
-        wob wobVar = this.e;
-        wobVar.R.clear();
-        wobVar.L.clear();
-        wobVar.i();
-        wobVar.setDrawLines(this.s.bordered);
-        wobVar.setStriped(this.s.striped);
+        ol.u3(this.c, wtb.w0(null, i2, false));
+        vob vobVar = this.e;
+        vobVar.R.clear();
+        vobVar.L.clear();
+        vobVar.i();
+        vobVar.setDrawLines(this.s.bordered);
+        vobVar.setStriped(this.s.striped);
         px pxVar = this.b;
         if (pxVar != null && pxVar.H) {
             z = true;
         } else {
             z = false;
         }
-        wobVar.setRtl(z);
+        vobVar.setRtl(z);
         if (!this.s.rows.isEmpty()) {
             TL_iv.pageTableRow pagetablerow = this.s.rows.get(0);
             int size = pagetablerow.cells.size();
@@ -378,14 +378,14 @@ public final class gw extends FrameLayout implements vob, yrb {
                     i9 = 1;
                 }
                 if (pagetablecell.text != null) {
-                    wobVar.c(pagetablecell, i6, i5, i8);
+                    vobVar.c(pagetablecell, i6, i5, i8);
                 } else {
-                    wobVar.b(i6, i5, i8, i9);
+                    vobVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        wobVar.setColumnCount(i);
+        vobVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

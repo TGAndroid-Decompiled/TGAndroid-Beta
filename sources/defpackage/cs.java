@@ -5,23 +5,23 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class cs extends t5f {
+public final class cs extends s5f {
     public final byte a;
 
     public cs(byte b) {
         this.a = b;
     }
 
-    public static g74 c(d38 d38Var) {
-        String v = d38Var.v();
+    public static g74 c(c38 c38Var) {
+        String v = c38Var.v();
         v.getClass();
-        String v2 = d38Var.v();
+        String v2 = c38Var.v();
         v2.getClass();
-        return new g74(v, v2, d38Var.u(), d38Var.u(), Arrays.copyOfRange(d38Var.a, d38Var.b, d38Var.c));
+        return new g74(v, v2, c38Var.u(), c38Var.u(), Arrays.copyOfRange(c38Var.a, c38Var.b, c38Var.c));
     }
 
     @Override
-    public final ak7 b(ck7 ck7Var, ByteBuffer byteBuffer) {
+    public final zj7 b(bk7 bk7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
@@ -78,9 +78,9 @@ public final class cs extends t5f {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new ak7(arrayList);
+                return new zj7(arrayList);
             default:
-                return new ak7(c(new d38(byteBuffer.limit(), byteBuffer.array())));
+                return new zj7(c(new c38(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

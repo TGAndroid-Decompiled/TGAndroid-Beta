@@ -1,103 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class s57 extends r94 {
-    public final gsa X;
-    public final z57 Y;
+public final class s57 extends kp {
+    public final y57 c;
 
-    public s57(z57 z57Var) {
-        super(100, false);
-        this.Y = z57Var;
-        this.X = new Object();
+    public s57(y57 y57Var) {
+        this.c = y57Var;
     }
 
     @Override
-    public final gsa B1(int i) {
-        z57 z57Var;
-        TLRPC.PhotoSize x;
-        float f;
-        p57 p57Var = this.Y.f;
-        gsa gsaVar = this.X;
-        int i2 = 0;
-        gsaVar.c = false;
-        if (i == 0) {
-            gsaVar.a = this.m;
-            gsaVar.b = z57Var.e.h;
-            gsaVar.c = true;
-            return gsaVar;
-        }
-        int i3 = i - 1;
-        if (p57Var.I() == null && p57Var.V == null) {
-            i = i3;
-        }
-        gsaVar.a = 0.0f;
-        gsaVar.b = 0.0f;
-        Object J = p57Var.J(i);
-        if (J instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
-            TLRPC.Document document = botInlineResult.document;
-            if (document != null) {
-                TLRPC.PhotoSize x2 = qe4.x(document.thumbs, 90, false, null, false);
-                float f2 = 100.0f;
-                if (x2 != null) {
-                    f = x2.w;
-                } else {
-                    f = 100.0f;
-                }
-                gsaVar.a = f;
-                if (x2 != null) {
-                    f2 = x2.h;
-                }
-                gsaVar.b = f2;
-                while (i2 < botInlineResult.document.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
-                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        gsaVar.a = documentAttribute.w;
-                        gsaVar.b = documentAttribute.h;
-                        return gsaVar;
-                    }
-                }
-            } else if (botInlineResult.content != null) {
-                while (i2 < botInlineResult.content.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
-                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        gsaVar.a = documentAttribute2.w;
-                        gsaVar.b = documentAttribute2.h;
-                        return gsaVar;
-                    }
-                }
-            } else if (botInlineResult.thumb != null) {
-                while (i2 < botInlineResult.thumb.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
-                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        gsaVar.a = documentAttribute3.w;
-                        gsaVar.b = documentAttribute3.h;
-                        return gsaVar;
-                    }
-                }
-            } else {
-                TLRPC.Photo photo = botInlineResult.photo;
-                if (photo != null && (x = qe4.x(photo.sizes, ol.Z0(false), false, null, false)) != null) {
-                    gsaVar.a = x.w;
-                    gsaVar.b = x.h;
-                }
+    public final int i(int i) {
+        y57 y57Var = this.c;
+        o57 o57Var = y57Var.f;
+        if (i != 0) {
+            int i2 = i - 1;
+            Object J = o57Var.J(i2);
+            if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+                return 100;
             }
+            if (J instanceof TLRPC.Document) {
+                return 20;
+            }
+            if (o57Var.I() != null || o57Var.V != null) {
+                i = i2;
+            }
+            r57 r57Var = y57Var.d;
+            r57Var.z1();
+            return r57Var.R.get(i);
         }
-        return gsaVar;
-    }
-
-    @Override
-    public final int z() {
-        p57 p57Var = this.Y.f;
-        if (p57Var.I() == null && p57Var.V == null) {
-            return A();
-        }
-        return A() - 1;
+        return 100;
     }
 }

@@ -42,11 +42,11 @@ public final class vj {
     public static vj k(double d, wj wjVar) {
         wj wjVar2 = wj.b;
         if (wjVar == wjVar2) {
-            return new vj((long) ((d / zg7.s1(ygc.t0).l4.k.i) * 1.0E9d), wjVar2).o(2);
+            return new vj((long) ((d / yg7.s1(xgc.t0).l4.k.i) * 1.0E9d), wjVar2).o(2);
         }
         wj wjVar3 = wj.a;
         if (wjVar == wjVar3) {
-            return new vj((long) (((d * 100000.0d) / zg7.s1(ygc.t0).l4.A3.i) * 1.0E9d), wjVar3).o(0);
+            return new vj((long) (((d * 100000.0d) / yg7.s1(xgc.t0).l4.B3.i) * 1.0E9d), wjVar3).o(0);
         }
         return h(0L, wjVar);
     }
@@ -89,7 +89,7 @@ public final class vj {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(pf6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(of6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -129,10 +129,10 @@ public final class vj {
     public final double f() {
         wj wjVar = this.a;
         if (wjVar == wj.a) {
-            return ((c() / 1000.0d) * zg7.s1(ygc.t0).l4.A3.i) / 100.0d;
+            return ((c() / 1000.0d) * yg7.s1(xgc.t0).l4.B3.i) / 100.0d;
         }
         if (wjVar == wj.b) {
-            return c() * zg7.s1(ygc.t0).l4.k.i;
+            return c() * yg7.s1(xgc.t0).l4.k.i;
         }
         return 0.0d;
     }
@@ -144,20 +144,20 @@ public final class vj {
             int ordinal = wjVar.ordinal();
             if (ordinal != 0) {
                 if (ordinal == 1) {
-                    return pf6.H(' ', "TonCount", (int) a());
+                    return of6.H(' ', "TonCount", (int) a());
                 }
                 return "";
             }
-            return pf6.H(' ', "StarsCount", (int) a());
+            return of6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = wjVar.ordinal();
         if (ordinal2 != 0) {
             if (ordinal2 != 1) {
                 return "";
             }
-            return pf6.a0(null, null, 2131743689, b());
+            return of6.a0(null, null, 2131743689, b());
         }
-        return pf6.a0(null, null, 2131744756, b());
+        return of6.a0(null, null, 2131744756, b());
     }
 
     public final boolean l() {

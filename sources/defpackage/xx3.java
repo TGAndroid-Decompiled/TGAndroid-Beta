@@ -35,7 +35,7 @@ public final class xx3 implements Runnable {
         int i;
         int i2;
         TLRPC.TL_messages_reportFeedEvents tL_messages_reportFeedEvents;
-        rc4 rc4Var;
+        qc4 qc4Var;
         int i3;
         int i4;
         long j;
@@ -48,9 +48,9 @@ public final class xx3 implements Runnable {
         switch (this.a) {
             case 0:
                 t31.e();
-                dq8 dq8Var = new dq8((e) new ov0((r18) this.b), 14, false);
-                dq8Var.setOnDismissListener(new h5((byte) 6));
-                dq8Var.show();
+                cq8 cq8Var = new cq8((e) new ov0((q18) this.b), 14, false);
+                cq8Var.setOnDismissListener(new h5((byte) 6));
+                cq8Var.show();
                 return;
             case 1:
                 ((jy3) this.b).F();
@@ -62,7 +62,7 @@ public final class xx3 implements Runnable {
                 ry3 ry3Var = qy3Var.O;
                 cz3 cz3Var = ry3Var.s;
                 int i9 = cz3.y1;
-                hw6 d0 = hw6.d0(cz3Var.a);
+                gw6 d0 = gw6.d0(cz3Var.a);
                 String str = qy3Var.I;
                 if ("premium".equalsIgnoreCase(str)) {
                     ArrayList j0 = d0.j0(7, false);
@@ -94,7 +94,7 @@ public final class xx3 implements Runnable {
                     String[] G0 = ol.G0();
                     String[] strArr = qy3Var.K;
                     if (strArr == null || !Arrays.equals(G0, strArr)) {
-                        hw6.d0(cz3Var.a).O(G0, false);
+                        gw6.d0(cz3Var.a).O(G0, false);
                     }
                     qy3Var.K = G0;
                     d0.X(G0, qy3Var.I, false, new bw2(qy3Var, str, d0, (byte) 8), false, false, false, true, 50);
@@ -117,10 +117,10 @@ public final class xx3 implements Runnable {
                     if (i11 > arrayList4.size() - 1) {
                         zy3Var.k = 0;
                     }
-                    z89 z89Var = zy3Var.j;
-                    z89Var.e((fa9) arrayList4.get(zy3Var.k));
+                    y89 y89Var = zy3Var.j;
+                    y89Var.e((ea9) arrayList4.get(zy3Var.k));
                     zy3Var.j = zy3Var.i;
-                    zy3Var.i = z89Var;
+                    zy3Var.i = y89Var;
                     zy3Var.p.invalidate();
                     return;
                 }
@@ -172,37 +172,37 @@ public final class xx3 implements Runnable {
                 return;
             case 10:
                 t84 t84Var = (t84) this.b;
-                jx4 jx4Var = t84Var.C;
+                ix4 ix4Var = t84Var.C;
                 Context context = t84Var.e;
-                String str2 = hic.a;
+                String str2 = gic.a;
                 int generateAudioSessionId = g10.e(context).generateAudioSessionId();
                 if (generateAudioSessionId == -1) {
                     generateAudioSessionId = 0;
                 }
-                jx4Var.getClass();
+                ix4Var.getClass();
                 Looper myLooper = Looper.myLooper();
-                if (myLooper == ((tmb) jx4Var.c).a.getLooper()) {
-                    obj = jx4Var.e;
+                if (myLooper == ((smb) ix4Var.c).a.getLooper()) {
+                    obj = ix4Var.e;
                 } else {
-                    if (myLooper == ((tmb) jx4Var.b).a.getLooper()) {
+                    if (myLooper == ((smb) ix4Var.b).a.getLooper()) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    w2f.p(z);
-                    obj = jx4Var.f;
+                    v2f.p(z);
+                    obj = ix4Var.f;
                 }
                 if (((Integer) obj).intValue() != generateAudioSessionId) {
                     Integer valueOf = Integer.valueOf(generateAudioSessionId);
-                    jx4Var.f = valueOf;
-                    we0 we0Var = new we0(jx4Var, valueOf, (byte) 0);
-                    tmb tmbVar = (tmb) jx4Var.c;
-                    if (tmbVar.a.getLooper().getThread().isAlive()) {
-                        tmbVar.e(we0Var);
+                    ix4Var.f = valueOf;
+                    we0 we0Var = new we0(ix4Var, valueOf, (byte) 0);
+                    smb smbVar = (smb) ix4Var.c;
+                    if (smbVar.a.getLooper().getThread().isAlive()) {
+                        smbVar.e(we0Var);
                     }
-                    tmb tmbVar2 = t84Var.l.h;
-                    smb b = tmbVar2.b(40, generateAudioSessionId, 0);
-                    Handler handler = tmbVar2.a;
+                    smb smbVar2 = t84Var.l.h;
+                    rmb b = smbVar2.b(40, generateAudioSessionId, 0);
+                    Handler handler = smbVar2.a;
                     Message message = b.a;
                     message.getClass();
                     handler.sendMessageAtFrontOfQueue(message);
@@ -216,86 +216,86 @@ public final class xx3 implements Runnable {
                 t84Var2.f1(0, 0);
                 return;
             case 12:
-                sl8 sl8Var = (sl8) this.b;
+                rl8 rl8Var = (rl8) this.b;
                 try {
-                    synchronized (sl8Var) {
+                    synchronized (rl8Var) {
                     }
-                    sl8Var.a.d(sl8Var.c, sl8Var.d);
-                    sl8Var.a(true);
+                    rl8Var.a.d(rl8Var.c, rl8Var.d);
+                    rl8Var.a(true);
                     return;
                 } catch (f84 e) {
-                    bmd.d("ExoPlayerImplInternal", "Unexpected error delivering message on external thread.", e);
-                    knb.h(e);
+                    amd.d("ExoPlayerImplInternal", "Unexpected error delivering message on external thread.", e);
+                    jnb.h(e);
                     return;
                 }
             case 13:
-                new owa(((rh5) this.b).getContext()).show();
+                new nwa(((qh5) this.b).getContext()).show();
                 return;
             case 14:
                 int i13 = 0;
-                ra4 ra4Var = (ra4) this.b;
-                LongSparseArray longSparseArray = ra4Var.c;
+                qa4 qa4Var = (qa4) this.b;
+                LongSparseArray longSparseArray = qa4Var.c;
                 while (longSparseArray.size() > 0) {
                     int i14 = i13;
                     long keyAt = longSparseArray.keyAt(i14);
                     HashMap hashMap = (HashMap) longSparseArray.valueAt(i14);
                     longSparseArray.removeAt(i14);
                     ArrayList arrayList6 = new ArrayList(hashMap.keySet());
-                    ra4Var.d.addAll(arrayList6);
-                    qac qacVar = new qac(ra4Var, keyAt, arrayList6, hashMap, (byte) 4);
+                    qa4Var.d.addAll(arrayList6);
+                    pac pacVar = new pac(qa4Var, keyAt, arrayList6, hashMap, (byte) 4);
                     if (arrayList6.isEmpty()) {
-                        qacVar.a(new ArrayList());
+                        pacVar.a(new ArrayList());
                     } else {
-                        pj7 a0 = pj7.a0(ra4Var.a);
-                        a0.a.c(new dx2(a0, arrayList6, qacVar, (byte) 23));
+                        oj7 a0 = oj7.a0(qa4Var.a);
+                        a0.a.c(new dx2(a0, arrayList6, pacVar, (byte) 23));
                     }
                     i13 = 0;
                 }
                 longSparseArray.clear();
                 return;
             case 15:
-                ((oc4) this.b).b();
+                ((nc4) this.b).b();
                 return;
             case 16:
-                ((vc4) this.b).a();
+                ((uc4) this.b).a();
                 return;
             case 17:
                 String str3 = "feed.likePost";
-                bd4 bd4Var = (bd4) this.b;
-                HashMap hashMap2 = bd4Var.c;
-                uc4 uc4Var = bd4Var.a;
-                String str4 = uc4Var.a;
-                ArrayList arrayList7 = bd4Var.b;
-                bd4Var.h = false;
-                bd4Var.g = false;
-                if (!bd4Var.f) {
-                    bd4Var.b();
-                    int i15 = ygc.t0;
+                ad4 ad4Var = (ad4) this.b;
+                HashMap hashMap2 = ad4Var.c;
+                tc4 tc4Var = ad4Var.a;
+                String str4 = tc4Var.a;
+                ArrayList arrayList7 = ad4Var.b;
+                ad4Var.h = false;
+                ad4Var.g = false;
+                if (!ad4Var.f) {
+                    ad4Var.b();
+                    int i15 = xgc.t0;
                     for (int i16 = 0; i16 < 4; i16++) {
-                        if (str4.equals(wc4.i(i16))) {
+                        if (str4.equals(vc4.i(i16))) {
                             i15 = i16;
                         }
                     }
-                    int g = wc4.g(i15);
+                    int g = vc4.g(i15);
                     int size = arrayList7.size();
                     Iterator it = arrayList7.iterator();
                     while (it.hasNext()) {
-                        zc4 zc4Var = (zc4) it.next();
-                        int i17 = g - zc4Var.j;
-                        Integer num = zc4Var.i;
+                        yc4 yc4Var = (yc4) it.next();
+                        int i17 = g - yc4Var.j;
+                        Integer num = yc4Var.i;
                         if (num != null) {
                             i5 = num.intValue() / 1000;
                         } else {
                             i5 = 0;
                         }
                         if (i17 - i5 >= 3600) {
-                            zc4Var.toString();
+                            yc4Var.toString();
                             it.remove();
-                            hashMap2.remove(Long.valueOf(zc4Var.c));
+                            hashMap2.remove(Long.valueOf(yc4Var.c));
                         }
                     }
                     if (arrayList7.size() < size) {
-                        bd4Var.c();
+                        ad4Var.c();
                     }
                     if (!arrayList7.isEmpty()) {
                         ArrayList arrayList8 = new ArrayList();
@@ -305,13 +305,13 @@ public final class xx3 implements Runnable {
                         while (i18 < size2) {
                             Object obj2 = arrayList7.get(i18);
                             int i19 = i18 + 1;
-                            zc4 zc4Var2 = (zc4) obj2;
-                            if (hashMap2.containsKey(Long.valueOf(zc4Var2.c))) {
+                            yc4 yc4Var2 = (yc4) obj2;
+                            if (hashMap2.containsKey(Long.valueOf(yc4Var2.c))) {
                                 arrayList = arrayList9;
                             } else {
                                 arrayList = arrayList8;
                             }
-                            arrayList.add(zc4Var2);
+                            arrayList.add(yc4Var2);
                             i18 = i19;
                         }
                         arrayList7.clear();
@@ -320,27 +320,27 @@ public final class xx3 implements Runnable {
                         if (arrayList8.isEmpty()) {
                             min = 1;
                         } else {
-                            min = Math.min(bd4Var.j, arrayList8.size());
+                            min = Math.min(ad4Var.j, arrayList8.size());
                         }
                         for (int i20 = 0; i20 < min; i20++) {
-                            zc4 zc4Var3 = (zc4) arrayList7.get(i20);
-                            if (zc4Var3.g.equals("feed.likePost") || zc4Var3.g.equals("feed.dislikePost")) {
+                            yc4 yc4Var3 = (yc4) arrayList7.get(i20);
+                            if (yc4Var3.g.equals("feed.likePost") || yc4Var3.g.equals("feed.dislikePost")) {
                                 min = Math.max(1, i20);
                             }
                         }
                         ArrayList arrayList10 = new ArrayList(arrayList7.subList(0, min));
-                        bd4Var.f = true;
-                        int i21 = bd4Var.k + 1;
-                        bd4Var.k = i21;
-                        jf jfVar = new jf(bd4Var, i21, arrayList10, (byte) 5);
+                        ad4Var.f = true;
+                        int i21 = ad4Var.k + 1;
+                        ad4Var.k = i21;
+                        jf jfVar = new jf(ad4Var, i21, arrayList10, (byte) 5);
                         int i22 = -1;
                         for (int i23 = 0; i23 < 4; i23++) {
-                            if (str4.equals(wc4.i(i23))) {
+                            if (str4.equals(vc4.i(i23))) {
                                 i22 = i23;
                             }
                         }
                         if (i22 < 0) {
-                            wc4.e.postRunnable(new tc4(jfVar, (byte) 0), 0L);
+                            vc4.e.postRunnable(new sc4(jfVar, (byte) 0), 0L);
                             i = i21;
                         } else {
                             TLRPC.TL_messages_reportFeedEvents tL_messages_reportFeedEvents2 = new TLRPC.TL_messages_reportFeedEvents();
@@ -349,32 +349,32 @@ public final class xx3 implements Runnable {
                             while (i24 < size3) {
                                 Object obj3 = arrayList10.get(i24);
                                 i24++;
-                                zc4 zc4Var4 = (zc4) obj3;
+                                yc4 yc4Var4 = (yc4) obj3;
                                 int i25 = size3;
-                                long j2 = zc4Var4.a;
-                                xc4 xc4Var = zc4Var4.f;
+                                long j2 = yc4Var4.a;
+                                wc4 wc4Var = yc4Var4.f;
                                 i2 = i8;
-                                int i26 = zc4Var4.d;
+                                int i26 = yc4Var4.d;
                                 String str5 = str3;
                                 i = i21;
-                                TLRPC.InputPeer j3 = wc4.j(i22, j2, zc4Var4.b, zc4Var4.k, zc4Var4.l);
+                                TLRPC.InputPeer j3 = vc4.j(i22, j2, yc4Var4.b, yc4Var4.k, yc4Var4.l);
                                 if (j3 == null) {
-                                    wc4.e.postRunnable(new tc4(jfVar, (byte) 1), 0L);
-                                } else if (!zc4Var4.g.equals(str5) && !zc4Var4.g.equals("feed.dislikePost")) {
+                                    vc4.e.postRunnable(new sc4(jfVar, (byte) 1), 0L);
+                                } else if (!yc4Var4.g.equals(str5) && !yc4Var4.g.equals("feed.dislikePost")) {
                                     TLRPC.TL_inputFeedEvent tL_inputFeedEvent = new TLRPC.TL_inputFeedEvent();
                                     tL_inputFeedEvent.peer = j3;
                                     tL_inputFeedEvent.msg_id = i26;
-                                    tL_inputFeedEvent.action = zc4Var4.g;
-                                    tL_inputFeedEvent.surface = zc4Var4.e;
+                                    tL_inputFeedEvent.action = yc4Var4.g;
+                                    tL_inputFeedEvent.surface = yc4Var4.e;
                                     tL_inputFeedEvent.flags = 96;
-                                    if (xc4Var != null) {
-                                        String str6 = xc4Var.c;
+                                    if (wc4Var != null) {
+                                        String str6 = wc4Var.c;
                                         if (str6 != null) {
                                             i3 = 4;
                                         } else {
                                             i3 = i2;
                                         }
-                                        Long l = xc4Var.a;
+                                        Long l = wc4Var.a;
                                         if (l != null) {
                                             i4 = 3;
                                         } else {
@@ -387,21 +387,21 @@ public final class xx3 implements Runnable {
                                             j = 0;
                                         }
                                         tL_inputFeedEvent.recommendation_id = j;
-                                        tL_inputFeedEvent.recommendation_rank = xc4Var.b;
+                                        tL_inputFeedEvent.recommendation_rank = wc4Var.b;
                                         tL_inputFeedEvent.recommendation_role = str6;
                                     }
-                                    String str7 = zc4Var4.h;
+                                    String str7 = yc4Var4.h;
                                     if (str7 != null) {
                                         tL_inputFeedEvent.flags |= 8;
                                         tL_inputFeedEvent.kind = str7;
                                     }
-                                    Integer num2 = zc4Var4.i;
+                                    Integer num2 = yc4Var4.i;
                                     if (num2 != null) {
                                         tL_inputFeedEvent.flags |= 16;
                                         tL_inputFeedEvent.duration_ms = num2.intValue();
                                     }
-                                    tL_inputFeedEvent.event_time = zc4Var4.j;
-                                    tL_inputFeedEvent.random_id = zc4Var4.c;
+                                    tL_inputFeedEvent.event_time = yc4Var4.j;
+                                    tL_inputFeedEvent.random_id = yc4Var4.c;
                                     tL_messages_reportFeedEvents2.events.add(tL_inputFeedEvent);
                                     str3 = str5;
                                     size3 = i25;
@@ -415,14 +415,14 @@ public final class xx3 implements Runnable {
                                     tL_feed_dislikePost.msg_id = i26;
                                     tL_feed_likePost.msg_id = i26;
                                     tL_messages_reportFeedEvents = tL_feed_dislikePost;
-                                    if (zc4Var4.g.equals(str5)) {
+                                    if (yc4Var4.g.equals(str5)) {
                                         tL_messages_reportFeedEvents = tL_feed_likePost;
                                     }
                                     int[] iArr = {i2};
                                     int i27 = i22;
-                                    ol.d3(new ob7(uc4Var, iArr, i27, tL_messages_reportFeedEvents, jfVar, (byte) 14));
-                                    rc4Var = new rc4((byte) 1, i27, iArr);
-                                    wc4.e.postRunnable(new et6(bd4Var, i, rc4Var, arrayList10, (byte) 23), 60000L);
+                                    ol.d3(new nb7(tc4Var, iArr, i27, tL_messages_reportFeedEvents, jfVar, (byte) 14));
+                                    qc4Var = new qc4((byte) 1, i27, iArr);
+                                    vc4.e.postRunnable(new dt6(ad4Var, i, qc4Var, arrayList10, (byte) 23), 60000L);
                                     return;
                                 }
                             }
@@ -431,13 +431,13 @@ public final class xx3 implements Runnable {
                             tL_messages_reportFeedEvents = tL_messages_reportFeedEvents2;
                             int[] iArr2 = {i2};
                             int i272 = i22;
-                            ol.d3(new ob7(uc4Var, iArr2, i272, tL_messages_reportFeedEvents, jfVar, (byte) 14));
-                            rc4Var = new rc4((byte) 1, i272, iArr2);
-                            wc4.e.postRunnable(new et6(bd4Var, i, rc4Var, arrayList10, (byte) 23), 60000L);
+                            ol.d3(new nb7(tc4Var, iArr2, i272, tL_messages_reportFeedEvents, jfVar, (byte) 14));
+                            qc4Var = new qc4((byte) 1, i272, iArr2);
+                            vc4.e.postRunnable(new dt6(ad4Var, i, qc4Var, arrayList10, (byte) 23), 60000L);
                             return;
                         }
-                        rc4Var = null;
-                        wc4.e.postRunnable(new et6(bd4Var, i, rc4Var, arrayList10, (byte) 23), 60000L);
+                        qc4Var = null;
+                        vc4.e.postRunnable(new dt6(ad4Var, i, qc4Var, arrayList10, (byte) 23), 60000L);
                         return;
                     }
                     return;
@@ -447,27 +447,27 @@ public final class xx3 implements Runnable {
                 FfmpegAudioWaveformLoader.a((FfmpegAudioWaveformLoader) this.b);
                 return;
             case 19:
-                bf4 bf4Var = (bf4) this.b;
-                bf4Var.c();
+                af4 af4Var = (af4) this.b;
+                af4Var.c();
                 try {
-                    bf4Var.c.executeFast("DELETE FROM paths WHERE 1").stepThis().dispose();
-                    bf4Var.c.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();
+                    af4Var.c.executeFast("DELETE FROM paths WHERE 1").stepThis().dispose();
+                    af4Var.c.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
             case 20:
                 TLRPC.TL_theme tL_theme = (TLRPC.TL_theme) this.b;
-                ArrayList arrayList11 = xtb.F;
+                ArrayList arrayList11 = wtb.F;
                 int size4 = arrayList11.size();
                 for (int i28 = 0; i28 < size4; i28++) {
-                    TLRPC.TL_theme tL_theme2 = ((wtb) arrayList11.get(i28)).G;
+                    TLRPC.TL_theme tL_theme2 = ((vtb) arrayList11.get(i28)).G;
                     if (tL_theme2 != null && tL_theme2.id == tL_theme.id) {
                         TLRPC.Document document2 = tL_theme2.document;
                         if (document2 != null && (document = tL_theme.document) != null) {
                             document2.file_reference = document.file_reference;
-                            xtb.w1(true, false);
+                            wtb.w1(true, false);
                             return;
                         }
                         return;
@@ -476,72 +476,72 @@ public final class xx3 implements Runnable {
                 return;
             case 21:
                 FilesMigrationService.d = false;
-                FilesMigrationService filesMigrationService = (FilesMigrationService) ((kg4) this.b).b;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) ((jg4) this.b).b;
                 filesMigrationService.stopForeground(true);
                 filesMigrationService.stopSelf();
                 return;
             case 22:
-                ((dh4) this.b).j0(true);
+                ((ch4) this.b).j0(true);
                 return;
             case 23:
-                ((bh4) this.b).a.getBackground().setState(new int[0]);
+                ((ah4) this.b).a.getBackground().setState(new int[0]);
                 return;
             case 24:
-                aj4 aj4Var = (aj4) ((zi4) this.b).g;
-                ArrayList arrayList12 = aj4Var.h;
-                if (!ygc.h(ygc.t0).p()) {
+                zi4 zi4Var = (zi4) ((yi4) this.b).g;
+                ArrayList arrayList12 = zi4Var.h;
+                if (!xgc.h(xgc.t0).p()) {
                     for (int i29 = 0; i29 < arrayList12.size(); i29++) {
-                        if (((wi4) arrayList12.get(i29)).e && i29 != 0) {
-                            p30 p30Var = aj4Var.J;
-                            aj4 aj4Var2 = (aj4) p30Var.e;
-                            ArrayList arrayList13 = aj4Var2.h;
-                            SparseIntArray sparseIntArray2 = aj4Var2.m0;
+                        if (((vi4) arrayList12.get(i29)).e && i29 != 0) {
+                            p30 p30Var = zi4Var.J;
+                            zi4 zi4Var2 = (zi4) p30Var.e;
+                            ArrayList arrayList13 = zi4Var2.h;
+                            SparseIntArray sparseIntArray2 = zi4Var2.m0;
                             int size5 = arrayList13.size();
                             if (i29 >= 0 && i29 < size5) {
-                                ArrayList T0 = zg7.s1(ygc.t0).T0();
+                                ArrayList T0 = yg7.s1(xgc.t0).T0();
                                 int i30 = sparseIntArray2.get(i29);
-                                int i31 = ((wi4) arrayList13.get(i29)).a;
+                                int i31 = ((vi4) arrayList13.get(i29)).a;
                                 for (int i32 = i29 - 1; i32 >= 0; i32--) {
                                     sparseIntArray2.put(i32 + 1, sparseIntArray2.get(i32));
                                 }
-                                fg7 fg7Var = (fg7) T0.remove(i29);
-                                fg7Var.f = 0;
-                                T0.add(0, fg7Var);
+                                eg7 eg7Var = (eg7) T0.remove(i29);
+                                eg7Var.f = 0;
+                                T0.add(0, eg7Var);
                                 sparseIntArray2.put(0, i30);
-                                arrayList13.add(0, (wi4) arrayList13.remove(i29));
-                                ((wi4) arrayList13.get(0)).a = i31;
+                                arrayList13.add(0, (vi4) arrayList13.remove(i29));
+                                ((vi4) arrayList13.get(0)).a = i31;
                                 for (int i33 = 0; i33 <= i29; i33++) {
-                                    ((wi4) arrayList13.get(i33)).a = i33;
-                                    ((fg7) T0.get(i33)).f = i33;
+                                    ((vi4) arrayList13.get(i33)).a = i33;
+                                    ((eg7) T0.get(i33)).f = i33;
                                 }
                                 for (int i34 = 0; i34 <= i29; i34++) {
-                                    if (aj4Var2.L == i34) {
+                                    if (zi4Var2.L == i34) {
                                         if (i34 == i29) {
                                             i7 = 0;
                                         } else {
                                             i7 = i34 + 1;
                                         }
-                                        aj4Var2.M = i7;
-                                        aj4Var2.L = i7;
+                                        zi4Var2.M = i7;
+                                        zi4Var2.L = i7;
                                     }
-                                    if (aj4Var2.s0 == i34) {
+                                    if (zi4Var2.s0 == i34) {
                                         if (i34 == i29) {
                                             i6 = 0;
                                         } else {
                                             i6 = i34 + 1;
                                         }
-                                        aj4Var2.t0 = i6;
-                                        aj4Var2.s0 = i6;
+                                        zi4Var2.t0 = i6;
+                                        zi4Var2.s0 = i6;
                                     }
                                 }
                                 p30Var.j(i29, 0);
-                                aj4Var2.K.r(((wi4) arrayList13.get(i29)).a, i31);
-                                aj4Var2.o();
-                                aj4Var2.E = true;
-                                aj4Var2.G.setItemAnimator(aj4Var2.u0);
+                                zi4Var2.K.r(((vi4) arrayList13.get(i29)).a, i31);
+                                zi4Var2.o();
+                                zi4Var2.E = true;
+                                zi4Var2.G.setItemAnimator(zi4Var2.u0);
                             }
-                            aj4Var.G.z0(0);
-                            aj4Var.g();
+                            zi4Var.G.z0(0);
+                            zi4Var.g();
                             return;
                         }
                     }
@@ -549,37 +549,37 @@ public final class xx3 implements Runnable {
                 }
                 return;
             case 25:
-                uj4 uj4Var = (uj4) this.b;
-                ol.r(uj4Var.o0);
-                uj4Var.a.a(false, true);
+                tj4 tj4Var = (tj4) this.b;
+                ol.r(tj4Var.o0);
+                tj4Var.a.a(false, true);
                 return;
             case 26:
-                uj4 uj4Var2 = ((ij4) this.b).a;
-                uj4Var2.h(uj4Var2.F, uj4Var2.G, uj4Var2.I, uj4Var2.H, uj4Var2.E, uj4Var2.K, uj4Var2.x, false);
+                tj4 tj4Var2 = ((hj4) this.b).a;
+                tj4Var2.h(tj4Var2.F, tj4Var2.G, tj4Var2.I, tj4Var2.H, tj4Var2.E, tj4Var2.K, tj4Var2.x, false);
                 return;
             case 27:
                 ((FiltersSetupActivity) ((ru) this.b).g3).getMessagesController().p3();
                 return;
             case 28:
-                zj4 zj4Var = (zj4) this.b;
-                zj4Var.s.a();
-                zj4Var.n.invalidate();
-                zj4Var.I.g0(true);
+                yj4 yj4Var = (yj4) this.b;
+                yj4Var.s.a();
+                yj4Var.n.invalidate();
+                yj4Var.I.g0(true);
                 return;
             default:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) ((zi4) this.b).g;
-                if (!ygc.h(ygc.t0).p()) {
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) ((yi4) this.b).g;
+                if (!xgc.h(xgc.t0).p()) {
                     ArrayList T02 = filtersSetupActivity.getMessagesController().T0();
                     int i35 = 0;
                     while (true) {
                         if (i35 < T02.size()) {
-                            if (((fg7) T02.get(i35)).d() && i35 != 0) {
+                            if (((eg7) T02.get(i35)).d() && i35 != 0) {
                                 FiltersSetupActivity filtersSetupActivity2 = filtersSetupActivity.b.e;
                                 ArrayList arrayList14 = filtersSetupActivity2.getMessagesController().G0;
                                 if (i35 >= 0 && i35 < arrayList14.size()) {
-                                    arrayList14.add(0, (fg7) arrayList14.remove(i35));
+                                    arrayList14.add(0, (eg7) arrayList14.remove(i35));
                                     for (int i36 = 0; i36 <= i35; i36++) {
-                                        ((fg7) arrayList14.get(i36)).f = i36;
+                                        ((eg7) arrayList14.get(i36)).f = i36;
                                     }
                                     filtersSetupActivity2.e = true;
                                     filtersSetupActivity2.g0(true);
@@ -589,7 +589,7 @@ public final class xx3 implements Runnable {
                                     filtersSetupActivity.fragmentView.performHapticFeedback(3, 1);
                                 } catch (Exception unused2) {
                                 }
-                                b41.b0(filtersSetupActivity).J(2131624018, ol.T2(pf6.a0("LimitReachedReorderFolder", null, 2131748687, pf6.M0(2131750764, null))), pf6.M0(2131746749, null), 5000, false, new xj4(filtersSetupActivity, (byte) 2)).j();
+                                b41.b0(filtersSetupActivity).J(2131624018, ol.T2(of6.a0("LimitReachedReorderFolder", null, 2131748687, of6.M0(2131750764, null))), of6.M0(2131746749, null), 5000, false, new wj4(filtersSetupActivity, (byte) 2)).j();
                             } else {
                                 i35++;
                             }
@@ -601,9 +601,9 @@ public final class xx3 implements Runnable {
         }
     }
 
-    public xx3(d94 d94Var, sl8 sl8Var) {
+    public xx3(d94 d94Var, rl8 rl8Var) {
         this.a = (byte) 12;
-        this.b = sl8Var;
+        this.b = rl8Var;
     }
 
     public xx3(Object obj, byte b) {

@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wb5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fe5 b;
-    public final ed5 c;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
+public final class wb5 extends a {
+    public final wi2 I1;
+    public final dd5 J1;
 
-    public wb5(ed5 ed5Var, fe5 fe5Var, byte b) {
-        this.a = b;
-        this.c = ed5Var;
-        this.b = fe5Var;
+    public wb5(dd5 dd5Var, LaunchActivity launchActivity, wi2 wi2Var) {
+        super(launchActivity, null);
+        this.J1 = dd5Var;
+        this.I1 = wi2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ed5 ed5Var = this.c;
-        fe5 fe5Var = this.b;
-        switch (b) {
-            case 0:
-                if (fe5Var.getParent() != null) {
-                    ed5Var.b.removeView(fe5Var);
-                    return;
-                }
-                return;
-            default:
-                if (fe5Var.getParent() != null) {
-                    ed5Var.b.removeView(fe5Var);
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - ol.M(1.0f));
+            wi2 wi2Var = this.I1;
+            wi2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            wi2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.J1.b.invalidate();
         }
     }
 }

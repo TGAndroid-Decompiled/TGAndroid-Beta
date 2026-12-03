@@ -11,7 +11,7 @@ public final class ym3 extends LinearLayout {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int w0 = xtb.w0(null, xtb.d6, false);
+        int w0 = wtb.w0(null, wtb.d6, false);
         Paint paint = this.b;
         if (paint.getColor() != w0) {
             paint.setColor(w0);

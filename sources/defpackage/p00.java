@@ -7,16 +7,16 @@ public final class p00 {
     public static final p00 d;
     public final int a;
     public final int b;
-    public final vs5 c;
+    public final us5 c;
 
     static {
         p00 p00Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            ?? bs5Var = new bs5(4);
+            ?? as5Var = new as5(4);
             for (int i = 1; i <= 10; i++) {
-                bs5Var.c(Integer.valueOf(hic.t(i)));
+                as5Var.c(Integer.valueOf(gic.t(i)));
             }
-            p00Var = new p00(2, bs5Var.g());
+            p00Var = new p00(2, as5Var.g());
         } else {
             p00Var = new p00(2, 10);
         }
@@ -25,9 +25,9 @@ public final class p00 {
 
     public p00(int i, Set set) {
         this.a = i;
-        vs5 q = vs5.q(set);
+        us5 q = us5.q(set);
         this.c = q;
-        vfc n = q.n();
+        ufc n = q.n();
         int i2 = 0;
         while (n.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
@@ -52,11 +52,11 @@ public final class p00 {
     public final int hashCode() {
         int hashCode;
         int i = ((this.a * 31) + this.b) * 31;
-        vs5 vs5Var = this.c;
-        if (vs5Var == null) {
+        us5 us5Var = this.c;
+        if (us5Var == null) {
             hashCode = 0;
         } else {
-            hashCode = vs5Var.hashCode();
+            hashCode = us5Var.hashCode();
         }
         return i + hashCode;
     }

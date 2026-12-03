@@ -28,7 +28,7 @@ public final class WebRtcAudioUtils {
                 case 9:
                     return "MP3";
                 default:
-                    return dn9.k(i, "Invalid encoding: ");
+                    return cn9.k(i, "Invalid encoding: ");
             }
         }
         return "INVALID";
@@ -132,7 +132,7 @@ public final class WebRtcAudioUtils {
                 return "TYPE_BLE_SPEAKER";
             case 28:
             default:
-                return jg4.n(i, "TYPE_UNKNOWN(", ")");
+                return ig4.n(i, "TYPE_UNKNOWN(", ")");
             case 29:
                 return "TYPE_HDMI_EARC";
             case 30:

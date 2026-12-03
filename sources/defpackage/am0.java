@@ -79,7 +79,7 @@ public final class am0 extends ViewOutlineProvider {
                 boolean z = chatAttachAlertPhotoLayout.p0;
                 if (z) {
                     RectF rectF2 = ol.P;
-                    rectF2.set(jg4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
+                    rectF2.set(ig4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
                     outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
                     return;
                 } else if (!z && !chatAttachAlertPhotoLayout.n0) {
@@ -101,7 +101,7 @@ public final class am0 extends ViewOutlineProvider {
                     return;
                 }
             case 6:
-                outline.setRoundRect(0, ((p97) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(8.0f));
+                outline.setRoundRect(0, ((o97) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(8.0f));
                 return;
             case 7:
                 int M3 = ol.M(12.0f);
@@ -109,37 +109,37 @@ public final class am0 extends ViewOutlineProvider {
                 outline.setRoundRect(M3, ol.M(12.0f) + aVar.getBottom(), view.getWidth() - ol.M(12.0f), ol.M(16.0f) + view.getMeasuredHeight(), ol.M(16.0f));
                 return;
             case 8:
-                xpc xpcVar = (xpc) obj;
-                float f4 = xpcVar.R;
+                wpc wpcVar = (wpc) obj;
+                float f4 = wpcVar.R;
                 if (f4 >= 0.0f) {
                     if (f4 < 1.0f) {
                         outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                         return;
                     } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), xpcVar.R);
+                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), wpcVar.R);
                         return;
                     }
-                } else if (!xpcVar.N) {
+                } else if (!wpcVar.N) {
                     outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                     return;
                 } else {
                     int measuredWidth = view.getMeasuredWidth();
                     int measuredHeight = view.getMeasuredHeight();
-                    if (xpcVar.N) {
+                    if (wpcVar.N) {
                         f2 = ol.M(4.0f);
                     }
                     outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
                     return;
                 }
             default:
-                ksc kscVar = (ksc) obj;
-                int i3 = (kscVar.b > 1.0f ? 1 : (kscVar.b == 1.0f ? 0 : -1));
-                float f5 = kscVar.P;
+                jsc jscVar = (jsc) obj;
+                int i3 = (jscVar.b > 1.0f ? 1 : (jscVar.b == 1.0f ? 0 : -1));
+                float f5 = jscVar.P;
                 if (i3 < 0) {
-                    outline.setRect((int) f5, (int) kscVar.O, (int) (view.getMeasuredWidth() - kscVar.P), (int) (view.getMeasuredHeight() - kscVar.O));
+                    outline.setRect((int) f5, (int) jscVar.O, (int) (view.getMeasuredWidth() - jscVar.P), (int) (view.getMeasuredHeight() - jscVar.O));
                     return;
                 } else {
-                    outline.setRoundRect((int) f5, (int) kscVar.O, (int) (view.getMeasuredWidth() - kscVar.P), (int) (view.getMeasuredHeight() - kscVar.O), kscVar.b);
+                    outline.setRoundRect((int) f5, (int) jscVar.O, (int) (view.getMeasuredWidth() - jscVar.P), (int) (view.getMeasuredHeight() - jscVar.O), jscVar.b);
                     return;
                 }
         }

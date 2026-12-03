@@ -26,9 +26,9 @@ public final class h22 extends d6 {
                 k22Var2.J(i);
                 return;
             default:
-                bra braVar = w22Var.h2;
+                ara araVar = w22Var.h2;
                 if (i == -100) {
-                    braVar.U(w22Var.l2, w22Var.q2);
+                    araVar.U(w22Var.l2, w22Var.q2);
                     return;
                 } else if (i == -101) {
                     w22Var.s2.callOnClick();
@@ -41,7 +41,7 @@ public final class h22 extends d6 {
                     }
                     return;
                 } else if (i == -103) {
-                    braVar.U(w22Var.o2, w22Var.w2);
+                    araVar.U(w22Var.o2, w22Var.w2);
                     return;
                 } else if (i != -1 && (k22Var = w22Var.j4) != null) {
                     k22Var.J(i);

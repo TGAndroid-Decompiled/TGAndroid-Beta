@@ -16,7 +16,7 @@ public final class dd2 extends jd2 {
     public final void a() {
         float f;
         boolean z;
-        l87 l87Var;
+        k87 k87Var;
         rd2 rd2Var;
         int i;
         int i2;
@@ -31,8 +31,8 @@ public final class dd2 extends jd2 {
         if (i3 != 3 && i3 != 4) {
             float f2 = 0.0f;
             if (i3 == 2) {
-                t87 t87Var = ld2Var.T5;
-                if (t87Var != null && t87Var.O3()) {
+                s87 s87Var = ld2Var.T5;
+                if (s87Var != null && s87Var.O3()) {
                     z = true;
                 } else {
                     z = false;
@@ -47,7 +47,7 @@ public final class dd2 extends jd2 {
                         if (i4 == i) {
                             float[] fArr = ld2.Md;
                             int i5 = i4 << 1;
-                            float M = ol.M(mka.T0);
+                            float M = ol.M(lka.T0);
                             fArr[i5 + 1] = M;
                             fArr[i5] = M;
                         } else if (((ld2Var.F6 && ld2Var.M == null) || ld2Var.G) && (i4 == 2 || i4 == 3)) {
@@ -55,9 +55,9 @@ public final class dd2 extends jd2 {
                             int i6 = i4 << 1;
                             int i7 = i6 + 1;
                             if (ld2Var.G) {
-                                i2 = Math.min(5, mka.T0);
+                                i2 = Math.min(5, lka.T0);
                             } else {
-                                i2 = mka.T0;
+                                i2 = lka.T0;
                             }
                             float M2 = ol.M(i2);
                             fArr2[i7] = M2;
@@ -69,7 +69,7 @@ public final class dd2 extends jd2 {
                     fArr3[i8 + 1] = 0.0f;
                     fArr3[i8] = 0.0f;
                 }
-                if (!z && !ld2Var.K && (l87Var = ld2Var.M) == null && (l87Var == null || ((rd2Var = ld2Var.x2) != null && rd2Var.b))) {
+                if (!z && !ld2Var.K && (k87Var = ld2Var.M) == null && (k87Var == null || ((rd2Var = ld2Var.x2) != null && rd2Var.b))) {
                     this.c.moveTo(rectF.left + ol.M(6.0f), rectF.top);
                     this.c.lineTo(rectF.left + ol.M(6.0f), (rectF.bottom - ol.M(6.0f)) - ol.M(5.0f));
                     RectF rectF2 = ol.P;

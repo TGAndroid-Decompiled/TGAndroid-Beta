@@ -11,9 +11,9 @@ public final class z13 {
     public static final HashMap f;
     public static final String g;
     public final Context a;
-    public final tp5 b;
+    public final sp5 b;
     public final pr c;
-    public final em4 d;
+    public final dm4 d;
     public final gd1 e;
 
     static {
@@ -26,28 +26,28 @@ public final class z13 {
         g = "Crashlytics Android SDK/20.1.1";
     }
 
-    public z13(Context context, tp5 tp5Var, pr prVar, em4 em4Var, gd1 gd1Var) {
+    public z13(Context context, sp5 sp5Var, pr prVar, dm4 dm4Var, gd1 gd1Var) {
         this.a = context;
-        this.b = tp5Var;
+        this.b = sp5Var;
         this.c = prVar;
-        this.d = em4Var;
+        this.d = dm4Var;
         this.e = gd1Var;
     }
 
-    public static v90 c(hea heaVar, int i) {
+    public static v90 c(gea geaVar, int i) {
         v90 v90Var;
-        String str = (String) heaVar.b;
-        String str2 = (String) heaVar.a;
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) heaVar.c;
+        String str = (String) geaVar.b;
+        String str2 = (String) geaVar.a;
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) geaVar.c;
         int i2 = 0;
         if (stackTraceElementArr == null) {
             stackTraceElementArr = new StackTraceElement[0];
         }
-        hea heaVar2 = (hea) heaVar.d;
+        gea geaVar2 = (gea) geaVar.d;
         if (i >= 8) {
-            hea heaVar3 = heaVar2;
-            while (heaVar3 != null) {
-                heaVar3 = (hea) heaVar3.d;
+            gea geaVar3 = geaVar2;
+            while (geaVar3 != null) {
+                geaVar3 = (gea) geaVar3.d;
                 i2++;
             }
         }
@@ -55,8 +55,8 @@ public final class z13 {
         List d = d(stackTraceElementArr, 4);
         if (d != null) {
             byte b = (byte) (0 | 1);
-            if (heaVar2 != null && i3 == 0) {
-                v90Var = c(heaVar2, i + 1);
+            if (geaVar2 != null && i3 == 0) {
+                v90Var = c(geaVar2, i + 1);
             } else {
                 v90Var = null;
             }
@@ -67,10 +67,10 @@ public final class z13 {
             if ((b & 1) == 0) {
                 sb.append(" overflowCount");
             }
-            knb.g(wt2.o("Missing required properties:", sb));
+            jnb.g(wt2.o("Missing required properties:", sb));
             return null;
         }
-        h7d.j("Null frames");
+        g7d.j("Null frames");
         return null;
     }
 
@@ -122,10 +122,10 @@ public final class z13 {
             if ((b & 2) == 0) {
                 sb.append(" size");
             }
-            knb.g(wt2.o("Missing required properties:", sb));
+            jnb.g(wt2.o("Missing required properties:", sb));
             return null;
         }
-        h7d.j("Null name");
+        g7d.j("Null name");
         return null;
     }
 

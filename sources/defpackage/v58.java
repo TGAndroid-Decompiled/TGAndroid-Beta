@@ -1,15 +1,22 @@
 package defpackage;
-public final class v58 implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public v58(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import java.util.TimerTask;
+public final class v58 extends TimerTask {
+    public final w58 a;
+
+    public v58(w58 w58Var) {
+        this.a = w58Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v58.run():void");
+        w58 w58Var = this.a;
+        if (w58Var.w == null) {
+            return;
+        }
+        double currentTimeMillis = System.currentTimeMillis();
+        w58Var.E = (int) (w58Var.E - (currentTimeMillis - w58Var.G));
+        w58Var.G = currentTimeMillis;
+        ol.d3(new u58(this, (byte) 0));
     }
 }

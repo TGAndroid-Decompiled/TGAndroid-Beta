@@ -256,7 +256,7 @@ public final class um0 {
             paint = null;
         }
         if (c != null && z) {
-            c.setAlpha((int) jg4.z(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) ig4.z(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
             paint.setAlpha(255);

@@ -1,16 +1,21 @@
 package defpackage;
+public final class uf4 extends xy2 {
+    public wf4 a;
+    public df4 b;
+    public boolean c;
+    public Object d;
+    public final wf4 e;
+    public int f;
 
-import java.util.LinkedHashSet;
-public final class uf4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final fea a;
-    public final mu4 b;
-    public final ku4 c;
+    public uf4(wf4 wf4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = wf4Var;
+    }
 
-    public uf4(fea feaVar, mu4 mu4Var, ku4 ku4Var) {
-        this.a = feaVar;
-        this.b = mu4Var;
-        this.c = ku4Var;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

@@ -66,8 +66,8 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public emb getSwatch() {
-        return new emb(this.a, this.b, a(this.a));
+    public dmb getSwatch() {
+        return new dmb(this.a, this.b, a(this.a));
     }
 
     @Override
@@ -101,9 +101,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(emb embVar) {
-        setLocation(embVar.b);
-        setWeight(embVar.c);
+    public void setSwatch(dmb dmbVar) {
+        setLocation(dmbVar.b);
+        setWeight(dmbVar.c);
     }
 
     public void setUndoEnabled(boolean z) {

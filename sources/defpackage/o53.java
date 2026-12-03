@@ -48,16 +48,16 @@ public final class o53 extends View {
         float S1;
         float S12;
         boolean z;
-        ds6 ds6Var;
+        cs6 cs6Var;
         float f;
         float f2;
-        we8 we8Var;
+        ve8 ve8Var;
         float f3;
         float f4;
         p53 p53Var = this.d;
         h53 h53Var = p53Var.h;
         int[] iArr = p53Var.y;
-        dhb dhbVar = p53Var.a;
+        chb chbVar = p53Var.a;
         if (p53Var.b == null) {
             return;
         }
@@ -69,7 +69,7 @@ public final class o53 extends View {
         if (p53Var.s < 1.0f) {
             this.b.rewind();
             RectF rectF = this.c;
-            rectF.set(0.0f, 0.0f, dhbVar.getWidth(), dhbVar.getHeight());
+            rectF.set(0.0f, 0.0f, chbVar.getWidth(), chbVar.getHeight());
             int[] iArr2 = p53Var.x;
             rectF.offset(iArr2[0], iArr2[1]);
             RectF rectF2 = ol.P;
@@ -89,15 +89,15 @@ public final class o53 extends View {
                 p53Var.b.getLocationOnScreen(iArr);
             }
             canvas.translate(iArr[0] * f6, iArr[1] * f6);
-            ds6 ds6Var2 = p53Var.b.J0;
-            if (ds6Var2 != null) {
-                f4 = ds6Var2.e;
-                f3 = ds6Var2.f;
+            cs6 cs6Var2 = p53Var.b.J0;
+            if (cs6Var2 != null) {
+                f4 = cs6Var2.e;
+                f3 = cs6Var2.f;
             } else {
                 f3 = 1.0f;
                 f4 = 1.0f;
             }
-            float S13 = ol.S1(1.0f, (p53Var.b.getScaleX() * (we8Var.getWidth() / f4)) / dhbVar.getWidth(), f6);
+            float S13 = ol.S1(1.0f, (p53Var.b.getScaleX() * (ve8Var.getWidth() / f4)) / chbVar.getWidth(), f6);
             canvas.scale(S13, S13);
             canvas.rotate(p53Var.b.getRotation() * f6);
             canvas.translate(((p53Var.b.getContentWidth() * f4) / 2.0f) * f6, ((p53Var.b.getContentHeight() * f3) / 2.0f) * f6);
@@ -113,10 +113,10 @@ public final class o53 extends View {
         if (i2 > 0) {
             float contentWidth = p53Var.b.getContentWidth();
             float contentHeight = p53Var.b.getContentHeight();
-            ds6 ds6Var3 = p53Var.b.J0;
-            if (ds6Var3 != null) {
-                f2 = ds6Var3.e;
-                f = ds6Var3.f;
+            cs6 cs6Var3 = p53Var.b.J0;
+            if (cs6Var3 != null) {
+                f2 = cs6Var3.e;
+                f = cs6Var3.f;
             } else {
                 f = 1.0f;
                 f2 = 1.0f;
@@ -134,7 +134,7 @@ public final class o53 extends View {
             currentHeight = currentWidth;
             currentWidth = currentHeight;
         }
-        float A = jg4.A(t53Var.l, 1.0f, f6, 1.0f);
+        float A = ig4.A(t53Var.l, 1.0f, f6, 1.0f);
         float f8 = currentWidth;
         float containerWidth = getContainerWidth() / f8;
         float f9 = currentHeight;
@@ -143,27 +143,27 @@ public final class o53 extends View {
         }
         canvas.translate(t53Var.d * 1.0f, t53Var.e * 1.0f);
         float f10 = (t53Var.f / A) * containerWidth;
-        we8 we8Var2 = p53Var.b;
-        if (we8Var2 != null && (ds6Var = we8Var2.J0) != null) {
-            S1 = ol.S1(ds6Var.c, f10, f5);
+        ve8 ve8Var2 = p53Var.b;
+        if (ve8Var2 != null && (cs6Var = ve8Var2.J0) != null) {
+            S1 = ol.S1(cs6Var.c, f10, f5);
         } else {
             S1 = ol.S1(1.0f, f10, f5);
         }
         canvas.scale(S1, S1);
         canvas.translate(t53Var.b * f8 * 1.0f, t53Var.c * f9 * 1.0f);
         float e = p53Var.d.e(false, i3) + p53Var.b.getOrientation() + t53Var.g;
-        ds6 ds6Var4 = p53Var.b.J0;
-        if (ds6Var4 == null) {
+        cs6 cs6Var4 = p53Var.b.J0;
+        if (cs6Var4 == null) {
             S12 = ol.S1(0.0f, e, p53Var.s);
         } else {
-            S12 = ol.S1(ds6Var4.d + ds6Var4.k, e, p53Var.s);
+            S12 = ol.S1(cs6Var4.d + cs6Var4.k, e, p53Var.s);
         }
         canvas.rotate(S12);
         canvas.rotate(p53Var.b.getOrientation());
         tm tmVar = p53Var.c;
         if (p53Var.F) {
-            ds6 ds6Var5 = p53Var.b.J0;
-            if (ds6Var5 != null && ds6Var5.l) {
+            cs6 cs6Var5 = p53Var.b.J0;
+            if (cs6Var5 != null && cs6Var5.l) {
                 z = true;
             }
             z = false;
@@ -176,9 +176,9 @@ public final class o53 extends View {
         }
         canvas.scale(ol.S1(1.0f, -1.0f, tmVar.d(z)), 1.0f);
         canvas.translate((-p53Var.b.getContentWidth()) / 2.0f, (-p53Var.b.getContentHeight()) / 2.0f);
-        we8 we8Var3 = p53Var.b;
-        Paint paint2 = we8Var3.H0;
-        Bitmap bitmap = we8Var3.C0;
+        ve8 ve8Var3 = p53Var.b;
+        Paint paint2 = ve8Var3.H0;
+        Bitmap bitmap = ve8Var3.C0;
         if (bitmap != null) {
             paint2.setAlpha(255);
             canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);

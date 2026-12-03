@@ -1,57 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class h88 implements jic {
+import android.view.View;
+import android.widget.FrameLayout;
+public final class h88 implements kw7, md {
     public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final as7 d;
-    public final Object e;
-    public final Object f;
+    public final g98 b;
 
-    public h88(as7 as7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public h88(g98 g98Var, byte b) {
         this.a = b;
-        this.d = as7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = g98Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        as7 as7Var = this.d;
+        g98 g98Var = this.b;
         switch (b) {
-            case 0:
-                ((h98) as7Var).H0((boolean[]) obj4, this.b, this.c, (e88) obj3, (tza) obj, (j11) obj2);
+            case 1:
+                g98Var.finishFragment();
                 return;
             default:
-                q0b q0bVar = (q0b) as7Var;
-                qz4 qz4Var = (qz4) obj3;
-                String str = (String) obj2;
-                ((j11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    cza czaVar = q0bVar.I2;
-                    if (czaVar != null) {
-                        if (qz4Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        czaVar.b(this.b, this.c, z);
-                    }
-                    if (qz4Var != null) {
-                        ol.d3(new jz4(qz4Var, (byte) 3));
-                        q0bVar.M0 = true;
-                    }
-                    q0bVar.dismiss();
-                    return;
-                }
+                g98Var.B0();
                 return;
         }
+    }
+
+    @Override
+    public final d9d p0(View view, d9d d9dVar) {
+        eu5 I0 = ol.I0(d9dVar, false);
+        g98 g98Var = this.b;
+        g98Var.c0 = I0;
+        p88 p88Var = g98Var.h.b;
+        int i = I0.a;
+        int paddingTop = p88Var.getPaddingTop();
+        eu5 eu5Var = g98Var.c0;
+        p88Var.setPadding(i, paddingTop, eu5Var.c, ol.M(72.0f) + eu5Var.d);
+        p88 p88Var2 = g98Var.n.b;
+        int i2 = g98Var.c0.a;
+        int paddingTop2 = p88Var2.getPaddingTop();
+        eu5 eu5Var2 = g98Var.c0;
+        p88Var2.setPadding(i2, paddingTop2, eu5Var2.c, ol.M(72.0f) + eu5Var2.d);
+        FrameLayout frameLayout = g98Var.Q;
+        eu5 eu5Var3 = g98Var.c0;
+        frameLayout.setPadding(eu5Var3.a, 0, eu5Var3.c, eu5Var3.d);
+        return d9d.b;
     }
 }

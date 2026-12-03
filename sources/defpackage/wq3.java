@@ -21,13 +21,13 @@ public final class wq3 {
     public static void a(Runnable runnable) {
         if (Thread.currentThread() != a.d.getLooper().getThread()) {
             boolean z = d21.a;
-            ve4.g(new RuntimeException("wrong thread"), true);
+            ue4.g(new RuntimeException("wrong thread"), true);
             return;
         }
         if (j == null) {
             ArrayList arrayList = l;
             if (!arrayList.isEmpty()) {
-                j = (ArrayList) jg4.l(1, arrayList);
+                j = (ArrayList) ig4.l(1, arrayList);
             } else {
                 j = new ArrayList(100);
             }

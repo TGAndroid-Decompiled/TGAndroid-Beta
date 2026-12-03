@@ -1,68 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class s46 implements Runnable {
-    public final byte a = 2;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
-    public final Object x;
+    public final LaunchActivity a;
+    public final e b;
+    public final int c;
+    public final TLRPC.User d;
+    public final TLRPC.TL_messages_botApp e;
+    public final AtomicBoolean f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
 
-    public s46(hw6 hw6Var, nyb nybVar, am6 am6Var, AtomicInteger atomicInteger, Runnable runnable, int i, oyb oybVar, am6 am6Var2, am6 am6Var3, boolean z, long j) {
-        this.e = hw6Var;
-        this.f = nybVar;
-        this.h = am6Var;
-        this.n = atomicInteger;
-        this.r = runnable;
-        this.b = i;
-        this.s = oybVar;
-        this.w = am6Var2;
-        this.x = am6Var3;
-        this.c = z;
-        this.d = j;
+    public s46(LaunchActivity launchActivity, e eVar, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = launchActivity;
+        this.b = eVar;
+        this.c = i;
+        this.d = user;
+        this.e = tL_messages_botApp;
+        this.f = atomicBoolean;
+        this.h = str;
+        this.n = z;
+        this.r = z2;
+        this.s = z3;
+        this.w = z4;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s46.run():void");
-    }
-
-    public s46(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, stb stbVar, nxa nxaVar, b41 b41Var, oxa oxaVar, pxa pxaVar) {
-        this.e = context;
-        this.b = i;
-        this.f = tL_starGiftUnique;
-        this.d = j;
-        this.h = tL_textWithEntities;
-        this.c = z;
-        this.n = stbVar;
-        this.r = nxaVar;
-        this.s = b41Var;
-        this.w = oxaVar;
-        this.x = pxaVar;
-    }
-
-    public s46(LaunchActivity launchActivity, String str, TLRPC.TL_chatAdminRights tL_chatAdminRights, boolean z, String str2, int i, TLRPC.Chat chat, rl3 rl3Var, TLRPC.User user, long j, String str3) {
-        this.e = launchActivity;
-        this.f = str;
-        this.r = tL_chatAdminRights;
-        this.c = z;
-        this.h = str2;
-        this.b = i;
-        this.s = chat;
-        this.w = rl3Var;
-        this.x = user;
-        this.d = j;
-        this.n = str3;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot;
+        String a0;
+        String str = LaunchActivity.C1;
+        e eVar = this.b;
+        if (eVar != null && LaunchActivity.E1) {
+            LaunchActivity launchActivity = this.a;
+            if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
+                TLRPC.User user = this.d;
+                long j = user.id;
+                TLRPC.TL_messages_botApp tL_messages_botApp = this.e;
+                TLRPC.BotApp botApp = tL_messages_botApp.app;
+                boolean z = this.f.get();
+                int i = this.c;
+                String str2 = this.h;
+                boolean z2 = this.n;
+                boolean z3 = this.r;
+                w5d b = w5d.b(i, j, j, null, null, 3, 0, 0L, botApp, z, str2, user, 0, z2, z3);
+                if (launchActivity.O() == null || launchActivity.O().l(b) == null) {
+                    p5f.c(launchActivity.P, user.id);
+                    ux0 ux0Var = new ux0(launchActivity, eVar.getResourceProvider());
+                    mx0 mx0Var = ux0Var.E;
+                    if (mx0Var != null) {
+                        mx0Var.setWasOpenedByLinkIntent(this.s);
+                    }
+                    ux0Var.B(!z2);
+                    if (z3) {
+                        ux0Var.C(true, false, ux0Var.g0);
+                    }
+                    ux0Var.C0 = false;
+                    ux0Var.m0 = launchActivity;
+                    ux0Var.x(eVar, b);
+                    ux0Var.show();
+                    if (tL_messages_botApp.inactive || this.w) {
+                        TLRPC.User X1 = yg7.s1(ux0Var.I).X1(Long.valueOf(ux0Var.J));
+                        ArrayList<TLRPC.TL_attachMenuBot> arrayList = gw6.d0(ux0Var.I).b.bots;
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                TLRPC.TL_attachMenuBot tL_attachMenuBot2 = arrayList.get(i2);
+                                i2++;
+                                tL_attachMenuBot = tL_attachMenuBot2;
+                                if (tL_attachMenuBot.bot_id == ux0Var.J) {
+                                    break;
+                                }
+                            } else {
+                                tL_attachMenuBot = null;
+                                break;
+                            }
+                        }
+                        if (tL_attachMenuBot != null) {
+                            if (tL_attachMenuBot.show_in_side_menu) {
+                                if (tL_attachMenuBot.show_in_attach_menu) {
+                                    a0 = of6.a0(null, null, 2131753123, X1.first_name);
+                                } else {
+                                    a0 = of6.a0(null, null, 2131753122, X1.first_name);
+                                }
+                            } else {
+                                a0 = of6.a0(null, null, 2131753124, X1.first_name);
+                            }
+                            ol.e3(new w30(ux0Var, a0, (byte) 22), 200L);
+                        }
+                    }
+                }
+            }
+        }
     }
 }

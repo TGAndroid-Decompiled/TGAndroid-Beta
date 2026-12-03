@@ -12,34 +12,34 @@ public final class id extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public id(Context context, stb stbVar) {
+    public id(Context context, rtb rtbVar) {
         super(context);
         int i;
-        int i2 = xtb.I5;
-        Drawable f0 = xtb.f0(xtb.v0(i2, stbVar), 2, -1);
-        rub M = vub.M(i2);
+        int i2 = wtb.I5;
+        Drawable f0 = wtb.f0(wtb.v0(i2, rtbVar), 2, -1);
+        qub M = uub.M(i2);
         setBackground(f0);
-        vub.j(this, f0, null, M, stbVar);
+        uub.j(this, f0, null, M, rtbVar);
         setPadding(ol.M(23.0f), 0, ol.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        vub.s(imageView, xtb.J5, stbVar, PorterDuff.Mode.MULTIPLY);
-        if (pf6.a0) {
+        uub.s(imageView, wtb.J5, rtbVar, PorterDuff.Mode.MULTIPLY);
+        if (of6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, tye.e(-2, 40, i | 16));
+        addView(imageView, sye.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        vub.X(textView, xtb.j5, stbVar);
+        uub.X(textView, wtb.j5, rtbVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, tye.e(-2, -2, (pf6.a0 ? 5 : 3) | 16));
+        addView(textView, sye.e(-2, -2, (of6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -51,12 +51,12 @@ public final class id extends FrameLayout {
         if (i != 0) {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            if (pf6.a0) {
+            if (of6.a0) {
                 M = 0;
             } else {
                 M = ol.M(56.0f);
             }
-            if (pf6.a0) {
+            if (of6.a0) {
                 i2 = ol.M(56.0f);
             } else {
                 i2 = 0;

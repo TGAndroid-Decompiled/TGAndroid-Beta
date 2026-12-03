@@ -1,39 +1,40 @@
 package defpackage;
-public final class pbc {
-    public final ybc a;
-    public final bcc b;
 
-    public pbc(bcc bccVar, ybc ybcVar) {
-        this.b = bccVar;
-        this.a = ybcVar;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class pbc extends m1a {
+    public final acc f;
+
+    public pbc(acc accVar, Context context, rtb rtbVar) {
+        super(context, 14.0f, rtbVar);
+        this.f = accVar;
     }
 
-    public final int a() {
-        return this.b.s.w;
-    }
-
-    public final void b(boolean z) {
-        bcc bccVar = this.b;
-        rbc rbcVar = bccVar.n;
-        if (z) {
-            sc9 adapter = rbcVar.getAdapter();
-            uab uabVar = bccVar.w;
-            if (adapter != uabVar) {
-                rbcVar.setAdapter(uabVar);
-            } else {
-                return;
-            }
+    @Override
+    public final void a(String str) {
+        tab tabVar = this.f.w;
+        sab sabVar = tabVar.T;
+        int i = tabVar.c;
+        if (tabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(tabVar.O, true);
+            tabVar.O = 0;
+        }
+        if (tabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(tabVar.P, true);
+            tabVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            tabVar.S = null;
+            tabVar.G.clear();
+            tabVar.J.clear();
+            tabVar.F.clear();
+            tabVar.e.b(false);
+            tabVar.f();
         } else {
-            sc9 adapter2 = rbcVar.getAdapter();
-            acc accVar = bccVar.s;
-            if (adapter2 != accVar) {
-                rbcVar.setAdapter(accVar);
-            } else {
-                return;
-            }
+            tabVar.S = str.toLowerCase();
         }
-        if (rbcVar.getAdapter().b() > 0) {
-            bccVar.r.h1(0, ol.M(58.0f) + (-rbcVar.getPaddingTop()) + bccVar.F, false);
-        }
+        ol.r(sabVar);
+        ol.e3(sabVar, 300L);
     }
 }

@@ -1,30 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class kya implements RequestDelegate {
+import android.content.DialogInterface;
+public final class kya implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final q0b b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final p0b b;
 
-    public kya(q0b q0bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+    public kya(p0b p0bVar, byte b) {
         this.a = b;
-        this.b = q0bVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+        this.b = p0bVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        p0b p0bVar = this.b;
+        switch (b) {
             case 0:
-                ol.d3(new qya(this.b, tLObject, this.c, this.d, tL_error));
+                p0bVar.b2.setLoading(false);
                 return;
             default:
-                ol.d3(new qya(this.b, tL_error, this.c, tLObject, this.d));
+                p0bVar.b2.setLoading(false);
                 return;
         }
     }

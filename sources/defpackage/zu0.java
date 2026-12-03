@@ -60,7 +60,7 @@ public final class zu0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 ow0Var.u(mw0Var, "location_checked", jSONObject);
                 return;

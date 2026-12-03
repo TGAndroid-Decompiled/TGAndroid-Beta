@@ -1,35 +1,30 @@
 package defpackage;
-public final class lhf extends dqf {
-    private static final lhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private kef zzg;
 
-    static {
-        ?? dqfVar = new dqf();
-        zzb = dqfVar;
-        dqf.e(lhf.class, dqfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lhf extends c4 {
+    public static final Parcelable.Creator<lhf> CREATOR = new kbf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public lhf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
     @Override
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cqf(zzb);
-                }
-                return new dqf();
-            }
-            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", mpf.n, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        v4f.l(parcel, 3, this.c);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        v4f.s(parcel, r);
     }
 }

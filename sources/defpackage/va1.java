@@ -3,7 +3,7 @@ package defpackage;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
-public final class va1 implements vb6 {
+public final class va1 implements ub6 {
     public final WeakReference a;
     public final ua1 b = new ua1(this);
 

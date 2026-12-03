@@ -1,21 +1,24 @@
 package defpackage;
 
-import android.view.ActionProvider;
-public final class i67 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public gj4 b;
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class i67 extends FrameLayout implements dn2 {
+    public final CollapsibleActionView a;
 
-    public i67(l67 l67Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+    public i67(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
     }
 
     @Override
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        gj4 gj4Var = this.b;
-        if (gj4Var != null) {
-            d67 d67Var = ((h67) gj4Var.b).n;
-            d67Var.h = true;
-            d67Var.p(true);
-        }
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

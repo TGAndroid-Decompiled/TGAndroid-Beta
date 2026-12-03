@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class pg2 implements gq6 {
+public final class pg2 implements fq6 {
     public long a;
     public long b;
     public boolean c;
@@ -11,30 +11,30 @@ public final class pg2 implements gq6 {
     public final void a(long j) {
         this.a = j;
         if (this.c) {
-            ((rmb) this.d).getClass();
+            ((qmb) this.d).getClass();
             this.b = SystemClock.elapsedRealtime();
         }
     }
 
     public final void b() {
         if (!this.c) {
-            ((rmb) this.d).getClass();
+            ((qmb) this.d).getClass();
             this.b = SystemClock.elapsedRealtime();
             this.c = true;
         }
     }
 
     @Override
-    public final void c(uk8 uk8Var) {
+    public final void c(tk8 tk8Var) {
         if (this.c) {
             a(j());
         }
-        this.e = uk8Var;
+        this.e = tk8Var;
     }
 
     @Override
-    public final uk8 i() {
-        return (uk8) this.e;
+    public final tk8 i() {
+        return (tk8) this.e;
     }
 
     @Override
@@ -42,13 +42,13 @@ public final class pg2 implements gq6 {
         long j;
         long j2 = this.a;
         if (this.c) {
-            ((rmb) this.d).getClass();
+            ((qmb) this.d).getClass();
             long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            uk8 uk8Var = (uk8) this.e;
-            if (uk8Var.a == 1.0f) {
-                j = hic.T(elapsedRealtime);
+            tk8 tk8Var = (tk8) this.e;
+            if (tk8Var.a == 1.0f) {
+                j = gic.T(elapsedRealtime);
             } else {
-                j = elapsedRealtime * uk8Var.c;
+                j = elapsedRealtime * tk8Var.c;
             }
             return j + j2;
         }

@@ -18,10 +18,10 @@ public final class j implements TextView.OnEditorActionListener {
 
     @Override
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        era eraVar;
+        dra draVar;
         ld2 ld2Var;
-        era eraVar2;
-        ml9 ml9Var;
+        dra draVar2;
+        ll9 ll9Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -43,11 +43,11 @@ public final class j implements TextView.OnEditorActionListener {
                 }
                 return false;
             case 2:
-                rd7 rd7Var = (rd7) obj;
+                qd7 qd7Var = (qd7) obj;
                 if (i != 6) {
                     return false;
                 }
-                rd7Var.run();
+                qd7Var.run();
                 return true;
             case 3:
                 yt0 yt0Var = (yt0) obj;
@@ -58,16 +58,16 @@ public final class j implements TextView.OnEditorActionListener {
                 return true;
             case 4:
                 qf1 qf1Var = (qf1) obj;
-                if (i != 6 || (eraVar = qf1Var.c.a) == null) {
+                if (i != 6 || (draVar = qf1Var.c.a) == null) {
                     return false;
                 }
-                eraVar.performClick();
+                draVar.performClick();
                 return true;
             case 5:
                 bw1 bw1Var = (bw1) obj;
                 if (i == 6) {
-                    dm8 dm8Var = bw1Var.Cd;
-                    if (dm8Var != null && (ld2Var = dm8Var.n) != null) {
+                    cm8 cm8Var = bw1Var.Cd;
+                    if (cm8Var != null && (ld2Var = cm8Var.n) != null) {
                         bw1Var.Ka(ld2Var);
                         return true;
                     }
@@ -87,10 +87,10 @@ public final class j implements TextView.OnEditorActionListener {
                 return false;
             case 7:
                 ua2 ua2Var = (ua2) obj;
-                if (i != 6 || (eraVar2 = ua2Var.a) == null) {
+                if (i != 6 || (draVar2 = ua2Var.a) == null) {
                     return false;
                 }
-                eraVar2.performClick();
+                draVar2.performClick();
                 return true;
             case 8:
                 bi2 bi2Var = (bi2) obj;
@@ -132,31 +132,31 @@ public final class j implements TextView.OnEditorActionListener {
                 m23Var.run();
                 return true;
             case 12:
-                mg5 mg5Var = (mg5) obj;
-                if (i == 6 && mg5Var.s0()) {
+                lg5 lg5Var = (lg5) obj;
+                if (i == 6 && lg5Var.s0()) {
                     return true;
                 }
                 return false;
             case 13:
-                nj6 nj6Var = (nj6) obj;
+                mj6 mj6Var = (mj6) obj;
                 if (i != 5) {
                     return false;
                 }
-                nj6Var.h(null);
+                mj6Var.h(null);
                 return true;
             case 14:
-                uj6 uj6Var = (uj6) obj;
+                tj6 tj6Var = (tj6) obj;
                 if (i != 5) {
                     return false;
                 }
-                uj6Var.h(null);
+                tj6Var.h(null);
                 return true;
             case 15:
-                hk6 hk6Var = (hk6) obj;
+                gk6 gk6Var = (gk6) obj;
                 if (i != 5) {
                     return false;
                 }
-                hk6Var.h(null);
+                gk6Var.h(null);
                 return true;
             case 16:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
@@ -171,24 +171,24 @@ public final class j implements TextView.OnEditorActionListener {
                     return true;
                 }
             case 17:
-                e48 e48Var = (e48) obj;
+                d48 d48Var = (d48) obj;
                 if (i != 6) {
                     return false;
                 }
-                e48Var.n(false);
+                d48Var.n(false);
                 return true;
             case 18:
-                x58 x58Var = (x58) obj;
+                w58 w58Var = (w58) obj;
                 if (i != 5) {
                     return false;
                 }
-                x58Var.h(null);
+                w58Var.h(null);
                 return true;
             case 19:
-                z29 z29Var = (z29) obj;
+                y29 y29Var = (y29) obj;
                 if (i == 5) {
                     int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = z29Var.a;
+                    EditTextBoldCursor[] editTextBoldCursorArr = y29Var.a;
                     if (intValue >= editTextBoldCursorArr.length) {
                         return true;
                     }
@@ -197,7 +197,7 @@ public final class j implements TextView.OnEditorActionListener {
                 } else if (i != 6) {
                     return false;
                 } else {
-                    z29Var.finishFragment();
+                    y29Var.finishFragment();
                     return true;
                 }
             case 20:
@@ -208,37 +208,37 @@ public final class j implements TextView.OnEditorActionListener {
                 ejVar.h1.a.callOnClick();
                 return true;
             case 21:
-                nl9 nl9Var = (nl9) obj;
-                if (i != 5 || (ml9Var = nl9Var.f2) == null || nl9Var.o2) {
+                ml9 ml9Var = (ml9) obj;
+                if (i != 5 || (ll9Var = ml9Var.f2) == null || ml9Var.o2) {
                     return false;
                 }
-                if (nl9Var.l2) {
-                    nl9Var.N();
+                if (ml9Var.l2) {
+                    ml9Var.N();
                     return true;
                 }
-                ml9Var.P(nl9Var);
+                ll9Var.P(ml9Var);
                 return true;
             case 22:
-                vt0 vt0Var = ((n1a) obj).d;
+                vt0 vt0Var = ((m1a) obj).d;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
                     vt0Var.m();
                     ol.u1(vt0Var);
                 }
                 return false;
             case 23:
-                n7a n7aVar = (n7a) obj;
+                m7a m7aVar = (m7a) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    ol.u1(n7aVar.T1);
+                    ol.u1(m7aVar.T1);
                 }
                 return false;
             case 24:
-                zja zjaVar = (zja) obj;
+                yja yjaVar = (yja) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    ol.u1(zjaVar.p2.r);
+                    ol.u1(yjaVar.p2.r);
                 }
                 return false;
             case 25:
-                ((bra) obj).R(i, keyEvent);
+                ((ara) obj).R(i, keyEvent);
                 return false;
             case 26:
                 h0 h0Var = (h0) obj;
@@ -254,17 +254,17 @@ public final class j implements TextView.OnEditorActionListener {
                 twoStepVerificationActivity.y0();
                 return true;
             case 28:
-                xhc xhcVar = (xhc) obj;
+                whc whcVar = (whc) obj;
                 if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
-                    ol.u1(xhcVar.L);
+                    ol.u1(whcVar.L);
                 }
                 return false;
             default:
-                tzc tzcVar = (tzc) obj;
+                szc szcVar = (szc) obj;
                 if (i != 3) {
                     return false;
                 }
-                ol.u1(tzcVar.b);
+                ol.u1(szcVar.b);
                 return true;
         }
     }

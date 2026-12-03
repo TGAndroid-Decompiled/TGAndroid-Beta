@@ -71,7 +71,7 @@ public final class dm2 implements ActionMode.Callback {
             case 0:
                 return true;
             default:
-                if (((nl9) this.b).length() != 0) {
+                if (((ml9) this.b).length() != 0) {
                     return false;
                 }
                 for (int size = menu.size() - 1; size >= 0; size--) {

@@ -1,67 +1,40 @@
 package defpackage;
+public abstract class km6 {
+    public final int a;
+    public final int b;
 
-import java.util.LinkedHashMap;
-public class km6 {
-    public final byte a;
-    public final gj4 b;
-    public final xk7 c;
-    public int d;
-    public int e;
-    public int f;
-
-    public km6(int i) {
+    public km6(int i, int i2) {
         this.a = i;
-        if (i > 0) {
-            this.b = new gj4((byte) 13);
-            this.c = new xk7((byte) 21);
-            return;
-        }
-        of6.i("maxSize <= 0");
-        throw null;
+        this.b = i2;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
-    }
+    public abstract byte[] a();
 
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    public final void c(int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.km6.c(int):void");
-    }
+    public abstract byte[] b(int i, byte[] bArr);
 
     public final String toString() {
-        int i;
-        String str;
-        synchronized (this.c) {
-            int i2 = this.e;
-            int i3 = this.f + i2;
-            if (i3 != 0) {
-                i = (i2 * 100) / i3;
-            } else {
-                i = 0;
+        char c;
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                if (i5 < 64) {
+                    c = '#';
+                } else if (i5 < 128) {
+                    c = '+';
+                } else if (i5 < 192) {
+                    c = '.';
+                } else {
+                    c = ' ';
+                }
+                sb.append(c);
             }
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
+            sb.append('\n');
         }
-        return str;
+        return sb.toString();
     }
 }

@@ -5,10 +5,10 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 public final class xya extends ClickableSpan {
     public final long a;
-    public final q0b b;
+    public final p0b b;
 
-    public xya(q0b q0bVar, long j) {
-        this.b = q0bVar;
+    public xya(p0b p0bVar, long j) {
+        this.b = p0bVar;
         this.a = j;
     }
 

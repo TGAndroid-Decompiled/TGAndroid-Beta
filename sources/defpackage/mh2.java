@@ -1,5 +1,5 @@
 package defpackage;
-public final class mh2 implements kn6, rsa {
+public final class mh2 implements jn6, qsa {
     public final byte a;
     public final nh2 b;
 
@@ -9,9 +9,9 @@ public final class mh2 implements kn6, rsa {
     }
 
     @Override
-    public final boolean a(ln6 ln6Var, boolean z) {
+    public final boolean a(kn6 kn6Var, boolean z) {
         rh2 rh2Var = this.b.d;
-        return rh2Var.i0(rh2Var.a.E(((Integer) ln6Var.getTag()).intValue()), !z, ln6Var);
+        return rh2Var.i0(rh2Var.a.E(((Integer) kn6Var.getTag()).intValue()), !z, kn6Var);
     }
 
     @Override

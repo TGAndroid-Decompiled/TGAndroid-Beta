@@ -1,21 +1,17 @@
 package defpackage;
+public final class ive implements wv7 {
+    public static final ive a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ive {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        parcel.writeInt(0);
+        throw new ClassCastException();
     }
 }

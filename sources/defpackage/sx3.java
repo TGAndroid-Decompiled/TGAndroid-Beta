@@ -235,7 +235,7 @@ public abstract class sx3 {
                         try {
                             bitmap = uz3.a.h(b3, s2);
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                             bitmap = null;
                         }
                         if (bitmap != null) {
@@ -274,7 +274,7 @@ public abstract class sx3 {
         Spannable newSpannable;
         int i4;
         String charSequence2;
-        if (!mka.P0 && charSequence != null && charSequence.length() != 0) {
+        if (!lka.P0 && charSequence != null && charSequence.length() != 0) {
             if (!z && (charSequence instanceof Spannable)) {
                 newSpannable = (Spannable) charSequence;
             } else {
@@ -286,7 +286,7 @@ public abstract class sx3 {
             }
             om[] omVarArr = (om[]) newSpannable.getSpans(0, newSpannable.length(), om.class);
             mo2[] mo2VarArr = (mo2[]) newSpannable.getSpans(0, newSpannable.length(), mo2.class);
-            if (mka.o() >= 2) {
+            if (lka.o() >= 2) {
                 i4 = 100;
             } else {
                 i4 = 50;
@@ -331,7 +331,7 @@ public abstract class sx3 {
                         newSpannable.setSpan(imageSpan, qx3Var.a, qx3Var.b, 33);
                     }
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                 }
                 if (Build.VERSION.SDK_INT >= 29 && i6 + 1 >= i5) {
                     break;
@@ -348,13 +348,13 @@ public abstract class sx3 {
         int i3;
         TLRPC.Document document;
         om omVar;
-        if (mka.P0 || charSequence == null || charSequence.length() == 0) {
+        if (lka.P0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
-        int i4 = ygc.t0;
+        int i4 = xgc.t0;
         TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-        hw6 d0 = hw6.d0(i4);
+        gw6 d0 = gw6.d0(i4);
         if (runnable == null) {
             wl3Var = null;
         } else {
@@ -371,7 +371,7 @@ public abstract class sx3 {
             return charSequence;
         }
         om[] omVarArr = (om[]) newSpannable.getSpans(0, newSpannable.length(), om.class);
-        if (mka.o() >= 2) {
+        if (lka.o() >= 2) {
             i3 = 100;
         } else {
             i3 = 50;
@@ -394,7 +394,7 @@ public abstract class sx3 {
                         TLRPC.Document document2 = arrayList.get(i7);
                         i7++;
                         document = document2;
-                        if (t87.V(document, null, null).contains(qx3Var.c)) {
+                        if (s87.V(document, null, null).contains(qx3Var.c)) {
                             break;
                         }
                     }
@@ -409,7 +409,7 @@ public abstract class sx3 {
                 omVar.cacheType = i2;
                 newSpannable.setSpan(omVar, qx3Var.a, qx3Var.b, 33);
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
             if (Build.VERSION.SDK_INT >= 29 && i6 + 1 >= i5) {
                 break;
@@ -423,7 +423,7 @@ public abstract class sx3 {
     }
 
     public static void q() {
-        SharedPreferences d1 = zg7.d1();
+        SharedPreferences d1 = yg7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : j.entrySet()) {
             if (sb.length() != 0) {
@@ -437,7 +437,7 @@ public abstract class sx3 {
     }
 
     public static void r() {
-        SharedPreferences d1 = zg7.d1();
+        SharedPreferences d1 = yg7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : h.entrySet()) {
             if (sb.length() != 0) {
@@ -458,7 +458,7 @@ public abstract class sx3 {
         }
         Collections.sort(arrayList, new b23((byte) 14));
         while (arrayList.size() > 48) {
-            jg4.v(1, arrayList);
+            ig4.v(1, arrayList);
         }
     }
 }

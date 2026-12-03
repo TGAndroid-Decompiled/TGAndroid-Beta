@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ob implements qic {
+public final class ob implements pic {
     public final byte a;
     public final cc b;
 

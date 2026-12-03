@@ -1,34 +1,34 @@
 package defpackage;
-public final class vpb extends spb {
-    public final Runnable c;
 
-    public vpb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
+import java.util.concurrent.TimeUnit;
+public abstract class vpb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final qdf f;
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
+    static {
         String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(kb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
+        int i = xmb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = l6f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = xmb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = l6f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = l6f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(l6f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = qdf.d;
     }
 }

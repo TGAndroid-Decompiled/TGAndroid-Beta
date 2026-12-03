@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
-public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, fd2, ot5, wz8, yl0, lha, a43 {
+public final class gl2 implements iz2, v5d, js2, zae, v8c, a40, zz1, f40, c29, fd2, nt5, vz8, yl0, kha, a43 {
     public final byte a;
     public static final gl2 b = new gl2((byte) 1);
     public static final String[] c = new String[0];
@@ -240,7 +240,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final ij8 J1() {
+    public final hj8 J1() {
         return null;
     }
 
@@ -290,7 +290,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final boolean R1(t87 t87Var) {
+    public final boolean R1(s87 s87Var) {
         return true;
     }
 
@@ -321,7 +321,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
 
     @Override
     public final Object X(rn2 rn2Var) {
-        return new qsd((u4e) rn2Var.b(u4e.class), (r74) rn2Var.b(r74.class));
+        return new psd((t4e) rn2Var.b(t4e.class), (r74) rn2Var.b(r74.class));
     }
 
     @Override
@@ -375,13 +375,13 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final nt5 g1(tp4 tp4Var) {
-        return new pt5(tp4Var);
+    public final mt5 g1(sp4 sp4Var) {
+        return new ot5(sp4Var);
     }
 
     @Override
     public final Object mo11get() {
-        return wic.a;
+        return vic.a;
     }
 
     @Override
@@ -453,7 +453,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
                 return;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    of6.i("Output must be 2 or 1 channels");
+                    nf6.i("Output must be 2 or 1 channels");
                     return;
                 }
                 int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -465,7 +465,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
                         shortBuffer2.put(s2);
                         shortBuffer2.put(s3);
                     } else if (i2 == 1) {
-                        shortBuffer2.put(rdf.z3(s2, s3));
+                        shortBuffer2.put(qdf.z3(s2, s3));
                     }
                 }
                 return;
@@ -488,12 +488,12 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final boolean j1(t87 t87Var) {
-        return cq1.a(t87Var);
+    public final boolean j1(s87 s87Var) {
+        return cq1.a(s87Var);
     }
 
     @Override
-    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+    public final boolean j2(ld2 ld2Var, s87 s87Var) {
         return false;
     }
 
@@ -513,7 +513,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final asb l2() {
+    public final zrb l2() {
         return null;
     }
 
@@ -563,7 +563,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final uga t0(raf rafVar, JSONObject jSONObject) {
+    public final tga t0(qaf qafVar, JSONObject jSONObject) {
         d40 d40Var;
         long currentTimeMillis;
         jSONObject.optInt("settings_version", 0);
@@ -585,7 +585,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         } else {
             currentTimeMillis = (j * 1000) + System.currentTimeMillis();
         }
-        return new uga(currentTimeMillis, d40Var2, h10Var, optDouble, optDouble2, optInt2);
+        return new tga(currentTimeMillis, d40Var2, h10Var, optDouble, optDouble2, optInt2);
     }
 
     @Override
@@ -815,7 +815,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final void T(t87 t87Var) {
+    public final void T(s87 s87Var) {
     }
 
     @Override
@@ -843,7 +843,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final void d0(t87 t87Var) {
+    public final void d0(s87 s87Var) {
     }
 
     @Override
@@ -875,7 +875,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final void n1(q87 q87Var) {
+    public final void n1(p87 p87Var) {
     }
 
     @Override
@@ -903,7 +903,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final void M1(ld2 ld2Var, r88 r88Var) {
+    public final void M1(ld2 ld2Var, q88 q88Var) {
     }
 
     @Override
@@ -1035,6 +1035,6 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override
-    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

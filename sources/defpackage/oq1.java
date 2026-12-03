@@ -9,17 +9,17 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ProfileActivity;
 public final class oq1 implements View.OnClickListener {
-    public final da7 a;
-    public final mc9 b;
+    public final ca7 a;
+    public final lc9 b;
     public final LinearLayout c;
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
     public final int[] e;
     public final bw1 f;
 
-    public oq1(bw1 bw1Var, da7 da7Var, mc9 mc9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+    public oq1(bw1 bw1Var, ca7 ca7Var, lc9 lc9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
         this.f = bw1Var;
-        this.a = da7Var;
-        this.b = mc9Var;
+        this.a = ca7Var;
+        this.b = lc9Var;
         this.c = linearLayout;
         this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
         this.e = iArr;
@@ -27,9 +27,9 @@ public final class oq1 implements View.OnClickListener {
 
     @Override
     public final void onClick(View view) {
-        da7 da7Var = this.a;
-        ArrayList arrayList = da7Var.b;
-        ArrayList arrayList2 = da7Var.c;
+        ca7 ca7Var = this.a;
+        ArrayList arrayList = ca7Var.b;
+        ArrayList arrayList2 = ca7Var.c;
         bw1 bw1Var = this.f;
         if (bw1Var.i9 != null && !arrayList2.isEmpty()) {
             if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
@@ -47,17 +47,17 @@ public final class oq1 implements View.OnClickListener {
                 }
                 return;
             }
-            if (mka.X0 > 0 && bw1Var.m1.getKeyboardHeight() < ol.M(20.0f)) {
-                t31 t = new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).t(ol.T2(pf6.M0(2131748231, null)), null);
+            if (lka.X0 > 0 && bw1Var.m1.getKeyboardHeight() < ol.M(20.0f)) {
+                t31 t = new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).t(ol.T2(of6.M0(2131748231, null)), null);
                 bw1Var.C1 = t;
                 t.j = 4000;
                 t.j();
-                mka.P(mka.X0 - 1);
+                lka.P(lka.X0 - 1);
             }
-            mc9 mc9Var = this.b;
-            mc9Var.requestLayout();
+            lc9 lc9Var = this.b;
+            lc9Var.requestLayout();
             this.c.requestLayout();
-            mc9Var.getAdapter().f();
+            lc9Var.getAdapter().f();
             this.d.getSwipeBack().e(this.e[0]);
         }
     }

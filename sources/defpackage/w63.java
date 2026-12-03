@@ -11,7 +11,7 @@ public class w63 extends b43 {
                 if (str.length() > 0) {
                     return;
                 }
-                of6.i("password should not be empty");
+                nf6.i("password should not be empty");
                 throw null;
             case 3:
                 super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
@@ -22,14 +22,14 @@ public class w63 extends b43 {
                     } catch (Exception unused) {
                     }
                 }
-                of6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
+                nf6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
                 throw null;
             default:
                 bundle.getClass();
                 if (str.length() > 0) {
                     return;
                 }
-                of6.i("type should not be empty");
+                nf6.i("type should not be empty");
                 throw null;
         }
     }

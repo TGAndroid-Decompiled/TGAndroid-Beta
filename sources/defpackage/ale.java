@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class ale {
-    public static final void a(jz2 jz2Var, Throwable th) {
-        try {
-            lk lkVar = (lk) jz2Var.get(kj5.b);
-            if (lkVar != null) {
-                lkVar.c(th);
-            } else {
-                vke.a(jz2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                hre.a(runtimeException, th);
-                th = runtimeException;
-            }
-            vke.a(jz2Var, th);
+public final class ale implements wv7 {
+    public static final ale a = new Object();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

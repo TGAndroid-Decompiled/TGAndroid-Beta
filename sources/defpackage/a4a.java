@@ -1,10 +1,6 @@
 package defpackage;
-public final class a4a {
-    public final byte[] a;
-    public final byte[] b;
+public interface a4a {
+    void g(float f);
 
-    public a4a(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
-    }
+    void i(float f);
 }

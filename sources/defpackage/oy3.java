@@ -4,8 +4,8 @@ import android.content.Context;
 public final class oy3 extends a14 {
     public final ry3 g0;
 
-    public oy3(ry3 ry3Var, Context context, stb stbVar) {
-        super(context, stbVar, false, false, false, true, 0, null, xtb.v0(xtb.v6, stbVar), false);
+    public oy3(ry3 ry3Var, Context context, rtb rtbVar) {
+        super(context, rtbVar, false, false, false, true, 0, null, wtb.v0(wtb.v6, rtbVar), false);
         this.g0 = ry3Var;
     }
 

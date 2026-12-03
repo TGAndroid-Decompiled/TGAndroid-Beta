@@ -1,3 +1,5 @@
 package defpackage;
-public final class ete extends nad implements o3f {
+
+import android.os.IInterface;
+public interface ete extends IInterface {
 }

@@ -4,7 +4,7 @@ public interface n63 {
 
     boolean b(o63 o63Var, long j);
 
-    js5 c(long j);
+    is5 c(long j);
 
     void clear();
 

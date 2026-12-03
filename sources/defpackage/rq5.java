@@ -1,154 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
 public final class rq5 implements Runnable {
-    public Thread a;
-    public final Object b = new Object();
-    public final qq5 c;
-    public boolean d;
-    public final cr5 e;
+    public final byte a;
+    public final sq5 b;
+    public final long c;
+    public final long d;
 
-    public rq5(cr5 cr5Var, qq5 qq5Var) {
-        this.e = cr5Var;
-        this.c = qq5Var;
-    }
-
-    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
-        int o;
-        int i;
-        if (wallPaper.pattern && wallPaper.settings != null) {
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            boolean z = true;
-            if (wallPaperSettings.second_background_color == 0) {
-                i = ol.V0(wallPaperSettings.background_color, false);
-                canvas.drawColor(lo2.o(wallPaper.settings.background_color, 255));
-            } else {
-                int i2 = wallPaperSettings.third_background_color;
-                int i3 = wallPaperSettings.background_color;
-                if (i2 == 0) {
-                    int o2 = lo2.o(i3, 255);
-                    int o3 = lo2.o(wallPaper.settings.second_background_color, 255);
-                    int x0 = ol.x0(o2, o3);
-                    GradientDrawable gradientDrawable = new GradientDrawable(ve0.c(wallPaper.settings.rotation), new int[]{o2, o3});
-                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    gradientDrawable.draw(canvas);
-                    i = x0;
-                } else {
-                    int o4 = lo2.o(i3, 255);
-                    int o5 = lo2.o(wallPaper.settings.second_background_color, 255);
-                    int o6 = lo2.o(wallPaper.settings.third_background_color, 255);
-                    int i4 = wallPaper.settings.fourth_background_color;
-                    if (i4 == 0) {
-                        o = 0;
-                    } else {
-                        o = lo2.o(i4, 255);
-                    }
-                    if (nl7.i(o4, o5, o6, o)) {
-                        i = -1;
-                    } else {
-                        i = -16777216;
-                    }
-                    nl7 nl7Var = new nl7();
-                    nl7Var.p(true, o4, o5, o6, o);
-                    nl7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    nl7Var.u(wallPaper.settings.intensity, bitmap);
-                    nl7Var.draw(canvas);
-                    z = false;
-                }
-            }
-            if (z) {
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-            }
-            return createBitmap;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
-        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
-            return Utilities.e(bitmap);
-        }
-        return bitmap;
-    }
-
-    public final void b(l79 l79Var, int i, int i2, boolean z, boolean z2) {
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        Canvas canvas;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        if (z && z2) {
-            float f = i * 1.2f;
-            float f2 = i2 * 1.2f;
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
-            canvas = new Canvas(createBitmap);
-            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
-        } else {
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap(i, i2, config);
-            canvas = new Canvas(createBitmap);
-        }
-        l79Var.b();
-        Bitmap createBitmap2 = Bitmap.createBitmap(l79Var.b, l79Var.c, config);
-        if (z) {
-            i3 = l79Var.e[0] - 1;
-        } else {
-            i3 = 0;
-        }
-        l79Var.D0 = i3;
-        l79Var.a(createBitmap2);
-        l79Var.c();
-        canvas.save();
-        if (!z || !z2) {
-            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
-        }
-        Paint paint = new Paint(1);
-        paint.setFilterBitmap(true);
-        if (z && z2) {
-            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        } else {
-            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        }
-        l79Var.x(false);
-        createBitmap2.recycle();
-        c(bitmapDrawable);
-    }
-
-    public final void c(BitmapDrawable bitmapDrawable) {
-        ol.d3(new ok5(this, bitmapDrawable, (byte) 7));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rq5.d():void");
+    public rq5(sq5 sq5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = sq5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        try {
-            d();
-            synchronized (this.b) {
-                this.a = null;
-            }
-            Thread.interrupted();
-        } catch (Throwable th) {
-            synchronized (this.b) {
-                this.a = null;
-                Thread.interrupted();
-                throw th;
-            }
+        switch (this.a) {
+            case 0:
+                sq5 sq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = sq5Var.i.u;
+                String str = sq5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                ol.d3(new rq5(sq5Var, j, j2, (byte) 1));
+                return;
+            default:
+                sq5 sq5Var2 = this.b;
+                ds7.f(sq5Var2.h).k(142, sq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
     }
 }

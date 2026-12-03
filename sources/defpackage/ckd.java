@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class ckd implements js2, wu3 {
-    @Override
-    public final Object X(rn2 rn2Var) {
-        return new r74(rn2Var.e(rk7.class));
+import j$.util.Objects;
+public final class ckd extends bid {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
+
+    public ckd(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final od0 a(Context context, String str, vu3 vu3Var) {
-        od0 od0Var = new od0();
-        int a = vu3Var.a(context, str, true);
-        od0Var.b = a;
-        if (a != 0) {
-            od0Var.c = 1;
-            return od0Var;
-        }
-        int b = vu3Var.b(context, str);
-        od0Var.a = b;
-        if (b != 0) {
-            od0Var.c = -1;
-        }
-        return od0Var;
+    public final Object get(int i) {
+        bgf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

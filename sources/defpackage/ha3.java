@@ -1,5 +1,5 @@
 package defpackage;
-public final class ha3 extends ulb implements av4 {
+public final class ha3 extends tlb implements zu4 {
     public final byte a;
     public byte b;
     public boolean c;
@@ -34,15 +34,15 @@ public final class ha3 extends ulb implements av4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         wy2 wy2Var = (wy2) obj2;
         switch (b) {
             case 0:
-                return ((ha3) create(bool, wy2Var)).invokeSuspend(gfcVar);
+                return ((ha3) create(bool, wy2Var)).invokeSuspend(ffcVar);
             default:
-                return ((ha3) create(bool, wy2Var)).invokeSuspend(gfcVar);
+                return ((ha3) create(bool, wy2Var)).invokeSuspend(ffcVar);
         }
     }
 

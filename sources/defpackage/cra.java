@@ -5,9 +5,9 @@ public final class cra {
     public static final cra[] c;
 
     static {
-        ?? r0 = new Enum("ICON", 0);
+        ?? r0 = new Enum("GLASS", 0);
         a = r0;
-        ?? r1 = new Enum("TEXT", 1);
+        ?? r1 = new Enum("ACCENT", 1);
         b = r1;
         c = new cra[]{r0, r1};
     }

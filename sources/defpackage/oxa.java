@@ -1,34 +1,34 @@
 package defpackage;
+
+import org.telegram.tgnet.tl.TL_stars;
 public final class oxa implements Runnable {
     public final byte a;
-    public final q0b b;
-    public final qz4 c;
+    public final t2b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public oxa(q0b q0bVar, qz4 qz4Var, byte b) {
+    public oxa(t2b t2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = q0bVar;
-        this.c = qz4Var;
+        this.b = t2bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        qz4 qz4Var = this.c;
-        q0b q0bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        t2b t2bVar = this.b;
         switch (b) {
             case 0:
-                if (qz4Var != null) {
-                    qz4Var.dismiss();
-                    q0bVar.M0 = true;
+                if (t2bVar instanceof oi9) {
+                    ((oi9) t2bVar).q(tL_starGiftUnique);
+                    return;
                 }
-                q0bVar.dismiss();
                 return;
             default:
-                if (qz4Var != null) {
-                    qz4Var.dismiss();
-                    q0bVar.M0 = true;
+                if (t2bVar instanceof oi9) {
+                    ((oi9) t2bVar).q(tL_starGiftUnique);
+                    return;
                 }
-                q0bVar.dismiss();
                 return;
         }
     }

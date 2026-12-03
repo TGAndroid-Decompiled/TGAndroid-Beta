@@ -1,56 +1,51 @@
 package defpackage;
 
+import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class e99 implements qic {
+public final class e99 extends yc9 {
     public final byte a;
-    public final r99 b;
+    public final q99 b;
 
-    public e99(r99 r99Var, byte b) {
+    public e99(q99 q99Var, byte b) {
         this.a = b;
-        this.b = r99Var;
+        this.b = q99Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        float f;
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
         byte b = this.a;
-        r99 r99Var = this.b;
-        View view = (View) obj;
+        q99 q99Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = r99Var.d;
-                r99Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof p99)) {
-                    ((p99) view).f(((i99) arrayList.get(S)).c, true);
+                super.d(rect, view, recyclerView, ld9Var);
+                if (!q99Var.n()) {
+                    int S = RecyclerView.S(view);
+                    if (S == 0) {
+                        rect.left = ol.M(6.0f);
+                    }
+                    rect.right = ol.M(4.0f);
+                    if (S == q99Var.b0.b() - 1) {
+                        if ((!q99Var.V.isEmpty() && !yg7.s1(q99Var.K).L3()) || q99Var.n()) {
+                            rect.right = ol.M(2.0f);
+                            return;
+                        } else {
+                            rect.right = ol.M(6.0f);
+                            return;
+                        }
+                    }
                     return;
                 }
+                rect.left = 0;
+                rect.right = 0;
                 return;
             default:
-                if (view instanceof p99) {
-                    p99 p99Var = (p99) view;
-                    o99 o99Var = p99Var.b;
-                    p99Var.O = false;
-                    float f2 = 1.0f;
-                    o99Var.setAlpha(1.0f);
-                    if (r99Var.O0) {
-                        float f3 = p99Var.J;
-                        if (p99Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        o99Var.setScaleX(f3 * f);
-                        float f4 = p99Var.J;
-                        if (p99Var.x) {
-                            f2 = 0.76f;
-                        }
-                        o99Var.setScaleY(f4 * f2);
-                        return;
-                    }
-                    p99Var.c();
+                int S2 = RecyclerView.S(view);
+                if (S2 == 0) {
+                    rect.left = ol.M(8.0f);
+                }
+                if (S2 == q99Var.b0.b() - 1) {
+                    rect.right = ol.M(8.0f);
                     return;
                 }
                 return;

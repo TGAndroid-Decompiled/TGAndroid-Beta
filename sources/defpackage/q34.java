@@ -14,7 +14,7 @@ public final class q34 implements Runnable {
         String str = this.a.w;
         c24 c24Var = new c24(this, str, (byte) 4);
         if (sx3.d(str)) {
-            n8b.G3.c(ygc.t0, str, new ty1(linkedHashSet, c24Var, (byte) 17));
+            m8b.G3.c(xgc.t0, str, new ty1(linkedHashSet, c24Var, (byte) 17));
         } else {
             c24Var.run();
         }

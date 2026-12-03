@@ -4,7 +4,7 @@ import android.os.Build;
 import android.widget.EdgeEffect;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class kv3 extends wc9 {
+public final class kv3 extends vc9 {
     public final jv3[] a = new jv3[4];
     public final ArrayList b = new ArrayList();
 

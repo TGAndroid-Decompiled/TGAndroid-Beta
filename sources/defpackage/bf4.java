@@ -1,116 +1,42 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.IOException;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.a;
+import java.util.HashMap;
 public final class bf4 {
-    public uq3 a;
-    public final int b;
-    public SQLiteDatabase c;
-    public File d;
-    public File e;
-    public final ConcurrentHashMap f = new ConcurrentHashMap();
-    public final af4 g = new Object();
-    public boolean h;
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public bf4(int i) {
-        this.b = i;
+    public bf4(String str) {
+        this.a = str;
     }
 
-    public final void a() {
-        File h = a.h();
-        int i = this.b;
-        if (i != 0) {
-            File file = new File(h, jg4.n(i, "account", "/"));
-            file.mkdirs();
-            h = file;
-        }
-        File file2 = new File(h, "file_to_path_backup.db");
-        try {
-            ol.E(this.d, file2);
-            ve4.b("file db backup created " + file2.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public final void b(int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.b(int, boolean):void");
-    }
-
-    public final void c() {
-        if (!this.h) {
-            if (!ro7.a) {
-                int i = 0;
-                while (!ro7.a) {
-                    try {
-                        Thread.sleep(1000L);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf != -1) {
+            String decode = Uri.decode(encodedPath.substring(1, indexOf));
+            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+            File file = (File) this.b.get(decode);
+            if (file != null) {
+                File file2 = new File(file, decode2);
+                try {
+                    File canonicalFile = file2.getCanonicalFile();
+                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                        return canonicalFile;
                     }
-                    i++;
-                    if (i > 5) {
-                        break;
-                    }
+                    throw new SecurityException("Resolved path jumped beyond configured root");
+                } catch (IOException unused) {
+                    nf6.h(file2, "Failed to resolve canonical path for ");
+                    return null;
                 }
             }
-            b(0, false);
-            this.h = true;
+            nf6.h(uri, "Unable to find configured root for ");
+            return null;
         }
-    }
-
-    public final void d() {
-        if (this.a == null) {
-            synchronized (this) {
-                if (this.a == null) {
-                    uq3 uq3Var = new uq3("files_database_queue_" + this.b);
-                    this.a = uq3Var;
-                    uq3Var.setPriority(10);
-                }
-            }
-        }
-    }
-
-    public final defpackage.af4 e(java.io.File r10, defpackage.af4 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.e(java.io.File, af4):af4");
-    }
-
-    public final java.lang.String f(final int r22, final int r23, final long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.f(int, int, long, boolean):java.lang.String");
-    }
-
-    public final void g(int i) {
-        if (i == 1) {
-            wt2.x(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
-            wt2.x(this.c, "PRAGMA user_version = 2");
-            i = 2;
-        }
-        if (i == 2) {
-            wt2.x(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
-            wt2.x(this.c, "PRAGMA user_version = 3");
-            i = 3;
-        }
-        if (i == 3) {
-            wt2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
-            wt2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
-            wt2.x(this.c, "PRAGMA user_version = 4");
-            i = 4;
-        }
-        if (i != 4 && i != 5 && i != 6) {
-            return;
-        }
-        try {
-            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
-        } catch (Throwable th) {
-            ve4.g(th, true);
-        }
-        wt2.x(this.c, "PRAGMA user_version = 7");
-    }
-
-    public final void h(Runnable runnable) {
-        d();
-        this.a.c(runnable);
+        nf6.h(uri, "Unable to find path from root: ");
+        return null;
     }
 }

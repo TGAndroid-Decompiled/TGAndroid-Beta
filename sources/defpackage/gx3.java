@@ -11,9 +11,9 @@ public final class gx3 implements DialogInterface.OnShowListener {
     @Override
     public final void onShow(DialogInterface dialogInterface) {
         lx3 lx3Var = this.a;
-        z4d z4dVar = lx3Var.i1;
-        if (lx3Var.C0() && z4dVar.f()) {
-            z4dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
+        y4d y4dVar = lx3Var.i1;
+        if (lx3Var.C0() && y4dVar.f()) {
+            y4dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
         }
     }
 }

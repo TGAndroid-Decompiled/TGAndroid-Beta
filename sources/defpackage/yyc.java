@@ -1,18 +1,13 @@
 package defpackage;
+public final class yyc implements Runnable {
+    public final dzc a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class yyc extends View {
-    public final ezc a;
-
-    public yyc(ezc ezcVar, Context context) {
-        super(context);
-        this.a = ezcVar;
+    public yyc(dzc dzcVar) {
+        this.a = dzcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yyc.run():void");
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class e8f implements xv7 {
-    public static final e8f a = new Object();
+public interface e8f {
+    boolean a(Object obj);
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, dmd dmdVar);
+
+    void d(Object obj, xc9 xc9Var);
+
+    void e(uye uyeVar, uye uyeVar2);
+
+    boolean f(uye uyeVar, uye uyeVar2);
+
+    int g(uye uyeVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

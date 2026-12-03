@@ -21,7 +21,7 @@ public final class xr1 implements Runnable {
                     bw1Var.ga = -1;
                 }
                 if (d21.a) {
-                    ve4.b("chatItemAnimator enable notifications");
+                    ue4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;
@@ -33,7 +33,7 @@ public final class xr1 implements Runnable {
                     bw1Var2.ga = -1;
                 }
                 if (d21.a) {
-                    ve4.b("chatItemAnimator enable notifications");
+                    ue4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;

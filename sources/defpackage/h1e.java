@@ -1,25 +1,17 @@
 package defpackage;
+public final class h1e implements wv7 {
+    public static final h1e a = new Object();
 
-import java.util.LinkedHashMap;
-public final class h1e {
-    public static u0e a(Object obj, Object obj2) {
-        u0e u0eVar = (u0e) obj;
-        u0e u0eVar2 = (u0e) obj2;
-        if (!u0eVar2.isEmpty()) {
-            if (!u0eVar.a) {
-                if (u0eVar.isEmpty()) {
-                    u0eVar = new u0e();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(u0eVar);
-                    linkedHashMap.a = true;
-                    u0eVar = linkedHashMap;
-                }
-            }
-            u0eVar.b();
-            if (!u0eVar2.isEmpty()) {
-                u0eVar.putAll(u0eVar2);
-            }
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return u0eVar;
+        throw new ClassCastException();
     }
 }

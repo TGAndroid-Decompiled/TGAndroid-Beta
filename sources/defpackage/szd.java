@@ -1,21 +1,35 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class szd {
-    public static final cud b = new cud((byte) 1);
-    public final g0e a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.location.LocationRequest;
+public final class szd extends c4 {
+    public static final Parcelable.Creator<szd> CREATOR = new rrd((byte) 28);
+    public final LocationRequest a;
 
-    public szd() {
-        y1e y1eVar;
-        try {
-            y1eVar = (y1e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            y1eVar = b;
+    public szd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.szd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof szd) {
+            return p1f.a(this.a, ((szd) obj).a);
         }
-        y1e[] y1eVarArr = {cud.b, y1eVar};
-        ?? obj = new Object();
-        obj.a = y1eVarArr;
-        Charset charset = oud.a;
-        this.a = obj;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.s(parcel, r);
     }
 }

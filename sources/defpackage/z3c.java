@@ -2,89 +2,72 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class z3c extends FrameLayout implements ptb {
-    public final af0 a;
-    public final TextView b;
-    public TLRPC.TL_forumTopic c;
-    public boolean d;
+public abstract class z3c extends View {
+    public final a4c a;
+    public pic b;
+    public final rtb c;
+    public int d;
 
-    public z3c(Context context) {
+    public z3c(int i, rtb rtbVar, Context context) {
         super(context);
-        af0 af0Var = new af0(context);
-        this.a = af0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        jg4.w(textView, xtb.G6, null, 1, 16.0f);
-        if (pf6.a0) {
-            addView(af0Var, tye.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, tye.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
-            return;
-        }
-        addView(af0Var, tye.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
-        addView(textView, tye.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        this.c = rtbVar;
+        a4c a4cVar = new a4c(i, this, rtbVar, false);
+        this.a = a4cVar;
+        a4cVar.s = new cyb(this, (byte) 2);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        if (this.d) {
-            int M = ol.M(56.0f);
-            if (pf6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, xtb.j0);
-            } else {
-                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xtb.j0);
-            }
+        rtb rtbVar = this.c;
+        if (rtbVar != null) {
+            rtbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            wtb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
         }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
     }
 
-    public TLRPC.TL_forumTopic getTopic() {
-        return this.c;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
-    }
-
-    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
-        this.c = tL_forumTopic;
-        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
-        String str = tL_forumTopic.title;
-        TextView textView = this.b;
-        if (isEmpty) {
-            textView.setText(ol.B2(str));
-        } else {
-            textView.setText(ol.v1(ol.B2(str), tL_forumTopic.searchQuery, null));
-        }
-        af0 af0Var = this.a;
-        kr4.q(af0Var, tL_forumTopic, false, false, null);
-        if (af0Var != null && af0Var.getImageReceiver() != null && (af0Var.getImageReceiver().t() instanceof jr4)) {
-            ((jr4) af0Var.getImageReceiver().t()).a(xtb.w0(null, xtb.c9, false));
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(33.0f), 1073741824));
     }
 
     @Override
-    public final void updateColors() {
-        af0 af0Var = this.a;
-        if (af0Var != null) {
-            try {
-                if (af0Var.getImageReceiver() != null && (af0Var.getImageReceiver().t() instanceof jr4)) {
-                    ((jr4) af0Var.getImageReceiver().t()).a(xtb.w0(null, xtb.c9, false));
-                    af0Var.invalidate();
-                }
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void set(s87 s87Var) {
+        a4c a4cVar = this.a;
+        a4cVar.e(s87Var);
+        if (isAttachedToWindow()) {
+            a4cVar.a();
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public void setBackgroundHeight(int i) {
+        this.d = i;
+    }
+
+    public void setOnTopicClickListener(pic picVar) {
+        this.b = picVar;
     }
 }

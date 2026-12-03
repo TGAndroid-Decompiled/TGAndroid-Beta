@@ -1,23 +1,17 @@
 package defpackage;
+public final class dyd implements wv7 {
+    public static final dyd a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class dyd {
-    public static final gzd a = new Object();
-    public static final hzd b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) dbe.l(j, obj);
-        if (list instanceof yxd) {
-            unmodifiableList = ((yxd) list).g();
-        } else if (gzd.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        dbe.d(j, obj, unmodifiableList);
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    public abstract void b(fud fudVar, fud fudVar2, long j);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

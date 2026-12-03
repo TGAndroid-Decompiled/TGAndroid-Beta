@@ -29,9 +29,9 @@ public final class c {
     public final boolean b(float[] fArr) {
         float f;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        gb9 gb9Var = chatActivityEnterView.i1;
+        fb9 fb9Var = chatActivityEnterView.i1;
         boolean z = false;
-        if (gb9Var != null && chatActivityEnterView.Q3 != null && gb9Var.getVisibility() == 0) {
+        if (fb9Var != null && chatActivityEnterView.Q3 != null && fb9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.i1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.i1.getAudioRight();
@@ -85,16 +85,16 @@ public final class c {
         }
     }
 
-    public final void f(Object obj, String str, qic qicVar) {
+    public final void f(Object obj, String str, pic picVar) {
         if (!(obj instanceof zn3)) {
-            qicVar.a(null);
+            picVar.a(null);
             return;
         }
         int i = ChatActivityEnterView.Y7;
         cp3 D0 = this.a.D0();
         D0.n();
         long uptimeMillis = SystemClock.uptimeMillis();
-        D0.H.a((zn3) obj, str, new h12(D0, uptimeMillis, qicVar));
+        D0.H.a((zn3) obj, str, new h12(D0, uptimeMillis, picVar));
     }
 
     public final void g(float f, float f2) {
@@ -105,13 +105,13 @@ public final class c {
         int[] iArr2;
         int i = ChatActivityEnterView.Y7;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        psa psaVar = chatActivityEnterView.b2;
+        osa osaVar = chatActivityEnterView.b2;
         RectF rectF = chatActivityEnterView.G4;
         if (chatActivityEnterView.D2 != null) {
             boolean z = true;
-            if (!Float.isNaN(f) && !rectF.isEmpty() && psaVar != null) {
+            if (!Float.isNaN(f) && !rectF.isEmpty() && osaVar != null) {
                 chatActivityEnterView.D2.getLocationInWindow(new int[2]);
-                psaVar.getLocationInWindow(new int[2]);
+                osaVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((iArr[1] - iArr2[1]) - chatActivityEnterView.D2.getTranslationY()) + chatActivityEnterView.c6)));
                 float i2 = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {

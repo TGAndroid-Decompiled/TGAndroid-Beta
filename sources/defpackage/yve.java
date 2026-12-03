@@ -1,17 +1,25 @@
 package defpackage;
-public final class yve implements xv7 {
-    public static final yve a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class yve {
+    public static volatile yve a;
+    public static volatile yve b;
+    public static final yve c;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (yve.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

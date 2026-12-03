@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.ArrayList;
-public final class ay2 implements lw7, q99 {
+public final class ay2 implements kw7, p99 {
     public final oy2 a;
 
     public ay2(oy2 oy2Var) {
@@ -12,20 +12,20 @@ public final class ay2 implements lw7, q99 {
     }
 
     @Override
-    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
-        if (fa9Var != null) {
+    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
+        if (ea9Var != null) {
             oy2 oy2Var = this.a;
             d73 reactionsWindow = oy2Var.P.getReactionsWindow();
-            boolean contains = oy2Var.o.contains(fa9Var.f);
+            boolean contains = oy2Var.o.contains(ea9Var.f);
             ArrayList arrayList = oy2Var.o;
             if (contains) {
                 if (arrayList.size() > 1) {
-                    oy2Var.o.remove(fa9Var.f);
+                    oy2Var.o.remove(ea9Var.f);
                 } else {
                     return;
                 }
             } else {
-                arrayList.add(fa9Var.f);
+                arrayList.add(ea9Var.f);
                 if (oy2Var.o.size() > 7) {
                     oy2Var.o.remove(0);
                 }
@@ -54,9 +54,9 @@ public final class ay2 implements lw7, q99 {
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        this.a.q = ol.I0(e9dVar, false);
-        return e9dVar;
+    public final d9d p0(View view, d9d d9dVar) {
+        this.a.q = ol.I0(d9dVar, false);
+        return d9dVar;
     }
 
     @Override

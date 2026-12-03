@@ -1,15 +1,11 @@
 package defpackage;
-public final class uud extends Throwable {
-    public final byte a;
+public final class uud {
+    public static final uud b = new uud(new tud("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final uud c = new uud(new tud("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    public uud(String str, byte b) {
-        super(str);
-        this.a = b;
-    }
-
-    @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public uud(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

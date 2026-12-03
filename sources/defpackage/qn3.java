@@ -11,14 +11,14 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class qn3 extends lc9 {
+public abstract class qn3 extends kc9 {
     public boolean A0;
-    public kj4 B0;
+    public jj4 B0;
     public int C0;
     public boolean D0;
     public String E;
     public int E0;
-    public lub F0;
+    public kub F0;
     public int G0;
     public boolean H0;
     public boolean I0;
@@ -47,12 +47,12 @@ public abstract class qn3 extends lc9 {
     public final int i0;
     public final yd3 j0;
     public final jn3 k0;
-    public nub l0;
+    public mub l0;
     public final long m0;
     public long o0;
     public View p0;
     public ui3 q0;
-    public fj7 r;
+    public ej7 r;
     public ArrayList r0;
     public final rl3 s0;
     public final int t0;
@@ -62,7 +62,7 @@ public abstract class qn3 extends lc9 {
     public final ArrayList w0;
     public int x;
     public String x0;
-    public am6 y0;
+    public zl6 y0;
     public final ArrayList z0;
     public nn3 c = nn3.d;
     public int n = -1;
@@ -82,32 +82,32 @@ public abstract class qn3 extends lc9 {
     public boolean n0 = false;
 
     public qn3(Activity activity, rl3 rl3Var, int i, int i2, yd3 yd3Var, boolean z) {
-        int i3 = ygc.t0;
+        int i3 = xgc.t0;
         this.t0 = i3;
         this.u0 = new ArrayList();
         this.v0 = new ArrayList();
         this.w0 = new ArrayList();
         this.x0 = null;
-        this.y0 = new am6();
+        this.y0 = new zl6();
         this.z0 = new ArrayList();
         this.G0 = -1;
         this.H0 = true;
         this.I0 = true;
         this.j0 = yd3Var;
         this.s0 = rl3Var;
-        s2a s2aVar = (s2a) this;
-        jn3 jn3Var = new jn3(s2aVar);
+        r2a r2aVar = (r2a) this;
+        jn3 jn3Var = new jn3(r2aVar);
         this.k0 = jn3Var;
-        jn3Var.a = new if9(s2aVar, (byte) 27);
+        jn3Var.a = new hf9(r2aVar, (byte) 27);
         jn3Var.p = z;
         this.e = activity;
         this.W = i;
         this.i0 = i2;
-        this.m0 = ygc.h(i3).e();
+        this.m0 = xgc.h(i3).e();
         if (i2 != 15) {
-            pj7.a0(i3).a.c(new nt(i3, i2, new in3(this), (byte) 6));
+            oj7.a0(i3).a.c(new nt(i3, i2, new in3(this), (byte) 6));
         }
-        hw6.d0(i3).P0(true);
+        gw6.d0(i3).P0(true);
     }
 
     public static boolean X(String str, String str2) {
@@ -124,8 +124,8 @@ public abstract class qn3 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
         if (i != 1 && i != 4 && i != 10) {
             return true;
         }
@@ -174,9 +174,9 @@ public abstract class qn3 extends lc9 {
         boolean z2 = this.O;
         int i = this.t0;
         if (!z2) {
-            pj7.a0(i).a.c(new dx0(i, (byte) 4));
+            oj7.a0(i).a.c(new dx0(i, (byte) 4));
         } else {
-            pj7.a0(i).a.c(new ui3((s2a) this, sb, (byte) 10));
+            oj7.a0(i).a.c(new ui3((r2a) this, sb, (byte) 10));
         }
     }
 
@@ -239,13 +239,13 @@ public abstract class qn3 extends lc9 {
                 if (tLObject instanceof TLRPC.Chat) {
                     TLRPC.Chat chat = (TLRPC.Chat) tLObject;
                     if (chat.monoforum) {
-                        str2 = kr4.j(this.t0, chat, false);
+                        str2 = jr4.j(this.t0, chat, false);
                     } else {
                         str2 = chat.title;
                     }
                     str3 = ((TLRPC.Chat) pn3Var.a).username;
                 } else if (tLObject instanceof TLRPC.User) {
-                    str2 = mhc.r((TLRPC.User) tLObject);
+                    str2 = lhc.r((TLRPC.User) tLObject);
                     str3 = ((TLRPC.User) pn3Var.a).username;
                 } else if (tLObject instanceof TLRPC.ChatInvite) {
                     str2 = ((TLRPC.ChatInvite) tLObject).title;
@@ -265,7 +265,7 @@ public abstract class qn3 extends lc9 {
     }
 
     public final SpannableStringBuilder H(nn3 nn3Var) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(nn3Var.c, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6.M0(nn3Var.c, null));
         spannableStringBuilder.append((CharSequence) "v");
         spannableStringBuilder.setSpan(new mo2(2131230876, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         return spannableStringBuilder;
@@ -305,12 +305,12 @@ public abstract class qn3 extends lc9 {
                 boolean z = tLObject instanceof TLRPC.User;
                 int i5 = this.t0;
                 if (z) {
-                    TLRPC.User X1 = zg7.s1(i5).X1(Long.valueOf(((TLRPC.User) tLObject).id));
+                    TLRPC.User X1 = yg7.s1(i5).X1(Long.valueOf(((TLRPC.User) tLObject).id));
                     if (X1 != null) {
                         return X1;
                     }
                     return tLObject;
-                } else if ((tLObject instanceof TLRPC.Chat) && (M0 = zg7.s1(i5).M0(Long.valueOf(((TLRPC.Chat) tLObject).id))) != null) {
+                } else if ((tLObject instanceof TLRPC.Chat) && (M0 = yg7.s1(i5).M0(Long.valueOf(((TLRPC.Chat) tLObject).id))) != null) {
                     return M0;
                 } else {
                     return tLObject;
@@ -465,7 +465,7 @@ public abstract class qn3 extends lc9 {
     }
 
     public final boolean L() {
-        if (!this.O && !hw6.d0(this.t0).j1.isEmpty()) {
+        if (!this.O && !gw6.d0(this.t0).j1.isEmpty()) {
             if (this.i0 != 14 || this.s0.B2) {
                 return true;
             }
@@ -606,7 +606,7 @@ public abstract class qn3 extends lc9 {
         G(str);
         f();
         int i = this.t0;
-        pj7.a0(i).a.c(new xm0(i, j, (byte) 2));
+        oj7.a0(i).a.c(new xm0(i, j, (byte) 2));
     }
 
     public final boolean R() {
@@ -664,7 +664,7 @@ public abstract class qn3 extends lc9 {
                     tL_messages_search.limit = 20;
                     tL_messages_search.q = str;
                     tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-                    tL_messages_search.peer = zg7.s1(i3).j1(a);
+                    tL_messages_search.peer = yg7.s1(i3).j1(a);
                     if (str.equals(this.a0) && !arrayList.isEmpty()) {
                         tL_messages_search.add_offset = arrayList.size();
                     }
@@ -738,10 +738,10 @@ public abstract class qn3 extends lc9 {
                         this.d = false;
                     }
                     if (str.equals(this.a0) && this.b0 == this.c.a && !arrayList.isEmpty() && this.h0 == this.e0) {
-                        t87 t87Var = (t87) z00.g(1, arrayList);
-                        tL_messages_searchGlobal.offset_id = t87Var.e1();
+                        s87 s87Var = (s87) z00.g(1, arrayList);
+                        tL_messages_searchGlobal.offset_id = s87Var.e1();
                         tL_messages_searchGlobal.offset_rate = this.d0;
-                        tL_messages_searchGlobal.offset_peer = zg7.s1(i3).j1(t87.B1(t87Var.k.peer_id));
+                        tL_messages_searchGlobal.offset_peer = yg7.s1(i3).j1(s87.B1(s87Var.k.peer_id));
                     } else {
                         tL_messages_searchGlobal.offset_rate = 0;
                         tL_messages_searchGlobal.offset_id = 0;
@@ -772,7 +772,7 @@ public abstract class qn3 extends lc9 {
         al3 al3Var = this.V;
         if (al3Var != null && al3Var.a() != 0) {
             if (!TextUtils.isEmpty(str)) {
-                ArrayList l = zg7.s1(this.t0).h4.l(-this.V.a());
+                ArrayList l = yg7.s1(this.t0).h4.l(-this.V.a());
                 String trim = str.trim();
                 for (int i = 0; i < l.size(); i++) {
                     if (l.get(i) != null && ((TLRPC.TL_forumTopic) l.get(i)).title.toLowerCase().contains(trim)) {
@@ -879,121 +879,121 @@ public abstract class qn3 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qn3.t(pd9, int):void");
+    public final void t(defpackage.od9 r29, int r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qn3.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         boolean z;
-        lub lubVar;
+        kub kubVar;
         int i2 = this.i0;
         boolean z2 = false;
         Activity activity = this.e;
         switch (i) {
             case 0:
-                l09 l09Var = new l09(activity, null);
+                k09 k09Var = new k09(activity, null);
                 if (i2 == 3) {
                     z2 = true;
                 }
-                l09Var.n0 = z2;
-                lubVar = l09Var;
+                k09Var.n0 = z2;
+                kubVar = k09Var;
                 break;
             case 1:
-                lubVar = new h95(activity, null);
+                kubVar = new g95(activity, null);
                 break;
             case 2:
             case 9:
-                lubVar = new kn3((byte) 0, activity, true);
+                kubVar = new kn3((byte) 0, activity, true);
                 break;
             case 3:
-                lubVar = new z3c(activity);
+                kubVar = new y3c(activity);
                 break;
             case 4:
-                ln4 ln4Var = new ln4(activity, null);
-                ln4Var.setViewType(1);
-                ln4Var.setIsSingleCell(true);
-                lubVar = ln4Var;
+                kn4 kn4Var = new kn4(activity, null);
+                kn4Var.setViewType(1);
+                kn4Var.setIsSingleCell(true);
+                kubVar = kn4Var;
                 break;
             case 5:
                 TextView textView = new TextView(activity);
                 textView.setGravity(16);
                 textView.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
                 textView.setTextSize(1, 17.0f);
-                vub.X(textView, xtb.G6, null);
-                lubVar = textView;
+                uub.X(textView, wtb.G6, null);
+                kubVar = textView;
                 break;
             case 6:
-                nub nubVar = new nub(activity, null, (byte) 6);
-                vub.l(nubVar, 20, xtb.i6, null);
-                nubVar.setTag(9);
-                nubVar.setItemAnimator(null);
-                nubVar.setLayoutAnimation(null);
+                mub mubVar = new mub(activity, null, (byte) 6);
+                uub.l(mubVar, 20, wtb.i6, null);
+                mubVar.setTag(9);
+                mubVar.setItemAnimator(null);
+                mubVar.setLayoutAnimation(null);
                 ls lsVar = new ls((byte) 5);
                 lsVar.i1(0);
-                nubVar.setLayoutManager(lsVar);
+                mubVar.setLayoutManager(lsVar);
                 if (i2 == 3) {
                     z = true;
                 } else {
                     z = false;
                 }
-                nubVar.setAdapter(new ln3(this.t0, null, this.e, false, z));
-                nubVar.setOnItemClickListener(new u(this, (byte) 21));
-                nubVar.setOnItemLongClickListener(new in3(this));
-                this.l0 = nubVar;
-                lubVar = nubVar;
+                mubVar.setAdapter(new ln3(this.t0, null, this.e, false, z));
+                mubVar.setOnItemClickListener(new u(this, (byte) 21));
+                mubVar.setOnItemLongClickListener(new in3(this));
+                this.l0 = mubVar;
+                kubVar = mubVar;
                 break;
             case 7:
             default:
-                lubVar = new qqb(16, activity, false);
+                kubVar = new pqb(16, activity, false);
                 break;
             case 8:
-                lubVar = new l09(activity, null);
+                kubVar = new k09(activity, null);
                 break;
             case 10:
                 bf3 bf3Var = new bf3(this, (byte) 14);
-                lub lubVar2 = new lub(activity, (byte) 4);
-                lubVar2.setOrientation(1);
+                kub kubVar2 = new kub(activity, (byte) 4);
+                kubVar2.setOrientation(1);
                 af0 af0Var = new af0(activity);
-                af0Var.setImageDrawable(new l79(2131624317, ol.M(120.0f), ol.M(120.0f)));
-                lubVar2.addView(af0Var, tye.t(120, 120, 1, 0, 27, 0, 0));
+                af0Var.setImageDrawable(new k79(2131624317, ol.M(120.0f), ol.M(120.0f)));
+                kubVar2.addView(af0Var, sye.t(120, 120, 1, 0, 27, 0, 0));
                 TextView textView2 = new TextView(activity);
                 textView2.setTextSize(1, 17.0f);
-                int i3 = xtb.G6;
-                vub.X(textView2, i3, null);
+                int i3 = wtb.G6;
+                uub.X(textView2, i3, null);
                 textView2.setTypeface(ol.o());
-                textView2.setText(pf6.M0(2131745464, null));
+                textView2.setText(of6.M0(2131745464, null));
                 textView2.setGravity(17);
-                lubVar2.addView(textView2, tye.t(-1, -2, 1, 0, 8, 0, 9));
+                kubVar2.addView(textView2, sye.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView3 = new TextView(activity);
-                lubVar2.b = textView3;
+                kubVar2.b = textView3;
                 textView3.setTextSize(1, 14.0f);
-                vub.X(textView3, i3, null);
-                textView3.setText(pf6.a0(null, null, 2131745465, ""));
+                uub.X(textView3, i3, null);
+                textView3.setText(of6.a0(null, null, 2131745465, ""));
                 textView3.setGravity(17);
-                lubVar2.addView(textView3, tye.t(-1, -2, 1, 0, 0, 0, 14));
+                kubVar2.addView(textView3, sye.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView4 = new TextView(activity);
                 textView4.setPadding(ol.M(12.0f), ol.M(4.0f), ol.M(12.0f), ol.M(4.0f));
                 wt2.r(14.0f, 1, 2131745466, textView4, null);
-                int i4 = xtb.Fi;
-                vub.X(textView4, i4, null);
-                int p1 = xtb.p1(0.15f, xtb.w0(null, i4, false));
-                eg0 i0 = xtb.i0(6, 6, 6, 6, 0, p1, p1);
-                rub K = vub.K(0.15f, i4);
+                int i4 = wtb.Fi;
+                uub.X(textView4, i4, null);
+                int p1 = wtb.p1(0.15f, wtb.w0(null, i4, false));
+                eg0 i0 = wtb.i0(6, 6, 6, 6, 0, p1, p1);
+                qub K = uub.K(0.15f, i4);
                 textView4.setBackground(i0);
-                vub.j(textView4, i0, null, K, null);
+                uub.j(textView4, i0, null, K, null);
                 textView4.setOnClickListener(new kj3(bf3Var, (byte) 3));
-                lubVar2.addView(textView4, tye.t(-2, -2, 1, 0, 0, 0, 38));
-                this.F0 = lubVar2;
-                textView3.setText(pf6.a0(null, null, 2131745465, this.a0));
-                lubVar = lubVar2;
+                kubVar2.addView(textView4, sye.t(-2, -2, 1, 0, 0, 0, 38));
+                this.F0 = kubVar2;
+                textView3.setText(of6.a0(null, null, 2131745465, this.a0));
+                kubVar = kubVar2;
                 break;
         }
         if (i == 5) {
-            lubVar.setLayoutParams(new bd9(-1, ol.M(86.0f)));
+            kubVar.setLayoutParams(new ad9(-1, ol.M(86.0f)));
         } else {
-            lubVar.setLayoutParams(new bd9(-1, -2));
+            kubVar.setLayoutParams(new ad9(-1, -2));
         }
-        return new pd9(lubVar);
+        return new od9(kubVar);
     }
 }

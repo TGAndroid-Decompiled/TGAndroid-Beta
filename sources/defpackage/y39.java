@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.util.SparseArray;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 public final class y39 {
-    public static final y39 a;
-    public static final y39[] b;
+    public static final y39[] f = new y39[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new y39[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
-    }
-
-    public static y39 valueOf(String str) {
-        return (y39) Enum.valueOf(y39.class, str);
-    }
-
-    public static y39[] values() {
-        return (y39[]) b.clone();
+    public y39(int i) {
+        this.a = i;
+        String string = yg7.s1(i).Y3.getString("qrBackdrops", null);
+        if (!TextUtils.isEmpty(string)) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+                }
+                serializedData.cleanup();
+            } catch (Exception e) {
+                ue4.g(e, true);
+            }
+        }
     }
 }

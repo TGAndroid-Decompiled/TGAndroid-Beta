@@ -1,17 +1,23 @@
 package defpackage;
-public final class hfe implements xv7 {
-    public static final hfe a = new Object();
+public enum hfe {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(h6e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+        h6e h6eVar = h6e.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    hfe(Class cls) {
+        this.a = cls;
     }
 }

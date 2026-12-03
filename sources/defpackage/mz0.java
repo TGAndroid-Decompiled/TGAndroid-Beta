@@ -19,7 +19,7 @@ public final class mz0 implements InvocationHandler {
         } catch (InvocationTargetException e) {
             throw e.getTargetException();
         } catch (ReflectiveOperationException e2) {
-            dx9.f("Reflection failed for method ", method, e2);
+            cx9.f("Reflection failed for method ", method, e2);
             return null;
         }
     }

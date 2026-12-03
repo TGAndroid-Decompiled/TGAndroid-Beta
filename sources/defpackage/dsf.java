@@ -1,54 +1,124 @@
 package defpackage;
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
-public final class dsf extends bof {
-    public final transient qid h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class dsf extends rga {
+    public final e3 b;
 
-    public dsf(qid qidVar, Object[] objArr) {
+    public dsf(e3 e3Var) {
         super((byte) 2);
-        this.h = qidVar;
-        this.n = objArr;
-        this.r = true;
+        this.b = e3Var;
+    }
+
+    @Override
+    public final void clear() {
+        this.b.clear();
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+        try {
+            return ((br2) this.b.d).entrySet().contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
-        return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        oif oifVar = this.f;
-        if (oifVar == null) {
-            oifVar = new rrf(this);
-            this.f = oifVar;
-        }
-        return oifVar.h(objArr);
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
     }
 
     @Override
     public final Iterator iterator() {
-        oif oifVar = this.f;
-        if (oifVar == null) {
-            oifVar = new rrf(this);
-            this.f = oifVar;
+        return new d3(this.b, (char) 0);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        Object obj2;
+        if (!contains(obj)) {
+            return false;
         }
-        return oifVar.listIterator(0);
+        Map.Entry entry = (Map.Entry) obj;
+        entry.getClass();
+        tid tidVar = (tid) this.b.e;
+        Object key = entry.getKey();
+        br2 br2Var = tidVar.c;
+        br2Var.getClass();
+        try {
+            obj2 = br2Var.remove(key);
+        } catch (ClassCastException | NullPointerException unused) {
+            obj2 = null;
+        }
+        Collection collection = (Collection) obj2;
+        if (collection != null) {
+            int size = collection.size();
+            collection.clear();
+            tidVar.d -= size;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        try {
+            if (collection != null) {
+                return gcf.a(this, collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            boolean z = false;
+            for (Object obj : collection) {
+                z |= remove(obj);
+            }
+            return z;
+        }
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        int i;
+        try {
+            if (collection != null) {
+                return super.retainAll(collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            int size = collection.size();
+            if (size < 3) {
+                if (size >= 0) {
+                    i = size + 1;
+                } else {
+                    nf6.i(cn9.k(size, "expectedSize cannot be negative but was: "));
+                    return false;
+                }
+            } else if (size < 1073741824) {
+                i = (int) Math.ceil(size / 0.75d);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            HashSet hashSet = new HashSet(i);
+            for (Object obj : collection) {
+                if (contains(obj) && (obj instanceof Map.Entry)) {
+                    hashSet.add(((Map.Entry) obj).getKey());
+                }
+            }
+            tid tidVar = (tid) this.b.e;
+            ngd ngdVar = tidVar.a;
+            if (ngdVar == null) {
+                ngdVar = new ngd(tidVar, tidVar.c);
+                tidVar.a = ngdVar;
+            }
+            return ngdVar.retainAll(hashSet);
+        }
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        return ((br2) this.b.d).size();
     }
 }

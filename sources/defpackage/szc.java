@@ -1,158 +1,267 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 public final class szc extends FrameLayout {
-    public final stb a;
-    public final FrameLayout b;
-    public final oc0 c;
-    public final af0 d;
-    public ShapeDrawable e;
-    public final TextView f;
-    public final rzc h;
-    public final ImageView n;
-    public TLRPC.User r;
-    public String s;
+    public boolean E;
+    public boolean F;
+    public final View a;
+    public final EditTextBoldCursor b;
+    public final View c;
+    public final rtb d;
+    public final jvc e;
+    public final jvc f;
+    public final Paint h;
+    public final TextPaint n;
+    public final RectF r;
+    public ValueAnimator s;
+    public float w;
+    public float x;
+    public gm0 y;
 
-    public szc(stb stbVar, Context context, Runnable runnable, Runnable runnable2) {
+    public szc(Context context, View view, rtb rtbVar, jvc jvcVar, jvc jvcVar2, jvc jvcVar3) {
         super(context);
-        this.c = new oc0((stb) null);
-        this.a = stbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setDuplicateParentStateEnabled(true);
-        frameLayout.setPivotX(0.0f);
-        frameLayout.setPivotY(0.0f);
-        addView(frameLayout, tye.c(-1.0f, -1));
-        int i = xtb.a7;
-        int v0 = xtb.v0(i, stbVar);
-        int v02 = xtb.v0(i, stbVar);
-        int i2 = xtb.i6;
-        eg0 Z = xtb.Z(v0, xtb.v(v02, xtb.v0(i2, stbVar)), ol.M(32.0f), ol.M(32.0f));
-        rub M = vub.M(i);
-        rub p = vub.p(i, i2);
-        frameLayout.setBackground(Z);
-        vub.j(frameLayout, Z, M, p, stbVar);
-        e5f.b(this, 0.02f, 1.2f);
-        af0 af0Var = new af0(context);
-        this.d = af0Var;
-        af0Var.setRoundRadius(ol.M(18.0f));
-        frameLayout.addView(af0Var, tye.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTextSize(1, 14.0f);
-        vub.X(textView, xtb.G6, stbVar);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(ol.o());
-        frameLayout.addView(textView, tye.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
-        rzc rzcVar = new rzc(this, context);
-        this.h = rzcVar;
-        frameLayout.addView(rzcVar, tye.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(2131232036);
-        vub.s(imageView, xtb.D6, stbVar, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.9f);
-        imageView.setScaleY(0.9f);
-        frameLayout.addView(imageView, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        setOnClickListener(new jg(this, stbVar, runnable, runnable2, (byte) 20));
+        this.h = new Paint(1);
+        this.n = new TextPaint(1);
+        this.r = new RectF();
+        this.x = 1.0f;
+        this.a = view;
+        this.d = rtbVar;
+        this.e = jvcVar;
+        this.f = jvcVar3;
+        setWillNotDraw(false);
+        addView(view, sye.e(-2, 40, 51));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.b = editTextBoldCursor;
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setTextSize(15.0f);
+        int i = wtb.G6;
+        uub.X(editTextBoldCursor, i, rtbVar);
+        uub.D(editTextBoldCursor, wtb.H6, rtbVar);
+        uub.l(editTextBoldCursor, 30, i, rtbVar);
+        editTextBoldCursor.setHint(of6.M0(2131742643, null));
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setGravity(16);
+        editTextBoldCursor.setImeOptions(3);
+        editTextBoldCursor.setVisibility(4);
+        editTextBoldCursor.setEnabled(false);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 29));
+        editTextBoldCursor.addTextChangedListener(new ol6(jvcVar2, (byte) 25));
+        addView(editTextBoldCursor, sye.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
+        View view2 = new View(context);
+        this.c = view2;
+        view2.setContentDescription(of6.M0(2131745551, null));
+        int i2 = wtb.i6;
+        Drawable f0 = wtb.f0(wtb.v0(i2, rtbVar), 1, -1);
+        qub M = uub.M(i2);
+        view2.setBackground(f0);
+        uub.j(view2, f0, null, M, rtbVar);
+        view2.setOnClickListener(new fya(this, (byte) 27));
+        addView(view2, sye.e(40, 40, 53));
     }
 
-    public final void a(String str, TLRPC.User user) {
+    public static float c(float f, float f2, float f3) {
+        float max = Math.max(0.0f, Math.min(1.0f, (f3 - f) / (f2 - f)));
+        return ttb.B(max, 2.0f, 3.0f, max * max);
+    }
+
+    public final void a() {
+        if (!this.E) {
+            return;
+        }
+        this.F = true;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        ol.u1(editTextBoldCursor);
+        editTextBoldCursor.clearFocus();
+    }
+
+    public final void b(boolean z) {
+        int i;
+        float f;
         long j;
-        boolean z;
-        TLRPC.User user2 = this.r;
-        long j2 = 0;
-        if (user2 == null) {
-            j = 0;
+        if (this.E == z) {
+            return;
+        }
+        this.E = z;
+        this.F = false;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
+        }
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setEnabled(z);
+        editTextBoldCursor.setVisibility(0);
+        if (z) {
+            i = 2131751998;
         } else {
-            j = user2.id;
+            i = 2131745551;
         }
-        if (user != null) {
-            j2 = user.id;
+        this.c.setContentDescription(of6.M0(i, null));
+        if (!z) {
+            ol.u1(editTextBoldCursor);
+            editTextBoldCursor.clearFocus();
+            editTextBoldCursor.setText("");
         }
-        if (j != j2) {
-            z = true;
+        this.e.a(Boolean.valueOf(z));
+        float f2 = this.w;
+        if (z) {
+            f = 1.0f;
         } else {
-            z = false;
+            f = 0.0f;
         }
-        this.r = user;
-        this.s = str;
-        setClickable(!TextUtils.isEmpty(str));
-        TLRPC.User user3 = this.r;
-        TextView textView = this.f;
-        ImageView imageView = this.n;
-        rzc rzcVar = this.h;
-        af0 af0Var = this.d;
-        if (user3 != null) {
-            setClickable(true);
-            setVisibility(0);
-            TLRPC.User user4 = this.r;
-            oc0 oc0Var = this.c;
-            oc0Var.q(user4);
-            af0Var.g(this.r, oc0Var);
-            textView.setText(mhc.r(this.r));
-            if (!TextUtils.isEmpty(str)) {
-                rzcVar.c(str, z);
-                imageView.setVisibility(0);
-                return;
-            }
-            rzcVar.c(null, z);
-            imageView.setVisibility(8);
-        } else if (!TextUtils.isEmpty(str)) {
-            setClickable(false);
-            setVisibility(0);
-            if (this.e == null) {
-                ShapeDrawable K = xtb.K(ol.M(34.0f), -1);
-                this.e = K;
-                vub.x(af0Var, K, xtb.Fi, this.a, PorterDuff.Mode.SRC_IN);
-            }
-            af0Var.setImageDrawable(new po2(this.e, getContext().getResources().getDrawable(2131231836).mutate()));
-            textView.setText(pf6.M0(2131742735, null));
-            rzcVar.c(str, z);
-            imageView.setVisibility(8);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.s = ofFloat;
+        if (z) {
+            j = 380;
         } else {
-            setClickable(false);
-            setVisibility(8);
-            rzcVar.c(null, true);
+            j = 300;
         }
-    }
-
-    public float getContentBottom() {
-        FrameLayout frameLayout = this.b;
-        return (frameLayout.getScaleY() * (frameLayout.getHeight() - frameLayout.getPivotY())) + frameLayout.getPivotY() + frameLayout.getY();
+        ofFloat.setDuration(j);
+        this.s.setInterpolator(j63.h);
+        this.a.setVisibility(0);
+        this.s.addUpdateListener(new s2c(this, (byte) 20));
+        this.s.addListener(new dyc(this, (byte) 1));
+        this.s.start();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout = this.b;
-        int round = Math.round((getMeasuredHeight() - (frameLayout.getScaleY() * frameLayout.getMeasuredHeight())) / 2.0f);
-        frameLayout.layout(0, round, frameLayout.getMeasuredWidth(), frameLayout.getMeasuredHeight() + round);
+    public final void onDetachedFromWindow() {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
+        }
+        float f4 = 1.0f;
+        if (this.E) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.w = f;
+        this.f.a(Float.valueOf(f));
+        if (this.E) {
+            f2 = 0.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        View view = this.a;
+        view.setAlpha(f2);
+        if (this.E) {
+            f3 = 0.94f;
+        } else {
+            f3 = 1.0f;
+        }
+        view.setScaleX(f3);
+        int i2 = 0;
+        if (this.E) {
+            i = 4;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
+        if (!this.E) {
+            f4 = 0.0f;
+        }
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setAlpha(f4);
+        editTextBoldCursor.setTranslationX(0.0f);
+        if (!this.E) {
+            i2 = 4;
+        }
+        editTextBoldCursor.setVisibility(i2);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float max = Math.max(this.x, this.w);
+        if (max > 0.0f) {
+            int i = (max > 1.0f ? 1 : (max == 1.0f ? 0 : -1));
+            if (i < 0) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), Math.round(max * 255.0f));
+                float f = (max * 0.2f) + 0.8f;
+                float M = ol.M(40.0f) / 2.0f;
+                canvas.scale(f, f, getWidth() - M, M);
+            }
+            float M2 = ol.M(40.0f);
+            float f2 = M2 / 2.0f;
+            float width = getWidth() - f2;
+            float f3 = 1.0f - this.w;
+            RectF rectF = this.r;
+            rectF.set(f3 * (getWidth() - M2), 0.0f, getWidth(), M2);
+            gm0 gm0Var = this.y;
+            rtb rtbVar = this.d;
+            Paint paint = this.h;
+            if (gm0Var != null) {
+                gm0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                this.y.draw(canvas);
+            } else {
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(wtb.v0(wtb.d6, rtbVar));
+                canvas.drawRoundRect(rectF, f2, f2, paint);
+            }
+            paint.setColor(wtb.v0(wtb.G6, rtbVar));
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(ol.M(1.9f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            float c = c(0.08f, 0.85f, this.w);
+            float f4 = 1.0f - c;
+            float M3 = ol.M(6.0f) * f4;
+            if (M3 > 0.3f) {
+                canvas.drawCircle(width - (ol.M(1.5f) * f4), f2 - (ol.M(1.5f) * f4), M3, paint);
+            }
+            float M4 = (ol.M(2.6f) * f4) - (ol.M(5.0f) * c);
+            float M5 = (ol.M(5.0f) * c) + (ol.M(6.5f) * f4);
+            canvas.drawLine(width + M4, M4 + f2, width + M5, M5 + f2, paint);
+            float M6 = ol.M(5.0f) * c;
+            if (M6 > 0.3f) {
+                canvas.drawLine(width + M6, f2 - M6, width - M6, f2 + M6, paint);
+            }
+            paint.setAlpha(Math.round(c(0.3f, 0.9f, this.w) * 255.0f));
+            float d = ((1.0f - this.w) * z00.d(80.0f, getWidth(), 0)) + ol.M(22.0f);
+            canvas.drawCircle(d - ol.M(1.0f), f2 - ol.M(1.0f), ol.M(5.0f), paint);
+            canvas.drawLine(ol.M(3.0f) + d, ol.M(3.0f) + f2, d + ol.M(7.0f), f2 + ol.M(7.0f), paint);
+            paint.setAlpha(255);
+            if (i < 0) {
+                canvas.restore();
+            }
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        TextPaint textPaint = this.n;
+        textPaint.setTextSize(ol.M(14.0f));
+        textPaint.setTypeface(ol.o());
+        int M = ol.M(62.0f) + ((int) Math.ceil(textPaint.measureText(of6.M0(2131742540, null)))) + ((int) Math.ceil(textPaint.measureText(of6.M0(2131742807, null))));
+        int size = View.MeasureSpec.getSize(i);
+        int min = Math.min(M, Math.max(0, size - ol.M(48.0f)));
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();
+        layoutParams.width = min;
+        layoutParams.leftMargin = Math.max(0, Math.min((size - min) / 2, (size - ol.M(48.0f)) - min));
         super.onMeasure(i, i2);
-        rzc rzcVar = this.h;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) rzcVar.getLayoutParams();
-        int ceil = ((int) Math.ceil(rzcVar.a())) + 1 + layoutParams.leftMargin + layoutParams.rightMargin;
-        setMeasuredDimension(View.resolveSize(Math.max(getMeasuredWidth(), ceil), i), getMeasuredHeight());
-        int max = Math.max(getMeasuredWidth(), ceil);
-        float measuredWidth = getMeasuredWidth() / max;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        FrameLayout frameLayout = this.b;
-        frameLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        frameLayout.setScaleX(measuredWidth);
-        frameLayout.setScaleY(measuredWidth);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.y && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

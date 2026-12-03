@@ -7,14 +7,14 @@ public final class q30 implements Runnable {
     public final byte a;
     public final aj2 b;
     public final long c;
-    public final rr6 d;
+    public final qr6 d;
     public final File e;
 
-    public q30(aj2 aj2Var, long j, rr6 rr6Var, File file, byte b) {
+    public q30(aj2 aj2Var, long j, qr6 qr6Var, File file, byte b) {
         this.a = b;
         this.b = aj2Var;
         this.c = j;
-        this.d = rr6Var;
+        this.d = qr6Var;
         this.e = file;
     }
 
@@ -22,14 +22,14 @@ public final class q30 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        rr6 rr6Var = this.d;
+        qr6 qr6Var = this.d;
         long j = this.c;
         aj2 aj2Var = this.b;
         switch (b) {
             case 0:
                 if (((r30) aj2Var.c).e.remove(Long.valueOf(j))) {
                     q70.b(file);
-                    MediaController mediaController = rr6Var.a;
+                    MediaController mediaController = qr6Var.a;
                     if (file.equals(mediaController.k1)) {
                         mediaController.k1 = null;
                         return;
@@ -46,7 +46,7 @@ public final class q30 implements Runnable {
                     if (absolutePath != null) {
                         q70.a.add(absolutePath);
                     }
-                    rr6Var.a.k1 = file;
+                    qr6Var.a.k1 = file;
                     return;
                 }
                 return;

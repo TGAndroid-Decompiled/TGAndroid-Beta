@@ -26,24 +26,24 @@ public final class cx0 implements RequestDelegate {
                 return;
             case 1:
                 String str = LaunchActivity.C1;
-                ol.d3(new y46(tLObject, i, (byte) 1));
+                ol.d3(new x46(tLObject, i, (byte) 1));
                 return;
             case 2:
                 String str2 = LaunchActivity.C1;
-                ol.d3(new y46(tLObject, i, (byte) 0));
+                ol.d3(new x46(tLObject, i, (byte) 0));
                 return;
             case 3:
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 4:
-                ol.d3(new y46(i, tLObject));
+                ol.d3(new x46(i, tLObject));
                 return;
             case 5:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 return;
             case 6:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    zg7.s1(i).X3((TLRPC.TL_updates) tLObject, false);
+                    yg7.s1(i).X3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;

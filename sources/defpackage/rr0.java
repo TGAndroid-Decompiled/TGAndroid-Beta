@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class rr0 extends woc {
+public final class rr0 extends voc {
     public final byte W;
     public Object a0;
     public final FrameLayout b0;
@@ -24,18 +24,18 @@ public final class rr0 extends woc {
     public final void b() {
         switch (this.W) {
             case 1:
-                rla rlaVar = (rla) this.b0;
-                voc vocVar = rlaVar.n;
-                if (rlaVar.b() && vocVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = rlaVar.K;
+                qla qlaVar = (qla) this.b0;
+                uoc uocVar = qlaVar.n;
+                if (qlaVar.b() && uocVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = qlaVar.K;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(pf6.M0(2131750049, null)));
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(of6.M0(2131750049, null)));
                         mo2 mo2Var = new mo2(2131232580, 0);
                         mo2Var.H = 0.8f;
                         spannableStringBuilder.setSpan(mo2Var, 0, 1, 33);
-                        rlaVar.K = spannableStringBuilder;
+                        qlaVar.K = spannableStringBuilder;
                     }
-                    vocVar.a(-1, spannableStringBuilder);
+                    uocVar.a(-1, spannableStringBuilder);
                     return;
                 }
                 return;
@@ -51,10 +51,10 @@ public final class rr0 extends woc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((qla) frameLayout).H.F1;
+                z = ((pla) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((rla) frameLayout).g();
+                z = ((qla) frameLayout).g();
                 break;
             default:
                 return super.c(motionEvent);
@@ -68,17 +68,17 @@ public final class rr0 extends woc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                qla qlaVar = (qla) frameLayout;
-                String currentLang = qlaVar.getCurrentLang();
+                pla plaVar = (pla) frameLayout;
+                String currentLang = plaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    qlaVar.H.S0();
+                    plaVar.H.S0();
                     return;
                 }
                 return;
             case 1:
-                rla rlaVar = (rla) frameLayout;
-                rlaVar.l();
+                qla qlaVar = (qla) frameLayout;
+                qlaVar.l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -87,10 +87,10 @@ public final class rr0 extends woc {
                         fragmentView.invalidate();
                     }
                 }
-                rlaVar.p();
+                qlaVar.p();
                 return;
             default:
-                ((tla) this.a0).d.P0(((ula) frameLayout).b.getAnimatingIndicatorProgress());
+                ((sla) this.a0).d.P0(((tla) frameLayout).b.getAnimatingIndicatorProgress());
                 return;
         }
     }
@@ -99,11 +99,11 @@ public final class rr0 extends woc {
     public final void x(int i) {
         switch (this.W) {
             case 0:
-                qla qlaVar = (qla) this.b0;
-                String currentLang = qlaVar.getCurrentLang();
+                pla plaVar = (pla) this.b0;
+                String currentLang = plaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    qlaVar.H.S0();
+                    plaVar.H.S0();
                     return;
                 }
                 return;
@@ -116,13 +116,13 @@ public final class rr0 extends woc {
     public final void y(int i, boolean z) {
         switch (this.W) {
             case 2:
-                int i2 = ((ula) this.b0).b.c0.get(i, -1);
-                uoa uoaVar = ((tla) this.a0).d;
+                int i2 = ((tla) this.b0).b.c0.get(i, -1);
+                toa toaVar = ((sla) this.a0).d;
                 if (i2 <= 0) {
-                    uoaVar.X0(8, z);
+                    toaVar.X0(8, z);
                     return;
                 } else {
-                    uoaVar.X0(uoaVar.t1(i2).a, z);
+                    toaVar.X0(toaVar.t1(i2).a, z);
                     return;
                 }
             default:
@@ -137,16 +137,16 @@ public final class rr0 extends woc {
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                qla qlaVar = (qla) frameLayout;
-                String currentLang = qlaVar.getCurrentLang();
+                pla plaVar = (pla) frameLayout;
+                String currentLang = plaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    qlaVar.H.S0();
+                    plaVar.H.S0();
                     return;
                 }
                 return;
             case 1:
-                ((rla) frameLayout).l();
+                ((qla) frameLayout).l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -154,15 +154,15 @@ public final class rr0 extends woc {
                 }
                 return;
             default:
-                ((ula) frameLayout).b.c0.get(i, -1);
-                ((tla) this.a0).d.P0(1.0f);
+                ((tla) frameLayout).b.c0.get(i, -1);
+                ((sla) this.a0).d.P0(1.0f);
                 return;
         }
     }
 
-    public rr0(qla qlaVar, Context context) {
+    public rr0(pla plaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = qlaVar;
+        this.b0 = plaVar;
     }
 }

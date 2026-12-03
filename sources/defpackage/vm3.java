@@ -1,7 +1,7 @@
 package defpackage;
 public final class vm3 {
-    public pd9 a;
-    public pd9 b;
+    public od9 a;
+    public od9 b;
     public int c;
     public int d;
     public int e;

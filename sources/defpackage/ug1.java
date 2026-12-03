@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class ug1 extends sc9 {
+public final class ug1 extends rc9 {
     public final Context c;
     public int d;
     public int e;
@@ -52,7 +52,7 @@ public final class ug1 extends sc9 {
     public final long c(int i) {
         if (i >= this.f && i < this.h) {
             ArrayList arrayList = this.n.q0;
-            return ((t87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+            return ((s87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
         } else if (i == this.e) {
             return 2L;
         } else {
@@ -64,7 +64,7 @@ public final class ug1 extends sc9 {
     public final int d(int i) {
         if (i >= this.f && i < this.h) {
             ArrayList arrayList = this.n.q0;
-            return ((t87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
+            return ((s87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
         }
         return 4;
     }
@@ -75,7 +75,7 @@ public final class ug1 extends sc9 {
         try {
             super.f();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -85,7 +85,7 @@ public final class ug1 extends sc9 {
         try {
             super.g(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -95,7 +95,7 @@ public final class ug1 extends sc9 {
         try {
             super.j(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -105,7 +105,7 @@ public final class ug1 extends sc9 {
         try {
             super.m(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -115,7 +115,7 @@ public final class ug1 extends sc9 {
         try {
             super.p(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -125,18 +125,18 @@ public final class ug1 extends sc9 {
         try {
             super.q(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     @Override
-    public final void t(defpackage.pd9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug1.t(pd9, int):void");
+    public final void t(defpackage.od9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug1.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        stb stbVar;
+    public final od9 x(ViewGroup viewGroup, int i) {
+        rtb rtbVar;
         td2 td2Var;
         int i2;
         View view;
@@ -162,21 +162,21 @@ public final class ug1 extends sc9 {
         } else if (i == 2) {
             td2Var = new rg2(context, null);
         } else if (i == 10) {
-            stbVar = ((e) xg1Var).resourceProvider;
-            td2 td2Var2 = new td2(context, stbVar);
-            td2Var2.setDelegate(new sfd(this));
+            rtbVar = ((e) xg1Var).resourceProvider;
+            td2 td2Var2 = new td2(context, rtbVar);
+            td2Var2.setDelegate(new rfd(this));
             td2Var = td2Var2;
         } else {
             td2Var = new qc2(context, null);
         }
-        return ny6.h(td2Var, td2Var, -1, -2);
+        return my6.h(td2Var, td2Var, -1, -2);
     }
 
     @Override
-    public final void y(pd9 pd9Var) {
-        View view = pd9Var.a;
+    public final void y(od9 od9Var) {
+        View view = od9Var.a;
         if ((view instanceof ld2) || (view instanceof em1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new tg1(this, view, pd9Var, (byte) 0));
+            view.getViewTreeObserver().addOnPreDrawListener(new tg1(this, view, od9Var, (byte) 0));
         }
         if (view instanceof ld2) {
             ld2 ld2Var = (ld2) view;

@@ -8,7 +8,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 public abstract class xp0 extends FrameLayout {
     public ObjectAnimator a;
-    public w59 b;
+    public v59 b;
     public ru c;
     public Paint d;
     public float e;
@@ -79,7 +79,7 @@ public abstract class xp0 extends FrameLayout {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    public mc9 getListView() {
+    public lc9 getListView() {
         return this.c;
     }
 

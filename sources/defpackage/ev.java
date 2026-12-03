@@ -34,7 +34,7 @@ public final class ev extends WebViewClient {
         if (!TextUtils.isEmpty(str)) {
             Uri parse = Uri.parse(str);
             if ("tg".equals(parse.getScheme())) {
-                ((a6d) this.b).finishFragment(false);
+                ((z5d) this.b).finishFragment(false);
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", parse);
                     intent.setComponent(new ComponentName(a.b.getPackageName(), LaunchActivity.class.getName()));
@@ -42,7 +42,7 @@ public final class ev extends WebViewClient {
                     a.b.startActivity(intent);
                     return true;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return true;
                 }
             }
@@ -84,11 +84,11 @@ public final class ev extends WebViewClient {
                 return;
             case 2:
                 super.onPageFinished(webView, str);
-                qh8 qh8Var = (qh8) obj;
-                a8 a8Var = qh8Var.r;
-                if (!qh8Var.y) {
-                    qh8Var.n.setVisibility(4);
-                    qh8Var.h.setVisibility(4);
+                ph8 ph8Var = (ph8) obj;
+                a8 a8Var = ph8Var.r;
+                if (!ph8Var.y) {
+                    ph8Var.n.setVisibility(4);
+                    ph8Var.h.setVisibility(4);
                     a8Var.setEnabled(true);
                     a8Var.setAlpha(1.0f);
                     return;
@@ -100,14 +100,14 @@ public final class ev extends WebViewClient {
                 return;
             case 4:
                 super.onPageFinished(webView, str);
-                a6d a6dVar = (a6d) obj;
-                ty2 ty2Var = a6dVar.c;
+                z5d z5dVar = (z5d) obj;
+                ty2 ty2Var = z5dVar.c;
                 if (ty2Var != null && ty2Var.getVisibility() == 0) {
                     AnimatorSet animatorSet = new AnimatorSet();
-                    a6dVar.b.getContentView().setVisibility(0);
-                    a6dVar.b.setEnabled(true);
-                    animatorSet.playTogether(ObjectAnimator.ofFloat(a6dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(a6dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(a6dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(a6dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(a6dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(a6dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
-                    animatorSet.addListener(new eyc(this, (byte) 4));
+                    z5dVar.b.getContentView().setVisibility(0);
+                    z5dVar.b.setEnabled(true);
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(z5dVar.c, "scaleX", 1.0f, 0.1f), ObjectAnimator.ofFloat(z5dVar.c, "scaleY", 1.0f, 0.1f), ObjectAnimator.ofFloat(z5dVar.c, "alpha", 1.0f, 0.0f), ObjectAnimator.ofFloat(z5dVar.b.getContentView(), "scaleX", 0.0f, 1.0f), ObjectAnimator.ofFloat(z5dVar.b.getContentView(), "scaleY", 0.0f, 1.0f), ObjectAnimator.ofFloat(z5dVar.b.getContentView(), "alpha", 0.0f, 1.0f));
+                    animatorSet.addListener(new dyc(this, (byte) 4));
                     animatorSet.setDuration(150L);
                     animatorSet.start();
                     return;
@@ -121,9 +121,9 @@ public final class ev extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h5d h5dVar = (h5d) this.b;
-                    if (webView == h5dVar.o) {
-                        h5dVar.h();
+                    g5d g5dVar = (g5d) this.b;
+                    if (webView == g5dVar.o) {
+                        g5dVar.h();
                         return;
                     }
                     return;
@@ -140,9 +140,9 @@ public final class ev extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h5d h5dVar = (h5d) this.b;
-                    if (webView == h5dVar.o) {
-                        h5dVar.h();
+                    g5d g5dVar = (g5d) this.b;
+                    if (webView == g5dVar.o) {
+                        g5dVar.h();
                         return;
                     }
                     return;
@@ -159,9 +159,9 @@ public final class ev extends WebViewClient {
         switch (this.a) {
             case 3:
                 sslErrorHandler.cancel();
-                h5d h5dVar = (h5d) this.b;
-                if (webView == h5dVar.o) {
-                    h5dVar.h();
+                g5d g5dVar = (g5d) this.b;
+                if (webView == g5dVar.o) {
+                    g5dVar.h();
                     return;
                 }
                 return;
@@ -182,14 +182,14 @@ public final class ev extends WebViewClient {
                     if (launchActivity == null || !launchActivity.isFinishing()) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, ((j) obj).getContext());
                         pd pdVar = alertDialog$Builder.a;
-                        pdVar.S = pf6.M0(2131752061, null);
-                        pdVar.U = ol.O2(pf6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+                        pdVar.S = of6.M0(2131752061, null);
+                        pdVar.U = ol.O2(of6.M0(2131752062, null), -1, 0, new c1(this, (byte) 22), null);
+                        alertDialog$Builder.j(of6.M0(2131747545, null), null);
                         alertDialog$Builder.o();
                     }
                     return true;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return false;
                 }
             case 1:
@@ -198,23 +198,23 @@ public final class ev extends WebViewClient {
                     if (ol.L1(lx3Var.getContext())) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, lx3Var.H0, lx3Var.getContext());
                         pd pdVar2 = alertDialog$Builder2.a;
-                        pdVar2.S = pf6.M0(2131752061, null);
-                        pdVar2.U = ol.O2(pf6.M0(2131752062, null), -1, 0, new bf3(this, (byte) 27), null);
-                        alertDialog$Builder2.j(pf6.M0(2131747545, null), null);
+                        pdVar2.S = of6.M0(2131752061, null);
+                        pdVar2.U = ol.O2(of6.M0(2131752062, null), -1, 0, new bf3(this, (byte) 27), null);
+                        alertDialog$Builder2.j(of6.M0(2131747545, null), null);
                         alertDialog$Builder2.o();
                     }
                     return true;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return false;
                 }
             case 2:
             default:
                 return super.onRenderProcessGone(webView, renderProcessGoneDetail);
             case 3:
-                h5d h5dVar = (h5d) obj;
-                if (webView == h5dVar.o) {
-                    h5dVar.h();
+                g5d g5dVar = (g5d) obj;
+                if (webView == g5dVar.o) {
+                    g5dVar.h();
                 }
                 return true;
         }
@@ -225,8 +225,8 @@ public final class ev extends WebViewClient {
         switch (this.a) {
             case 2:
                 String uri = webResourceRequest.getUrl().toString();
-                if (((qh8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
-                    Utilities.j.c(new bb8(this, uri, webResourceRequest, (byte) 7));
+                if (((ph8) this.b).y && uri.startsWith("https://www.youtube.com/youtubei/v1/player?key=")) {
+                    Utilities.j.c(new ab8(this, uri, webResourceRequest, (byte) 7));
                 }
                 return null;
             case 3:
@@ -234,10 +234,10 @@ public final class ev extends WebViewClient {
                 if (!"http".equalsIgnoreCase(url.getScheme()) && !"https".equalsIgnoreCase(url.getScheme())) {
                     return null;
                 }
-                h5d h5dVar = (h5d) this.b;
-                h5dVar.getClass();
+                g5d g5dVar = (g5d) this.b;
+                g5dVar.getClass();
                 String path = url.getPath();
-                if ("https".equalsIgnoreCase(url.getScheme()) && h5dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(h5dVar.d))) {
+                if ("https".equalsIgnoreCase(url.getScheme()) && g5dVar.c.equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null && ((url.getPort() == -1 || url.getPort() == 443) && path != null && path.startsWith(g5dVar.d))) {
                     return null;
                 }
                 return new WebResourceResponse("text/plain", "UTF-8", new ByteArrayInputStream(new byte[0]));
@@ -265,7 +265,7 @@ public final class ev extends WebViewClient {
                 }
                 return super.shouldOverrideUrlLoading(webView, str);
             case 2:
-                if (((qh8) obj).y) {
+                if (((ph8) obj).y) {
                     k11.u(webView.getContext(), str);
                     return true;
                 }
@@ -286,14 +286,14 @@ public final class ev extends WebViewClient {
         switch (this.a) {
             case 3:
                 if (webResourceRequest.isForMainFrame()) {
-                    h5d h5dVar = (h5d) this.b;
+                    g5d g5dVar = (g5d) this.b;
                     Uri url = webResourceRequest.getUrl();
                     if (url != null) {
-                        if (h5dVar.g.equals(url.toString())) {
+                        if (g5dVar.g.equals(url.toString())) {
                             return false;
                         }
                     } else {
-                        h5dVar.getClass();
+                        g5dVar.getClass();
                     }
                 }
                 return true;

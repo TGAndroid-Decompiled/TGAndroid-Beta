@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import androidx.recyclerview.widget.RecyclerView;
 public interface lqa {
-    float b(RecyclerView recyclerView);
-
-    RecyclerView i(View view);
-
-    void q(RecyclerView recyclerView);
+    void d(Canvas canvas, RectF rectF, RecyclerView recyclerView);
 }

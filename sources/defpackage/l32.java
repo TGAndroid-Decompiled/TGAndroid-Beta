@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public class l32 extends View implements ptb {
-    public final rra a;
+public class l32 extends View implements otb {
+    public final qra a;
     public final Paint b;
     public float c;
-    public nva d;
-    public final stb e;
+    public mva d;
+    public final rtb e;
 
-    public l32(Context context, stb stbVar) {
+    public l32(Context context, rtb rtbVar) {
         super(context);
-        rra rraVar = new rra(new k32((byte) 0), new k32((byte) 1));
-        rraVar.c = 100.0f;
-        this.a = rraVar;
+        qra qraVar = new qra(new k32((byte) 0), new k32((byte) 1));
+        qraVar.c = 100.0f;
+        this.a = qraVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.e = stbVar;
-        paint.setColor(xtb.v0(xtb.Fi, stbVar));
+        this.e = rtbVar;
+        paint.setColor(wtb.v0(wtb.Fi, rtbVar));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(ol.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -39,12 +39,12 @@ public class l32 extends View implements ptb {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nva nvaVar = new nva(this, this.a);
-        ova ovaVar = new ova();
-        ovaVar.b(400.0f);
-        ovaVar.a(1.0f);
-        nvaVar.m = ovaVar;
-        this.d = nvaVar;
+        mva mvaVar = new mva(this, this.a);
+        nva nvaVar = new nva();
+        nvaVar.b(400.0f);
+        nvaVar.a(1.0f);
+        mvaVar.m = nvaVar;
+        this.d = mvaVar;
     }
 
     @Override
@@ -60,22 +60,22 @@ public class l32 extends View implements ptb {
     }
 
     public void setLoadProgressAnimated(float f) {
-        nva nvaVar = this.d;
-        if (nvaVar == null) {
+        mva mvaVar = this.d;
+        if (mvaVar == null) {
             setLoadProgress(f);
             return;
         }
-        nvaVar.m.i = f * 100.0f;
-        nvaVar.h();
+        mvaVar.m.i = f * 100.0f;
+        mvaVar.h();
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(xtb.v0(xtb.Fi, this.e));
+            this.b.setColor(wtb.v0(wtb.Fi, this.e));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

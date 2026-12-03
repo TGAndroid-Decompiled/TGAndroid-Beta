@@ -1,17 +1,11 @@
 package defpackage;
-public final class v8e implements xv7 {
-    public static final v8e a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class v8e {
+    public static final int a = 0;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

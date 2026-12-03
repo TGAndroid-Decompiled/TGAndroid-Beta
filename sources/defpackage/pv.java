@@ -17,26 +17,26 @@ public final class pv implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zrb zrbVar = ((o) ((sm5) obj)).Q0;
-                if (zrbVar != null && zrbVar.w()) {
-                    zrbVar.v();
+                yrb yrbVar = ((o) ((rm5) obj)).Q0;
+                if (yrbVar != null && yrbVar.w()) {
+                    yrbVar.v();
                     return;
                 }
                 return;
             default:
-                hc4 hc4Var = (hc4) obj;
-                float f = hc4Var.T;
+                gc4 gc4Var = (gc4) obj;
+                float f = gc4Var.T;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < hc4Var.Q; i5++) {
-                            if (hc4Var.l(i5)) {
+                        for (int i5 = 0; i5 < gc4Var.Q; i5++) {
+                            if (gc4Var.l(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                hc4Var.requestLayout();
+                gc4Var.requestLayout();
                 return;
         }
     }

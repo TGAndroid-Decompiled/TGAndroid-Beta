@@ -7,17 +7,17 @@ public abstract class pg0 implements g93 {
     private m93 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<t8c> listeners = new ArrayList<>(1);
+    private final ArrayList<s8c> listeners = new ArrayList<>(1);
 
     public pg0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override
-    public final void addTransferListener(t8c t8cVar) {
-        t8cVar.getClass();
-        if (!this.listeners.contains(t8cVar)) {
-            this.listeners.add(t8cVar);
+    public final void addTransferListener(s8c s8cVar) {
+        s8cVar.getClass();
+        if (!this.listeners.contains(s8cVar)) {
+            this.listeners.add(s8cVar);
             this.listenerCount++;
         }
     }
@@ -33,7 +33,7 @@ public abstract class pg0 implements g93 {
 
     public final void transferEnded() {
         m93 m93Var = this.dataSpec;
-        String str = hic.a;
+        String str = gic.a;
         for (int i = 0; i < this.listenerCount; i++) {
             ((kc3) this.listeners.get(i)).g(m93Var, this.isNetwork);
         }

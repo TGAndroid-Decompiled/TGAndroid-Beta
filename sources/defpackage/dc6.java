@@ -1,56 +1,53 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
-public final class dc6 extends v8c implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
+import java.util.RandomAccess;
+public final class dc6 extends AbstractList implements RandomAccess, Serializable {
+    public final List a;
+    public final vu4 b;
 
-    public dc6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public dc6(List list, vu4 vu4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = vu4Var;
     }
 
     @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((ec6) abstractList).b.apply(obj);
-            default:
-                return ((fc6) abstractList).b.apply(obj);
-        }
+    public final Object get(int i) {
+        return this.b.apply(this.a.get(i));
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
     }
 
     @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
+    public final Iterator iterator() {
+        return listIterator();
     }
 
     @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
+    public final ListIterator listIterator(int i) {
+        return new cc6(this, this.a.listIterator(i), (byte) 0);
     }
 
     @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
+    public final Object remove(int i) {
+        return this.b.apply(this.a.remove(i));
     }
 
     @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
     }
 
     @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int size() {
+        return this.a.size();
     }
 }

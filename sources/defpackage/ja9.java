@@ -1,10 +1,21 @@
 package defpackage;
-public final class ja9 extends a6b {
-    public final Throwable b;
+public abstract class ja9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
 
-    public ja9(int i, Throwable th) {
-        super(i);
-        th.getClass();
-        this.b = th;
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
+    }
+
+    @Override
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class zwe implements wv7 {
+    public static final zwe a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class zwe {
-    public static final Object a(tn7 tn7Var, fp8 fp8Var, Serializable serializable) {
-        tn7Var.getClass();
-        fp8Var.getClass();
-        Object obj = tn7Var.a.get(fp8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

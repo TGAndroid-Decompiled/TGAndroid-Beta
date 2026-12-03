@@ -24,10 +24,10 @@ public final class f00 extends FrameLayout {
         g00 g00Var = l00Var.R1;
         FrameLayout frameLayout = g00Var.b;
         RectF rectF = this.a;
-        if (zoc.c(frameLayout, this, rectF)) {
+        if (yoc.c(frameLayout, this, rectF)) {
             TextView textView = l00Var.S1;
             RectF rectF2 = this.b;
-            if (zoc.c(textView, this, rectF2)) {
+            if (yoc.c(textView, this, rectF2)) {
                 float M = rectF2.right - ol.M(32.0f);
                 float centerY = rectF2.centerY() - ol.M(16.0f);
                 if (!rectF.isEmpty()) {

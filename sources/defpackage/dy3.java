@@ -1,5 +1,5 @@
 package defpackage;
-public final class dy3 extends y3f {
+public final class dy3 extends x3f {
     public final byte a;
     public final Object b;
 
@@ -17,13 +17,13 @@ public final class dy3 extends y3f {
                 ((hy3) obj).j3 = false;
                 return;
             case 1:
-                ((xq7) obj).x1();
+                ((wq7) obj).x1();
                 return;
             case 2:
-                ((a59) obj).w = false;
+                ((z49) obj).w = false;
                 return;
             default:
-                ((y6a) obj).y1 = false;
+                ((x6a) obj).y1 = false;
                 return;
         }
     }
@@ -37,7 +37,7 @@ public final class dy3 extends y3f {
                 ((hy3) obj).j3 = true;
                 return;
             case 3:
-                ((y6a) obj).y1 = true;
+                ((x6a) obj).y1 = true;
                 return;
             default:
                 return;

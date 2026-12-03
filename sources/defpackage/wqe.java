@@ -1,6 +1,10 @@
 package defpackage;
-public abstract class wqe {
-    public abstract void a(Throwable th);
 
-    public abstract void b(hea heaVar);
+import android.text.InputFilter;
+public abstract class wqe {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

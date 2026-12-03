@@ -38,7 +38,7 @@ public final class fu0 {
             this.g = true;
             TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
             int i = this.a;
-            getconnectedstarrefbots.peer = zg7.s1(i).j1(this.b);
+            getconnectedstarrefbots.peer = yg7.s1(i).j1(this.b);
             getconnectedstarrefbots.limit = 20;
             ArrayList arrayList = this.e;
             if (!arrayList.isEmpty()) {

@@ -7,28 +7,28 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class c43 extends FrameLayout {
-    public final ura a;
+    public final tra a;
     public final ImageView b;
     public boolean c;
     public byte d;
 
-    public c43(int i, stb stbVar, Context context) {
+    public c43(int i, rtb rtbVar, Context context) {
         super(context);
         int i2;
         this.d = i;
-        ura uraVar = new ura(context);
-        this.a = uraVar;
-        uraVar.setTextSize(16);
-        if (pf6.a0) {
+        tra traVar = new tra(context);
+        this.a = traVar;
+        traVar.setTextSize(16);
+        if (of6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        uraVar.setGravity(i2);
-        int i3 = xtb.o6;
-        vub.W(uraVar, i3, stbVar);
-        uraVar.setTag(Integer.valueOf(i3));
-        addView(uraVar);
+        traVar.setGravity(i2);
+        int i3 = wtb.o6;
+        uub.W(traVar, i3, rtbVar);
+        traVar.setTag(Integer.valueOf(i3));
+        addView(traVar);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
@@ -40,7 +40,7 @@ public final class c43 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.c) {
-            canvas.drawLine(ol.M(this.d), getMeasuredHeight() - 1, ol.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), xtb.j0);
+            canvas.drawLine(ol.M(this.d), getMeasuredHeight() - 1, ol.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), wtb.j0);
         }
     }
 
@@ -51,12 +51,12 @@ public final class c43 extends FrameLayout {
         int measuredWidth;
         float f2;
         int i5 = i3 - i;
-        ura uraVar = this.a;
-        int textHeight = ((i4 - i2) - uraVar.getTextHeight()) / 2;
-        boolean z2 = pf6.a0;
+        tra traVar = this.a;
+        int textHeight = ((i4 - i2) - traVar.getTextHeight()) / 2;
+        boolean z2 = of6.a0;
         ImageView imageView = this.b;
         if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - uraVar.getMeasuredWidth();
+            int measuredWidth2 = getMeasuredWidth() - traVar.getMeasuredWidth();
             if (imageView.getVisibility() == 0) {
                 f2 = this.d;
             } else {
@@ -71,8 +71,8 @@ public final class c43 extends FrameLayout {
             }
             M = ol.M(f);
         }
-        uraVar.layout(M, textHeight, uraVar.getMeasuredWidth() + M, uraVar.getMeasuredHeight() + textHeight);
-        if (!pf6.a0) {
+        traVar.layout(M, textHeight, traVar.getMeasuredWidth() + M, traVar.getMeasuredHeight() + textHeight);
+        if (!of6.a0) {
             measuredWidth = (ol.M(this.d) - imageView.getMeasuredWidth()) / 2;
         } else {
             measuredWidth = (i5 - imageView.getMeasuredWidth()) - ol.M(25.0f);
@@ -84,7 +84,7 @@ public final class c43 extends FrameLayout {
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
         Typeface typeface = ol.a;
-        this.a.measure(op8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), 1073741824));
+        this.a.measure(np8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), 1073741824));
         this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), 1073741824));
         setMeasuredDimension(size, ol.M(50.0f));
     }

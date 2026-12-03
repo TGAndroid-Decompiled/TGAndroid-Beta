@@ -12,11 +12,11 @@ public final class ob0 {
                 this.a = z;
                 return;
             } else {
-                h7d.j("Null osCodeName");
+                g7d.j("Null osCodeName");
                 throw null;
             }
         }
-        h7d.j("Null osRelease");
+        g7d.j("Null osRelease");
         throw null;
     }
 

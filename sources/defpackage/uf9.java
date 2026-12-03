@@ -1,39 +1,63 @@
 package defpackage;
-public final class uf9 implements Runnable {
-    public final byte a;
-    public final vf9 b;
 
-    public uf9(vf9 vf9Var, byte b) {
-        this.a = b;
-        this.b = vf9Var;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class uf9 implements TextureView.SurfaceTextureListener {
+    public final qm0 a;
+    public final yf9 b;
+
+    public uf9(yf9 yf9Var, qm0 qm0Var) {
+        this.b = yf9Var;
+        this.a = qm0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vf9 vf9Var = this.b;
-        switch (b) {
-            case 0:
-                xf9 xf9Var = vf9Var.b.d;
-                if (xf9Var != null) {
-                    xf9Var.postRunnable(xf9Var.x);
-                    return;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            yf9 yf9Var = this.b;
+            if (yf9Var.d == null) {
+                wf9 wf9Var = new wf9(yf9Var, surfaceTexture, this.a);
+                yf9Var.d = wf9Var;
+                wf9Var.n = i;
+                wf9Var.r = i2;
+                yf9Var.i();
+                yf9Var.post(new tf9(this, (byte) 1));
+                l28 l28Var = yf9Var.c;
+                if (l28Var.v) {
+                    l28Var.f.f(new j28(l28Var, l28Var.w, (byte) 0));
+                    l28Var.w = null;
+                    l28Var.v = false;
                 }
-                return;
-            case 1:
-                xf9 xf9Var2 = vf9Var.b.d;
-                if (xf9Var2 != null) {
-                    xf9Var2.postRunnable(xf9Var2.x);
-                    return;
-                }
-                return;
-            default:
-                zf9 zf9Var = vf9Var.b;
-                xf9 xf9Var3 = zf9Var.d;
-                xf9Var3.getClass();
-                xf9Var3.postRunnable(new wf9(xf9Var3, (byte) 1));
-                zf9Var.d = null;
-                return;
+            }
         }
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        yf9 yf9Var = this.b;
+        if (yf9Var.d != null && !yf9Var.E) {
+            l28 l28Var = yf9Var.c;
+            l28Var.f.f(new rp7(l28Var, new tf9(this, (byte) 2), (byte) 20));
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        yf9 yf9Var = this.b;
+        wf9 wf9Var = yf9Var.d;
+        if (wf9Var == null) {
+            return;
+        }
+        wf9Var.n = i;
+        wf9Var.r = i2;
+        yf9Var.i();
+        wf9 wf9Var2 = yf9Var.d;
+        wf9Var2.postRunnable(wf9Var2.x);
+        yf9Var.d.postRunnable(new tf9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

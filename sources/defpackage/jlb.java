@@ -1,38 +1,36 @@
 package defpackage;
+public final class jlb implements hlb {
+    public static final i50 d = new i50((byte) 7);
+    public final Object a = new Object();
+    public volatile hlb b;
+    public Object c;
 
-import java.io.Serializable;
-public final class jlb implements ilb, Serializable {
-    public final transient Object a = new Object();
-    public final ilb b;
-    public volatile transient boolean c;
-    public transient Object d;
-
-    public jlb(ilb ilbVar) {
-        this.b = ilbVar;
+    public jlb(hlb hlbVar) {
+        this.b = hlbVar;
     }
 
     @Override
     public final Object get() {
-        if (!this.c) {
+        hlb hlbVar = this.b;
+        i50 i50Var = d;
+        if (hlbVar != i50Var) {
             synchronized (this.a) {
-                if (!this.c) {
+                if (this.b != i50Var) {
                     Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
+                    this.c = obj;
+                    this.b = i50Var;
                     return obj;
                 }
             }
         }
-        return this.d;
+        return this.c;
     }
 
     public final String toString() {
-        Object obj;
+        Object obj = this.b;
         StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
         }
         sb.append(obj);
         sb.append(")");

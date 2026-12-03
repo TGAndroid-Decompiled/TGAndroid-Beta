@@ -21,7 +21,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.utils.twidget.z;
-public final class os0 extends e implements as7 {
+public final class os0 extends e implements zr7 {
     public static final j63 F = new j63(0.2d, 0.1d, 0.35d, 0.9d);
     public final RectF E;
     public final long a;
@@ -29,7 +29,7 @@ public final class os0 extends e implements as7 {
     public eu c;
     public ps0 d;
     public ns0 e;
-    public ira f;
+    public hra f;
     public boolean h;
     public final is0 n;
     public float r;
@@ -49,12 +49,12 @@ public final class os0 extends e implements as7 {
     }
 
     public static os0 f0(int i, long j) {
-        TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(j));
+        TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(j));
         if (X1 != null && X1.bot && !z.a()) {
-            TLRPC.UserFull Y1 = zg7.s1(i).Y1(j);
+            TLRPC.UserFull Y1 = yg7.s1(i).Y1(j);
             boolean z = d21.a;
             if (Y1 != null && Y1.bot_profile_widget != null) {
-                return new os0(ny6.k(j, "user_id"));
+                return new os0(my6.k(j, "user_id"));
             }
             return null;
         }
@@ -75,27 +75,27 @@ public final class os0 extends e implements as7 {
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 9));
-        ira a = this.simpleActionBar.E().a(0, 2131231250);
+        hra a = this.simpleActionBar.E().a(0, 2131231250);
         this.f = a;
-        a.setContentDescription(pf6.M0(2131754834, null));
-        this.f.e(1, 2131232193, pf6.M0(2131752979, null));
-        this.f.e(2, 2131232121, pf6.M0(2131752985, null));
-        this.f.e(3, 2131232362, pf6.M0(2131745551, null));
-        this.f.e(4, 2131232264, pf6.M0(2131748057, null));
-        this.f.e(5, 2131232420, pf6.M0(2131743490, null));
-        this.f.e(6, 2131232371, pf6.M0(2131752955, null));
-        this.f.e(7, 2131232076, pf6.M0(2131752980, null));
-        this.f.e(8, 2131232350, pf6.M0(2131752968, null));
-        this.f.e(9, 2131231868, pf6.M0(2131752986, null));
-        this.f.e(10, 2131232341, pf6.M0(2131745945, null));
+        a.setContentDescription(of6.M0(2131754834, null));
+        this.f.e(1, 2131232193, of6.M0(2131752979, null));
+        this.f.e(2, 2131232121, of6.M0(2131752985, null));
+        this.f.e(3, 2131232362, of6.M0(2131745551, null));
+        this.f.e(4, 2131232264, of6.M0(2131748057, null));
+        this.f.e(5, 2131232420, of6.M0(2131743490, null));
+        this.f.e(6, 2131232371, of6.M0(2131752955, null));
+        this.f.e(7, 2131232076, of6.M0(2131752980, null));
+        this.f.e(8, 2131232350, of6.M0(2131752968, null));
+        this.f.e(9, 2131231868, of6.M0(2131752986, null));
+        this.f.e(10, 2131232341, of6.M0(2131745945, null));
         p0();
         this.c = new eu(this, context);
         this.d = new ps0(context, this.currentAccount, this.a, getResourceProvider(), new ls0(this));
         eu euVar = this.c;
         ah0 ah0Var = new ah0(this, (byte) 12);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(euVar, ah0Var);
-        this.c.addView(this.d, tye.c(-1.0f, -1));
+        WeakHashMap weakHashMap = jnc.a;
+        bnc.i(euVar, ah0Var);
+        this.c.addView(this.d, sye.c(-1.0f, -1));
         this.fragmentView = this.c;
         ch0 baseSimpleGlass = getBaseSimpleGlass();
         baseSimpleGlass.k(this.c, this.simpleActionBar, getResourceProvider());
@@ -103,9 +103,9 @@ public final class os0 extends e implements as7 {
         this.simpleActionBar.setBackground(null);
         ns0 ns0Var = new ns0(this, context, baseSimpleGlass);
         this.e = ns0Var;
-        this.c.addView(ns0Var, tye.c(-1.0f, -1));
+        this.c.addView(ns0Var, sye.c(-1.0f, -1));
         gm0 gm0Var = this.e.a;
-        gm0Var.q(i0e.l(getResourceProvider()));
+        gm0Var.q(h0e.l(getResourceProvider()));
         gm0Var.r(ol.M(6.0f));
         this.e.c();
         q0();
@@ -115,7 +115,7 @@ public final class os0 extends e implements as7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         ps0 ps0Var;
-        if (i == es7.E0) {
+        if (i == ds7.E0) {
             if (((Long) objArr[0]).longValue() == this.a) {
                 this.b = (TLRPC.UserFull) objArr[1];
                 q0();
@@ -127,7 +127,7 @@ public final class os0 extends e implements as7 {
                 ns0Var.c();
             }
             p0();
-        } else if (i == es7.r && (ps0Var = this.d) != null) {
+        } else if (i == ds7.r && (ps0Var = this.d) != null) {
             ps0Var.j();
         }
     }
@@ -151,7 +151,7 @@ public final class os0 extends e implements as7 {
     public final void g0(int i) {
         boolean z;
         String p;
-        zg7 messagesController = getMessagesController();
+        yg7 messagesController = getMessagesController();
         long j = this.a;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (i == -1) {
@@ -160,7 +160,7 @@ public final class os0 extends e implements as7 {
         }
         boolean z2 = true;
         if (i == 1) {
-            presentFragment(new ProfileActivity(ny6.k(j, "user_id"), null));
+            presentFragment(new ProfileActivity(my6.k(j, "user_id"), null));
         } else if (i != 2 && i != 3) {
             if (i != 4) {
                 if (i == 5) {
@@ -169,17 +169,17 @@ public final class os0 extends e implements as7 {
                     if (X1 == null) {
                         p = null;
                     } else {
-                        p = mhc.p(X1);
+                        p = lhc.p(X1);
                     }
                     if (!TextUtils.isEmpty(p)) {
                         try {
                             Intent intent = new Intent("android.intent.action.SEND");
                             intent.setType("text/plain");
                             intent.putExtra("android.intent.extra.TEXT", "https://" + getMessagesController().N2 + "/" + p);
-                            startActivityForResult(Intent.createChooser(intent, pf6.M0(2131752955, null)), 500);
+                            startActivityForResult(Intent.createChooser(intent, of6.M0(2131752955, null)), 500);
                             return;
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                             return;
                         }
                     }
@@ -200,7 +200,7 @@ public final class os0 extends e implements as7 {
                     uu0.l(this.currentAccount, j);
                     return;
                 } else if (i == 10) {
-                    yg9.z0(this.currentAccount, getParentActivity(), b41.b0(this), j);
+                    xg9.z0(this.currentAccount, getParentActivity(), b41.b0(this), j);
                     return;
                 } else {
                     return;
@@ -250,7 +250,7 @@ public final class os0 extends e implements as7 {
     public final boolean isLightStatusBar() {
         float f = this.r;
         if (f < 0.0f) {
-            f = ol.B(getThemedColor(xtb.d6));
+            f = ol.B(getThemedColor(wtb.d6));
         }
         if (f > 0.721f) {
             return true;
@@ -300,7 +300,7 @@ public final class os0 extends e implements as7 {
                 try {
                     PixelCopy.request(getParentActivity().getWindow(), rect, createBitmap, new wk(this, createBitmap, (byte) 1), new Handler(Looper.getMainLooper()));
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }
@@ -333,11 +333,11 @@ public final class os0 extends e implements as7 {
                 min = Math.min(1.0f, this.x / 0.22f);
             }
             ps0Var.setAlpha(min);
-            bra braVar = this.simpleActionBar;
+            ara araVar = this.simpleActionBar;
             if (this.s != null && !this.w) {
                 f2 = 0.0f;
             }
-            braVar.setAlpha(f2);
+            araVar.setAlpha(f2);
         }
         ns0 ns0Var = this.e;
         if (ns0Var != null) {
@@ -352,11 +352,11 @@ public final class os0 extends e implements as7 {
     }
 
     public final void o0(int i, boolean z) {
-        ira iraVar = this.f;
+        hra hraVar = this.f;
         if (z) {
-            iraVar.S(i);
+            hraVar.S(i);
         } else {
-            iraVar.u(i);
+            hraVar.u(i);
         }
     }
 
@@ -367,7 +367,7 @@ public final class os0 extends e implements as7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        zg7 messagesController = getMessagesController();
+        yg7 messagesController = getMessagesController();
         long j = this.a;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (X1 == null) {
@@ -378,17 +378,17 @@ public final class os0 extends e implements as7 {
         if (Y1 == null) {
             getMessagesController().e3(X1, this.classGuid, true, null);
         }
-        getNotificationCenter().a(this, es7.E0);
+        getNotificationCenter().a(this, ds7.E0);
         getNotificationCenter().a(this, 2);
-        getNotificationCenter().a(this, es7.r);
+        getNotificationCenter().a(this, ds7.r);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.E0);
+        getNotificationCenter().n(this, ds7.E0);
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, es7.r);
+        getNotificationCenter().n(this, ds7.r);
         ps0 ps0Var = this.d;
         if (ps0Var != null) {
             ps0Var.c();

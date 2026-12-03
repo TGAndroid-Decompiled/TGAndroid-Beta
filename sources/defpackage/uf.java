@@ -23,29 +23,29 @@ public final class uf implements View.OnClickListener {
             case 0:
                 int childCount = linearLayout.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    t79 t79Var = (t79) linearLayout.getChildAt(i);
-                    if (t79Var == view) {
+                    s79 s79Var = (s79) linearLayout.getChildAt(i);
+                    if (s79Var == view) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    t79Var.c.a(z, true);
+                    s79Var.c.a(z, true);
                 }
-                iArr[0] = wqb.f[((Integer) view.getTag()).intValue()];
+                iArr[0] = vqb.f[((Integer) view.getTag()).intValue()];
                 return;
             default:
                 iArr[0] = ((Integer) view.getTag()).intValue();
                 int childCount2 = linearLayout.getChildCount();
                 for (int i2 = 0; i2 < childCount2; i2++) {
                     View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof t79) {
-                        t79 t79Var2 = (t79) childAt;
+                    if (childAt instanceof s79) {
+                        s79 s79Var2 = (s79) childAt;
                         if (childAt == view) {
                             z2 = true;
                         } else {
                             z2 = false;
                         }
-                        t79Var2.c.a(z2, true);
+                        s79Var2.c.a(z2, true);
                     }
                 }
                 return;

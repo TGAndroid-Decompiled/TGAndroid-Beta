@@ -3,23 +3,24 @@ package defpackage;
 import android.os.Build;
 import android.text.TextUtils;
 public final class o27 {
-    public r27 a;
+    public s27 a;
 
     public o27(String str, int i, int i2) {
         if (str != null) {
             if (!TextUtils.isEmpty(str)) {
                 if (Build.VERSION.SDK_INT >= 28) {
-                    this.a = new r27(str, i, i2);
-                    return;
-                } else {
-                    this.a = new r27(str, i, i2);
+                    s27 s27Var = new s27(str, i, i2);
+                    d75.b(i, i2, str);
+                    this.a = s27Var;
                     return;
                 }
+                this.a = new s27(str, i, i2);
+                return;
             }
-            of6.i("packageName should be nonempty");
+            nf6.i("packageName should be nonempty");
             throw null;
         }
-        h7d.j("package shouldn't be null");
+        g7d.j("package shouldn't be null");
         throw null;
     }
 

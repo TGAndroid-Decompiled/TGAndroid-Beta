@@ -1,5 +1,5 @@
 package defpackage;
-public final class t44 implements bt5 {
+public final class t44 implements at5 {
     public final boolean a;
 
     public t44(boolean z) {
@@ -7,7 +7,7 @@ public final class t44 implements bt5 {
     }
 
     @Override
-    public final lr7 b() {
+    public final kr7 b() {
         return null;
     }
 

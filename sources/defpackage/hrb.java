@@ -1,372 +1,382 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class hrb extends rp5 {
-    public final String b;
-    public final js5 c;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.graphics.drawable.NinePatchDrawable;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+public final class hrb implements s77 {
+    public final float A;
+    public final bw1 B;
+    public final LinearGradient C;
+    public final float D;
+    public final bo E;
+    public final p87 F;
+    public final NinePatchDrawable G;
+    public final ns1 H;
+    public final km I;
+    public float J;
+    public float K;
+    public final float L;
+    public final int M;
+    public final int N;
+    public final rtb O;
+    public final PointF P;
+    public final RectF Q;
+    public final RectF R;
+    private Path S;
+    public float[] T;
+    public final float U;
+    public float a;
+    public final Paint b;
+    public final boolean c;
+    public final ValueAnimator d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final int i;
+    public final float j;
+    public final s87 k;
+    public final float l;
+    public final float m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final StaticLayout q;
+    public final StaticLayout r;
+    public final ld2 s;
+    public final lc9 t;
+    public final t77 u;
+    public final Matrix v;
+    public final Paint w;
+    public final int x;
+    public final float y;
+    public final float z;
 
-    public hrb(String str, String str2, te9 te9Var) {
-        super(str);
-        w2f.f(!te9Var.isEmpty());
-        this.b = str2;
-        js5 q = js5.q(te9Var);
-        this.c = q;
-        String str3 = (String) q.get(0);
-    }
-
-    public static ArrayList d(String str) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (str.length() >= 10) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(8, 10))));
-                return arrayList;
-            } else if (str.length() >= 7) {
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(5, 7))));
-                return arrayList;
-            } else {
-                if (str.length() >= 4) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str.substring(0, 4))));
-                }
-                return arrayList;
-            }
-        } catch (NumberFormatException unused) {
-            return new ArrayList();
-        }
-    }
-
-    @Override
-    public final void b(ix6 ix6Var) {
-        char c;
-        String str = this.a;
-        switch (str.hashCode()) {
-            case 82815:
-                if (str.equals("TAL")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82878:
-                if (str.equals("TCM")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 82897:
-                if (str.equals("TDA")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83253:
-                if (str.equals("TP1")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83254:
-                if (str.equals("TP2")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83255:
-                if (str.equals("TP3")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83341:
-                if (str.equals("TRK")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83378:
-                if (str.equals("TT2")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83536:
-                if (str.equals("TXT")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 83552:
-                if (str.equals("TYE")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2567331:
-                if (str.equals("TALB")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569357:
-                if (str.equals("TCOM")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569358:
-                if (str.equals("TCON")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2569891:
-                if (str.equals("TDAT")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570401:
-                if (str.equals("TDRC")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2570410:
-                if (str.equals("TDRL")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2571565:
-                if (str.equals("TEXT")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2575251:
-                if (str.equals("TIT2")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581512:
-                if (str.equals("TPE1")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581513:
-                if (str.equals("TPE2")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581514:
-                if (str.equals("TPE3")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2581856:
-                if (str.equals("TPOS")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2583398:
-                if (str.equals("TRCK")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2584864:
-                if (str.equals("TSST")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2590194:
-                if (str.equals("TYER")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        Integer num = null;
-        js5 js5Var = this.c;
-        try {
-            switch (c) {
-                case 0:
-                case '\n':
-                    ix6Var.c = (CharSequence) js5Var.get(0);
-                    return;
-                case 1:
-                case 11:
-                    ix6Var.A = (CharSequence) js5Var.get(0);
-                    return;
-                case 2:
-                case '\r':
-                    String str2 = (String) js5Var.get(0);
-                    int parseInt = Integer.parseInt(str2.substring(2, 4));
-                    int parseInt2 = Integer.parseInt(str2.substring(0, 2));
-                    ix6Var.u = Integer.valueOf(parseInt);
-                    ix6Var.v = Integer.valueOf(parseInt2);
-                    return;
-                case 3:
-                case 18:
-                    ix6Var.b = (CharSequence) js5Var.get(0);
-                    return;
-                case 4:
-                case 19:
-                    ix6Var.d = (CharSequence) js5Var.get(0);
-                    return;
-                case 5:
-                case 20:
-                    ix6Var.B = (CharSequence) js5Var.get(0);
-                    return;
-                case 6:
-                case 22:
-                    String str3 = hic.a;
-                    String[] split = ((String) js5Var.get(0)).split("/", -1);
-                    int parseInt3 = Integer.parseInt(split[0]);
-                    if (split.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split[1]));
-                    }
-                    ix6Var.o = Integer.valueOf(parseInt3);
-                    ix6Var.p = num;
-                    return;
-                case 7:
-                case 17:
-                    ix6Var.a = (CharSequence) js5Var.get(0);
-                    return;
-                case '\b':
-                case 16:
-                    ix6Var.z = (CharSequence) js5Var.get(0);
-                    return;
-                case '\t':
-                case 24:
-                    ix6Var.t = Integer.valueOf(Integer.parseInt((String) js5Var.get(0)));
-                    return;
-                case '\f':
-                    Integer f = uwe.f((String) js5Var.get(0));
-                    if (f == null) {
-                        ix6Var.F = (CharSequence) js5Var.get(0);
-                        return;
-                    }
-                    String a = sp5.a(f.intValue());
-                    if (a != null) {
-                        ix6Var.F = a;
-                        return;
-                    }
-                    return;
-                case 14:
-                    ArrayList d = d((String) js5Var.get(0));
-                    int size = d.size();
-                    if (size != 1) {
-                        if (size != 2) {
-                            if (size == 3) {
-                                ix6Var.v = (Integer) d.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        ix6Var.u = (Integer) d.get(1);
-                    }
-                    ix6Var.t = (Integer) d.get(0);
-                    return;
-                case 15:
-                    ArrayList d2 = d((String) js5Var.get(0));
-                    int size2 = d2.size();
-                    if (size2 != 1) {
-                        if (size2 != 2) {
-                            if (size2 == 3) {
-                                ix6Var.y = (Integer) d2.get(2);
-                            } else {
-                                return;
-                            }
-                        }
-                        ix6Var.x = (Integer) d2.get(1);
-                    }
-                    ix6Var.w = (Integer) d2.get(0);
-                    return;
-                case 21:
-                    String str4 = hic.a;
-                    String[] split2 = ((String) js5Var.get(0)).split("/", -1);
-                    int parseInt4 = Integer.parseInt(split2[0]);
-                    if (split2.length > 1) {
-                        num = Integer.valueOf(Integer.parseInt(split2[1]));
-                    }
-                    ix6Var.D = Integer.valueOf(parseInt4);
-                    ix6Var.E = num;
-                    return;
-                case 23:
-                    ix6Var.C = (CharSequence) js5Var.get(0);
-                    return;
-                default:
-                    return;
-            }
-        } catch (NumberFormatException | StringIndexOutOfBoundsException unused) {
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hrb.class == obj.getClass()) {
-                hrb hrbVar = (hrb) obj;
-                if (this.a.equals(hrbVar.a) && Objects.equals(this.b, hrbVar.b) && this.c.equals(hrbVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
+    public hrb(ld2 ld2Var, bw1 bw1Var, lc9 lc9Var, t77 t77Var, rtb rtbVar) {
+        boolean z;
+        boolean z2;
         int i;
-        int j = wt2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        StaticLayout staticLayout;
+        int i2;
+        int i3;
+        boolean z3;
+        r77 O1;
+        Object[] spans;
+        boolean z4;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.E = new bo((int[]) null);
+        PointF pointF = new PointF();
+        this.P = pointF;
+        this.Q = new RectF();
+        this.R = new RectF();
+        this.O = rtbVar;
+        if (ld2Var.getMessageObject().B2 != null && ld2Var.getMessageObject().B2.size() <= 1 && !ld2Var.getMessageObject().B2.isEmpty() && ((p87) ld2Var.getMessageObject().B2.get(0)).e.getLineCount() <= 10) {
+            this.s = ld2Var;
+            this.t = lc9Var;
+            this.u = t77Var;
+            this.B = bw1Var;
+            ns1 ns1Var = bw1Var.a0;
+            this.H = ns1Var;
+            if (ns1Var != null && ns1Var.getEditField() != null && ns1Var.getEditField().getLayout() != null) {
+                ns1Var.getRecordCircle();
+                paint.setFilterBitmap(true);
+                this.k = ld2Var.getMessageObject();
+                if (!ld2Var.getTransitionParams().w0) {
+                    ld2Var.draw(new Canvas());
+                }
+                ld2Var.setEnterTransitionInProgress(true);
+                Editable editText = ns1Var.getEditText();
+                CharSequence charSequence = ld2Var.getMessageObject().v;
+                this.n = false;
+                if (ns1Var.F6 != 0 && SystemClock.uptimeMillis() - ns1Var.F6 < 1500) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.o = z;
+                ns1Var.getEditField().getLayout().getHeight();
+                TextPaint textPaint = wtb.o2;
+                Typeface typeface = ol.a;
+                if (ld2Var.getMessageObject().P1 != 0) {
+                    if (ld2Var.getMessageObject().P1 == ld2Var.getMessageObject().Q1) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    switch (Math.max(ld2Var.getMessageObject().P1, ld2Var.getMessageObject().Q1)) {
+                        case 0:
+                        case 1:
+                        case 2:
+                            if (z4) {
+                                textPaint = wtb.y2[0];
+                                break;
+                            } else {
+                                textPaint = wtb.y2[2];
+                                break;
+                            }
+                        case 3:
+                            if (z4) {
+                                textPaint = wtb.y2[1];
+                                break;
+                            } else {
+                                textPaint = wtb.y2[3];
+                                break;
+                            }
+                        case 4:
+                            if (z4) {
+                                textPaint = wtb.y2[2];
+                                break;
+                            } else {
+                                textPaint = wtb.y2[4];
+                                break;
+                            }
+                        case 5:
+                            if (z4) {
+                                textPaint = wtb.y2[3];
+                                break;
+                            } else {
+                                textPaint = wtb.y2[5];
+                                break;
+                            }
+                        case 6:
+                            if (z4) {
+                                textPaint = wtb.y2[4];
+                                break;
+                            } else {
+                                textPaint = wtb.y2[5];
+                                break;
+                            }
+                        default:
+                            textPaint = wtb.y2[5];
+                            break;
+                    }
+                    if (textPaint != null) {
+                        textPaint.getTextSize();
+                    }
+                }
+                if ((charSequence instanceof Spannable) && (spans = ((Spannable) charSequence).getSpans(0, charSequence.length(), Object.class)) != null && spans.length > 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (editText.length() == charSequence.length() && !z2) {
+                    i = 0;
+                } else {
+                    this.n = true;
+                    int[] iArr = new int[1];
+                    CharSequence K3 = ol.K3(editText, iArr);
+                    if (iArr[0] > 0) {
+                        i = ns1Var.getEditField().getLayout().getLineTop(ns1Var.getEditField().getLayout().getLineForOffset(iArr[0]));
+                        ns1Var.getEditField().getLayout().getLineBottom(ns1Var.getEditField().getLayout().getLineForOffset(K3.length() + iArr[0]));
+                    } else {
+                        i = 0;
+                    }
+                    om.cloneSpans(charSequence);
+                    charSequence = sx3.m(editText, textPaint.getFontMetricsInt(), false, null, 0);
+                }
+                float textSize = ns1Var.getEditField().getTextSize() / textPaint.getTextSize();
+                this.D = textSize;
+                int lineCount = ns1Var.getEditField().getLayout().getLineCount();
+                int width = (int) (ns1Var.getEditField().getLayout().getWidth() / textSize);
+                if (Build.VERSION.SDK_INT >= 24) {
+                    staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(Layout.Alignment.ALIGN_NORMAL).build();
+                    this.q = staticLayout;
+                } else {
+                    StaticLayout staticLayout2 = new StaticLayout(charSequence, textPaint, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    this.q = staticLayout2;
+                    staticLayout = staticLayout2;
+                }
+                this.I = om.update(2, (View) null, this.I, staticLayout);
+                yoc.b(ns1Var.getEditField(), bw1Var.m1, pointF);
+                float f = pointF.y;
+                this.z = pointF.x;
+                this.A = ((ol.M(10.0f) + f) - ns1Var.getEditField().getScrollY()) + i;
+                this.l = 0.0f;
+                float f2 = Float.MAX_VALUE;
+                for (int i4 = 0; i4 < this.q.getLineCount(); i4++) {
+                    float lineLeft = this.q.getLineLeft(i4);
+                    if (lineLeft < f2) {
+                        f2 = lineLeft;
+                    }
+                }
+                if (f2 != Float.MAX_VALUE) {
+                    this.l = f2;
+                }
+                this.q.getHeight();
+                float M = ol.M(4.0f) + f;
+                this.j = M;
+                if (this.H.a1()) {
+                    this.j = M - ol.M(12.0f);
+                }
+                this.y = f + ns1Var.getEditField().getMeasuredHeight();
+                p87 p87Var = (p87) ld2Var.getMessageObject().B2.get(0);
+                this.F = p87Var;
+                StaticLayout staticLayout3 = p87Var.e;
+                int i5 = wtb.Wc;
+                double h = lo2.h(wtb.v0(i5, this.O));
+                int i6 = wtb.Le;
+                if (Math.abs(h - lo2.h(wtb.v0(i6, this.O))) > 0.20000000298023224d) {
+                    this.n = true;
+                    this.p = true;
+                }
+                this.M = wtb.v0(i6, this.O);
+                this.N = wtb.v0(i5, this.O);
+                if (staticLayout3.getLineCount() == this.q.getLineCount()) {
+                    lineCount = staticLayout3.getLineCount();
+                    int i7 = 0;
+                    int i8 = 0;
+                    i2 = 0;
+                    while (true) {
+                        if (i7 < lineCount) {
+                            StaticLayout staticLayout4 = this.q;
+                            int i9 = i8;
+                            if (staticLayout4.getLineRight(i7) == staticLayout4.getWidth() && staticLayout4.getLineLeft(i7) != 0.0f) {
+                                i2++;
+                                i8 = i9;
+                            } else {
+                                i8 = i9 + 1;
+                            }
+                            if (staticLayout3.getLineEnd(i7) != this.q.getLineEnd(i7)) {
+                                this.n = true;
+                            } else {
+                                i7++;
+                            }
+                        }
+                    }
+                    i3 = i8;
+                } else {
+                    this.n = true;
+                    i2 = 0;
+                    i3 = 0;
+                }
+                if (!this.n && i2 > 0 && i3 > 0) {
+                    SpannableString spannableString = new SpannableString(charSequence);
+                    SpannableString spannableString2 = new SpannableString(charSequence);
+                    float f3 = Float.MAX_VALUE;
+                    for (int i10 = 0; i10 < lineCount; i10++) {
+                        StaticLayout staticLayout5 = this.q;
+                        if (staticLayout5.getLineRight(i10) == staticLayout5.getWidth() && staticLayout5.getLineLeft(i10) != 0.0f) {
+                            spannableString.setSpan(new c03((byte) 1), this.q.getLineStart(i10), this.q.getLineEnd(i10), 0);
+                            float lineLeft2 = this.q.getLineLeft(i10);
+                            if (lineLeft2 < f3) {
+                                f3 = lineLeft2;
+                            }
+                        } else {
+                            spannableString2.setSpan(new c03((byte) 1), this.q.getLineStart(i10), this.q.getLineEnd(i10), 0);
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(spannableString, 0, spannableString.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0);
+                        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                        this.q = hyphenationFrequency.setAlignment(alignment).build();
+                        this.r = StaticLayout.Builder.obtain(spannableString2, 0, spannableString2.length(), textPaint, width).setBreakStrategy(1).setHyphenationFrequency(0).setAlignment(alignment).build();
+                    } else {
+                        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_NORMAL;
+                        TextPaint textPaint2 = textPaint;
+                        this.q = new StaticLayout(spannableString, textPaint2, width, alignment2, 1.0f, 0.0f, false);
+                        this.r = new StaticLayout(spannableString2, textPaint2, width, alignment2, 1.0f, 0.0f, false);
+                    }
+                }
+                this.m = this.q.getWidth() - ((p87) ld2Var.getMessageObject().B2.get(0)).e.getWidth();
+                if (ld2Var.getMessageObject().N1() != 0 && ld2Var.T7 != null) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                this.c = z3;
+                if (z3) {
+                    tra traVar = ((we2[]) bw1Var.c0.b)[0].c;
+                    yoc.b(traVar, bw1Var.m1, this.P);
+                    PointF pointF2 = this.P;
+                    this.e = pointF2.x;
+                    this.g = pointF2.y;
+                    this.f = ((View) traVar.getParent()).getWidth();
+                    tra traVar2 = ((we2[]) bw1Var.c0.b)[0].d;
+                    yoc.b(traVar2, bw1Var.m1, this.P);
+                    float f4 = this.P.y;
+                    this.h = traVar.getTextColor();
+                    this.i = traVar2.getTextColor();
+                    this.j -= ol.M(46.0f);
+                }
+                this.U = lc9Var.getPaddingBottom() - (bw1Var.sd - ns1Var.getRestingFieldHeight());
+                this.v = new Matrix();
+                Paint paint2 = new Paint(1);
+                this.w = paint2;
+                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+                LinearGradient linearGradient = new LinearGradient(0.0f, ol.M(12.0f), 0.0f, 0.0f, 0, -16777216, Shader.TileMode.CLAMP);
+                this.C = linearGradient;
+                paint2.setShader(linearGradient);
+                this.x = ld2Var.getMessageObject().m1;
+                ns1Var.getEditField().setAlpha(0.0f);
+                ns1Var.setTextTransitionIsRunning(true);
+                StaticLayout staticLayout6 = ld2Var.T7;
+                if (staticLayout6 != null && staticLayout6.getText().length() > 1 && ld2Var.T7.getPrimaryHorizontal(0) != 0.0f) {
+                    this.L = ld2Var.T7.getWidth() - ld2Var.T7.getLineWidth(0);
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new uk(this, ns1Var, t77Var, (byte) 6));
+                ofFloat.setInterpolator(new LinearInterpolator());
+                ofFloat.setDuration(250L);
+                t77Var.a.add(this);
+                t77Var.a();
+                t77Var.c.invalidate();
+                this.E.d();
+                ofFloat.addListener(new fe5(this, t77Var, ld2Var, ns1Var, bw1Var));
+                if (lka.o() == 2 && (O1 = ld2Var.O1(true)) != null) {
+                    int v0 = wtb.v0(wtb.Je, this.O);
+                    Rect rect = O1.o;
+                    if (O1.F == null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(O1.b(50.0f), O1.b(40.0f), Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        rect.set(O1.getBounds());
+                        Paint paint3 = new Paint(1);
+                        paint3.setColor(-1);
+                        O1.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                        O1.c(canvas, paint3);
+                        O1.F = new NinePatchDrawable(createBitmap, h1f.c((createBitmap.getWidth() / 2) - 1, (createBitmap.getWidth() / 2) + 1, (createBitmap.getHeight() / 2) - 1, (createBitmap.getHeight() / 2) + 1, 0, 0, 0, 0, -1).array(), new Rect(), null);
+                        O1.setBounds(rect);
+                    }
+                    if (O1.G != v0) {
+                        O1.G = v0;
+                        O1.F.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.G = O1.F;
+                }
+            }
         }
-        return this.c.hashCode() + ((j + i) * 31);
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": description=" + this.b + ": values=" + this.c;
+    public final void a(android.graphics.Canvas r63) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hrb.a(android.graphics.Canvas):void");
+    }
+
+    public final int b(int i) {
+        return wtb.v0(i, this.O);
     }
 }

@@ -24,13 +24,13 @@ public final class o8 implements md {
                     u8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:
-                sl6 sl6Var = new sl6();
-                sl6Var.G = (byte) 2;
-                u8Var.presentFragment(sl6Var, true);
+                rl6 rl6Var = new rl6();
+                rl6Var.G = (byte) 2;
+                u8Var.presentFragment(rl6Var, true);
                 return;
         }
     }

@@ -1,32 +1,108 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xe6 {
-    public final long a;
-    public final float b;
-    public final long c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+public final class xe6 extends ReplacementSpan {
+    public final int a;
+    public View b;
+    public final ue6 c;
+    public final int d;
+    public float e;
+    public float f;
+    public float h;
+    public boolean n;
+    public boolean r;
 
-    public xe6(we6 we6Var) {
-        this.a = we6Var.a;
-        this.b = we6Var.b;
-        this.c = we6Var.c;
+    public xe6(View view, int i, int i2, rtb rtbVar) {
+        this.e = 1.0f;
+        this.f = -1.0f;
+        this.h = 1.0f;
+        this.n = false;
+        this.b = view;
+        this.a = i;
+        this.d = i2;
+        ue6 ue6Var = new ue6(rtbVar);
+        this.c = ue6Var;
+        ue6Var.j(4.0f);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xe6)) {
-            return false;
-        }
-        xe6 xe6Var = (xe6) obj;
-        if (this.a == xe6Var.a && this.b == xe6Var.b && this.c == xe6Var.c) {
-            return true;
-        }
-        return false;
+    public final void a(int i, int i2) {
+        this.r = false;
+        Integer valueOf = Integer.valueOf(i);
+        ue6 ue6Var = this.c;
+        ue6Var.o = valueOf;
+        ue6Var.p = Integer.valueOf(i2);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int alpha;
+        View view;
+        boolean z = this.n;
+        int i6 = this.a;
+        if (z && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            i6 = ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i6;
+        }
+        float f2 = this.f;
+        int i7 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+        ue6 ue6Var = this.c;
+        if (i7 > 0) {
+            float f3 = (i3 + i5) / 2.0f;
+            int i8 = (int) f;
+            float f4 = f2 / 2.0f;
+            ue6Var.setBounds(i8, (int) (f3 - f4), i6 + i8, (int) (f4 + f3));
+        } else {
+            int i9 = (int) f;
+            float A = ig4.A(1.0f, this.e, my6.x(2.0f, i5, i3) / 2.0f, i3);
+            float f5 = this.d;
+            ue6Var.setBounds(i9, (int) (A + f5), i6 + i9, (int) (((i5 - ol.M(2.0f)) - ((1.0f - this.e) * (my6.x(2.0f, i5, i3) / 2.0f))) + f5));
+        }
+        if (this.r && paint != null) {
+            int color = paint.getColor();
+            ue6Var.f(wtb.p1(0.1f, color), wtb.p1(0.25f, color));
+        }
+        if (paint == null) {
+            alpha = 255;
+        } else {
+            alpha = paint.getAlpha();
+        }
+        ue6Var.setAlpha((int) (alpha * this.h));
+        ue6Var.draw(canvas);
+        View view2 = this.b;
+        if (view2 != null) {
+            view2.invalidate();
+        }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        View view;
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = (int) fontMetrics.ascent;
+            fontMetricsInt.bottom = (int) fontMetrics.bottom;
+            fontMetricsInt.descent = (int) fontMetrics.descent;
+            fontMetricsInt.leading = (int) fontMetrics.leading;
+            fontMetricsInt.top = (int) fontMetrics.top;
+        }
+        boolean z = this.r;
+        ue6 ue6Var = this.c;
+        if (z || (ue6Var.o == null && ue6Var.p == null)) {
+            this.r = true;
+            int color = paint.getColor();
+            ue6Var.f(wtb.p1(0.1f, color), wtb.p1(0.25f, color));
+        }
+        boolean z2 = this.n;
+        int i3 = this.a;
+        if (z2 && (view = this.b) != null && view.getMeasuredWidth() > 0) {
+            return ((this.b.getMeasuredWidth() - this.b.getPaddingLeft()) - this.b.getPaddingRight()) - i3;
+        }
+        return i3;
+    }
+
+    public xe6(int i, View view) {
+        this(view, i, ol.M(2.0f), null);
     }
 }

@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class kke {
-    public static hz2 a(hz2 hz2Var, iz2 iz2Var) {
-        iz2Var.getClass();
-        if (pv5.a(hz2Var.getKey(), iz2Var)) {
-            return hz2Var;
-        }
-        return null;
+public final class kke implements wv7 {
+    public static final kke a = new Object();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)));
     }
 
-    public static jz2 b(hz2 hz2Var, iz2 iz2Var) {
-        iz2Var.getClass();
-        if (pv5.a(hz2Var.getKey(), iz2Var)) {
-            return x44.a;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return hz2Var;
-    }
-
-    public static jz2 c(hz2 hz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        if (jz2Var == x44.a) {
-            return hz2Var;
-        }
-        return (jz2) jz2Var.fold(hz2Var, new no2((byte) 1));
+        throw new ClassCastException();
     }
 }

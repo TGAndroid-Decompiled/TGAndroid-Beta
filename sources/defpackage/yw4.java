@@ -1,24 +1,22 @@
 package defpackage;
-public final class yw4 implements Runnable {
-    public final byte a;
-    public final bx4 b;
 
-    public yw4(bx4 bx4Var, byte b) {
-        this.a = b;
-        this.b = bx4Var;
+import org.telegram.ui.Wallet.c;
+public final class yw4 implements iic {
+    public final byte a;
+    public final Object b;
+
+    public yw4(c cVar, p pVar) {
+        this.a = (byte) 5;
+        this.b = pVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bx4 bx4Var = this.b;
-        switch (b) {
-            case 0:
-                bx4Var.dismiss();
-                return;
-            default:
-                bx4Var.z0();
-                return;
-        }
+    public final void a(java.lang.Object r23, java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yw4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public yw4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,41 +1,98 @@
 package defpackage;
 
+import android.content.Context;
 import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
+import android.graphics.Typeface;
 import android.util.Log;
-public abstract class sdc {
-    public static final p8f a;
-    public static final km6 b;
+import java.io.File;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public class sdc extends o8f {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    static {
-        d8f.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new p8f();
-        } else if (i >= 28) {
-            a = new vdc();
-        } else if (i >= 26) {
-            a = new vdc();
-        } else {
-            if (i >= 24) {
-                if (udc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new p8f();
-                }
-            }
-            a = new p8f();
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            jnb.h(e2);
+            return false;
         }
-        b = new km6(16);
-        Trace.endSection();
     }
 
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.uq4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.uq r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sdc.a(android.content.Context, uq4, android.content.res.Resources, int, java.lang.String, int, int, uq):android.graphics.Typeface");
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
     }
 
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+    @Override
+    public Typeface a(Context context, uq4 uq4Var, Resources resources, int i) {
+        vq4[] vq4VarArr;
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (vq4 vq4Var : uq4Var.a) {
+                File c2 = r8f.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (r8f.a(c2, resources, vq4Var.f) && f(newInstance, c2.getPath(), vq4Var.b, vq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance(a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                jnb.h(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            jnb.h(e3);
+            return null;
+        }
+    }
+
+    @Override
+    public android.graphics.Typeface b(android.content.Context r3, defpackage.yq4[] r4, int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sdc.b(android.content.Context, yq4[], int):android.graphics.Typeface");
     }
 }

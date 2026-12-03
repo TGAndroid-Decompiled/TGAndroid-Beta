@@ -1,21 +1,30 @@
 package defpackage;
-public final class iu5 {
-    public final byte a = 0;
-    public String b;
+public final class iu5 implements c29, o7a {
+    public final Object a;
 
-    public iu5(String str) {
-        this.b = str;
+    public iu5(Object obj) {
+        this.a = obj;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "<" + this.b + '>';
-            default:
-                return super.toString();
+    public static iu5 a(Object obj) {
+        if (obj != null) {
+            return new iu5(obj);
         }
+        g7d.j("instance cannot be null");
+        return null;
     }
 
-    public iu5() {
+    public final Object b() {
+        if (upd.b == null) {
+            upd.b = new Exception();
+        }
+        synchronized (upd.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    }
+
+    @Override
+    public final Object mo11get() {
+        return this.a;
     }
 }

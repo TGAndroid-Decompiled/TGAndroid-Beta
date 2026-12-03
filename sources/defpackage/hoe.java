@@ -1,16 +1,9 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.content.Context;
+import java.io.File;
 public abstract class hoe {
-    public static final byte[] a;
-
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

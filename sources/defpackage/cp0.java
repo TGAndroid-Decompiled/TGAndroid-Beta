@@ -10,7 +10,7 @@ public final class cp0 extends View {
 
     public cp0(Activity activity) {
         super(activity);
-        this.b = new sj2(ol.M(30.0f), ol.M(3.0f), xtb.w0(null, xtb.m5, false));
+        this.b = new sj2(ol.M(30.0f), ol.M(3.0f), wtb.w0(null, wtb.m5, false));
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class cp0 extends View {
         switch (b) {
             case 0:
                 sj2Var.setBounds(0, 0, getWidth(), getHeight());
-                sj2Var.b(xtb.w0(null, xtb.m5, false));
+                sj2Var.b(wtb.w0(null, wtb.m5, false));
                 sj2Var.setAlpha(255);
                 sj2Var.draw(canvas);
                 invalidate();

@@ -17,7 +17,7 @@ public final class fx3 extends OrientationEventListener {
     @Override
     public final void onOrientationChanged(int i) {
         Activity activity;
-        gh8 gh8Var;
+        fh8 fh8Var;
         Activity activity2;
         byte b;
         byte b2 = this.a;
@@ -25,8 +25,8 @@ public final class fx3 extends OrientationEventListener {
         switch (b2) {
             case 0:
                 lx3 lx3Var = (lx3) obj;
-                z4d z4dVar = lx3Var.i1;
-                if (lx3Var.v1 != null && z4dVar.getVisibility() == 0 && (activity = lx3Var.o1) != null && z4dVar.U && lx3Var.C1) {
+                y4d y4dVar = lx3Var.i1;
+                if (lx3Var.v1 != null && y4dVar.getVisibility() == 0 && (activity = lx3Var.o1) != null && y4dVar.U && lx3Var.C1) {
                     if (i >= 240 && i <= 300) {
                         lx3Var.D1 = true;
                         return;
@@ -45,7 +45,7 @@ public final class fx3 extends OrientationEventListener {
                 return;
             default:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (photoViewer.W3 != null && (gh8Var = photoViewer.z2) != null && gh8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                if (photoViewer.W3 != null && (fh8Var = photoViewer.z2) != null && fh8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
                     if (b == 1) {
                         if (i >= 240 && i <= 300) {
                             photoViewer.Z3 = true;

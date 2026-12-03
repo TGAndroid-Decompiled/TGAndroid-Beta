@@ -28,7 +28,7 @@ public final class c01 implements n01, yv3, kv2 {
         CharacterStyle[] characterStyleArr = (CharacterStyle[]) text.getSpans(i, i2, CharacterStyle.class);
         if (characterStyleArr != null && characterStyleArr.length > 0) {
             for (CharacterStyle characterStyle : characterStyleArr) {
-                if (!(characterStyle instanceof om) && !(characterStyle instanceof a79)) {
+                if (!(characterStyle instanceof om) && !(characterStyle instanceof z69)) {
                     int spanStart = text.getSpanStart(characterStyle);
                     int spanEnd = text.getSpanEnd(characterStyle);
                     text.removeSpan(characterStyle);
@@ -56,18 +56,18 @@ public final class c01 implements n01, yv3, kv2 {
 
     @Override
     public final void accept(Object obj) {
-        p37 p37Var = (p37) this.b;
+        o37 o37Var = (o37) this.b;
         Surface surface = (Surface) this.e;
-        ul8 ul8Var = (ul8) obj;
-        ((v17) p37Var.a.get()).getClass();
+        tl8 tl8Var = (tl8) obj;
+        ((u17) o37Var.a.get()).getClass();
         if (surface == null) {
-            ul8Var.Q(null);
-            p37Var.n = null;
+            tl8Var.Q(null);
+            o37Var.n = null;
             return;
         }
-        n37 n37Var = new n37(surface, this.c, this.d);
-        p37Var.n = n37Var;
-        ul8Var.Q(n37Var);
+        m37 m37Var = new m37(surface, this.c, this.d);
+        o37Var.n = m37Var;
+        tl8Var.Q(m37Var);
     }
 
     @Override
@@ -95,9 +95,9 @@ public final class c01 implements n01, yv3, kv2 {
         this.d = i2;
     }
 
-    public c01(p37 p37Var, Surface surface, int i, int i2) {
+    public c01(o37 o37Var, Surface surface, int i, int i2) {
         this.a = (byte) 3;
-        this.b = p37Var;
+        this.b = o37Var;
         this.e = surface;
         this.c = i;
         this.d = i2;

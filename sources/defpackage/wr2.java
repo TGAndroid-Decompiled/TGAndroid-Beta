@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.UUID;
-public final class wr2 implements ku4 {
+public final class wr2 implements ju4 {
     public final byte a;
     public final Object b;
 
@@ -19,10 +19,10 @@ public final class wr2 implements ku4 {
                 ((fs2) obj).reportFullyDrawn();
                 return null;
             case 1:
-                ((fm4) obj).a.await();
-                return gfc.a;
+                ((em4) obj).a.await();
+                return ffc.a;
             default:
-                ((wic) obj).getClass();
+                ((vic) obj).getClass();
                 UUID randomUUID = UUID.randomUUID();
                 randomUUID.getClass();
                 String uuid = randomUUID.toString();

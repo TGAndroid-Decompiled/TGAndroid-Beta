@@ -1,18 +1,17 @@
 package defpackage;
+public final class f0f implements wv7 {
+    public static final f0f a = new Object();
 
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-import java.util.List;
-public abstract class f0f {
-    public static void a(MediaFormat mediaFormat, String str, int i) {
-        if (i != -1) {
-            mediaFormat.setInteger(str, i);
-        }
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
     }
 
-    public static void b(MediaFormat mediaFormat, List list) {
-        for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(dn9.k(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

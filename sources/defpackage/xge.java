@@ -1,29 +1,17 @@
 package defpackage;
+public final class xge implements wv7 {
+    public static final xge a = new Object();
 
-import java.util.AbstractMap;
-public final class xge extends dfe {
-    public final dhe r;
-
-    public xge(dhe dheVar) {
-        super((byte) 5);
-        this.r = dheVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
     }
 
     @Override
-    public final Object get(int i) {
-        dhe dheVar = this.r;
-        ddf.a(i, dheVar.x);
-        Object[] objArr = dheVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.x;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

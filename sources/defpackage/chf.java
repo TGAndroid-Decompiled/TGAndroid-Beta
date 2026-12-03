@@ -1,3 +1,3 @@
 package defpackage;
-public final class chf extends nad {
+public abstract class chf {
 }

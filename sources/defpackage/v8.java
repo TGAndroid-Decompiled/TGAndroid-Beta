@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class v8 implements qlb {
+public final class v8 implements plb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class v8 implements qlb {
     public int p;
 
     @Override
-    public final qlb a(i67 i67Var) {
+    public final plb a(h67 h67Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final i67 b() {
+    public final h67 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class v8 implements qlb {
     }
 
     @Override
-    public final qlb setContentDescription(CharSequence charSequence) {
+    public final plb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class v8 implements qlb {
     }
 
     @Override
-    public final qlb setTooltipText(CharSequence charSequence) {
+    public final plb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

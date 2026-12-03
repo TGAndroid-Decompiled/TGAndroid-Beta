@@ -1,18 +1,17 @@
 package defpackage;
+public final class lwe implements wv7 {
+    public static final lwe a = new Object();
 
-import java.util.ArrayList;
-public abstract class lwe {
-    public static final Object a(Object obj, Object obj2) {
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return obj2;
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        throw new ClassCastException();
     }
 }

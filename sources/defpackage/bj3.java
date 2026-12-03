@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class bj3 implements qic {
+public final class bj3 implements pic {
     public final byte a;
     public final Activity b;
 
@@ -18,8 +18,8 @@ public final class bj3 implements qic {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!i2f.a()) {
-                        i2f.f();
+                    if (!h2f.a()) {
+                        h2f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -29,8 +29,8 @@ public final class bj3 implements qic {
                 return;
             default:
                 if (bool.booleanValue()) {
-                    if (!i2f.a()) {
-                        i2f.f();
+                    if (!h2f.a()) {
+                        h2f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

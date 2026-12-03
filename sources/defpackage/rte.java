@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class rte {
-    public static final java.lang.Object a(defpackage.fp4 r5, defpackage.xy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rte.a(fp4, xy2):java.lang.Object");
+public final class rte implements wv7 {
+    public static final rte a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
     }
 
-    public static final java.lang.Object b(defpackage.fp4 r4, defpackage.xy2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rte.b(fp4, xy2):java.lang.Object");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

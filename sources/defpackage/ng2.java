@@ -25,7 +25,7 @@ public final class ng2 implements RequestDelegate {
                 ol.d3(new uj1(tL_error, (byte) 1));
                 return;
             case 3:
-                ol.d3(new gc7(tLObject, (byte) 1));
+                ol.d3(new fc7(tLObject, (byte) 1));
                 return;
             case 4:
                 RectF rectF = ProfileActivity.Z6;

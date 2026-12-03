@@ -1,5 +1,5 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface fte extends IInterface {
+public final class fte {
+    public static final fte b = new fte();
+    public final fqd a = new fqd(new Object());
 }

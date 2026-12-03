@@ -1,29 +1,28 @@
 package defpackage;
-public final class m96 implements Runnable {
-    public final byte a;
-    public final t96 b;
 
-    public m96(t96 t96Var, byte b) {
-        this.a = b;
-        this.b = t96Var;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class m96 extends u1 {
+    public final byte b = 1;
+
+    public m96(Context context) {
+        super(context, (byte) 9);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t96 t96Var = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                k11.u(t96Var.getParentActivity(), pf6.M0(2131745870, null));
-                return;
-            case 1:
-                t96Var.r.d.requestFocus();
-                ol.F3(t96Var.r.d);
+                super.dispatchDraw(canvas);
                 return;
             default:
-                t96Var.r.d.clearFocus();
-                ol.u1(t96Var.r.d);
+                super.dispatchDraw(canvas);
+                invalidate();
                 return;
         }
+    }
+
+    public m96(s96 s96Var, Context context) {
+        super(context, (byte) 9);
     }
 }

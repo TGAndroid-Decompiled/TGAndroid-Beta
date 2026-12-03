@@ -1,18 +1,18 @@
 package defpackage;
-public final class q80 implements xv7 {
+public final class q80 implements wv7 {
     public static final q80 a = new Object();
-    public static final ld4 b = ld4.c("processName");
-    public static final ld4 c = ld4.c("pid");
-    public static final ld4 d = ld4.c("importance");
-    public static final ld4 e = ld4.c("defaultProcess");
+    public static final kd4 b = kd4.c("processName");
+    public static final kd4 c = kd4.c("pid");
+    public static final kd4 d = kd4.c("importance");
+    public static final kd4 e = kd4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ut8 ut8Var = (ut8) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ut8Var.a);
-        yv7Var.e(c, ut8Var.b);
-        yv7Var.e(d, ut8Var.c);
-        yv7Var.d(e, ut8Var.d);
+        tt8 tt8Var = (tt8) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, tt8Var.a);
+        xv7Var.e(c, tt8Var.b);
+        xv7Var.e(d, tt8Var.c);
+        xv7Var.d(e, tt8Var.d);
     }
 }

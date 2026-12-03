@@ -42,7 +42,7 @@ public final class ey2 implements View.OnClickListener {
                     } else if (intValue == 4) {
                         oy2Var.l.o(oy2Var.W);
                     } else if (intValue == 5) {
-                        hw6.d0(oy2Var.r).d(2, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                        gw6.d0(oy2Var.r).d(2, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
                     oy2Var.d();
                     return;
@@ -76,19 +76,19 @@ public final class ey2 implements View.OnClickListener {
                 runnable2.run();
                 return;
             default:
-                yc9 yc9Var = (yc9) obj2;
+                xc9 xc9Var = (xc9) obj2;
                 Runnable runnable4 = (Runnable) obj;
                 if (z) {
-                    ((uoa) yc9Var.b).J.p();
+                    ((toa) xc9Var.b).J.p();
                 }
                 runnable4.run();
                 return;
         }
     }
 
-    public ey2(yc9 yc9Var, boolean z, Runnable runnable) {
+    public ey2(xc9 xc9Var, boolean z, Runnable runnable) {
         this.a = (byte) 3;
-        this.c = yc9Var;
+        this.c = xc9Var;
         this.b = z;
         this.d = runnable;
     }

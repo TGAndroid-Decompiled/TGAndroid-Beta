@@ -1,5 +1,5 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public final class imf extends m3 implements RandomAccess {
+import android.os.IInterface;
+public interface imf extends IInterface {
 }

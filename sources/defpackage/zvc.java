@@ -1,56 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class zvc extends ooc {
-    public final ArrayList a;
-    public final Context b;
-    public final stb c;
-    public final Rect d;
-    public final int e;
-    public final mp7[] f;
+import android.view.ViewGroup;
+public final class zvc extends lp7 {
+    public final ViewGroup S1;
+    public final View[] T1;
+    public final Context U1;
 
-    public zvc(ArrayList arrayList, Context context, stb stbVar, Rect rect, int i, mp7[] mp7VarArr) {
-        this.a = arrayList;
-        this.b = context;
-        this.c = stbVar;
-        this.d = rect;
-        this.e = i;
-        this.f = mp7VarArr;
+    public zvc(Context context, ViewGroup viewGroup, rtb rtbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, rtbVar);
+        this.S1 = viewGroup2;
+        this.T1 = viewArr;
+        this.U1 = context2;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        FrameLayout frameLayout = (FrameLayout) view;
-        frameLayout.removeAllViews();
-        mp7[] mp7VarArr = this.f;
-        frameLayout.addView(ywc.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, mp7VarArr, true), tye.c(-2.0f, -1));
+    public final void J0(float f) {
+        super.J0(f);
+        if (this.S1 instanceof voc) {
+            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+        }
     }
 
     @Override
-    public final View d(int i) {
-        FrameLayout frameLayout = new FrameLayout(this.b);
-        int M = ol.M(20.0f);
-        int i2 = xtb.d6;
-        stb stbVar = this.c;
-        ShapeDrawable c0 = xtb.c0(M, 0, xtb.v0(i2, stbVar));
-        Rect rect = this.d;
-        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
-        rub M2 = vub.M(i2);
-        frameLayout.setBackground(insetDrawable);
-        vub.j(frameLayout, insetDrawable, M2, null, stbVar);
-        return frameLayout;
+    public final boolean P0() {
+        return !(this.S1 instanceof voc);
     }
 
     @Override
-    public final int e() {
-        return this.a.size();
+    public final int T0() {
+        return wtb.v0(wtb.d6, this.H0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        if (this.S1 instanceof voc) {
+            View[] viewArr = this.T1;
+            if (viewArr[0] == null) {
+                x9a x9aVar = new x9a(this, this.U1);
+                viewArr[0] = x9aVar;
+                this.b.addView(x9aVar, 0, sye.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.j1.setPadding(0, 0, 0, 0);
+        }
     }
 }

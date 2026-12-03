@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class qi1 extends FrameLayout implements ptb {
-    public final l88 a;
+public final class qi1 extends FrameLayout implements otb {
+    public final k88 a;
     public final pi1 b;
-    public final ura c;
+    public final tra c;
     public final TextView d;
     public final TextView e;
     public final LinearLayout f;
@@ -19,26 +19,26 @@ public final class qi1 extends FrameLayout implements ptb {
 
     public qi1(xi1 xi1Var, Activity activity) {
         super(activity);
-        stb stbVar;
+        rtb rtbVar;
         int i;
-        stb stbVar2;
+        rtb rtbVar2;
         float f;
         float f2;
         int i2;
         int i3;
         this.h = xi1Var;
         Context context = getContext();
-        stbVar = ((e) xi1Var).resourceProvider;
-        l88 l88Var = new l88(context, stbVar);
-        this.a = l88Var;
-        l88Var.setProgressToGradient(1.0f);
-        l88Var.G = true;
-        addView(l88Var, tye.e(-1, -1, 119));
+        rtbVar = ((e) xi1Var).resourceProvider;
+        k88 k88Var = new k88(context, rtbVar);
+        this.a = k88Var;
+        k88Var.setProgressToGradient(1.0f);
+        k88Var.G = true;
+        addView(k88Var, sye.e(-1, -1, 119));
         Context context2 = getContext();
         i = ((e) xi1Var).currentAccount;
         long j = xi1Var.a;
-        stbVar2 = ((e) xi1Var).resourceProvider;
-        pi1 pi1Var = new pi1(this, context2, i, j, stbVar2);
+        rtbVar2 = ((e) xi1Var).resourceProvider;
+        pi1 pi1Var = new pi1(this, context2, i, j, rtbVar2);
         this.b = pi1Var;
         boolean z = xi1Var.d;
         if (z) {
@@ -52,22 +52,22 @@ public final class qi1 extends FrameLayout implements ptb {
         } else {
             f2 = 0.0f;
         }
-        addView(pi1Var, tye.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
-        if (xi1Var instanceof yf5) {
-            ura uraVar = new ura(getContext());
-            this.c = uraVar;
-            uraVar.setGravity(19);
-            int i4 = xtb.A8;
-            uraVar.setTextColor(xi1Var.getThemedColor(i4));
-            uraVar.setTypeface(ol.o());
-            uraVar.l(pf6.M0(2131752524, null), false);
-            uraVar.setAlpha(0.0f);
+        addView(pi1Var, sye.d(-1, f3, 80, 0.0f, 0.0f, 0.0f, f2));
+        if (xi1Var instanceof xf5) {
+            tra traVar = new tra(getContext());
+            this.c = traVar;
+            traVar.setGravity(19);
+            int i4 = wtb.A8;
+            traVar.setTextColor(xi1Var.getThemedColor(i4));
+            traVar.setTypeface(ol.o());
+            traVar.l(of6.M0(2131752524, null), false);
+            traVar.setAlpha(0.0f);
             a();
-            addView(uraVar, tye.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            addView(traVar, sye.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
             LinearLayout linearLayout = new LinearLayout(activity);
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            linearLayout.setBackground(xtb.g0(xtb.p1(0.065f, -16777216), -16777216));
+            linearLayout.setBackground(wtb.g0(wtb.p1(0.065f, -16777216), -16777216));
             linearLayout.setGravity(17);
             linearLayout.setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
             TextView textView = new TextView(activity);
@@ -89,11 +89,11 @@ public final class qi1 extends FrameLayout implements ptb {
             } else {
                 i3 = 0;
             }
-            textView.setText(ol.T2(pf6.G(i3, "BoostingGroupBoostCount", new Object[0])));
-            textView2.setText(pf6.M0(2131753338, null));
+            textView.setText(ol.T2(of6.G(i3, "BoostingGroupBoostCount", new Object[0])));
+            textView2.setText(of6.M0(2131753338, null));
             linearLayout.addView(textView);
-            linearLayout.addView(textView2, tye.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, tye.e(-1, -2, 80));
+            linearLayout.addView(textView2, sye.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, sye.e(-1, -2, 80));
         }
     }
 
@@ -112,8 +112,8 @@ public final class qi1 extends FrameLayout implements ptb {
         } else {
             i = 20;
         }
-        ura uraVar = this.c;
-        uraVar.setTextSize(i);
+        tra traVar = this.c;
+        traVar.setTextSize(i);
         if (ol.P1()) {
             f = -2.0f;
         } else {
@@ -122,29 +122,29 @@ public final class qi1 extends FrameLayout implements ptb {
             }
             f = i2;
         }
-        uraVar.setTranslationY(ol.M(f));
+        traVar.setTranslationY(ol.M(f));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(wtb.A8));
     }
 
     @Override
     public final void updateColors() {
         int themedColor;
-        ura uraVar = this.c;
-        if (uraVar != null) {
+        tra traVar = this.c;
+        if (traVar != null) {
             xi1 xi1Var = this.h;
             int i = -1;
             if (xi1Var.d && xi1Var.s != -1) {
                 themedColor = -1;
             } else {
-                themedColor = xi1Var.getThemedColor(xtb.A8);
+                themedColor = xi1Var.getThemedColor(wtb.A8);
             }
-            uraVar.setTextColor(themedColor);
+            traVar.setTextColor(themedColor);
             if (xi1Var.d && xi1Var.s == -1) {
-                i = xi1Var.getThemedColor(xtb.A8);
+                i = xi1Var.getThemedColor(wtb.A8);
             }
             this.e.setTextColor(i);
         }

@@ -32,7 +32,7 @@ public final class m81 extends h81 {
                 } else {
                     z = false;
                 }
-                arrayList.add(new ls6(0, path, 0, z, 0, 0));
+                arrayList.add(new ks6(0, path, 0, z, 0, 0));
                 i++;
             } else {
                 return;
@@ -41,15 +41,15 @@ public final class m81 extends h81 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         boolean z;
         boolean z2;
         String name;
         String str;
         float f;
-        View view = pd9Var.a;
+        View view = od9Var.a;
         l81 l81Var = (l81) view;
-        oka okaVar = (oka) l81Var.b.getChildAt(0);
+        nka nkaVar = (nka) l81Var.b.getChildAt(0);
         ArrayList arrayList = this.e;
         a81 a81Var = ((n81) arrayList.get(i)).d;
         if (a81Var == view.getTag()) {
@@ -67,12 +67,12 @@ public final class m81 extends h81 {
         long lastModified = file.lastModified();
         String str2 = null;
         if (a81Var.h == 5) {
-            name = pf6.M0(2131753926, null);
+            name = of6.M0(2131753926, null);
         } else {
             name = file.getName();
         }
         String str3 = name;
-        String s = pf6.s(lastModified / 1000, true);
+        String s = of6.s(lastModified / 1000, true);
         String name2 = file.getName();
         Pattern pattern = Utilities.a;
         int lastIndexOf = name2.lastIndexOf(46);
@@ -84,11 +84,11 @@ public final class m81 extends h81 {
         if (str != null) {
             str2 = str.toUpperCase();
         }
-        okaVar.d(str3, s, str2, null, 0, z2);
+        nkaVar.d(str3, s, str2, null, 0, z2);
         if (!z) {
-            okaVar.setPhoto(file.getPath());
+            nkaVar.setPhoto(file.getPath());
         }
-        af0 imageView = okaVar.getImageView();
+        af0 imageView = nkaVar.getImageView();
         if (a81Var.h == 5) {
             f = 20.0f;
         } else {
@@ -101,10 +101,10 @@ public final class m81 extends h81 {
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         l81 l81Var = new l81(this, viewGroup.getContext(), (byte) 0);
         l81Var.e = (byte) 2;
-        l81Var.b.addView(new oka(3, null, viewGroup.getContext()));
-        return new pd9(l81Var);
+        l81Var.b.addView(new nka(3, null, viewGroup.getContext()));
+        return new od9(l81Var);
     }
 }

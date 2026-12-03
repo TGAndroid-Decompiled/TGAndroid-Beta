@@ -1,60 +1,42 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class jyd extends wtd {
-    public final transient Object s;
-
-    public jyd(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
+import android.os.IBinder;
+import android.os.IInterface;
+public final class jyd extends m35 {
     @Override
-    public final htd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            nrd nrdVar = htd.n;
-            if (objArr[i] == null) {
-                h7d.j(dn9.k(i, "at index "));
-                return null;
-            }
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return htd.A(1, objArr);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        if (queryLocalInterface instanceof k4e) {
+            return (k4e) queryLocalInterface;
+        }
+        return new k4e(iBinder);
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
+    public final ab4[] f() {
+        return ovd.b;
     }
 
     @Override
-    public final int hashCode() {
-        return this.s.hashCode();
+    public final int i() {
+        return 261200000;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new qvd(this.s);
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
     }
 
     @Override
-    public final int size() {
-        return 1;
-    }
-
-    @Override
-    public final String toString() {
-        return jg4.y("[", this.s.toString(), "]");
-    }
-
-    @Override
-    public final vfc u() {
-        return new qvd(this.s);
+    public final boolean x() {
+        return true;
     }
 }

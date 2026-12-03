@@ -5,13 +5,13 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 public final class pt1 extends af0 {
-    public final fva H;
+    public final eva H;
     private Path I;
     public final float[] J;
 
     public pt1(Activity activity) {
         super(activity);
-        this.H = new fva();
+        this.H = new eva();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -41,10 +41,10 @@ public final class pt1 extends af0 {
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
             int o = lo2.o(-1, 82);
-            fva fvaVar = this.H;
-            fvaVar.i(o);
-            fvaVar.setBounds(0, 0, getWidth(), getHeight());
-            fvaVar.draw(canvas);
+            eva evaVar = this.H;
+            evaVar.i(o);
+            evaVar.setBounds(0, 0, getWidth(), getHeight());
+            evaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

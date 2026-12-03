@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class to2 extends rp5 {
+public final class to2 extends qp5 {
     public final String b;
     public final String c;
     public final String d;

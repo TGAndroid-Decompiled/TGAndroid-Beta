@@ -1,62 +1,68 @@
 package defpackage;
 
-import android.util.Base64;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
 public final class q85 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final boolean f;
+    public final long a;
+    public final List b;
+    public final long c;
 
     public q85(JSONObject jSONObject) {
-        String str;
-        String str2;
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (!string.contains(":") && WalletEngine2.isValidAddress(string)) {
-            this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-            Object obj = jSONObject.get("amount");
-            if (obj instanceof String) {
-                String str3 = (String) obj;
-                if (str3.matches("[0-9]+")) {
-                    long parseLong = Long.parseLong(str3);
-                    this.e = parseLong;
-                    if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                        of6.i("Extra currencies are not supported");
-                        throw null;
-                    } else if (parseLong >= 0) {
-                        if (jSONObject.has("payload")) {
-                            str = jSONObject.getString("payload");
-                        } else {
-                            str = null;
-                        }
-                        this.b = str;
-                        if (jSONObject.has("stateInit")) {
-                            str2 = jSONObject.getString("stateInit");
-                        } else {
-                            str2 = null;
-                        }
-                        this.c = str2;
-                        if ((str != null && !WalletEngine2.isValidCellBoc(str)) || (str2 != null && !WalletEngine2.isValidCellBoc(str2))) {
-                            of6.i("Invalid transaction cell");
-                            throw null;
-                        } else {
-                            this.d = WalletEngine2.textCommentFromBody(str);
-                            return;
-                        }
-                    } else {
-                        of6.i("Transfer amount must not be negative");
-                        throw null;
-                    }
+        boolean z;
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        this.a = optLong;
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() != 0 && jSONArray.length() <= 255 && optLong >= 0) {
+            ArrayList arrayList = new ArrayList();
+            long j = 0;
+            int i = 0;
+            while (i < jSONArray.length()) {
+                p85 p85Var = new p85(jSONArray.getJSONObject(i));
+                long j2 = p85Var.e;
+                long j3 = j + j2;
+                if ((j2 ^ j) < 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z | ((j ^ j3) >= 0)) {
+                    arrayList.add(p85Var);
+                    i++;
+                    j = j3;
+                } else {
+                    throw new ArithmeticException();
                 }
             }
-            of6.i("Invalid transfer amount");
-            throw null;
+            this.c = j;
+            this.b = DesugarCollections.unmodifiableList(arrayList);
+            return;
         }
-        of6.i("Expected a friendly destination address");
-        throw null;
+        throw new JSONException("Invalid transaction");
+    }
+
+    public final String[] a() {
+        String str;
+        List list = this.b;
+        String[] strArr = new String[list.size() * 5];
+        for (int i = 0; i < list.size(); i++) {
+            p85 p85Var = (p85) list.get(i);
+            int i2 = i * 5;
+            strArr[i2] = p85Var.a;
+            strArr[i2 + 1] = Long.toString(p85Var.e);
+            strArr[i2 + 2] = p85Var.b;
+            strArr[i2 + 3] = p85Var.c;
+            int i3 = i2 + 4;
+            if (p85Var.f) {
+                str = "1";
+            } else {
+                str = "0";
+            }
+            strArr[i3] = str;
+        }
+        return strArr;
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class j5f implements wv7 {
+    public static final j5f a = new Object();
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class j5f {
-    public static void a(bo5 bo5Var) {
-        if (bo5Var != null) {
-            try {
-                ao5 ao5Var = (ao5) bo5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                ao5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

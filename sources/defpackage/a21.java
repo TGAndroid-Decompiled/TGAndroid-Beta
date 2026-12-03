@@ -7,10 +7,10 @@ public abstract class a21 {
 
     static {
         if (Build.VERSION.SDK_INT >= 30) {
-            dqa.f(30);
-            dqa.f(31);
-            dqa.f(33);
-            dqa.f(1000000);
+            cqa.f(30);
+            cqa.f(31);
+            cqa.f(33);
+            cqa.f(1000000);
         }
     }
 

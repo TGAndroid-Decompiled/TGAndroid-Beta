@@ -1,32 +1,45 @@
 package defpackage;
-public final class qa7 implements Runnable {
-    public final byte a;
-    public final ra7 b;
+public final class qa7 extends pc2 {
+    public Runnable W;
 
-    public qa7(ra7 ra7Var, byte b) {
-        this.a = b;
-        this.b = ra7Var;
+    @Override
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ol.r(runnable);
+            this.W = null;
+        }
+        pa7 pa7Var = new pa7(this, (byte) 0);
+        this.W = pa7Var;
+        ol.d3(pa7Var);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ra7 ra7Var = this.b;
-        switch (b) {
-            case 0:
-                ra7Var.W = null;
-                if (d21.a) {
-                    ve4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                ra7Var.W = null;
-                if (d21.a) {
-                    ve4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ol.r(runnable);
+            this.W = null;
         }
+        if (d21.a) {
+            ue4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ol.r(runnable);
+        }
+        pa7 pa7Var = new pa7(this, (byte) 1);
+        this.W = pa7Var;
+        ol.d3(pa7Var);
+    }
+
+    @Override
+    public final void F() {
     }
 }

@@ -11,27 +11,27 @@ public final class m22 extends n22 {
         this.c = w22Var;
         setWillNotDraw(false);
         setFocusable(true);
-        stb stbVar = w22Var.a;
-        e35 e35Var = new e35(context);
-        e35Var.d = stbVar;
-        e35Var.R = true;
-        e35Var.U = true;
-        TextView textView = e35Var.a;
+        rtb rtbVar = w22Var.a;
+        d35 d35Var = new d35(context);
+        d35Var.d = rtbVar;
+        d35Var.R = true;
+        d35Var.U = true;
+        TextView textView = d35Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
-        e35Var.b(false);
-        e35Var.b.setLayoutParams(tye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        e35Var.x = xtb.v0(xtb.Tl, stbVar);
-        e35Var.s = xtb.v0(xtb.Rl, stbVar);
-        e35Var.w = xtb.v0(xtb.Sl, stbVar);
-        e35Var.a();
-        this.a = e35Var;
-        addView(e35Var, tye.c(-1.0f, -1));
+        d35Var.b(false);
+        d35Var.b.setLayoutParams(sye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        d35Var.x = wtb.v0(wtb.Tl, rtbVar);
+        d35Var.s = wtb.v0(wtb.Rl, rtbVar);
+        d35Var.w = wtb.v0(wtb.Sl, rtbVar);
+        d35Var.a();
+        this.a = d35Var;
+        addView(d35Var, sye.c(-1.0f, -1));
     }
 
-    public final void a(int i, String str, d35 d35Var) {
+    public final void a(int i, String str, c35 c35Var) {
         this.a.setText(str);
-        this.a.setTabAnimation(d35Var);
+        this.a.setTabAnimation(c35Var);
         this.b = i;
     }
 

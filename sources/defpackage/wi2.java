@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-public final class wi2 extends w7b {
+public final class wi2 extends v7b {
     public final byte a;
     public boolean b;
     public long c;
@@ -109,7 +109,7 @@ public final class wi2 extends w7b {
                 }
                 float interpolation2 = j63Var2.getInterpolation(f2);
                 if (this.d) {
-                    M = jg4.A(1.0f, interpolation, ol.M(7.0f) - ol.M(2.1f), ol.M(2.1f) * interpolation);
+                    M = ig4.A(1.0f, interpolation, ol.M(7.0f) - ol.M(2.1f), ol.M(2.1f) * interpolation);
                     O = (1.0f - j63Var2.getInterpolation(this.e / 2.0f)) * ol.O(1.5f);
                 } else {
                     M = ((ol.M(7.0f) - ol.M(2.1f)) * interpolation) + ((1.0f - interpolation) * ol.M(2.1f));
@@ -119,11 +119,11 @@ public final class wi2 extends w7b {
                 float O2 = ol.O(2.0f);
                 float O3 = (ol.O(0.5f) * interpolation) - (ol.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = xtb.d2;
+                    paint = wtb.d2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = xtb.c2;
+                    paint2 = wtb.c2;
                 }
                 if (paint.getStrokeWidth() != ol.M(0.8f)) {
                     paint.setStrokeWidth(ol.M(0.8f));
@@ -161,7 +161,7 @@ public final class wi2 extends w7b {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = xtb.d2;
+                    paint = wtb.d2;
                 }
                 if (paint.getStrokeWidth() != ol.M(2.0f)) {
                     paint.setStrokeWidth(ol.M(2.0f));

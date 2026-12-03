@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class js extends p6f {
+public final class js extends o6f {
     public static volatile js b;
     public final we3 a = new we3();
 

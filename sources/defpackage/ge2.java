@@ -34,8 +34,8 @@ public final class ge2 implements RequestDelegate {
                                 le2Var2.O = false;
                                 if (tLObject2 != null) {
                                     TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    zg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
-                                    zg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
+                                    yg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
+                                    yg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
                                     TLRPC.GroupCall groupCall = le2Var2.b;
                                     int i = groupCall.participants_count;
                                     int i2 = groupparticipants.count;
@@ -44,7 +44,7 @@ public final class ge2 implements RequestDelegate {
                                         if (d21.a) {
                                             z00.q(le2Var2.b.participants_count, new StringBuilder("new participants reload count "));
                                         }
-                                        es7.f(le2Var2.C.a).k(166, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
+                                        ds7.f(le2Var2.C.a).k(166, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
                                         return;
                                     }
                                     return;
@@ -56,8 +56,8 @@ public final class ge2 implements RequestDelegate {
                                 if (z) {
                                     TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
                                     le2Var3.b = groupcall.call;
-                                    zg7.s1(le2Var3.C.a).i4(groupcall.users, false);
-                                    zg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
+                                    yg7.s1(le2Var3.C.a).i4(groupcall.users, false);
+                                    yg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
                                     ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
                                     String str = groupcall.participants_next_offset;
                                     TLRPC.GroupCall groupCall2 = groupcall.call;
@@ -73,14 +73,14 @@ public final class ge2 implements RequestDelegate {
             case 1:
                 le2Var.getClass();
                 if (tLObject != null) {
-                    zg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
+                    yg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;
             case 2:
                 le2Var.getClass();
                 if (tLObject != null) {
-                    zg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
+                    yg7.s1(le2Var.C.a).X3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;
@@ -99,8 +99,8 @@ public final class ge2 implements RequestDelegate {
                                 le2Var2.O = false;
                                 if (tLObject2 != null) {
                                     TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject2;
-                                    zg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
-                                    zg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
+                                    yg7.s1(le2Var2.C.a).i4(groupparticipants.users, false);
+                                    yg7.s1(le2Var2.C.a).b4(groupparticipants.chats, false);
                                     TLRPC.GroupCall groupCall = le2Var2.b;
                                     int i = groupCall.participants_count;
                                     int i2 = groupparticipants.count;
@@ -109,7 +109,7 @@ public final class ge2 implements RequestDelegate {
                                         if (d21.a) {
                                             z00.q(le2Var2.b.participants_count, new StringBuilder("new participants reload count "));
                                         }
-                                        es7.f(le2Var2.C.a).k(166, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
+                                        ds7.f(le2Var2.C.a).k(166, Long.valueOf(le2Var2.c), Long.valueOf(le2Var2.b.id), Boolean.FALSE);
                                         return;
                                     }
                                     return;
@@ -121,8 +121,8 @@ public final class ge2 implements RequestDelegate {
                                 if (z) {
                                     TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject2;
                                     le2Var3.b = groupcall.call;
-                                    zg7.s1(le2Var3.C.a).i4(groupcall.users, false);
-                                    zg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
+                                    yg7.s1(le2Var3.C.a).i4(groupcall.users, false);
+                                    yg7.s1(le2Var3.C.a).b4(groupcall.chats, false);
                                     ArrayList<TLRPC.GroupCallParticipant> arrayList = groupcall.participants;
                                     String str = groupcall.participants_next_offset;
                                     TLRPC.GroupCall groupCall2 = groupcall.call;

@@ -1,17 +1,16 @@
 package defpackage;
-public final class a0e implements xv7 {
-    public static final a0e a = new Object();
-
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+public abstract class a0e {
+    public static boolean a(int i, int i2) {
+        if ((i & i2) != 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static int b(int i, int i2, boolean z) {
+        if (z) {
+            return i | i2;
         }
-        throw new ClassCastException();
+        return i & (~i2);
     }
 }

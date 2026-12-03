@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class rk1 extends s4a {
+public final class rk1 extends r4a {
     public final x11 g;
     public final AtomicReferenceArray h;
 
@@ -50,7 +50,7 @@ public final class rk1 extends s4a {
         this.h.set(i << 1, obj);
     }
 
-    public final void o(int i, iu5 iu5Var) {
-        this.h.set((i << 1) + 1, iu5Var);
+    public final void o(int i, hu5 hu5Var) {
+        this.h.set((i << 1) + 1, hu5Var);
     }
 }

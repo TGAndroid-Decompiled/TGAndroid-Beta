@@ -1,21 +1,24 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum az5 {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(l61.class, l61.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
+import java.util.concurrent.CancellationException;
+public interface az5 extends hz2 {
+    mi2 attachChild(pi2 pi2Var);
 
-    az5(Class cls, Serializable serializable) {
-        this.a = cls;
-    }
+    void cancel(CancellationException cancellationException);
+
+    CancellationException getCancellationException();
+
+    rda getChildren();
+
+    fr3 invokeOnCompletion(lu4 lu4Var);
+
+    fr3 invokeOnCompletion(boolean z, boolean z2, lu4 lu4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(wy2 wy2Var);
+
+    boolean start();
 }

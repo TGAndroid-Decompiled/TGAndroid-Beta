@@ -1,88 +1,138 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class zpc implements md, wpc, lw7, ftc {
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+import android.view.animation.LinearInterpolator;
+public final class zpc implements Runnable {
     public final byte a;
-    public final qqc b;
+    public final pqc b;
 
-    public zpc(qqc qqcVar, byte b) {
+    public zpc(pqc pqcVar, byte b) {
         this.a = b;
-        this.b = qqcVar;
+        this.b = pqcVar;
     }
 
     @Override
-    public final void c(gtc gtcVar) {
-        int i;
+    public final void run() {
         byte b = this.a;
-        qqc qqcVar = this.b;
+        boolean z = true;
+        pqc pqcVar = this.b;
         switch (b) {
+            case 0:
+                pqcVar.u0.b();
+                return;
+            case 1:
+                pqcVar.u0.b();
+                return;
+            case 2:
+                pqcVar.u0.b();
+                return;
+            case 3:
+                wpc wpcVar = pqcVar.a0;
+                wpcVar.d0 = false;
+                wpcVar.invalidate();
+                return;
             case 4:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    ol.r(qqcVar.S0);
-                    qqcVar.R0 = false;
-                    boolean isMicMute = sharedInstance.isMicMute();
-                    boolean z = !isMicMute;
-                    if (qqcVar.w0.isTouchExplorationEnabled()) {
-                        if (!isMicMute) {
-                            i = 2131754724;
-                        } else {
-                            i = 2131754723;
-                        }
-                        gtcVar.announceForAccessibility(pf6.M0(i, null));
+                pqcVar.u0.b();
+                return;
+            case 5:
+                pqcVar.q0 = pqcVar.p0;
+                pqcVar.y();
+                return;
+            case 6:
+                pqcVar.s();
+                return;
+            case 7:
+                int[] iArr = new int[2];
+                pqcVar.f0.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                int i2 = iArr[1];
+                pqcVar.e.getLocationOnScreen(iArr);
+                pqcVar.e.setTranslationX(ol.M(42.0f) + (i - iArr[0]));
+                pqcVar.e.setTranslationY(ol.M(44.0f) + (i2 - iArr[1]));
+                pqcVar.h.getLocationOnScreen(iArr);
+                pqcVar.h.setTranslationX(ol.M(42.0f) + (i - iArr[0]));
+                pqcVar.h.setTranslationY(ol.M(44.0f) + (i2 - iArr[1]));
+                pqcVar.f.getLocationOnScreen(iArr);
+                pqcVar.f.setTranslationX(ol.M(42.0f) + (i - iArr[0]));
+                pqcVar.f.setTranslationY(ol.M(44.0f) + (i2 - iArr[1]));
+                pqcVar.n.getLocationOnScreen(iArr);
+                pqcVar.n.setTranslationX((((pqcVar.f0.getWidth() + i) - iArr[0]) - ol.M(49.0f)) - ol.M(60.0f));
+                pqcVar.n.setTranslationY(ol.M(44.0f) + (i2 - iArr[1]));
+                pqcVar.n.setAlpha(1.0f);
+                pqcVar.e.setAlpha(1.0f);
+                pqcVar.h.setAlpha(1.0f);
+                pqcVar.f.setAlpha(1.0f);
+                pqcVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                pqcVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                pqcVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                pqcVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
+                return;
+            case 8:
+                pqcVar.u0.b();
+                return;
+            case 9:
+                int i3 = lka.a1;
+                if (i3 < 2) {
+                    lka.a1 = i3 + 1;
+                    SharedPreferences.Editor edit = yg7.e1().edit();
+                    edit.putInt("callEncryptionHintDisplayedCount", lka.a1);
+                    edit.apply();
+                    pqcVar.O0.setTranslationY(pqcVar.O.getY() + ol.M(36.0f));
+                    pqcVar.O0.w();
+                    return;
+                }
+                return;
+            case 10:
+                pqcVar.u0.b();
+                return;
+            case 11:
+                pqcVar.u0.setAlpha(1.0f);
+                pqcVar.u0.invalidate();
+                ValueAnimator a = pqcVar.a(true);
+                pqcVar.I.setAlpha(0.0f);
+                pqcVar.J.setAlpha(0.0f);
+                pqcVar.O.setAlpha(0.0f);
+                pqcVar.Y.setAlpha(0.0f);
+                pqcVar.j0.setAlpha(0.0f);
+                pqcVar.h0.setAlpha(0.0f);
+                pqcVar.i0.setAlpha(0.0f);
+                pqcVar.L.setAlpha(0.0f);
+                pqcVar.M0.setAlpha(0.0f);
+                pqcVar.Z.c0 = true;
+                ol.e3(new imc(pqcVar, a, (byte) 5), 32L);
+                return;
+            case 12:
+                pqcVar.R0 = false;
+                zsc zscVar = pqcVar.N0;
+                if (zscVar == null || !zscVar.W) {
+                    z = false;
+                }
+                if (pqcVar.z0 && pqcVar.x0 && !pqcVar.C0 && !z) {
+                    pqcVar.K0 = System.currentTimeMillis();
+                    pqcVar.r(false);
+                    pqcVar.q0 = pqcVar.p0;
+                    pqcVar.y();
+                    return;
+                }
+                return;
+            case 13:
+                if (pqcVar.p0 == 3) {
+                    pqcVar.E.b(true, false);
+                    ysc yscVar = pqcVar.w;
+                    if (!yscVar.S) {
+                        yscVar.S = true;
+                        return;
                     }
-                    sharedInstance.setMicMute(z, false, true);
-                    qqcVar.q0 = qqcVar.p0;
-                    qqcVar.y();
                     return;
                 }
                 return;
             default:
-                ol.r(qqcVar.S0);
-                qqcVar.R0 = false;
-                if (qqcVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
-                    qqcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
-                    return;
-                } else {
-                    qqcVar.t();
+                if (!pqcVar.G0 && !pqcVar.E0) {
+                    pqcVar.g();
                     return;
                 }
+                return;
         }
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
-        this.b.u0.b();
-    }
-
-    @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        WindowInsets g = e9dVar.g();
-        qqc qqcVar = this.b;
-        qqcVar.r0 = g;
-        ((FrameLayout.LayoutParams) qqcVar.j0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.f0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.I.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.J.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.L.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(56.0f);
-        ((FrameLayout.LayoutParams) qqcVar.Y.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(135.0f);
-        ((FrameLayout.LayoutParams) qqcVar.O.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(17.0f);
-        ((FrameLayout.LayoutParams) qqcVar.E.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(93.0f);
-        ((FrameLayout.LayoutParams) qqcVar.P.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.S.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(118.0f);
-        ((FrameLayout.LayoutParams) qqcVar.R.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(380.0f);
-        ((FrameLayout.LayoutParams) qqcVar.a0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.M0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        qqcVar.Z.setInsets(qqcVar.r0);
-        qqcVar.a0.setInsets(qqcVar.r0);
-        qqcVar.s.requestLayout();
-        kqc kqcVar = qqcVar.o0;
-        if (kqcVar != null) {
-            kqcVar.setBottomPadding(qqcVar.r0.getSystemWindowInsetBottom());
-        }
-        return e9d.b;
     }
 }

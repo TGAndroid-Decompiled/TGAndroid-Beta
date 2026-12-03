@@ -1,40 +1,50 @@
 package defpackage;
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-public final class ljd extends rhd {
-    public final Object i;
-    public String j;
-    public ome k;
+import j$.util.Objects;
+public final class ljd extends bid {
+    public static final ljd w = new ljd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public ljd(ys9 ys9Var, String str, ome omeVar) {
-        super(ys9Var, str, omeVar);
-        this.i = new Object();
+    public ljd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final Object d(String str) {
-        ome omeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    ome g = ome.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                omeVar = this.k;
-            }
-            return omeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    public final Object get(int i) {
+        bgf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

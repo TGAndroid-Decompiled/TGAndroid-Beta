@@ -13,8 +13,8 @@ public abstract class cq1 {
         return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    public static boolean a(t87 t87Var) {
-        if (t87Var != null && t87.B0(t87Var.k) == 1271266957) {
+    public static boolean a(s87 s87Var) {
+        if (s87Var != null && s87.B0(s87Var.k) == 1271266957) {
             return true;
         }
         return false;
@@ -55,11 +55,11 @@ public abstract class cq1 {
         return (drawable.getIntrinsicHeight() / i) + i2;
     }
 
-    public static ova j(float f, float f2, float f3) {
-        ova ovaVar = new ova(f);
-        ovaVar.b(f2);
-        ovaVar.a(f3);
-        return ovaVar;
+    public static nva j(float f, float f2, float f3) {
+        nva nvaVar = new nva(f);
+        nvaVar.b(f2);
+        nvaVar.a(f3);
+        return nvaVar;
     }
 
     public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
@@ -68,7 +68,7 @@ public abstract class cq1 {
     }
 
     public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(pf6.M0(i, null));
+        arrayList.add(of6.M0(i, null));
         arrayList2.add(Integer.valueOf(i2));
         return Integer.valueOf(i3);
     }
@@ -82,11 +82,11 @@ public abstract class cq1 {
     }
 
     public static void o(int i, String str, ArrayList arrayList) {
-        arrayList.add(cec.v(pf6.M0(i, str)));
+        arrayList.add(bec.v(of6.M0(i, str)));
     }
 
     public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(pf6.M0(i, null));
+        arrayList.add(of6.M0(i, null));
         arrayList2.add(num);
     }
 
@@ -95,13 +95,13 @@ public abstract class cq1 {
         hashMap.put(str2, Integer.valueOf(i2));
     }
 
-    public static void r(d5d d5dVar) {
-        kh9.a().getClass();
-        kh9.b(d5dVar);
+    public static void r(c5d c5dVar) {
+        jh9.a().getClass();
+        jh9.b(c5dVar);
     }
 
     public static void s(String str, String str2, String str3) {
-        bmd.f(str3, str + str2);
+        amd.f(str3, str + str2);
     }
 
     public static boolean t(String str) {

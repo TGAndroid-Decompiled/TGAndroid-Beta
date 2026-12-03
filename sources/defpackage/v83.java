@@ -6,12 +6,12 @@ public final class v83 extends xy2 {
     public Serializable a;
     public Iterator b;
     public Object c;
-    public final kqf d;
+    public final jqf d;
     public int e;
 
-    public v83(kqf kqfVar, xy2 xy2Var) {
+    public v83(jqf jqfVar, xy2 xy2Var) {
         super(xy2Var);
-        this.d = kqfVar;
+        this.d = jqfVar;
     }
 
     @Override

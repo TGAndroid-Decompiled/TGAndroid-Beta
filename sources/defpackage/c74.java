@@ -1,10 +1,10 @@
 package defpackage;
 public final class c74 extends d74 {
-    public final lyb c;
+    public final kyb c;
 
-    public c74(long j, lyb lybVar) {
+    public c74(long j, kyb kybVar) {
         super(j);
-        this.c = lybVar;
+        this.c = kybVar;
     }
 
     @Override

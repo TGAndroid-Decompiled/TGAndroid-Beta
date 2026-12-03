@@ -10,36 +10,36 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements qic {
-    public final nyb a;
+public final class a implements pic {
+    public final myb a;
     public final boolean[] b;
-    public final oyb c;
-    public final j4d d;
-    public final qic e;
+    public final nyb c;
+    public final i4d d;
+    public final pic e;
 
-    public a(nyb nybVar, boolean[] zArr, oyb oybVar, j4d j4dVar, qic qicVar) {
-        this.a = nybVar;
+    public a(myb mybVar, boolean[] zArr, nyb nybVar, i4d i4dVar, pic picVar) {
+        this.a = mybVar;
         this.b = zArr;
-        this.c = oybVar;
-        this.d = j4dVar;
-        this.e = qicVar;
+        this.c = nybVar;
+        this.d = i4dVar;
+        this.e = picVar;
     }
 
     @Override
     public final void a(Object obj) {
-        nyb nybVar = this.a;
+        myb mybVar = this.a;
         boolean[] zArr = this.b;
-        oyb oybVar = this.c;
-        j4d j4dVar = this.d;
-        qic qicVar = this.e;
+        nyb nybVar = this.c;
+        i4d i4dVar = this.d;
+        pic picVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        oyb.a(nybVar);
+        nyb.a(mybVar);
         if (zArr[0]) {
             return;
         }
-        nyb d = oyb.d(oybVar, "readHTML");
-        String str = j4dVar.a;
-        final fv0 fv0Var = new fv0(d, zArr, oybVar, j4dVar, qicVar, (byte) 9);
+        myb d = nyb.d(nybVar, "readHTML");
+        String str = i4dVar.a;
+        final fv0 fv0Var = new fv0(d, zArr, nybVar, i4dVar, picVar, (byte) 9);
         if (inputStream == null) {
             fv0Var.a(null);
             return;
@@ -58,8 +58,8 @@ public final class a implements qic {
             fv0Var.a(null);
             return;
         }
-        final sw8 sw8Var = new sw8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(sw8Var);
+        final rw8 rw8Var = new rw8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(rw8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements qic {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new e4d(j4dVar, inputStream));
+        webView.setWebViewClient(new d4d(i4dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        sw8Var.addView(webView, tye.c(-1.0f, -1));
+        rw8Var.addView(webView, sye.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                ol.d3(new m2b(zArr2, webView, sw8Var, str2, fv0Var, (byte) 11));
+                ol.d3(new l2b(zArr2, webView, rw8Var, str2, fv0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

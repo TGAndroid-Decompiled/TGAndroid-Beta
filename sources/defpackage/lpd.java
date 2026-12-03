@@ -1,14 +1,11 @@
 package defpackage;
 public abstract class lpd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4[] c;
+    public static final ab4 a;
+    public static final ab4[] b;
 
     static {
-        bb4 bb4Var = new bb4("CLIENT_TELEMETRY", 1L);
-        a = bb4Var;
-        bb4 bb4Var2 = new bb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = bb4Var2;
-        c = new bb4[]{bb4Var, bb4Var2};
+        ab4 ab4Var = new ab4("moduleinstall", 7L);
+        a = ab4Var;
+        b = new ab4[]{ab4Var};
     }
 }

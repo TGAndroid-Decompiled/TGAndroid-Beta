@@ -7,7 +7,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
-public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
+public final class ig implements av7, md, cv7, qf3, vx4, OnSuccessListener {
     public final byte a;
 
     public ig(ak akVar) {
@@ -35,26 +35,26 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
         int i2;
         switch (this.a) {
             case 0:
-                return pf6.M0(2131747622, null);
+                return of6.M0(2131747622, null);
             case 1:
                 if (i == 0) {
-                    return pf6.M0(2131748274, null);
+                    return of6.M0(2131748274, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i3 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i3) {
-                    return pf6.D0().z0().format(timeInMillis) + ", " + pf6.D0().v0().format(timeInMillis);
+                    return of6.D0().z0().format(timeInMillis) + ", " + of6.D0().v0().format(timeInMillis);
                 }
-                return pf6.D0().x0().format(timeInMillis);
+                return of6.D0().x0().format(timeInMillis);
             case 2:
                 return String.format("%02d", Integer.valueOf(i));
             case 3:
                 return String.format("%02d", Integer.valueOf(i));
             case 4:
                 if (i == 0) {
-                    return pf6.M0(2131748274, null);
+                    return of6.M0(2131748274, null);
                 }
                 Calendar calendar2 = Calendar.getInstance();
                 int i4 = calendar2.get(1);
@@ -62,11 +62,11 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
                 long timeInMillis2 = calendar2.getTimeInMillis();
                 if (calendar2.get(1) == i4) {
                     if (i < 7) {
-                        return pf6.D0().z0().format(timeInMillis2) + ", " + pf6.D0().v0().format(timeInMillis2);
+                        return of6.D0().z0().format(timeInMillis2) + ", " + of6.D0().v0().format(timeInMillis2);
                     }
-                    return pf6.D0().v0().format(timeInMillis2);
+                    return of6.D0().v0().format(timeInMillis2);
                 }
-                return pf6.D0().x0().format(timeInMillis2);
+                return of6.D0().x0().format(timeInMillis2);
             case 5:
                 return String.format("%02d", Integer.valueOf(i));
             case 6:
@@ -76,29 +76,29 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
                 return String.format("%02d", Integer.valueOf(i));
             case 8:
                 if (i == 0) {
-                    return pf6.M0(2131745076, null);
+                    return of6.M0(2131745076, null);
                 }
                 if (i >= 1 && i < 16) {
-                    return pf6.c0(i);
+                    return of6.c0(i);
                 }
                 if (i == 16) {
-                    return pf6.c0(30);
+                    return of6.c0(30);
                 }
                 if (i == 17) {
-                    return pf6.c0(60);
+                    return of6.c0(60);
                 }
                 if (i == 18) {
-                    return pf6.c0(3600);
+                    return of6.c0(3600);
                 }
                 if (i == 19) {
-                    return pf6.c0(86400);
+                    return of6.c0(86400);
                 }
                 if (i == 20) {
-                    return pf6.c0(604800);
+                    return of6.c0(604800);
                 }
                 return "";
             case 9:
-                boolean z = pf6.c0;
+                boolean z = of6.c0;
                 int i5 = 12;
                 if (z) {
                     i2 = 24;
@@ -111,7 +111,7 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
                 }
                 String format = String.format("%02d", Integer.valueOf(i5));
                 if (i >= 24) {
-                    return pf6.a0(null, null, 2131752720, format);
+                    return of6.a0(null, null, 2131752720, format);
                 }
                 return format;
             case 10:
@@ -121,29 +121,29 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
             case 12:
                 switch (i) {
                     case 0:
-                        return pf6.M0(2131748832, null);
+                        return of6.M0(2131748832, null);
                     case 1:
-                        return pf6.M0(2131750786, null);
+                        return of6.M0(2131750786, null);
                     case 2:
-                        return pf6.M0(2131748426, null);
+                        return of6.M0(2131748426, null);
                     case 3:
-                        return pf6.M0(2131754158, null);
+                        return of6.M0(2131754158, null);
                     case 4:
-                        return pf6.M0(2131748405, null);
+                        return of6.M0(2131748405, null);
                     case 5:
-                        return pf6.M0(2131748810, null);
+                        return of6.M0(2131748810, null);
                     case 6:
-                        return pf6.M0(2131748812, null);
+                        return of6.M0(2131748812, null);
                     case 7:
-                        return pf6.M0(2131753880, null);
+                        return of6.M0(2131753880, null);
                     case 8:
-                        return pf6.M0(2131745280, null);
+                        return of6.M0(2131745280, null);
                     case 9:
-                        return pf6.M0(2131747544, null);
+                        return of6.M0(2131747544, null);
                     case 10:
-                        return pf6.M0(2131747549, null);
+                        return of6.M0(2131747549, null);
                     default:
-                        return pf6.M0(2131751562, null);
+                        return of6.M0(2131751562, null);
                 }
             case 13:
                 return String.format("%02d", Integer.valueOf(i));
@@ -155,11 +155,11 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
     }
 
     @Override
-    public final void i(f29 f29Var) {
+    public final void i(e29 e29Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        f29Var.get().getClass();
+        e29Var.get().getClass();
         throw new ClassCastException();
     }
 
@@ -193,7 +193,7 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
     public final void onSuccess(Object obj) {
         Void r1 = (Void) obj;
         boolean z = d21.a;
-        ve4.b("sms listener registered");
+        ue4.b("sms listener registered");
     }
 
     public ig(byte b) {
@@ -201,6 +201,6 @@ public final class ig implements bv7, md, dv7, qf3, wx4, OnSuccessListener {
     }
 
     @Override
-    public final void e(fv7 fv7Var, int i) {
+    public final void e(ev7 ev7Var, int i) {
     }
 }

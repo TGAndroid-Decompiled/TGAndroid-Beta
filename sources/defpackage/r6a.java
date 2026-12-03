@@ -1,50 +1,61 @@
 package defpackage;
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class r6a implements Runnable {
-    public final byte a;
-    public final u6a b;
-    public final Integer c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class r6a extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final q6a b;
+    public final boolean[] c;
+    public final boolean d;
+    public final q6a e;
+    public final t6a f;
 
-    public r6a(u6a u6aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = u6aVar;
-        this.c = num;
+    public r6a(t6a t6aVar, boolean z, q6a q6aVar, boolean[] zArr, boolean z2, q6a q6aVar2) {
+        this.f = t6aVar;
+        this.a = z;
+        this.b = q6aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = q6aVar2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        u6a u6aVar = this.b;
-        switch (b) {
-            case 0:
-                u6aVar.d(this.c);
-                return;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        u6aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    n5a n5aVar = (n5a) u6aVar;
-                    y6a y6aVar = n5aVar.T.e;
-                    List list = y6a.b2;
-                    y6aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = n5aVar.R;
-                    long j = ((h6a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    y6aVar.o(view, Long.valueOf(j), ((h6a) n5aVar.R).e.document, n5aVar.S, num);
-                    if (n5aVar.S == null) {
-                        hw6.d0(y6aVar.W).F1(tL_emojiStatus);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        q6a q6aVar;
+        t6a t6aVar = this.f;
+        z56 z56Var = t6aVar.s;
+        boolean z = this.a;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        t6aVar.J = f;
+        ol.X1(t6aVar.c, t6aVar.d, f, t6aVar.e);
+        z56Var.invalidate();
+        if (!z) {
+            t6aVar.w.setAlpha(t6aVar.J);
+        }
+        if (t6aVar.J < 0.5f && !z && (q6aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                q6aVar.run();
+            }
+        }
+        if (!z) {
+            if (this.d) {
+                t6aVar.a.b = false;
+                t6aVar.Q.i0.invalidate();
+            }
+            ds7.e().k(ds7.k1, 4);
+        }
+        t6aVar.L = null;
+        z56Var.invalidate();
+        q6a q6aVar2 = this.e;
+        if (q6aVar2 != null) {
+            q6aVar2.run();
         }
     }
 }

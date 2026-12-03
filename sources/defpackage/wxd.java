@@ -1,9 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class wxd {
-    public static Drawable a(Context context, int i) {
-        return gj9.d().g(context, i);
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+public final class wxd implements hyd {
+    public static final f66 b = new f66(wxd.class, (byte) 3);
+    public final Object a;
+
+    public wxd(Object obj) {
+        this.a = obj;
+    }
+
+    @Override
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor != null) {
+            try {
+                executor.execute(runnable);
+                return;
+            } catch (Exception e) {
+                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", ig4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+                return;
+            }
+        }
+        g7d.j("Executor was null.");
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String obj2 = this.a.toString();
+        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

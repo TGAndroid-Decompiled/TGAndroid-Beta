@@ -64,7 +64,7 @@ public abstract class b43 {
         this.a = bundle;
     }
 
-    public b43(i5d i5dVar, String str, kj5 kj5Var) {
-        this.a = i5dVar;
+    public b43(h5d h5dVar, String str, jj5 jj5Var) {
+        this.a = h5dVar;
     }
 }

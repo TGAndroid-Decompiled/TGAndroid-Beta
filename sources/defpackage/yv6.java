@@ -1,32 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yv6 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final long c;
-    public final og0 d;
+import java.util.ArrayList;
+public final class yv6 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    public yv6(og0 og0Var, boolean z, long j, byte b) {
-        this.a = b;
-        this.d = og0Var;
-        this.b = z;
-        this.c = j;
+    public yv6(gw6 gw6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = gw6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        og0 og0Var = this.d;
-        switch (b) {
-            case 0:
-                ol.d3(new h71((hw6) og0Var, tLObject, this.b, this.c, (byte) 4));
-                return;
-            default:
-                ol.d3(new h71((zg7) og0Var, tLObject, this.b, this.c, (byte) 5));
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv6.run():void");
+    }
+
+    public yv6(gw6 gw6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = gw6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public yv6(a68 a68Var, ArrayList arrayList, int i, boolean z) {
+        this.b = a68Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

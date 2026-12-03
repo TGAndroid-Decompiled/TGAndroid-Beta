@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
-public final class hd3 implements epc {
+public final class hd3 implements dpc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -47,15 +47,15 @@ public final class hd3 implements epc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final dr4 e(dr4 dr4Var) {
+    public final cr4 e(cr4 cr4Var) {
         String str;
-        if (this.a && ((mpf) this.c).k(dr4Var)) {
-            cr4 a = dr4Var.a();
-            String str2 = dr4Var.l;
-            a.s = jk7.n("application/x-media3-cues");
-            a.T = ((mpf) this.c).B(dr4Var);
+        if (this.a && ((lpf) this.c).k(cr4Var)) {
+            br4 a = cr4Var.a();
+            String str2 = cr4Var.l;
+            a.s = ik7.n("application/x-media3-cues");
+            a.T = ((lpf) this.c).B(cr4Var);
             StringBuilder sb = new StringBuilder();
-            sb.append(dr4Var.t);
+            sb.append(cr4Var.t);
             if (str2 != null) {
                 str = " ".concat(str2);
             } else {
@@ -64,8 +64,8 @@ public final class hd3 implements epc {
             sb.append(str);
             a.k = sb.toString();
             a.x = Long.MAX_VALUE;
-            return new dr4(a);
+            return new cr4(a);
         }
-        return dr4Var;
+        return cr4Var;
     }
 }

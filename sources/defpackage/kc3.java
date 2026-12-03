@@ -7,20 +7,20 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
-public final class kc3 implements t8c {
-    public static final te9 p = js5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
-    public static final te9 q = js5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
-    public static final te9 r = js5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
-    public static final te9 s = js5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
-    public static final te9 t = js5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
-    public static final te9 u = js5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+public final class kc3 implements s8c {
+    public static final se9 p = is5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final se9 q = is5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final se9 r = is5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final se9 s = is5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final se9 t = is5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final se9 u = is5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
     public static kc3 v;
     public final Context a;
-    public final ns5 b;
-    public final sfd c;
-    public final rmb d;
+    public final ms5 b;
+    public final rfd c;
+    public final qmb d;
     public final boolean e;
-    public final ata f;
+    public final zsa f;
     public int g;
     public long h;
     public long i;
@@ -34,17 +34,17 @@ public final class kc3 implements t8c {
     public kc3(Context context, HashMap hashMap) {
         Context applicationContext;
         boolean z;
-        rmb rmbVar = rmb.a;
+        qmb qmbVar = qmb.a;
         if (context == null) {
             applicationContext = null;
         } else {
             applicationContext = context.getApplicationContext();
         }
         this.a = applicationContext;
-        this.b = ns5.b(hashMap);
-        this.c = new sfd((byte) 9);
-        this.f = new ata();
-        this.d = rmbVar;
+        this.b = ms5.b(hashMap);
+        this.c = new rfd((byte) 9);
+        this.f = new zsa();
+        this.d = qmbVar;
         this.e = true;
         if (context != null) {
             vx2 g = vx2.g(context);
@@ -56,18 +56,18 @@ public final class kc3 implements t8c {
             CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
             Iterator it = copyOnWriteArrayList.iterator();
             while (it.hasNext()) {
-                lp7 lp7Var = (lp7) it.next();
-                if (lp7Var.a.get() == null) {
-                    copyOnWriteArrayList.remove(lp7Var);
+                kp7 kp7Var = (kp7) it.next();
+                if (kp7Var.a.get() == null) {
+                    copyOnWriteArrayList.remove(kp7Var);
                 }
             }
-            lp7 lp7Var2 = new lp7(g, jc3Var, a);
+            kp7 kp7Var2 = new kp7(g, jc3Var, a);
             synchronized (g.f) {
-                ((CopyOnWriteArrayList) g.e).add(lp7Var2);
+                ((CopyOnWriteArrayList) g.e).add(kp7Var2);
                 z = g.d;
             }
             if (z) {
-                lp7Var2.b.execute(new of7(lp7Var2, (byte) 7));
+                kp7Var2.b.execute(new nf7(kp7Var2, (byte) 7));
                 return;
             }
             return;
@@ -105,9 +105,9 @@ public final class kc3 implements t8c {
 
     public final void a(Handler handler, dc3 dc3Var) {
         dc3Var.getClass();
-        sfd sfdVar = this.c;
-        sfdVar.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) sfdVar.a;
+        rfd rfdVar = this.c;
+        rfdVar.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) rfdVar.a;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
             gf0 gf0Var = (gf0) it.next();
@@ -126,11 +126,11 @@ public final class kc3 implements t8c {
     public final long c(int i) {
         long longValue;
         Integer valueOf = Integer.valueOf(i);
-        ns5 ns5Var = this.b;
-        Long l = (Long) ns5Var.get(valueOf);
+        ms5 ms5Var = this.b;
+        Long l = (Long) ms5Var.get(valueOf);
         int i2 = 0;
         if (l == null) {
-            l = (Long) ns5Var.get(0);
+            l = (Long) ms5Var.get(0);
         } else if (l.longValue() == -9223372036854775807L) {
             String str = this.o;
             if (str == null) {

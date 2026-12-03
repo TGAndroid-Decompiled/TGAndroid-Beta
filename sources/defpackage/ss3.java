@@ -58,7 +58,7 @@ public final class ss3 {
         float f7 = b;
         float f8 = (f * f7) / f3;
         float f9 = (f2 * f7) / f5;
-        long r = hw6.r(hw6.r(hw6.r(hw6.r(hw6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        long r = gw6.r(gw6.r(gw6.r(gw6.r(gw6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
         if (this.a.hasDisplayList() && this.b[0].hasDisplayList()) {
             z = false;
         } else {

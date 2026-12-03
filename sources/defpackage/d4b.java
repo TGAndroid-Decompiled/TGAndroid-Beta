@@ -1,60 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
 import android.widget.LinearLayout;
-public final class d4b extends LinearLayout {
-    private final Path a;
-    public final Matrix b;
-    public final RadialGradient c;
-    public final Paint d;
-    public final bm e;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class d4b extends ai8 {
+    public final af0 a;
+    public final LinearLayout b;
+    public final long c;
 
-    public d4b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, bm bmVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = bmVar;
-        this.a = new Path();
+    public d4b(af0 af0Var, LinearLayout linearLayout, long j) {
+        this.a = af0Var;
+        this.b = linearLayout;
+        this.c = j;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = ol.M(10.0f);
-        RectF rectF = ol.P;
-        rectF.set(0.0f, ol.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, ol.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, ol.M(100.0f));
-        pwa.a(canvas, 0, this.e, getWidth(), ol.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final boolean K() {
+        return true;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        af0 af0Var = this.a;
+        ImageReceiver imageReceiver = af0Var.getImageReceiver();
+        int[] iArr = new int[2];
+        af0Var.getLocationInWindow(iArr);
+        hi8 hi8Var = new hi8();
+        hi8Var.b = iArr[0];
+        hi8Var.c = iArr[1];
+        hi8Var.d = this.b;
+        hi8Var.m = null;
+        hi8Var.a = imageReceiver;
+        if (z) {
+            hi8Var.e = imageReceiver.p();
+        }
+        hi8Var.h = imageReceiver.z();
+        hi8Var.f = this.c;
+        hi8Var.j = 0;
+        hi8Var.i = 0;
+        return hi8Var;
     }
 }

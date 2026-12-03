@@ -1,14 +1,29 @@
 package defpackage;
-public abstract class hpd {
-    public static final bb4 a;
-    public static final bb4[] b;
 
-    static {
-        bb4 bb4Var = new bb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        bb4 bb4Var2 = new bb4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        bb4 bb4Var3 = new bb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        bb4 bb4Var4 = new bb4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = bb4Var4;
-        b = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, new bb4("fpnv_test_sessions", -1, 1L, true), new bb4("fpnv_verify_phone_number", -1, 1L, true)};
+import java.util.AbstractMap;
+public final class hpd extends lld {
+    public final mpd h;
+
+    public hpd(mpd mpdVar) {
+        super((byte) 0);
+        this.h = mpdVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        mpd mpdVar = this.h;
+        zdf.a(i, mpdVar.r ? 1 : 0);
+        Object[] objArr = mpdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

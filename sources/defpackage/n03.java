@@ -3,36 +3,36 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class n03 extends bec {
+public final class n03 extends aec {
     public static final int b = 0;
 
     static {
-        bec.h(new bec());
+        aec.h(new aec());
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        g8a g8aVar = (g8a) view;
-        g8aVar.w = (TLRPC.TL_help_country) cecVar.H;
-        g8aVar.f();
-        g8aVar.setDivider(z);
-        g8aVar.c(cecVar.e, false);
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        f8a f8aVar = (f8a) view;
+        f8aVar.w = (TLRPC.TL_help_country) becVar.H;
+        f8aVar.f();
+        f8aVar.setDivider(z);
+        f8aVar.c(becVar.e, false);
     }
 
     @Override
-    public final boolean c(cec cecVar, cec cecVar2) {
-        return cecVar.J(cecVar2);
+    public final boolean c(bec becVar, bec becVar2) {
+        return becVar.J(becVar2);
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        g8a g8aVar = new g8a(context, stbVar);
-        g8aVar.setBackground(null);
-        return g8aVar;
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        f8a f8aVar = new f8a(context, rtbVar);
+        f8aVar.setBackground(null);
+        return f8aVar;
     }
 
     @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        return cecVar.K(cecVar2);
+    public final boolean e(bec becVar, bec becVar2) {
+        return becVar.K(becVar2);
     }
 }

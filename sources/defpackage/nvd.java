@@ -1,17 +1,15 @@
 package defpackage;
-public final class nvd implements xv7 {
-    public static final nvd a = new Object();
+public final class nvd {
+    public static final nvd a;
+    public static final nvd[] b;
 
     static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new nvd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static nvd[] values() {
+        return (nvd[]) b.clone();
     }
 }

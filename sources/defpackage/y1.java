@@ -5,7 +5,7 @@ public abstract class y1 {
     }
 
     public boolean c() {
-        return this instanceof xnb;
+        return this instanceof wnb;
     }
 
     public abstract el0 e();
@@ -37,6 +37,6 @@ public abstract class y1 {
     public void a(CharSequence charSequence) {
     }
 
-    public void g(nt5 nt5Var) {
+    public void g(mt5 mt5Var) {
     }
 }

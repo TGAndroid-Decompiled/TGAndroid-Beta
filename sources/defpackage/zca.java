@@ -1,8 +1,9 @@
 package defpackage;
 
-import android.location.Location;
-public interface zca {
-    void E();
-
-    void N(Location location);
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
+public final class zca {
+    public volatile TLRPC.TL_photo a;
+    public volatile String b;
+    public CountDownLatch c;
 }

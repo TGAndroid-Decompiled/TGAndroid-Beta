@@ -1,32 +1,32 @@
 package defpackage;
 public final class zx0 implements Runnable {
     public final byte a;
-    public final kra b;
+    public final jra b;
 
-    public zx0(kra kraVar, byte b) {
+    public zx0(jra jraVar, byte b) {
         this.a = b;
-        this.b = kraVar;
+        this.b = jraVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kra kraVar = this.b;
+        jra jraVar = this.b;
         switch (b) {
             case 0:
-                kraVar.a(true);
+                jraVar.a(true);
                 return;
             case 1:
-                kraVar.a(true);
+                jraVar.a(true);
                 return;
             case 2:
-                if (!kraVar.I && kraVar.W) {
-                    kraVar.c();
+                if (!jraVar.I && jraVar.W) {
+                    jraVar.c();
                     return;
                 }
                 return;
             default:
-                kraVar.a(true);
+                jraVar.a(true);
                 return;
         }
     }

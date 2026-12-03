@@ -1,51 +1,58 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class ir4 implements Runnable {
-    public final byte a;
-    public final r5c b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class ir4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public ir4(r5c r5cVar, byte b) {
-        this.a = b;
-        this.b = r5cVar;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        r5c r5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (r5cVar.getParentLayout() != null) {
-                    r5cVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", r5cVar.a);
-                    bw1 bw1Var = new bw1(bundle);
-                    bw1Var.Ia = true;
-                    r5cVar.presentFragment(bw1Var);
-                    return;
-                }
-                return;
-            case 1:
-                r5cVar.y0();
-                r5cVar.C0();
-                return;
-            case 2:
-                r5cVar.y0();
-                return;
-            case 3:
-                r5cVar.S0(true);
-                return;
-            case 4:
-                r5cVar.B0 = null;
-                r5cVar.Z0(true, false);
-                return;
-            case 5:
-                r5cVar.finishPreviewFragment();
-                return;
-            default:
-                r5cVar.O.postOnAnimation(new ir4(r5cVar, (byte) 2));
-                return;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) cn9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) cn9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) z00.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) z00.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
+        drawable.draw(canvas);
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.widget.TextView;
-public final class kj extends na6 {
+public final class kj extends ma6 {
     @Override
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);

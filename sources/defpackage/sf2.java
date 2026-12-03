@@ -3,14 +3,14 @@ package defpackage;
 import android.animation.ValueAnimator;
 public final class sf2 implements ValueAnimator.AnimatorUpdateListener {
     public boolean a = false;
-    public final rwb b;
+    public final qwb b;
     public final float c;
     public final boolean d;
     public final eg2 e;
 
-    public sf2(eg2 eg2Var, rwb rwbVar, float f, boolean z) {
+    public sf2(eg2 eg2Var, qwb qwbVar, float f, boolean z) {
         this.e = eg2Var;
-        this.b = rwbVar;
+        this.b = qwbVar;
         this.c = f;
         this.d = z;
     }

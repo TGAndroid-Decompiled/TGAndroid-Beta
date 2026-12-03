@@ -1,102 +1,248 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-public final class god extends c4 {
-    public static final Parcelable.Creator<god> CREATOR = new vkd((byte) 24);
-    public final zpd a;
-    public final int b;
-    public final int c;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class god implements ServiceConnection {
+    public final ti0 a;
+    public final sod b;
+    public final sod c;
     public final int d;
+    public final si0 e;
 
-    public god(zpd zpdVar, int i, int i2, int i3) {
-        this.a = zpdVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public god(si0 si0Var, ti0 ti0Var, int i) {
+        this.e = si0Var;
+        xld xldVar = si0Var.B;
+        this.b = new sod(xldVar);
+        this.c = new sod(xldVar);
+        this.a = ti0Var;
+        this.d = i;
     }
 
-    public final void b(ph1 ph1Var) {
-        zpd zpdVar = this.a;
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
-                        return;
-                    }
-                    ph1Var.d(zpdVar);
-                    return;
+    public final Long a(boolean z) {
+        if (z) {
+            sod sodVar = this.b;
+            if (sodVar.b) {
+                long a = sodVar.a.a();
+                if (sodVar.b) {
+                    sodVar.b = false;
+                    long j = (a - sodVar.d) + sodVar.c;
+                    sodVar.c = j;
+                    return Long.valueOf(j / 1000000);
                 }
-                ph1Var.c(zpdVar);
+                jnb.g("This stopwatch is already stopped.");
+                return null;
+            }
+        } else {
+            sod sodVar2 = this.c;
+            if (sodVar2.b) {
+                long a2 = sodVar2.a.a();
+                if (sodVar2.b) {
+                    sodVar2.b = false;
+                    long j2 = (a2 - sodVar2.d) + sodVar2.c;
+                    sodVar2.c = j2;
+                    return Long.valueOf(j2 / 1000000);
+                }
+                jnb.g("This stopwatch is already stopped.");
+            }
+        }
+        return null;
+    }
+
+    public final void b(ej0 ej0Var, int i, String str, boolean z) {
+        boolean z2;
+        try {
+            tte s = mue.s();
+            int i2 = ej0Var.a;
+            s.b();
+            mue.r((mue) s.b, i2);
+            String str2 = ej0Var.c;
+            s.b();
+            mue.o((mue) s.b, str2);
+            s.b();
+            mue.q((mue) s.b, i);
+            if (str != null) {
+                s.b();
+                mue.n((mue) s.b, str);
+            }
+            Long a = a(z);
+            si0 si0Var = this.e;
+            if (z) {
+                c2f r = k2f.r();
+                int i3 = this.d;
+                if (i3 > 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                r.c(z2);
+                r.d(i3);
+                if (a != null) {
+                    long longValue = a.longValue();
+                    r.b();
+                    k2f.p((k2f) r.b, longValue);
+                }
+                ase u = mse.u();
+                u.c(s);
+                u.b();
+                mse.t((mse) u.b, 6);
+                u.d(r);
+                si0Var.h((mse) u.a());
                 return;
             }
-            ph1Var.b(zpdVar);
-            return;
+            v0f p = g1f.p();
+            p.b();
+            g1f.n((g1f) p.b, (mue) s.a());
+            if (a != null) {
+                long longValue2 = a.longValue();
+                p.b();
+                g1f.o((g1f) p.b, longValue2);
+            }
+            si0Var.h.F((g1f) p.a());
+        } catch (Throwable th) {
+            gsd.i("BillingClient", "Unable to log.", th);
         }
-        ph1Var.a(zpdVar);
     }
 
-    public final String toString() {
-        String str;
-        String str2;
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = Integer.toString(i);
-                    } else {
-                        str = "OUTPUT_CLOSED";
-                    }
-                } else {
-                    str = "INPUT_CLOSED";
-                }
-            } else {
-                str = "CHANNEL_CLOSED";
+    public final void c(ej0 ej0Var) {
+        si0 si0Var = this.e;
+        synchronized (si0Var.a) {
+            if (si0Var.b == 3) {
+                return;
             }
-        } else {
-            str = "CHANNEL_OPENED";
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        str2 = Integer.toString(i2);
-                    } else {
-                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
-                    }
-                } else {
-                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
-                }
-            } else {
-                str2 = "CLOSE_REASON_DISCONNECTED";
+            try {
+                this.a.a(ej0Var);
+            } catch (Throwable th) {
+                gsd.i("BillingClient", "Exception while calling onBillingSetupFinished.", th);
             }
-        } else {
-            str2 = "CLOSE_REASON_NORMAL";
         }
-        StringBuilder l = utb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
-        l.append(str2);
-        l.append(", appErrorCode=");
-        l.append(this.d);
-        l.append("]");
-        return l.toString();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 2, this.a, i);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        w4f.s(parcel, r);
+    public final void onBindingDied(ComponentName componentName) {
+        boolean z;
+        gsd.h("BillingClient", "Billing service died.");
+        try {
+            si0 si0Var = this.e;
+            boolean q = si0.q(si0Var);
+            pib pibVar = si0Var.h;
+            if (q) {
+                ase u = mse.u();
+                u.b();
+                mse.t((mse) u.b, 6);
+                tte s = mue.s();
+                s.b();
+                mue.q((mue) s.b, 110);
+                u.c(s);
+                c2f r = k2f.r();
+                int i = this.d;
+                if (i > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                r.c(z);
+                r.d(i);
+                u.d(r);
+                pibVar.y((mse) u.a());
+            } else {
+                pibVar.C(cve.n());
+            }
+        } catch (Throwable th) {
+            gsd.i("BillingClient", "Unable to log.", th);
+        }
+        si0 si0Var2 = this.e;
+        synchronized (si0Var2.a) {
+            if (si0Var2.b != 3 && si0Var2.b != 0) {
+                si0Var2.k(0);
+                si0Var2.m();
+                try {
+                    this.a.b();
+                } catch (Throwable th2) {
+                    gsd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ojd madVar;
+        gsd.g("BillingClient", "Billing service connected.");
+        si0 si0Var = this.e;
+        synchronized (si0Var.a) {
+            if (si0Var.b == 3) {
+                return;
+            }
+            int i = njd.b;
+            if (iBinder == null) {
+                madVar = 0;
+            } else {
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.android.vending.billing.IInAppBillingService");
+                if (queryLocalInterface instanceof ojd) {
+                    madVar = (ojd) queryLocalInterface;
+                } else {
+                    madVar = new mad(iBinder, "com.android.vending.billing.IInAppBillingService", (byte) 10);
+                }
+            }
+            si0Var.i = madVar;
+            if (si0.f(new xk7(this, (byte) 3), 30000L, new znd(this, (byte) 0), si0Var.r(), si0Var.e()) == null) {
+                int i2 = this.d;
+                ej0 u = si0Var.u();
+                si0Var.j(25, i2, u);
+                c(u);
+            }
+        }
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        boolean z;
+        gsd.h("BillingClient", "Billing service disconnected.");
+        try {
+            si0 si0Var = this.e;
+            boolean q = si0.q(si0Var);
+            pib pibVar = si0Var.h;
+            if (q) {
+                ase u = mse.u();
+                u.b();
+                mse.t((mse) u.b, 6);
+                tte s = mue.s();
+                s.b();
+                mue.q((mue) s.b, 109);
+                u.c(s);
+                c2f r = k2f.r();
+                int i = this.d;
+                if (i > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                r.c(z);
+                r.d(i);
+                u.d(r);
+                pibVar.y((mse) u.a());
+            } else {
+                pibVar.H(v1f.n());
+            }
+        } catch (Throwable th) {
+            gsd.i("BillingClient", "Unable to log.", th);
+        }
+        sod sodVar = this.c;
+        sodVar.c = 0L;
+        sodVar.b = false;
+        sodVar.a();
+        si0 si0Var2 = this.e;
+        synchronized (si0Var2.a) {
+            if (si0Var2.b != 3) {
+                si0Var2.k(0);
+                try {
+                    this.a.b();
+                } catch (Throwable th2) {
+                    gsd.i("BillingClient", "Exception while calling onBillingServiceDisconnected.", th2);
+                }
+            }
+        }
     }
 }

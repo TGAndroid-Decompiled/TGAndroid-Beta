@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class dd1 implements kxc {
+public final class dd1 implements jxc {
     public final byte a;
     public final TextPaint b;
 

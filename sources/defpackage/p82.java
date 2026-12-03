@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class p82 extends w86 {
+public final class p82 extends v86 {
     public final y32 r;
 
     public p82(y32 y32Var, Context context) {
@@ -14,7 +14,7 @@ public final class p82 extends w86 {
     public final int k(int i, View view) {
         int k = super.k(i, view);
         t82 t82Var = (t82) this.r.V;
-        return dn9.f(8.0f, t82Var.L.getPaddingTop() - t82Var.d.T.c, k);
+        return cn9.f(8.0f, t82Var.L.getPaddingTop() - t82Var.d.T.c, k);
     }
 
     @Override

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class pme {
-    public static String a(int i) {
-        return jg4.n(i, "activity with result code: ", " indicating not RESULT_OK");
+public final class pme implements wv7 {
+    public static final pme a = new Object();
+
+    static {
+        ttb.y(ttb.n(qid.class, new nhd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

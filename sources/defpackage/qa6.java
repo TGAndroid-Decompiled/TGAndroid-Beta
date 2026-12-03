@@ -1,115 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class qa6 extends j64 {
-    public final fa6 s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public ea6 w0;
+import java.util.List;
+public final class qa6 implements aea {
+    public final aea a;
+    public final aea b;
 
-    public qa6(Context context, PointF pointF, int i, ea6 ea6Var, float f, int i2) {
-        super(context, pointF);
-        fa6 fa6Var = new fa6(context, f);
-        this.s0 = fa6Var;
-        fa6Var.setMaxWidth(i2);
-        this.w0 = ea6Var;
-        fa6Var.b(i, ea6Var, false);
-        m();
-        this.u0 = 3;
-        fa6Var.c(3, this.t0);
-        addView(fa6Var, tye.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public qa6(aea aeaVar, aea aeaVar2) {
+        aeaVar.getClass();
+        aeaVar2.getClass();
+        this.a = aeaVar;
+        this.b = aeaVar2;
     }
 
     @Override
-    public final i64 a() {
-        return new pa6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.t0;
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
     }
 
     @Override
-    public float getMaxScale() {
-        return 1.5f;
+    public final boolean c() {
+        return false;
     }
 
-    public int getNextType() {
-        int i = this.u0 + 1;
-        if (i == 4) {
-            return !this.v0 ? 1 : 0;
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        Integer b = gjb.b(str);
+        if (b != null) {
+            return b.intValue();
         }
-        return i;
+        nf6.i(str.concat(" is not a valid map index"));
+        return 0;
     }
 
     @Override
-    public jb9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final h5f e() {
+        return pjb.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qa6) {
+                qa6 qa6Var = (qa6) obj;
+                if (!ov5.a(this.a, qa6Var.a) || !ov5.a(this.b, qa6Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (ol.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (ol.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = dn9.e(M, 2.0f, getPositionX(), scaleX);
-        return new jb9(e, dn9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        return true;
     }
 
     @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.h;
+    public final int f() {
+        return 2;
     }
 
     @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.f;
+    public final String g(int i) {
+        return String.valueOf(i);
     }
 
     @Override
-    public float getStickyPaddingRight() {
-        return this.s0.f;
+    public final List getAnnotations() {
+        return a54.a;
     }
 
     @Override
-    public float getStickyPaddingTop() {
-        return this.s0.h;
+    public final List h(int i) {
+        if (i >= 0) {
+            return a54.a;
+        }
+        bqa.h(ig4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
     }
 
-    public int getType() {
-        return this.u0;
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
+    public final aea i(int i) {
+        if (i >= 0) {
+            int i2 = i % 2;
+            if (i2 != 0) {
+                if (i2 == 1) {
+                    return this.b;
+                }
+                jnb.g("Unreached");
+                return null;
+            }
+            return this.a;
+        }
+        bqa.h(ig4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
+    public final boolean isInline() {
+        return false;
     }
 
-    public void setColor(int i) {
-        this.v0 = true;
-        this.t0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.u0 = i;
-        this.s0.c(i, this.t0);
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

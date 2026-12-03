@@ -1,23 +1,30 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
+import android.os.Build;
+import android.util.Log;
 public abstract class kze {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        f3e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(uwe.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
+        }
     }
 
-    public static AbstractList b(List list, wu4 wu4Var) {
-        if (list instanceof RandomAccess) {
-            return new ec6(list, wu4Var);
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
         }
-        return new fc6(list, wu4Var);
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT < 26) {
+            String concat = "TRuntime.".concat(str);
+            if (concat.length() > 23) {
+                return concat.substring(0, 23);
+            }
+            return concat;
+        }
+        return "TRuntime.".concat(str);
     }
 }

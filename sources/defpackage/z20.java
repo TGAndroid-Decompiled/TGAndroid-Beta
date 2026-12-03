@@ -45,7 +45,7 @@ public abstract class z20 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], tye.c(-1.0f, -2));
+            addView(this.a[i], sye.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -181,7 +181,7 @@ public abstract class z20 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof gp6) && ((gp6) textView).d) {
+                if ((textView instanceof fp6) && ((fp6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -286,8 +286,8 @@ public abstract class z20 extends FrameLayout {
         TextView[] textViewArr;
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof gp6) {
-                ((gp6) textView).setCustomPaddingRight(i);
+            if (textView instanceof fp6) {
+                ((fp6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

@@ -18,8 +18,8 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class kv extends FrameLayout implements yrb {
-    public final sm5 a;
+public final class kv extends FrameLayout implements xrb {
+    public final rm5 a;
     public final px b;
     public Drawable c;
     public nw d;
@@ -33,9 +33,9 @@ public final class kv extends FrameLayout implements yrb {
     public int x;
     public TL_iv.pageBlockMap y;
 
-    public kv(Activity activity, sm5 sm5Var, px pxVar) {
+    public kv(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
@@ -84,15 +84,15 @@ public final class kv extends FrameLayout implements yrb {
         if (this.y == null) {
             return;
         }
-        Paint paint = xtb.S1;
-        int i = xtb.gf;
-        sm5 sm5Var = this.a;
-        ((o) sm5Var).getClass();
-        paint.setColor(xtb.u0(i));
+        Paint paint = wtb.S1;
+        int i = wtb.gf;
+        rm5 rm5Var = this.a;
+        ((o) rm5Var).getClass();
+        paint.setColor(wtb.u0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), xtb.S1);
+        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), wtb.S1);
         float r = imageReceiver.r();
-        Drawable[] drawableArr = xtb.S4;
+        Drawable[] drawableArr = wtb.S4;
         int i2 = 0;
         int intrinsicWidth = (int) (r - (drawableArr[0].getIntrinsicWidth() / 2));
         int s = (int) (imageReceiver.s() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -117,7 +117,7 @@ public final class kv extends FrameLayout implements yrb {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            o.s(sm5Var, canvas, this, 0);
+            o.s(rm5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -125,18 +125,18 @@ public final class kv extends FrameLayout implements yrb {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            o.s(sm5Var, canvas, this, i2);
+            o.s(rm5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, sm5Var, this.y, getMeasuredHeight());
+        o.r(canvas, rm5Var, this.y, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131748433, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131748433, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -161,7 +161,7 @@ public final class kv extends FrameLayout implements yrb {
             if (pageblockmap.level > 0) {
                 i5 = ol.M(18.0f) + ol.M(i4 * 14);
                 this.n = i5;
-                i6 = op8.B(18.0f, i5, size);
+                i6 = np8.B(18.0f, i5, size);
                 M = i6;
             } else {
                 this.n = ol.M(18.0f);
@@ -199,12 +199,12 @@ public final class kv extends FrameLayout implements yrb {
             String f0 = ol.f0(i9, d, d2, (int) (f3 / f5), (int) (f4 / f5), true, 15, -1);
             TLRPC.GeoPoint geoPoint2 = this.y.geo;
             float f6 = ol.p;
-            b4d b = b4d.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
-            int i10 = zg7.s1(i9).f3;
+            a4d b = a4d.b(geoPoint2, (int) (f3 / f6), (int) (f4 / f6), 15, Math.min(2, (int) Math.ceil(f6)));
+            int i10 = yg7.s1(i9).f3;
             this.x = i10;
             px pxVar = this.b;
             if (i10 == 2) {
-                dr5 p = dr5.p(b);
+                cr5 p = cr5.p(b);
                 if (pxVar != null) {
                     webPage = pxVar.F;
                 } else {
@@ -222,7 +222,7 @@ public final class kv extends FrameLayout implements yrb {
             if (m != null) {
                 int height = this.d.d.getHeight() + ol.M(4.0f);
                 this.s = height;
-                i7 = dn9.w(4.0f, height, i7);
+                i7 = cn9.w(4.0f, height, i7);
                 nw nwVar = this.d;
                 nwVar.s = this.n;
                 nwVar.w = this.r;
@@ -231,7 +231,7 @@ public final class kv extends FrameLayout implements yrb {
             TL_iv.pageBlockMap pageblockmap5 = this.y;
             TL_iv.RichText richText = pageblockmap5.caption.credit;
             if (pxVar != null && pxVar.H) {
-                alignment = g6b.a();
+                alignment = f6b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
@@ -268,7 +268,7 @@ public final class kv extends FrameLayout implements yrb {
                 Context context = getContext();
                 context.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

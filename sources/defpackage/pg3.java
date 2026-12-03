@@ -1,18 +1,18 @@
 package defpackage;
 public final class pg3 {
-    public final t59 a;
+    public final s59 a;
     public final byte b;
     public final byte c;
 
-    public pg3(t59 t59Var, int i, int i2) {
-        x2f.a(t59Var, "Null dependency anInterface.");
-        this.a = t59Var;
+    public pg3(s59 s59Var, int i, int i2) {
+        w2f.a(s59Var, "Null dependency anInterface.");
+        this.a = s59Var;
         this.b = i;
         this.c = i2;
     }
 
-    public static pg3 a(t59 t59Var) {
-        return new pg3(t59Var, 1, 0);
+    public static pg3 a(s59 s59Var) {
+        return new pg3(s59Var, 1, 0);
     }
 
     public static pg3 b(Class cls) {
@@ -56,7 +56,7 @@ public final class pg3 {
                 if (b2 == 2) {
                     str2 = "deferred";
                 } else {
-                    b37.c(dn9.k(b2, "Unsupported injection: "));
+                    a37.c(cn9.k(b2, "Unsupported injection: "));
                     return null;
                 }
             } else {
@@ -69,6 +69,6 @@ public final class pg3 {
     }
 
     public pg3(int i, int i2, Class cls) {
-        this(t59.a(cls), i, i2);
+        this(s59.a(cls), i, i2);
     }
 }

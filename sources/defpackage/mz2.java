@@ -11,12 +11,12 @@ public abstract class mz2 extends d2 implements hz2 {
     }
 
     public boolean d(jz2 jz2Var) {
-        return !(this instanceof qec);
+        return !(this instanceof pec);
     }
 
     public mz2 e(int i) {
-        gze.a(i);
-        return new k86(this, i);
+        fze.a(i);
+        return new j86(this, i);
     }
 
     @Override

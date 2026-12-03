@@ -1,31 +1,31 @@
 package defpackage;
-public final class m84 implements zb6, l37 {
+public final class m84 implements yb6, k37 {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public m84(int i, il8 il8Var, il8 il8Var2) {
+    public m84(int i, hl8 hl8Var, hl8 hl8Var2) {
         this.a = i;
-        this.b = il8Var;
-        this.c = il8Var2;
+        this.b = hl8Var;
+        this.c = hl8Var2;
     }
 
     @Override
-    public final void a(u07 u07Var, int i) {
-        ((p37) this.b).S(u07Var, i, this.a, (m37) this.c);
+    public final void a(t07 t07Var, int i) {
+        ((o37) this.b).S(t07Var, i, this.a, (l37) this.c);
     }
 
     @Override
     public final void invoke(Object obj) {
-        hl8 hl8Var = (hl8) obj;
+        gl8 gl8Var = (gl8) obj;
         byte b = this.a;
-        hl8Var.e(b);
-        hl8Var.A(b, (il8) this.b, (il8) this.c);
+        gl8Var.e(b);
+        gl8Var.A(b, (hl8) this.b, (hl8) this.c);
     }
 
-    public m84(p37 p37Var, int i, m37 m37Var) {
-        this.b = p37Var;
+    public m84(o37 o37Var, int i, l37 l37Var) {
+        this.b = o37Var;
         this.a = i;
-        this.c = m37Var;
+        this.c = l37Var;
     }
 }

@@ -20,7 +20,7 @@ public final class ju3 {
 
     public static ju3 a(String str) {
         char c;
-        w2f.f(str.startsWith("Format:"));
+        v2f.f(str.startsWith("Format:"));
         String[] split = TextUtils.split(str.substring(7), ",");
         int i = -1;
         int i2 = -1;
@@ -28,7 +28,7 @@ public final class ju3 {
         int i4 = -1;
         int i5 = -1;
         for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = hyd.c(split[i6].trim());
+            String c2 = gyd.c(split[i6].trim());
             c2.getClass();
             switch (c2.hashCode()) {
                 case 100571:

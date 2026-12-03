@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class zt1 extends fk5 {
+public final class zt1 extends ek5 {
     public final bw1 X0;
 
     public zt1(bw1 bw1Var, Activity activity) {

@@ -1,10 +1,10 @@
 package defpackage;
-public interface p4a extends k4a {
-    long a();
+public final class p4a {
+    public final long a;
+    public final int b;
 
-    long b();
-
-    long f(long j);
-
-    int g();
+    public p4a(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 }

@@ -22,26 +22,26 @@ public final class ec2 extends FrameLayout {
     public Object d;
     public Object e;
 
-    public ec2(yz5 yz5Var, Context context, boolean z) {
+    public ec2(xz5 xz5Var, Context context, boolean z) {
         super(context);
         float f;
         int M;
         this.a = (byte) 2;
-        this.e = yz5Var;
+        this.e = xz5Var;
         this.b = new TextView[2];
         this.c = !z;
         setBackground(null);
         View view = new View(context);
         this.d = view;
         if (!z) {
-            view.setBackground(otb.f(xtb.Fi, 4.0f));
+            view.setBackground(ntb.f(wtb.Fi, 4.0f));
         }
         if (z) {
             f = 0.0f;
         } else {
             f = 16.0f;
         }
-        addView(view, tye.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
+        addView(view, sye.d(-1, -1.0f, 0, 16.0f, f, 16.0f, 16.0f));
         for (int i = 0; i < 2; i++) {
             ((TextView[]) this.b)[i] = new TextView(context);
             ((TextView[]) this.b)[i].setFocusable(false);
@@ -53,10 +53,10 @@ public final class ec2 extends FrameLayout {
             boolean z2 = this.c;
             TextView[] textViewArr = (TextView[]) this.b;
             if (z2) {
-                vub.X(textViewArr[i], xtb.Ji, null);
+                uub.X(textViewArr[i], wtb.Ji, null);
                 ((TextView[]) this.b)[i].setTypeface(ol.o());
             } else {
-                vub.X(textViewArr[i], xtb.Fi, null);
+                uub.X(textViewArr[i], wtb.Fi, null);
             }
             ((TextView[]) this.b)[i].setImportantForAccessibility(2);
             ((TextView[]) this.b)[i].setTextSize(1, 14.0f);
@@ -67,7 +67,7 @@ public final class ec2 extends FrameLayout {
                 M = ol.M(13.0f);
             }
             textView.setPadding(0, 0, 0, M);
-            addView(((TextView[]) this.b)[i], tye.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
+            addView(((TextView[]) this.b)[i], sye.d(-2, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
             if (i == 1) {
                 ((TextView[]) this.b)[i].setAlpha(0.0f);
             }
@@ -81,7 +81,7 @@ public final class ec2 extends FrameLayout {
             return;
         }
         textViewArr[1].setText(str);
-        ((yz5) this.e).w1 = true;
+        ((xz5) this.e).w1 = true;
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.setDuration(180L);
         animatorSet.setInterpolator(j63.g);
@@ -91,7 +91,7 @@ public final class ec2 extends FrameLayout {
         float[] fArr = {0.0f, -ol.M(10.0f)};
         Property property2 = View.TRANSLATION_Y;
         animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(textView, property2, fArr), ObjectAnimator.ofFloat(textViewArr[1], property, 0.0f, 1.0f), ObjectAnimator.ofFloat(textViewArr[1], property2, ol.M(10.0f), 0.0f));
-        animatorSet.addListener(new ae5(this, (byte) 8));
+        animatorSet.addListener(new zd5(this, (byte) 8));
         animatorSet.start();
     }
 
@@ -112,10 +112,10 @@ public final class ec2 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 4:
-                fxc fxcVar = (fxc) this.e;
-                bxc bxcVar = fxcVar.b;
-                if (bxcVar != null) {
-                    bxcVar.e(canvas, (float[]) fxcVar.h.b);
+                exc excVar = (exc) this.e;
+                axc axcVar = excVar.b;
+                if (axcVar != null) {
+                    axcVar.e(canvas, (float[]) excVar.h.b);
                 }
                 if (this.c) {
                     int save = canvas.save();
@@ -150,7 +150,7 @@ public final class ec2 extends FrameLayout {
                 } else {
                     i = 2131752181;
                 }
-                accessibilityNodeInfo.setContentDescription(pf6.M0(i, null));
+                accessibilityNodeInfo.setContentDescription(of6.M0(i, null));
                 return;
             case 1:
             default:
@@ -168,9 +168,9 @@ public final class ec2 extends FrameLayout {
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 1:
-                wj4 wj4Var = (wj4) this.e;
-                if (motionEvent.getAction() == 0 && wj4Var.n1 != 0 && motionEvent.getY() < wj4Var.n1) {
-                    wj4Var.dismiss();
+                vj4 vj4Var = (vj4) this.e;
+                if (motionEvent.getAction() == 0 && vj4Var.n1 != 0 && motionEvent.getY() < vj4Var.n1) {
+                    vj4Var.dismiss();
                     return true;
                 }
                 return super.onInterceptTouchEvent(motionEvent);
@@ -184,7 +184,7 @@ public final class ec2 extends FrameLayout {
         switch (this.a) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                ((wj4) this.e).A0();
+                ((vj4) this.e).A0();
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);
@@ -199,17 +199,17 @@ public final class ec2 extends FrameLayout {
         switch (this.a) {
             case 1:
                 int size = View.MeasureSpec.getSize(i2);
-                wj4 wj4Var = (wj4) this.e;
-                ru ruVar = wj4Var.i1;
+                vj4 vj4Var = (vj4) this.e;
+                ru ruVar = vj4Var.i1;
                 boolean z = true;
-                wj4Var.o1 = true;
-                int i4 = wj4Var.s0;
+                vj4Var.o1 = true;
+                int i4 = vj4Var.s0;
                 setPadding(i4, ol.m, i4, 0);
-                wj4Var.o1 = false;
+                vj4Var.o1 = false;
                 int M = ol.M(48.0f);
                 int M2 = ol.M(48.0f);
-                int i5 = wj4Var.r0;
-                int b = (wj4Var.j1.b() * M2) + M + i5 + ol.m;
+                int i5 = vj4Var.r0;
+                int b = (vj4Var.j1.b() * M2) + M + i5 + ol.m;
                 int i6 = size / 5;
                 if (b < i6 * 3.2d) {
                     i3 = 0;
@@ -223,9 +223,9 @@ public final class ec2 extends FrameLayout {
                     i5 = i3;
                 }
                 if (ruVar.getPaddingTop() != i5) {
-                    wj4Var.o1 = true;
+                    vj4Var.o1 = true;
                     ruVar.setPadding(ol.M(10.0f), i5, ol.M(10.0f), 0);
-                    wj4Var.o1 = false;
+                    vj4Var.o1 = false;
                 }
                 if (b < size) {
                     z = false;
@@ -252,9 +252,9 @@ public final class ec2 extends FrameLayout {
         switch (this.a) {
             case 4:
                 super.onSizeChanged(i, i2, i3, i4);
-                fxc fxcVar = (fxc) this.e;
-                fxcVar.j0 = -1;
-                fxcVar.b(fxcVar.d0, fxcVar.g0);
+                exc excVar = (exc) this.e;
+                excVar.j0 = -1;
+                excVar.b(excVar.d0, excVar.g0);
                 return;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -266,7 +266,7 @@ public final class ec2 extends FrameLayout {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 1:
-                if (!((wj4) this.e).I && super.onTouchEvent(motionEvent)) {
+                if (!((vj4) this.e).I && super.onTouchEvent(motionEvent)) {
                     return true;
                 }
                 return false;
@@ -279,7 +279,7 @@ public final class ec2 extends FrameLayout {
     public final void requestLayout() {
         switch (this.a) {
             case 1:
-                if (!((wj4) this.e).o1) {
+                if (!((vj4) this.e).o1) {
                     super.requestLayout();
                     return;
                 }
@@ -290,10 +290,10 @@ public final class ec2 extends FrameLayout {
         }
     }
 
-    public ec2(wj4 wj4Var, Activity activity) {
+    public ec2(vj4 vj4Var, Activity activity) {
         super(activity);
         this.a = (byte) 1;
-        this.e = wj4Var;
+        this.e = vj4Var;
         this.b = new RectF();
     }
 
@@ -310,21 +310,21 @@ public final class ec2 extends FrameLayout {
                 textView.setTextSize(1, 14.0f);
                 textView.setTextColor(-1);
                 textView.setGravity(17);
-                textView.setBackground(xtb.f0(-12763843, 0, -1));
+                textView.setBackground(wtb.f0(-12763843, 0, -1));
                 textView.setPadding(ol.M(20.0f), 0, ol.M(20.0f), 0);
-                textView.setText(pf6.M0(2131752562, null).toUpperCase());
+                textView.setText(of6.M0(2131752562, null).toUpperCase());
                 textView.setTypeface(ol.o());
-                addView(textView, tye.e(-2, -1, 51));
+                addView(textView, sye.e(-2, -1, 51));
                 TextView textView2 = new TextView(context);
                 this.b = textView2;
                 textView2.setTextSize(1, 14.0f);
                 textView2.setTextColor(-1);
                 textView2.setGravity(17);
-                textView2.setBackgroundDrawable(xtb.f0(-12763843, 0, -1));
+                textView2.setBackgroundDrawable(wtb.f0(-12763843, 0, -1));
                 textView2.setPadding(ol.M(20.0f), 0, ol.M(20.0f), 0);
-                textView2.setText(pf6.M0(2131745355, null).toUpperCase());
+                textView2.setText(of6.M0(2131745355, null).toUpperCase());
                 textView2.setTypeface(ol.o());
-                addView(textView2, tye.e(-2, -1, 53));
+                addView(textView2, sye.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);
                 this.e = textView3;
                 textView3.setTypeface(ol.o());
@@ -334,17 +334,17 @@ public final class ec2 extends FrameLayout {
                 textView3.setBackgroundResource(2131232553);
                 textView3.setMinWidth(ol.M(23.0f));
                 textView3.setPadding(ol.M(8.0f), 0, ol.M(8.0f), ol.M(1.0f));
-                addView(textView3, tye.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
+                addView(textView3, sye.d(-2, 23.0f, 53, 0.0f, 0.0f, 7.0f, 0.0f));
                 return;
             default:
                 return;
         }
     }
 
-    public ec2(fxc fxcVar, Context context) {
+    public ec2(exc excVar, Context context) {
         super(context);
         this.a = (byte) 4;
-        this.e = fxcVar;
+        this.e = excVar;
         this.d = new Matrix();
         this.b = new float[8];
         setClipChildren(false);

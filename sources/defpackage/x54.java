@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc9, ir5, rg6, gxb {
+public final class x54 implements OnCompleteListener, ac9, md, ll3, rpa, js2, bc9, hr5, qg6, fxb {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -40,10 +40,10 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
     @Override
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Bitmap i0;
-        vg6 vg6Var = (vg6) this.b;
-        qg6 qg6Var = (qg6) this.c;
-        if (z && !z2 && qg6Var.e != null && (i0 = vg6Var.i0(qg6Var)) != null) {
-            qg6Var.e.a.a(xzd.a(i0));
+        ug6 ug6Var = (ug6) this.b;
+        pg6 pg6Var = (pg6) this.c;
+        if (z && !z2 && pg6Var.e != null && (i0 = ug6Var.i0(pg6Var)) != null) {
+            pg6Var.e.a.a(wzd.a(i0));
         }
     }
 
@@ -96,17 +96,17 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
     }
 
     @Override
-    public final void a(ih6 ih6Var) {
+    public final void a(hh6 hh6Var) {
         LaunchActivity launchActivity = (LaunchActivity) this.b;
         int[] iArr = (int[]) this.c;
         String str = LaunchActivity.C1;
-        int i = ih6Var.h.K1;
+        int i = hh6Var.h.K1;
         iArr[0] = i;
         launchActivity.N0(i);
-        vg6 vg6Var = new vg6(2);
-        vg6Var.G0(ih6Var.h);
-        vg6Var.M0 = new h12(iArr, t87.B0(ih6Var.h.k), (byte) 8);
-        launchActivity.t0(vg6Var);
+        ug6 ug6Var = new ug6(2);
+        ug6Var.G0(hh6Var.h);
+        ug6Var.M0 = new h12(iArr, s87.B0(hh6Var.h.k), (byte) 8);
+        launchActivity.t0(ug6Var);
     }
 
     @Override
@@ -116,27 +116,27 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
 
     @Override
     public final boolean c(int i, View view) {
-        vg6 vg6Var = (vg6) this.b;
+        ug6 ug6Var = (ug6) this.b;
         Context context = (Context) this.c;
-        if (vg6Var.N0 == 2) {
-            Object I = vg6Var.Q.I(i);
-            if (I instanceof qg6) {
+        if (ug6Var.N0 == 2) {
+            Object I = ug6Var.Q.I(i);
+            if (I instanceof pg6) {
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(context, null);
-                a8 a8Var = new a8(0, vg6Var.getResourceProvider(), vg6Var.getParentActivity(), true, true);
+                a8 a8Var = new a8(0, ug6Var.getResourceProvider(), ug6Var.getParentActivity(), true, true);
                 a8Var.setMinimumWidth(ol.M(200.0f));
-                a8Var.j(pf6.M0(2131750426, null), 2131231109, null);
-                a8Var.setOnClickListener(new rz5(vg6Var, (qg6) I, (byte) 6));
+                a8Var.j(of6.M0(2131750426, null), 2131231109, null);
+                a8Var.setOnClickListener(new qz5(ug6Var, (pg6) I, (byte) 6));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
-                pg6 pg6Var = new pg6(vg6Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
-                vg6Var.P0 = pg6Var;
-                pg6Var.setOutsideTouchable(true);
-                vg6Var.P0.setClippingEnabled(true);
-                vg6Var.P0.setInputMethodMode(2);
-                vg6Var.P0.setSoftInputMode(0);
+                og6 og6Var = new og6(ug6Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                ug6Var.P0 = og6Var;
+                og6Var.setOutsideTouchable(true);
+                ug6Var.P0.setClippingEnabled(true);
+                ug6Var.P0.setInputMethodMode(2);
+                ug6Var.P0.setSoftInputMode(0);
                 int[] iArr = new int[2];
                 view.getLocationInWindow(iArr);
-                vg6Var.P0.showAtLocation(view, 48, 0, iArr[1] - ol.M(52.0f));
-                vg6Var.P0.b();
+                ug6Var.P0.showAtLocation(view, 48, 0, iArr[1] - ol.M(52.0f));
+                ug6Var.P0.b();
                 return true;
             }
         }
@@ -163,9 +163,9 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
         Object obj2 = this.b;
         switch (b) {
             case 3:
-                dk4 dk4Var = (dk4) obj2;
-                fg7 fg7Var = (fg7) obj;
-                FiltersSetupActivity filtersSetupActivity = dk4Var.e;
+                ck4 ck4Var = (ck4) obj2;
+                eg7 eg7Var = (eg7) obj;
+                FiltersSetupActivity filtersSetupActivity = ck4Var.e;
                 if (filtersSetupActivity.getParentActivity() != null) {
                     pd pdVar3 = new pd(3, null, filtersSetupActivity.getParentActivity());
                     pdVar3.j0 = false;
@@ -173,120 +173,120 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
                     pdVar2 = pdVar3;
                 }
                 TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
-                tL_messages_updateDialogFilter.id = fg7Var.a;
-                filtersSetupActivity.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new co0(dk4Var, pdVar2, fg7Var, (byte) 25));
+                tL_messages_updateDialogFilter.id = eg7Var.a;
+                filtersSetupActivity.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new co0(ck4Var, pdVar2, eg7Var, (byte) 25));
                 return;
             case 5:
-                ed5 ed5Var = (ed5) obj2;
+                dd5 dd5Var = (dd5) obj2;
                 TLObject tLObject = (TLObject) obj;
-                k5 k5Var = ed5Var.j1;
-                if (ed5Var.b1()) {
+                k5 k5Var = dd5Var.j1;
+                if (dd5Var.b1()) {
                     VoIPService sharedInstance = VoIPService.getSharedInstance();
                     if (sharedInstance != null && (conferenceCall = sharedInstance.conference) != null && (tLObject instanceof TLRPC.User)) {
                         TLRPC.User user = (TLRPC.User) tLObject;
                         conferenceCall.kick(user.id);
-                        le2 le2Var = ed5Var.P2;
+                        le2 le2Var = dd5Var.P2;
                         long j = user.id;
                         ArrayList arrayList = le2Var.o;
                         if (!arrayList.contains(Long.valueOf(j))) {
                             arrayList.add(Long.valueOf(j));
                             le2Var.B();
-                            es7.f(le2Var.C.a).k(166, Long.valueOf(le2Var.c), Long.valueOf(le2Var.b.id), Boolean.FALSE);
+                            ds7.f(le2Var.C.a).k(166, Long.valueOf(le2Var.c), Long.valueOf(le2Var.b.id), Boolean.FALSE);
                         }
-                        ed5Var.X0().k(0L, 102, user, null, null, null);
+                        dd5Var.X0().k(0L, 102, user, null, null, null);
                         return;
                     }
                     return;
                 } else if (tLObject instanceof TLRPC.User) {
                     TLRPC.User user2 = (TLRPC.User) tLObject;
-                    zg7.s1(k5Var.a).d0(ed5Var.U0(), user2);
-                    ed5Var.X0().k(0L, 32, user2, null, null, null);
+                    yg7.s1(k5Var.a).d0(dd5Var.U0(), user2);
+                    dd5Var.X0().k(0L, 32, user2, null, null, null);
                     return;
                 } else {
                     TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                    zg7.s1(k5Var.a).e0(ed5Var.U0(), null, chat, false, false);
-                    ed5Var.X0().k(0L, 32, chat, null, null, null);
+                    yg7.s1(k5Var.a).e0(dd5Var.U0(), null, chat, false, false);
+                    dd5Var.X0().k(0L, 32, chat, null, null, null);
                     return;
                 }
             case 6:
-                mg5 mg5Var = (mg5) obj2;
-                mg5Var.y.f((TLRPC.User) obj);
-                if (mg5Var.f.r.length() > 0) {
-                    mg5Var.f.r.setText((CharSequence) null);
+                lg5 lg5Var = (lg5) obj2;
+                lg5Var.y.f((TLRPC.User) obj);
+                if (lg5Var.f.r.length() > 0) {
+                    lg5Var.f.r.setText((CharSequence) null);
                     return;
                 }
                 return;
             case 7:
-                mg5 mg5Var2 = (mg5) obj2;
+                lg5 lg5Var2 = (lg5) obj2;
                 ii2 ii2Var = ((ii2[]) obj)[0];
                 if (ii2Var != null && ii2Var.b()) {
                     i2 = 100;
                 }
-                mg5Var2.q0(i2);
+                lg5Var2.q0(i2);
                 return;
             case 8:
-                qi5 qi5Var = (qi5) obj2;
-                xi5 a = xi5.a(qi5Var.a);
+                pi5 pi5Var = (pi5) obj2;
+                wi5 a = wi5.a(pi5Var.a);
                 ArrayList arrayList2 = a.f;
                 int indexOf = arrayList2.indexOf((String) obj);
                 if (indexOf != -1) {
                     arrayList2.remove(indexOf);
                     a.d();
                 }
-                qi5Var.f.O(true);
+                pi5Var.f.O(true);
                 return;
             case 10:
-                ((LanguageSelectActivity) obj2).j0((mf6) obj);
+                ((LanguageSelectActivity) obj2).j0((lf6) obj);
                 return;
             case 11:
                 String str = LaunchActivity.C1;
-                ((LaunchActivity) obj2).t0((sl6) obj);
+                ((LaunchActivity) obj2).t0((rl6) obj);
                 return;
             case 13:
                 LaunchActivity launchActivity = (LaunchActivity) obj2;
                 String str2 = LaunchActivity.C1;
-                pf6.D0().d(((mf6[]) obj)[0], true, false, launchActivity.P);
+                of6.D0().d(((lf6[]) obj)[0], true, false, launchActivity.P);
                 launchActivity.y0(true);
                 return;
             case 17:
-                j86 j86Var = (j86) obj2;
+                i86 i86Var = (i86) obj2;
                 ArrayList arrayList3 = (ArrayList) obj;
-                j86Var.dismiss();
+                i86Var.dismiss();
                 while (i2 < arrayList3.size()) {
                     TLRPC.TL_channels_updateUsername tL_channels_updateUsername = new TLRPC.TL_channels_updateUsername();
-                    tL_channels_updateUsername.channel = zg7.i1((TLRPC.Chat) arrayList3.get(i2));
+                    tL_channels_updateUsername.channel = yg7.i1((TLRPC.Chat) arrayList3.get(i2));
                     tL_channels_updateUsername.username = "";
-                    ConnectionsManager.getInstance(j86Var.a).sendRequest(tL_channels_updateUsername, new s76(j86Var, (byte) 1), 64);
+                    ConnectionsManager.getInstance(i86Var.a).sendRequest(tL_channels_updateUsername, new r76(i86Var, (byte) 1), 64);
                     i2++;
                 }
                 return;
             case 23:
-                ((kj6) obj2).H.C1((TLRPC.TL_auth_authorization) ((TLObject) obj), false);
+                ((jj6) obj2).H.C1((TLRPC.TL_auth_authorization) ((TLObject) obj), false);
                 return;
             case 24:
-                nj6 nj6Var = (nj6) obj2;
+                mj6 mj6Var = (mj6) obj2;
                 Bundle bundle = new Bundle();
                 bundle.putString("email_unconfirmed_pattern", ((TLRPC.TL_auth_passwordRecovery) obj).email_pattern);
-                bundle.putString("password", nj6Var.r);
-                bundle.putString("requestPhone", nj6Var.s);
-                bundle.putString("phoneHash", nj6Var.w);
-                bundle.putString("phoneCode", nj6Var.x);
-                nj6Var.E.J1(7, true, bundle, false);
+                bundle.putString("password", mj6Var.r);
+                bundle.putString("requestPhone", mj6Var.s);
+                bundle.putString("phoneHash", mj6Var.w);
+                bundle.putString("phoneCode", mj6Var.x);
+                mj6Var.E.J1(7, true, bundle, false);
                 return;
             case 26:
-                ((vk6) obj2).u((Context) obj);
+                ((uk6) obj2).u((Context) obj);
                 return;
             default:
-                rl6 rl6Var = (rl6) obj2;
+                ql6 ql6Var = (ql6) obj2;
                 ((boolean[]) obj)[0] = true;
-                if (rl6Var.o()) {
+                if (ql6Var.o()) {
                     pc pcVar = new pc((byte) 0);
                     CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-                    rl6Var.b0 = cancellationTokenSource;
-                    Context context = rl6Var.getContext();
-                    int k1 = sl6.k1(rl6Var.h0);
+                    ql6Var.b0 = cancellationTokenSource;
+                    Context context = ql6Var.getContext();
+                    int k1 = rl6.k1(ql6Var.h0);
                     CancellationToken token = cancellationTokenSource.getToken();
-                    x96 x96Var = new x96(rl6Var, cancellationTokenSource, (byte) 24);
+                    w96 w96Var = new w96(ql6Var, cancellationTokenSource, (byte) 24);
                     TaskCompletionSource taskCompletionSource = new TaskCompletionSource(token);
                     context.getClass();
                     f43 f43Var = new f43(context, (byte) 0);
@@ -297,17 +297,17 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
                     tL_auth_initFirebasePnvLogin.api_hash = d21.e;
                     ArrayList<Long> arrayList4 = new ArrayList<>();
                     for (int i3 = 0; i3 < 4; i3++) {
-                        ygc h = ygc.h(i3);
+                        xgc h = xgc.h(i3);
                         if (h.o()) {
                             arrayList4.add(Long.valueOf(h.e()));
                         }
                     }
                     tL_auth_initFirebasePnvLogin.except_ids = arrayList4;
-                    runnableArr[0] = new vu2(k1, ConnectionsManager.getInstance(k1).sendRequestTyped(tL_auth_initFirebasePnvLogin, new pc((byte) 0), new ul4(token, taskCompletionSource, runnableArr, f43Var, context, x96Var, k1), 8), (byte) 2);
+                    runnableArr[0] = new vu2(k1, ConnectionsManager.getInstance(k1).sendRequestTyped(tL_auth_initFirebasePnvLogin, new pc((byte) 0), new tl4(token, taskCompletionSource, runnableArr, f43Var, context, w96Var, k1), 8), (byte) 2);
                     if (token.isCancellationRequested()) {
                         runnableArr[0].run();
                     }
-                    taskCompletionSource.getTask().addOnCompleteListener(pcVar, new x54(rl6Var, cancellationTokenSource, (byte) 28)).addOnSuccessListener(pcVar, new ml6(rl6Var)).addOnFailureListener(pcVar, new ml6(rl6Var));
+                    taskCompletionSource.getTask().addOnCompleteListener(pcVar, new x54(ql6Var, cancellationTokenSource, (byte) 28)).addOnSuccessListener(pcVar, new ll6(ql6Var)).addOnFailureListener(pcVar, new ll6(ql6Var));
                     return;
                 }
                 return;
@@ -324,31 +324,31 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
                 ((FirebaseMessagingService) obj2).a((Intent) obj);
                 return;
             case 22:
-                jd4 jd4Var = (jd4) obj;
-                sl6 sl6Var = ((fj6) obj2).a0;
-                if (sl6Var.getParentActivity() != null) {
-                    sl6Var.getParentActivity().startActivityForResult(jd4Var.h(), 200);
+                id4 id4Var = (id4) obj;
+                rl6 rl6Var = ((ej6) obj2).a0;
+                if (rl6Var.getParentActivity() != null) {
+                    rl6Var.getParentActivity().startActivityForResult(id4Var.h(), 200);
                     return;
                 }
                 return;
             case 25:
-                jd4 jd4Var2 = (jd4) obj;
-                sl6 sl6Var2 = ((hk6) obj2).F;
-                if (sl6Var2.getParentActivity() != null && !sl6Var2.getParentActivity().isFinishing()) {
-                    sl6Var2.getParentActivity().startActivityForResult(jd4Var2.h(), 200);
+                id4 id4Var2 = (id4) obj;
+                rl6 rl6Var2 = ((gk6) obj2).F;
+                if (rl6Var2.getParentActivity() != null && !rl6Var2.getParentActivity().isFinishing()) {
+                    rl6Var2.getParentActivity().startActivityForResult(id4Var2.h(), 200);
                     return;
                 }
                 return;
             default:
-                rl6 rl6Var = (rl6) obj2;
+                ql6 ql6Var = (ql6) obj2;
                 CancellationTokenSource cancellationTokenSource = (CancellationTokenSource) obj;
-                pd pdVar = rl6Var.c0;
+                pd pdVar = ql6Var.c0;
                 if (pdVar != null) {
                     pdVar.dismiss();
-                    rl6Var.c0 = null;
+                    ql6Var.c0 = null;
                 }
-                if (rl6Var.b0 == cancellationTokenSource) {
-                    rl6Var.b0 = null;
+                if (ql6Var.b0 == cancellationTokenSource) {
+                    ql6Var.b0 = null;
                     return;
                 }
                 return;
@@ -356,52 +356,52 @@ public final class x54 implements OnCompleteListener, bc9, md, ll3, spa, js2, cc
     }
 
     @Override
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
         byte b = this.a;
         int i3 = 0;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
             case 4:
-                az4 az4Var = (az4) obj2;
+                zy4 zy4Var = (zy4) obj2;
                 String str = (String) obj;
-                az4Var.getClass();
+                zy4Var.getClass();
                 long j = 0;
                 while (i3 < arrayList.size()) {
-                    j = ((oj7) arrayList.get(i3)).a;
-                    az4Var.e.getSendMessagesHelper().q0(bda.b(str, j, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                    j = ((nj7) arrayList.get(i3)).a;
+                    zy4Var.e.getSendMessagesHelper().q0(ada.b(str, j, null, null, null, true, null, null, null, true, 0, 0, null, false));
                     i3++;
                 }
                 rl3Var.finishFragment();
                 vn0.h(j);
                 return true;
             default:
-                k16 k16Var = (k16) obj2;
+                j16 j16Var = (j16) obj2;
                 rl3 rl3Var2 = (rl3) obj;
                 s61 s61Var = null;
                 while (i3 < arrayList.size()) {
-                    ArrayList arrayList2 = k16Var.g0;
-                    s61 s61Var2 = new s61(((oj7) arrayList.get(i3)).a, 3);
+                    ArrayList arrayList2 = j16Var.g0;
+                    s61 s61Var2 = new s61(((nj7) arrayList.get(i3)).a, 3);
                     arrayList2.add(s61Var2);
                     i3++;
                     s61Var = s61Var2;
                 }
-                k16Var.e0.h(k16Var.d0, k16Var.g0);
+                j16Var.e0.h(j16Var.d0, j16Var.g0);
                 Bundle bundle = new Bundle();
-                bundle.putInt("type", k16Var.d0);
-                g16 g16Var = new g16(bundle, rl3Var2);
-                g16Var.d = k16Var.g0;
-                g16Var.Z();
-                k16Var.h0.presentFragment(g16Var);
-                ol.e3(new ok5(g16Var, s61Var, (byte) 15), 150L);
+                bundle.putInt("type", j16Var.d0);
+                f16 f16Var = new f16(bundle, rl3Var2);
+                f16Var.d = j16Var.g0;
+                f16Var.Z();
+                j16Var.h0.presentFragment(f16Var);
+                ol.e3(new nk5(f16Var, s61Var, (byte) 15), 150L);
                 return true;
         }
     }
 
     @Override
     public final void run() {
-        pq6 pq6Var = (pq6) this.b;
-        pq6Var.T.set(pq6Var.A((em4) this.c, pq6Var.N, 0));
+        oq6 oq6Var = (oq6) this.b;
+        oq6Var.T.set(oq6Var.A((dm4) this.c, oq6Var.N, 0));
     }
 
     @Override

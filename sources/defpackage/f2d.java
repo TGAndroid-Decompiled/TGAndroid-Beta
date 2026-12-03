@@ -1,6 +1,9 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import java.io.File;
 public interface f2d {
-    void F(Canvas canvas, t1d t1dVar);
+    void a();
+
+    void b(File file, Bitmap bitmap, boolean z);
 }

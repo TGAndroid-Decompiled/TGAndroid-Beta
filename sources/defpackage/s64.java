@@ -17,7 +17,7 @@ public enum s64 implements Parcelable {
     NOT_ALLOWED_ERR(35),
     ATTESTATION_NOT_PRIVATE_ERR(36);
     
-    public static final Parcelable.Creator<s64> CREATOR = new frf((byte) 7);
+    public static final Parcelable.Creator<s64> CREATOR = new erf((byte) 7);
     public final byte a;
 
     s64(int i) {
@@ -32,7 +32,7 @@ public enum s64 implements Parcelable {
             }
         }
         Locale locale = Locale.US;
-        throw new Exception(jg4.n(i, "Error code ", " is not supported"));
+        throw new Exception(ig4.n(i, "Error code ", " is not supported"));
     }
 
     @Override

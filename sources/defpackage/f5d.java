@@ -1,21 +1,15 @@
 package defpackage;
 
-import j$.util.function.IntUnaryOperator$CC;
-import java.util.function.IntUnaryOperator;
-public final class f5d implements IntUnaryOperator {
-    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
-    }
+import java.net.Socket;
+public final class f5d {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    @Override
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
-
-    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
+    public f5d(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

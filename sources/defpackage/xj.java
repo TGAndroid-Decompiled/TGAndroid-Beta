@@ -4,7 +4,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
-public final class xj implements fa4 {
+public final class xj implements ea4 {
     public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
     public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
     public static final byte[] u;
@@ -18,10 +18,10 @@ public final class xj implements fa4 {
     public long h;
     public int j;
     public long k;
-    public ha4 l;
-    public v7c m;
-    public v7c n;
-    public k4a o;
+    public ga4 l;
+    public u7c m;
+    public u7c n;
+    public j4a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -29,7 +29,7 @@ public final class xj implements fa4 {
     public int i = -1;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -43,13 +43,13 @@ public final class xj implements fa4 {
     }
 
     @Override
-    public final int b(defpackage.ga4 r28, defpackage.t21 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj.b(ga4, t21):int");
+    public final int b(defpackage.fa4 r28, defpackage.t21 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xj.b(fa4, t21):int");
     }
 
     @Override
-    public final boolean c(ga4 ga4Var) {
-        return h((bd3) ga4Var);
+    public final boolean c(fa4 fa4Var) {
+        return h((bd3) fa4Var);
     }
 
     @Override
@@ -59,14 +59,14 @@ public final class xj implements fa4 {
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        k4a k4aVar = this.o;
-        if (k4aVar instanceof ft5) {
-            ft5 ft5Var = (ft5) k4aVar;
-            ld ldVar = ft5Var.b;
+        j4a j4aVar = this.o;
+        if (j4aVar instanceof et5) {
+            et5 et5Var = (et5) j4aVar;
+            ld ldVar = et5Var.b;
             if (ldVar.b == 0) {
                 i0 = -9223372036854775807L;
             } else {
-                i0 = ldVar.i0(hic.c(ft5Var.a, j));
+                i0 = ldVar.i0(gic.c(et5Var.a, j));
             }
             this.k = i0;
             if (Math.abs(this.q - i0) < 20000) {
@@ -74,8 +74,8 @@ public final class xj implements fa4 {
             }
             this.p = true;
             this.n = this.c;
-        } else if (j != 0 && (k4aVar instanceof fv2)) {
-            fv2 fv2Var = (fv2) k4aVar;
+        } else if (j != 0 && (j4aVar instanceof fv2)) {
+            fv2 fv2Var = (fv2) j4aVar;
             this.k = ((Math.max(0L, j - fv2Var.b) << 3) * 1000000) / fv2Var.e;
         } else {
             this.k = 0L;
@@ -84,17 +84,17 @@ public final class xj implements fa4 {
 
     @Override
     public final List e() {
-        hs5 hs5Var = js5.b;
-        return te9.e;
+        gs5 gs5Var = is5.b;
+        return se9.e;
     }
 
     @Override
-    public final void f(ha4 ha4Var) {
-        this.l = ha4Var;
-        v7c e0 = ha4Var.e0(0, 1);
+    public final void f(ga4 ga4Var) {
+        this.l = ga4Var;
+        u7c e0 = ga4Var.e0(0, 1);
         this.m = e0;
         this.n = e0;
-        ha4Var.B();
+        ga4Var.B();
     }
 
     public final int g(bd3 bd3Var) {
@@ -121,9 +121,9 @@ public final class xj implements fa4 {
             sb.append(str);
             sb.append(" frame type ");
             sb.append(i);
-            throw g38.a(sb.toString(), null);
+            throw f38.a(sb.toString(), null);
         }
-        throw g38.a("Invalid padding bits for frame header " + ((int) b), null);
+        throw f38.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
     public final boolean h(bd3 bd3Var) {
@@ -149,7 +149,7 @@ public final class xj implements fa4 {
     }
 
     @Override
-    public final fa4 a() {
+    public final ea4 a() {
         return this;
     }
 

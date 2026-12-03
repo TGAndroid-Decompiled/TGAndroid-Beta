@@ -32,7 +32,7 @@ public final class fs3 extends View {
     public final Paint e;
     public final Paint f;
     public final t51 h;
-    public l79 n;
+    public k79 n;
     public final StaticLayout r;
     public final float s;
     public final float w;
@@ -112,14 +112,14 @@ public final class fs3 extends View {
 
     public final void b(int i, int i2, String str) {
         float f;
-        l79 l79Var = this.n;
-        if (l79Var != null) {
-            l79Var.setCallback(null);
-            this.n.x(true);
+        k79 k79Var = this.n;
+        if (k79Var != null) {
+            k79Var.setCallback(null);
+            this.n.y(true);
         }
-        l79 l79Var2 = new l79(i, ol.M(36.0f), ol.M(36.0f));
-        this.n = l79Var2;
-        l79Var2.setCallback(this);
+        k79 k79Var2 = new k79(i, ol.M(36.0f), ol.M(36.0f));
+        this.n = k79Var2;
+        k79Var2.setCallback(this);
         this.n.start();
         StaticLayout staticLayout = new StaticLayout(str, this.c, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.x = staticLayout;
@@ -242,15 +242,15 @@ public final class fs3 extends View {
         }
         if (e2 > 0.0f) {
             float f9 = f4 * e2;
-            l79 l79Var = this.n;
-            if (l79Var != null) {
-                l79Var.setAlpha((int) (f9 * f6));
+            k79 k79Var = this.n;
+            if (k79Var != null) {
+                k79Var.setAlpha((int) (f9 * f6));
                 this.n.setBounds((int) (rectF.left + ol.M(9.0f)), (int) (rectF.top + ol.M(6.0f)), (int) (rectF.left + ol.M(45.0f)), (int) (rectF.top + ol.M(f3)));
                 this.n.draw(canvas2);
             }
             if (this.x != null) {
                 canvas2.save();
-                dn9.n(this.x.getHeight(), f5, rectF.centerY(), (rectF.left + ol.M(52.0f)) - this.E, canvas2);
+                cn9.n(this.x.getHeight(), f5, rectF.centerY(), (rectF.left + ol.M(52.0f)) - this.E, canvas2);
                 this.c.setAlpha((int) (f9 * f6));
                 this.x.draw(canvas2);
                 canvas2.restore();
@@ -312,6 +312,6 @@ public final class fs3 extends View {
     }
 
     public fs3(Context context) {
-        this(context, pf6.M0(2131746634, null));
+        this(context, of6.M0(2131746634, null));
     }
 }

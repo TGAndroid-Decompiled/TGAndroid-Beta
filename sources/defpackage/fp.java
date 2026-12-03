@@ -12,15 +12,15 @@ public abstract class fp {
         }
     }
 
-    public static rf6 b(Configuration configuration) {
-        return rf6.b(configuration.getLocales().toLanguageTags());
+    public static qf6 b(Configuration configuration) {
+        return qf6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(rf6 rf6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(rf6Var.a.a()));
+    public static void c(qf6 qf6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(qf6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, rf6 rf6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(rf6Var.a.a()));
+    public static void d(Configuration configuration, qf6 qf6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(qf6Var.a.a()));
     }
 }

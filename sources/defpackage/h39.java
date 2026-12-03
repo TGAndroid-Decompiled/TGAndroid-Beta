@@ -2,48 +2,31 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
 import java.util.Arrays;
 public final class h39 extends c4 {
-    public static final Parcelable.Creator<h39> CREATOR;
-    public final l39 a;
-    public final yle b;
-    public final ArrayList c;
+    public static final Parcelable.Creator<h39> CREATOR = new dgd((byte) 28);
+    public final k39 a;
+    public final r61 b;
 
-    static {
-        wtd.y(2, jvd.a, jvd.b);
-        CREATOR = new egd((byte) 27);
-    }
-
-    public h39(String str, byte[] bArr, ArrayList arrayList) {
-        yle yleVar = yle.c;
-        yle o = yle.o(bArr.length, bArr);
-        v2f.h(str);
+    public h39(String str, int i) {
+        u2f.h(str);
         try {
-            this.a = l39.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (k39 e) {
-            throw new IllegalArgumentException(e);
+            this.a = k39.a(str);
+            try {
+                this.b = r61.a(i);
+            } catch (q61 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (j39 e2) {
+            throw new IllegalArgumentException(e2);
         }
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof h39) {
             h39 h39Var = (h39) obj;
-            ArrayList arrayList = h39Var.c;
-            if (this.a.equals(h39Var.a) && q1f.a(this.b, h39Var.b)) {
-                ArrayList arrayList2 = this.c;
-                if (arrayList2 == null) {
-                    if (arrayList == null) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                    return true;
-                } else {
-                    return false;
-                }
+            if (this.a.equals(h39Var.a) && this.b.equals(h39Var.b)) {
+                return true;
             }
             return false;
         }
@@ -51,22 +34,19 @@ public final class h39 extends c4 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = lzd.b(this.b.p());
-        return z00.k(utb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+        return z00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
+        int r = v4f.r(parcel, 20293);
         this.a.getClass();
-        w4f.l(parcel, 2, "public-key");
-        w4f.c(parcel, 3, this.b.p());
-        w4f.p(parcel, 4, this.c);
-        w4f.s(parcel, r);
+        v4f.l(parcel, 2, "public-key");
+        v4f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        v4f.s(parcel, r);
     }
 }

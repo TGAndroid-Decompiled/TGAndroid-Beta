@@ -1,183 +1,327 @@
 package defpackage;
-public final class yt4 {
-    public final v7c a;
-    public w7c d;
-    public oe3 e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public dr4 l;
-    public dr4 m;
-    public boolean n;
-    public final q7c b = new q7c();
-    public final d38 c = new d38();
-    public final d38 j = new d38(1);
-    public final d38 k = new d38();
 
-    public yt4(v7c v7cVar, w7c w7cVar, oe3 oe3Var, dr4 dr4Var) {
-        this.a = v7cVar;
-        this.d = w7cVar;
-        this.e = oe3Var;
-        this.m = dr4Var;
-        if (kad.e(dr4Var.t)) {
-            this.l = dr4Var;
-        }
-        this.d = w7cVar;
-        this.e = oe3Var;
-        if (this.l == null) {
-            v7cVar.g(this.m);
-        }
-        e();
+import android.util.Pair;
+import android.util.SparseArray;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.UUID;
+public final class yt4 implements ea4 {
+    public static final byte[] P = {-94, 57, 79, 82, 90, -101, 79, 20, -94, 68, 108, 66, 124, 100, -115, -12};
+    public static final cr4 Q;
+    public long A;
+    public long B;
+    public xt4 C;
+    public int D;
+    public int E;
+    public int F;
+    public boolean G;
+    public boolean H;
+    public ga4 I;
+    public u7c[] J;
+    public u7c[] K;
+    public boolean L;
+    public boolean M;
+    public long N;
+    public long O;
+    public final lkb a;
+    public final int b;
+    public final List c;
+    public final byte[] h;
+    public final c38 i;
+    public final ryb j;
+    public final ix4 o;
+    public final kl8 p;
+    public final rfd q;
+    public se9 r;
+    public byte s;
+    public int t;
+    public long u;
+    public int v;
+    public c38 w;
+    public long x;
+    public int y;
+    public long z;
+    public final aj2 k = new aj2((byte) 27);
+    public final c38 l = new c38(16);
+    public final c38 e = new c38(kmd.a);
+    public final c38 f = new c38(6);
+    public final c38 g = new c38();
+    public final ArrayDeque m = new ArrayDeque();
+    public final ArrayDeque n = new ArrayDeque();
+    public final SparseArray d = new SparseArray();
+
+    static {
+        br4 br4Var = new br4();
+        br4Var.s = ik7.n("application/x-emsg");
+        Q = new cr4(br4Var);
     }
 
-    public final int a() {
+    public yt4(lkb lkbVar, int i, ryb rybVar, List list, kl8 kl8Var) {
+        this.a = lkbVar;
+        this.b = i;
+        this.j = rybVar;
+        this.c = DesugarCollections.unmodifiableList(list);
+        this.p = kl8Var;
+        byte[] bArr = new byte[16];
+        this.h = bArr;
+        this.i = new c38(bArr);
+        gs5 gs5Var = is5.b;
+        this.r = se9.e;
+        this.A = -9223372036854775807L;
+        this.z = -9223372036854775807L;
+        this.B = -9223372036854775807L;
+        this.I = ga4.v;
+        this.J = new u7c[0];
+        this.K = new u7c[0];
+        this.o = new ix4(new iw3(this, (byte) 24));
+        this.q = new rfd((byte) 22);
+        this.N = -1L;
+        this.O = -1L;
+    }
+
+    public static int g(int i) {
+        int i2;
+        if ((i & 1) != 0) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        if ((i & 2) != 0) {
+            return i2 | 128;
+        }
+        return i2;
+    }
+
+    public static it3 i(ArrayList arrayList) {
+        UUID uuid;
+        int size = arrayList.size();
+        ArrayList arrayList2 = null;
+        for (int i = 0; i < size; i++) {
+            xl7 xl7Var = (xl7) arrayList.get(i);
+            if (xl7Var.b == 1886614376) {
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList();
+                }
+                byte[] bArr = xl7Var.e.a;
+                c39 b = p3f.b(bArr);
+                if (b == null) {
+                    uuid = null;
+                } else {
+                    uuid = (UUID) b.c;
+                }
+                if (uuid == null) {
+                    amd.f("FragmentedMp4Extractor", "Skipped pssh atom (failed to extract uuid)");
+                } else {
+                    arrayList2.add(new ht3(uuid, null, "video/mp4", bArr));
+                }
+            }
+        }
+        if (arrayList2 == null) {
+            return null;
+        }
+        return new it3(null, false, (ht3[]) arrayList2.toArray(new ht3[0]));
+    }
+
+    public static void k(c38 c38Var, int i, p7c p7cVar) {
+        boolean z;
+        c38Var.N(i + 8);
+        int m = c38Var.m();
+        byte[] bArr = xz0.a;
+        if ((m & 1) == 0) {
+            if ((m & 2) != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int E = c38Var.E();
+            if (E == 0) {
+                Arrays.fill(p7cVar.l, 0, p7cVar.e, false);
+                return;
+            }
+            int i2 = p7cVar.e;
+            c38 c38Var2 = p7cVar.n;
+            if (E == i2) {
+                Arrays.fill(p7cVar.l, 0, E, z);
+                c38Var2.K(c38Var.a());
+                p7cVar.k = true;
+                p7cVar.o = true;
+                c38Var.k(0, c38Var2.c, c38Var2.a);
+                c38Var2.N(0);
+                p7cVar.o = false;
+                return;
+            }
+            StringBuilder m2 = cn9.m(E, "Senc sample count ", " is different from fragment sample count");
+            m2.append(p7cVar.e);
+            throw f38.a(m2.toString(), null);
+        }
+        throw f38.d("Overriding TrackEncryptionBox parameters is unsupported.");
+    }
+
+    public static Pair l(long j, c38 c38Var) {
+        long G;
+        long G2;
+        c38 c38Var2 = c38Var;
+        c38Var2.N(8);
+        int e = xz0.e(c38Var2.m());
+        c38Var2.O(4);
+        long C = c38Var2.C();
+        if (e == 0) {
+            G = c38Var2.C();
+            G2 = c38Var2.C();
+        } else {
+            G = c38Var2.G();
+            G2 = c38Var2.G();
+        }
+        long j2 = G2 + j;
+        String str = gic.a;
+        long b0 = gic.b0(G, 1000000L, C, RoundingMode.DOWN);
+        c38Var2.O(2);
+        int H = c38Var2.H();
+        int[] iArr = new int[H];
+        long[] jArr = new long[H];
+        long[] jArr2 = new long[H];
+        long[] jArr3 = new long[H];
+        long j3 = j2;
+        long j4 = b0;
+        int i = 0;
+        while (i < H) {
+            int m = c38Var2.m();
+            if ((Integer.MIN_VALUE & m) == 0) {
+                long C2 = c38Var2.C();
+                iArr[i] = m & Integer.MAX_VALUE;
+                jArr[i] = j3;
+                jArr3[i] = j4;
+                G += C2;
+                long[] jArr4 = jArr2;
+                long[] jArr5 = jArr3;
+                long b02 = gic.b0(G, 1000000L, C, RoundingMode.DOWN);
+                jArr4[i] = b02 - jArr5[i];
+                c38Var2.O(4);
+                j3 += iArr[i];
+                i++;
+                H = H;
+                c38Var2 = c38Var;
+                j4 = b02;
+                jArr2 = jArr4;
+                jArr3 = jArr5;
+            } else {
+                throw f38.a("Unhandled indirect reference", null);
+            }
+        }
+        return Pair.create(Long.valueOf(b0), new hj2(iArr, jArr, jArr2, jArr3));
+    }
+
+    @Override
+    public final int b(defpackage.fa4 r50, defpackage.t21 r51) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yt4.b(fa4, t21):int");
+    }
+
+    @Override
+    public final boolean c(fa4 fa4Var) {
+        se9 se9Var;
+        mta a = lod.a(fa4Var, true);
+        if (a != null) {
+            se9Var = is5.u(a);
+        } else {
+            gs5 gs5Var = is5.b;
+            se9Var = se9.e;
+        }
+        this.r = se9Var;
+        if (a == null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        SparseArray sparseArray = this.d;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            ((xt4) sparseArray.valueAt(i)).e();
+        }
+        this.n.clear();
+        this.y = 0;
+        ((PriorityQueue) this.o.e).clear();
+        this.z = j2;
+        this.m.clear();
+        this.O = -1L;
+        h();
+    }
+
+    @Override
+    public final List e() {
+        return this.r;
+    }
+
+    @Override
+    public final void f(ga4 ga4Var) {
         int i;
-        if (!this.n) {
-            i = this.d.g[this.f];
-        } else if (this.b.j[this.f]) {
+        int i2 = this.b;
+        if ((i2 & 32) == 0) {
+            ga4Var = new pk4(ga4Var, this.a);
+        }
+        this.I = ga4Var;
+        h();
+        u7c[] u7cVarArr = new u7c[2];
+        this.J = u7cVarArr;
+        int i3 = 0;
+        kl8 kl8Var = this.p;
+        if (kl8Var != null) {
+            u7cVarArr[0] = kl8Var;
             i = 1;
         } else {
             i = 0;
         }
-        if (b() != null) {
-            return i | 1073741824;
+        int i4 = 100;
+        if ((i2 & 4) != 0) {
+            u7cVarArr[i] = this.I.e0(100, 5);
+            i4 = 101;
+            i++;
         }
-        return i;
+        u7c[] u7cVarArr2 = (u7c[]) gic.V(i, this.J);
+        this.J = u7cVarArr2;
+        for (u7c u7cVar : u7cVarArr2) {
+            u7cVar.g(Q);
+        }
+        List list = this.c;
+        this.K = new u7c[list.size()];
+        while (i3 < this.K.length) {
+            u7c e0 = this.I.e0(i4, 3);
+            e0.g((cr4) list.get(i3));
+            this.K[i3] = e0;
+            i3++;
+            i4++;
+        }
     }
 
-    public final p7c b() {
-        if (this.n) {
-            q7c q7cVar = this.b;
-            oe3 oe3Var = q7cVar.a;
-            String str = hic.a;
-            int i = oe3Var.a;
-            p7c p7cVar = q7cVar.m;
-            if (p7cVar == null) {
-                p7c[] p7cVarArr = this.d.a.n;
-                if (p7cVarArr == null) {
-                    p7cVar = null;
-                } else {
-                    p7cVar = p7cVarArr[i];
-                }
-            }
-            if (p7cVar != null && p7cVar.a) {
-                return p7cVar;
-            }
-        }
-        return null;
+    public final void h() {
+        this.s = (byte) 0;
+        this.v = 0;
     }
 
-    public final boolean c() {
-        this.f++;
-        if (!this.n) {
-            return false;
-        }
-        int i = this.g + 1;
-        this.g = i;
-        int[] iArr = this.b.g;
-        int i2 = this.h;
-        if (i != iArr[i2]) {
-            return true;
-        }
-        this.h = i2 + 1;
-        this.g = 0;
-        return false;
+    public final void j(j4a j4aVar, t21 t21Var) {
+        this.I.m0(j4aVar);
+        this.L = true;
+        t21Var.a = this.O;
+        h();
     }
 
-    public final int d(int i, int i2) {
-        d38 d38Var;
-        boolean z;
-        boolean z2;
-        int i3;
-        p7c b = b();
-        if (b == null) {
-            return 0;
-        }
-        int i4 = b.d;
-        q7c q7cVar = this.b;
-        if (i4 != 0) {
-            d38Var = q7cVar.n;
-        } else {
-            byte[] bArr = b.e;
-            String str = hic.a;
-            int length = bArr.length;
-            d38 d38Var2 = this.k;
-            d38Var2.L(length, bArr);
-            i4 = bArr.length;
-            d38Var = d38Var2;
-        }
-        int i5 = this.f;
-        if (q7cVar.k && q7cVar.l[i5]) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z && i2 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        d38 d38Var3 = this.j;
-        byte[] bArr2 = d38Var3.a;
-        if (z2) {
-            i3 = 128;
-        } else {
-            i3 = 0;
-        }
-        bArr2[0] = (byte) (i3 | i4);
-        d38Var3.N(0);
-        v7c v7cVar = this.a;
-        v7cVar.b(d38Var3, 1, 1);
-        v7cVar.b(d38Var, i4, 1);
-        if (!z2) {
-            return i4 + 1;
-        }
-        d38 d38Var4 = this.c;
-        if (!z) {
-            d38Var4.K(8);
-            byte[] bArr3 = d38Var4.a;
-            bArr3[0] = 0;
-            bArr3[1] = 1;
-            bArr3[2] = 0;
-            bArr3[3] = (byte) (i2 & 255);
-            bArr3[4] = (byte) ((i >> 24) & 255);
-            bArr3[5] = (byte) ((i >> 16) & 255);
-            bArr3[6] = (byte) ((i >> 8) & 255);
-            bArr3[7] = (byte) (i & 255);
-            v7cVar.b(d38Var4, 8, 1);
-            return i4 + 9;
-        }
-        d38 d38Var5 = q7cVar.n;
-        int H = d38Var5.H();
-        d38Var5.O(-2);
-        int i6 = (H * 6) + 2;
-        if (i2 != 0) {
-            d38Var4.K(i6);
-            byte[] bArr4 = d38Var4.a;
-            d38Var5.k(0, i6, bArr4);
-            int i7 = (((bArr4[2] & 255) << 8) | (bArr4[3] & 255)) + i2;
-            bArr4[2] = (byte) ((i7 >> 8) & 255);
-            bArr4[3] = (byte) (i7 & 255);
-        } else {
-            d38Var4 = d38Var5;
-        }
-        v7cVar.b(d38Var4, i6, 1);
-        return i4 + 1 + i6;
+    public final void m(long r56) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yt4.m(long):void");
     }
 
-    public final void e() {
-        q7c q7cVar = this.b;
-        q7cVar.d = 0;
-        q7cVar.p = 0L;
-        q7cVar.q = false;
-        q7cVar.k = false;
-        q7cVar.o = false;
-        q7cVar.m = null;
-        this.f = 0;
-        this.h = 0;
-        this.g = 0;
-        this.i = 0;
-        this.n = false;
+    @Override
+    public final ea4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

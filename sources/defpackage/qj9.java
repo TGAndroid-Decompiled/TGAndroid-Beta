@@ -1,33 +1,29 @@
 package defpackage;
-public abstract class qj9 extends ng0 implements kv4 {
-    public final byte a;
 
-    public qj9(int i, wy2 wy2Var) {
-        super(wy2Var);
-        if (wy2Var != null && wy2Var.getContext() != x44.a) {
-            of6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
-        } else {
-            this.a = i;
+import java.io.Serializable;
+public final class qj9 implements Serializable {
+    public final Throwable a;
+
+    public qj9(Throwable th) {
+        th.getClass();
+        this.a = th;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof qj9) {
+            if (ov5.a(this.a, ((qj9) obj).a)) {
+                return true;
+            }
+            return false;
         }
+        return false;
     }
 
-    @Override
-    public final int getArity() {
-        return this.a;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final jz2 getContext() {
-        return x44.a;
-    }
-
-    @Override
     public final String toString() {
-        if (getCompletion() == null) {
-            ce9.a.getClass();
-            return de9.a(this);
-        }
-        return super.toString();
+        return "Failure(" + this.a + ')';
     }
 }

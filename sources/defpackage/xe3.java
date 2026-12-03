@@ -8,11 +8,11 @@ public final class xe3 implements View.OnClickListener {
     public final Object b;
     public final Object c;
 
-    public xe3(j3c j3cVar) {
+    public xe3(i3c i3cVar) {
         this.a = (byte) 2;
-        this.c = j3cVar;
-        Context context = j3cVar.a.getContext();
-        CharSequence charSequence = j3cVar.h;
+        this.c = i3cVar;
+        Context context = i3cVar.a.getContext();
+        CharSequence charSequence = i3cVar.h;
         ?? obj = new Object();
         obj.e = 4096;
         obj.g = 4096;

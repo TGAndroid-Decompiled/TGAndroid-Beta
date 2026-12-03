@@ -1,24 +1,19 @@
 package defpackage;
 
 import java.util.Map;
-public final class oo6 extends n3 {
-    public final Map.Entry b;
-    public final ro6 c;
+public final class oo6 implements vu4 {
+    public final qo6 a;
 
-    public oo6(Map.Entry entry, ro6 ro6Var) {
-        super((byte) 0, false);
-        this.b = entry;
-        this.c = ro6Var;
+    public oo6(qo6 qo6Var) {
+        this.a = qo6Var;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b.getKey();
-    }
-
-    @Override
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.d(entry.getKey(), entry.getValue());
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        qo6 qo6Var = this.a;
+        qo6Var.getClass();
+        entry.getClass();
+        return new no6(entry, qo6Var);
     }
 }

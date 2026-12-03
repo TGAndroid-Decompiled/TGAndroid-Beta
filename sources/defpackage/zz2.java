@@ -17,12 +17,12 @@ public final class zz2 extends Drawable {
     public final Paint f;
     public final Object g;
 
-    public zz2(ow9 ow9Var) {
-        this.g = ow9Var;
+    public zz2(nw9 nw9Var) {
+        this.g = nw9Var;
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = pf6.M0(2131743112, null);
+        String M0 = of6.M0(2131743112, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(ol.M(11.0f));
@@ -57,13 +57,13 @@ public final class zz2 extends Drawable {
                 int i = bounds2.left;
                 int M = ol.M(6.0f) + bounds2.left;
                 float f = this.e;
-                rectF.set(ol.M(6.0f) + i, bounds2.top, dn9.w(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
-                ow9 ow9Var = (ow9) obj;
-                paint.setColor(lo2.f(ow9Var.x0, -12761513, -1163700));
+                rectF.set(ol.M(6.0f) + i, bounds2.top, cn9.w(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
+                nw9 nw9Var = (nw9) obj;
+                paint.setColor(lo2.f(nw9Var.x0, -12761513, -1163700));
                 canvas.drawRoundRect(rectF, ol.M(9.0f), ol.M(9.0f), paint);
                 Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
                 canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), wt2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (ow9Var.w0) {
+                if (nw9Var.w0) {
                     paint.setColor(-1163700);
                     canvas.drawCircle(rectF.right + ol.M(10.0f), rectF.centerY(), ol.M(4.0f), paint);
                     return;
@@ -89,8 +89,8 @@ public final class zz2 extends Drawable {
             case 0:
                 return (int) (ol.M(23.0f) + this.e);
             default:
-                int w = dn9.w(16.0f, (int) Math.ceil(this.e), ol.M(6.0f));
-                if (((ow9) this.g).w0) {
+                int w = cn9.w(16.0f, (int) Math.ceil(this.e), ol.M(6.0f));
+                if (((nw9) this.g).w0) {
                     i = ol.M(14.0f);
                 } else {
                     i = 0;

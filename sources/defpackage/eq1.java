@@ -11,18 +11,18 @@ public final class eq1 extends AnimatorListenerAdapter {
     public final boolean b;
     public final af0 c;
     public final aw1 d;
-    public final ura e;
+    public final tra e;
     public final boolean f;
     public final pv1 h;
     public final bw1 n;
 
-    public eq1(bw1 bw1Var, boolean z, boolean z2, af0 af0Var, aw1 aw1Var, ura uraVar, boolean z3, pv1 pv1Var) {
+    public eq1(bw1 bw1Var, boolean z, boolean z2, af0 af0Var, aw1 aw1Var, tra traVar, boolean z3, pv1 pv1Var) {
         this.n = bw1Var;
         this.a = z;
         this.b = z2;
         this.c = af0Var;
         this.d = aw1Var;
-        this.e = uraVar;
+        this.e = traVar;
         this.f = z3;
         this.h = pv1Var;
     }

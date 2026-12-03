@@ -1,122 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Messenger;
 import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-public final class ryd extends Fragment {
-    public static final int d = 0;
-    public int a;
-    public osd b;
-    public boolean c;
+import android.os.Parcelable;
+public final class ryd implements Parcelable {
+    public static final Parcelable.Creator<ryd> CREATOR = new ukd((byte) 17);
+    public final Messenger a;
 
-    public final void a(Task task) {
-        if (!this.c) {
-            int i = 1;
-            this.c = true;
-            Activity activity = getActivity();
-            activity.getFragmentManager().beginTransaction().remove(this).commit();
-            int i2 = this.a;
-            if (task != null) {
-                int i3 = k80.b;
-                if (activity.isFinishing()) {
-                    if (Log.isLoggable("AutoResolveHelper", 3)) {
-                        Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
-                        return;
-                    }
-                    return;
-                }
-                Exception exception = task.getException();
-                if (exception instanceof cj9) {
-                    try {
-                        ((cj9) exception).getStatus().c(activity, i2);
-                        return;
-                    } catch (IntentSender.SendIntentException e) {
-                        if (Log.isLoggable("AutoResolveHelper", 6)) {
-                            Log.e("AutoResolveHelper", "Error starting pending intent!", e);
-                            return;
-                        }
-                        return;
-                    }
-                }
-                Intent intent = new Intent();
-                if (task.isSuccessful()) {
-                    u68 u68Var = (u68) task.getResult();
-                    u68Var.getClass();
-                    Parcel obtain = Parcel.obtain();
-                    u68Var.writeToParcel(obtain, 0);
-                    byte[] marshall = obtain.marshall();
-                    obtain.recycle();
-                    intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
-                    i = -1;
-                } else if (exception instanceof no) {
-                    no noVar = (no) exception;
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(noVar.getStatusCode(), noVar.getMessage(), null, null));
-                } else {
-                    if (Log.isLoggable("AutoResolveHelper", 6)) {
-                        Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
-                    }
-                    intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
-                }
-                k80.b(activity, i2, i, intent);
-                return;
+    public ryd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((ryd) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
             }
-            k80.b(activity, i2, 0, new Intent());
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a = getArguments().getInt("requestCode");
-        if (k80.a != getArguments().getLong("initializationElapsedRealtime")) {
-            this.b = null;
-        } else {
-            this.b = (osd) osd.e.get(getArguments().getInt("resolveCallId"));
-        }
-        boolean z = false;
-        if (bundle != null && bundle.getBoolean("delivered")) {
-            z = true;
-        }
-        this.c = z;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        osd osdVar = this.b;
-        if (osdVar != null && osdVar.b == this) {
-            osdVar.b = null;
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        osd osdVar = this.b;
-        if (osdVar != null) {
-            osdVar.b = this;
-            osdVar.a();
-            return;
-        }
-        if (Log.isLoggable("AutoResolveHelper", 5)) {
-            Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
-        }
-        a(null);
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        bundle.putBoolean("delivered", this.c);
-        osd osdVar = this.b;
-        if (osdVar != null && osdVar.b == this) {
-            osdVar.b = null;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

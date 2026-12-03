@@ -29,7 +29,7 @@ public final class so2 extends FrameLayout {
         Paint paint2 = new Paint(1);
         this.d = paint2;
         this.h = 1.0f;
-        e5f.a(this);
+        d5f.a(this);
         tn tnVar = new tn(false, true, true);
         this.b = tnVar;
         tnVar.u(-9866632);
@@ -40,23 +40,23 @@ public final class so2 extends FrameLayout {
         paint.setColor(-14670806);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         FrameLayout frameLayout = new FrameLayout(context);
-        pjb pjbVar = new pjb();
-        pjbVar.a = zl0Var;
-        pjbVar.a();
-        pjbVar.g.setColor(-14670806);
-        pjbVar.invalidateSelf();
-        pjbVar.f = ol.M(1.0f);
-        frameLayout.setBackground(pjbVar);
-        addView(frameLayout, tye.e(40, 40, 17));
-        ImageView k = jg4.k(context, 2131231785);
+        ojb ojbVar = new ojb();
+        ojbVar.a = zl0Var;
+        ojbVar.a();
+        ojbVar.g.setColor(-14670806);
+        ojbVar.invalidateSelf();
+        ojbVar.f = ol.M(1.0f);
+        frameLayout.setBackground(ojbVar);
+        addView(frameLayout, sye.e(40, 40, 17));
+        ImageView k = ig4.k(context, 2131231785);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, tye.e(20, 20, 17));
+        frameLayout.addView(k, sye.e(20, 20, 17));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(2131231786);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, tye.e(20, 20, 17));
+        frameLayout.addView(imageView, sye.e(20, 20, 17));
         imageView.setPivotX(ol.M(10.27f));
         imageView.setPivotY(ol.M(9.58f));
     }
@@ -73,7 +73,7 @@ public final class so2 extends FrameLayout {
             if (z) {
                 f = 0.0f;
             }
-            op8.t(animate.rotation(f), j63.h, 420L);
+            np8.t(animate.rotation(f), j63.h, 420L);
             return;
         }
         if (z) {
@@ -109,7 +109,7 @@ public final class so2 extends FrameLayout {
         if (i <= 0) {
             E = "";
         } else {
-            E = pf6.E(i, ',');
+            E = of6.E(i, ',');
         }
         this.b.t(E, true, true);
         if (this.f != i) {

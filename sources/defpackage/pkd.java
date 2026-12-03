@@ -1,3 +1,4 @@
 package defpackage;
-public final class pkd extends nad implements lld {
+public abstract class pkd extends lad implements ykd {
+    public static final int b = 0;
 }

@@ -15,7 +15,7 @@ public final class lm2 extends mm2 {
     public int j = Integer.MAX_VALUE;
 
     public lm2(FileInputStream fileInputStream) {
-        Charset charset = kv5.a;
+        Charset charset = jv5.a;
         this.c = fileInputStream;
         this.d = new byte[4096];
         this.e = 0;
@@ -25,7 +25,7 @@ public final class lm2 extends mm2 {
 
     public final byte[] A(int i) {
         if (i == 0) {
-            return kv5.b;
+            return jv5.b;
         }
         if (i >= 0) {
             int i2 = this.i;
@@ -42,7 +42,7 @@ public final class lm2 extends mm2 {
                             if (i7 > fileInputStream.available()) {
                                 return null;
                             }
-                        } catch (wv5 e) {
+                        } catch (vv5 e) {
                             e.a = true;
                             throw e;
                         }
@@ -59,9 +59,9 @@ public final class lm2 extends mm2 {
                                 this.i += read;
                                 i6 += read;
                             } else {
-                                throw wv5.e();
+                                throw vv5.e();
                             }
-                        } catch (wv5 e2) {
+                        } catch (vv5 e2) {
                             e2.a = true;
                             throw e2;
                         }
@@ -69,11 +69,11 @@ public final class lm2 extends mm2 {
                     return bArr;
                 }
                 J((i5 - i2) - i3);
-                throw wv5.e();
+                throw vv5.e();
             }
             throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
         }
-        throw wv5.d();
+        throw vv5.d();
     }
 
     public final ArrayList B(int i) {
@@ -88,7 +88,7 @@ public final class lm2 extends mm2 {
                     this.i += read;
                     i2 += read;
                 } else {
-                    throw wv5.e();
+                    throw vv5.e();
                 }
             }
             i -= min;
@@ -141,7 +141,7 @@ public final class lm2 extends mm2 {
                 return j;
             }
         }
-        throw wv5.c();
+        throw vv5.c();
     }
 
     public final void H() {
@@ -163,7 +163,7 @@ public final class lm2 extends mm2 {
             if (i > (Integer.MAX_VALUE - this.i) - this.g) {
                 throw new IOException("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
             }
-            throw wv5.e();
+            throw vv5.e();
         }
     }
 
@@ -199,7 +199,7 @@ public final class lm2 extends mm2 {
                             } else {
                                 throw new IllegalStateException(fileInputStream.getClass() + "#skip returned invalid result: " + skip + "\nThe InputStream implementation is buggy.");
                             }
-                        } catch (wv5 e) {
+                        } catch (vv5 e) {
                             e.a = true;
                             throw e;
                         }
@@ -228,10 +228,10 @@ public final class lm2 extends mm2 {
                 }
             } else {
                 J((i8 - i5) - i3);
-                throw wv5.e();
+                throw vv5.e();
             }
         } else {
-            throw wv5.d();
+            throw vv5.d();
         }
     }
 
@@ -268,14 +268,14 @@ public final class lm2 extends mm2 {
                     } else {
                         throw new IllegalStateException(fileInputStream.getClass() + "#read(byte[]) returned invalid result: " + read + "\nThe InputStream implementation is buggy.");
                     }
-                } catch (wv5 e) {
+                } catch (vv5 e) {
                     e.a = true;
                     throw e;
                 }
             }
             return false;
         }
-        knb.g(jg4.n(i, "refillBuffer() called when ", " bytes were already available in buffer"));
+        jnb.g(ig4.n(i, "refillBuffer() called when ", " bytes were already available in buffer"));
         return false;
     }
 
@@ -317,11 +317,11 @@ public final class lm2 extends mm2 {
                     H();
                     return i3;
                 }
-                throw wv5.e();
+                throw vv5.e();
             }
             throw new IOException("Failed to parse the message.");
         }
-        throw wv5.d();
+        throw vv5.d();
     }
 
     @Override
@@ -372,7 +372,7 @@ public final class lm2 extends mm2 {
                 l61 l61Var = l61.c;
                 return new l61(bArr2);
             }
-            throw wv5.d();
+            throw vv5.d();
         }
     }
 
@@ -441,7 +441,7 @@ public final class lm2 extends mm2 {
             int i = this.e;
             int i2 = this.g;
             if (E <= i - i2) {
-                String str = new String(bArr, i2, E, kv5.a);
+                String str = new String(bArr, i2, E, jv5.a);
                 this.g += E;
                 return str;
             }
@@ -452,13 +452,13 @@ public final class lm2 extends mm2 {
         if (E >= 0) {
             if (E <= this.e) {
                 I(E);
-                String str2 = new String(bArr, this.g, E, kv5.a);
+                String str2 = new String(bArr, this.g, E, jv5.a);
                 this.g += E;
                 return str2;
             }
-            return new String(z(E), kv5.a);
+            return new String(z(E), jv5.a);
         }
-        throw wv5.d();
+        throw vv5.d();
     }
 
     @Override
@@ -482,10 +482,10 @@ public final class lm2 extends mm2 {
                     bArr = z(E);
                 }
             } else {
-                throw wv5.d();
+                throw vv5.d();
             }
         }
-        return gic.a.a(i, E, bArr);
+        return fic.a.a(i, E, bArr);
     }
 
     @Override
@@ -527,7 +527,7 @@ public final class lm2 extends mm2 {
                             J(4);
                             return true;
                         }
-                        throw wv5.b();
+                        throw vv5.b();
                     }
                     y();
                     a(((i >>> 3) << 3) | 4);
@@ -549,7 +549,7 @@ public final class lm2 extends mm2 {
                     i3++;
                 }
             }
-            throw wv5.c();
+            throw vv5.c();
         }
         while (i3 < 10) {
             if (this.g == this.e) {
@@ -561,7 +561,7 @@ public final class lm2 extends mm2 {
                 i3++;
             }
         }
-        throw wv5.c();
+        throw vv5.c();
         return true;
     }
 

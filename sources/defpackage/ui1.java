@@ -15,7 +15,7 @@ public final class ui1 implements ResultCallback {
 
     @Override
     public final void onComplete(Object obj) {
-        es7.f(this.a).d(new x31(this, (List) obj, (byte) 24));
+        ds7.f(this.a).d(new x31(this, (List) obj, (byte) 24));
     }
 
     @Override

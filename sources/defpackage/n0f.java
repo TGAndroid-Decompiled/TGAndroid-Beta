@@ -1,16 +1,59 @@
 package defpackage;
 
-import java.io.IOException;
-public class n0f extends IOException {
-    public static n0f a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static n0f b() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static n0f c() {
-        return new IOException("Protocol message had invalid UTF-8.");
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+public abstract class n0f {
+    public static dk7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i <= 100) {
+            duplicate.position(duplicate.position() + 6);
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    int i3 = duplicate.getInt();
+                    duplicate.position(duplicate.position() + 4);
+                    j = duplicate.getInt() & 4294967295L;
+                    duplicate.position(duplicate.position() + 4);
+                    if (1835365473 == i3) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    j = -1;
+                    break;
+                }
+            }
+            if (j != -1) {
+                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+                duplicate.position(duplicate.position() + 12);
+                long j2 = duplicate.getInt() & 4294967295L;
+                for (int i4 = 0; i4 < j2; i4++) {
+                    int i5 = duplicate.getInt();
+                    long j3 = duplicate.getInt() & 4294967295L;
+                    duplicate.getInt();
+                    if (1164798569 == i5 || 1701669481 == i5) {
+                        duplicate.position((int) (j3 + j));
+                        ?? unbVar = new unb();
+                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                        unbVar.b = duplicate;
+                        unbVar.a = position;
+                        int i6 = position - duplicate.getInt(position);
+                        unbVar.c = i6;
+                        unbVar.d = unbVar.b.getShort(i6);
+                        return unbVar;
+                    }
+                }
+            }
+            xt3.e("Cannot read metadata.");
+            return null;
+        }
+        xt3.e("Cannot read metadata.");
+        return null;
     }
 }

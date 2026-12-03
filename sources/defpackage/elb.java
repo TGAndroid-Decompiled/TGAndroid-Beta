@@ -1,5 +1,13 @@
 package defpackage;
+public final class elb {
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-import android.util.AndroidRuntimeException;
-public final class elb extends AndroidRuntimeException {
+    public elb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+    }
 }

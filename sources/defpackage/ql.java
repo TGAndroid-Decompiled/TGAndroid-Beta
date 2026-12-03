@@ -22,7 +22,7 @@ public final class ql extends FrameLayout {
         int i5;
         un unVar = this.d;
         un unVar2 = this.c;
-        int D = op8.D(42.0f, a.getCurrentActionBarHeight(), 2);
+        int D = np8.D(42.0f, a.getCurrentActionBarHeight(), 2);
         if (this.a) {
             i5 = ol.m;
         } else {

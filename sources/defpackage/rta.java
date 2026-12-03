@@ -1,91 +1,67 @@
 package defpackage;
 
-import java.io.IOException;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import javax.net.SocketFactory;
-public final class rta extends Thread {
-    public final hea a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final ld e;
-    public final ld f;
+public final class rta {
+    public final SocketFactory a;
+    public final ra b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public rta(hea heaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, ld ldVar, ld ldVar2) {
-        this.a = heaVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = ldVar;
-        this.f = ldVar2;
+    public rta(SocketFactory socketFactory, ra raVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = raVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    public final void a(Exception exc) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
+    public final Socket a(InetAddress[] inetAddressArr) {
+        ?? obj = new Object();
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        int length = inetAddressArr.length;
+        int i = 0;
+        ld ldVar = null;
+        short s = 0;
+        int i2 = 0;
+        while (i2 < length) {
+            InetAddress inetAddress = inetAddressArr[i2];
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = s + this.e;
+                ld ldVar2 = new ld(i4, (byte) 16);
+                arrayList.add(new qta(obj, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, ldVar, ldVar2));
+                ldVar = ldVar2;
+                s = i4;
             }
-            if (z) {
-                return;
-            }
-            this.a.G(exc);
-            ((CountDownLatch) this.f.c).countDown();
+            i2++;
+            s = s;
         }
-    }
-
-    public final void b(Socket socket) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.I(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
+        obj.b = arrayList;
+        obj.a = new CountDownLatch(((ArrayList) obj.b).size());
+        ArrayList arrayList2 = (ArrayList) obj.b;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            ((qta) obj2).start();
         }
-    }
-
-    @Override
-    public final void run() {
-        boolean z;
-        Socket socket = null;
-        try {
-            ld ldVar = this.e;
-            if (ldVar != null) {
-                ((CountDownLatch) ldVar.c).await(ldVar.b, TimeUnit.MILLISECONDS);
-            }
-            hea heaVar = this.a;
-            synchronized (heaVar) {
-                if (((Socket) heaVar.c) != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                socket = this.b.createSocket();
-                int i = kx9.a;
-                socket.connect(this.c, this.d);
-                b(socket);
-            }
-        } catch (Exception e) {
-            a(e);
-            if (socket != null) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
-                }
-            }
+        ((CountDownLatch) obj.a).await();
+        Socket socket = (Socket) obj.c;
+        if (socket != null) {
+            return socket;
         }
+        Exception exc = (Exception) obj.d;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new i5d(44, "No viable interface to connect");
     }
 }

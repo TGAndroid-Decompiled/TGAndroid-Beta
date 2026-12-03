@@ -1,32 +1,20 @@
 package defpackage;
+public final class e6f implements wv7 {
+    public static final e6f a = new Object();
+    public static final kd4 b = new kd4("inferenceCommonLogEvent", z00.n(ttb.p(ptd.class, new krd(1))));
+    public static final kd4 c = new kd4("imageInfo", z00.n(ttb.p(ptd.class, new krd(2))));
+    public static final kd4 d = new kd4("subjectSegmenterOptions", z00.n(ttb.p(ptd.class, new krd(3))));
+    public static final kd4 e = new kd4("subjectInfos", z00.n(ttb.p(ptd.class, new krd(4))));
+    public static final kd4 f = new kd4("qualityScores", z00.n(ttb.p(ptd.class, new krd(5))));
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-public abstract class e6f {
-    public static HashMap a(zd1 zd1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", h6f.e((String) zd1Var.a));
-        hashMap2.put("cvc", h6f.e((String) zd1Var.b));
-        hashMap2.put("exp_month", (Integer) zd1Var.m);
-        hashMap2.put("exp_year", (Integer) zd1Var.n);
-        hashMap2.put("name", h6f.e((String) zd1Var.c));
-        hashMap2.put("currency", h6f.e((String) zd1Var.l));
-        hashMap2.put("address_line1", h6f.e((String) zd1Var.d));
-        hashMap2.put("address_line2", h6f.e((String) zd1Var.e));
-        hashMap2.put("address_city", h6f.e((String) zd1Var.f));
-        hashMap2.put("address_zip", h6f.e((String) zd1Var.h));
-        hashMap2.put("address_state", h6f.e((String) zd1Var.g));
-        hashMap2.put("address_country", h6f.e((String) zd1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
-        }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        qmf qmfVar = (qmf) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, qmfVar.a);
+        xv7Var.a(c, qmfVar.b);
+        xv7Var.a(d, qmfVar.c);
+        xv7Var.a(e, qmfVar.d);
+        xv7Var.a(f, qmfVar.e);
     }
 }

@@ -17,19 +17,19 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
-public final class pq2 implements qic {
+public final class pq2 implements pic {
     public final byte a;
     public final int b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public pq2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, pxa pxaVar) {
+    public pq2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, oxa oxaVar) {
         this.a = (byte) 4;
         this.b = i;
         this.c = tL_starGiftUnique;
         this.d = str;
-        this.e = pxaVar;
+        this.e = oxaVar;
     }
 
     @Override
@@ -51,11 +51,11 @@ public final class pq2 implements qic {
                 if (!T) {
                     pd pdVar = new pd(3, null, eVar.getContext());
                     pdVar.q(250L);
-                    zg7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new qq2(pdVar, eVar, i2, j, booleanValue), null);
+                    yg7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new qq2(pdVar, eVar, i2, j, booleanValue), null);
                     return;
                 }
                 long j2 = chat.id;
-                zg7.s1(i2).Y2(-j2, j, false, booleanValue, new iz(eVar, j2, (byte) 1));
+                yg7.s1(i2).Y2(-j2, j, false, booleanValue, new iz(eVar, j2, (byte) 1));
                 return;
             case 1:
                 o04 o04Var = (o04) obj4;
@@ -68,38 +68,38 @@ public final class pq2 implements qic {
                 }
                 if (iArr[0] == i && iArr[1] > 0) {
                     o04Var.dismiss();
-                    t31.g(eVar2, new g9b(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
+                    t31.g(eVar2, new f9b(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
                     return;
                 }
                 return;
             case 2:
                 e eVar3 = (e) obj4;
-                s46 s46Var = (s46) obj2;
-                ((nxa) obj3).a(Boolean.FALSE);
+                r46 r46Var = (r46) obj2;
+                ((mxa) obj3).a(Boolean.FALSE);
                 if (!((Boolean) obj).booleanValue()) {
-                    t31 Q = b41.Y().Q(2131624012, 36, pf6.M0(2131749272, null));
+                    t31 Q = b41.Y().Q(2131624012, 36, of6.M0(2131749272, null));
                     Q.j = 5000;
                     Q.j();
                     return;
-                } else if (LaunchActivity.S() == eVar3 && ygc.t0 == i) {
-                    s46Var.run();
+                } else if (LaunchActivity.S() == eVar3 && xgc.t0 == i) {
+                    r46Var.run();
                     return;
                 } else {
-                    t31 Q2 = b41.Y().Q(2131623990, 36, pf6.M0(2131749273, null));
+                    t31 Q2 = b41.Y().Q(2131623990, 36, of6.M0(2131749273, null));
                     Q2.j = 5000;
                     Q2.j();
                     return;
                 }
             case 3:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                ok5 ok5Var = (ok5) obj3;
+                nk5 nk5Var = (nk5) obj3;
                 Long l = (Long) obj2;
                 TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
                 String str = LaunchActivity.C1;
                 try {
-                    ok5Var.run();
+                    nk5Var.run();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 LaunchActivity.Q();
                 if (tL_storyAlbum == null) {
@@ -113,7 +113,7 @@ public final class pq2 implements qic {
                 Bundle bundle = new Bundle();
                 if (l.longValue() > 0) {
                     bundle.putLong("user_id", l.longValue());
-                    if (l.longValue() == ygc.h(launchActivity.P).e()) {
+                    if (l.longValue() == xgc.h(launchActivity.P).e()) {
                         z = true;
                     }
                     bundle.putBoolean("my_profile", z);
@@ -126,25 +126,25 @@ public final class pq2 implements qic {
             case 4:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
                 String str2 = (String) obj3;
-                pxa pxaVar = (pxa) obj2;
+                oxa oxaVar = (oxa) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    gy7.o(i, tL_starGiftUnique.slug, false);
-                    gy7.v(tL_starGiftUnique, pf6.a0(null, null, 2131749573, str2));
+                    fy7.o(i, tL_starGiftUnique.slug, false);
+                    fy7.v(tL_starGiftUnique, of6.a0(null, null, 2131749573, str2));
                     return;
                 }
-                c3b.v(i, false).O(tL_starGiftUnique.slug);
-                pxaVar.run();
-                gy7.v(tL_starGiftUnique, pf6.a0(null, null, 2131749376, str2));
+                b3b.v(i, false).O(tL_starGiftUnique.slug);
+                oxaVar.run();
+                fy7.v(tL_starGiftUnique, of6.a0(null, null, 2131749376, str2));
                 return;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                zac zacVar = (zac) obj3;
-                t87 t87Var = (t87) obj2;
+                yac yacVar = (yac) obj3;
+                s87 s87Var = (s87) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (zacVar.r() && zacVar.a(t87Var, photoViewer.n5)) {
+                    if (yacVar.r() && yacVar.a(s87Var, photoViewer.n5)) {
                         boolean z2 = photoViewer.m5;
                         r7 r7Var = photoViewer.p0;
                         if (z2) {
@@ -162,12 +162,12 @@ public final class pq2 implements qic {
                 }
                 return;
             case 6:
-                ur9 ur9Var = (ur9) obj4;
+                tr9 tr9Var = (tr9) obj4;
                 jl0 jl0Var = (jl0) obj3;
                 String str4 = (String) obj2;
                 SpannableString spannableString = (SpannableString) obj;
-                if (i == ur9Var.J && ur9Var.y == jl0Var) {
-                    Editable text = ur9Var.f.getText();
+                if (i == tr9Var.J && tr9Var.y == jl0Var) {
+                    Editable text = tr9Var.f.getText();
                     if (TextUtils.equals(str4, text)) {
                         for (vl2 vl2Var : (vl2[]) text.getSpans(0, text.length(), vl2.class)) {
                             text.removeSpan(vl2Var);
@@ -181,7 +181,7 @@ public final class pq2 implements qic {
                                 text.setSpan(vl2VarArr[i3], spanStart, spanEnd, 33);
                             }
                         }
-                        ur9Var.I = str4;
+                        tr9Var.I = str4;
                         return;
                     }
                     return;
@@ -190,18 +190,18 @@ public final class pq2 implements qic {
             case 7:
                 w51 w51Var = (w51) obj4;
                 Context context = (Context) obj3;
-                stb stbVar = (stb) obj2;
+                rtb rtbVar = (rtb) obj2;
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(w51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) x51.b(pf6.M0(2131744862, null), new tka(this.b, context, stbVar, savedStarGift, (byte) 4), stbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) x51.b(of6.M0(2131744862, null), new ska(this.b, context, rtbVar, savedStarGift, (byte) 4), rtbVar, null));
                     w51Var.setText(spannableStringBuilder);
                     return;
                 }
                 return;
             default:
                 DictationAsr.k0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((qic) obj2).a(Integer.valueOf(i));
+                ((pic) obj2).a(Integer.valueOf(i));
                 return;
         }
     }
@@ -214,12 +214,12 @@ public final class pq2 implements qic {
         this.e = arrayList;
     }
 
-    public pq2(nxa nxaVar, e eVar, int i, s46 s46Var) {
+    public pq2(mxa mxaVar, e eVar, int i, r46 r46Var) {
         this.a = (byte) 2;
-        this.d = nxaVar;
+        this.d = mxaVar;
         this.c = eVar;
         this.b = i;
-        this.e = s46Var;
+        this.e = r46Var;
     }
 
     public pq2(Object obj, int i, Object obj2, Object obj3, byte b) {

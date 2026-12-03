@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class nle {
-    public static npa a;
+public final class nle implements wv7 {
+    public static final nle a = new Object();
 
-    public static final void a() {
-        try {
-            npa npaVar = a;
-            if (npaVar == null) {
-                npaVar = (npa) ((s73) ((dm4) cl4.c().b(dm4.class))).o.mo11get();
-                npaVar.getClass();
-                a = npaVar;
-            }
-            if (npaVar != null) {
-                if (npaVar.i) {
-                    if (npaVar != null) {
-                        npaVar.a();
-                        return;
-                    } else {
-                        pv5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            pv5.e("sharedSessionRepository");
+    static {
+        ttb.y(ttb.n(qid.class, new nhd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

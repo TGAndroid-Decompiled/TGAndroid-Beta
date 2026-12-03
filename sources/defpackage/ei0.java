@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class ei0 extends c4 {
-    public static final Parcelable.Creator<ei0> CREATOR = new kcd((byte) 22);
+    public static final Parcelable.Creator<ei0> CREATOR = new jcd((byte) 22);
     public final boolean a;
 
     public ei0(boolean z) {
@@ -24,9 +24,9 @@ public final class ei0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

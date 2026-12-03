@@ -1,26 +1,30 @@
 package defpackage;
+
+import org.telegram.ui.ProfileActivity;
 public final class n09 implements Runnable {
     public final byte a;
-    public final q09 b;
-    public final int c;
+    public final ProfileActivity b;
 
-    public n09(q09 q09Var, int i, byte b) {
+    public n09(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.b = q09Var;
-        this.c = i;
+        this.b = profileActivity;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        q09 q09Var = this.b;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                q09Var.b.e(i, q09Var.d.i(i));
+                profileActivity.k3(true);
                 return;
             default:
-                q09Var.b.e(i, q09Var.d.i(i));
+                pw8 pw8Var = profileActivity.O;
+                if (pw8Var != null) {
+                    pw8Var.f1(14);
+                    profileActivity.k3(false);
+                    return;
+                }
                 return;
         }
     }

@@ -7,7 +7,7 @@ public final class y74 extends u74 {
         if (inputStream.markSupported()) {
             this.a.mark(Integer.MAX_VALUE);
         } else {
-            of6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            nf6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
             throw null;
         }
     }

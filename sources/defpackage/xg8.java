@@ -1,34 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
-public final class xg8 extends ViewOutlineProvider {
+public final class xg8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final View b;
+    public final PhotoViewer c;
 
-    public xg8(Object obj, float f, byte b) {
+    public xg8(PhotoViewer photoViewer, View view, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.c = photoViewer;
+        this.b = view;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        View view = this.b;
+        PhotoViewer photoViewer = this.c;
         switch (b) {
             case 0:
-                float f2 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * ol.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+                photoViewer.B3 = false;
+                photoViewer.i4.run();
+                ol.e3(new c78(this, view, (byte) 13), 100L);
                 return;
             default:
-                float f3 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * ol.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                photoViewer.B3 = false;
+                view.setOutlineProvider(null);
+                ImageView imageView = photoViewer.x3;
+                if (imageView != null) {
+                    imageView.setOutlineProvider(null);
+                }
+                bi8 bi8Var = photoViewer.F2;
+                if (bi8Var != null) {
+                    bi8Var.setOutlineProvider(null);
+                }
+                SurfaceView surfaceView = photoViewer.D2;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(0);
+                    return;
+                }
                 return;
         }
     }

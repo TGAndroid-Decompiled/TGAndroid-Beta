@@ -1,35 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class ty8 implements qic {
+public final class ty8 implements View.OnClickListener {
     public final byte a;
-    public final oz8 b;
+    public final boolean b;
+    public final int c;
+    public final FrameLayout d;
 
-    public ty8(oz8 oz8Var, byte b) {
+    public ty8(FrameLayout frameLayout, boolean z, int i, byte b) {
         this.a = b;
-        this.b = oz8Var;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onClick(View view) {
         byte b = this.a;
-        oz8 oz8Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                oz8Var.f(true);
-                voc vocVar = oz8Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                vocVar.e(i, oz8Var.e.f(i) + 1);
-                e eVar = oz8Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).k3(true);
+                qla qlaVar = (qla) frameLayout;
+                if (qlaVar.e.h() && qlaVar.h.getCurrentPosition() != 0) {
+                    qlaVar.a();
+                    return;
                 }
-                oz8Var.o();
+                int i = this.c;
+                if (z) {
+                    g15 g15Var = new g15(qlaVar.getContext(), i, qlaVar.c, null, null);
+                    g15Var.V0(nk0.a(i).c(qlaVar.c));
+                    g15Var.show();
+                    return;
+                }
+                j05.a1(false, nk0.a(i).b());
                 return;
             default:
-                oz8Var.e.b(new ty8(oz8Var, (byte) 0), (String) obj);
+                toa toaVar = (toa) frameLayout;
+                e eVar = toaVar.y1;
+                if (z) {
+                    toaVar.U0(this.c, toaVar.m1, eVar);
+                    return;
+                }
+                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                nhb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 return;
         }
     }

@@ -13,7 +13,7 @@ public final class ew implements Runnable {
     public static final ew b = new ew((byte) 14);
     public final byte a;
 
-    public ew(yt8 yt8Var, int i) {
+    public ew(xt8 xt8Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -51,7 +51,7 @@ public final class ew implements Runnable {
                 return;
             case 7:
                 try {
-                    int i = l7c.a;
+                    int i = k7c.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
                     if (jz3.j == null) {
                         z = false;
@@ -62,7 +62,7 @@ public final class ew implements Runnable {
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = l7c.a;
+                    int i2 = k7c.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -73,25 +73,25 @@ public final class ew implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                y45[] y45VarArr = ncb.a;
-                es7.f(ygc.t0).k(2, 0);
-                ol.e3(ncb.o, 1000L);
+                x45[] x45VarArr = mcb.a;
+                ds7.f(xgc.t0).k(2, 0);
+                ol.e3(mcb.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                xtb.j = false;
-                xtb.l(false);
+                wtb.j = false;
+                wtb.l(false);
                 return;
             case 12:
-                xtb.k = false;
-                xtb.l(true);
+                wtb.k = false;
+                wtb.l(true);
                 return;
             case 13:
-                hrc hrcVar = hrc.U;
-                if (hrcVar != null) {
-                    grc grcVar = hrcVar.b;
-                    int i3 = grc.h;
-                    ol.r(grcVar.f.O);
+                grc grcVar = grc.U;
+                if (grcVar != null) {
+                    frc frcVar = grcVar.b;
+                    int i3 = frc.h;
+                    ol.r(frcVar.f.O);
                     return;
                 }
                 return;

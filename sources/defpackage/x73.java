@@ -1,5 +1,5 @@
 package defpackage;
-public final class x73 extends s68 {
+public final class x73 extends r68 {
     public final byte c;
     public final float d;
 

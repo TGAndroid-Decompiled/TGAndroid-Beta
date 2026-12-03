@@ -1,4 +1,4 @@
 package defpackage;
 public interface ru3 {
-    void a(nva nvaVar, boolean z, float f, float f2);
+    void a(mva mvaVar, boolean z, float f, float f2);
 }

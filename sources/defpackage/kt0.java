@@ -30,7 +30,7 @@ public final class kt0 implements Runnable {
                 int i = yt0Var.Q;
                 ub ubVar2 = yt0Var.b0;
                 if (currentTime < i) {
-                    ubVar2.i(pf6.M0(2131752941, null), true, true);
+                    ubVar2.i(of6.M0(2131752941, null), true, true);
                     if (yt0Var.s0 == null) {
                         yt0Var.s0 = new SpannableStringBuilder("l");
                         mo2 mo2Var = new mo2(2131231983, 0);
@@ -44,7 +44,7 @@ public final class kt0 implements Runnable {
                     if (t31Var != null) {
                         x21 x21Var = t31Var.e;
                         if ((x21Var instanceof a31) && x21Var.isAttachedToWindow()) {
-                            dn9.r(null, null, 2131752925, new Object[]{yt0.x0(yt0Var.Q - currentTime)}, ((a31) yt0Var.k0.e).b);
+                            cn9.r(null, null, 2131752925, new Object[]{yt0.x0(yt0Var.Q - currentTime)}, ((a31) yt0Var.k0.e).b);
                         }
                     }
                     ol.r(kt0Var);
@@ -54,26 +54,26 @@ public final class kt0 implements Runnable {
                 ubVar2.g(null, true);
                 ub ubVar3 = yt0Var.b0;
                 if (yt0Var.Y) {
-                    H = pf6.M0(2131752942, null);
+                    H = of6.M0(2131752942, null);
                 } else {
-                    H = pf6.H(' ', "BotStarsButtonWithdrawShort", (int) yt0Var.Z);
+                    H = of6.H(' ', "BotStarsButtonWithdrawShort", (int) yt0Var.Z);
                 }
-                ubVar3.i(f5b.Z0(false, H, yt0Var.d0), true, true);
+                ubVar3.i(e5b.Z0(false, H, yt0Var.d0), true, true);
                 return;
             case 1:
                 yt0Var.u0();
                 return;
             case 2:
-                k11.u(yt0Var.getParentActivity(), pf6.M0(2131752929, null));
+                k11.u(yt0Var.getParentActivity(), of6.M0(2131752929, null));
                 return;
             case 3:
                 yt0Var.s0();
                 return;
             case 4:
-                k11.u(yt0Var.getParentActivity(), pf6.M0(2131753005, null));
+                k11.u(yt0Var.getParentActivity(), of6.M0(2131753005, null));
                 return;
             case 5:
-                k11.u(yt0Var.getParentActivity(), pf6.M0(2131753025, null));
+                k11.u(yt0Var.getParentActivity(), of6.M0(2131753025, null));
                 return;
             default:
                 yt0Var.c0.setLoading(false);

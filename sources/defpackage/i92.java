@@ -44,7 +44,7 @@ public final class i92 implements s34 {
 
     @Override
     public final void j(int i) {
-        nl9 focusedEditTextOrNull;
+        ml9 focusedEditTextOrNull;
         boolean z = false;
         j92 j92Var = this.a;
         if (i != 0 && (focusedEditTextOrNull = j92Var.K.getFocusedEditTextOrNull()) != null) {
@@ -65,7 +65,7 @@ public final class i92 implements s34 {
 
     @Override
     public final boolean l() {
-        nl9 m0 = this.a.m0();
+        ml9 m0 = this.a.m0();
         if (m0 == null || m0.length() == 0) {
             return false;
         }
@@ -76,7 +76,7 @@ public final class i92 implements s34 {
     @Override
     public final void m(String str) {
         j92 j92Var = this.a;
-        nl9 m0 = j92Var.m0();
+        ml9 m0 = j92Var.m0();
         if (m0 != null) {
             int n0 = j92Var.n0(m0);
             try {
@@ -101,7 +101,7 @@ public final class i92 implements s34 {
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         om omVar;
         j92 j92Var = this.a;
-        nl9 m0 = j92Var.m0();
+        ml9 m0 = j92Var.m0();
         if (m0 != null) {
             int n0 = j92Var.n0(m0);
             try {
@@ -149,7 +149,7 @@ public final class i92 implements s34 {
     }
 
     @Override
-    public final void g(bcc bccVar) {
+    public final void g(acc accVar) {
     }
 
     @Override
@@ -185,6 +185,6 @@ public final class i92 implements s34 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, int i) {
     }
 }

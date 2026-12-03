@@ -11,10 +11,10 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ky1 extends nda {
+public final class ky1 extends mda {
     public final ChatActivityEnterView H;
 
-    public ky1(ChatActivityEnterView chatActivityEnterView, final Context context, final bw1 bw1Var, zg7 zg7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final pe peVar, stb stbVar) {
+    public ky1(ChatActivityEnterView chatActivityEnterView, final Context context, final bw1 bw1Var, yg7 yg7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final pe peVar, rtb rtbVar) {
         super(context);
         int width;
         this.H = chatActivityEnterView;
@@ -27,19 +27,19 @@ public final class ky1 extends nda {
         this.G = new ArrayList();
         this.r = peer;
         this.s = tL_channels_sendAsPeers;
-        a66 a66Var = new a66((byte) 22, context, this);
-        this.t = a66Var;
-        a66Var.setLayoutParams(tye.c(-2.0f, -2));
-        setContentView(a66Var);
+        z56 z56Var = new z56((byte) 22, context, this);
+        this.t = z56Var;
+        z56Var.setLayoutParams(sye.c(-2.0f, -2));
+        setContentView(z56Var);
         setWidth(-2);
         setHeight(-2);
         setBackgroundDrawable(null);
         Drawable mutate = context.getDrawable(2131232587).mutate();
-        vub.x(a66Var, mutate, xtb.G8, stbVar, PorterDuff.Mode.MULTIPLY);
-        a66Var.setBackground(mutate);
+        uub.x(z56Var, mutate, wtb.G8, rtbVar, PorterDuff.Mode.MULTIPLY);
+        z56Var.setBackground(mutate);
         Rect rect = new Rect();
         mutate.getPadding(rect);
-        a66Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        z56Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
         int M = ol.M(450.0f);
         if (bw1Var == null) {
             width = ol.q.x;
@@ -47,28 +47,28 @@ public final class ky1 extends nda {
             width = bw1Var.m1.getWidth();
         }
         int i = (int) (width * 0.75f);
-        hda hdaVar = new hda(context, i, M);
-        this.o = hdaVar;
-        hdaVar.setOrientation(1);
+        gda gdaVar = new gda(context, i, M);
+        this.o = gdaVar;
+        gdaVar.setOrientation(1);
         TextView textView = new TextView(context);
         this.p = textView;
-        vub.X(textView, xtb.m5, stbVar);
+        uub.X(textView, wtb.m5, rtbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(pf6.M0(2131745315, null));
+        textView.setText(of6.M0(2131745315, null));
         textView.setTypeface(ol.o(), 1);
         int M2 = ol.M(18.0f);
         textView.setPadding(M2, ol.M(12.0f), M2, ol.M(12.0f));
-        hdaVar.addView(textView);
+        gdaVar.addView(textView);
         FrameLayout frameLayout = new FrameLayout(context);
         final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        mc9 mc9Var = new mc9(context, null);
-        this.v = mc9Var;
-        v86 v86Var = new v86();
-        this.w = v86Var;
-        mc9Var.setLayoutManager(v86Var);
-        mc9Var.setAdapter(new ida(stbVar, arrayList, zg7Var, i, peer));
-        mc9Var.j(new jda(this));
-        mc9Var.setOnItemClickListener(new ac9(arrayList, context, bw1Var, z, peVar) {
+        lc9 lc9Var = new lc9(context, null);
+        this.v = lc9Var;
+        u86 u86Var = new u86();
+        this.w = u86Var;
+        lc9Var.setLayoutManager(u86Var);
+        lc9Var.setAdapter(new hda(rtbVar, arrayList, yg7Var, i, peer));
+        lc9Var.j(new ida(this));
+        lc9Var.setOnItemClickListener(new zb9(arrayList, context, bw1Var, z, peVar) {
             public final List b;
             public final Context c;
             public final bw1 d;
@@ -83,17 +83,17 @@ public final class ky1 extends nda {
                 ky1.this.k(this.b, this.c, this.d, this.e, view, i2);
             }
         });
-        mc9Var.setOverScrollMode(2);
-        frameLayout.addView(mc9Var);
+        lc9Var.setOverScrollMode(2);
+        frameLayout.addView(lc9Var);
         View view = new View(context);
         this.u = view;
         Drawable drawable = context.getDrawable(2131231243);
         drawable.setAlpha(153);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, tye.c(4.0f, -1));
-        hdaVar.addView(frameLayout, tye.c(-2.0f, -1));
-        a66Var.addView(hdaVar);
+        frameLayout.addView(view, sye.c(4.0f, -1));
+        gdaVar.addView(frameLayout, sye.c(-2.0f, -1));
+        z56Var.addView(gdaVar);
     }
 
     @Override
@@ -107,7 +107,7 @@ public final class ky1 extends nda {
         chatActivityEnterView.r0 = null;
         int i = 0;
         if (!this.q) {
-            l(new nva[0]);
+            l(new mva[0]);
             chatActivityEnterView.q0.a(true, true, 0.0f);
             return;
         }
@@ -115,7 +115,7 @@ public final class ky1 extends nda {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((nva) obj).d();
+            ((mva) obj).d();
         }
         arrayList.clear();
         super.dismiss();

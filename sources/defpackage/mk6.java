@@ -1,36 +1,29 @@
 package defpackage;
-
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mk6 implements RequestDelegate {
+public final class mk6 implements Runnable {
     public final byte a;
-    public final vk6 b;
-    public final Bundle c;
+    public final uk6 b;
+    public final int c;
 
-    public mk6(vk6 vk6Var, Bundle bundle, byte b) {
+    public mk6(uk6 uk6Var, int i, byte b) {
         this.a = b;
-        this.b = vk6Var;
-        this.c = bundle;
+        this.b = uk6Var;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        uk6 uk6Var = this.b;
+        switch (b) {
             case 0:
-                vk6 vk6Var = this.b;
-                if (tLObject != null) {
-                    ol.d3(new pw5(vk6Var, this.c, tLObject, (byte) 27));
-                    return;
-                } else if (tL_error != null && tL_error.text != null) {
-                    ol.d3(new x96(vk6Var, tL_error, (byte) 19));
-                    return;
-                } else {
-                    return;
-                }
+                ol.d3(new mk6(uk6Var, i, (byte) 1));
+                return;
+            case 1:
+                uk6Var.z(i);
+                return;
             default:
-                ol.d3(new z95(this.b, tL_error, this.c, tLObject, (byte) 18));
+                uk6Var.f.f[i].E(1.0f);
                 return;
         }
     }

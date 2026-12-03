@@ -1,28 +1,36 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_update;
 public final class taa implements Runnable {
     public final byte a;
-    public final dda b;
+    public final cda b;
     public final TL_update.TL_updateNewChannelMessage c;
+    public final long d;
 
-    public taa(dda ddaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+    public taa(cda cdaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
         this.a = b;
-        this.b = ddaVar;
+        this.b = cdaVar;
         this.c = tL_updateNewChannelMessage;
+        this.d = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
+        long j = this.d;
         TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        dda ddaVar = this.b;
+        cda cdaVar = this.b;
         switch (b) {
             case 0:
-                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                cdaVar.getMessagesStorage().e2(-j, arrayList, true, -1, 0, false, null);
                 return;
             default:
-                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
+                cdaVar.getMessagesStorage().e2(-j, arrayList2, true, -1, 0, false, null);
                 return;
         }
     }

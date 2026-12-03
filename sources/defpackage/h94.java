@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 public final class h94 extends c4 {
-    public static final Parcelable.Creator<h94> CREATOR = new z9e((byte) 23);
+    public static final Parcelable.Creator<h94> CREATOR = new y9e((byte) 23);
     public final String a;
     public final byte[] b;
     public final byte[][] c;
@@ -37,7 +37,7 @@ public final class h94 extends c4 {
         int length = iArr.length;
         int i = 0;
         while (i < length) {
-            i = jg4.g(iArr[i], i, 1, arrayList);
+            i = ig4.g(iArr[i], i, 1, arrayList);
         }
         Collections.sort(arrayList);
         return arrayList;
@@ -85,7 +85,7 @@ public final class h94 extends c4 {
     public final boolean equals(Object obj) {
         if (obj instanceof h94) {
             h94 h94Var = (h94) obj;
-            if (lff.a(this.a, h94Var.a) && Arrays.equals(this.b, h94Var.b) && lff.a(c(this.c), c(h94Var.c)) && lff.a(c(this.d), c(h94Var.d)) && lff.a(c(this.e), c(h94Var.e)) && lff.a(c(this.f), c(h94Var.f)) && lff.a(b(this.h), b(h94Var.h)) && lff.a(c(this.n), c(h94Var.n))) {
+            if (kff.a(this.a, h94Var.a) && Arrays.equals(this.b, h94Var.b) && kff.a(c(this.c), c(h94Var.c)) && kff.a(c(this.d), c(h94Var.d)) && kff.a(c(this.e), c(h94Var.e)) && kff.a(c(this.f), c(h94Var.f)) && kff.a(b(this.h), b(h94Var.h)) && kff.a(c(this.n), c(h94Var.n))) {
                 return true;
             }
         }
@@ -153,15 +153,15 @@ public final class h94 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.c(parcel, 3, this.b);
-        w4f.d(parcel, 4, this.c);
-        w4f.d(parcel, 5, this.d);
-        w4f.d(parcel, 6, this.e);
-        w4f.d(parcel, 7, this.f);
-        w4f.g(parcel, 8, this.h);
-        w4f.d(parcel, 9, this.n);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.c(parcel, 3, this.b);
+        v4f.d(parcel, 4, this.c);
+        v4f.d(parcel, 5, this.d);
+        v4f.d(parcel, 6, this.e);
+        v4f.d(parcel, 7, this.f);
+        v4f.g(parcel, 8, this.h);
+        v4f.d(parcel, 9, this.n);
+        v4f.s(parcel, r);
     }
 }

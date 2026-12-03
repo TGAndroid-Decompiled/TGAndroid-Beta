@@ -34,8 +34,8 @@ public final class h73 extends ImageView {
         }
     }
 
-    public h73(r99 r99Var, Context context) {
+    public h73(q99 q99Var, Context context) {
         super(context);
-        this.c = r99Var;
+        this.c = q99Var;
     }
 }

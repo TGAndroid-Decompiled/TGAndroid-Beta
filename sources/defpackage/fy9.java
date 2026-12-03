@@ -1,33 +1,10 @@
 package defpackage;
+public final class fy9 {
+    public final cr4 a;
+    public final pt3 b;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class fy9 extends b2 {
-    public fy9() {
-        super("stsd");
-    }
-
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        xwe.f(0, allocate);
-        xwe.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 8 + b;
-        if (b + 16 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+    public fy9(cr4 cr4Var, pt3 pt3Var) {
+        this.a = cr4Var;
+        this.b = pt3Var;
     }
 }

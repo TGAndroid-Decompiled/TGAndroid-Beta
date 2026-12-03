@@ -1,13 +1,19 @@
 package defpackage;
-public final class wmf {
-    public final Throwable a;
 
-    static {
-        new wmf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
+import java.util.concurrent.Executor;
+public final class wmf {
+    public static final wmf d = new wmf();
+    public final Runnable a;
+    public final Executor b;
+    public wmf c;
+
+    public wmf() {
+        this.a = null;
+        this.b = null;
     }
 
-    public wmf(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public wmf(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

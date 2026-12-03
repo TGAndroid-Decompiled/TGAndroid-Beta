@@ -42,7 +42,7 @@ public final class qh implements View.OnClickListener {
                         a61Var.setLoading(true);
                         TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
                         int i2 = this.b;
-                        tL_payments_getStarsRevenueAdsAccountUrl.peer = zg7.s1(i2).j1(this.c);
+                        tL_payments_getStarsRevenueAdsAccountUrl.peer = yg7.s1(i2).j1(this.c);
                         ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new xl(jk1Var, activity, (byte) 12));
                         return;
                     }

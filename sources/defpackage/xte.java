@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class xte {
-    public final byte a = 1;
+public final class xte implements wv7 {
+    public static final xte a = new Object();
 
-    public abstract Object d();
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
+    }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return d().toString();
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

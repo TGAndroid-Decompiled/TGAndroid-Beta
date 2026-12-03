@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class oh2 implements kn6, b1a {
+public final class oh2 implements jn6, a1a {
     public final qh2 a;
 
     public oh2(qh2 qh2Var) {
@@ -16,23 +16,23 @@ public final class oh2 implements kn6, b1a {
     }
 
     @Override
-    public final am6 D0() {
+    public final zl6 D0() {
         return null;
     }
 
     @Override
-    public final boolean a(ln6 ln6Var, boolean z) {
-        int intValue = ((Integer) ln6Var.getTag()).intValue();
+    public final boolean a(kn6 kn6Var, boolean z) {
+        int intValue = ((Integer) kn6Var.getTag()).intValue();
         qh2 qh2Var = this.a;
         TLObject E = qh2Var.E(intValue);
         if (E instanceof TLRPC.ChannelParticipant) {
-            return qh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, ln6Var);
+            return qh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, kn6Var);
         }
         return false;
     }
 
     @Override
-    public final am6 a1() {
+    public final zl6 a1() {
         return null;
     }
 

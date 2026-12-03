@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class j30 implements ypf {
+public final class j30 implements xpf {
     public long a;
     public Object b;
     public Object c;
@@ -55,13 +55,13 @@ public final class j30 implements ypf {
     public final k30 a() {
         Object obj;
         boolean z;
-        if (!((xxb) this.b).p() && (obj = this.c) != null) {
-            if (((xxb) this.b).b(obj) != -1) {
+        if (!((wxb) this.b).p() && (obj = this.c) != null) {
+            if (((wxb) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            w2f.f(z);
+            v2f.f(z);
         }
         return new k30(this);
     }
@@ -70,18 +70,18 @@ public final class j30 implements ypf {
     public final dy zza() {
         long j = this.a;
         ?? obj = new Object();
-        obj.c = egf.TYPE_THIN;
-        nyd nydVar = new nyd((byte) 11);
-        nydVar.d = ((dye) this.b).e.a();
-        nydVar.b = (vgf) this.c;
-        nydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        obj.e = new umf(nydVar);
-        return new dy((zf4) obj, 0);
+        obj.c = dgf.TYPE_THIN;
+        myd mydVar = new myd((byte) 11);
+        mydVar.d = ((cye) this.b).e.a();
+        mydVar.b = (ugf) this.c;
+        mydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new tmf(mydVar);
+        return new dy((yf4) obj, 0);
     }
 
     public j30() {
         this.a = 0L;
-        this.b = xxb.a;
+        this.b = wxb.a;
         this.c = null;
     }
 

@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class swd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            of6.i(z00.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class swd implements wv7 {
+    public static final swd a = new Object();
+
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        of6.g(i3, wt2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

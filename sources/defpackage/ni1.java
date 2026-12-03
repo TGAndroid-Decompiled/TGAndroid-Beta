@@ -35,33 +35,33 @@ public final class ni1 extends View {
         paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(pg7 pg7Var) {
+    public final void a(og7 og7Var) {
         boolean o;
         boolean z;
-        stb stbVar = this.x.a;
-        if (stbVar != null) {
-            o = stbVar.b();
+        rtb rtbVar = this.x.a;
+        if (rtbVar != null) {
+            o = rtbVar.b();
         } else {
-            o = xtb.I.o();
+            o = wtb.I.o();
         }
         boolean z2 = false;
         Paint paint = this.c;
         Paint paint2 = this.b;
-        if (o && pg7Var.g() != pg7Var.f() && pg7Var.i() == pg7Var.f()) {
-            paint2.setColor(pg7Var.e(1, stbVar));
-            paint.setColor(pg7Var.e(0, stbVar));
+        if (o && og7Var.g() != og7Var.f() && og7Var.i() == og7Var.f()) {
+            paint2.setColor(og7Var.e(1, rtbVar));
+            paint.setColor(og7Var.e(0, rtbVar));
         } else {
-            paint2.setColor(pg7Var.e(0, stbVar));
-            paint.setColor(pg7Var.e(1, stbVar));
+            paint2.setColor(og7Var.e(0, rtbVar));
+            paint.setColor(og7Var.e(1, rtbVar));
         }
-        this.d.setColor(pg7Var.e(2, stbVar));
-        if (pg7Var.g() != pg7Var.f()) {
+        this.d.setColor(og7Var.e(2, rtbVar));
+        if (og7Var.g() != og7Var.f()) {
             z = true;
         } else {
             z = false;
         }
         this.h = z;
-        if (pg7Var.i() != pg7Var.f()) {
+        if (og7Var.i() != og7Var.f()) {
             z2 = true;
         }
         this.n = z2;

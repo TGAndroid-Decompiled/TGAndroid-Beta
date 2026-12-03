@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public interface l02 {
-    psa C();
+    osa C();
 
     boolean L();
 

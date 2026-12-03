@@ -8,9 +8,9 @@ public final class y91 extends FragmentContextView {
     public final byte X0 = 0;
     public final e Y0;
 
-    public y91(r5c r5cVar, Context context, r5c r5cVar2) {
-        super(context, r5cVar2, null, false, null);
-        this.Y0 = r5cVar;
+    public y91(q5c q5cVar, Context context, q5c q5cVar2) {
+        super(context, q5cVar2, null, false, null);
+        this.Y0 = q5cVar;
     }
 
     @Override
@@ -29,9 +29,9 @@ public final class y91 extends FragmentContextView {
                 ul3Var.j(frameLayout, z, true);
                 return;
             default:
-                r5c r5cVar = (r5c) eVar;
-                ul3 ul3Var2 = r5cVar.V0;
-                FrameLayout frameLayout2 = r5cVar.G0;
+                q5c q5cVar = (q5c) eVar;
+                ul3 ul3Var2 = q5cVar.V0;
+                FrameLayout frameLayout2 = q5cVar.G0;
                 if (i == 0) {
                     z = true;
                 }
@@ -40,8 +40,8 @@ public final class y91 extends FragmentContextView {
         }
     }
 
-    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, stb stbVar) {
-        super(context, ia1Var2, w91Var, false, stbVar);
+    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, rtb rtbVar) {
+        super(context, ia1Var2, w91Var, false, rtbVar);
         this.Y0 = ia1Var;
     }
 }

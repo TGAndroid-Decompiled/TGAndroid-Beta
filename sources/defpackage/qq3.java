@@ -1,12 +1,12 @@
 package defpackage;
 
 import java.io.EOFException;
-public final class qq3 implements v7c {
+public final class qq3 implements u7c {
     public final byte[] a = new byte[4096];
 
     @Override
-    public final void b(d38 d38Var, int i, int i2) {
-        d38Var.O(i);
+    public final void b(c38 c38Var, int i, int i2) {
+        c38Var.O(i);
     }
 
     @Override
@@ -23,8 +23,8 @@ public final class qq3 implements v7c {
     }
 
     @Override
-    public final void e(int i, d38 d38Var) {
-        utb.b(this, d38Var, i);
+    public final void e(int i, c38 c38Var) {
+        ttb.b(this, c38Var, i);
     }
 
     @Override
@@ -37,10 +37,10 @@ public final class qq3 implements v7c {
     }
 
     @Override
-    public final void g(dr4 dr4Var) {
+    public final void g(cr4 cr4Var) {
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
+    public final void a(long j, int i, int i2, int i3, t7c t7cVar) {
     }
 }

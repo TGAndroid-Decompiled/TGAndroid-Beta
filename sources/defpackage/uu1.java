@@ -24,17 +24,17 @@ public final class uu1 implements Runnable {
                 return;
             case 1:
                 bw1 bw1Var2 = lv1Var.a;
-                new dq8((e) bw1Var2, 8, true).show();
+                new cq8((e) bw1Var2, 8, true).show();
                 bw1Var2.getMessagesController().N3();
                 return;
             case 2:
                 bw1 bw1Var3 = lv1Var.a;
-                new dq8((e) bw1Var3, 8, true).show();
+                new cq8((e) bw1Var3, 8, true).show();
                 bw1Var3.getMessagesController().N3();
                 return;
             case 3:
                 bw1 bw1Var4 = lv1Var.a;
-                new dq8((e) bw1Var4, 8, true).show();
+                new cq8((e) bw1Var4, 8, true).show();
                 bw1Var4.getMessagesController().N3();
                 return;
             case 4:
@@ -59,7 +59,7 @@ public final class uu1 implements Runnable {
                 return;
             default:
                 bw1 bw1Var7 = lv1Var.a;
-                bw1Var7.showDialog(new dq8((e) bw1Var7, 39, false));
+                bw1Var7.showDialog(new cq8((e) bw1Var7, 39, false));
                 return;
         }
     }

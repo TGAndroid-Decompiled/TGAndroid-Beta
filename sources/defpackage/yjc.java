@@ -1,59 +1,149 @@
 package defpackage;
-public final class yjc {
-    public static final int[] e = {31892, 34236, 39577, 42195, 48118, 51042, 55367, 58893, 63784, 68472, 70749, 76311, 79154, 84390, 87683, 92361, 96236, 102084, 102881, 110507, 110734, 117786, 119615, 126325, 127568, 133589, 136944, 141498, 145311, 150283, 152622, 158308, 161089, 167017};
-    public static final yjc[] f = a();
-    public final byte a;
-    public final int[] b;
-    public final cj0[] c;
-    public final int d;
 
-    public yjc(int i, int[] iArr, cj0... cj0VarArr) {
-        xjc[] xjcVarArr;
-        this.a = i;
-        this.b = iArr;
-        this.c = cj0VarArr;
-        cj0 cj0Var = cj0VarArr[0];
-        byte b = cj0Var.a;
-        int i2 = 0;
-        for (xjc xjcVar : (xjc[]) cj0Var.b) {
-            i2 += (xjcVar.b + b) * xjcVar.a;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public abstract class yjc {
+    public final bt a;
+    public final bt b;
+    public final bt c;
+
+    public yjc(bt btVar, bt btVar2, bt btVar3) {
+        this.a = btVar;
+        this.b = btVar2;
+        this.c = btVar3;
+    }
+
+    public abstract zjc a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        bt btVar = this.c;
+        Class cls2 = (Class) btVar.get(name);
+        if (cls2 == null) {
+            String name2 = cls.getPackage().getName();
+            String simpleName = cls.getSimpleName();
+            Class<?> cls3 = Class.forName(name2 + "." + simpleName + "Parcelizer", false, cls.getClassLoader());
+            btVar.put(cls.getName(), cls3);
+            return cls3;
         }
-        this.d = i2;
+        return cls2;
     }
 
-    public static yjc[] a() {
-        return new yjc[]{new yjc(1, new int[0], new cj0(7, new xjc[]{new xjc(1, 19)}), new cj0(10, new xjc[]{new xjc(1, 16)}), new cj0(13, new xjc[]{new xjc(1, 13)}), new cj0(17, new xjc[]{new xjc(1, 9)})), new yjc(2, new int[]{6, 18}, new cj0(10, new xjc[]{new xjc(1, 34)}), new cj0(16, new xjc[]{new xjc(1, 28)}), new cj0(22, new xjc[]{new xjc(1, 22)}), new cj0(28, new xjc[]{new xjc(1, 16)})), new yjc(3, new int[]{6, 22}, new cj0(15, new xjc[]{new xjc(1, 55)}), new cj0(26, new xjc[]{new xjc(1, 44)}), new cj0(18, new xjc[]{new xjc(2, 17)}), new cj0(22, new xjc[]{new xjc(2, 13)})), new yjc(4, new int[]{6, 26}, new cj0(20, new xjc[]{new xjc(1, 80)}), new cj0(18, new xjc[]{new xjc(2, 32)}), new cj0(26, new xjc[]{new xjc(2, 24)}), new cj0(16, new xjc[]{new xjc(4, 9)})), new yjc(5, new int[]{6, 30}, new cj0(26, new xjc[]{new xjc(1, 108)}), new cj0(24, new xjc[]{new xjc(2, 43)}), new cj0(18, new xjc[]{new xjc(2, 15), new xjc(2, 16)}), new cj0(22, new xjc[]{new xjc(2, 11), new xjc(2, 12)})), new yjc(6, new int[]{6, 34}, new cj0(18, new xjc[]{new xjc(2, 68)}), new cj0(16, new xjc[]{new xjc(4, 27)}), new cj0(24, new xjc[]{new xjc(4, 19)}), new cj0(28, new xjc[]{new xjc(4, 15)})), new yjc(7, new int[]{6, 22, 38}, new cj0(20, new xjc[]{new xjc(2, 78)}), new cj0(18, new xjc[]{new xjc(4, 31)}), new cj0(18, new xjc[]{new xjc(2, 14), new xjc(4, 15)}), new cj0(26, new xjc[]{new xjc(4, 13), new xjc(1, 14)})), new yjc(8, new int[]{6, 24, 42}, new cj0(24, new xjc[]{new xjc(2, 97)}), new cj0(22, new xjc[]{new xjc(2, 38), new xjc(2, 39)}), new cj0(22, new xjc[]{new xjc(4, 18), new xjc(2, 19)}), new cj0(26, new xjc[]{new xjc(4, 14), new xjc(2, 15)})), new yjc(9, new int[]{6, 26, 46}, new cj0(30, new xjc[]{new xjc(2, 116)}), new cj0(22, new xjc[]{new xjc(3, 36), new xjc(2, 37)}), new cj0(20, new xjc[]{new xjc(4, 16), new xjc(4, 17)}), new cj0(24, new xjc[]{new xjc(4, 12), new xjc(4, 13)})), new yjc(10, new int[]{6, 28, 50}, new cj0(18, new xjc[]{new xjc(2, 68), new xjc(2, 69)}), new cj0(26, new xjc[]{new xjc(4, 43), new xjc(1, 44)}), new cj0(24, new xjc[]{new xjc(6, 19), new xjc(2, 20)}), new cj0(28, new xjc[]{new xjc(6, 15), new xjc(2, 16)})), new yjc(11, new int[]{6, 30, 54}, new cj0(20, new xjc[]{new xjc(4, 81)}), new cj0(30, new xjc[]{new xjc(1, 50), new xjc(4, 51)}), new cj0(28, new xjc[]{new xjc(4, 22), new xjc(4, 23)}), new cj0(24, new xjc[]{new xjc(3, 12), new xjc(8, 13)})), new yjc(12, new int[]{6, 32, 58}, new cj0(24, new xjc[]{new xjc(2, 92), new xjc(2, 93)}), new cj0(22, new xjc[]{new xjc(6, 36), new xjc(2, 37)}), new cj0(26, new xjc[]{new xjc(4, 20), new xjc(6, 21)}), new cj0(28, new xjc[]{new xjc(7, 14), new xjc(4, 15)})), new yjc(13, new int[]{6, 34, 62}, new cj0(26, new xjc[]{new xjc(4, 107)}), new cj0(22, new xjc[]{new xjc(8, 37), new xjc(1, 38)}), new cj0(24, new xjc[]{new xjc(8, 20), new xjc(4, 21)}), new cj0(22, new xjc[]{new xjc(12, 11), new xjc(4, 12)})), new yjc(14, new int[]{6, 26, 46, 66}, new cj0(30, new xjc[]{new xjc(3, 115), new xjc(1, 116)}), new cj0(24, new xjc[]{new xjc(4, 40), new xjc(5, 41)}), new cj0(20, new xjc[]{new xjc(11, 16), new xjc(5, 17)}), new cj0(24, new xjc[]{new xjc(11, 12), new xjc(5, 13)})), new yjc(15, new int[]{6, 26, 48, 70}, new cj0(22, new xjc[]{new xjc(5, 87), new xjc(1, 88)}), new cj0(24, new xjc[]{new xjc(5, 41), new xjc(5, 42)}), new cj0(30, new xjc[]{new xjc(5, 24), new xjc(7, 25)}), new cj0(24, new xjc[]{new xjc(11, 12), new xjc(7, 13)})), new yjc(16, new int[]{6, 26, 50, 74}, new cj0(24, new xjc[]{new xjc(5, 98), new xjc(1, 99)}), new cj0(28, new xjc[]{new xjc(7, 45), new xjc(3, 46)}), new cj0(24, new xjc[]{new xjc(15, 19), new xjc(2, 20)}), new cj0(30, new xjc[]{new xjc(3, 15), new xjc(13, 16)})), new yjc(17, new int[]{6, 30, 54, 78}, new cj0(28, new xjc[]{new xjc(1, 107), new xjc(5, 108)}), new cj0(28, new xjc[]{new xjc(10, 46), new xjc(1, 47)}), new cj0(28, new xjc[]{new xjc(1, 22), new xjc(15, 23)}), new cj0(28, new xjc[]{new xjc(2, 14), new xjc(17, 15)})), new yjc(18, new int[]{6, 30, 56, 82}, new cj0(30, new xjc[]{new xjc(5, 120), new xjc(1, 121)}), new cj0(26, new xjc[]{new xjc(9, 43), new xjc(4, 44)}), new cj0(28, new xjc[]{new xjc(17, 22), new xjc(1, 23)}), new cj0(28, new xjc[]{new xjc(2, 14), new xjc(19, 15)})), new yjc(19, new int[]{6, 30, 58, 86}, new cj0(28, new xjc[]{new xjc(3, 113), new xjc(4, 114)}), new cj0(26, new xjc[]{new xjc(3, 44), new xjc(11, 45)}), new cj0(26, new xjc[]{new xjc(17, 21), new xjc(4, 22)}), new cj0(26, new xjc[]{new xjc(9, 13), new xjc(16, 14)})), new yjc(20, new int[]{6, 34, 62, 90}, new cj0(28, new xjc[]{new xjc(3, 107), new xjc(5, 108)}), new cj0(26, new xjc[]{new xjc(3, 41), new xjc(13, 42)}), new cj0(30, new xjc[]{new xjc(15, 24), new xjc(5, 25)}), new cj0(28, new xjc[]{new xjc(15, 15), new xjc(10, 16)})), new yjc(21, new int[]{6, 28, 50, 72, 94}, new cj0(28, new xjc[]{new xjc(4, 116), new xjc(4, 117)}), new cj0(26, new xjc[]{new xjc(17, 42)}), new cj0(28, new xjc[]{new xjc(17, 22), new xjc(6, 23)}), new cj0(30, new xjc[]{new xjc(19, 16), new xjc(6, 17)})), new yjc(22, new int[]{6, 26, 50, 74, 98}, new cj0(28, new xjc[]{new xjc(2, 111), new xjc(7, 112)}), new cj0(28, new xjc[]{new xjc(17, 46)}), new cj0(30, new xjc[]{new xjc(7, 24), new xjc(16, 25)}), new cj0(24, new xjc[]{new xjc(34, 13)})), new yjc(23, new int[]{6, 30, 54, 78, 102}, new cj0(30, new xjc[]{new xjc(4, 121), new xjc(5, 122)}), new cj0(28, new xjc[]{new xjc(4, 47), new xjc(14, 48)}), new cj0(30, new xjc[]{new xjc(11, 24), new xjc(14, 25)}), new cj0(30, new xjc[]{new xjc(16, 15), new xjc(14, 16)})), new yjc(24, new int[]{6, 28, 54, 80, 106}, new cj0(30, new xjc[]{new xjc(6, 117), new xjc(4, 118)}), new cj0(28, new xjc[]{new xjc(6, 45), new xjc(14, 46)}), new cj0(30, new xjc[]{new xjc(11, 24), new xjc(16, 25)}), new cj0(30, new xjc[]{new xjc(30, 16), new xjc(2, 17)})), new yjc(25, new int[]{6, 32, 58, 84, 110}, new cj0(26, new xjc[]{new xjc(8, 106), new xjc(4, 107)}), new cj0(28, new xjc[]{new xjc(8, 47), new xjc(13, 48)}), new cj0(30, new xjc[]{new xjc(7, 24), new xjc(22, 25)}), new cj0(30, new xjc[]{new xjc(22, 15), new xjc(13, 16)})), new yjc(26, new int[]{6, 30, 58, 86, 114}, new cj0(28, new xjc[]{new xjc(10, 114), new xjc(2, 115)}), new cj0(28, new xjc[]{new xjc(19, 46), new xjc(4, 47)}), new cj0(28, new xjc[]{new xjc(28, 22), new xjc(6, 23)}), new cj0(30, new xjc[]{new xjc(33, 16), new xjc(4, 17)})), new yjc(27, new int[]{6, 34, 62, 90, 118}, new cj0(30, new xjc[]{new xjc(8, 122), new xjc(4, 123)}), new cj0(28, new xjc[]{new xjc(22, 45), new xjc(3, 46)}), new cj0(30, new xjc[]{new xjc(8, 23), new xjc(26, 24)}), new cj0(30, new xjc[]{new xjc(12, 15), new xjc(28, 16)})), new yjc(28, new int[]{6, 26, 50, 74, 98, 122}, new cj0(30, new xjc[]{new xjc(3, 117), new xjc(10, 118)}), new cj0(28, new xjc[]{new xjc(3, 45), new xjc(23, 46)}), new cj0(30, new xjc[]{new xjc(4, 24), new xjc(31, 25)}), new cj0(30, new xjc[]{new xjc(11, 15), new xjc(31, 16)})), new yjc(29, new int[]{6, 30, 54, 78, 102, 126}, new cj0(30, new xjc[]{new xjc(7, 116), new xjc(7, 117)}), new cj0(28, new xjc[]{new xjc(21, 45), new xjc(7, 46)}), new cj0(30, new xjc[]{new xjc(1, 23), new xjc(37, 24)}), new cj0(30, new xjc[]{new xjc(19, 15), new xjc(26, 16)})), new yjc(30, new int[]{6, 26, 52, 78, 104, 130}, new cj0(30, new xjc[]{new xjc(5, 115), new xjc(10, 116)}), new cj0(28, new xjc[]{new xjc(19, 47), new xjc(10, 48)}), new cj0(30, new xjc[]{new xjc(15, 24), new xjc(25, 25)}), new cj0(30, new xjc[]{new xjc(23, 15), new xjc(25, 16)})), new yjc(31, new int[]{6, 30, 56, 82, 108, 134}, new cj0(30, new xjc[]{new xjc(13, 115), new xjc(3, 116)}), new cj0(28, new xjc[]{new xjc(2, 46), new xjc(29, 47)}), new cj0(30, new xjc[]{new xjc(42, 24), new xjc(1, 25)}), new cj0(30, new xjc[]{new xjc(23, 15), new xjc(28, 16)})), new yjc(32, new int[]{6, 34, 60, 86, 112, 138}, new cj0(30, new xjc[]{new xjc(17, 115)}), new cj0(28, new xjc[]{new xjc(10, 46), new xjc(23, 47)}), new cj0(30, new xjc[]{new xjc(10, 24), new xjc(35, 25)}), new cj0(30, new xjc[]{new xjc(19, 15), new xjc(35, 16)})), new yjc(33, new int[]{6, 30, 58, 86, 114, 142}, new cj0(30, new xjc[]{new xjc(17, 115), new xjc(1, 116)}), new cj0(28, new xjc[]{new xjc(14, 46), new xjc(21, 47)}), new cj0(30, new xjc[]{new xjc(29, 24), new xjc(19, 25)}), new cj0(30, new xjc[]{new xjc(11, 15), new xjc(46, 16)})), new yjc(34, new int[]{6, 34, 62, 90, 118, 146}, new cj0(30, new xjc[]{new xjc(13, 115), new xjc(6, 116)}), new cj0(28, new xjc[]{new xjc(14, 46), new xjc(23, 47)}), new cj0(30, new xjc[]{new xjc(44, 24), new xjc(7, 25)}), new cj0(30, new xjc[]{new xjc(59, 16), new xjc(1, 17)})), new yjc(35, new int[]{6, 30, 54, 78, 102, 126, 150}, new cj0(30, new xjc[]{new xjc(12, 121), new xjc(7, 122)}), new cj0(28, new xjc[]{new xjc(12, 47), new xjc(26, 48)}), new cj0(30, new xjc[]{new xjc(39, 24), new xjc(14, 25)}), new cj0(30, new xjc[]{new xjc(22, 15), new xjc(41, 16)})), new yjc(36, new int[]{6, 24, 50, 76, 102, 128, 154}, new cj0(30, new xjc[]{new xjc(6, 121), new xjc(14, 122)}), new cj0(28, new xjc[]{new xjc(6, 47), new xjc(34, 48)}), new cj0(30, new xjc[]{new xjc(46, 24), new xjc(10, 25)}), new cj0(30, new xjc[]{new xjc(2, 15), new xjc(64, 16)})), new yjc(37, new int[]{6, 28, 54, 80, 106, 132, 158}, new cj0(30, new xjc[]{new xjc(17, 122), new xjc(4, 123)}), new cj0(28, new xjc[]{new xjc(29, 46), new xjc(14, 47)}), new cj0(30, new xjc[]{new xjc(49, 24), new xjc(10, 25)}), new cj0(30, new xjc[]{new xjc(24, 15), new xjc(46, 16)})), new yjc(38, new int[]{6, 32, 58, 84, 110, 136, 162}, new cj0(30, new xjc[]{new xjc(4, 122), new xjc(18, 123)}), new cj0(28, new xjc[]{new xjc(13, 46), new xjc(32, 47)}), new cj0(30, new xjc[]{new xjc(48, 24), new xjc(14, 25)}), new cj0(30, new xjc[]{new xjc(42, 15), new xjc(32, 16)})), new yjc(39, new int[]{6, 26, 54, 82, 110, 138, 166}, new cj0(30, new xjc[]{new xjc(20, 117), new xjc(4, 118)}), new cj0(28, new xjc[]{new xjc(40, 47), new xjc(7, 48)}), new cj0(30, new xjc[]{new xjc(43, 24), new xjc(22, 25)}), new cj0(30, new xjc[]{new xjc(10, 15), new xjc(67, 16)})), new yjc(40, new int[]{6, 30, 58, 86, 114, 142, 170}, new cj0(30, new xjc[]{new xjc(19, 118), new xjc(6, 119)}), new cj0(28, new xjc[]{new xjc(18, 47), new xjc(31, 48)}), new cj0(30, new xjc[]{new xjc(34, 24), new xjc(34, 25)}), new cj0(30, new xjc[]{new xjc(20, 15), new xjc(61, 16)}))};
+    public final Method c(String str) {
+        bt btVar = this.a;
+        Method method = (Method) btVar.get(str);
+        if (method == null) {
+            System.currentTimeMillis();
+            Method declaredMethod = Class.forName(str, true, yjc.class.getClassLoader()).getDeclaredMethod("read", yjc.class);
+            btVar.put(str, declaredMethod);
+            return declaredMethod;
+        }
+        return method;
     }
 
-    public static yjc b(int i) {
-        int i2 = Integer.MAX_VALUE;
-        int i3 = 0;
-        for (int i4 = 0; i4 < 34; i4++) {
-            int i5 = e[i4];
-            if (i5 == i) {
-                return c(i4 + 7);
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        bt btVar = this.b;
+        Method method = (Method) btVar.get(name);
+        if (method == null) {
+            Class b = b(cls);
+            System.currentTimeMillis();
+            Method declaredMethod = b.getDeclaredMethod("write", cls, yjc.class);
+            btVar.put(cls.getName(), declaredMethod);
+            return declaredMethod;
+        }
+        return method;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        if (!e(i2)) {
+            return i;
+        }
+        return ((zjc) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((zjc) this).e.readParcelable(zjc.class.getClassLoader());
+    }
+
+    public final akc h() {
+        String readString = ((zjc) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
+        try {
+            return (akc) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            qkc.f("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            qkc.f("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            qkc.f("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (!(e4.getCause() instanceof RuntimeException)) {
+                qkc.f("VersionedParcel encountered InvocationTargetException", e4);
+                return null;
             }
-            int bitCount = Integer.bitCount(i5 ^ i);
-            if (bitCount < i2) {
-                i3 = i4 + 7;
-                i2 = bitCount;
+            throw ((RuntimeException) e4.getCause());
+        }
+    }
+
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((zjc) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((zjc) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(akc akcVar) {
+        if (akcVar == null) {
+            ((zjc) this).e.writeString(null);
+            return;
+        }
+        try {
+            ((zjc) this).e.writeString(b(akcVar.getClass()).getName());
+            zjc a = a();
+            try {
+                d(akcVar.getClass()).invoke(null, akcVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
+                }
+            } catch (ClassNotFoundException e) {
+                qkc.f("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                qkc.f("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                qkc.f("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (!(e4.getCause() instanceof RuntimeException)) {
+                    qkc.f("VersionedParcel encountered InvocationTargetException", e4);
+                    return;
+                }
+                throw ((RuntimeException) e4.getCause());
             }
+        } catch (ClassNotFoundException e5) {
+            qkc.f(akcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
         }
-        if (i2 <= 3) {
-            return c(i3);
-        }
-        return null;
-    }
-
-    public static yjc c(int i) {
-        if (i >= 1 && i <= 40) {
-            return f[i - 1];
-        }
-        zf8.d();
-        return null;
-    }
-
-    public final String toString() {
-        return String.valueOf((int) this.a);
     }
 }

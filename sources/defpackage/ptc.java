@@ -1,84 +1,102 @@
 package defpackage;
 
-import java.util.Locale;
-public final class ptc implements Runnable {
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class ptc implements pic {
     public final byte a;
-    public final wtc b;
+    public final vtc b;
 
-    public ptc(wtc wtcVar, byte b) {
+    public ptc(vtc vtcVar, byte b) {
         this.a = b;
-        this.b = wtcVar;
+        this.b = vtcVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        ytc ytcVar;
         String str;
-        String str2;
-        long j;
+        int J0;
         byte b = this.a;
-        boolean z = true;
-        wtc wtcVar = this.b;
+        vtc vtcVar = this.b;
         switch (b) {
             case 0:
-                if (wtcVar.c == 2) {
-                    if (wtcVar.y == 0) {
-                        ve4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                String str2 = (String) obj;
+                if (vtcVar.c == 3 && (ytcVar = vtcVar.h) != null) {
+                    ytcVar.setBusy(false);
+                    if (str2 != null && !str2.trim().isEmpty()) {
+                        vtcVar.n = str2;
+                        vtcVar.h.r(str2);
                         return;
                     }
-                    StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                    sb.append(wtcVar.y);
-                    sb.append(" in=");
-                    sb.append(wtcVar.w);
-                    sb.append("B out=");
-                    sb.append(wtcVar.x);
-                    sb.append("B (ratio ");
-                    if (wtcVar.x > 0) {
-                        str = String.format(Locale.US, "%.2f", Double.valueOf(wtcVar.w / wtcVar.x));
-                    } else {
-                        str = "-";
-                    }
-                    sb.append(str);
-                    sb.append(", expect 3.00 at 48 kHz) source=");
-                    byte b2 = wtcVar.F;
-                    if (b2 == 1) {
-                        str2 = "MediaController";
-                    } else if (b2 == 2) {
-                        str2 = "AudioRecorderV2";
-                    } else {
-                        str2 = "none";
-                    }
-                    dn9.s(str2, sb);
-                    return;
-                }
-                return;
-            case 1:
-                if (wtcVar.c == 2) {
-                    wtcVar.u();
-                    return;
-                }
-                return;
-            case 2:
-                wtcVar.t();
-                bw1 bw1Var = wtcVar.b.a.E3;
-                if (bw1Var != null) {
-                    bw1Var.presentFragment(new oua());
                     return;
                 }
                 return;
             default:
-                if (wtcVar.c != 4) {
-                    z = false;
-                }
-                wtcVar.k("field send preview", false);
-                otc otcVar = wtcVar.L;
-                if (otcVar != null) {
-                    jmc jmcVar = new jmc(wtcVar, otcVar, (byte) 9);
-                    if (z) {
-                        j = 470;
-                    } else {
-                        j = 60;
+                if (!vtcVar.n.trim().isEmpty()) {
+                    c cVar = vtcVar.b;
+                    String trim = vtcVar.n.trim();
+                    if (!trim.isEmpty() && vtcVar.h != null) {
+                        ol.r(vtcVar.m0);
+                        ol.r(vtcVar.l0);
+                        Drawable drawable = null;
+                        if (m9f.a == vtcVar) {
+                            m9f.a = null;
+                        }
+                        dq3 dq3Var = vtcVar.f;
+                        if (dq3Var != null) {
+                            dq3Var.c();
+                            vtcVar.f = null;
+                        }
+                        so3 so3Var = vtcVar.d;
+                        if (so3Var != null) {
+                            so3Var.d();
+                            vtcVar.d = null;
+                        }
+                        vtcVar.e = null;
+                        vtcVar.c = (byte) 3;
+                        ue4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
+                        vtcVar.h.setListening(false);
+                        cVar.e();
+                        if (vtcVar.H == null) {
+                            vtcVar.H = trim;
+                        }
+                        ytc ytcVar2 = vtcVar.h;
+                        boolean z = obj instanceof zn3;
+                        if (z) {
+                            str = ((zn3) obj).a();
+                        } else {
+                            str = null;
+                        }
+                        ytcVar2.setStyleLabel(str);
+                        ytc ytcVar3 = vtcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            zn3 zn3Var = (zn3) obj;
+                            long j = zn3Var.b;
+                            if (j != 0) {
+                                drawable = dm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (zn3Var.d) {
+                                drawable = new oc(chatActivityEnterView.getContext());
+                                if (wtb.I.o()) {
+                                    J0 = -1;
+                                } else {
+                                    int i = wtb.G6;
+                                    int i2 = ChatActivityEnterView.Y7;
+                                    J0 = chatActivityEnterView.J0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        ytcVar3.setStyleIcon(drawable);
+                        vtcVar.h.setReview(true);
+                        vtcVar.h.setBusy(true);
+                        cVar.f(obj, vtcVar.H, new ptc(vtcVar, (byte) 0));
+                        ol.e3(vtcVar.I, 400L);
+                        return;
                     }
-                    ol.e3(jmcVar, j);
                     return;
                 }
                 return;

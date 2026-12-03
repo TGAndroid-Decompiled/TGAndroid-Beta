@@ -1,17 +1,15 @@
 package defpackage;
-public final class b5f implements xv7 {
-    public static final b5f a = new Object();
+public abstract class b5f {
+    public static final p4f a;
+    public static final p4f b;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+        p4f p4fVar = null;
+        try {
+            p4fVar = (p4f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = p4fVar;
+        b = new Object();
     }
 }

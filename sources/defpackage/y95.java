@@ -1,48 +1,65 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class y95 implements RequestDelegate {
+public final class y95 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final int c;
+    public final Object b;
+    public final Object c;
     public final Object d;
+    public final Object e;
 
-    public y95(pf6 pf6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = pf6Var;
-        this.b = z;
-        this.c = i;
+    public y95(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    private final void a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        h5a h5aVar = (h5a) this.e;
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        String lowerCase = ((String) this.b).toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
+                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
+                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
+                        String str = arrayList5.get(i2).keyword.get(i3);
+                        if (lowerCase.equals(str)) {
+                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
+                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
+                        String str2 = arrayList6.get(i5).keyword.get(i6);
+                        if (lowerCase.equals(str2)) {
+                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        arrayList3.addAll(arrayList4);
+        h5aVar.a(arrayList3);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ol.d3(new qt1((ed5) obj, tLObject, this.c, this.b, (byte) 5));
-                return;
-            case 1:
-                pf6 pf6Var = (pf6) obj;
-                if (tLObject instanceof Vector) {
-                    ol.d3(new qt1(pf6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                return;
-        }
-    }
-
-    public y95(as7 as7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = as7Var;
-        this.c = i;
-        this.b = z;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y95.run():void");
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class gt0 extends psa {
+public final class gt0 extends osa {
     @Override
     public final boolean P() {
         return false;

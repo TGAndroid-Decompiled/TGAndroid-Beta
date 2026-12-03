@@ -1,27 +1,53 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
 import android.view.Choreographer;
-public abstract class ykc implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
-
-    public ykc(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+import android.view.Display;
+public final class ykc extends xkc implements Choreographer.FrameCallback {
+    @Override
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, gic.q(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        Display display = this.b.getDisplay(0);
+        if (display != null) {
+            j = (long) (1.0E9d / display.getRefreshRate());
+        } else {
+            amd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
+        }
+        this.d = j;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
     @Override
-    public final void onDisplayAdded(int i) {
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
+    }
+
+    @Override
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            Display display = this.b.getDisplay(0);
+            if (display != null) {
+                j = (long) (1.0E9d / display.getRefreshRate());
+            } else {
+                amd.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
+            }
+            this.d = j;
+        }
     }
 }

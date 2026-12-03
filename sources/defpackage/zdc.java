@@ -1,53 +1,152 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class zdc extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
+public final class zdc extends v7b {
+    public final int a = xgc.t0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public zdc() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public zdc(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
+        }
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = xtb.w0(null, i, false);
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = ol.M(8.5f);
+            i = getBounds().top;
+        } else {
+            M = ol.M(9.3f);
+            i = getBounds().top;
         }
-        textPaint.setFlags(textPaint.getFlags() | 128);
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = wtb.c2;
+            paint.setAlpha(255);
+        }
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(ol.M(3.0f) + i2, f, fArr[0] * ol.p, paint);
+        canvas.drawCircle(ol.M(9.0f) + i2, f, fArr[1] * ol.p, paint);
+        canvas.drawCircle(ol.M(15.0f) + i2, f, fArr[2] * ol.p, paint);
+        f();
     }
 
-    public zdc(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
+    @Override
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
     }
 
-    public zdc(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
+    public final void f() {
+        if (this.g) {
+            if (ds7.f(this.a).g() && !this.i) {
+                ol.e3(new cyb(this, (byte) 11), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + ((float) j);
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
+                float[] fArr3 = this.c;
+                if (i2 > 0) {
+                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (i3 <= 0) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

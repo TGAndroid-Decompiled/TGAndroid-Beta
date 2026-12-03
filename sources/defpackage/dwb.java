@@ -1,145 +1,142 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-public final class dwb extends af0 {
-    public Drawable H;
-    public final boolean I;
-    public float J;
-    public float K;
-    public final nwb L;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class dwb extends View {
+    public mqb a;
+    public mqb b;
+    public boolean c;
+    public final tm d;
+    public final eg0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final mwb r;
 
-    public dwb(nwb nwbVar, Activity activity) {
-        super(activity);
-        this.L = nwbVar;
-        this.I = true;
+    public dwb(mwb mwbVar, Context context) {
+        super(context);
+        this.r = mwbVar;
+        this.d = new tm(this, 0L, 350L, j63.h);
+        eg0 Y = wtb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        ol.i(colorMatrix, 0.35f);
+        ol.m2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 
-    @Override
-    public Drawable getBackground() {
-        return this.H;
+    public final CharSequence a() {
+        mqb mqbVar = this.a;
+        if (mqbVar != null) {
+            return mqbVar.i();
+        }
+        return null;
+    }
+
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new mqb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new mqb(charSequence, 14.0f, ol.o());
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        this.J = 0.0f;
-        this.K = 0.0f;
-        boolean z = this.I;
-        nwb nwbVar = this.L;
-        if (z) {
-            Drawable drawable = this.H;
-            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof nl7)) {
-                if (drawable instanceof BitmapDrawable) {
-                    if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                        canvas.save();
-                        float f = 2.0f / ol.p;
-                        canvas.scale(f, f);
-                        this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                        this.H.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        int measuredHeight = getMeasuredHeight();
-                        float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
-                        int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * nwbVar.A1);
-                        int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * nwbVar.A1);
-                        int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                        int i = (measuredHeight - ceil2) / 2;
-                        this.K = i;
-                        this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                        this.H.draw(canvas);
-                    }
-                }
-            } else {
-                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.H.draw(canvas);
+        float height = getHeight() / 2.0f;
+        RectF rectF = ol.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        mwb mwbVar = this.r;
+        cwb cwbVar = mwbVar.z0;
+        nvb nvbVar = mwbVar.a;
+        wtb.s(this, cwbVar, nvbVar);
+        Paint e = nvbVar.e("paintChatActionBackground");
+        ColorFilter colorFilter = e.getColorFilter();
+        e.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, e);
+        e.setColorFilter(colorFilter);
+        if (mwbVar.O1) {
+            float f = mwbVar.p1;
+            if (f > 0.0f) {
+                int o = lo2.o(-16777216, (int) (f * 255.0f * mwbVar.q1));
+                Paint paint = this.n;
+                paint.setColor(o);
+                canvas.drawRoundRect(rectF, height, height, paint);
             }
         }
-        if (nwbVar.c2) {
-            if (!nwbVar.c.isFinished() && nwbVar.c.computeScrollOffset()) {
-                if (nwbVar.c.getStartX() < nwbVar.Y1 && nwbVar.c.getStartX() > 0) {
-                    nwbVar.Z1 = nwbVar.c.getCurrX();
-                }
-                nwbVar.X0();
-                invalidate();
-            }
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d = this.d.d(this.c);
+        mqb mqbVar = this.a;
+        if (mqbVar != null) {
+            mqbVar.p = getWidth() - ol.M(14.0f);
+            mqbVar.c((getWidth() - this.a.j()) / 2.0f, ((ol.M(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (ol.M(7.0f) * d), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
             canvas.save();
-            float f2 = -nwbVar.Z1;
-            this.J = f2;
-            canvas.translate(f2, 0.0f);
-            super.onDraw(canvas);
+            canvas.scale(d, d, getWidth() / 2.0f, (getHeight() / 2.0f) + ol.M(11.0f));
+            mqb mqbVar2 = this.b;
+            mqbVar2.p = getWidth() - ol.M(14.0f);
+            float M = 0.0f * ol.M(24.0f);
+            mqbVar2.c((getWidth() - this.b.j()) / 2.0f, ol.M(11.0f) + M + (getHeight() / 2.0f), 1.0f, wtb.p1(0.75f, -1), canvas);
             canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        eg0 eg0Var = this.e;
+        eg0Var.setBounds(0, 0, width, height2);
+        eg0Var.draw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        eg0 eg0Var = this.e;
+        if (action == 0) {
+            eg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            eg0Var.setState(new int[]{16842910, 16842919});
+            z = true;
         } else {
-            super.onDraw(canvas);
-        }
-        if (nwbVar.O1) {
-            float f3 = nwbVar.p1;
-            if (f3 > 0.0f) {
-                canvas.drawColor(lo2.o(-16777216, (int) (f3 * 255.0f * nwbVar.q1)));
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                eg0Var.setState(StateSet.NOTHING);
             }
+            z = false;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        nwb nwbVar = this.L;
-        e2d e2dVar = nwbVar.x1;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        e2dVar.getClass();
-        float a = e2d.a(measuredWidth, measuredHeight);
-        nwbVar.A1 = a;
-        if (nwbVar.G1) {
-            setScaleX(a);
-            setScaleY(nwbVar.A1);
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
         }
-        if (nwbVar.b == 2) {
-            getMeasuredWidth();
-            getMeasuredHeight();
-        }
-        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
-        if (nwbVar.d2 != measuredWidth2) {
-            nwbVar.c2 = false;
-            Bitmap bitmap = nwbVar.E1;
-            if (bitmap != null) {
-                int measuredHeight2 = (int) ((getMeasuredHeight() / nwbVar.E1.getHeight()) * bitmap.getWidth());
-                if (measuredHeight2 - getMeasuredWidth() > 100) {
-                    nwbVar.c2 = true;
-                    nwbVar.b2 = (int) ((nwbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
-                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
-                    nwbVar.Z1 = measuredWidth3;
-                    nwbVar.a2 = measuredWidth3;
-                    nwbVar.Y1 = measuredWidth3 * 2.0f;
-                    u(measuredHeight2, getMeasuredHeight());
-                    this.w = true;
-                    nwbVar.X0();
-                }
-            }
-            if (!nwbVar.c2) {
-                u(-1, -1);
-                this.w = false;
-            }
-        }
-        nwbVar.d2 = measuredWidth2;
-    }
-
-    @Override
-    public void setBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
+        return false;
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (this.H != drawable && !super.verifyDrawable(drawable)) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;

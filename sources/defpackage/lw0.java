@@ -13,25 +13,25 @@ public final class lw0 {
         switch (string.hashCode()) {
             case -1829997182:
                 if (string.equals("destructive")) {
-                    this.c = xtb.q7;
+                    this.c = wtb.q7;
                     break;
                 }
                 break;
             case -1367724422:
                 if (string.equals("cancel")) {
-                    this.b = pf6.M0(2131752562, null);
+                    this.b = of6.M0(2131752562, null);
                     return;
                 }
                 break;
             case 3548:
                 if (string.equals("ok")) {
-                    this.b = pf6.M0(2131747545, null);
+                    this.b = of6.M0(2131747545, null);
                     return;
                 }
                 break;
             case 94756344:
                 if (string.equals("close")) {
-                    this.b = pf6.M0(2131751998, null);
+                    this.b = of6.M0(2131751998, null);
                     return;
                 }
                 break;

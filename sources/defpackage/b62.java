@@ -43,7 +43,7 @@ public final class b62 implements TextureView.SurfaceTextureListener {
             surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
         }
         c62 c62Var = this.b;
-        if (c62Var.S && e25.f().a) {
+        if (c62Var.S && d25.f().a) {
             c62Var.d.e.g();
         }
     }

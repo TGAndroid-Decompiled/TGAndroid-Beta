@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class ned extends laf {
-    public final AlertDialog a;
-    public final ppa b;
+import android.content.DialogInterface;
+public abstract class ned extends y66 implements DialogInterface.OnCancelListener {
+    public abstract void a(ru2 ru2Var, int i);
 
-    public ned(ppa ppaVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = ppaVar;
-    }
+    public abstract void b();
 }

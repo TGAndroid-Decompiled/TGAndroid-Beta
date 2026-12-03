@@ -22,9 +22,9 @@ public final class od2 {
     public int n;
     public int o = 45;
     public LinearGradient p;
-    public nl7 q;
+    public ml7 q;
     public int r;
-    public ve6 s;
+    public ue6 s;
     private Path t;
     public Paint u;
     public boolean v;

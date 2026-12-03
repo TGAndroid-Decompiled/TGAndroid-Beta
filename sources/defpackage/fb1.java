@@ -9,7 +9,7 @@ public final class fb1 implements su3 {
     }
 
     @Override
-    public final void a(nva nvaVar, float f, float f2) {
+    public final void a(mva mvaVar, float f, float f2) {
         float f3;
         byte b = this.a;
         lb1 lb1Var = this.b;

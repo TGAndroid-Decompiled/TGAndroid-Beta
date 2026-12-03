@@ -1,47 +1,159 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class nq9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class nq9 extends MetricAffectingSpan {
+    public final qq9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
+    public nq9(qq9 qq9Var, int i, boolean z) {
+        this.a = qq9Var;
+        this.b = i;
+        this.c = z;
+    }
+
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int v0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = ol.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = ol.o1("fonts/rmediumitalic.ttf");
+            } else {
+                typeface = ol.o();
+            }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = ol.o1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = ol.o();
+                }
+            } else if (z) {
+                typeface = ol.o1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
+            }
+        }
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i6 = lka.R0;
+        if (i5 == 14 && this.d) {
+            M = ol.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = ol.M(i6 + 4);
+                    break;
+                case 2:
+                    M = ol.M(i6 + 2);
+                    break;
+                case 3:
+                    M = ol.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = ol.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = ol.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = ol.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = ol.M(i6 - 2);
+                    break;
+                case 10:
+                    M = ol.M(i6 - 2);
+                    break;
+                case 14:
+                    M = ol.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = ol.M(i6 - 2);
+                    break;
+                default:
+                    M = ol.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= ol.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                qq9 qq9Var = this.a;
+                if (i5 == 11) {
+                    if (qq9Var.D()) {
+                        i3 = wtb.Tb;
+                    } else {
+                        i3 = wtb.Nd;
+                    }
+                    v0 = wtb.v0(i3, qq9Var.D);
+                } else if (i5 == 10) {
+                    if (qq9Var.D()) {
+                        i2 = wtb.Wc;
+                    } else {
+                        i2 = wtb.Vc;
+                    }
+                    v0 = wtb.p1(0.5f, wtb.v0(i2, qq9Var.D));
+                } else {
+                    if (qq9Var.D()) {
+                        i = wtb.Wc;
+                    } else {
+                        i = wtb.Vc;
+                    }
+                    v0 = wtb.v0(i, qq9Var.D);
+                }
+                textPaint.setColor(v0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= ol.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = ol.M(2.0f) + textPaint.baselineShift;
         }
     }
 
-    public final boolean b() {
-        if (this.b && this.a >= 1.0f) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (!this.b && this.f == null) {
-            this.c = f;
-            this.d = f2;
-            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-            this.f.setInterpolator(j63.j);
-            this.f.addUpdateListener(new sk(this, view, (byte) 27));
-            this.f.addListener(new aj8((Object) this, (Object) view, (byte) 10));
-            this.f.start();
-        }
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

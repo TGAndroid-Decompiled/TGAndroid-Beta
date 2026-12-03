@@ -21,10 +21,10 @@ public final class hy2 extends m8 {
         }
         View view = oy2Var.h;
         if (view != null) {
-            if (view instanceof r8b) {
-                ((r8b) view).setScaled(false);
-            } else if (view instanceof o8b) {
-                ((o8b) view).setScaled(false);
+            if (view instanceof q8b) {
+                ((q8b) view).setScaled(false);
+            } else if (view instanceof n8b) {
+                ((n8b) view).setScaled(false);
             } else if (view instanceof sy2) {
                 ((sy2) view).setScaled(false);
             }

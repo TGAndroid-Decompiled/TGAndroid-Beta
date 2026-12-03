@@ -3,11 +3,11 @@ package defpackage;
 import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.List;
-public final class lj2 implements ky9, vda, le6, pe6 {
-    public final iy9[] E;
+public final class lj2 implements jy9, uda, ke6, oe6 {
+    public final hy9[] E;
     public final aj2 F;
     public gj2 G;
-    public dr4 H;
+    public cr4 H;
     public c83 I;
     public long J;
     public long K;
@@ -21,58 +21,58 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     public boolean S;
     public final int a;
     public final int[] b;
-    public final dr4[] c;
+    public final cr4[] c;
     public final boolean[] d;
     public final oc3 e;
     public final c83 f;
     public final wp h;
-    public final rdf n;
-    public final o17 r;
+    public final qdf n;
+    public final n17 r;
     public final l41 s;
     public final ArrayList w;
     public final List x;
-    public final iy9 y;
+    public final hy9 y;
 
-    public lj2(int i, int[] iArr, dr4[] dr4VarArr, oc3 oc3Var, c83 c83Var, o17 o17Var, long j, qt3 qt3Var, nt3 nt3Var, rdf rdfVar, wp wpVar, boolean z, long j2, bf9 bf9Var) {
-        o17 o17Var2;
+    public lj2(int i, int[] iArr, cr4[] cr4VarArr, oc3 oc3Var, c83 c83Var, n17 n17Var, long j, qt3 qt3Var, nt3 nt3Var, qdf qdfVar, wp wpVar, boolean z, long j2, af9 af9Var) {
+        n17 n17Var2;
         this.a = i;
         this.b = iArr;
-        this.c = dr4VarArr;
+        this.c = cr4VarArr;
         this.e = oc3Var;
         this.f = c83Var;
         this.h = wpVar;
-        this.n = rdfVar;
-        if (bf9Var != null) {
-            o17Var2 = new o17(bf9Var, (byte) 5);
+        this.n = qdfVar;
+        if (af9Var != null) {
+            n17Var2 = new n17(af9Var, (byte) 5);
         } else {
-            o17Var2 = new o17("ChunkSampleStream");
+            n17Var2 = new n17("ChunkSampleStream");
         }
-        this.r = o17Var2;
+        this.r = n17Var2;
         this.s = new l41((byte) 2);
         ArrayList arrayList = new ArrayList();
         this.w = arrayList;
         this.x = DesugarCollections.unmodifiableList(arrayList);
         int length = iArr.length;
-        this.E = new iy9[length];
+        this.E = new hy9[length];
         this.d = new boolean[length];
         int i2 = length + 1;
         int[] iArr2 = new int[i2];
-        iy9[] iy9VarArr = new iy9[i2];
+        hy9[] hy9VarArr = new hy9[i2];
         qt3Var.getClass();
-        iy9 iy9Var = new iy9(o17Var, qt3Var, nt3Var);
-        this.y = iy9Var;
+        hy9 hy9Var = new hy9(n17Var, qt3Var, nt3Var);
+        this.y = hy9Var;
         iArr2[0] = i;
-        iy9VarArr[0] = iy9Var;
+        hy9VarArr[0] = hy9Var;
         int i3 = 0;
         while (i3 < length) {
-            iy9 iy9Var2 = new iy9(o17Var, null, null);
-            this.E[i3] = iy9Var2;
+            hy9 hy9Var2 = new hy9(n17Var, null, null);
+            this.E[i3] = hy9Var2;
             int i4 = i3 + 1;
-            iy9VarArr[i4] = iy9Var2;
+            hy9VarArr[i4] = hy9Var2;
             iArr2[i4] = this.b[i3];
             i3 = i4;
         }
-        this.F = new aj2(iArr2, iy9VarArr, (byte) 8);
+        this.F = new aj2(iArr2, hy9VarArr, (byte) 8);
         this.J = j;
         this.K = j;
         this.R = Long.MIN_VALUE;
@@ -90,11 +90,11 @@ public final class lj2 implements ky9, vda, le6, pe6 {
             if (i <= B) {
                 this.L = i + 1;
                 nh0 nh0Var = (nh0) this.w.get(i);
-                dr4 dr4Var = nh0Var.d;
-                if (!dr4Var.equals(this.H)) {
-                    this.h.i(this.a, dr4Var, nh0Var.e, nh0Var.f, nh0Var.h);
+                cr4 cr4Var = nh0Var.d;
+                if (!cr4Var.equals(this.H)) {
+                    this.h.i(this.a, cr4Var, nh0Var.e, nh0Var.f, nh0Var.h);
                 }
-                this.H = dr4Var;
+                this.H = cr4Var;
             } else {
                 return;
             }
@@ -114,40 +114,40 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     }
 
     public final void C(c83 c83Var) {
-        iy9[] iy9VarArr;
+        hy9[] hy9VarArr;
         this.I = c83Var;
-        iy9 iy9Var = this.y;
-        iy9Var.l();
-        kt3 kt3Var = iy9Var.h;
+        hy9 hy9Var = this.y;
+        hy9Var.l();
+        kt3 kt3Var = hy9Var.h;
         if (kt3Var != null) {
-            kt3Var.c(iy9Var.e);
-            iy9Var.h = null;
-            iy9Var.g = null;
+            kt3Var.c(hy9Var.e);
+            hy9Var.h = null;
+            hy9Var.g = null;
         }
-        for (iy9 iy9Var2 : this.E) {
-            iy9Var2.l();
-            kt3 kt3Var2 = iy9Var2.h;
+        for (hy9 hy9Var2 : this.E) {
+            hy9Var2.l();
+            kt3 kt3Var2 = hy9Var2.h;
             if (kt3Var2 != null) {
-                kt3Var2.c(iy9Var2.e);
-                iy9Var2.h = null;
-                iy9Var2.g = null;
+                kt3Var2.c(hy9Var2.e);
+                hy9Var2.h = null;
+                hy9Var2.g = null;
             }
         }
         this.r.h0(this);
     }
 
     @Override
-    public final void R0(oe6 oe6Var, long j, long j2, int i) {
-        gj2 gj2Var = (gj2) oe6Var;
-        ie6 ie6Var = new ie6(gj2Var.a, gj2Var.b, j);
+    public final void R0(ne6 ne6Var, long j, long j2, int i) {
+        gj2 gj2Var = (gj2) ne6Var;
+        he6 he6Var = new he6(gj2Var.a, gj2Var.b, j);
         if (i != 0) {
-            u7b u7bVar = gj2Var.r;
-            ie6Var.d = u7bVar.c;
-            ie6Var.e = u7bVar.d;
-            ie6Var.f = j2;
-            ie6Var.g = u7bVar.b;
+            t7b t7bVar = gj2Var.r;
+            he6Var.d = t7bVar.c;
+            he6Var.e = t7bVar.d;
+            he6Var.f = j2;
+            he6Var.g = t7bVar.b;
         }
-        this.h.v(new je6(ie6Var), gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n, i);
+        this.h.v(new ie6(he6Var), gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n, i);
     }
 
     @Override
@@ -163,22 +163,22 @@ public final class lj2 implements ky9, vda, le6, pe6 {
 
     @Override
     public final void b() {
-        iy9[] iy9VarArr;
-        iy9 iy9Var = this.y;
-        iy9Var.G(true);
-        kt3 kt3Var = iy9Var.h;
+        hy9[] hy9VarArr;
+        hy9 hy9Var = this.y;
+        hy9Var.G(true);
+        kt3 kt3Var = hy9Var.h;
         if (kt3Var != null) {
-            kt3Var.c(iy9Var.e);
-            iy9Var.h = null;
-            iy9Var.g = null;
+            kt3Var.c(hy9Var.e);
+            hy9Var.h = null;
+            hy9Var.g = null;
         }
-        for (iy9 iy9Var2 : this.E) {
-            iy9Var2.G(true);
-            kt3 kt3Var2 = iy9Var2.h;
+        for (hy9 hy9Var2 : this.E) {
+            hy9Var2.G(true);
+            kt3 kt3Var2 = hy9Var2.h;
             if (kt3Var2 != null) {
-                kt3Var2.c(iy9Var2.e);
-                iy9Var2.h = null;
-                iy9Var2.g = null;
+                kt3Var2.c(hy9Var2.e);
+                hy9Var2.h = null;
+                hy9Var2.g = null;
             }
         }
         for (mc3 mc3Var : this.e.h) {
@@ -190,15 +190,15 @@ public final class lj2 implements ky9, vda, le6, pe6 {
         c83 c83Var = this.I;
         if (c83Var != null) {
             synchronized (c83Var) {
-                ll8 ll8Var = (ll8) c83Var.E.remove(this);
-                if (ll8Var != null) {
-                    iy9 iy9Var3 = ll8Var.a;
-                    iy9Var3.G(true);
-                    kt3 kt3Var3 = iy9Var3.h;
+                kl8 kl8Var = (kl8) c83Var.E.remove(this);
+                if (kl8Var != null) {
+                    hy9 hy9Var3 = kl8Var.a;
+                    hy9Var3.G(true);
+                    kt3 kt3Var3 = hy9Var3.h;
                     if (kt3Var3 != null) {
                         kt3Var3.c(null);
-                        iy9Var3.h = null;
-                        iy9Var3.g = null;
+                        hy9Var3.h = null;
+                        hy9Var3.g = null;
                     }
                 }
             }
@@ -206,8 +206,8 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     }
 
     @Override
-    public final defpackage.me6 c2(defpackage.oe6 r28, long r29, long r31, java.io.IOException r33, int r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.c2(oe6, long, long, java.io.IOException, int):me6");
+    public final defpackage.le6 c2(defpackage.ne6 r28, long r29, long r31, java.io.IOException r33, int r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.c2(ne6, long, long, java.io.IOException, int):le6");
     }
 
     @Override
@@ -227,50 +227,50 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     }
 
     @Override
-    public final void f0(oe6 oe6Var, long j, long j2) {
-        gj2 gj2Var = (gj2) oe6Var;
+    public final void f0(ne6 ne6Var, long j, long j2) {
+        gj2 gj2Var = (gj2) ne6Var;
         this.G = null;
         oc3 oc3Var = this.e;
         mc3[] mc3VarArr = oc3Var.h;
-        if (gj2Var instanceof lt5) {
-            int e = oc3Var.i.e(((lt5) gj2Var).d);
+        if (gj2Var instanceof kt5) {
+            int e = oc3Var.i.e(((kt5) gj2Var).d);
             mc3 mc3Var = mc3VarArr[e];
             if (mc3Var.d == null) {
                 m41 m41Var = mc3Var.a;
                 m41Var.getClass();
                 hj2 a = m41Var.a();
                 if (a != null) {
-                    fh9 fh9Var = mc3Var.b;
-                    mc3VarArr[e] = new mc3(mc3Var.e, fh9Var, mc3Var.c, mc3Var.a, mc3Var.f, new oi2(a, fh9Var.c, (byte) 1));
+                    eh9 eh9Var = mc3Var.b;
+                    mc3VarArr[e] = new mc3(mc3Var.e, eh9Var, mc3Var.c, mc3Var.a, mc3Var.f, new oi2(a, eh9Var.c, (byte) 1));
                 }
             }
         }
-        ll8 ll8Var = oc3Var.g;
-        if (ll8Var != null) {
-            long j3 = ll8Var.d;
+        kl8 kl8Var = oc3Var.g;
+        if (kl8Var != null) {
+            long j3 = kl8Var.d;
             if (j3 == -9223372036854775807L || gj2Var.n > j3) {
-                ll8Var.d = gj2Var.n;
+                kl8Var.d = gj2Var.n;
             }
-            ll8Var.e.h = true;
+            kl8Var.e.h = true;
         }
-        ie6 ie6Var = new ie6(gj2Var.a, gj2Var.b, j);
-        u7b u7bVar = gj2Var.r;
-        ie6Var.d = u7bVar.c;
-        ie6Var.e = u7bVar.d;
-        ie6Var.f = j2;
-        ie6Var.g = u7bVar.b;
-        je6 je6Var = new je6(ie6Var);
+        he6 he6Var = new he6(gj2Var.a, gj2Var.b, j);
+        t7b t7bVar = gj2Var.r;
+        he6Var.d = t7bVar.c;
+        he6Var.e = t7bVar.d;
+        he6Var.f = j2;
+        he6Var.g = t7bVar.b;
+        ie6 ie6Var = new ie6(he6Var);
         this.n.getClass();
-        this.h.q(je6Var, gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n);
+        this.h.q(ie6Var, gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n);
         this.f.t(this);
     }
 
     @Override
     public final void g() {
-        o17 o17Var = this.r;
-        o17Var.g();
+        n17 n17Var = this.r;
+        n17Var.g();
         this.y.C();
-        if (!o17Var.Z()) {
+        if (!n17Var.Z()) {
             oc3 oc3Var = this.e;
             hi0 hi0Var = oc3Var.l;
             if (hi0Var == null) {
@@ -301,19 +301,19 @@ public final class lj2 implements ky9, vda, le6, pe6 {
             return 0;
         }
         boolean z2 = this.S;
-        iy9 iy9Var = this.y;
-        int x = iy9Var.x(j, z2);
+        hy9 hy9Var = this.y;
+        int x = hy9Var.x(j, z2);
         nh0 nh0Var = this.M;
         if (nh0Var != null) {
-            x = Math.min(x, nh0Var.d(0) - iy9Var.v());
+            x = Math.min(x, nh0Var.d(0) - hy9Var.v());
         }
-        iy9Var.L(x);
+        hy9Var.L(x);
         A();
         return x;
     }
 
     @Override
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         boolean z;
         if (!this.P && z()) {
             z = true;
@@ -322,10 +322,10 @@ public final class lj2 implements ky9, vda, le6, pe6 {
         }
         if (!y() && !z && !this.Q) {
             nh0 nh0Var = this.M;
-            iy9 iy9Var = this.y;
-            if (nh0Var == null || nh0Var.d(0) > iy9Var.v()) {
+            hy9 hy9Var = this.y;
+            if (nh0Var == null || nh0Var.d(0) > hy9Var.v()) {
                 A();
-                return iy9Var.F(em4Var, rb3Var, i, this.S);
+                return hy9Var.F(dm4Var, rb3Var, i, this.S);
             }
             return -3;
         }
@@ -333,8 +333,8 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     }
 
     @Override
-    public final boolean r(defpackage.xe6 r60) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.r(xe6):boolean");
+    public final boolean r(defpackage.we6 r60) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.r(we6):boolean");
     }
 
     @Override
@@ -364,16 +364,16 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     public final nh0 t(int i) {
         ArrayList arrayList = this.w;
         nh0 nh0Var = (nh0) arrayList.get(i);
-        hic.Y(i, arrayList.size(), arrayList);
+        gic.Y(i, arrayList.size(), arrayList);
         this.L = Math.max(this.L, arrayList.size());
         int i2 = 0;
         this.y.o(nh0Var.d(0));
         while (true) {
-            iy9[] iy9VarArr = this.E;
-            if (i2 < iy9VarArr.length) {
-                iy9 iy9Var = iy9VarArr[i2];
+            hy9[] hy9VarArr = this.E;
+            if (i2 < hy9VarArr.length) {
+                hy9 hy9Var = hy9VarArr[i2];
                 i2++;
-                iy9Var.o(nh0Var.d(i2));
+                hy9Var.o(nh0Var.d(i2));
             } else {
                 return nh0Var;
             }
@@ -384,9 +384,9 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     public final void u(long j) {
         int size;
         boolean z;
-        o17 o17Var = this.r;
-        if (!o17Var.V() && !y()) {
-            boolean Z = o17Var.Z();
+        n17 n17Var = this.r;
+        if (!n17Var.V() && !y()) {
+            boolean Z = n17Var.Z();
             List list = this.x;
             oc3 oc3Var = this.e;
             boolean z2 = false;
@@ -405,7 +405,7 @@ public final class lj2 implements ky9, vda, le6, pe6 {
                             return;
                         }
                     }
-                    o17Var.w();
+                    n17Var.w();
                     if (z3) {
                         this.M = (nh0) gj2Var;
                         return;
@@ -431,7 +431,7 @@ public final class lj2 implements ky9, vda, le6, pe6 {
                 z = false;
             }
             if (min < arrayList.size()) {
-                w2f.p(!o17Var.Z());
+                v2f.p(!n17Var.Z());
                 int size3 = arrayList.size();
                 while (true) {
                     if (min < size3) {
@@ -466,24 +466,24 @@ public final class lj2 implements ky9, vda, le6, pe6 {
     }
 
     @Override
-    public final void w(oe6 oe6Var, long j, long j2, boolean z) {
-        gj2 gj2Var = (gj2) oe6Var;
+    public final void w(ne6 ne6Var, long j, long j2, boolean z) {
+        gj2 gj2Var = (gj2) ne6Var;
         this.G = null;
         this.M = null;
-        ie6 ie6Var = new ie6(gj2Var.a, gj2Var.b, j);
-        u7b u7bVar = gj2Var.r;
-        ie6Var.d = u7bVar.c;
-        ie6Var.e = u7bVar.d;
-        ie6Var.f = j2;
-        ie6Var.g = u7bVar.b;
-        je6 je6Var = new je6(ie6Var);
+        he6 he6Var = new he6(gj2Var.a, gj2Var.b, j);
+        t7b t7bVar = gj2Var.r;
+        he6Var.d = t7bVar.c;
+        he6Var.e = t7bVar.d;
+        he6Var.f = j2;
+        he6Var.g = t7bVar.b;
+        ie6 ie6Var = new ie6(he6Var);
         this.n.getClass();
-        this.h.o(je6Var, gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n);
+        this.h.o(ie6Var, gj2Var.c, this.a, gj2Var.d, gj2Var.e, gj2Var.f, gj2Var.h, gj2Var.n);
         if (!z) {
             if (y()) {
                 this.y.G(false);
-                for (iy9 iy9Var : this.E) {
-                    iy9Var.G(false);
+                for (hy9 hy9Var : this.E) {
+                    hy9Var.G(false);
                 }
             } else if (gj2Var instanceof nh0) {
                 ArrayList arrayList = this.w;
@@ -502,11 +502,11 @@ public final class lj2 implements ky9, vda, le6, pe6 {
         if (this.y.v() <= nh0Var.d(0)) {
             int i2 = 0;
             do {
-                iy9[] iy9VarArr = this.E;
-                if (i2 >= iy9VarArr.length) {
+                hy9[] hy9VarArr = this.E;
+                if (i2 >= hy9VarArr.length) {
                     return false;
                 }
-                v = iy9VarArr[i2].v();
+                v = hy9VarArr[i2].v();
                 i2++;
             } while (v <= nh0Var.d(i2));
             return true;

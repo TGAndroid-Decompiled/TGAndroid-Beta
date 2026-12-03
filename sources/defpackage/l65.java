@@ -1,14 +1,107 @@
 package defpackage;
-public final class l65 {
-    public final String a;
-    public int b;
-    public long c = -1;
-    public boolean d = true;
-    public boolean e = false;
-    public final d75 f;
 
-    public l65(d75 d75Var) {
-        this.f = d75Var;
-        this.a = d75Var.c;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class l65 implements AutoCloseable {
+    public final byte[] a;
+    public boolean b;
+
+    public l65(byte[] bArr) {
+        if (bArr != null) {
+            this.a = (byte[]) bArr.clone();
+        } else {
+            nf6.i("Missing recovery phrase");
+            throw null;
+        }
+    }
+
+    public static boolean e(byte b) {
+        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void a() {
+        if (!this.b) {
+            return;
+        }
+        jnb.g("Recovery phrase is closed");
+    }
+
+    public final synchronized l65 b() {
+        a();
+        return new l65(this.a);
+    }
+
+    public final synchronized byte[] c() {
+        a();
+        return (byte[]) this.a.clone();
+    }
+
+    @Override
+    public final synchronized void close() {
+        Arrays.fill(this.a, (byte) 0);
+        this.b = true;
+    }
+
+    public final synchronized boolean d() {
+        boolean z;
+        if (g() == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return z;
+    }
+
+    public final synchronized ArrayList f() {
+        ArrayList arrayList;
+        a();
+        arrayList = new ArrayList();
+        int i = 0;
+        while (i < this.a.length) {
+            while (true) {
+                byte[] bArr = this.a;
+                if (i >= bArr.length || !e(bArr[i])) {
+                    break;
+                }
+                i++;
+            }
+            int i2 = i;
+            while (true) {
+                byte[] bArr2 = this.a;
+                if (i2 >= bArr2.length || e(bArr2[i2])) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 > i) {
+                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
+            }
+            i = i2;
+        }
+        return arrayList;
+    }
+
+    public final synchronized int g() {
+        int i;
+        a();
+        i = 0;
+        boolean z = false;
+        for (byte b : this.a) {
+            if (e(b)) {
+                z = false;
+            } else if (!z) {
+                i++;
+                z = true;
+            }
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return "SecretPhrase[redacted]";
     }
 }

@@ -13,7 +13,7 @@ public final class a90 {
             this.c = file;
             return;
         }
-        h7d.j("Null sessionId");
+        g7d.j("Null sessionId");
         throw null;
     }
 

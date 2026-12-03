@@ -1,27 +1,15 @@
 package defpackage;
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class j3d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+import java.util.TimeZone;
+public abstract class j3d {
+    public static String a;
+    public static i3d b;
 
-    public final String a() {
-        boolean a = k3d.a();
-        float f = this.d;
-        if (a) {
-            return Math.round(f) + "°C";
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
         }
-        return dn9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+        return false;
     }
 }

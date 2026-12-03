@@ -1,42 +1,35 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class yu8 implements ValueAnimator.AnimatorUpdateListener {
+public final class yu8 implements View.OnClickListener {
     public final byte a;
     public final ProfileActivity b;
+    public final String c;
 
-    public yu8(ProfileActivity profileActivity, byte b) {
+    public yu8(ProfileActivity profileActivity, String str, byte b) {
         this.a = b;
         this.b = profileActivity;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void onClick(View view) {
         byte b = this.a;
+        String str = this.c;
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
                 RectF rectF = ProfileActivity.Z6;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.i4(true);
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.i4(true);
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                Activity parentActivity = profileActivity.getParentActivity();
+                k11.u(parentActivity, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
                 return;
             default:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.o3(valueAnimator.getAnimatedFraction());
+                RectF rectF2 = ProfileActivity.Z6;
+                Activity parentActivity2 = profileActivity.getParentActivity();
+                k11.u(parentActivity2, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
                 return;
         }
     }

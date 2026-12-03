@@ -9,13 +9,13 @@ import android.util.Log;
 public class WearAuthListenerService extends Service implements ph1 {
     public static final int r = 0;
     public ComponentName a;
-    public def b;
-    public pgd c;
+    public cef b;
+    public ogd c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final lnd n = new lnd(new Object());
+    public final knd n = new knd(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements ph1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new def(this, looper);
+        this.b = new cef(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new pgd(this);
+        this.c = new ogd(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements ph1 {
         }
         synchronized (this.f) {
             this.h = true;
-            def defVar = this.b;
-            if (defVar != null) {
-                defVar.getLooper().quit();
-                defVar.a("quit");
+            cef cefVar = this.b;
+            if (cefVar != null) {
+                cefVar.getLooper().quit();
+                cefVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements ph1 {
     }
 
     @Override
-    public final void a(zpd zpdVar) {
+    public final void a(ypd ypdVar) {
     }
 
     @Override
-    public final void b(zpd zpdVar) {
+    public final void b(ypd ypdVar) {
     }
 
     @Override
-    public final void c(zpd zpdVar) {
+    public final void c(ypd ypdVar) {
     }
 
     @Override
-    public final void d(zpd zpdVar) {
+    public final void d(ypd ypdVar) {
     }
 }

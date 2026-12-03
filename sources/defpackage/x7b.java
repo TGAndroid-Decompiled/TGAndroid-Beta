@@ -1,22 +1,26 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class x7b extends BasePendingResult {
-    public final byte o;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class x7b extends FrameLayout {
+    public final float a;
+    public final y7b b;
 
-    public x7b(gdd gddVar, byte b) {
-        super(gddVar);
-        this.o = b;
+    public x7b(y7b y7bVar, Context context, float f) {
+        super(context);
+        this.b = y7bVar;
+        this.a = f;
     }
 
     @Override
-    public final tj9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new iod(status, (byte) 0);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        t31.a(this.b.c, new sy(this, (byte) 19));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        t31.h(this.b.c);
     }
 }

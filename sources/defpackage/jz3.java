@@ -17,15 +17,15 @@ public final class jz3 {
     public final boolean g;
     public final dd3 h;
 
-    public jz3(pq4 pq4Var) {
+    public jz3(oq4 oq4Var) {
         ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
         this.a = reentrantReadWriteLock;
         this.c = (byte) 3;
-        iz3 iz3Var = pq4Var.a;
+        iz3 iz3Var = oq4Var.a;
         this.f = iz3Var;
-        boolean z = pq4Var.b;
+        boolean z = oq4Var.b;
         this.g = z;
-        this.h = pq4Var.c;
+        this.h = oq4Var.c;
         this.d = new Handler(Looper.getMainLooper());
         this.b = new dt(0);
         ak akVar = new ak(this);
@@ -106,7 +106,7 @@ public final class jz3 {
                 this.a.writeLock().unlock();
             }
         }
-        knb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+        jnb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
     }
 
     public final void d(Throwable th) {
@@ -129,7 +129,7 @@ public final class jz3 {
     }
 
     public final void f(gz3 gz3Var) {
-        a3f.a(gz3Var, "initCallback cannot be null");
+        z2f.a(gz3Var, "initCallback cannot be null");
         this.a.writeLock().lock();
         try {
             if (this.c != 1 && this.c != 2) {

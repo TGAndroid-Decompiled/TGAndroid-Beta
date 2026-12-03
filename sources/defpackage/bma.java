@@ -3,50 +3,68 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class bma extends zc9 {
-    public final vla a;
+public final class bma extends yc9 {
+    public final ula a;
+    public final toa b;
 
-    public bma(vla vlaVar) {
-        this.a = vlaVar;
+    public bma(toa toaVar, ula ulaVar) {
+        this.b = toaVar;
+        this.a = ulaVar;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
         boolean z;
         boolean z2;
-        if (view instanceof yoa) {
-            yoa yoaVar = (yoa) view;
-            vla vlaVar = this.a;
-            vlaVar.n.getClass();
-            int S = RecyclerView.S(yoaVar);
-            int i = vlaVar.r.J;
+        ula ulaVar = this.a;
+        int i = 0;
+        if (ulaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            vla vlaVar = ulaVar.x;
+            vlaVar.z1();
+            if (S <= vlaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = ol.M(2.0f);
+            }
+            if (!ulaVar.x.C1(S)) {
+                i = ol.M(2.0f);
+            }
+            rect.right = i;
+        } else if (view instanceof xoa) {
+            xoa xoaVar = (xoa) view;
+            ulaVar.h.getClass();
+            int S2 = RecyclerView.S(xoaVar);
+            int i2 = ulaVar.x.J;
             boolean z3 = true;
-            if (S < i) {
+            if (S2 < i2) {
                 z = true;
             } else {
                 z = false;
             }
-            yoaVar.b0 = z;
-            int i2 = S % i;
-            if (i2 == 0) {
+            xoaVar.b0 = z;
+            int i3 = S2 % i2;
+            if (i3 == 0) {
                 z2 = true;
             } else {
                 z2 = false;
             }
-            yoaVar.W = z2;
-            if (i2 != i - 1) {
+            xoaVar.W = z2;
+            if (i3 != i2 - 1) {
                 z3 = false;
             }
-            yoaVar.a0 = z3;
+            xoaVar.a0 = z3;
             rect.left = 0;
             rect.top = 0;
             rect.bottom = 0;
             rect.right = 0;
-            return;
+        } else {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
         }
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

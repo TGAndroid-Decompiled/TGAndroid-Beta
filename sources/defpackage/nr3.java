@@ -8,13 +8,13 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 public final class nr3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(gl0.class, ij5.class, hd4.class, zl5.class, gtb.class, ab6.class, et5.class));
+    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(gl0.class, hj5.class, gd4.class, yl5.class, ftb.class, za6.class, dt5.class));
     public static final Map q;
     public String a;
     public boolean d;
     public boolean h;
     public final ArrayList i;
-    public final ot5 j;
+    public final nt5 j;
     public final ArrayList k;
     public final kr3 l;
     public final ArrayList n;
@@ -29,22 +29,22 @@ public final class nr3 {
     static {
         HashMap hashMap = new HashMap();
         hashMap.put(gl0.class, new hl0((byte) 0));
-        hashMap.put(ij5.class, new hl0((byte) 2));
-        hashMap.put(hd4.class, new hl0((byte) 1));
-        hashMap.put(zl5.class, new hl0((byte) 3));
-        hashMap.put(gtb.class, new hl0((byte) 8));
-        hashMap.put(ab6.class, new hl0((byte) 6));
-        hashMap.put(et5.class, new hl0((byte) 4));
+        hashMap.put(hj5.class, new hl0((byte) 2));
+        hashMap.put(gd4.class, new hl0((byte) 1));
+        hashMap.put(yl5.class, new hl0((byte) 3));
+        hashMap.put(ftb.class, new hl0((byte) 8));
+        hashMap.put(za6.class, new hl0((byte) 6));
+        hashMap.put(dt5.class, new hl0((byte) 4));
         q = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public nr3(ArrayList arrayList, ot5 ot5Var, ArrayList arrayList2) {
+    public nr3(ArrayList arrayList, nt5 nt5Var, ArrayList arrayList2) {
         ArrayList arrayList3 = new ArrayList();
         this.n = arrayList3;
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         this.o = linkedHashSet;
         this.i = arrayList;
-        this.j = ot5Var;
+        this.j = nt5Var;
         this.k = arrayList2;
         kr3 kr3Var = new kr3((byte) 0);
         this.l = kr3Var;
@@ -61,34 +61,34 @@ public final class nr3 {
         this.o.add(y1Var);
     }
 
-    public final void b(a38 a38Var) {
-        ha6 ha6Var = a38Var.b;
-        ha6Var.a();
-        ArrayList arrayList = ha6Var.c;
+    public final void b(z28 z28Var) {
+        ga6 ga6Var = z28Var.b;
+        ga6Var.a();
+        ArrayList arrayList = ga6Var.c;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ga6 ga6Var = (ga6) obj;
-            z28 z28Var = a38Var.a;
-            ga6Var.g();
-            ym6 ym6Var = (ym6) z28Var.e;
-            ga6Var.e = ym6Var;
-            if (ym6Var != null) {
-                ym6Var.f = ga6Var;
+            fa6 fa6Var = (fa6) obj;
+            y28 y28Var = z28Var.a;
+            fa6Var.g();
+            xm6 xm6Var = (xm6) y28Var.e;
+            fa6Var.e = xm6Var;
+            if (xm6Var != null) {
+                xm6Var.f = fa6Var;
             }
-            ga6Var.f = z28Var;
-            z28Var.e = ga6Var;
-            ym6 ym6Var2 = (ym6) z28Var.b;
-            ga6Var.b = ym6Var2;
-            if (((ym6) ga6Var.e) == null) {
-                ym6Var2.c = ga6Var;
+            fa6Var.f = y28Var;
+            y28Var.e = fa6Var;
+            xm6 xm6Var2 = (xm6) y28Var.b;
+            fa6Var.b = xm6Var2;
+            if (((xm6) fa6Var.e) == null) {
+                xm6Var2.c = fa6Var;
             }
-            String str = ga6Var.g;
+            String str = fa6Var.g;
             LinkedHashMap linkedHashMap = this.m;
             if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, ga6Var);
+                linkedHashMap.put(str, fa6Var);
             }
         }
     }
@@ -127,10 +127,10 @@ public final class nr3 {
 
     public final void e(y1 y1Var) {
         if (h() == y1Var) {
-            jg4.v(1, this.n);
+            ig4.v(1, this.n);
         }
-        if (y1Var instanceof a38) {
-            b((a38) y1Var);
+        if (y1Var instanceof z28) {
+            b((z28) y1Var);
         }
         y1Var.d();
     }

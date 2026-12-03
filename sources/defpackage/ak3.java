@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class ak3 implements zz1, fhb {
+public final class ak3 implements zz1, ehb {
     public final rl3 a;
 
     public ak3(rl3 rl3Var) {
@@ -40,11 +40,11 @@ public final class ak3 implements zz1, fhb {
     public final void L0(CharSequence charSequence, boolean z, boolean z2) {
         rl3 rl3Var = this.a;
         ol.e3(new aj3(rl3Var, (byte) 18), 100L);
-        hka hkaVar = rl3Var.I2;
-        if (hkaVar != null) {
+        gka gkaVar = rl3Var.I2;
+        if (gkaVar != null) {
             if (z) {
-                if (hkaVar.h) {
-                    hkaVar.e(charSequence, true);
+                if (gkaVar.h) {
+                    gkaVar.e(charSequence, true);
                     return;
                 }
                 return;
@@ -65,7 +65,7 @@ public final class ak3 implements zz1, fhb {
     }
 
     @Override
-    public final jhb b(long j) {
+    public final ihb b(long j) {
         mi3 mi3Var;
         gk3 gk3Var = this.a.F0;
         if (gk3Var != null) {
@@ -73,7 +73,7 @@ public final class ak3 implements zz1, fhb {
         } else {
             mi3Var = null;
         }
-        return jhb.c(mi3Var);
+        return ihb.c(mi3Var);
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class ak3 implements zz1, fhb {
     }
 
     @Override
-    public final void c(long j, hwa hwaVar) {
+    public final void c(long j, gwa gwaVar) {
         rl3 rl3Var = this.a;
         if (rl3Var.F0 != null) {
             rl3Var.R4(false, true);
@@ -93,10 +93,10 @@ public final class ak3 implements zz1, fhb {
             } else {
                 rl3Var.F0.T.g1(0, 0);
             }
-            rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, hwaVar, (byte) 2));
+            rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, gwaVar, (byte) 2));
             return;
         }
-        hwaVar.run();
+        gwaVar.run();
     }
 
     @Override
@@ -126,7 +126,7 @@ public final class ak3 implements zz1, fhb {
         if (rl3Var.E2 != null && !arrayList.isEmpty()) {
             ArrayList arrayList2 = new ArrayList();
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(oj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
+                arrayList2.add(nj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
             }
             rl3Var.E2.r(rl3Var, arrayList2, charSequence, false, z, i, i2, null);
         }

@@ -11,14 +11,14 @@ import android.view.MotionEvent;
 public final class nd2 {
     public final ld2 a;
     public boolean b;
-    public nqb c;
-    public nqb d;
+    public mqb c;
+    public mqb d;
     public t51 e;
     public t51 f;
     public StaticLayout g;
     public StaticLayout h;
-    public ka6 i;
-    public oa6 j;
+    public ja6 i;
+    public na6 j;
     public boolean k;
     public Drawable l;
     public int m;
@@ -28,7 +28,7 @@ public final class nd2 {
     public int q;
     public int r;
     public int s;
-    public kg9 t;
+    public jg9 t;
     public boolean u;
     public boolean v;
 
@@ -71,8 +71,8 @@ public final class nd2 {
             i = 0;
         }
         float M2 = (f2 - ol.M(10 + i)) - ld2Var.getExtraTextX();
-        o87 o87Var = ld2Var.L;
-        if (o87Var != null && !o87Var.i) {
+        n87 n87Var = ld2Var.L;
+        if (n87Var != null && !n87Var.i) {
             i2 = (int) ld2Var.v3;
         } else {
             float f3 = 12.0f;
@@ -117,9 +117,9 @@ public final class nd2 {
         }
         if (((z && !ld2Var.Rc) || this.j != null) && this.g != null) {
             if (this.i == null) {
-                ka6 ka6Var = new ka6(ld2Var);
-                this.i = ka6Var;
-                ka6Var.d = new vc2(ld2Var, (byte) 0);
+                ja6 ja6Var = new ja6(ld2Var);
+                this.i = ja6Var;
+                ja6Var.d = new vc2(ld2Var, (byte) 0);
             }
             int M6 = (ol.M(10.0f) + M3) - this.o;
             int M7 = ol.M(22.0f) + i4;
@@ -135,39 +135,39 @@ public final class nd2 {
                             Spannable spannable = (Spannable) this.g.getText();
                             CharacterStyle[] characterStyleArr = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                             if (characterStyleArr == null || characterStyleArr.length == 0) {
-                                characterStyleArr = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, fec.class);
+                                characterStyleArr = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, eec.class);
                             }
-                            if (characterStyleArr.length != 0 && ((!(characterStyleArr[0] instanceof dec) || dec.h) && !ol.B1())) {
+                            if (characterStyleArr.length != 0 && ((!(characterStyleArr[0] instanceof cec) || cec.h) && !ol.B1())) {
                                 int action = motionEvent.getAction();
-                                oa6 oa6Var = this.j;
+                                na6 na6Var = this.j;
                                 if (action == 0) {
-                                    if (oa6Var == null || oa6Var.i != characterStyleArr[0]) {
-                                        this.i.l(oa6Var, true);
+                                    if (na6Var == null || na6Var.i != characterStyleArr[0]) {
+                                        this.i.l(na6Var, true);
                                         CharacterStyle characterStyle = characterStyleArr[0];
-                                        stb stbVar = ld2Var.gc;
+                                        rtb rtbVar = ld2Var.gc;
                                         float f7 = i6;
                                         float[] fArr = ld2.Md;
-                                        oa6 oa6Var2 = new oa6(characterStyle, stbVar, f6, f7, 0);
-                                        this.j = oa6Var2;
-                                        kg9 kg9Var = this.t;
-                                        if (kg9Var != null) {
-                                            oa6Var2.d(xtb.p1(0.1f, kg9Var.h()));
+                                        na6 na6Var2 = new na6(characterStyle, rtbVar, f6, f7, 0);
+                                        this.j = na6Var2;
+                                        jg9 jg9Var = this.t;
+                                        if (jg9Var != null) {
+                                            na6Var2.d(wtb.p1(0.1f, jg9Var.h()));
                                         }
                                         try {
-                                            da6 b = this.j.b();
+                                            ca6 b = this.j.b();
                                             int[] Z1 = ld2.Z1(spannable, this.j.i);
                                             b.d(this.g, Z1[0], 0.0f);
                                             this.g.getSelectionPath(Z1[0], Z1[1], b);
                                         } catch (Exception e) {
-                                            ve4.g(e, true);
+                                            ue4.g(e, true);
                                         }
                                         this.i.a(this.j, 1);
                                         z = false;
                                     }
                                     ld2Var.invalidate();
-                                } else if (oa6Var != null) {
+                                } else if (na6Var != null) {
                                     CharacterStyle characterStyle2 = characterStyleArr[0];
-                                    CharacterStyle characterStyle3 = oa6Var.i;
+                                    CharacterStyle characterStyle3 = na6Var.i;
                                     if (characterStyle2 == characterStyle3) {
                                         ld2Var.ib.L(ld2Var, characterStyle3, false);
                                         ld2Var.i3(1);
@@ -179,7 +179,7 @@ public final class nd2 {
                             }
                         }
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                     }
                 } else {
                     ld2Var.i3(1);
@@ -211,9 +211,9 @@ public final class nd2 {
         } else if (motionEvent.getAction() == 3) {
             this.u = false;
             this.v = false;
-            ka6 ka6Var2 = this.i;
-            if (ka6Var2 != null) {
-                ka6Var2.e(true);
+            ja6 ja6Var2 = this.i;
+            if (ja6Var2 != null) {
+                ja6Var2.e(true);
             }
             this.j = null;
         }
@@ -237,8 +237,8 @@ public final class nd2 {
         int M2;
         ld2 ld2Var = this.a;
         sd2 sd2Var = ld2Var.yb;
-        l87 l87Var = ld2Var.M;
-        if (l87Var == null || l87Var.h) {
+        k87 k87Var = ld2Var.M;
+        if (k87Var == null || k87Var.h) {
             float f5 = 1.0f;
             if (this.b) {
                 f = 1.0f;
@@ -265,8 +265,8 @@ public final class nd2 {
                 i = 0;
             }
             float M3 = (f7 - ol.M(10 + i)) - ld2Var.getExtraTextX();
-            o87 o87Var = ld2Var.L;
-            if (o87Var != null && !o87Var.i) {
+            n87 n87Var = ld2Var.L;
+            if (n87Var != null && !n87Var.i) {
                 i2 = (int) ld2Var.v3;
             } else if (ld2Var.T5.O3()) {
                 i2 = ld2Var.getExtraTextX() + ol.M(12.0f) + ld2Var.Q6;
@@ -302,12 +302,12 @@ public final class nd2 {
                 boolean z2 = ld2Var.getPrimaryMessageObject().c3;
             }
             boolean z3 = sd2Var.a3;
-            kg9 kg9Var = this.t;
-            if (kg9Var == null) {
-                kg9Var = new kg9(ld2Var);
-                this.t = kg9Var;
+            jg9 jg9Var = this.t;
+            if (jg9Var == null) {
+                jg9Var = new jg9(ld2Var);
+                this.t = jg9Var;
             }
-            int n = kg9Var.n(ld2Var.gc);
+            int n = jg9Var.n(ld2Var.gc);
             canvas.save();
             canvas.translate(f8, i4);
             RectF rectF = ol.P;
@@ -321,9 +321,9 @@ public final class nd2 {
             canvas.scale(f4, f4, rectF.centerX(), rectF.centerY());
             this.t.d(canvas, rectF, 5.0f, 5.0f, 5.0f, f6, false, false);
             this.t.f(canvas, rectF, f6);
-            nqb nqbVar = this.c;
-            if (nqbVar != null) {
-                nqbVar.c(ol.M(10.0f), ol.M(12.0f), f6, n, canvas);
+            mqb mqbVar = this.c;
+            if (mqbVar != null) {
+                mqbVar.c(ol.M(10.0f), ol.M(12.0f), f6, n, canvas);
                 if (this.d != null) {
                     rectF.set((int) (ol.M(10.0f) + this.c.c + ol.M(4.0f)), ol.M(4.33f), ol.M(10.0f) + M2 + this.d.c, ol.M(21.66f));
                     t51 t51Var2 = this.e;

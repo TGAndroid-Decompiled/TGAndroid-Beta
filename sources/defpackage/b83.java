@@ -8,9 +8,9 @@ public final class b83 {
     public final int f;
     public final int g;
     public final int h;
-    public final dr4 i;
+    public final cr4 i;
 
-    public b83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, dr4 dr4Var) {
+    public b83(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, cr4 cr4Var) {
         this.b = i;
         this.a = iArr;
         this.c = i2;
@@ -19,6 +19,6 @@ public final class b83 {
         this.g = i5;
         this.h = i6;
         this.d = i7;
-        this.i = dr4Var;
+        this.i = cr4Var;
     }
 }

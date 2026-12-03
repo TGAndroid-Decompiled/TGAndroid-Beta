@@ -1,20 +1,32 @@
 package defpackage;
+public final class f19 implements Runnable {
+    public final byte a;
+    public final l19 b;
 
-import android.graphics.Paint;
-public final class f19 {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
+    public f19(l19 l19Var, byte b) {
+        this.a = b;
+        this.b = l19Var;
+    }
 
-    public final void a(float f) {
-        this.c = f;
-        if (f < 0.0f) {
-            this.c = 0.0f;
-        } else if (f > 1.0f) {
-            this.c = 1.0f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        l19 l19Var = this.b;
+        switch (b) {
+            case 0:
+                l19Var.e0 = true;
+                return;
+            case 1:
+                l19Var.t();
+                return;
+            default:
+                if (!l19Var.k0) {
+                    sx6 sx6Var = l19Var.J;
+                    sx6Var.getClass();
+                    sx6Var.t(l19Var);
+                    return;
+                }
+                return;
         }
     }
 }

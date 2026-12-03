@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-public final class nd implements stb {
+public final class nd implements rtb {
     public final byte a;
     public final Object b;
 
@@ -23,11 +23,11 @@ public final class nd implements stb {
             case 1:
             case 2:
             default:
-                return xtb.I.o();
+                return wtb.I.o();
             case 3:
-                return ((h98) obj).T;
+                return ((g98) obj).T;
             case 4:
-                return ((jwb) obj).f.a.b();
+                return ((iwb) obj).f.a.b();
         }
     }
 
@@ -39,15 +39,15 @@ public final class nd implements stb {
             case 2:
             case 3:
             default:
-                xtb.q(f, f2, i, i2);
+                wtb.q(f, f2, i, i2);
                 return;
             case 4:
-                ovb ovbVar = ((jwb) this.b).f.a;
-                if (ovbVar != null) {
-                    ovbVar.c(f, f2, i, i2);
+                nvb nvbVar = ((iwb) this.b).f.a;
+                if (nvbVar != null) {
+                    nvbVar.c(f, f2, i, i2);
                     return;
                 } else {
-                    xtb.q(f, f2, i, i2);
+                    wtb.q(f, f2, i, i2);
                     return;
                 }
         }
@@ -56,7 +56,7 @@ public final class nd implements stb {
     @Override
     public final ColorFilter d() {
         byte b = this.a;
-        return xtb.v3;
+        return wtb.v3;
     }
 
     @Override
@@ -66,18 +66,18 @@ public final class nd implements stb {
             case 1:
             case 2:
             default:
-                return xtb.T0(str);
+                return wtb.T0(str);
             case 3:
-                return xtb.T0(str);
+                return wtb.T0(str);
             case 4:
-                return ((jwb) this.b).f.a.e(str);
+                return ((iwb) this.b).f.a.e(str);
         }
     }
 
     @Override
     public final boolean f() {
         byte b = this.a;
-        return mka.C0;
+        return lka.C0;
     }
 
     @Override
@@ -94,9 +94,9 @@ public final class nd implements stb {
             case 3:
                 return i(i);
             case 4:
-                return ((jwb) obj).f.a.i(i);
+                return ((iwb) obj).f.a.i(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((kfc) obj).I(i);
         }
     }
 
@@ -110,37 +110,37 @@ public final class nd implements stb {
             case 2:
                 return null;
             case 3:
-                h98 h98Var = (h98) obj;
+                g98 g98Var = (g98) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return h98Var.x;
+                    return g98Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return h98Var.y;
+                    return g98Var.y;
                 }
-                stb stbVar = h98Var.s;
-                if (stbVar != null) {
-                    return stbVar.getDrawable(str);
+                rtb rtbVar = g98Var.s;
+                if (rtbVar != null) {
+                    return rtbVar.getDrawable(str);
                 }
-                return xtb.P0(str);
+                return wtb.P0(str);
             case 4:
-                nwb nwbVar = ((jwb) obj).f;
+                mwb mwbVar = ((iwb) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return nwbVar.T;
+                    return mwbVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return nwbVar.U;
+                    return mwbVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return nwbVar.V;
+                    return mwbVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return nwbVar.W;
+                    return mwbVar.W;
                 }
-                ovb ovbVar = nwbVar.a;
-                if (ovbVar != null) {
-                    return ovbVar.getDrawable(str);
+                nvb nvbVar = mwbVar.a;
+                if (nvbVar != null) {
+                    return nvbVar.getDrawable(str);
                 }
-                return xtb.P0(str);
+                return wtb.P0(str);
             default:
                 return null;
         }
@@ -155,7 +155,7 @@ public final class nd implements stb {
             case 3:
                 return false;
             case 4:
-                return ((jwb) this.b).f.a.h();
+                return ((iwb) this.b).f.a.h();
             default:
                 return false;
         }
@@ -173,21 +173,21 @@ public final class nd implements stb {
             case 2:
                 return ((bw1) obj).getThemedColor(i);
             case 3:
-                h98 h98Var = (h98) obj;
-                SparseIntArray sparseIntArray = h98Var.w;
+                g98 g98Var = (g98) obj;
+                SparseIntArray sparseIntArray = g98Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                stb stbVar = h98Var.s;
-                if (stbVar != null) {
-                    return stbVar.i(i);
+                rtb rtbVar = g98Var.s;
+                if (rtbVar != null) {
+                    return rtbVar.i(i);
                 }
-                return xtb.w0(null, i, false);
+                return wtb.w0(null, i, false);
             case 4:
-                return ((jwb) obj).f.a.i(i);
+                return ((iwb) obj).f.a.i(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((kfc) obj).I(i);
         }
     }
 
@@ -210,9 +210,9 @@ public final class nd implements stb {
             case 3:
                 return i(i);
             case 4:
-                return ((jwb) obj).f.a.k(i);
+                return ((iwb) obj).f.a.k(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((kfc) obj).I(i);
         }
     }
 

@@ -16,18 +16,18 @@ public final class dj0 {
     public Object e;
     public Object f;
 
-    public dj0(Context context, aj0 aj0Var, qib qibVar) {
+    public dj0(Context context, aj0 aj0Var, pib pibVar) {
         this.a = context;
         this.c = aj0Var;
-        this.d = qibVar;
-        this.e = new pmf(this, true);
-        this.f = new pmf(this, false);
+        this.d = pibVar;
+        this.e = new omf(this, true);
+        this.f = new omf(this, false);
     }
 
     public final void a() {
         this.a = null;
-        if (((waa) this.f) != null) {
-            Utilities.e.a((waa) this.f);
+        if (((vaa) this.f) != null) {
+            Utilities.e.a((vaa) this.f);
         }
         Bitmap bitmap = (Bitmap) this.c;
         if (bitmap != null && !bitmap.isRecycled()) {
@@ -36,11 +36,11 @@ public final class dj0 {
         this.c = null;
     }
 
-    public final Bitmap b(gr5 gr5Var) {
-        if (gr5Var == null) {
+    public final Bitmap b(fr5 fr5Var) {
+        if (fr5Var == null) {
             return null;
         }
-        return c(gr5Var.c, gr5Var.a, gr5Var.e, 0, false);
+        return c(fr5Var.c, fr5Var.a, fr5Var.e, 0, false);
     }
 
     public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
@@ -50,18 +50,18 @@ public final class dj0 {
                 if (bitmap2 != null) {
                     return bitmap2;
                 }
-                if (((waa) this.f) != null) {
+                if (((vaa) this.f) != null) {
                     return null;
                 }
             }
-            if (((waa) this.f) != null) {
-                Utilities.e.a((waa) this.f);
+            if (((vaa) this.f) != null) {
+                Utilities.e.a((vaa) this.f);
             }
             this.a = str;
             uq3 uq3Var = Utilities.e;
-            waa waaVar = new waa(this, bitmap, i, i2, str, z);
-            this.f = waaVar;
-            uq3Var.c(waaVar);
+            vaa vaaVar = new vaa(this, bitmap, i, i2, str, z);
+            this.f = vaaVar;
+            uq3Var.c(vaaVar);
             return (Bitmap) this.c;
         }
         return null;

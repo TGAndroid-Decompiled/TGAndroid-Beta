@@ -1,17 +1,19 @@
 package defpackage;
-public final class l2e implements xv7 {
-    public static final l2e a = new Object();
-
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class l2e {
+    public static final Object a(jz2 jz2Var, Object obj, Object obj2, zu4 zu4Var, wy2 wy2Var) {
+        Object c = wod.c(jz2Var, obj2);
+        try {
+            yva yvaVar = new yva(wy2Var, jz2Var);
+            qdc.a(2, zu4Var);
+            Object invoke = zu4Var.invoke(obj, yvaVar);
+            wod.a(jz2Var, c);
+            if (invoke == sz2.a) {
+                wy2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            wod.a(jz2Var, c);
+            throw th;
         }
-        throw new ClassCastException();
     }
 }

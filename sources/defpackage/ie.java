@@ -26,14 +26,14 @@ public final class ie implements View.OnClickListener {
     public final Object f;
     public final Object h;
 
-    public ie(int i, ky0 ky0Var, stb stbVar, LinearLayout linearLayout, long[] jArr, ob7 ob7Var) {
+    public ie(int i, ky0 ky0Var, rtb rtbVar, LinearLayout linearLayout, long[] jArr, nb7 nb7Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = ky0Var;
-        this.d = stbVar;
+        this.d = rtbVar;
         this.e = linearLayout;
         this.f = jArr;
-        this.h = ob7Var;
+        this.h = nb7Var;
     }
 
     @Override
@@ -49,25 +49,25 @@ public final class ie implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                fv7 fv7Var = (fv7) obj3;
-                sfd sfdVar = (sfd) obj2;
-                qic qicVar = (qic) obj;
+                ev7 ev7Var = (ev7) obj3;
+                rfd rfdVar = (rfd) obj2;
+                pic picVar = (pic) obj;
                 TL_account.TL_birthday tL_birthday = new TL_account.TL_birthday();
-                tL_birthday.day = ((fv7) obj5).getValue();
-                tL_birthday.month = ((fv7) obj4).getValue() + 1;
-                if (fv7Var.getValue() != i) {
+                tL_birthday.day = ((ev7) obj5).getValue();
+                tL_birthday.month = ((ev7) obj4).getValue() + 1;
+                if (ev7Var.getValue() != i) {
                     tL_birthday.flags |= 1;
-                    tL_birthday.year = fv7Var.getValue();
+                    tL_birthday.year = ev7Var.getValue();
                 }
-                ((ky0) sfdVar.a).w0.run();
-                qicVar.a(tL_birthday);
+                ((ky0) rfdVar.a).w0.run();
+                picVar.a(tL_birthday);
                 return;
             case 1:
                 ky0 ky0Var = (ky0) obj5;
-                stb stbVar = (stb) obj4;
+                rtb rtbVar = (rtb) obj4;
                 LinearLayout linearLayout = (LinearLayout) obj3;
                 long[] jArr = (long[]) obj2;
-                ob7 ob7Var = (ob7) obj;
+                nb7 nb7Var = (nb7) obj;
                 iu0 g = iu0.g(i);
                 g.n();
                 g.o();
@@ -80,8 +80,8 @@ public final class ie implements View.OnClickListener {
                 if (arrayList3 != null) {
                     arrayList.addAll(arrayList3);
                 }
-                arrayList.add(0, ygc.h(i).f());
-                cy5 cy5Var = new cy5(ky0Var.b, stbVar, linearLayout, false, false, true);
+                arrayList.add(0, xgc.h(i).f());
+                by5 by5Var = new by5(ky0Var.b, rtbVar, linearLayout, false, false, true);
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
@@ -102,42 +102,42 @@ public final class ie implements View.OnClickListener {
                     } else {
                         z = false;
                     }
-                    cy5Var.f(tLObject, z, new kg2(jArr, j2, ob7Var, (byte) 13));
+                    by5Var.f(tLObject, z, new kg2(jArr, j2, nb7Var, (byte) 13));
                 }
-                cy5Var.t = false;
-                cy5Var.s = (short) 0;
-                cy5Var.Y(5);
-                cy5Var.d0(ol.M(24.0f), 0.0f);
-                cy5Var.c0();
+                by5Var.t = false;
+                by5Var.s = (short) 0;
+                by5Var.Y(5);
+                by5Var.d0(ol.M(24.0f), 0.0f);
+                by5Var.c0();
                 return;
             case 2:
-                goc gocVar = (goc) obj5;
+                foc focVar = (foc) obj5;
                 LinearLayout linearLayout2 = (LinearLayout) obj4;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) obj3;
                 HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj2;
-                a99 a99Var = (a99) obj;
-                int currentItem = gocVar.getCurrentItem();
+                z89 z89Var = (z89) obj;
+                int currentItem = focVar.getCurrentItem();
                 if (i != currentItem) {
-                    a99 a99Var2 = (a99) linearLayout2.getChildAt(currentItem);
+                    z89 z89Var2 = (z89) linearLayout2.getChildAt(currentItem);
                     atomicBoolean.set(true);
-                    gocVar.x(i, true);
+                    focVar.x(i, true);
                     float scrollX = horizontalScrollView.getScrollX();
-                    float x = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+                    float x = z89Var.getX() - ((horizontalScrollView.getWidth() - z89Var.getWidth()) / 2.0f);
                     ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
                     duration.setInterpolator(j63.f);
-                    duration.addUpdateListener(new l1(horizontalScrollView, scrollX, x, a99Var2, a99Var));
+                    duration.addUpdateListener(new l1(horizontalScrollView, scrollX, x, z89Var2, z89Var));
                     duration.start();
                     return;
                 }
                 return;
             case 3:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (w73) obj3, (Context) obj4);
-                String M0 = pf6.M0(2131748541, null);
+                String M0 = of6.M0(2131748541, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.M0(2131748542, null);
-                alertDialog$Builder.j(pf6.M0(2131745738, null), new mn((v33) obj5, (a61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
-                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = of6.M0(2131748542, null);
+                alertDialog$Builder.j(of6.M0(2131745738, null), new mn((v33) obj5, (a61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
+                alertDialog$Builder.g(of6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
@@ -159,14 +159,14 @@ public final class ie implements View.OnClickListener {
                 }
                 return;
             default:
-                stb stbVar2 = (stb) obj4;
+                rtb rtbVar2 = (rtb) obj4;
                 TL_wallet.walletTransaction[] wallettransactionArr = (TL_wallet.walletTransaction[]) obj2;
                 Context context = (Context) obj;
-                cy5 I = cy5.I(((mp7[]) obj5)[0].c, stbVar2, (ImageView) obj3);
+                by5 I = by5.I(((lp7[]) obj5)[0].c, rtbVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(2131232362, pf6.M0(2131742507, null), new jhc(context, i, wallettransactionArr, (byte) 2), false);
+                    I.b(2131232362, of6.M0(2131742507, null), new ihc(context, i, wallettransactionArr, (byte) 2), false);
                 }
-                I.b(2131232848, pf6.M0(2131742505, null), new ef0(context, stbVar2, (byte) 2), false);
+                I.b(2131232848, of6.M0(2131742505, null), new ef0(context, rtbVar2, (byte) 2), false);
                 I.d0(0.0f, -ol.M(48.0f));
                 I.c0();
                 return;
@@ -183,24 +183,24 @@ public final class ie implements View.OnClickListener {
         this.h = str;
     }
 
-    public ie(fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, int i, sfd sfdVar, qic qicVar) {
+    public ie(ev7 ev7Var, ev7 ev7Var2, ev7 ev7Var3, int i, rfd rfdVar, pic picVar) {
         this.a = (byte) 0;
-        this.c = fv7Var;
-        this.d = fv7Var2;
-        this.e = fv7Var3;
+        this.c = ev7Var;
+        this.d = ev7Var2;
+        this.e = ev7Var3;
         this.b = i;
-        this.f = sfdVar;
-        this.h = qicVar;
+        this.f = rfdVar;
+        this.h = picVar;
     }
 
-    public ie(goc gocVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, a99 a99Var) {
+    public ie(foc focVar, int i, LinearLayout linearLayout, AtomicBoolean atomicBoolean, HorizontalScrollView horizontalScrollView, z89 z89Var) {
         this.a = (byte) 2;
-        this.c = gocVar;
+        this.c = focVar;
         this.b = i;
         this.d = linearLayout;
         this.e = atomicBoolean;
         this.f = horizontalScrollView;
-        this.h = a99Var;
+        this.h = z89Var;
     }
 
     public ie(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {

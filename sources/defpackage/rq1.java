@@ -1,5 +1,5 @@
 package defpackage;
-public final class rq1 implements dc9 {
+public final class rq1 implements cc9 {
     public final bw1 a;
 
     public rq1(bw1 bw1Var) {

@@ -1,48 +1,32 @@
 package defpackage;
-public final class ohd implements rid {
-    public final byte a;
 
-    public ohd(int i) {
-        this.a = i;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class ohd implements SuccessContinuation, vse, OnFailureListener {
+    public static final ohd a = new Object();
+
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
     @Override
-    public final Class annotationType() {
-        return rid.class;
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rid) {
-                rid ridVar = (rid) obj;
-                if (this.a == ridVar.zza() && jid.a.equals(ridVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = dv9.h;
+        if (bundle != null && bundle.containsKey("google.messenger")) {
+            return Tasks.forResult(null);
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (jid.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jid.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final jid zzb() {
-        return jid.a;
+        return Tasks.forResult(bundle);
     }
 }

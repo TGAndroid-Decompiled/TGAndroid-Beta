@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class za0 extends ci6 {
+public final class za0 extends bi6 {
     public final long a;
     public final Integer b;
     public final x80 c;
@@ -27,9 +27,9 @@ public final class za0 extends ci6 {
     public final boolean equals(Object obj) {
         za0 za0Var;
         if (obj != this) {
-            if (obj instanceof ci6) {
-                ci6 ci6Var = (ci6) obj;
-                za0 za0Var2 = (za0) ci6Var;
+            if (obj instanceof bi6) {
+                bi6 bi6Var = (bi6) obj;
+                za0 za0Var2 = (za0) bi6Var;
                 if (this.a == za0Var2.a) {
                     Integer num = za0Var2.b;
                     Integer num2 = this.b;
@@ -50,8 +50,8 @@ public final class za0 extends ci6 {
                         return false;
                     }
                     if (this.d == za0Var2.d) {
-                        if (ci6Var instanceof za0) {
-                            za0Var = (za0) ci6Var;
+                        if (bi6Var instanceof za0) {
+                            za0Var = (za0) bi6Var;
                         } else {
                             za0Var = za0Var2;
                         }

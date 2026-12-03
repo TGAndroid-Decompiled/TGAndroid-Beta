@@ -26,11 +26,11 @@ public final class qy0 extends Dialog {
         cz0 mo9d = bz0Var.mo9d();
         oy0 oy0Var = new oy0(this, getContext());
         this.c = oy0Var;
-        paint.setColor(xtb.w0(null, xtb.a7, false));
+        paint.setColor(wtb.w0(null, wtb.a7, false));
         py0 py0Var = new py0(mo9d);
         this.b = py0Var;
         setContentView(py0Var, new ViewGroup.LayoutParams(-1, -1));
-        py0Var.addView(oy0Var, tye.e(-1, -2, 80));
+        py0Var.addView(oy0Var, sye.e(-1, -2, 80));
         py0Var.setClipToPadding(false);
     }
 
@@ -43,7 +43,7 @@ public final class qy0 extends Dialog {
                     py0 py0Var = qy0Var.b;
                     View view = (View) py0Var.a;
                     ol.C2(view);
-                    py0Var.addView(view, tye.e(-1, -1, 119));
+                    py0Var.addView(view, sye.e(-1, -1, 119));
                 }
             }
         }
@@ -68,7 +68,7 @@ public final class qy0 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

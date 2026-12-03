@@ -1,17 +1,53 @@
 package defpackage;
-public final class mbe implements xv7 {
-    public static final mbe a = new Object();
+public abstract class mbe implements Cloneable {
+    public final kde a;
+    public kde b;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
+    public mbe(kde kdeVar) {
+        this.a = kdeVar;
+        if (!kdeVar.m()) {
+            this.b = (kde) kdeVar.d(4);
+        } else {
+            nf6.i("Default instance must be immutable.");
             throw null;
         }
-        throw new ClassCastException();
+    }
+
+    public final kde a() {
+        boolean m = this.b.m();
+        kde kdeVar = this.b;
+        if (m) {
+            kdeVar.getClass();
+            qle.c.a(kdeVar.getClass()).zzf(kdeVar);
+            kdeVar.j();
+            kdeVar = this.b;
+        }
+        kdeVar.getClass();
+        if (kde.c(kdeVar, true)) {
+            return kdeVar;
+        }
+        throw new cpe();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            kde kdeVar = (kde) this.a.d(4);
+            qle.c.a(kdeVar.getClass()).zzg(kdeVar, this.b);
+            this.b = kdeVar;
+        }
+    }
+
+    public final Object clone() {
+        mbe mbeVar = (mbe) this.a.d(5);
+        boolean m = this.b.m();
+        kde kdeVar = this.b;
+        if (m) {
+            kdeVar.getClass();
+            qle.c.a(kdeVar.getClass()).zzf(kdeVar);
+            kdeVar.j();
+            kdeVar = this.b;
+        }
+        mbeVar.b = kdeVar;
+        return mbeVar;
     }
 }

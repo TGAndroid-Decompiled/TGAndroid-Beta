@@ -8,8 +8,8 @@ public final class d51 extends w22 {
     public final byte N4;
     public final Object O4;
 
-    public d51(Context context, e eVar, stb stbVar, ap1 ap1Var) {
-        super(context, eVar, false, false, true, stbVar);
+    public d51(Context context, e eVar, rtb rtbVar, ap1 ap1Var) {
+        super(context, eVar, false, false, true, rtbVar);
         this.N4 = (byte) 2;
         this.O4 = ap1Var;
     }
@@ -40,8 +40,8 @@ public final class d51 extends w22 {
                 bw1Var.ia(false, true);
                 pu1 pu1Var = bw1Var.m1;
                 if (pu1Var != null) {
-                    WeakHashMap weakHashMap = knc.a;
-                    anc.c(pu1Var);
+                    WeakHashMap weakHashMap = jnc.a;
+                    zmc.c(pu1Var);
                     return;
                 }
                 return;
@@ -111,8 +111,8 @@ public final class d51 extends w22 {
                     bw1Var.ia(false, false);
                     pu1 pu1Var = bw1Var.m1;
                     if (pu1Var != null) {
-                        WeakHashMap weakHashMap = knc.a;
-                        anc.c(pu1Var);
+                        WeakHashMap weakHashMap = jnc.a;
+                        zmc.c(pu1Var);
                         return;
                     }
                     return;
@@ -122,29 +122,29 @@ public final class d51 extends w22 {
             default:
                 return;
             case 3:
-                ob8 ob8Var = (ob8) obj;
-                d51 d51Var5 = ob8Var.C2;
+                nb8 nb8Var = (nb8) obj;
+                d51 d51Var5 = nb8Var.C2;
                 if (d51Var5 != null) {
                     d51Var5.u(false, false);
                 }
-                ga8 ga8Var = ob8Var.V1;
-                if (ga8Var != null && ga8Var.getEditField() != null) {
-                    ob8Var.V1.getEditField().requestFocus();
+                fa8 fa8Var = nb8Var.V1;
+                if (fa8Var != null && fa8Var.getEditField() != null) {
+                    nb8Var.V1.getEditField().requestFocus();
                     return;
                 }
                 return;
         }
     }
 
-    public d51(e eVar, Activity activity, e eVar2, stb stbVar, byte b) {
-        super(activity, eVar2, false, false, true, stbVar);
+    public d51(e eVar, Activity activity, e eVar2, rtb rtbVar, byte b) {
+        super(activity, eVar2, false, false, true, rtbVar);
         this.N4 = b;
         this.O4 = eVar;
     }
 
-    public d51(ob8 ob8Var, Context context, w73 w73Var) {
+    public d51(nb8 nb8Var, Context context, w73 w73Var) {
         super(context, null, false, false, true, w73Var);
         this.N4 = (byte) 3;
-        this.O4 = ob8Var;
+        this.O4 = nb8Var;
     }
 }

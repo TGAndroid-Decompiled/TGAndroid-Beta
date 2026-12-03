@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.media.MediaFormat;
 public interface ukc {
-    void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat);
+    public static final se9 a = is5.u(new lpf((byte) 28));
 }

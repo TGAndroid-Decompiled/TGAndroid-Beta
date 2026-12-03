@@ -1,17 +1,12 @@
 package defpackage;
-public final class c2f implements xv7 {
-    public static final c2f a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+public final class c2f extends mbe {
+    public final void c(boolean z) {
+        b();
+        k2f.n((k2f) this.b, z);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(int i) {
+        b();
+        k2f.o((k2f) this.b, i);
     }
 }

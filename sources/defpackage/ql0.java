@@ -30,14 +30,14 @@ public final class ql0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int w0 = xtb.w0(null, xtb.G6, false);
-                int w02 = xtb.w0(null, xtb.d6, false);
+                int w0 = wtb.w0(null, wtb.G6, false);
+                int w02 = wtb.w0(null, wtb.d6, false);
                 if (this.c != w02) {
                     this.c = w02;
                     drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(7.6666665f), xtb.l0(lo2.o(w02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(6.6666665f), xtb.l0(lo2.o(w0, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(7.6666665f), wtb.l0(lo2.o(w02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(6.6666665f), wtb.l0(lo2.o(w0, this.d)));
                 ct3.d(drawable, exactCenterX, exactCenterY, 17);
                 canvas.translate(0.0f, ol.M(0.66f));
                 canvas.save();

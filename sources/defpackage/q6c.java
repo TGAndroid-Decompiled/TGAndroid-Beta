@@ -1,156 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
-public final class q6c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final zj7 b;
-    public final PowerManager.WakeLock c;
-    public final o6c d;
-    public final long e;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+public final class q6c implements sa4, nic, oic {
+    public final i7c a;
 
-    public q6c(o6c o6cVar, Context context, zj7 zj7Var, long j) {
-        this.d = o6cVar;
-        this.a = context;
-        this.e = j;
-        this.b = zj7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
-    }
-
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = n;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
-            } else {
-                booleanValue = bool.booleanValue();
-            }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            n = valueOf;
-            booleanValue2 = valueOf.booleanValue();
-        }
-        return booleanValue2;
-    }
-
-    public static boolean b(Context context, String str, Boolean bool) {
-        boolean z;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        if (context.checkCallingOrSelfPermission(str) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
-    }
-
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = h;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
-            } else {
-                booleanValue = bool.booleanValue();
-            }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            h = valueOf;
-            booleanValue2 = valueOf.booleanValue();
-        }
-        return booleanValue2;
-    }
-
-    public final synchronized boolean d() {
-        NetworkInfo networkInfo;
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        if (connectivityManager != null) {
-            networkInfo = connectivityManager.getActiveNetworkInfo();
-        } else {
-            networkInfo = null;
-        }
-        if (networkInfo != null) {
-            if (networkInfo.isConnected()) {
-                z = true;
-            }
-        }
-        z = false;
-        return z;
+    public q6c(i7c i7cVar) {
+        this.a = i7cVar;
     }
 
     @Override
-    public final void run() {
-        o6c o6cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    o6cVar.c(true);
-                    if (!this.b.e()) {
-                        o6cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else if (a(context) && !d()) {
-                        new p6c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (o6cVar.d()) {
-                            o6cVar.c(false);
-                        } else {
-                            o6cVar.e(this.e);
-                        }
-                        if (c(context)) {
-                            wakeLock.release();
-                            return;
-                        }
-                        return;
-                    }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    o6cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
-                }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
+        this.a.e();
+    }
+
+    @Override
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
+        i7c i7cVar = this.a;
+        boolean z = false;
+        if (!i7cVar.K.k3 && !i7cVar.y.k3) {
+            Object obj = becVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = i7cVar.l((TLRPC.TL_forumTopic) obj, view, false);
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        bec becVar = (bec) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        i7c i7cVar = this.a;
+        if (i7cVar.n) {
+            iic iicVar = i7cVar.j0;
+            if (iicVar != null) {
+                iicVar.a(Long.valueOf(becVar.C), Boolean.FALSE);
+            }
+        } else if (becVar.C == -2) {
+            Runnable runnable = i7cVar.i0;
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            iic iicVar2 = i7cVar.h0;
+            if (iicVar2 != null) {
+                iicVar2.a(Integer.valueOf(becVar.d), Boolean.FALSE);
+            }
+        }
+    }
+
+    @Override
+    public final void G(float f, int i) {
     }
 }

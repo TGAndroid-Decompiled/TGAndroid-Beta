@@ -1,4 +1,4 @@
 package defpackage;
 public interface cv7 {
-    void b(int i);
+    void e(ev7 ev7Var, int i);
 }

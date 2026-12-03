@@ -1,6 +1,12 @@
 package defpackage;
 
 import android.view.View;
-public interface ep7 extends dp7 {
-    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
+public interface ep7 {
+    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+
+    int getMeasuredHeight();
+
+    int getTop();
+
+    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 }

@@ -11,7 +11,7 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public class x04 extends ViewGroup implements ptb {
+public class x04 extends ViewGroup implements otb {
     public boolean E;
     public Boolean F;
     public float G;
@@ -27,8 +27,8 @@ public class x04 extends ViewGroup implements ptb {
     public boolean b;
     public final boolean c;
     public final af0 d;
-    public final l79 e;
-    public final iq8 f;
+    public final k79 e;
+    public final hq8 f;
     public final boolean h;
     public final boolean n;
     public Long r;
@@ -44,13 +44,13 @@ public class x04 extends ViewGroup implements ptb {
         this.N = -1.0f;
         this.h = true;
         this.n = false;
-        setBackground(xtb.N(a14Var.k(), 0, 0));
-        l79 l79Var = new l79(i, ol.M(24.0f), ol.M(24.0f), false, null);
-        this.e = l79Var;
-        l79Var.setBounds(ol.M(3.0f), ol.M(3.0f), ol.M(27.0f), ol.M(27.0f));
-        l79Var.M(this);
-        l79Var.E(true);
-        l79Var.start();
+        setBackground(wtb.N(a14Var.k(), 0, 0));
+        k79 k79Var = new k79(i, ol.M(24.0f), ol.M(24.0f), false, null);
+        this.e = k79Var;
+        k79Var.setBounds(ol.M(3.0f), ol.M(3.0f), ol.M(27.0f), ol.M(27.0f));
+        k79Var.N(this);
+        k79Var.F(true);
+        k79Var.start();
         d();
     }
 
@@ -66,16 +66,16 @@ public class x04 extends ViewGroup implements ptb {
             af0Var.setColorFilter(porterDuffColorFilter);
             af0Var.invalidate();
         }
-        l79 l79Var = this.e;
-        if (l79Var != null) {
-            l79Var.setColorFilter(porterDuffColorFilter);
+        k79 k79Var = this.e;
+        if (k79Var != null) {
+            k79Var.setColorFilter(porterDuffColorFilter);
             invalidate();
         }
     }
 
     public final void a(Boolean bool) {
-        iq8 iq8Var = this.f;
-        if (iq8Var == null) {
+        hq8 hq8Var = this.f;
+        if (hq8Var == null) {
             return;
         }
         this.F = bool;
@@ -85,19 +85,19 @@ public class x04 extends ViewGroup implements ptb {
         }
         e(true);
         if (bool.booleanValue()) {
-            iq8Var.setImageResource(2131232252);
+            hq8Var.setImageResource(2131232252);
             return;
         }
         Drawable mutate = getResources().getDrawable(2131232234).mutate();
         mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-        iq8Var.setImageDrawable(mutate);
+        hq8Var.setImageDrawable(mutate);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.Ef));
-        hashSet.add(Integer.valueOf(xtb.Gf));
-        hashSet.add(Integer.valueOf(xtb.Nl));
+        hashSet.add(Integer.valueOf(wtb.Ef));
+        hashSet.add(Integer.valueOf(wtb.Gf));
+        hashSet.add(Integer.valueOf(wtb.Nl));
     }
 
     public final void b() {
@@ -105,7 +105,7 @@ public class x04 extends ViewGroup implements ptb {
         dm dmVar = this.x;
         if (dmVar != null && (ulVar = dmVar.k) != null) {
             if (ulVar.y() != null) {
-                ulVar.y().H(0);
+                ulVar.y().I(0);
                 ulVar.y().stop();
             } else if (ulVar.m() != null) {
                 ulVar.m().stop();
@@ -114,7 +114,7 @@ public class x04 extends ViewGroup implements ptb {
     }
 
     public final void c() {
-        dr5 dr5Var;
+        cr5 cr5Var;
         TLRPC.PhotoSize x;
         TLRPC.InputStickerSet tL_inputStickerSetShortName;
         dm m;
@@ -128,7 +128,7 @@ public class x04 extends ViewGroup implements ptb {
                 if (this.s != null || this.r != null) {
                     af0Var.b();
                     TLRPC.Document document = this.s;
-                    int i = ygc.t0;
+                    int i = xgc.t0;
                     a14 a14Var = this.O;
                     if (document != null) {
                         m = dm.l(i, a14Var.S, document);
@@ -148,8 +148,8 @@ public class x04 extends ViewGroup implements ptb {
             f34 f34Var = this.w;
             if (f34Var != null) {
                 TLRPC.StickerSet stickerSet = f34Var.b;
-                if (stickerSet == null || (x = qe4.x(stickerSet.thumbs, 90, false, null, false)) == null) {
-                    dr5Var = null;
+                if (stickerSet == null || (x = pe4.x(stickerSet.thumbs, 90, false, null, false)) == null) {
+                    cr5Var = null;
                 } else {
                     if (stickerSet.access_hash != 0) {
                         tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetID();
@@ -161,11 +161,11 @@ public class x04 extends ViewGroup implements ptb {
                     }
                     TLRPC.InputStickerSet inputStickerSet = tL_inputStickerSetShortName;
                     TLRPC.FileLocation fileLocation = x.location;
-                    dr5Var = dr5.h(fileLocation, x.size, null, null, null, 1, fileLocation.dc_id, inputStickerSet, x.type);
+                    cr5Var = cr5.h(fileLocation, x.size, null, null, null, 1, fileLocation.dc_id, inputStickerSet, x.type);
                 }
-                this.d.o(dr5Var, "24_24", null, null, this.w);
+                this.d.o(cr5Var, "24_24", null, null, this.w);
                 if (this.w.d != null) {
-                    hw6.d0(ygc.t0).n0(this.w.d, false);
+                    gw6.d0(xgc.t0).n0(this.w.d, false);
                     this.w.d = null;
                 }
             }
@@ -189,21 +189,21 @@ public class x04 extends ViewGroup implements ptb {
         Drawable background = getBackground();
         a14 a14Var = this.O;
         int k = a14Var.k();
-        stb stbVar = a14Var.s;
-        xtb.F1(background, k, false);
+        rtb rtbVar = a14Var.s;
+        wtb.F1(background, k, false);
         if (a14Var.P) {
-            setColor(lo2.o(xtb.v0(xtb.Nl, stbVar), (int) (ol.S1(0.4f, 0.8f, this.H) * 255.0f)));
+            setColor(lo2.o(wtb.v0(wtb.Nl, rtbVar), (int) (ol.S1(0.4f, 0.8f, this.H) * 255.0f)));
             return;
         }
-        setColor(lo2.f(this.H, xtb.v0(xtb.Ef, stbVar), xtb.v0(xtb.Gf, stbVar)));
+        setColor(lo2.f(this.H, wtb.v0(wtb.Ef, rtbVar), wtb.v0(wtb.Gf, rtbVar)));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        l79 l79Var = this.e;
-        if (l79Var != null && this.E) {
-            l79Var.draw(canvas);
+        k79 k79Var = this.e;
+        if (k79Var != null && this.E) {
+            k79Var.draw(canvas);
         }
     }
 
@@ -232,30 +232,30 @@ public class x04 extends ViewGroup implements ptb {
             f3 = 1.0f;
         }
         this.G = f3;
-        iq8 iq8Var = this.f;
-        iq8Var.setScaleX(f3);
-        iq8Var.setScaleY(this.G);
-        iq8Var.setAlpha(this.G);
+        hq8 hq8Var = this.f;
+        hq8Var.setScaleX(f3);
+        hq8Var.setScaleY(this.G);
+        hq8Var.setAlpha(this.G);
         if (z) {
             i = 0;
         } else {
             i = 8;
         }
-        iq8Var.setVisibility(i);
+        hq8Var.setVisibility(i);
     }
 
     public final void f() {
-        iq8 iq8Var = this.f;
-        if (iq8Var != null && !iq8Var.h && (getDrawable() instanceof dm)) {
+        hq8 hq8Var = this.f;
+        if (hq8Var != null && !hq8Var.h && (getDrawable() instanceof dm)) {
             if (((dm) getDrawable()).c()) {
-                iq8Var.setImageReceiver(null);
-                iq8Var.setColor(this.O.Q);
+                hq8Var.setImageReceiver(null);
+                hq8Var.setColor(this.O.Q);
                 return;
             }
             ul ulVar = ((dm) getDrawable()).k;
             if (ulVar != null) {
-                iq8Var.setImageReceiver(ulVar);
-                iq8Var.invalidate();
+                hq8Var.setImageReceiver(ulVar);
+                hq8Var.invalidate();
             }
         }
     }
@@ -286,7 +286,7 @@ public class x04 extends ViewGroup implements ptb {
             ofFloat.addUpdateListener(new gt1(this, (byte) 25));
             this.J.addListener(new y7((byte) 29, this, z));
             ValueAnimator valueAnimator2 = this.J;
-            if (mm5.d()) {
+            if (lm5.d()) {
                 j = 0;
             } else {
                 j = 350;
@@ -313,7 +313,7 @@ public class x04 extends ViewGroup implements ptb {
 
     @Override
     public final void invalidate() {
-        if (mm5.b(this)) {
+        if (lm5.b(this)) {
             return;
         }
         super.invalidate();
@@ -355,18 +355,18 @@ public class x04 extends ViewGroup implements ptb {
             } else {
                 TLRPC.Document document = this.s;
                 if (document != null) {
-                    contentDescription = t87.V(document, null, null);
+                    contentDescription = s87.V(document, null, null);
                 } else {
                     Long l = this.r;
-                    if (l != null && (e = dm.e(ygc.t0, l.longValue())) != null) {
-                        contentDescription = t87.V(e, null, null);
+                    if (l != null && (e = dm.e(xgc.t0, l.longValue())) != null) {
+                        contentDescription = s87.V(e, null, null);
                     }
                 }
             }
         }
         Boolean bool = this.F;
         if (bool != null && !bool.booleanValue()) {
-            String M0 = pf6.M0(2131750788, null);
+            String M0 = of6.M0(2131750788, null);
             if (contentDescription == null) {
                 contentDescription = M0;
             } else {
@@ -387,11 +387,11 @@ public class x04 extends ViewGroup implements ptb {
             int i6 = (i4 - i2) / 2;
             af0Var.layout(i5 - (af0Var.getMeasuredWidth() / 2), i6 - (af0Var.getMeasuredHeight() / 2), (af0Var.getMeasuredWidth() / 2) + i5, (af0Var.getMeasuredHeight() / 2) + i6);
         }
-        iq8 iq8Var = this.f;
-        if (iq8Var != null) {
+        hq8 hq8Var = this.f;
+        if (hq8Var != null) {
             int i7 = i3 - i;
             int i8 = i4 - i2;
-            iq8Var.layout(i7 - iq8Var.getMeasuredWidth(), i8 - iq8Var.getMeasuredHeight(), i7, i8);
+            hq8Var.layout(i7 - hq8Var.getMeasuredWidth(), i8 - hq8Var.getMeasuredHeight(), i7, i8);
         }
     }
 
@@ -402,9 +402,9 @@ public class x04 extends ViewGroup implements ptb {
         if (af0Var != null) {
             af0Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(24.0f), 1073741824));
         }
-        iq8 iq8Var = this.f;
-        if (iq8Var != null) {
-            iq8Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(12.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(12.0f), 1073741824));
+        hq8 hq8Var = this.f;
+        if (hq8Var != null) {
+            hq8Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(12.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(12.0f), 1073741824));
         }
     }
 
@@ -506,8 +506,8 @@ public class x04 extends ViewGroup implements ptb {
     public final void updateColors() {
         a14 a14Var = this.O;
         try {
-            int v0 = xtb.v0(xtb.Ef, a14Var.s);
-            int v02 = xtb.v0(xtb.Gf, a14Var.s);
+            int v0 = wtb.v0(wtb.Ef, a14Var.s);
+            int v02 = wtb.v0(wtb.Gf, a14Var.s);
             int k = a14Var.k();
             if (v0 == this.K && v02 == this.L && k == this.M && this.N == this.H) {
                 return;
@@ -518,13 +518,13 @@ public class x04 extends ViewGroup implements ptb {
             this.N = this.H;
             d();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (mm5.b(this)) {
+        if (lm5.b(this)) {
             return;
         }
         super.invalidate(i, i2, i3, i4);
@@ -538,7 +538,7 @@ public class x04 extends ViewGroup implements ptb {
         this.h = false;
         this.n = z;
         if (z) {
-            setBackground(xtb.Y(a14Var.k(), 8, 8));
+            setBackground(wtb.Y(a14Var.k(), 8, 8));
         }
         af0 af0Var = new af0(context);
         this.d = af0Var;
@@ -563,14 +563,14 @@ public class x04 extends ViewGroup implements ptb {
         this.c = true;
         u04Var.setColorFilter(a14Var.getEmojiColorFilter());
         addView(u04Var);
-        int i = iq8.M;
-        iq8 iq8Var = new iq8(1, a14Var.s, context);
-        this.f = iq8Var;
-        iq8Var.setAlpha(0.0f);
-        iq8Var.setScaleX(0.0f);
-        iq8Var.setScaleY(0.0f);
+        int i = hq8.M;
+        hq8 hq8Var = new hq8(1, a14Var.s, context);
+        this.f = hq8Var;
+        hq8Var.setAlpha(0.0f);
+        hq8Var.setScaleX(0.0f);
+        hq8Var.setScaleY(0.0f);
         f();
-        addView(iq8Var);
+        addView(hq8Var);
         d();
     }
 
@@ -589,14 +589,14 @@ public class x04 extends ViewGroup implements ptb {
         this.c = true;
         jc0Var.setColorFilter(a14Var.getEmojiColorFilter());
         addView(jc0Var);
-        int i = iq8.M;
-        iq8 iq8Var = new iq8(1, a14Var.s, context);
-        this.f = iq8Var;
-        iq8Var.setAlpha(0.0f);
-        iq8Var.setScaleX(0.0f);
-        iq8Var.setScaleY(0.0f);
+        int i = hq8.M;
+        hq8 hq8Var = new hq8(1, a14Var.s, context);
+        this.f = hq8Var;
+        hq8Var.setAlpha(0.0f);
+        hq8Var.setScaleX(0.0f);
+        hq8Var.setScaleY(0.0f);
         f();
-        addView(iq8Var);
+        addView(hq8Var);
         d();
     }
 }

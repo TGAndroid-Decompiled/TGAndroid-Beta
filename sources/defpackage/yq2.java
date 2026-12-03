@@ -40,7 +40,7 @@ public final class yq2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = br2Var.f(entry.getKey());
-                    if (f != -1 && o1f.a(br2Var.l(f), entry.getValue())) {
+                    if (f != -1 && n1f.a(br2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -98,7 +98,7 @@ public final class yq2 extends AbstractSet {
                 Objects.requireNonNull(objArr);
                 Object[] objArr2 = br2Var.e;
                 Objects.requireNonNull(objArr2);
-                int c = a5e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                int c = z4e.c(key, value, e, obj2, iArr, objArr, objArr2);
                 if (c == -1) {
                     return false;
                 }

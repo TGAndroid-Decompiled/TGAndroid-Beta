@@ -9,23 +9,23 @@ public final class zr3 extends LinearLayout {
     public final TextView b;
     public final LimitPreviewView c;
 
-    public zr3(Context context, stb stbVar) {
+    public zr3(Context context, rtb rtbVar) {
         super(context);
         setOrientation(1);
         setPadding(ol.M(6.0f), 0, ol.M(6.0f), 0);
         TextView textView = new TextView(context);
         this.a = textView;
         wt2.t(textView, 1, 15.0f);
-        vub.X(textView, xtb.G6, stbVar);
-        addView(textView, tye.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        uub.X(textView, wtb.G6, rtbVar);
+        addView(textView, sye.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
         TextView textView2 = new TextView(context);
         this.b = textView2;
-        vub.X(textView2, xtb.y6, stbVar);
+        uub.X(textView2, wtb.y6, rtbVar);
         textView2.setTextSize(1, 14.0f);
-        addView(textView2, tye.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, stbVar);
+        addView(textView2, sye.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, rtbVar);
         this.c = limitPreviewView;
-        addView(limitPreviewView, tye.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+        addView(limitPreviewView, sye.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
     public final void a(yr3 yr3Var) {

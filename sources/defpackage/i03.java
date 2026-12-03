@@ -18,10 +18,10 @@ public final class i03 implements View.OnClickListener {
         o03 o03Var = this.b;
         switch (b) {
             case 0:
-                sfd sfdVar = o03Var.b2;
-                if (sfdVar != null) {
+                rfd rfdVar = o03Var.b2;
+                if (rfdVar != null) {
                     ArrayList arrayList = new ArrayList(o03Var.a2.keySet());
-                    o82 o82Var = (o82) sfdVar.a;
+                    o82 o82Var = (o82) rfdVar.a;
                     ArrayList arrayList2 = o82Var.b1;
                     arrayList2.clear();
                     arrayList2.addAll(arrayList);
@@ -33,10 +33,10 @@ public final class i03 implements View.OnClickListener {
                 o03Var.dismiss();
                 return;
             case 1:
-                sfd sfdVar2 = o03Var.b2;
-                if (sfdVar2 != null) {
+                rfd rfdVar2 = o03Var.b2;
+                if (rfdVar2 != null) {
                     ArrayList arrayList3 = new ArrayList(o03Var.a2.keySet());
-                    o82 o82Var2 = (o82) sfdVar2.a;
+                    o82 o82Var2 = (o82) rfdVar2.a;
                     ArrayList arrayList4 = o82Var2.b1;
                     arrayList4.clear();
                     arrayList4.addAll(arrayList3);

@@ -1,37 +1,24 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class zk7 extends FutureTask {
-    public final zx a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zk7 extends c4 {
+    public static final Parcelable.Creator<zk7> CREATOR = new i17((byte) 29);
+    public final boolean a;
+    public final int b;
 
-    public zk7(zx zxVar, yk7 yk7Var) {
-        super(yk7Var);
-        this.a = zxVar;
+    public zk7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
     @Override
-    public final void done() {
-        zx zxVar = this.a;
-        AtomicBoolean atomicBoolean = zxVar.d;
-        try {
-            Object obj = get();
-            if (!atomicBoolean.get()) {
-                zxVar.b(obj);
-            }
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (!atomicBoolean.get()) {
-                zxVar.b(null);
-            }
-        } catch (ExecutionException e2) {
-            rkc.f("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            rkc.f("An error occurred while executing doInBackground()", th);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        v4f.s(parcel, r);
     }
 }

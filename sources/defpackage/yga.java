@@ -1,16 +1,9 @@
 package defpackage;
 
-import android.content.Context;
-public final class yga extends px8 {
-    public final gha H;
-
-    public yga(gha ghaVar, gha ghaVar2, Context context) {
-        super(ghaVar2, context);
-        this.H = ghaVar;
-    }
-
+import android.view.MotionEvent;
+public final class yga extends tz8 {
     @Override
-    public final void f() {
-        this.H.c.g3.O(true);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

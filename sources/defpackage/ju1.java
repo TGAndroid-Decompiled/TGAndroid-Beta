@@ -29,7 +29,7 @@ public final class ju1 extends eo {
         iu1 iu1Var = this.c;
         switch (b) {
             case 0:
-                ((p87) obj).e = f;
+                ((o87) obj).e = f;
                 View view = iu1Var.c.R.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -37,7 +37,7 @@ public final class ju1 extends eo {
                 }
                 return;
             case 1:
-                ((p87) obj).g = f;
+                ((o87) obj).g = f;
                 View view2 = iu1Var.c.R.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
@@ -45,7 +45,7 @@ public final class ju1 extends eo {
                 }
                 return;
             default:
-                ((p87) obj).f = f;
+                ((o87) obj).f = f;
                 View view3 = iu1Var.c.R.fragmentView;
                 if (view3 != null) {
                     view3.invalidate();
@@ -59,11 +59,11 @@ public final class ju1 extends eo {
     public final Object get(Object obj) {
         switch (this.b) {
             case 0:
-                return Float.valueOf(((p87) obj).e);
+                return Float.valueOf(((o87) obj).e);
             case 1:
-                return Float.valueOf(((p87) obj).g);
+                return Float.valueOf(((o87) obj).g);
             default:
-                return Float.valueOf(((p87) obj).f);
+                return Float.valueOf(((o87) obj).f);
         }
     }
 }

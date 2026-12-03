@@ -1,27 +1,27 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.a;
-public final class c45 implements u35 {
-    public final in5 a;
+import com.google.android.gms.location.LocationRequest;
+public final class c45 implements kn5 {
+    public LocationRequest a;
 
-    public c45(in5 in5Var) {
-        this.a = in5Var;
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override
-    public final void onConnected(Bundle bundle) {
-        jh6 jh6Var = (jh6) this.a;
-        jh6Var.M = true;
-        try {
-            ((no3) a.i()).checkLocationSettings(jh6Var.O, new ch6(jh6Var, (byte) 1));
-        } catch (Throwable th) {
-            ve4.g(th, true);
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
     }
 
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.getClass();
+    public final void c() {
+        this.a.a = 100;
     }
 }

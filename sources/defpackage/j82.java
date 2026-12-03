@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
 import java.util.ArrayList;
-public final class j82 extends fn8 {
+public final class j82 extends en8 {
     public final int G;
     public final p30 H;
 
-    public j82(p30 p30Var, Context context, int i, stb stbVar, int i2) {
-        super(context, i, null, stbVar);
+    public j82(p30 p30Var, Context context, int i, rtb rtbVar, int i2) {
+        super(context, i, null, rtbVar);
         this.H = p30Var;
         this.G = i2;
     }
@@ -32,9 +32,9 @@ public final class j82 extends fn8 {
     }
 
     @Override
-    public final void k(fn8 fn8Var) {
+    public final void k(en8 en8Var) {
         j63 j63Var = o82.E1;
-        ((o82) this.H.e).q0(fn8Var);
+        ((o82) this.H.e).q0(en8Var);
     }
 
     @Override

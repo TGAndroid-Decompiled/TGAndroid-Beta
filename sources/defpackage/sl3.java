@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
-public final class sl3 extends View implements ptb {
+public final class sl3 extends View implements otb {
     public final cn0 a;
     public final Paint b;
     public final RectF c;
@@ -62,7 +62,7 @@ public final class sl3 extends View implements ptb {
 
     @Override
     public final void updateColors() {
-        this.b.setColor(xtb.w0(null, xtb.Yl, false));
+        this.b.setColor(wtb.w0(null, wtb.Yl, false));
         invalidate();
     }
 

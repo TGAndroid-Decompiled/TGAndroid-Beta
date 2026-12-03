@@ -8,7 +8,7 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public final class sc extends View implements ptb {
+public final class sc extends View implements otb {
     public final ImageReceiver a;
     public final String b;
     public final String c;
@@ -20,10 +20,10 @@ public final class sc extends View implements ptb {
     public StaticLayout r;
     public float s;
     public float w;
-    public final stb x;
+    public final rtb x;
 
-    public sc(android.content.Context r9, defpackage.ls6 r10, java.lang.String r11, int r12, defpackage.stb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc.<init>(android.content.Context, ls6, java.lang.String, int, stb):void");
+    public sc(android.content.Context r9, defpackage.ks6 r10, java.lang.String r11, int r12, defpackage.rtb r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc.<init>(android.content.Context, ks6, java.lang.String, int, rtb):void");
     }
 
     @Override
@@ -116,13 +116,13 @@ public final class sc extends View implements ptb {
     public final void updateColors() {
         TextPaint textPaint = this.n;
         try {
-            int v0 = xtb.v0(xtb.E8, this.x);
+            int v0 = wtb.v0(wtb.E8, this.x);
             this.d.setColor(v0);
             textPaint.setColor(v0);
             textPaint.setAlpha(102);
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

@@ -7,11 +7,11 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public abstract class qv3 extends FrameLayout implements ptb {
+public abstract class qv3 extends FrameLayout implements otb {
     public boolean E;
     public boolean a;
     public final nv3 b;
-    public final stb c;
+    public final rtb c;
     public final int d;
     public boolean e;
     public int f;
@@ -23,7 +23,7 @@ public abstract class qv3 extends FrameLayout implements ptb {
     public int x;
     public final tn y;
 
-    public qv3(Context context, psa psaVar, String str, boolean z, int i, stb stbVar) {
+    public qv3(Context context, osa osaVar, String str, boolean z, int i, rtb rtbVar) {
         super(context);
         int i2;
         this.f = -1;
@@ -34,17 +34,17 @@ public abstract class qv3 extends FrameLayout implements ptb {
         tnVar.w(ol.M(15.33f));
         tnVar.b = 5;
         this.d = i;
-        nv3 nv3Var = new nv3(this, context, psaVar, stbVar, z);
+        nv3 nv3Var = new nv3(this, context, osaVar, rtbVar, z);
         this.b = nv3Var;
         zv3 editText = nv3Var.getEditText();
-        editText.setDelegate(new n17(this, editText, (byte) 23));
+        editText.setDelegate(new m17(this, editText, (byte) 23));
         nv3Var.setWillNotDraw(false);
         this.w = new sl(nv3Var);
         tnVar.setCallback(nv3Var);
         editText.setTextSize(1, 17.0f);
-        vub.D(editText, xtb.H6, stbVar);
-        int i3 = xtb.G6;
-        vub.X(editText, i3, stbVar);
+        uub.D(editText, wtb.H6, rtbVar);
+        int i3 = wtb.G6;
+        uub.X(editText, i3, rtbVar);
         editText.setBackground(null);
         if (z) {
             editText.setMaxLines(5);
@@ -54,7 +54,7 @@ public abstract class qv3 extends FrameLayout implements ptb {
             editText.setSingleLine(true);
         }
         editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), ol.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((pf6.a0 ? 5 : 3) | 48);
+        editText.setGravity((of6.a0 ? 5 : 3) | 48);
         if (z) {
             i2 = 131072;
         } else {
@@ -63,13 +63,13 @@ public abstract class qv3 extends FrameLayout implements ptb {
         editText.setInputType(i2 | 573441);
         editText.setRawInputType(573441);
         editText.setHint(str);
-        vub.l(editText, 30, i3, stbVar);
-        this.c = stbVar;
+        uub.l(editText, 30, i3, rtbVar);
+        this.c = rtbVar;
         editText.setCursorSize(ol.M(19.0f));
         editText.setCursorWidth(1.5f);
         editText.addTextChangedListener(new ov3(this, i, editText, z));
         editText.setOnFocusChangeListener(new pv3(this, (byte) 0));
-        addView(nv3Var, tye.e(-1, -1, 48));
+        addView(nv3Var, sye.e(-1, -1, 48));
         c();
     }
 
@@ -102,7 +102,7 @@ public abstract class qv3 extends FrameLayout implements ptb {
         int i;
         super.onDraw(canvas);
         if (this.E) {
-            if (pf6.a0) {
+            if (of6.a0) {
                 M = 0.0f;
             } else {
                 M = ol.M(22.0f);
@@ -110,12 +110,12 @@ public abstract class qv3 extends FrameLayout implements ptb {
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (pf6.a0) {
+            if (of6.a0) {
                 i = ol.M(22.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
         }
     }
 
@@ -163,10 +163,10 @@ public abstract class qv3 extends FrameLayout implements ptb {
         if (nv3Var != null) {
             try {
                 if (nv3Var.getEditText() != null) {
-                    nv3Var.getEditText().setCursorColor(xtb.v0(xtb.G6, this.c));
+                    nv3Var.getEditText().setCursorColor(wtb.v0(wtb.G6, this.c));
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }

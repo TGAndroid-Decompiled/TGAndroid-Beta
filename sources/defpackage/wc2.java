@@ -20,15 +20,15 @@ public final class wc2 implements lm {
                 ((ld2) obj).r2();
                 return;
             case 1:
-                Iterator it = ((tc5) obj).i.iterator();
+                Iterator it = ((sc5) obj).i.iterator();
                 while (it.hasNext()) {
                     ((View) it.next()).invalidate();
                 }
                 return;
             default:
-                h6a h6aVar = (h6a) obj;
-                if (!mm5.b && h6aVar.getParent() != null) {
-                    ((View) h6aVar.getParent()).invalidate();
+                g6a g6aVar = (g6a) obj;
+                if (!lm5.b && g6aVar.getParent() != null) {
+                    ((View) g6aVar.getParent()).invalidate();
                     return;
                 }
                 return;

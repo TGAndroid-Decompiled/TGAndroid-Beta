@@ -1,6 +1,6 @@
 package defpackage;
 public class lm0 implements yl0 {
-    public final stb a;
+    public final rtb a;
     public km0 b;
     public km0 c;
     public km0 d;
@@ -10,8 +10,8 @@ public class lm0 implements yl0 {
     public float n;
     public float r;
 
-    public lm0(stb stbVar) {
-        this.a = stbVar;
+    public lm0(rtb rtbVar) {
+        this.a = rtbVar;
         float O = ol.O(1.0f);
         float O2 = ol.O(0.33333334f);
         this.n = O;
@@ -42,11 +42,11 @@ public class lm0 implements yl0 {
         if (km0Var == null) {
             return 0;
         }
-        stb stbVar = this.a;
-        if ((stbVar instanceof w73) || (stbVar == null ? xtb.I.o() : stbVar.b())) {
+        rtb rtbVar = this.a;
+        if ((rtbVar instanceof w73) || (rtbVar == null ? wtb.I.o() : rtbVar.b())) {
             z = true;
         }
-        return km0Var.l(stbVar, z);
+        return km0Var.l(rtbVar, z);
     }
 
     public float b() {

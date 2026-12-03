@@ -1,64 +1,65 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
-public final class b78 implements OnCompleteListener, md, g03 {
+public final class b78 implements Runnable {
     public final byte a;
     public final p b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public b78(p pVar, byte b) {
+    public b78(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
         this.a = b;
         this.b = pVar;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
-    public final void k(d03 d03Var) {
+    public final void run() {
         byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
         p pVar = this.b;
         switch (b) {
-            case 2:
-                pVar.B0 = d03Var;
-                pVar.f[4].setText(d03Var.a);
+            case 0:
+                pVar.f0 = false;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    pVar.b0 = password;
+                    if (!TwoStepVerificationActivity.b0(password, false)) {
+                        qj.u0(pVar.getParentActivity(), of6.M0(2131743461, null), true);
+                        return;
+                    }
+                    TLRPC.PaymentForm paymentForm = pVar.D0;
+                    if (paymentForm != null && pVar.b0.has_password) {
+                        paymentForm.password_missing = false;
+                        paymentForm.can_save_credentials = true;
+                        pVar.Q0();
+                    }
+                    TwoStepVerificationActivity.f0(pVar.b0);
+                    p pVar2 = pVar.g0;
+                    if (pVar2 != null) {
+                        pVar2.I0(pVar.b0);
+                    }
+                    if (!pVar.b0.has_password && pVar.e0 == null) {
+                        w68 w68Var = new w68(pVar, (byte) 1);
+                        pVar.e0 = w68Var;
+                        ol.e3(w68Var, 5000L);
+                        return;
+                    }
+                    return;
+                }
                 return;
-            default:
-                pVar.B0 = d03Var;
-                pVar.f[4].setText(d03Var.a);
-                pVar.C0 = d03Var.d;
-                return;
-        }
-    }
-
-    @Override
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
             case 1:
-                pVar.O0(pVar.S0[0]);
+                pVar.w0(tLObject, tL_error);
                 return;
-            case 2:
             default:
-                pVar.J0(true);
-                pVar.E0();
-                return;
-            case 3:
-                pVar.G0(true);
+                pVar.z0(tLObject, tL_error);
                 return;
         }
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        if (task.isSuccessful()) {
-            FrameLayout frameLayout = this.b.P;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(0);
-                return;
-            }
-            return;
-        }
-        ve4.e("isReadyToPay failed", task.getException());
     }
 }

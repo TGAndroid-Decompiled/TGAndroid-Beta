@@ -28,7 +28,7 @@ public final class u12 implements TextWatcher {
         switch (b) {
             case 0:
                 w22 w22Var = (w22) callback;
-                stb stbVar = w22Var.a;
+                rtb rtbVar = w22Var.a;
                 un unVar = w22Var.B0;
                 t12 t12Var = w22Var.N1;
                 un unVar2 = w22Var.A0;
@@ -61,7 +61,7 @@ public final class u12 implements TextWatcher {
                         i = -9999;
                     }
                     long j = i;
-                    String E = pf6.E(j, ',');
+                    String E = of6.E(j, ',');
                     if (unVar2.getVisibility() == 0) {
                         z3 = true;
                     } else {
@@ -77,13 +77,13 @@ public final class u12 implements TextWatcher {
                     unVar2.animate().setListener(null).cancel();
                     unVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                     if (i < 0) {
-                        vub.U(unVar2, xtb.p7, stbVar);
+                        uub.U(unVar2, wtb.p7, rtbVar);
                         z2 = false;
                     } else {
-                        vub.U(unVar2, xtb.y6, stbVar);
+                        uub.U(unVar2, wtb.y6, rtbVar);
                         z2 = true;
                     }
-                    unVar.c(pf6.E(j, ','), false, true);
+                    unVar.c(of6.E(j, ','), false, true);
                     unVar.setAlpha(1.0f);
                 } else {
                     unVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new z81(this, (byte) 13));
@@ -103,21 +103,21 @@ public final class u12 implements TextWatcher {
                 w22Var.P(true);
                 return;
             default:
-                j0d j0dVar = (j0d) callback;
+                i0d i0dVar = (i0d) callback;
                 if (this.b) {
                     this.b = false;
                     this.c = true;
                     try {
                         editable.append('.');
                         this.c = false;
-                        j0dVar.c.setSelection(editable.length());
+                        i0dVar.c.setSelection(editable.length());
                         return;
                     } catch (Throwable th) {
                         this.c = false;
                         throw th;
                     }
                 }
-                j0dVar.f(editable);
+                i0dVar.f(editable);
                 return;
         }
     }
@@ -128,10 +128,10 @@ public final class u12 implements TextWatcher {
             case 0:
                 return;
             default:
-                j0d j0dVar = (j0d) this.d;
-                f0d f0dVar = j0dVar.c;
-                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && f0dVar.getLayout() != null) {
-                    j0dVar.O = f0dVar.getLayout().getLineLeft(0) - f0dVar.getScrollX();
+                i0d i0dVar = (i0d) this.d;
+                e0d e0dVar = i0dVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && e0dVar.getLayout() != null) {
+                    i0dVar.O = e0dVar.getLayout().getLineLeft(0) - e0dVar.getScrollX();
                     return;
                 }
                 return;
@@ -168,30 +168,30 @@ public final class u12 implements TextWatcher {
                     z = false;
                 }
                 this.b = z;
-                j0d j0dVar = (j0d) callback;
-                if (!j0dVar.S && !this.c) {
+                i0d i0dVar = (i0d) callback;
+                if (!i0dVar.S && !this.c) {
                     if (i2 != 0 || i3 != 0) {
-                        fyc fycVar = j0dVar.d;
+                        eyc eycVar = i0dVar.d;
                         if (i3 <= 0 || i3 < i2) {
                             z2 = false;
                         }
-                        if (fycVar.y && fycVar.r && fycVar.E == -1) {
-                            o79 o79Var = fycVar.h;
-                            if (o79Var != null) {
-                                if (!o79Var.b()) {
-                                    fycVar.h.setProgress(0.0f);
-                                    fycVar.h.d();
+                        if (eycVar.y && eycVar.r && eycVar.E == -1) {
+                            n79 n79Var = eycVar.h;
+                            if (n79Var != null) {
+                                if (!n79Var.b()) {
+                                    eycVar.h.setProgress(0.0f);
+                                    eycVar.h.d();
                                     return;
                                 }
                                 return;
                             }
-                            float f2 = fycVar.e0;
+                            float f2 = eycVar.e0;
                             if (z2) {
                                 f = -160.0f;
                             } else {
                                 f = 160.0f;
                             }
-                            fycVar.e0 = utb.f(f2, f, 360.0f, -360.0f);
+                            eycVar.e0 = ttb.f(f2, f, 360.0f, -360.0f);
                             return;
                         }
                         return;

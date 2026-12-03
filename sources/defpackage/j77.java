@@ -1,68 +1,64 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public abstract class j77 extends FrameLayout implements ptb {
-    public TLRPC.User a;
-    public na6 b;
-    public ln4 c;
-    public boolean d;
-    public int e;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class j77 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public ld2 m;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        na6 na6Var = this.b;
-        ln4 ln4Var = this.c;
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(ol.M(36.0f), 1073741824);
-        boolean z = true;
-        this.d = true;
-        if (ln4Var.getVisibility() != 0) {
-            z = false;
-        }
-        na6Var.setVisibility(8);
-        if (z) {
-            ln4Var.setVisibility(8);
-        }
-        super.onMeasure(i, makeMeasureSpec);
-        if (z) {
-            ln4Var.getLayoutParams().width = getMeasuredWidth();
-            ln4Var.setVisibility(0);
-        }
-        na6Var.setVisibility(0);
-        na6Var.getLayoutParams().width = getMeasuredWidth() - ol.M(24.0f);
-        this.d = false;
-        super.onMeasure(i, makeMeasureSpec);
+    public final void a() {
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(ig4.A(i2, centerY, f2, f * (i - centerX))));
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j77.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            int w0 = xtb.w0(null, xtb.I5, false);
-            if (w0 != this.e) {
-                this.e = w0;
-                xtb.F1(getBackground(), w0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

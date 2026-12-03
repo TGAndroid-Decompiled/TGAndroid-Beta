@@ -1,97 +1,113 @@
 package defpackage;
-public final class twe extends lde {
-    private static final twe zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
 
-    static {
-        twe tweVar = new twe();
-        zzb = tweVar;
-        lde.k(twe.class, tweVar);
-    }
-
-    public static void n(twe tweVar, int i) {
-        tweVar.zzd |= 128;
-        tweVar.zzl = i;
-    }
-
-    public static void o(twe tweVar, int i) {
-        tweVar.zzd |= 256;
-        tweVar.zzm = i;
-    }
-
-    public static void p(twe tweVar, int i) {
-        tweVar.zzd |= 8;
-        tweVar.zzh = i;
-    }
-
-    public static void q(twe tweVar, long j) {
-        tweVar.zzd |= 16;
-        tweVar.zzi = j;
-    }
-
-    public static void r(twe tweVar, long j) {
-        tweVar.zzd |= 32;
-        tweVar.zzj = j;
-    }
-
-    public static void s(twe tweVar) {
-        tweVar.zzd |= 512;
-        tweVar.zzn = 772604006L;
-    }
-
-    public static void t(twe tweVar, String str) {
-        str.getClass();
-        tweVar.zzd |= 4;
-        tweVar.zzg = str;
-    }
-
-    public static void u(twe tweVar) {
-        tweVar.zzd |= 64;
-        tweVar.zzk = false;
-    }
-
-    public static void v(twe tweVar) {
-        tweVar.zzd |= 1;
-        tweVar.zze = "8.0.0";
-    }
-
-    public static void w(twe tweVar, String str) {
-        tweVar.zzd |= 2;
-        tweVar.zzf = str;
-    }
-
-    public static iwe x() {
-        return (iwe) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nbe(zzb);
-                }
-                return new twe();
-            }
-            return new dme(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+public abstract class twe {
+    public static List a(int... iArr) {
+        if (iArr.length == 0) {
+            return Collections.EMPTY_LIST;
         }
-        return (byte) 1;
+        return new tv5(0, iArr.length, iArr);
+    }
+
+    public static int b(long j) {
+        boolean z;
+        int i = (int) j;
+        if (i == j) {
+            z = true;
+        } else {
+            z = false;
+        }
+        v2f.d(j, "Out of range: %s", z);
+        return i;
+    }
+
+    public static int c(byte b, byte b2, byte b3, byte b4) {
+        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+    }
+
+    public static int d(long j) {
+        if (j > 2147483647L) {
+            return Integer.MAX_VALUE;
+        }
+        if (j < -2147483648L) {
+            return Integer.MIN_VALUE;
+        }
+        return (int) j;
+    }
+
+    public static int[] e(Collection collection) {
+        if (collection instanceof tv5) {
+            tv5 tv5Var = (tv5) collection;
+            return Arrays.copyOfRange(tv5Var.a, tv5Var.b, tv5Var.c);
+        }
+        Object[] array = collection.toArray();
+        int length = array.length;
+        int[] iArr = new int[length];
+        for (int i = 0; i < length; i++) {
+            Object obj = array[i];
+            obj.getClass();
+            iArr[i] = ((Number) obj).intValue();
+        }
+        return iArr;
+    }
+
+    public static Integer f(String str) {
+        Long l;
+        byte b;
+        byte b2;
+        str.getClass();
+        if (!str.isEmpty()) {
+            int i = 0;
+            if (str.charAt(0) == '-') {
+                i = 1;
+            }
+            if (i != str.length()) {
+                int i2 = i + 1;
+                char charAt = str.charAt(i);
+                if (charAt < 128) {
+                    b = bm6.a[charAt];
+                } else {
+                    byte[] bArr = bm6.a;
+                    b = -1;
+                }
+                if (b >= 0 && b < 10) {
+                    long j = -b;
+                    while (true) {
+                        if (i2 < str.length()) {
+                            int i3 = i2 + 1;
+                            char charAt2 = str.charAt(i2);
+                            if (charAt2 < 128) {
+                                b2 = bm6.a[charAt2];
+                            } else {
+                                byte[] bArr2 = bm6.a;
+                                b2 = -1;
+                            }
+                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
+                                break;
+                            }
+                            long j2 = j * 10;
+                            long j3 = b2;
+                            if (j2 < Long.MIN_VALUE + j3) {
+                                break;
+                            }
+                            j = j2 - j3;
+                            i2 = i3;
+                        } else if (i != 0) {
+                            l = Long.valueOf(j);
+                        } else if (j != Long.MIN_VALUE) {
+                            l = Long.valueOf(-j);
+                        }
+                    }
+                }
+            }
+        }
+        l = null;
+        if (l == null || l.longValue() != l.intValue()) {
+            return null;
+        }
+        return Integer.valueOf(l.intValue());
     }
 }

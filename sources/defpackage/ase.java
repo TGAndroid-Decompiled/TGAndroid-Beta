@@ -1,17 +1,12 @@
 package defpackage;
-public final class ase implements xv7 {
-    public static final ase a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public final class ase extends mbe {
+    public final void c(tte tteVar) {
+        b();
+        mse.q((mse) this.b, (mue) tteVar.a());
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(c2f c2fVar) {
+        b();
+        mse.s((mse) this.b, (k2f) c2fVar.a());
     }
 }

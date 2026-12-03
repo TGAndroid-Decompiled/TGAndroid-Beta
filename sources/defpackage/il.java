@@ -6,13 +6,13 @@ import android.view.View;
 public final class il extends ClickableSpan {
     public final boolean a;
     public final int b;
-    public final stb c;
+    public final rtb c;
     public final Runnable d;
 
-    public il(boolean z, int i, stb stbVar, Runnable runnable) {
+    public il(boolean z, int i, rtb rtbVar, Runnable runnable) {
         this.a = z;
         this.b = i;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.d = runnable;
     }
 
@@ -28,6 +28,6 @@ public final class il extends ClickableSpan {
         if (this.a) {
             textPaint.setTypeface(ol.o());
         }
-        textPaint.setColor(xtb.v0(this.b, this.c));
+        textPaint.setColor(wtb.v0(this.b, this.c));
     }
 }

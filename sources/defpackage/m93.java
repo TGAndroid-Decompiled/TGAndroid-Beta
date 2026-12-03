@@ -17,7 +17,7 @@ public final class m93 {
     public final byte h;
 
     static {
-        dx6.a("media3.datasource");
+        cx6.a("media3.datasource");
     }
 
     public m93(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
@@ -29,14 +29,14 @@ public final class m93 {
         } else {
             z = false;
         }
-        w2f.f(z);
+        v2f.f(z);
         if (j >= 0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        w2f.f(z2);
-        w2f.f((j2 > 0 || j2 == -1) ? true : z3);
+        v2f.f(z2);
+        v2f.f((j2 > 0 || j2 == -1) ? true : z3);
         uri.getClass();
         this.a = uri;
         this.b = i2;
@@ -85,7 +85,7 @@ public final class m93 {
                 if (b == 3) {
                     str = "HEAD";
                 } else {
-                    knb.c();
+                    jnb.c();
                     return null;
                 }
             } else {
@@ -104,7 +104,7 @@ public final class m93 {
         sb.append(", ");
         sb.append(this.g);
         sb.append(", ");
-        return dn9.l(sb, this.h, "]");
+        return cn9.l(sb, this.h, "]");
     }
 
     public m93(long j, Uri uri) {

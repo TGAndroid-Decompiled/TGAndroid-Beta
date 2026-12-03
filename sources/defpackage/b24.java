@@ -12,7 +12,7 @@ public final class b24 extends kp {
     public final int i(int i) {
         r44 r44Var = this.c;
         m44 m44Var = r44Var.A0;
-        sc9 adapter = r44Var.E0.getAdapter();
+        rc9 adapter = r44Var.E0.getAdapter();
         j44 j44Var = r44Var.z0;
         if (adapter == j44Var) {
             if (i == 0) {

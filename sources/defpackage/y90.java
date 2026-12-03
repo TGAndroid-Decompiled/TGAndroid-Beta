@@ -25,7 +25,7 @@ public final class y90 {
         if ((this.f & 4) == 0) {
             sb.append(" importance");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

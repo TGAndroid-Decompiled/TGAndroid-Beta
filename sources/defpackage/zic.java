@@ -1,3 +1,6 @@
 package defpackage;
-public interface zic extends o54 {
+public interface zic {
+    zic b(String str);
+
+    zic c(boolean z);
 }

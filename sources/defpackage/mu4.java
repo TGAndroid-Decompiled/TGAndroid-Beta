@@ -1,4 +1,3 @@
 package defpackage;
-public interface mu4 extends bv4 {
-    Object invoke(Object obj);
+public interface mu4 extends av4 {
 }

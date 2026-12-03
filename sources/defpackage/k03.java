@@ -23,7 +23,7 @@ public final class k03 implements BiConsumer {
                 return;
             default:
                 String str2 = (String) obj;
-                ((e8a) lz0Var).b2.addAll((List) obj2);
+                ((d8a) lz0Var).b2.addAll((List) obj2);
                 return;
         }
     }

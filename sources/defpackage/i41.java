@@ -8,10 +8,10 @@ public final class i41 {
     public final d41 a;
 
     public i41(byte[] bArr) {
-        gs5 p = js5.p();
+        fs5 p = is5.p();
         int length = bArr.length;
         int i = b;
-        int g = hic.g(length, i);
+        int g = gic.g(length, i);
         for (int i2 = 0; i2 < g; i2++) {
             Bundle bundle = new Bundle();
             int i3 = i2 * i;
@@ -25,11 +25,11 @@ public final class i41 {
         IBinder binder = bundle.getBinder(j41.g);
         if (binder != null) {
             try {
-                js5 a = d41.a(binder);
+                is5 a = d41.a(binder);
                 if (a.isEmpty()) {
-                    return hic.b;
+                    return gic.b;
                 }
-                byte[] byteArray = ((Bundle) ywe.b(a)).getByteArray("bytes");
+                byte[] byteArray = ((Bundle) xwe.b(a)).getByteArray("bytes");
                 if (byteArray != null) {
                     int size = a.size() - 1;
                     int i = b;
@@ -45,7 +45,7 @@ public final class i41 {
                     return bArr;
                 }
             } catch (RuntimeException e) {
-                bmd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                amd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
                 return null;
             }
         }

@@ -1,5 +1,12 @@
 package defpackage;
 
-import java.util.RandomAccess;
-public abstract class uve extends wpe implements g7f, RandomAccess {
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class uve {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
 }

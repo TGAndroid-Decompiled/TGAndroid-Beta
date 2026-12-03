@@ -2,7 +2,7 @@ package defpackage;
 
 import java.nio.ByteBuffer;
 public class rb3 extends u11 {
-    public dr4 a;
+    public cr4 a;
     public final f63 b = new f63();
     public ByteBuffer c;
     public boolean d;
@@ -12,7 +12,7 @@ public class rb3 extends u11 {
     public final int n;
 
     static {
-        dx6.a("media3.decoder");
+        cx6.a("media3.decoder");
     }
 
     public rb3(int i, int i2) {

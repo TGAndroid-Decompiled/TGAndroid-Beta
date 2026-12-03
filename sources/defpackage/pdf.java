@@ -1,53 +1,36 @@
 package defpackage;
+public final class pdf extends cqf {
+    private static final gqf zzb = new Object();
+    private static final pdf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private fqf zzh = dqf.d;
 
-import java.math.RoundingMode;
-public abstract class pdf {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
+    static {
+        pdf pdfVar = new pdf();
+        zzd = pdfVar;
+        cqf.e(pdf.class, pdfVar);
+    }
+
+    @Override
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
         if (i2 != 0) {
-            int i3 = i / i2;
-            int i4 = i - (i2 * i3);
-            if (i4 != 0) {
-                int i5 = ((i ^ i2) >> 31) | 1;
-                switch (bje.a[roundingMode.ordinal()]) {
-                    case 1:
-                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                    case 2:
-                        return i3;
-                    case 3:
-                        if (i5 >= 0) {
-                            return i3;
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                        break;
-                    case 4:
-                        break;
-                    case 5:
-                        if (i5 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    case 6:
-                    case 7:
-                    case 8:
-                        int abs = Math.abs(i4);
-                        int abs2 = abs - (Math.abs(i2) - abs);
-                        if (abs2 == 0) {
-                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                            return i3;
-                        } else if (abs2 <= 0) {
-                            return i3;
-                        }
-                        break;
-                    default:
-                        v95.g();
-                        return 0;
+                        return zzd;
+                    }
+                    return new bqf(zzd);
                 }
-                return i3 + i5;
+                return new pdf();
             }
-            return i3;
+            return new zrf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", qaf.E});
         }
-        throw new ArithmeticException("/ by zero");
+        return (byte) 1;
     }
 }

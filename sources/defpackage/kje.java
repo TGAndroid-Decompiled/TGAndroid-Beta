@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class kje {
-    public static final int a = 0;
+public final class kje implements wv7 {
+    public static final kje a = new Object();
 
     static {
-        rle rleVar = rle.c;
+        ttb.y(ttb.n(qid.class, new nhd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

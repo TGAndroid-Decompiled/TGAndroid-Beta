@@ -16,7 +16,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
-public final class om0 extends Drawable implements ptb {
+public final class om0 extends Drawable implements otb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -87,14 +87,14 @@ public final class om0 extends Drawable implements ptb {
         Rect bounds = getBounds();
         if (!bounds.isEmpty() && this.H != 0) {
             gm0 gm0Var = this.b;
-            w25 w = gm0.w(gm0Var.r);
+            v25 w = gm0.w(gm0Var.r);
             int i2 = 0;
             if (!this.G) {
-                boolean z2 = w instanceof y25;
+                boolean z2 = w instanceof x25;
                 Matrix matrix = this.c;
                 Matrix matrix2 = this.e;
                 if (z2) {
-                    int i3 = ((y25) w).b;
+                    int i3 = ((x25) w).b;
                     int i4 = this.F;
                     Paint paint = this.E;
                     if (i4 != i3 || this.f == null) {
@@ -112,9 +112,9 @@ public final class om0 extends Drawable implements ptb {
                     paint.setAlpha(this.H);
                     canvas.drawRect(bounds, paint);
                     return;
-                } else if ((w instanceof x25) && (i = Build.VERSION.SDK_INT) >= 28) {
-                    x25 x25Var = (x25) w;
-                    Bitmap bitmap = x25Var.d;
+                } else if ((w instanceof w25) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    w25 w25Var = (w25) w;
+                    Bitmap bitmap = w25Var.d;
                     if (bitmap != null) {
                         boolean z3 = true;
                         if (this.F == -16777216 && this.f != null) {
@@ -147,7 +147,7 @@ public final class om0 extends Drawable implements ptb {
                         matrix2.set(matrix);
                         matrix2.postTranslate(bounds.left, bounds.top + i2);
                         this.f.setLocalMatrix(matrix2);
-                        Matrix matrix3 = x25Var.b;
+                        Matrix matrix3 = w25Var.b;
                         Matrix matrix4 = this.r;
                         matrix4.set(matrix3);
                         matrix4.postTranslate(-gm0Var.d, -gm0Var.e);
@@ -197,7 +197,7 @@ public final class om0 extends Drawable implements ptb {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

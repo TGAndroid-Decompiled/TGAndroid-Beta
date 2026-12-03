@@ -1,170 +1,194 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class wp6 implements yj7 {
-    public final String a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.animation.DecelerateInterpolator;
+public final class wp6 extends Drawable {
+    public bn0 A;
+    public r77 B;
+    public LinearGradient C;
+    public Matrix D;
+    public boolean E;
+    public final TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final RectF f;
+    public PorterDuffColorFilter g;
+    public float h;
+    public final DecelerateInterpolator i;
+    public boolean j;
+    public float k;
+    public int l;
+    public String m;
+    public int n;
+    public float o;
+    public int p;
+    public int q;
+    public float r;
+    public float s;
+    public long t;
+    public boolean u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public wp6(String str, byte[] bArr, int i, int i2) {
-        byte b;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1949883051:
-                if (str.equals("com.android.capture.fps")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -269399509:
-                if (str.equals("auxiliary.tracks.interleaved")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1011693540:
-                if (str.equals("auxiliary.tracks.length")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1098277265:
-                if (str.equals("auxiliary.tracks.offset")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 2002123038:
-                if (str.equals("auxiliary.tracks.map")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                if (i2 == 23 && bArr.length == 4) {
-                    r2 = true;
-                }
-                w2f.f(r2);
-                break;
-            case 1:
-                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
-                    r2 = true;
-                }
-                w2f.f(r2);
-                break;
-            case 2:
-            case 3:
-                if (i2 == 78 && bArr.length == 8) {
-                    r2 = true;
-                }
-                w2f.f(r2);
-                break;
-            case 4:
-                w2f.f(i2 == 0);
-                break;
-        }
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
+    public wp6() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new RectF();
+        this.h = 1.0f;
+        this.i = new DecelerateInterpolator();
+        this.k = 400.0f;
+        this.l = -1;
+        this.o = 1.0f;
+        this.r = 1.0f;
+        paint.setColor(-1);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint3.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        textPaint.setTextSize(ol.M(13.0f));
+        textPaint.setColor(-1);
+        paint2.setColor(-1);
     }
 
-    @Override
-    public final dr4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final ArrayList d() {
-        w2f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
-        byte[] bArr = this.b;
-        byte b = bArr[1];
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < b; i = jg4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
-        }
-        return arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && wp6.class == obj.getClass()) {
-                wp6 wp6Var = (wp6) obj;
-                if (this.a.equals(wp6Var.a) && Arrays.equals(this.b, wp6Var.b) && this.c == wp6Var.c && this.d == wp6Var.d) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + wt2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        String sb;
-        boolean z;
-        boolean z2;
-        String str = this.a;
-        byte[] bArr = this.b;
-        int i = this.d;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 23) {
-                    if (i != 67) {
-                        if (i != 75) {
-                            if (i == 78) {
-                                sb = String.valueOf(new d38(bArr).G());
-                            }
-                            sb = hic.g0(bArr);
-                        } else {
-                            sb = String.valueOf(bArr[0] & 255);
-                        }
-                    } else {
-                        if (bArr.length >= 4) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        w2f.b(bArr.length, 4, "array too small: %s < %s", z2);
-                        sb = String.valueOf(uwe.c(bArr[0], bArr[1], bArr[2], bArr[3]));
-                    }
-                } else {
-                    if (bArr.length >= 4) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    w2f.b(bArr.length, 4, "array too small: %s < %s", z);
-                    sb = String.valueOf(Float.intBitsToFloat(uwe.c(bArr[0], bArr[1], bArr[2], bArr[3])));
-                }
+    public final void a(boolean z) {
+        r77 r77Var = this.B;
+        if (r77Var != null && r77Var.l() && !this.E) {
+            Rect bounds = getBounds();
+            r77 r77Var2 = this.B;
+            Shader shader = r77Var2.a;
+            Matrix matrix = r77Var2.k;
+            matrix.reset();
+            this.B.a();
+            if (z) {
+                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
             } else {
-                sb = hic.r(bArr);
+                matrix.postTranslate(0.0f, -this.B.r);
             }
-        } else {
-            if (str.equals("auxiliary.tracks.map")) {
-                ArrayList d = d();
-                StringBuilder r = jg4.r("track types = ");
-                new re3(String.valueOf(',')).a(r, d.iterator());
-                sb = r.toString();
-            }
-            sb = hic.g0(bArr);
+            shader.setLocalMatrix(matrix);
         }
-        return jg4.q("mdta: key=", str, ", value=", sb);
+    }
+
+    public final float b() {
+        if (this.u) {
+            return this.r;
+        }
+        return 1.0f;
+    }
+
+    public final void c(int i) {
+        int i2 = (-16777216) | i;
+        this.b.setColor(i2);
+        this.d.setColor(i2);
+        this.e.setColor(i2);
+        this.a.setColor(i2);
+        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+    }
+
+    public final void d(int r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp6.d(int, boolean):void");
     }
 
     @Override
-    public final void b(ix6 ix6Var) {
+    public final void draw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(boolean z, float f) {
+        if (this.w == f) {
+            return;
+        }
+        if (!z) {
+            this.x = f;
+            this.y = f;
+        } else {
+            float f2 = this.x;
+            if (f2 > f) {
+                this.x = f;
+                f2 = f;
+            }
+            this.y = f2;
+        }
+        this.w = f;
+        this.z = 0.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        bn0 bn0Var = this.A;
+        if (bn0Var != null) {
+            bn0Var.a.invalidate();
+        }
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        float M = (i3 - i) / ol.M(48.0f);
+        this.h = M;
+        if (M < 0.7f) {
+            this.b.setStrokeWidth(ol.M(2.0f));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

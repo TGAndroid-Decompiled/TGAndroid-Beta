@@ -1,4 +1,4 @@
 package defpackage;
 public interface pra {
-    float get(Object obj);
+    void d(Object obj, float f);
 }

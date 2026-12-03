@@ -25,7 +25,7 @@ public final class cu1 extends j11 {
                 return;
             default:
                 if (!z) {
-                    ol.e3(new of7((na6) view, (byte) 13), 240L);
+                    ol.e3(new nf7((ma6) view, (byte) 13), 240L);
                     return;
                 }
                 return;
@@ -49,13 +49,13 @@ public final class cu1 extends j11 {
                 em1Var.invalidate();
                 return;
             default:
-                ((na6) view).setLoading((CharacterStyle) obj);
+                ((ma6) view).setLoading((CharacterStyle) obj);
                 return;
         }
     }
 
-    public cu1(na6 na6Var, CharacterStyle characterStyle) {
-        this.e = na6Var;
+    public cu1(ma6 ma6Var, CharacterStyle characterStyle) {
+        this.e = ma6Var;
         this.f = characterStyle;
     }
 }

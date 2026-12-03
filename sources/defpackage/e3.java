@@ -23,17 +23,17 @@ public class e3 extends AbstractMap {
         this.d = map;
     }
 
-    public final es5 b(Map.Entry entry) {
+    public final ds5 b(Map.Entry entry) {
         m3 m3Var;
         Object key = entry.getKey();
-        hn7 hn7Var = (hn7) this.e;
+        gn7 gn7Var = (gn7) this.e;
         List list = (List) ((Collection) entry.getValue());
         if (list instanceof RandomAccess) {
-            m3Var = new m3(hn7Var, key, list, (m3) null);
+            m3Var = new m3(gn7Var, key, list, (m3) null);
         } else {
-            m3Var = new m3(hn7Var, key, list, (m3) null);
+            m3Var = new m3(gn7Var, key, list, (m3) null);
         }
-        return new es5(key, m3Var);
+        return new ds5(key, m3Var);
     }
 
     @Override
@@ -43,9 +43,9 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                hn7 hn7Var = (hn7) serializable;
-                if (map == hn7Var.e) {
-                    hn7Var.b();
+                gn7 gn7Var = (gn7) serializable;
+                if (map == gn7Var.e) {
+                    gn7Var.b();
                     return;
                 }
                 d3 d3Var = new d3(this);
@@ -56,7 +56,7 @@ public class e3 extends AbstractMap {
                 return;
             case 1:
                 br2 br2Var = (br2) map;
-                br2 br2Var2 = ((dtf) serializable).c;
+                br2 br2Var2 = ((ctf) serializable).c;
                 if (br2Var == br2Var2) {
                     for (Collection collection : br2Var2.values()) {
                         collection.clear();
@@ -72,14 +72,14 @@ public class e3 extends AbstractMap {
                 return;
             default:
                 br2 br2Var3 = (br2) map;
-                uid uidVar = (uid) serializable;
-                br2 br2Var4 = uidVar.c;
+                tid tidVar = (tid) serializable;
+                br2 br2Var4 = tidVar.c;
                 if (br2Var3 == br2Var4) {
                     for (Collection collection2 : br2Var4.values()) {
                         collection2.clear();
                     }
                     br2Var4.clear();
-                    uidVar.d = 0;
+                    tidVar.d = 0;
                     return;
                 }
                 d3 d3Var3 = new d3(this, (char) 0);
@@ -134,21 +134,21 @@ public class e3 extends AbstractMap {
                 }
                 return c3Var;
             case 1:
-                gbf gbfVar = (gbf) this.b;
-                if (gbfVar == null) {
-                    gbf gbfVar2 = new gbf(this);
-                    this.b = gbfVar2;
-                    return gbfVar2;
+                fbf fbfVar = (fbf) this.b;
+                if (fbfVar == null) {
+                    fbf fbfVar2 = new fbf(this);
+                    this.b = fbfVar2;
+                    return fbfVar2;
                 }
-                return gbfVar;
+                return fbfVar;
             default:
-                esf esfVar = (esf) this.b;
-                if (esfVar == null) {
-                    esf esfVar2 = new esf(this);
-                    this.b = esfVar2;
-                    return esfVar2;
+                dsf dsfVar = (dsf) this.b;
+                if (dsfVar == null) {
+                    dsf dsfVar2 = new dsf(this);
+                    this.b = dsfVar2;
+                    return dsfVar2;
                 }
-                return esfVar;
+                return dsfVar;
         }
     }
 
@@ -196,12 +196,12 @@ public class e3 extends AbstractMap {
                 if (collection == null) {
                     return null;
                 }
-                hn7 hn7Var = (hn7) serializable;
+                gn7 gn7Var = (gn7) serializable;
                 List list = (List) collection;
                 if (list instanceof RandomAccess) {
-                    m3Var = new m3(hn7Var, obj, list, (m3) null);
+                    m3Var = new m3(gn7Var, obj, list, (m3) null);
                 } else {
-                    m3Var = new m3(hn7Var, obj, list, (m3) null);
+                    m3Var = new m3(gn7Var, obj, list, (m3) null);
                 }
                 return m3Var;
             case 1:
@@ -216,12 +216,12 @@ public class e3 extends AbstractMap {
                 if (collection2 == null) {
                     return null;
                 }
-                dtf dtfVar = (dtf) serializable;
+                ctf ctfVar = (ctf) serializable;
                 List list2 = (List) collection2;
                 if (list2 instanceof RandomAccess) {
-                    m3Var2 = new m3(dtfVar, obj, list2, (m3) null);
+                    m3Var2 = new m3(ctfVar, obj, list2, (m3) null);
                 } else {
-                    m3Var2 = new m3(dtfVar, obj, list2, (m3) null);
+                    m3Var2 = new m3(ctfVar, obj, list2, (m3) null);
                 }
                 return m3Var2;
             default:
@@ -236,12 +236,12 @@ public class e3 extends AbstractMap {
                 if (collection3 == null) {
                     return null;
                 }
-                uid uidVar = (uid) serializable;
+                tid tidVar = (tid) serializable;
                 List list3 = (List) collection3;
                 if (list3 instanceof RandomAccess) {
-                    m3Var3 = new m3(uidVar, obj, list3, (m3) null);
+                    m3Var3 = new m3(tidVar, obj, list3, (m3) null);
                 } else {
-                    m3Var3 = new m3(uidVar, obj, list3, (m3) null);
+                    m3Var3 = new m3(tidVar, obj, list3, (m3) null);
                 }
                 return m3Var3;
         }
@@ -265,25 +265,25 @@ public class e3 extends AbstractMap {
         Serializable serializable = this.e;
         switch (b) {
             case 0:
-                return ((hn7) serializable).j();
+                return ((gn7) serializable).j();
             case 1:
-                dtf dtfVar = (dtf) serializable;
-                gbf gbfVar = dtfVar.a;
-                if (gbfVar == null) {
-                    gbf gbfVar2 = new gbf(dtfVar, dtfVar.c);
-                    dtfVar.a = gbfVar2;
-                    return gbfVar2;
+                ctf ctfVar = (ctf) serializable;
+                fbf fbfVar = ctfVar.a;
+                if (fbfVar == null) {
+                    fbf fbfVar2 = new fbf(ctfVar, ctfVar.c);
+                    ctfVar.a = fbfVar2;
+                    return fbfVar2;
                 }
-                return gbfVar;
+                return fbfVar;
             default:
-                uid uidVar = (uid) serializable;
-                ogd ogdVar = uidVar.a;
-                if (ogdVar == null) {
-                    ogd ogdVar2 = new ogd(uidVar, uidVar.c);
-                    uidVar.a = ogdVar2;
-                    return ogdVar2;
+                tid tidVar = (tid) serializable;
+                ngd ngdVar = tidVar.a;
+                if (ngdVar == null) {
+                    ngd ngdVar2 = new ngd(tidVar, tidVar.c);
+                    tidVar.a = ngdVar2;
+                    return ngdVar2;
                 }
-                return ogdVar;
+                return ngdVar;
         }
     }
 
@@ -294,14 +294,14 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                hn7 hn7Var = (hn7) serializable;
+                gn7 gn7Var = (gn7) serializable;
                 Collection collection = (Collection) map.remove(obj);
                 if (collection == null) {
                     return null;
                 }
-                Collection m = hn7Var.m();
+                Collection m = gn7Var.m();
                 m.addAll(collection);
-                hn7Var.f -= collection.size();
+                gn7Var.f -= collection.size();
                 collection.clear();
                 return m;
             case 1:
@@ -315,14 +315,14 @@ public class e3 extends AbstractMap {
                 collection2.clear();
                 return arrayList;
             default:
-                uid uidVar = (uid) serializable;
+                tid tidVar = (tid) serializable;
                 Collection collection3 = (Collection) ((br2) map).remove(obj);
                 if (collection3 == null) {
                     return null;
                 }
                 ArrayList arrayList2 = new ArrayList(3);
                 arrayList2.addAll(collection3);
-                uidVar.d -= collection3.size();
+                tidVar.d -= collection3.size();
                 collection3.clear();
                 return arrayList2;
         }

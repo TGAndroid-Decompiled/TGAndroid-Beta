@@ -1,142 +1,60 @@
 package defpackage;
-public final class lp6 extends bad {
-    public final boolean l;
-    public final wxb m;
-    public final uxb n;
-    public jp6 o;
-    public ip6 p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
 
-    public lp6(ph0 ph0Var, boolean z) {
-        super(ph0Var);
-        boolean z2;
-        if (z && ph0Var.j()) {
-            z2 = true;
-        } else {
-            z2 = false;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class lp6 extends ReplacementSpan {
+    public static final int h = 0;
+    public final String a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Paint f;
+
+    public lp6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.a = str;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i4;
+        paint.setColor(i3);
+    }
+
+    public static lp6 a(String str, int i, float f) {
+        m36 a;
+        if (str != null && !str.isEmpty() && (a = m36.a(str, f, true)) != null) {
+            return new lp6(str, a.a, a.b, a.c, i, a.d);
         }
-        this.l = z2;
-        this.m = new wxb();
-        this.n = new uxb();
-        xxb h = ph0Var.h();
-        if (h != null) {
-            this.o = new jp6(h, null, null);
-            this.s = true;
+        return null;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Bitmap bitmap = this.b;
+        if (bitmap == null) {
             return;
         }
-        this.o = new jp6(new kp6(ph0Var.i()), wxb.p, jp6.h);
+        int color = paint.getColor();
+        Paint paint2 = this.f;
+        paint2.setColor(color);
+        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
     }
 
     @Override
-    public final void A(defpackage.xxb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lp6.A(xxb):void");
-    }
-
-    @Override
-    public final void B() {
-        if (!this.l) {
-            this.q = true;
-            y(null, this.k);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            int i3 = this.d;
+            int i4 = this.e;
+            int i5 = -(i3 - i4);
+            fontMetricsInt.ascent = i5;
+            fontMetricsInt.top = i5;
+            fontMetricsInt.descent = i4;
+            fontMetricsInt.bottom = i4;
         }
-    }
-
-    @Override
-    public final ip6 c(s37 s37Var, o17 o17Var, long j) {
-        boolean z;
-        ip6 ip6Var = new ip6(s37Var, o17Var, j);
-        if (ip6Var.d == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.p(z);
-        ph0 ph0Var = this.k;
-        ip6Var.d = ph0Var;
-        if (this.r) {
-            Object obj = s37Var.a;
-            if (this.o.g != null && obj.equals(jp6.h)) {
-                obj = this.o.g;
-            }
-            ip6Var.b(s37Var.a(obj));
-            return ip6Var;
-        }
-        this.p = ip6Var;
-        if (!this.q) {
-            this.q = true;
-            y(null, ph0Var);
-        }
-        return ip6Var;
-    }
-
-    public final boolean D(long j) {
-        ip6 ip6Var = this.p;
-        int b = this.o.b(ip6Var.a.a);
-        if (b == -1) {
-            return false;
-        }
-        jp6 jp6Var = this.o;
-        uxb uxbVar = this.n;
-        jp6Var.f(b, uxbVar, false);
-        long j2 = uxbVar.d;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            j = Math.max(0L, j2 - 1);
-        }
-        ip6Var.h = j;
-        return true;
-    }
-
-    @Override
-    public final boolean a(cx6 cx6Var) {
-        return this.k.a(cx6Var);
-    }
-
-    @Override
-    public final void o(ux6 ux6Var) {
-        ip6 ip6Var = (ip6) ux6Var;
-        if (ip6Var.e != null) {
-            ph0 ph0Var = ip6Var.d;
-            ph0Var.getClass();
-            ph0Var.o(ip6Var.e);
-        }
-        if (ux6Var == this.p) {
-            this.p = null;
-        }
-    }
-
-    @Override
-    public final void q() {
-        this.r = false;
-        this.q = false;
-        super.q();
-    }
-
-    @Override
-    public final void t(cx6 cx6Var) {
-        jyb jybVar;
-        if (this.s) {
-            jp6 jp6Var = this.o;
-            xxb xxbVar = jp6Var.e;
-            if (xxbVar instanceof jyb) {
-                jybVar = new jyb(((jyb) xxbVar).e, cx6Var);
-            } else {
-                jybVar = new jyb(xxbVar, cx6Var);
-            }
-            this.o = new jp6(jybVar, jp6Var.f, jp6Var.g);
-        } else {
-            this.o = new jp6(new kp6(cx6Var), wxb.p, jp6.h);
-        }
-        this.k.t(cx6Var);
-    }
-
-    @Override
-    public final s37 z(s37 s37Var) {
-        Object obj = s37Var.a;
-        Object obj2 = this.o.g;
-        if (obj2 != null && obj2.equals(obj)) {
-            obj = jp6.h;
-        }
-        return s37Var.a(obj);
+        return this.c;
     }
 }

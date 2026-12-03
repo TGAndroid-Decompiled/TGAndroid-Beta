@@ -1,6 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class vg7 {
-    public TLRPC.TL_channels_sendAsPeers a;
+    public ArrayList a;
+    public Integer b;
+    public long c;
+    public boolean d;
 }

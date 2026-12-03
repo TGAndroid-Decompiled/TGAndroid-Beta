@@ -3,12 +3,12 @@ package defpackage;
 import java.util.ArrayList;
 public final class ys3 implements Runnable {
     public final byte a;
-    public final qic b;
+    public final pic b;
     public final ArrayList c;
 
-    public ys3(qic qicVar, ArrayList arrayList, byte b) {
+    public ys3(pic picVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = qicVar;
+        this.b = picVar;
         this.c = arrayList;
     }
 
@@ -16,14 +16,14 @@ public final class ys3 implements Runnable {
     public final void run() {
         byte b = this.a;
         ArrayList arrayList = this.c;
-        qic qicVar = this.b;
+        pic picVar = this.b;
         switch (b) {
             case 0:
-                qicVar.a(arrayList);
+                picVar.a(arrayList);
                 return;
             default:
-                if (qicVar != null) {
-                    qicVar.a(arrayList);
+                if (picVar != null) {
+                    picVar.a(arrayList);
                     return;
                 }
                 return;

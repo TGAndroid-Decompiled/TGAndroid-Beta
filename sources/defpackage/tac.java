@@ -2,12 +2,10 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class tac {
-    public ebb a;
-    public String e;
-    public int g;
+    public dbb a;
+    public String d;
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+    public int e = 80;
+    public int f = -1;
 }

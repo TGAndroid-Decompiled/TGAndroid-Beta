@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.view.TextureView;
 import android.view.View;
 import org.telegram.messenger.MediaController;
-public final class xs1 implements fj8, mj1 {
+public final class xs1 implements ej8, mj1 {
     public final bw1 a;
 
     public xs1(bw1 bw1Var) {
@@ -20,13 +20,13 @@ public final class xs1 implements fj8, mj1 {
     }
 
     @Override
-    public final void J(t87 t87Var) {
+    public final void J(s87 s87Var) {
         bw1 bw1Var;
         Bitmap bitmap;
-        if (t87Var == null) {
+        if (s87Var == null) {
             return;
         }
-        if (MediaController.y().G(t87Var)) {
+        if (MediaController.y().G(s87Var)) {
             int i = 0;
             while (true) {
                 int childCount = this.a.A0.getChildCount();
@@ -36,7 +36,7 @@ public final class xs1 implements fj8, mj1 {
                 }
                 if (bw1Var.A0.getChildAt(i) instanceof ld2) {
                     ld2 ld2Var = (ld2) this.a.A0.getChildAt(i);
-                    if (ld2Var.getMessageObject() != null && ld2Var.getMessageObject().e1() == t87Var.e1()) {
+                    if (ld2Var.getMessageObject() != null && ld2Var.getMessageObject().e1() == s87Var.e1()) {
                         sm m = ld2Var.getPhotoImage().m();
                         if (m.c0) {
                             m.stop();
@@ -47,16 +47,16 @@ public final class xs1 implements fj8, mj1 {
                                 ws1 ws1Var = this.a.Va;
                                 int width = m2.getWidth();
                                 int height = m2.getHeight();
-                                hj8 hj8Var = ws1Var.d;
-                                if (hj8Var == null) {
+                                gj8 gj8Var = ws1Var.d;
+                                if (gj8Var == null) {
                                     bitmap = null;
                                 } else {
-                                    bitmap = hj8Var.b.getBitmap(width, height);
+                                    bitmap = gj8Var.b.getBitmap(width, height);
                                 }
                                 new Canvas(m2).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
                                 bitmap.recycle();
                             } catch (Throwable th) {
-                                ve4.g(th, true);
+                                ue4.g(th, true);
                             }
                         }
                     }
@@ -72,11 +72,11 @@ public final class xs1 implements fj8, mj1 {
     }
 
     @Override
-    public final void o(t87 t87Var) {
+    public final void o(s87 s87Var) {
         bw1 bw1Var = this.a;
         bw1Var.A0.M0(true);
         bw1Var.A0.G0();
-        if (MediaController.y().G(t87Var)) {
+        if (MediaController.y().G(s87Var)) {
             bw1Var.m1.removeView(bw1Var.K8);
             bw1Var.K8 = null;
             bw1Var.N8 = null;
@@ -85,7 +85,7 @@ public final class xs1 implements fj8, mj1 {
         for (int i = 0; i < bw1Var.A0.getChildCount(); i++) {
             if (bw1Var.A0.getChildAt(i) instanceof ld2) {
                 ld2 ld2Var = (ld2) bw1Var.A0.getChildAt(i);
-                if (ld2Var.getMessageObject() != null && ld2Var.getMessageObject().e1() == t87Var.e1()) {
+                if (ld2Var.getMessageObject() != null && ld2Var.getMessageObject().e1() == s87Var.e1()) {
                     ld2Var.getPhotoImage().v0(false, true);
                 }
             }

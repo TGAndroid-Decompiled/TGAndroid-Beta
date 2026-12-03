@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class bs1 extends zc9 {
+public final class bs1 extends yc9 {
     public final byte a;
 
     public bs1(byte b) {
@@ -14,18 +14,18 @@ public final class bs1 extends zc9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
         ld2 ld2Var;
-        o87 currentMessagesGroup;
+        n87 currentMessagesGroup;
         float[] fArr;
         ld2 ld2Var2;
-        o87 currentMessagesGroup2;
+        n87 currentMessagesGroup2;
         float[] fArr2;
         ld2 ld2Var3;
-        o87 currentMessagesGroup3;
+        n87 currentMessagesGroup3;
         float[] fArr3;
         ld2 ld2Var4;
-        o87 currentMessagesGroup4;
+        n87 currentMessagesGroup4;
         float[] fArr4;
         int M;
         int M2;
@@ -36,7 +36,7 @@ public final class bs1 extends zc9 {
                 rect.bottom = 0;
                 if ((view instanceof ld2) && (currentMessagesGroup = (ld2Var = (ld2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList = currentMessagesGroup.e;
-                    l87 currentPosition = ld2Var.getCurrentPosition();
+                    k87 currentPosition = ld2Var.getCurrentPosition();
                     if (currentPosition != null && currentPosition.m != null) {
                         Point point = ol.q;
                         float max = Math.max(point.x, point.y) * 0.5f;
@@ -51,11 +51,11 @@ public final class bs1 extends zc9 {
                                 int size = arrayList.size();
                                 while (true) {
                                     if (i < size) {
-                                        l87 l87Var = (l87) arrayList.get(i);
-                                        byte b = l87Var.c;
+                                        k87 k87Var = (k87) arrayList.get(i);
+                                        byte b = k87Var.c;
                                         byte b2 = currentPosition.c;
-                                        if (b == b2 && ((l87Var.a != currentPosition.a || l87Var.b != currentPosition.b || b != b2 || l87Var.d != currentPosition.d) && b == b2)) {
-                                            round = dn9.f(4.0f, (int) Math.ceil(max * l87Var.f), round);
+                                        if (b == b2 && ((k87Var.a != currentPosition.a || k87Var.b != currentPosition.b || b != b2 || k87Var.d != currentPosition.d) && b == b2)) {
+                                            round = cn9.f(4.0f, (int) Math.ceil(max * k87Var.f), round);
                                         } else {
                                             i++;
                                         }
@@ -91,10 +91,10 @@ public final class bs1 extends zc9 {
                 rect.right = ol.M(2.0f);
                 return;
             case 4:
-                super.d(rect, view, recyclerView, md9Var);
+                super.d(rect, view, recyclerView, ld9Var);
                 int S = RecyclerView.S(view);
                 rect.left = ol.M(8.0f);
-                if (S == md9Var.b() - 1) {
+                if (S == ld9Var.b() - 1) {
                     rect.right = ol.M(10.0f);
                 }
                 if (S == 0) {
@@ -125,7 +125,7 @@ public final class bs1 extends zc9 {
                 rect.bottom = 0;
                 if ((view instanceof ld2) && (currentMessagesGroup2 = (ld2Var2 = (ld2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList2 = currentMessagesGroup2.e;
-                    l87 currentPosition2 = ld2Var2.getCurrentPosition();
+                    k87 currentPosition2 = ld2Var2.getCurrentPosition();
                     if (currentPosition2 != null && currentPosition2.m != null) {
                         Point point2 = ol.q;
                         float max2 = Math.max(point2.x, point2.y) * 0.5f;
@@ -140,11 +140,11 @@ public final class bs1 extends zc9 {
                                 int size2 = arrayList2.size();
                                 while (true) {
                                     if (i < size2) {
-                                        l87 l87Var2 = (l87) arrayList2.get(i);
-                                        byte b3 = l87Var2.c;
+                                        k87 k87Var2 = (k87) arrayList2.get(i);
+                                        byte b3 = k87Var2.c;
                                         byte b4 = currentPosition2.c;
-                                        if (b3 == b4 && ((l87Var2.a != currentPosition2.a || l87Var2.b != currentPosition2.b || b3 != b4 || l87Var2.d != currentPosition2.d) && b3 == b4)) {
-                                            round2 = dn9.f(4.0f, (int) Math.ceil(max2 * l87Var2.f), round2);
+                                        if (b3 == b4 && ((k87Var2.a != currentPosition2.a || k87Var2.b != currentPosition2.b || b3 != b4 || k87Var2.d != currentPosition2.d) && b3 == b4)) {
+                                            round2 = cn9.f(4.0f, (int) Math.ceil(max2 * k87Var2.f), round2);
                                         } else {
                                             i++;
                                         }
@@ -165,7 +165,7 @@ public final class bs1 extends zc9 {
                 rect.bottom = 0;
                 if ((view instanceof ld2) && (currentMessagesGroup3 = (ld2Var3 = (ld2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList3 = currentMessagesGroup3.e;
-                    l87 currentPosition3 = ld2Var3.getCurrentPosition();
+                    k87 currentPosition3 = ld2Var3.getCurrentPosition();
                     if (currentPosition3 != null && currentPosition3.m != null) {
                         Point point3 = ol.q;
                         float max3 = Math.max(point3.x, point3.y) * 0.5f;
@@ -180,11 +180,11 @@ public final class bs1 extends zc9 {
                                 int size3 = arrayList3.size();
                                 while (true) {
                                     if (i < size3) {
-                                        l87 l87Var3 = (l87) arrayList3.get(i);
-                                        byte b5 = l87Var3.c;
+                                        k87 k87Var3 = (k87) arrayList3.get(i);
+                                        byte b5 = k87Var3.c;
                                         byte b6 = currentPosition3.c;
-                                        if (b5 == b6 && ((l87Var3.a != currentPosition3.a || l87Var3.b != currentPosition3.b || b5 != b6 || l87Var3.d != currentPosition3.d) && b5 == b6)) {
-                                            round3 = dn9.f(4.0f, (int) Math.ceil(max3 * l87Var3.f), round3);
+                                        if (b5 == b6 && ((k87Var3.a != currentPosition3.a || k87Var3.b != currentPosition3.b || b5 != b6 || k87Var3.d != currentPosition3.d) && b5 == b6)) {
+                                            round3 = cn9.f(4.0f, (int) Math.ceil(max3 * k87Var3.f), round3);
                                         } else {
                                             i++;
                                         }
@@ -205,7 +205,7 @@ public final class bs1 extends zc9 {
                 rect.bottom = 0;
                 if ((view instanceof ld2) && (currentMessagesGroup4 = (ld2Var4 = (ld2) view).getCurrentMessagesGroup()) != null) {
                     ArrayList arrayList4 = currentMessagesGroup4.e;
-                    l87 currentPosition4 = ld2Var4.getCurrentPosition();
+                    k87 currentPosition4 = ld2Var4.getCurrentPosition();
                     if (currentPosition4 != null && currentPosition4.m != null) {
                         Point point4 = ol.q;
                         float max4 = Math.max(point4.x, point4.y) * 0.5f;
@@ -220,11 +220,11 @@ public final class bs1 extends zc9 {
                                 int size4 = arrayList4.size();
                                 while (true) {
                                     if (i < size4) {
-                                        l87 l87Var4 = (l87) arrayList4.get(i);
-                                        byte b7 = l87Var4.c;
+                                        k87 k87Var4 = (k87) arrayList4.get(i);
+                                        byte b7 = k87Var4.c;
                                         byte b8 = currentPosition4.c;
-                                        if (b7 == b8 && ((l87Var4.a != currentPosition4.a || l87Var4.b != currentPosition4.b || b7 != b8 || l87Var4.d != currentPosition4.d) && b7 == b8)) {
-                                            round4 = dn9.f(4.0f, (int) Math.ceil(max4 * l87Var4.f), round4);
+                                        if (b7 == b8 && ((k87Var4.a != currentPosition4.a || k87Var4.b != currentPosition4.b || b7 != b8 || k87Var4.d != currentPosition4.d) && b7 == b8)) {
+                                            round4 = cn9.f(4.0f, (int) Math.ceil(max4 * k87Var4.f), round4);
                                         } else {
                                             i++;
                                         }
@@ -242,9 +242,9 @@ public final class bs1 extends zc9 {
                 }
                 break;
             case 11:
-                wb9 wb9Var = (wb9) recyclerView.U(view);
-                if (wb9Var != null) {
-                    int b9 = wb9Var.b() % 4;
+                vb9 vb9Var = (vb9) recyclerView.U(view);
+                if (vb9Var != null) {
+                    int b9 = vb9Var.b() % 4;
                     if (b9 == 0) {
                         M = 0;
                     } else {
@@ -261,9 +261,9 @@ public final class bs1 extends zc9 {
                 rect.right = ol.M(4.0f);
                 return;
             case 12:
-                wb9 wb9Var2 = (wb9) recyclerView.U(view);
-                if (wb9Var2 != null) {
-                    int b10 = wb9Var2.b() % 4;
+                vb9 vb9Var2 = (vb9) recyclerView.U(view);
+                if (vb9Var2 != null) {
+                    int b10 = vb9Var2.b() % 4;
                     if (b10 == 0) {
                         M2 = 0;
                     } else {
@@ -280,14 +280,14 @@ public final class bs1 extends zc9 {
                 rect.right = ol.M(4.0f);
                 return;
             case 13:
-                wb9 wb9Var3 = (wb9) recyclerView.U(view);
-                if (wb9Var3 != null) {
-                    if (wb9Var3.f != 5) {
+                vb9 vb9Var3 = (vb9) recyclerView.U(view);
+                if (vb9Var3 != null) {
+                    if (vb9Var3.f != 5) {
                         rect.right = 0;
                         rect.left = 0;
                         return;
                     }
-                    int b11 = wb9Var3.b() % 4;
+                    int b11 = vb9Var3.b() % 4;
                     if (b11 == 0) {
                         M3 = 0;
                     } else {
@@ -314,13 +314,13 @@ public final class bs1 extends zc9 {
                 rect.left = ol.M(12.0f);
                 rect.top = 0;
                 rect.bottom = 0;
-                if (S2 == md9Var.b() - 1) {
+                if (S2 == ld9Var.b() - 1) {
                     rect.right = ol.M(12.0f);
                     return;
                 }
                 return;
             default:
-                super.d(rect, view, recyclerView, md9Var);
+                super.d(rect, view, recyclerView, ld9Var);
                 rect.top = 1;
                 return;
         }
@@ -345,22 +345,22 @@ public final class bs1 extends zc9 {
                     } else {
                         view = null;
                     }
-                    if (RecyclerView.S(childAt) >= 0 && !(childAt instanceof h95) && !(view instanceof h95)) {
+                    if (RecyclerView.S(childAt) >= 0 && !(childAt instanceof g95) && !(view instanceof g95)) {
                         int bottom = childAt.getBottom();
-                        if (pf6.a0) {
+                        if (of6.a0) {
                             M = 0.0f;
                         } else {
                             M = ol.M(72.0f);
                         }
                         float f = M;
                         float f2 = bottom;
-                        if (pf6.a0) {
+                        if (of6.a0) {
                             i = ol.M(72.0f);
                         } else {
                             i = 0;
                         }
                         canvas2 = canvas;
-                        canvas2.drawLine(f, f2, width - i, f2, xtb.j0);
+                        canvas2.drawLine(f, f2, width - i, f2, wtb.j0);
                     } else {
                         canvas2 = canvas;
                     }

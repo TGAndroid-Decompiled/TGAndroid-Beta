@@ -1,97 +1,73 @@
 package defpackage;
-
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 public abstract class iue {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        knb.g(glGetShaderInfoLog);
-        return 0;
-    }
-
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
+    public static gy4 a(String str, String str2) {
+        Exception a;
         try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() == 1145524273) {
-            int readInt = dataInputStream.readInt();
-            int readInt2 = dataInputStream.readInt();
-            if (readInt2 > 0 && readInt2 <= 16777216) {
-                int[] iArr = new int[1];
-                byte[] bArr = new byte[readInt2];
-                dataInputStream.readFully(bArr);
-                if (dataInputStream.read() == -1) {
-                    ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-                    order.put(bArr).position(0);
-                    do {
-                    } while (GLES20.glGetError() != 0);
-                    GLES30.glProgramBinary(i, readInt, order, readInt2);
-                    int glGetError = GLES20.glGetError();
-                    GLES20.glGetProgramiv(i, 35714, iArr, 0);
-                    if (glGetError == 0 && iArr[0] != 0) {
-                        dataInputStream.close();
-                        return true;
-                    }
-                    dataInputStream.close();
-                    atomicFile.delete();
-                    return false;
-                }
-                throw new IllegalStateException("Invalid binary size");
+            my4 my4Var = new my4(new i1((byte) 26), null);
+            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
+                a = xpe.a(new i1((byte) 0), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
+                a = xpe.a(new i1((byte) 1), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
+                a = xpe.a(new i1((byte) 2), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
+                a = xpe.a(new i1((byte) 3), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
+                a = xpe.a(new i1((byte) 4), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
+                a = xpe.a(new i1((byte) 5), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
+                a = xpe.a(new i1((byte) 6), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
+                a = xpe.a(new i1((byte) 7), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
+                a = xpe.a(new i1((byte) 8), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
+                a = xpe.a(new i1((byte) 9), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
+                a = xpe.a(new i1((byte) 10), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
+                a = xpe.a(new i1((byte) 11), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
+                a = xpe.a(new i1((byte) 12), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
+                a = xpe.a(new i1((byte) 13), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
+                a = xpe.a(new i1((byte) 14), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
+                a = xpe.a(new i1((byte) 15), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
+                a = xpe.a(new i1((byte) 16), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
+                a = xpe.a(new i1((byte) 17), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
+                a = xpe.a(new i1((byte) 18), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
+                a = xpe.a(new i1((byte) 19), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
+                a = xpe.a(new i1((byte) 20), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
+                a = xpe.a(new i1((byte) 21), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
+                a = xpe.a(new i1((byte) 22), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
+                a = xpe.a(new i1((byte) 23), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
+                a = xpe.a(new i1((byte) 24), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
+                a = xpe.a(new i1((byte) 25), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
+                a = xpe.a(new i1((byte) 26), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
+                a = xpe.a(new i1((byte) 27), str2, my4Var);
+            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
+                a = xpe.a(new i1((byte) 28), str2, my4Var);
+            } else {
+                throw new Exception();
             }
-            throw new IllegalStateException("Invalid binary length");
-        }
-        throw new IllegalStateException("Invalid program cache");
-    }
-
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 > 0 && i2 <= 16777216) {
-                ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-                GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-                int i3 = iArr[0];
-                if (i3 > 0) {
-                    byte[] bArr = new byte[i3];
-                    order.position(0);
-                    order.get(bArr);
-                    fileOutputStream = atomicFile.startWrite();
-                    DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                    dataOutputStream.writeInt(1145524273);
-                    dataOutputStream.writeInt(iArr2[0]);
-                    dataOutputStream.writeInt(i3);
-                    dataOutputStream.write(bArr);
-                    dataOutputStream.flush();
-                    atomicFile.finishWrite(fileOutputStream);
-                }
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
-            }
+            return (gy4) a;
+        } catch (eu4 unused) {
+            return new fy4(str2, str);
         }
     }
 }

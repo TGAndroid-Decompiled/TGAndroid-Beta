@@ -23,9 +23,9 @@ public final class rf1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 sf1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = xtb.z6;
-                stb stbVar = sf1Var.b;
-                int f = lo2.f(sf1Var.F, xtb.v0(i, stbVar), xtb.v0(xtb.n6, stbVar));
+                int i = wtb.z6;
+                rtb rtbVar = sf1Var.b;
+                int f = lo2.f(sf1Var.F, wtb.v0(i, rtbVar), wtb.v0(wtb.n6, rtbVar));
                 sf1Var.e.b(f);
                 sf1Var.f.setTextColor(f);
                 return;

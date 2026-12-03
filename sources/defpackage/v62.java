@@ -31,10 +31,10 @@ public final class v62 extends b72 {
         int childCount = s62Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = s62Var.getChildAt(i);
-            if (childAt instanceof dd8) {
-                dd8 dd8Var = (dd8) childAt;
-                dd8Var.getImageView().getImageReceiver().v0(true, true);
-                dd8Var.h(true);
+            if (childAt instanceof cd8) {
+                cd8 cd8Var = (cd8) childAt;
+                cd8Var.getImageView().getImageReceiver().v0(true, true);
+                cd8Var.h(true);
             }
         }
         chatAttachAlertPhotoLayout.F0();
@@ -58,21 +58,21 @@ public final class v62 extends b72 {
         int childCount = s62Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = s62Var.getChildAt(i);
-            if (childAt instanceof dd8) {
-                ((dd8) childAt).h(true);
+            if (childAt instanceof cd8) {
+                ((cd8) childAt).h(true);
             }
         }
     }
 
     @Override
-    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         w22 w22Var = chatAttachAlertPhotoLayout.d;
         w22Var.u4 = true;
         boolean z3 = ChatAttachAlertPhotoLayout.J1;
-        ls6 t0 = chatAttachAlertPhotoLayout.t0(i);
+        ks6 t0 = chatAttachAlertPhotoLayout.t0(i);
         if (t0 != null) {
-            t0.s = pkcVar;
+            t0.s = okcVar;
         }
         HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
         if (hashMap.isEmpty() && t0 != null) {
@@ -85,18 +85,18 @@ public final class v62 extends b72 {
                 if (!hashMap.isEmpty()) {
                     for (int i4 = 0; i4 < arrayList.size(); i4++) {
                         Object obj = hashMap.get(arrayList.get(i4));
-                        if (obj instanceof ls6) {
-                            ls6 ls6Var = (ls6) obj;
+                        if (obj instanceof ks6) {
+                            ks6 ks6Var = (ks6) obj;
                             if (i4 == 0) {
                                 CharSequence[] charSequenceArr = {PhotoViewer.r0().w7};
-                                ls6Var.n = hw6.d0(ygc.t0).Y(charSequenceArr, false, true);
+                                ks6Var.n = gw6.d0(xgc.t0).Y(charSequenceArr, false, true);
                                 CharSequence charSequence = charSequenceArr[0];
-                                ls6Var.a = charSequence;
+                                ks6Var.a = charSequence;
                                 if (w22Var.M(charSequence)) {
                                     return;
                                 }
                             } else {
-                                ls6Var.a = null;
+                                ks6Var.a = null;
                             }
                         }
                     }
@@ -113,30 +113,30 @@ public final class v62 extends b72 {
     }
 
     @Override
-    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final hi8 M(s87 s87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         vg0 vg0Var;
-        ii8 closeIntoObject;
+        hi8 closeIntoObject;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
         w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (z2 && (vg0Var = w22Var.a2) != null && (closeIntoObject = ((sr5) vg0Var.b).getCloseIntoObject()) != null) {
+        if (z2 && (vg0Var = w22Var.a2) != null && (closeIntoObject = ((rr5) vg0Var.b).getCloseIntoObject()) != null) {
             return closeIntoObject;
         }
         boolean z3 = ChatAttachAlertPhotoLayout.J1;
-        dd8 s0 = chatAttachAlertPhotoLayout.s0(i);
+        cd8 s0 = chatAttachAlertPhotoLayout.s0(i);
         if (s0 != null) {
             int[] iArr = new int[2];
             s0.getImageView().getLocationInWindow(iArr);
-            ii8 ii8Var = new ii8();
-            ii8Var.b = iArr[0];
-            ii8Var.c = iArr[1];
-            ii8Var.d = chatAttachAlertPhotoLayout.Q;
+            hi8 hi8Var = new hi8();
+            hi8Var.b = iArr[0];
+            hi8Var.c = iArr[1];
+            hi8Var.d = chatAttachAlertPhotoLayout.Q;
             ImageReceiver imageReceiver = s0.getImageView().getImageReceiver();
-            ii8Var.a = imageReceiver;
-            ii8Var.e = imageReceiver.p();
-            ii8Var.k = s0.getScale();
-            ii8Var.i = (int) w22Var.i0();
+            hi8Var.a = imageReceiver;
+            hi8Var.e = imageReceiver.p();
+            hi8Var.k = s0.getScale();
+            hi8Var.i = (int) w22Var.i0();
             s0.h(false);
-            return ii8Var;
+            return hi8Var;
         }
         return null;
     }
@@ -145,31 +145,31 @@ public final class v62 extends b72 {
     public final void X(int i) {
         boolean z = ChatAttachAlertPhotoLayout.J1;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
-        dd8 s0 = chatAttachAlertPhotoLayout.s0(i);
+        cd8 s0 = chatAttachAlertPhotoLayout.s0(i);
         if (s0 != null) {
             s0.getImageView().r();
-            ls6 t0 = chatAttachAlertPhotoLayout.t0(i);
+            ks6 t0 = chatAttachAlertPhotoLayout.t0(i);
             if (t0 != null) {
                 int i2 = t0.C;
                 if (t0.g != null) {
-                    s0.getImageView().p(t0.g, null, xtb.R4);
+                    s0.getImageView().p(t0.g, null, wtb.R4);
                 } else if (t0.c != null) {
-                    s0.getImageView().p(t0.c, null, xtb.R4);
+                    s0.getImageView().p(t0.c, null, wtb.R4);
                 } else if (t0.I != null) {
                     s0.getImageView().s(t0.J, t0.K, true);
                     if (t0.b) {
                         af0 imageView = s0.getImageView();
-                        StringBuilder m = dn9.m(i2, "vthumb://", ":");
+                        StringBuilder m = cn9.m(i2, "vthumb://", ":");
                         m.append(t0.I);
-                        imageView.p(m.toString(), null, xtb.R4);
+                        imageView.p(m.toString(), null, wtb.R4);
                         return;
                     }
                     af0 imageView2 = s0.getImageView();
-                    StringBuilder m2 = dn9.m(i2, "thumb://", ":");
+                    StringBuilder m2 = cn9.m(i2, "thumb://", ":");
                     m2.append(t0.I);
-                    imageView2.p(m2.toString(), null, xtb.R4);
+                    imageView2.p(m2.toString(), null, wtb.R4);
                 } else {
-                    s0.getImageView().setImageDrawable(xtb.R4);
+                    s0.getImageView().setImageDrawable(wtb.R4);
                 }
             }
         }
@@ -187,7 +187,7 @@ public final class v62 extends b72 {
     @Override
     public final void b0(int i) {
         boolean z = ChatAttachAlertPhotoLayout.J1;
-        dd8 s0 = this.b.s0(i);
+        cd8 s0 = this.b.s0(i);
         if (s0 != null) {
             s0.h(true);
         }
@@ -211,18 +211,18 @@ public final class v62 extends b72 {
             ArrayList arrayList2 = ChatAttachAlertPhotoLayout.M1;
             if (arrayList2.size() > 0) {
                 Object obj = hashMap.get(arrayList2.get(0));
-                if (obj instanceof ls6) {
-                    ls6 ls6Var = (ls6) obj;
-                    charSequence2 = ls6Var.a;
-                    arrayList = ls6Var.n;
+                if (obj instanceof ks6) {
+                    ks6 ks6Var = (ks6) obj;
+                    charSequence2 = ks6Var.a;
+                    arrayList = ks6Var.n;
                 } else {
                     charSequence2 = null;
                     arrayList = null;
                 }
-                if (obj instanceof ps6) {
-                    ps6 ps6Var = (ps6) obj;
-                    charSequence2 = ps6Var.I;
-                    arrayList = ps6Var.n;
+                if (obj instanceof os6) {
+                    os6 os6Var = (os6) obj;
+                    charSequence2 = os6Var.I;
+                    arrayList = os6Var.n;
                 }
                 ArrayList arrayList3 = arrayList;
                 if (charSequence2 != null && arrayList3 != null) {
@@ -231,7 +231,7 @@ public final class v62 extends b72 {
                     } else {
                         spannableStringBuilder = charSequence2;
                     }
-                    t87.b(spannableStringBuilder, arrayList3, false, false, false, false, 0);
+                    s87.b(spannableStringBuilder, arrayList3, false, false, false, false, 0);
                     charSequence2 = spannableStringBuilder;
                 }
                 this.b.d.j0().setText(om.cloneSpans(charSequence2, 3));
@@ -245,9 +245,9 @@ public final class v62 extends b72 {
     }
 
     @Override
-    public final gr5 k(int i) {
+    public final fr5 k(int i) {
         boolean z = ChatAttachAlertPhotoLayout.J1;
-        dd8 s0 = this.b.s0(i);
+        cd8 s0 = this.b.s0(i);
         if (s0 != null) {
             return s0.getImageView().getImageReceiver().p();
         }
@@ -280,9 +280,9 @@ public final class v62 extends b72 {
 
     @Override
     public final boolean v() {
-        t87 t87Var;
+        s87 s87Var;
         w22 w22Var = this.b.d;
-        if (w22Var != null && (t87Var = w22Var.L2) != null && t87Var.p5()) {
+        if (w22Var != null && (s87Var = w22Var.L2) != null && s87Var.p5()) {
             return true;
         }
         return false;

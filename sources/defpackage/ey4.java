@@ -1,6 +1,20 @@
 package defpackage;
-public final class ey4 extends hy4 {
-    public ey4(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class ey4 extends o43 {
+    public final Context e;
+    public e43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final n33 i;
+
+    public ey4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

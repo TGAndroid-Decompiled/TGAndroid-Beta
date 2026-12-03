@@ -1,26 +1,15 @@
 package defpackage;
+public final class g57 extends qp {
+    public final o57 g;
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
-public final class g57 implements zca {
-    public final p57 a;
-
-    public g57(p57 p57Var) {
-        this.a = p57Var;
+    public g57(o57 o57Var, f57 f57Var) {
+        super(f57Var);
+        this.g = o57Var;
     }
 
     @Override
-    public final void E() {
-        this.a.Q();
-    }
-
-    @Override
-    public final void N(Location location) {
-        p57 p57Var = this.a;
-        TLRPC.User user = p57Var.x0;
-        if (user != null && user.bot_inline_geo) {
-            p57Var.A0 = location;
-            p57Var.T(true, user, p57Var.s0, "");
-        }
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
     }
 }

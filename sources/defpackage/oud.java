@@ -1,45 +1,50 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class oud {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+import java.util.Iterator;
+import java.util.Map;
+public final class oud extends vtd {
+    public final wud s;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if ((0 - 0) + length <= Integer.MAX_VALUE) {
-                    return;
-                }
-                throw fwd.a();
+    public oud(wud wudVar) {
+        super((byte) 4);
+        this.s = wudVar;
+    }
+
+    @Override
+    public final gtd B() {
+        return new iud(this);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object obj2 = this.s.get(entry.getKey());
+            if (obj2 != null && obj2.equals(entry.getValue())) {
+                return true;
             }
-            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        } catch (fwd e) {
-            throw new IllegalArgumentException(e);
+            return false;
         }
+        return false;
     }
 
-    public static fud a(Object obj, Object obj2) {
-        fud fudVar = (fud) ((skd) obj);
-        dud dudVar = (dud) fudVar.a(5);
-        dudVar.a(fudVar);
-        skd skdVar = (skd) obj2;
-        if (dudVar.a.getClass().isInstance(skdVar)) {
-            dudVar.a((fud) skdVar);
-            return dudVar.c();
-        }
-        of6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override
+    public final int hashCode() {
+        return pcf.a(this.s.entrySet());
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override
+    public final ufc u() {
+        return A().listIterator(0);
     }
 }

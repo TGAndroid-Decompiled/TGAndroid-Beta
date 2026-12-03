@@ -4,8 +4,8 @@ public final class og1 extends pc2 {
     public ss0 X;
     public final xg1 Y;
 
-    public og1(xg1 xg1Var, mc9 mc9Var, stb stbVar) {
-        super(null, mc9Var, stbVar);
+    public og1(xg1 xg1Var, lc9 lc9Var, rtb rtbVar) {
+        super(null, lc9Var, rtbVar);
         this.Y = xg1Var;
         this.W = -1;
     }
@@ -33,7 +33,7 @@ public final class og1 extends pc2 {
             this.X = null;
         }
         if (d21.a) {
-            ve4.b("admin logs chatItemAnimator disable notifications");
+            ue4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

@@ -31,7 +31,7 @@ public final class qm implements Runnable {
             case 1:
                 sm smVar = this.b;
                 if (smVar.E0 != null) {
-                    bl0.c();
+                    bl0.d();
                     smVar.E0 = null;
                 }
                 smVar.D0 = false;
@@ -57,13 +57,13 @@ public final class qm implements Runnable {
                 sm smVar3 = this.b;
                 if (!smVar3.d0 && !smVar3.x && !smVar3.D0 && smVar3.E0 == null) {
                     smVar3.h0 = (float) System.currentTimeMillis();
-                    if (l79.U0 == null) {
-                        l79.U0 = new vq3("cache generator queue", true);
+                    if (k79.U0 == null) {
+                        k79.k();
                     }
                     smVar3.D0 = true;
                     smVar3.e = null;
                     bl0.A++;
-                    vq3 vq3Var = l79.U0;
+                    vq3 vq3Var = k79.U0;
                     qm qmVar = new qm(smVar3, (byte) 9);
                     smVar3.E0 = qmVar;
                     vq3Var.postRunnable(qmVar);
@@ -74,7 +74,7 @@ public final class qm implements Runnable {
                 sm smVar4 = this.b;
                 smVar4.k();
                 if (smVar4.v0 != null && smVar4.O) {
-                    qe4.H(smVar4.K).b0(smVar4.v0.c, false, false);
+                    pe4.H(smVar4.K).b0(smVar4.v0.c, false, false);
                 }
                 int i2 = smVar4.P;
                 if (i2 <= 0) {
@@ -170,7 +170,7 @@ public final class qm implements Runnable {
                 }
                 try {
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
                 if (smVar5.A0 != null) {
                     if (smVar5.w == null) {
@@ -187,7 +187,7 @@ public final class qm implements Runnable {
                     d40 d40Var = smVar5.B0;
                     int i4 = d40Var.a;
                     bl0 bl0Var = smVar5.A0;
-                    int f2 = bl0Var.f(bl0Var.i, smVar5.w.b);
+                    int g = bl0Var.g(bl0Var.i, smVar5.w.b);
                     d40Var.a = bl0Var.i;
                     if (bl0Var.q && !bl0Var.e.isEmpty()) {
                         int i5 = bl0Var.i + 1;
@@ -196,7 +196,7 @@ public final class qm implements Runnable {
                             bl0Var.i = 0;
                         }
                     }
-                    if (f2 != -1 && smVar5.B0.a < i4) {
+                    if (g != -1 && smVar5.B0.a < i4) {
                         smVar5.Q = true;
                     }
                     int[] iArr2 = smVar5.d;
@@ -205,10 +205,10 @@ public final class qm implements Runnable {
                     pmVar2.e = max;
                     iArr2[3] = max;
                     smVar5.w.f = false;
-                    if (smVar5.A0.g()) {
+                    if (smVar5.A0.h()) {
                         ol.d3(smVar5.F0);
                     }
-                    if (f2 == -1) {
+                    if (g == -1) {
                         ol.d3(smVar5.C0);
                         return;
                     } else {
@@ -230,8 +230,8 @@ public final class qm implements Runnable {
                             smVar5.w = (pm) smVar5.h.remove(0);
                         } else {
                             int[] iArr5 = smVar5.d;
-                            float f3 = smVar5.n0;
-                            smVar5.w = new pm(Bitmap.createBitmap((int) (iArr5[0] * f3), (int) (iArr5[1] * f3), Bitmap.Config.ARGB_8888));
+                            float f2 = smVar5.n0;
+                            smVar5.w = new pm(Bitmap.createBitmap((int) (iArr5[0] * f2), (int) (iArr5[1] * f2), Bitmap.Config.ARGB_8888));
                         }
                     }
                 }
@@ -282,8 +282,8 @@ public final class qm implements Runnable {
                 return;
             case 8:
                 sm smVar6 = this.b;
-                be9 be9Var = smVar6.t0;
-                Iterator it2 = be9Var.iterator();
+                ae9 ae9Var = smVar6.t0;
+                Iterator it2 = ae9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
@@ -291,14 +291,18 @@ public final class qm implements Runnable {
                 if (weakReference != null) {
                     view = (View) weakReference.get();
                 }
-                if ((be9Var.isEmpty() || smVar6.S) && view != null) {
+                if ((ae9Var.isEmpty() || smVar6.S) && view != null) {
                     view.invalidate();
                     return;
                 }
                 return;
             default:
                 sm smVar7 = this.b;
-                smVar7.A0.b();
+                try {
+                    smVar7.A0.c();
+                } catch (Throwable th2) {
+                    ue4.g(th2, true);
+                }
                 ol.d3(new qm(smVar7, (byte) 1));
                 return;
         }

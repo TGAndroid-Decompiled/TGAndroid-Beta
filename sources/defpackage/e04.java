@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-public final class e04 extends lc9 {
+public final class e04 extends kc9 {
     public final o04 c;
 
     public e04(o04 o04Var) {
@@ -15,8 +15,8 @@ public final class e04 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 1) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f == 1) {
             return true;
         }
         return false;
@@ -55,7 +55,7 @@ public final class e04 extends lc9 {
         ArrayList arrayList;
         o04 o04Var = this.c;
         a04 a04Var = o04Var.k1;
-        if (!ygc.h(o04Var.a).p() && (arrayList = a04Var.b) != null && arrayList.size() == 1 && t87.U3((TLRPC.TL_messages_stickerSet) a04Var.b.get(0))) {
+        if (!xgc.h(o04Var.a).p() && (arrayList = a04Var.b) != null && arrayList.size() == 1 && s87.U3((TLRPC.TL_messages_stickerSet) a04Var.b.get(0))) {
             r1 = 1;
         } else {
             r1 = 0;
@@ -127,12 +127,12 @@ public final class e04 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e04.t(pd9, int):void");
+    public final void t(defpackage.od9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e04.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         View view2;
         o04 o04Var = this.c;
@@ -142,7 +142,7 @@ public final class e04 extends lc9 {
             boolean z = true;
             if (i == 1) {
                 ?? view3 = new View(o04Var.getContext());
-                view3.a = new fr5[2];
+                view3.a = new er5[2];
                 view = view3;
             } else {
                 if (i == 2) {
@@ -155,18 +155,18 @@ public final class e04 extends lc9 {
                     view2 = new TextView(o04Var.getContext());
                 } else if (i == 4) {
                     view2 = new View(o04Var.getContext());
-                    int i2 = xtb.Cf;
+                    int i2 = wtb.Cf;
                     Pattern pattern = o04.L1;
-                    vub.h(i2, o04Var.H0, view2);
-                    bd9 bd9Var = new bd9(-1, ol.f1());
-                    ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = ol.M(14.0f);
-                    view2.setLayoutParams(bd9Var);
+                    uub.h(i2, o04Var.H0, view2);
+                    ad9 ad9Var = new ad9(-1, ol.f1());
+                    ((ViewGroup.MarginLayoutParams) ad9Var).topMargin = ol.M(14.0f);
+                    view2.setLayoutParams(ad9Var);
                 } else {
                     view = null;
                 }
                 view = view2;
             }
         }
-        return new pd9(view);
+        return new od9(view);
     }
 }

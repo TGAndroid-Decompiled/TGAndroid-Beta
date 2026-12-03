@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class cr2 extends cz7 implements Serializable {
+public final class cr2 extends bz7 implements Serializable {
     public final b23 a;
 
     public cr2(b23 b23Var) {

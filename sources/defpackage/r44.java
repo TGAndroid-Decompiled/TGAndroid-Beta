@@ -41,7 +41,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
+public class r44 extends FrameLayout implements otb, sa4, zr7, ys5 {
     public static final int U2 = 0;
     public final m44 A0;
     public final LongSparseArray A1;
@@ -72,7 +72,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public int H1;
     public int H2;
     public float I;
-    public final ur4 I0;
+    public final tr4 I0;
     public int I1;
     public int I2;
     public final w24 J;
@@ -87,15 +87,15 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public boolean L0;
     public boolean L1;
     public boolean L2;
-    public final sr4 M;
+    public final rr4 M;
     public final l34 M0;
     public int M1;
-    public hea M2;
+    public gea M2;
     public final eu N;
     public AnimatorSet N0;
-    public final ns9 N1;
-    public hea N2;
-    public final sr4 O;
+    public final ms9 N1;
+    public gea N2;
+    public final rr4 O;
     public final xb O0;
     public boolean O1;
     public boolean O2;
@@ -122,7 +122,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public p44 U;
     public k24 U0;
     public float U1;
-    public final ur4 V;
+    public final tr4 V;
     public boolean V0;
     public float V1;
     public final r14 W;
@@ -137,15 +137,15 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public final cn0 a;
     public AnimatorSet a0;
     public final Drawable[] a1;
-    public final stb a2;
+    public final rtb a2;
     public final cn0 b;
-    public final e07 b0;
+    public final d07 b0;
     public final String[] b1;
-    public final ltb b2;
+    public final ktb b2;
     public int c;
-    public final e07 c0;
+    public final d07 c0;
     public final int c1;
-    public final ltb c2;
+    public final ktb c2;
     public final ArrayList d;
     public boolean d0;
     public final int d1;
@@ -179,11 +179,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public final js0 l2;
     public final HashMap m0;
     public ArrayList m1;
-    public final y25 m2;
+    public final x25 m2;
     public final FrameLayout n;
     public final n14 n0;
     public final ArrayList n1;
-    public final e25 n2;
+    public final d25 n2;
     public final w34 o0;
     public final ArrayList o1;
     public boolean o2;
@@ -214,7 +214,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public boolean w0;
     public boolean w1;
     public boolean w2;
-    public final wz7 x;
+    public final vz7 x;
     public boolean x0;
     public boolean x1;
     public boolean x2;
@@ -226,7 +226,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public final LongSparseArray z1;
     public final GradientDrawable z2;
 
-    public r44(e eVar, boolean z, boolean z2, boolean z3, Context context, boolean z4, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z5, final stb stbVar, boolean z6, boolean z7) {
+    public r44(e eVar, boolean z, boolean z2, boolean z3, Context context, boolean z4, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z5, final rtb rtbVar, boolean z6, boolean z7) {
         super(context);
         int x;
         int x2;
@@ -252,10 +252,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         r24 r24Var;
         boolean z9;
         Context context2;
-        final stb stbVar2;
-        y25 y25Var;
+        final rtb rtbVar2;
+        x25 x25Var;
         ArrayList arrayList;
-        e25 e25Var;
+        d25 d25Var;
         b34 b34Var;
         int i2;
         int i3;
@@ -283,7 +283,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         this.J0 = true;
         this.R0 = new int[3];
         this.S0 = new ObjectAnimator[3];
-        int i4 = ygc.t0;
+        int i4 = xgc.t0;
         this.d1 = i4;
         this.e1 = new ArrayList();
         this.j1 = new ArrayList();
@@ -308,8 +308,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         this.g2 = new fw3(this, (byte) 2);
         this.h2 = new n24(this);
         this.i2 = true;
-        e25 e25Var2 = new e25();
-        this.n2 = e25Var2;
+        d25 d25Var2 = new d25();
+        this.n2 = d25Var2;
         this.r2 = -1.0f;
         this.t2 = -1;
         this.u2 = -1;
@@ -324,15 +324,15 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         this.v0 = z5;
         this.Z1 = eVar;
         this.d2 = z;
-        this.a2 = stbVar;
+        this.a2 = rtbVar;
         this.j2 = z7;
-        y25 y25Var2 = new y25();
-        this.m2 = y25Var2;
-        y25Var2.a(x(xtb.d6));
+        x25 x25Var2 = new x25();
+        this.m2 = x25Var2;
+        x25Var2.a(x(wtb.d6));
         if (z6) {
             s(true);
         }
-        lo2.o(x(xtb.Nl), 30);
+        lo2.o(x(wtb.Nl), 30);
         int M = ol.M(50.0f);
         this.c1 = M;
         this.e0 = z4;
@@ -340,86 +340,86 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             x = t(0.4f);
             x2 = t(0.8f);
         } else {
-            x = x(xtb.Jf);
-            x2 = x(xtb.Gf);
+            x = x(wtb.Jf);
+            x2 = x(wtb.Gf);
         }
-        ltb V = xtb.V(context, 2131232763, x, x2);
+        ktb V = wtb.V(context, 2131232763, x, x2);
         if (z7) {
             x3 = t(0.4f);
             x4 = t(0.8f);
         } else {
-            x3 = x(xtb.Jf);
-            x4 = x(xtb.Gf);
+            x3 = x(wtb.Jf);
+            x4 = x(wtb.Gf);
         }
-        ltb V2 = xtb.V(context, 2131232760, x3, x4);
+        ktb V2 = wtb.V(context, 2131232760, x3, x4);
         if (z7) {
             x5 = t(0.4f);
             x6 = t(0.8f);
         } else {
-            x5 = x(xtb.Jf);
-            x6 = x(xtb.Gf);
+            x5 = x(wtb.Jf);
+            x6 = x(wtb.Gf);
         }
-        this.Y0 = new Drawable[]{V, V2, xtb.V(context, 2131232764, x5, x6)};
+        this.Y0 = new Drawable[]{V, V2, wtb.V(context, 2131232764, x5, x6)};
         if (z7) {
             x7 = t(0.4f);
             x8 = t(0.8f);
         } else {
-            x7 = x(xtb.Ef);
-            x8 = x(xtb.Gf);
+            x7 = x(wtb.Ef);
+            x8 = x(wtb.Gf);
         }
-        ltb V3 = xtb.V(context, 2131232133, x7, x8);
+        ktb V3 = wtb.V(context, 2131232133, x7, x8);
         if (z7) {
             x9 = t(0.4f);
             x10 = t(0.8f);
         } else {
-            x9 = x(xtb.Ef);
-            x10 = x(xtb.Gf);
+            x9 = x(wtb.Ef);
+            x10 = x(wtb.Gf);
         }
-        ltb V4 = xtb.V(context, 2131231069, x9, x10);
+        ktb V4 = wtb.V(context, 2131231069, x9, x10);
         if (z7) {
             x11 = t(0.4f);
             x12 = t(0.8f);
         } else {
-            x11 = x(xtb.Ef);
-            x12 = x(xtb.Gf);
+            x11 = x(wtb.Ef);
+            x12 = x(wtb.Gf);
         }
-        ltb V5 = xtb.V(context, 2131231072, x11, x12);
+        ktb V5 = wtb.V(context, 2131231072, x11, x12);
         if (z7) {
             x13 = t(0.4f);
             x14 = t(0.8f);
         } else {
-            x13 = x(xtb.Ef);
-            x14 = x(xtb.Gf);
+            x13 = x(wtb.Ef);
+            x14 = x(wtb.Gf);
         }
-        ltb V6 = xtb.V(context, 2131231070, x13, x14);
+        ktb V6 = wtb.V(context, 2131231070, x13, x14);
         this.b2 = V6;
-        int i5 = xtb.If;
-        ltb V7 = xtb.V(context, 2131231071, x(i5), x(i5));
+        int i5 = wtb.If;
+        ktb V7 = wtb.V(context, 2131231071, x(i5), x(i5));
         this.c2 = V7;
         this.Z0 = new Drawable[]{V3, V4, V5, new LayerDrawable(new Drawable[]{V6, V7})};
         if (z7) {
             x15 = t(0.4f);
             x16 = t(0.8f);
         } else {
-            x15 = x(xtb.Ef);
-            x16 = x(xtb.Gf);
+            x15 = x(wtb.Ef);
+            x16 = x(wtb.Gf);
         }
-        ltb V8 = xtb.V(context, 2131232133, x15, x16);
+        ktb V8 = wtb.V(context, 2131232133, x15, x16);
         if (z7) {
             x17 = t(0.4f);
             x18 = t(0.8f);
         } else {
-            x17 = x(xtb.Ef);
-            x18 = x(xtb.Gf);
+            x17 = x(wtb.Ef);
+            x18 = x(wtb.Gf);
         }
-        this.a1 = new Drawable[]{V8, xtb.V(context, 2131232790, x17, x18)};
-        this.b1 = new String[]{pf6.M0(2131751152, null), pf6.M0(2131751151, null), pf6.M0(2131751150, null), pf6.M0(2131751149, null), pf6.M0(2131751148, null), pf6.M0(2131751147, null), pf6.M0(2131751146, null), pf6.M0(2131751145, null)};
+        this.a1 = new Drawable[]{V8, wtb.V(context, 2131232790, x17, x18)};
+        this.b1 = new String[]{of6.M0(2131751152, null), of6.M0(2131751151, null), of6.M0(2131751150, null), of6.M0(2131751149, null), of6.M0(2131751148, null), of6.M0(2131751147, null), of6.M0(2131751146, null), of6.M0(2131751145, null)};
         this.K1 = chatFull;
         Paint paint = new Paint(1);
         this.t1 = paint;
-        paint.setColor(x(xtb.Sf));
-        fj fjVar = aoc.a;
-        this.N1 = new ns9(ol.M(6.0f));
+        paint.setColor(x(wtb.Sf));
+        fj fjVar = znc.a;
+        this.N1 = new ms9(ol.M(6.0f));
         r24 r24Var2 = new r24(this, context);
         this.K = r24Var2;
         ?? obj = new Object();
@@ -427,13 +427,13 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         obj.b = r24Var2;
         arrayList2.add(obj);
         if (z) {
-            hw6.d0(i4).D(5);
-            hw6.d0(i4).y();
-            this.f2 = new PorterDuffColorFilter(x(xtb.Fi), PorterDuff.Mode.SRC_IN);
+            gw6.d0(i4).D(5);
+            gw6.d0(i4).y();
+            this.f2 = new PorterDuffColorFilter(x(wtb.Fi), PorterDuff.Mode.SRC_IN);
         }
         e34 e34Var = new e34(this, context);
         this.Q = e34Var;
-        e25Var2.b(e34Var);
+        d25Var2.b(e34Var);
         yd3 yd3Var = new yd3();
         yd3Var.c = (short) 220;
         yd3Var.e = (short) 220;
@@ -457,14 +457,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                         oy2 e = oy2.e();
                         e34 e34Var2 = r44Var.Q;
                         r44Var.getMeasuredHeight();
-                        return e.i(motionEvent, e34Var2, null, r44Var.h2, stbVar);
+                        return e.i(motionEvent, e34Var2, null, r44Var.h2, rtbVar);
                     case 1:
-                        return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, stbVar);
+                        return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, rtbVar);
                     default:
                         oy2 e2 = oy2.e();
                         z14 z14Var = r44Var.E0;
                         r44Var.getMeasuredHeight();
-                        return e2.i(motionEvent, z14Var, r44Var.B0, r44Var.h2, stbVar);
+                        return e2.i(motionEvent, z14Var, r44Var.B0, r44Var.h2, rtbVar);
                 }
             }
         });
@@ -476,8 +476,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         e34Var.setTopGlowOffset(ol.M(38.0f));
         e34Var.setBottomGlowOffset(ol.M(36.0f));
         e34Var.setPadding(ol.M(5.0f), ol.M(36.0f), ol.M(5.0f), ol.M(44.0f));
-        int i6 = xtb.zf;
-        vub.l(e34Var, 21, i6, stbVar);
+        int i6 = wtb.zf;
+        uub.l(e34Var, 21, i6, rtbVar);
         e34Var.setItemSelectorColorProvider(new xt3((byte) 8));
         e34Var.setClipToPadding(false);
         s24Var.O = new t24(this);
@@ -486,10 +486,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         e34Var.setAdapter(b34Var3);
         e34Var.i(new wr(this, (byte) 5));
         this.T = new r34(this, context);
-        r24Var2.addView(e34Var, tye.c(-1.0f, -1));
-        e07 e07Var = new e07(e34Var, s24Var);
-        this.c0 = e07Var;
-        e07Var.r = new u24(this);
+        r24Var2.addView(e34Var, sye.c(-1.0f, -1));
+        d07 d07Var = new d07(e34Var, s24Var);
+        this.c0 = d07Var;
+        d07Var.r = new u24(this);
         e34Var.setOnScrollListener(new v24(this));
         if (eVar != null) {
             j14Var = new j14(this, (byte) 2);
@@ -497,10 +497,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             r24Var = r24Var2;
             z9 = z7;
             context2 = context;
-            stbVar2 = stbVar;
-            y25Var = y25Var2;
+            rtbVar2 = rtbVar;
+            x25Var = x25Var2;
             arrayList = arrayList2;
-            e25Var = e25Var2;
+            d25Var = d25Var2;
             b34Var = b34Var3;
             i2 = i5;
             i3 = 5;
@@ -512,25 +512,25 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             r24Var = r24Var2;
             z9 = z7;
             context2 = context;
-            stbVar2 = stbVar;
-            y25Var = y25Var2;
+            rtbVar2 = rtbVar;
+            x25Var = x25Var2;
             arrayList = arrayList2;
-            e25Var = e25Var2;
+            d25Var = d25Var2;
             b34Var = b34Var3;
             i2 = i5;
             i3 = 5;
         }
-        w24 w24Var = new w24(this, context2, stbVar2, z8, j14Var, z9);
+        w24 w24Var = new w24(this, context2, rtbVar2, z8, j14Var, z9);
         this.J = w24Var;
         if (z4) {
             r14 r14Var = new r14(this, context2);
             this.W = r14Var;
             r24Var.addView(r14Var, new FrameLayout.LayoutParams(i, ol.f1() + M));
             r14Var.d.setOnFocusChangeListener(new s14(this));
-            ur4 ur4Var = new ur4(context2, stbVar2);
-            this.V = ur4Var;
-            ur4Var.setVisibility(8);
-            ur4Var.setOnBackClickListener(new View.OnClickListener(this) {
+            tr4 tr4Var = new tr4(context2, rtbVar2);
+            this.V = tr4Var;
+            tr4Var.setVisibility(8);
+            tr4Var.setOnBackClickListener(new View.OnClickListener(this) {
                 public final r44 b;
 
                 {
@@ -548,7 +548,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var = r34Var.c;
                             int childCount = m34Var.getChildCount();
                             for (int i7 = 0; i7 < childCount; i7++) {
-                                ((tr4) m34Var.getChildAt(i7)).a(false, true);
+                                ((sr4) m34Var.getChildAt(i7)).a(false, true);
                             }
                             r34Var.d = 0L;
                             r34Var.G.b.a(false, true);
@@ -559,7 +559,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var2 = m44Var.c;
                             int childCount2 = m34Var2.getChildCount();
                             for (int i8 = 0; i8 < childCount2; i8++) {
-                                ((tr4) m34Var2.getChildAt(i8)).a(false, true);
+                                ((sr4) m34Var2.getChildAt(i8)).a(false, true);
                             }
                             m44Var.d = 0L;
                             m44Var.R.a.a(false, true);
@@ -596,33 +596,33 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     }
                 }
             });
-            r24Var.addView(ur4Var, new FrameLayout.LayoutParams(i, M));
+            r24Var.addView(tr4Var, new FrameLayout.LayoutParams(i, M));
         }
         if (Color.alpha(x(i6)) >= 255) {
-            vub.h(i6, stbVar2, w24Var);
+            uub.h(i6, rtbVar2, w24Var);
         }
         b34Var.G(true);
         w24Var.p(getEmojipacks());
-        r24Var.addView(w24Var, tye.c(36.0f, i));
+        r24Var.addView(w24Var, sye.c(36.0f, i));
         View view = new View(context2);
         this.P = view;
         view.setAlpha(0.0f);
         view.setTag(1);
-        int i7 = xtb.Cf;
-        vub.h(i7, stbVar2, view);
+        int i7 = wtb.Cf;
+        uub.h(i7, rtbVar2, view);
         b34 b34Var4 = b34Var;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(i, ol.f1(), 51);
         layoutParams.topMargin = ol.M(36.0f);
         r24Var.addView(view, layoutParams);
-        sr4 sr4Var = new sr4(context2, stbVar2);
-        this.M = sr4Var;
-        eu euVar = new eu(context2, stbVar2, (byte) 15);
+        rr4 rr4Var = new rr4(context2, rtbVar2);
+        this.M = rr4Var;
+        eu euVar = new eu(context2, rtbVar2, (byte) 15);
         this.L = euVar;
         euVar.setVisibility(8);
-        euVar.addView(sr4Var, tye.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
-        r24Var.addView(euVar, tye.e(i, -2, 80));
+        euVar.addView(rr4Var, sye.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
+        r24Var.addView(euVar, sye.e(i, -2, 80));
         if (z2) {
-            g0a g0aVar = g0a.b;
+            f0a f0aVar = f0a.b;
             if (z3) {
                 t14 t14Var = new t14(this, context2);
                 this.h0 = t14Var;
@@ -632,14 +632,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 arrayList.add(obj2);
                 u14 u14Var = new u14(this, context2);
                 this.i0 = u14Var;
-                e25Var.b(u14Var);
+                d25Var.b(u14Var);
                 u14Var.setClipToPadding(false);
                 x34 x34Var = new x34(this);
                 this.j0 = x34Var;
                 u14Var.setLayoutManager(x34Var);
                 u14Var.i(new v14(this));
                 u14Var.setPadding(0, M, 0, ol.M(44.0f) + this.q2);
-                ((sra) u14Var.getItemAnimator()).m = false;
+                ((rra) u14Var.getItemAnimator()).m = false;
                 w34 w34Var = new w34(this, context2, true, Integer.MAX_VALUE);
                 this.o0 = w34Var;
                 u14Var.setAdapter(w34Var);
@@ -661,18 +661,18 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 oy2 e = oy2.e();
                                 e34 e34Var2 = r44Var.Q;
                                 r44Var.getMeasuredHeight();
-                                return e.i(motionEvent, e34Var2, null, r44Var.h2, stbVar2);
+                                return e.i(motionEvent, e34Var2, null, r44Var.h2, rtbVar2);
                             case 1:
-                                return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, stbVar2);
+                                return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, rtbVar2);
                             default:
                                 oy2 e2 = oy2.e();
                                 z14 z14Var = r44Var.E0;
                                 r44Var.getMeasuredHeight();
-                                return e2.i(motionEvent, z14Var, r44Var.B0, r44Var.h2, stbVar2);
+                                return e2.i(motionEvent, z14Var, r44Var.B0, r44Var.h2, rtbVar2);
                         }
                     }
                 });
-                ?? r6 = new ac9(this) {
+                ?? r6 = new zb9(this) {
                     public final r44 b;
 
                     {
@@ -722,7 +722,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 }
                                 return;
                             default:
-                                sc9 adapter = r44Var.E0.getAdapter();
+                                rc9 adapter = r44Var.E0.getAdapter();
                                 m44 m44Var = r44Var.A0;
                                 if (adapter == m44Var) {
                                     str = m44Var.O;
@@ -730,23 +730,23 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                     str = null;
                                 }
                                 String str2 = str;
-                                if (view2 instanceof r8b) {
-                                    r8b r8bVar = (r8b) view2;
-                                    if (r8bVar.getSticker() != null && t87.W3(r8bVar.getSticker()) && !ygc.h(k5.a(r44Var.d1).a).p()) {
-                                        oy2.e().n(r8bVar);
+                                if (view2 instanceof q8b) {
+                                    q8b q8bVar = (q8b) view2;
+                                    if (q8bVar.getSticker() != null && s87.W3(q8bVar.getSticker()) && !xgc.h(k5.a(r44Var.d1).a).p()) {
+                                        oy2.e().n(q8bVar);
                                         return;
                                     }
                                     oy2.e().k();
-                                    if (!r8bVar.r) {
-                                        r8bVar.r = true;
-                                        r8bVar.n = 0.5f;
-                                        r8bVar.y = 0L;
-                                        q8b q8bVar = r8bVar.a;
-                                        q8bVar.setAlpha(0.5f * r8bVar.I);
+                                    if (!q8bVar.r) {
+                                        q8bVar.r = true;
+                                        q8bVar.n = 0.5f;
+                                        q8bVar.y = 0L;
+                                        p8b p8bVar = q8bVar.a;
+                                        p8bVar.setAlpha(0.5f * q8bVar.I);
+                                        p8bVar.invalidate();
+                                        q8bVar.s = System.currentTimeMillis();
                                         q8bVar.invalidate();
-                                        r8bVar.s = System.currentTimeMillis();
-                                        r8bVar.invalidate();
-                                        r44Var.u1.x(r8bVar, r8bVar.getSticker(), str2, r8bVar.getParentObject(), r8bVar.getSendAnimationData(), true, 0);
+                                        r44Var.u1.x(q8bVar, q8bVar.getSticker(), str2, q8bVar.getParentObject(), q8bVar.getSendAnimationData(), true, 0);
                                         return;
                                     }
                                     return;
@@ -756,29 +756,29 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     }
                 };
                 this.n0 = r6;
-                u14Var.setOnItemClickListener((ac9) r6);
-                t14Var.addView(u14Var, tye.c(-1.0f, -1));
+                u14Var.setOnItemClickListener((zb9) r6);
+                t14Var.addView(u14Var, sye.c(-1.0f, -1));
                 w14 w14Var = new w14(this, context2);
                 this.p0 = w14Var;
                 t14Var.addView(w14Var, new FrameLayout.LayoutParams(-1, ol.f1() + M));
-                z24 z24Var = new z24(this, context2, stbVar2);
+                z24 z24Var = new z24(this, context2, rtbVar2);
                 this.q0 = z24Var;
-                z24Var.setType(g0aVar);
+                z24Var.setType(f0aVar);
                 z24Var.setUnderlineHeight(ol.f1());
                 z24Var.setIndicatorColor(x(i2));
                 z24Var.setUnderlineColor(x(i7));
-                vub.h(i6, stbVar2, z24Var);
+                uub.h(i6, rtbVar2, z24Var);
                 W();
                 z24Var.setDelegate(new k14(this, (byte) 2));
                 w34Var.F("", "", true, true, true);
             }
             x14 x14Var = new x14(this, context2, z5);
             this.y0 = x14Var;
-            hw6.d0(i4).D(0);
-            hw6.d0(i4).z();
+            gw6.d0(i4).D(0);
+            gw6.d0(i4).z();
             z14 z14Var = new z14(this, context2);
             this.E0 = z14Var;
-            e25Var.b(z14Var);
+            d25Var.b(z14Var);
             a24 a24Var = new a24(this);
             this.F0 = a24Var;
             z14Var.setLayoutManager(a24Var);
@@ -809,18 +809,18 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             oy2 e = oy2.e();
                             e34 e34Var2 = r44Var.Q;
                             r44Var.getMeasuredHeight();
-                            return e.i(motionEvent, e34Var2, null, r44Var.h2, stbVar2);
+                            return e.i(motionEvent, e34Var2, null, r44Var.h2, rtbVar2);
                         case 1:
-                            return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, stbVar2);
+                            return oy2.e().i(motionEvent, r44Var.i0, r44Var.n0, r44Var.h2, rtbVar2);
                         default:
                             oy2 e2 = oy2.e();
                             z14 z14Var2 = r44Var.E0;
                             r44Var.getMeasuredHeight();
-                            return e2.i(motionEvent, z14Var2, r44Var.B0, r44Var.h2, stbVar2);
+                            return e2.i(motionEvent, z14Var2, r44Var.B0, r44Var.h2, rtbVar2);
                     }
                 }
             });
-            ?? r4 = new ac9(this) {
+            ?? r4 = new zb9(this) {
                 public final r44 b;
 
                 {
@@ -870,7 +870,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             }
                             return;
                         default:
-                            sc9 adapter = r44Var.E0.getAdapter();
+                            rc9 adapter = r44Var.E0.getAdapter();
                             m44 m44Var = r44Var.A0;
                             if (adapter == m44Var) {
                                 str = m44Var.O;
@@ -878,23 +878,23 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 str = null;
                             }
                             String str2 = str;
-                            if (view2 instanceof r8b) {
-                                r8b r8bVar = (r8b) view2;
-                                if (r8bVar.getSticker() != null && t87.W3(r8bVar.getSticker()) && !ygc.h(k5.a(r44Var.d1).a).p()) {
-                                    oy2.e().n(r8bVar);
+                            if (view2 instanceof q8b) {
+                                q8b q8bVar = (q8b) view2;
+                                if (q8bVar.getSticker() != null && s87.W3(q8bVar.getSticker()) && !xgc.h(k5.a(r44Var.d1).a).p()) {
+                                    oy2.e().n(q8bVar);
                                     return;
                                 }
                                 oy2.e().k();
-                                if (!r8bVar.r) {
-                                    r8bVar.r = true;
-                                    r8bVar.n = 0.5f;
-                                    r8bVar.y = 0L;
-                                    q8b q8bVar = r8bVar.a;
-                                    q8bVar.setAlpha(0.5f * r8bVar.I);
+                                if (!q8bVar.r) {
+                                    q8bVar.r = true;
+                                    q8bVar.n = 0.5f;
+                                    q8bVar.y = 0L;
+                                    p8b p8bVar = q8bVar.a;
+                                    p8bVar.setAlpha(0.5f * q8bVar.I);
+                                    p8bVar.invalidate();
+                                    q8bVar.s = System.currentTimeMillis();
                                     q8bVar.invalidate();
-                                    r8bVar.s = System.currentTimeMillis();
-                                    r8bVar.invalidate();
-                                    r44Var.u1.x(r8bVar, r8bVar.getSticker(), str2, r8bVar.getParentObject(), r8bVar.getSendAnimationData(), true, 0);
+                                    r44Var.u1.x(q8bVar, q8bVar.getSticker(), str2, q8bVar.getParentObject(), q8bVar.getSendAnimationData(), true, 0);
                                     return;
                                 }
                                 return;
@@ -904,17 +904,17 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
             };
             this.B0 = r4;
-            z14Var.setOnItemClickListener((ac9) r4);
-            vub.l(z14Var, 21, i6, stbVar2);
+            z14Var.setOnItemClickListener((zb9) r4);
+            uub.l(z14Var, 21, i6, rtbVar2);
             x14Var.addView(z14Var);
-            this.b0 = new e07(z14Var, a24Var);
+            this.b0 = new d07(z14Var, a24Var);
             d24 d24Var = new d24(this, context2);
             this.H0 = d24Var;
             x14Var.addView(d24Var, new FrameLayout.LayoutParams(-1, ol.f1() + M));
-            ur4 ur4Var2 = new ur4(context2, stbVar2);
-            this.I0 = ur4Var2;
-            ur4Var2.setVisibility(8);
-            ur4Var2.setOnBackClickListener(new View.OnClickListener(this) {
+            tr4 tr4Var2 = new tr4(context2, rtbVar2);
+            this.I0 = tr4Var2;
+            tr4Var2.setVisibility(8);
+            tr4Var2.setOnBackClickListener(new View.OnClickListener(this) {
                 public final r44 b;
 
                 {
@@ -932,7 +932,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var = r34Var.c;
                             int childCount = m34Var.getChildCount();
                             for (int i72 = 0; i72 < childCount; i72++) {
-                                ((tr4) m34Var.getChildAt(i72)).a(false, true);
+                                ((sr4) m34Var.getChildAt(i72)).a(false, true);
                             }
                             r34Var.d = 0L;
                             r34Var.G.b.a(false, true);
@@ -943,7 +943,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var2 = m44Var.c;
                             int childCount2 = m34Var2.getChildCount();
                             for (int i8 = 0; i8 < childCount2; i8++) {
-                                ((tr4) m34Var2.getChildAt(i8)).a(false, true);
+                                ((sr4) m34Var2.getChildAt(i8)).a(false, true);
                             }
                             m44Var.d = 0L;
                             m44Var.R.a.a(false, true);
@@ -980,34 +980,34 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     }
                 }
             });
-            x14Var.addView(ur4Var2, new FrameLayout.LayoutParams(-1, M));
+            x14Var.addView(tr4Var2, new FrameLayout.LayoutParams(-1, M));
             z10 = z5;
-            e24 e24Var = new e24(this, context2, stbVar2, eVar, z10);
+            e24 e24Var = new e24(this, context2, rtbVar2, eVar, z10);
             this.C0 = e24Var;
             e24Var.setDragEnabled(true);
             e24Var.setWillNotDraw(false);
-            e24Var.setType(g0aVar);
+            e24Var.setType(f0aVar);
             e24Var.setUnderlineHeight(z14Var.canScrollVertically(-1) ? ol.f1() : 0);
             e24Var.setIndicatorColor(x(i2));
             e24Var.setUnderlineColor(x(i7));
             if (viewGroup != null && z10) {
                 f24 f24Var = new f24(this, context2);
                 this.D0 = f24Var;
-                f24Var.addView(e24Var, tye.e(-1, 36, 51));
-                viewGroup.addView(f24Var, tye.c(-2.0f, -1));
+                f24Var.addView(e24Var, sye.e(-1, 36, 51));
+                viewGroup.addView(f24Var, sye.c(-2.0f, -1));
             } else {
-                x14Var.addView(e24Var, tye.e(-1, 36, 51));
+                x14Var.addView(e24Var, sye.e(-1, 36, 51));
             }
             Y(true);
             e24Var.setDelegate(new k14(this, (byte) 4));
             z14Var.setOnScrollListener(new q44(this, 0));
-            sr4 sr4Var2 = new sr4(context2, stbVar2);
-            this.O = sr4Var2;
-            eu euVar2 = new eu(context2, stbVar2, (byte) 15);
+            rr4 rr4Var2 = new rr4(context2, rtbVar2);
+            this.O = rr4Var2;
+            eu euVar2 = new eu(context2, rtbVar2, (byte) 15);
             this.N = euVar2;
             euVar2.setVisibility(8);
-            euVar2.addView(sr4Var2, tye.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
-            x14Var.addView(euVar2, tye.e(-1, -2, 80));
+            euVar2.addView(rr4Var2, sye.d(-1, 48.0f, 80, 10.0f, 5.0f, 10.0f, 10.0f));
+            x14Var.addView(euVar2, sye.e(-1, -2, 80));
         } else {
             z10 = z5;
         }
@@ -1015,7 +1015,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         this.e.addAll(this.d);
         g24 g24Var = new g24(this, context2);
         this.h = g24Var;
-        g24Var.b(new w15(e25Var, g24Var));
+        g24Var.b(new v15(d25Var, g24Var));
         g24Var.setOverScrollMode(2);
         l34 l34Var = new l34(this);
         this.M0 = l34Var;
@@ -1024,43 +1024,43 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         this.y = h24Var;
         h24Var.setHapticFeedbackEnabled(true);
         h24Var.setImageResource(2131232759);
-        int t = z7 ? t(0.6f) : x(xtb.Jf);
+        int t = z7 ? t(0.6f) : x(wtb.Jf);
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
         h24Var.setColorFilter(new PorterDuffColorFilter(t, mode));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         h24Var.setScaleType(scaleType);
-        h24Var.setContentDescription(pf6.M0(2131754916, null));
+        h24Var.setContentDescription(of6.M0(2131754916, null));
         h24Var.setFocusable(true);
         h24Var.setOnClickListener(new Object());
-        e5f.a(h24Var);
+        d5f.a(h24Var);
         FrameLayout frameLayout = new FrameLayout(context2);
         this.r = frameLayout;
         if (z4) {
-            addView(frameLayout, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, (ol.f1() / ol.p) + 40.0f));
+            addView(frameLayout, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, (ol.f1() / ol.p) + 40.0f));
         } else {
-            addView(frameLayout, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
+            addView(frameLayout, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
         }
         FrameLayout frameLayout2 = new FrameLayout(context2);
         this.s = frameLayout2;
-        addView(frameLayout2, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        addView(frameLayout2, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
         FrameLayout frameLayout3 = new FrameLayout(context2);
         this.n = frameLayout3;
         View view2 = new View(context2);
         this.w = view2;
         frameLayout3.addView(view2, new FrameLayout.LayoutParams(-1, ol.M(40.0f), 83));
         if (z4) {
-            addView(frameLayout3, tye.e(-1, 48, 80));
-            frameLayout3.addView(h24Var, tye.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
+            addView(frameLayout3, sye.e(-1, 48, 80));
+            frameLayout3.addView(h24Var, sye.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
             if (z2) {
                 ImageView imageView = new ImageView(context2);
                 this.E = imageView;
                 imageView.setImageResource(2131232762);
-                imageView.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(xtb.Jf), mode));
+                imageView.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(wtb.Jf), mode));
                 imageView.setScaleType(scaleType);
                 imageView.setFocusable(true);
-                imageView.setContentDescription(pf6.M0(2131745210, null));
-                e5f.a(imageView);
-                frameLayout3.addView(imageView, tye.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
+                imageView.setContentDescription(of6.M0(2131745210, null));
+                d5f.a(imageView);
+                frameLayout3.addView(imageView, sye.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
                 imageView.setOnClickListener(new View.OnClickListener(this) {
                     public final r44 b;
 
@@ -1079,7 +1079,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 m34 m34Var = r34Var.c;
                                 int childCount = m34Var.getChildCount();
                                 for (int i72 = 0; i72 < childCount; i72++) {
-                                    ((tr4) m34Var.getChildAt(i72)).a(false, true);
+                                    ((sr4) m34Var.getChildAt(i72)).a(false, true);
                                 }
                                 r34Var.d = 0L;
                                 r34Var.G.b.a(false, true);
@@ -1090,7 +1090,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 m34 m34Var2 = m44Var.c;
                                 int childCount2 = m34Var2.getChildCount();
                                 for (int i8 = 0; i8 < childCount2; i8++) {
-                                    ((tr4) m34Var2.getChildAt(i8)).a(false, true);
+                                    ((sr4) m34Var2.getChildAt(i8)).a(false, true);
                                 }
                                 m44Var.d = 0L;
                                 m44Var.R.a.a(false, true);
@@ -1128,26 +1128,26 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     }
                 });
             }
-            wz7 wz7Var = new wz7(context2, stbVar2);
-            this.x = wz7Var;
-            wz7Var.setViewPager(g24Var);
-            wz7Var.setShouldExpand(false);
-            wz7Var.setIndicatorHeight(ol.M(3.0f));
-            wz7Var.setIndicatorColor(lo2.o(x(xtb.Gf), 20));
-            wz7Var.setUnderlineHeight(0);
-            wz7Var.setTabPaddingLeftRight(ol.M(11.0f));
-            wz7Var.setPadding(ol.M(4.0f), ol.M(11.0f), ol.M(4.0f), ol.M(11.0f));
-            frameLayout3.addView(wz7Var, tye.e(-2, 48, 81));
-            wz7Var.setOnPageChangeListener(new j24(this, z10));
+            vz7 vz7Var = new vz7(context2, rtbVar2);
+            this.x = vz7Var;
+            vz7Var.setViewPager(g24Var);
+            vz7Var.setShouldExpand(false);
+            vz7Var.setIndicatorHeight(ol.M(3.0f));
+            vz7Var.setIndicatorColor(lo2.o(x(wtb.Gf), 20));
+            vz7Var.setUnderlineHeight(0);
+            vz7Var.setTabPaddingLeftRight(ol.M(11.0f));
+            vz7Var.setPadding(ol.M(4.0f), ol.M(11.0f), ol.M(4.0f), ol.M(11.0f));
+            frameLayout3.addView(vz7Var, sye.e(-2, 48, 81));
+            vz7Var.setOnPageChangeListener(new j24(this, z10));
             ImageView imageView2 = new ImageView(context2);
             this.F = imageView2;
             imageView2.setImageResource(2131232761);
-            imageView2.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(xtb.Jf), mode));
+            imageView2.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : x(wtb.Jf), mode));
             imageView2.setScaleType(scaleType);
-            imageView2.setContentDescription(pf6.M0(2131745551, null));
+            imageView2.setContentDescription(of6.M0(2131745551, null));
             imageView2.setFocusable(true);
             imageView2.setVisibility(8);
-            frameLayout3.addView(imageView2, tye.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
+            frameLayout3.addView(imageView2, sye.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
             imageView2.setOnClickListener(new View.OnClickListener(this) {
                 public final r44 b;
 
@@ -1166,7 +1166,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var = r34Var.c;
                             int childCount = m34Var.getChildCount();
                             for (int i72 = 0; i72 < childCount; i72++) {
-                                ((tr4) m34Var.getChildAt(i72)).a(false, true);
+                                ((sr4) m34Var.getChildAt(i72)).a(false, true);
                             }
                             r34Var.d = 0L;
                             r34Var.G.b.a(false, true);
@@ -1177,7 +1177,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             m34 m34Var2 = m44Var.c;
                             int childCount2 = m34Var2.getChildCount();
                             for (int i8 = 0; i8 < childCount2; i8++) {
-                                ((tr4) m34Var2.getChildAt(i8)).a(false, true);
+                                ((sr4) m34Var2.getChildAt(i8)).a(false, true);
                             }
                             m44Var.d = 0L;
                             m44Var.R.a.a(false, true);
@@ -1215,35 +1215,35 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
             });
         } else {
-            addView(frameLayout3, tye.d(56, 48.0f, (pf6.a0 ? 3 : i3) | 80, 0.0f, 0.0f, 2.0f, 0.0f));
-            eg0 h0 = xtb.h0(ol.M(56.0f), x(i6), x(i6));
-            e5f.a(h24Var);
+            addView(frameLayout3, sye.d(56, 48.0f, (of6.a0 ? 3 : i3) | 80, 0.0f, 0.0f, 2.0f, 0.0f));
+            eg0 h0 = wtb.h0(ol.M(56.0f), x(i6), x(i6));
+            d5f.a(h24Var);
             h24Var.setPadding(0, 0, ol.M(2.0f), 0);
             h24Var.setBackground(h0);
-            h24Var.setContentDescription(pf6.M0(2131754916, null));
+            h24Var.setContentDescription(of6.M0(2131754916, null));
             h24Var.setFocusable(true);
-            frameLayout3.addView(h24Var, tye.d(48, 48.0f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+            frameLayout3.addView(h24Var, sye.d(48, 48.0f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
             view2.setVisibility(8);
         }
-        addView(g24Var, 0, tye.e(-1, -1, 51));
+        addView(g24Var, 0, sye.e(-1, -1, 51));
         xb xbVar = new xb(context2, (byte) 18);
         this.O0 = xbVar;
         int M2 = ol.M(6.0f);
-        int i8 = xtb.hg;
-        ShapeDrawable b0 = xtb.b0(M2, x(i8));
-        rub M3 = vub.M(i8);
+        int i8 = wtb.hg;
+        ShapeDrawable b0 = wtb.b0(M2, x(i8));
+        qub M3 = uub.M(i8);
         xbVar.setBackground(b0);
-        vub.j(xbVar, b0, M3, null, stbVar2);
-        vub.X(xbVar, xtb.gg, stbVar2);
+        uub.j(xbVar, b0, M3, null, rtbVar2);
+        uub.X(xbVar, wtb.gg, rtbVar2);
         xbVar.setPadding(ol.M(12.0f), ol.M(7.0f), ol.M(12.0f), ol.M(7.0f));
         char c = 16;
         xbVar.setGravity(16);
         xbVar.setTextSize(1, 14.0f);
         xbVar.setVisibility(4);
-        addView(xbVar, tye.d(-2, -2.0f, 81, 5.0f, 0.0f, 5.0f, 53.0f));
+        addView(xbVar, sye.d(-2, -2.0f, 81, 5.0f, 0.0f, 5.0f, 53.0f));
         this.D1 = ol.M(ol.P1() ? 40.0f : 32.0f);
         Field field = ez3.f;
-        ez3 ez3Var = new ez3(new dz3(context2, stbVar2));
+        ez3 ez3Var = new ez3(new dz3(context2, rtbVar2));
         Field field2 = ez3.f;
         if (field2 == null) {
             try {
@@ -1267,11 +1267,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         }
         this.C1 = ez3Var;
         ez3Var.c.setOnSelectionUpdateListener(new ba2(this, (byte) 24));
-        this.B1 = zg7.d1().getInt("selected_page", 0);
+        this.B1 = yg7.d1().getInt("selected_page", 0);
         HashMap hashMap = sx3.h;
         if (!sx3.k) {
             sx3.k = true;
-            SharedPreferences d1 = zg7.d1();
+            SharedPreferences d1 = yg7.d1();
             try {
                 hashMap.clear();
                 if (d1.contains("emojis")) {
@@ -1332,7 +1332,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
                 sx3.s();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
             try {
                 String string3 = d1.getString("color", "");
@@ -1344,7 +1344,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
             } catch (Exception e2) {
                 z12 = true;
-                ve4.g(e2, true);
+                ue4.g(e2, true);
                 b34Var2 = b34Var4;
                 z11 = false;
             }
@@ -1357,27 +1357,27 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         if (Build.VERSION.SDK_INT >= 31) {
             us3 us3Var = new us3(z11);
             this.k2 = us3Var;
-            e25Var.a(us3Var);
-            b35 b35Var = new b35(null);
-            b35Var.f = y25Var;
-            b35Var.d = us3Var;
-            b35Var.e = -2;
-            im0Var = new im0(b35Var, b35Var, b35Var);
+            d25Var.a(us3Var);
+            a35 a35Var = new a35(null);
+            a35Var.f = x25Var;
+            a35Var.d = us3Var;
+            a35Var.e = -2;
+            im0Var = new im0(a35Var, a35Var, a35Var);
             im0Var.k = true;
-            int M4 = ol.M(gc6.e(262144) ? 8.0f : 48.0f);
+            int M4 = ol.M(fc6.e(262144) ? 8.0f : 48.0f);
             im0Var.d = M4;
             im0Var.e = M4;
-            im0Var.j = e25Var;
+            im0Var.j = d25Var;
         } else {
-            y25 y25Var3 = y25Var;
-            im0Var = new im0(y25Var3, y25Var3, y25Var3);
-            im0Var.j = e25Var;
+            x25 x25Var3 = x25Var;
+            im0Var = new im0(x25Var3, x25Var3, x25Var3);
+            im0Var.j = d25Var;
             this.k2 = null;
         }
         this.l2 = new js0(this, (byte) 4);
         setBlurredBackgroundDrawableFactory(im0Var);
-        e25Var.i(this);
-        e25Var.a = new k14(this, (byte) 0);
+        d25Var.i(this);
+        d25Var.a = new k14(this, (byte) 0);
     }
 
     public static String c(String str, String str2) {
@@ -1539,7 +1539,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         int i2;
         int i3;
         int i4;
@@ -1557,16 +1557,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             d24Var.setVisibility(i4);
             float f4 = 1.0f - f3;
-            ur4 ur4Var = this.I0;
-            ur4Var.setAlpha(f4);
-            ur4Var.setTranslationY((-ol.M(15.0f)) * f3);
+            tr4 tr4Var = this.I0;
+            tr4Var.setAlpha(f4);
+            tr4Var.setTranslationY((-ol.M(15.0f)) * f3);
             int i7 = (f4 > 0.0f ? 1 : (f4 == 0.0f ? 0 : -1));
             if (i7 > 0) {
                 i5 = 0;
             } else {
                 i5 = 4;
             }
-            ur4Var.setVisibility(i5);
+            tr4Var.setVisibility(i5);
             eu euVar = this.N;
             euVar.setAlpha(f4);
             euVar.setTranslationY(ol.M(30.0f) * f3);
@@ -1588,16 +1588,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             r14Var.setVisibility(i2);
             float f6 = 1.0f - f5;
-            ur4 ur4Var2 = this.V;
-            ur4Var2.setAlpha(f6);
-            ur4Var2.setTranslationY((-ol.M(15.0f)) * f5);
+            tr4 tr4Var2 = this.V;
+            tr4Var2.setAlpha(f6);
+            tr4Var2.setTranslationY((-ol.M(15.0f)) * f5);
             int i8 = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
             if (i8 > 0) {
                 i3 = 0;
             } else {
                 i3 = 4;
             }
-            ur4Var2.setVisibility(i3);
+            tr4Var2.setVisibility(i3);
             eu euVar2 = this.L;
             euVar2.setAlpha(f6);
             euVar2.setTranslationY(ol.M(30.0f) * f5);
@@ -1615,13 +1615,13 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         View m = s24Var.m(i);
         int K0 = s24Var.K0();
         int i3 = 1;
-        if ((m == null && Math.abs(i - K0) > s24Var.J * 9.0f) || !mka.c()) {
+        if ((m == null && Math.abs(i - K0) > s24Var.J * 9.0f) || !lka.c()) {
             if (s24Var.K0() < i) {
                 i3 = 0;
             }
-            e07 e07Var = this.c0;
-            e07Var.b = i3;
-            e07Var.o(i, i2, false, false);
+            d07 d07Var = this.c0;
+            d07Var.b = i3;
+            d07Var.o(i, i2, false, false);
             return;
         }
         this.K0 = true;
@@ -1640,9 +1640,9 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             if (a24Var.K0() < i) {
                 i3 = 0;
             }
-            e07 e07Var = this.b0;
-            e07Var.b = i3;
-            e07Var.o(i, i2, false, false);
+            d07 d07Var = this.b0;
+            d07Var.b = i3;
+            d07Var.o(i, i2, false, false);
             return;
         }
         this.K0 = true;
@@ -1694,11 +1694,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                         document = dm.e(i3, j);
                     }
                     if (document != null) {
-                        str4 = t87.U(document);
+                        str4 = s87.U(document);
                     } else {
                         str4 = null;
                     }
-                    if (!t87.m3(document) && !ygc.h(i3).p() && (((s34Var = this.u1) == null || !s34Var.h()) && !this.V0 && !z)) {
+                    if (!s87.m3(document) && !xgc.h(i3).p() && (((s34Var = this.u1) == null || !s34Var.h()) && !this.V0 && !z)) {
                         M(false);
                         e eVar = this.Z1;
                         if (eVar != null) {
@@ -1707,9 +1707,9 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                             b41Var = new b41(this.r, this.a2);
                         }
                         if (!this.i2 && eVar != null) {
-                            b41Var.K(2131624187, ol.T2(pf6.M0(2131743504, null)), pf6.M0(2131747531, null), new j14(this, (byte) 5)).j();
+                            b41Var.K(2131624187, ol.T2(of6.M0(2131743504, null)), of6.M0(2131747531, null), new j14(this, (byte) 5)).j();
                         } else {
-                            b41Var.r(document, ol.T2(pf6.M0(2131743505, null)), pf6.M0(2131746749, null), new j14(this, (byte) 4)).j();
+                            b41Var.r(document, ol.T2(of6.M0(2131743505, null)), of6.M0(2131746749, null), new j14(this, (byte) 4)).j();
                         }
                         this.i2 = !this.i2;
                         return;
@@ -1770,24 +1770,24 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             i++;
         }
-        wz7 wz7Var = this.x;
-        if (wz7Var != null) {
+        vz7 vz7Var = this.x;
+        if (vz7Var != null) {
             if (arrayList.size() > 1) {
                 z5 = true;
             }
-            ol.U3(wz7Var, z5, 1.0f, true, z4);
+            ol.U3(vz7Var, z5, 1.0f, true, z4);
         }
         g24 g24Var = this.h;
         if (g24Var != null) {
             g24Var.setAdapter(null);
             g24Var.setAdapter(this.M0);
-            if (wz7Var != null) {
-                wz7Var.setViewPager(g24Var);
+            if (vz7Var != null) {
+                vz7Var.setViewPager(g24Var);
             }
         }
     }
 
-    public final void J(final sr4 sr4Var, final TLObject tLObject, final TLRPC.StickerSet stickerSet, final TLRPC.Document document, final boolean z, boolean z2) {
+    public final void J(final rr4 rr4Var, final TLObject tLObject, final TLRPC.StickerSet stickerSet, final TLRPC.Document document, final boolean z, boolean z2) {
         String G;
         m44 m44Var;
         r34 r34Var;
@@ -1796,39 +1796,39 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 if (!z && (m44Var = this.A0) != null && m44Var.d != stickerSet.id) {
                     return;
                 }
-                final boolean D0 = hw6.d0(this.d1).D0(stickerSet.id, true);
+                final boolean D0 = gw6.d0(this.d1).D0(stickerSet.id, true);
                 boolean z3 = stickerSet.masks;
                 if (D0) {
                     if (z3) {
-                        G = pf6.G(stickerSet.count, "RemoveManyMasksCount", new Object[0]);
+                        G = of6.G(stickerSet.count, "RemoveManyMasksCount", new Object[0]);
                     } else {
                         boolean z4 = stickerSet.emojis;
                         int i = stickerSet.count;
                         if (z4) {
-                            G = pf6.G(i, "RemoveManyEmojiCount", new Object[0]);
+                            G = of6.G(i, "RemoveManyEmojiCount", new Object[0]);
                         } else {
-                            G = pf6.G(i, "RemoveManyStickersCount", new Object[0]);
+                            G = of6.G(i, "RemoveManyStickersCount", new Object[0]);
                         }
                     }
                 } else if (z3) {
-                    G = pf6.G(stickerSet.count, "AddManyMasksCount", new Object[0]);
+                    G = of6.G(stickerSet.count, "AddManyMasksCount", new Object[0]);
                 } else {
                     boolean z5 = stickerSet.emojis;
                     int i2 = stickerSet.count;
                     if (z5) {
-                        G = pf6.G(i2, "AddManyEmojiCount", new Object[0]);
+                        G = of6.G(i2, "AddManyEmojiCount", new Object[0]);
                     } else {
-                        G = pf6.G(i2, "AddManyStickersCount", new Object[0]);
+                        G = of6.G(i2, "AddManyStickersCount", new Object[0]);
                     }
                 }
-                sr4Var.i(G, z2, true);
-                sr4Var.m0.a(!D0, z2);
-                sr4Var.setOnClickListener(new View.OnClickListener() {
+                rr4Var.i(G, z2, true);
+                rr4Var.m0.a(!D0, z2);
+                rr4Var.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public final void onClick(View view) {
                         int i3;
                         r44 r44Var = r44.this;
-                        hw6 d0 = hw6.d0(r44Var.d1);
+                        gw6 d0 = gw6.d0(r44Var.d1);
                         Context context = r44Var.getContext();
                         if (D0) {
                             i3 = 0;
@@ -1838,13 +1838,13 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                         int i4 = i3;
                         e eVar = r44Var.Z1;
                         FrameLayout frameLayout = r44Var.s;
-                        sr4 sr4Var2 = sr4Var;
+                        rr4 rr4Var2 = rr4Var;
                         TLObject tLObject2 = tLObject;
                         TLRPC.StickerSet stickerSet2 = stickerSet;
                         TLRPC.Document document2 = document;
                         boolean z6 = z;
-                        d0.j2(context, tLObject2, document2, i4, eVar, frameLayout, false, true, new jca(r44Var, sr4Var2, tLObject2, stickerSet2, document2, z6), false);
-                        r44Var.J(sr4Var2, tLObject2, stickerSet2, document2, z6, true);
+                        d0.j2(context, tLObject2, document2, i4, eVar, frameLayout, false, true, new ica(r44Var, rr4Var2, tLObject2, stickerSet2, document2, z6), false);
+                        r44Var.J(rr4Var2, tLObject2, stickerSet2, document2, z6, true);
                     }
                 });
             }
@@ -1855,8 +1855,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         int i;
         View childAt;
         float f;
-        wz7 wz7Var = this.x;
-        if (wz7Var != null) {
+        vz7 vz7Var = this.x;
+        if (vz7Var != null) {
             this.w1 = z;
             this.x1 = z2;
             if (!z2 && !z) {
@@ -1869,7 +1869,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             } else {
                 i = 0;
             }
-            LinearLayout linearLayout = wz7Var.d;
+            LinearLayout linearLayout = vz7Var.d;
             if (i >= linearLayout.getChildCount()) {
                 childAt = null;
             } else {
@@ -2044,7 +2044,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
 
     public final void O(boolean z) {
         for (int i = 0; i < 3; i++) {
-            m95 u = u(i);
+            l95 u = u(i);
             int K0 = u.K0();
             if (z) {
                 if (K0 == 1 || K0 == 2) {
@@ -2061,7 +2061,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         float f;
         float translationY;
         TLRPC.TL_chatBannedRights tL_chatBannedRights;
-        TLRPC.Chat M0 = zg7.s1(this.d1).M0(Long.valueOf(this.v1));
+        TLRPC.Chat M0 = yg7.s1(this.d1).M0(Long.valueOf(this.v1));
         if (M0 != null) {
             xb xbVar = this.O0;
             if (z) {
@@ -2069,11 +2069,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     e eVar = this.Z1;
                     if (!(eVar instanceof bw1) || !((bw1) eVar).V4()) {
                         if (z2) {
-                            xbVar.setText(pf6.M0(2131749309, null));
+                            xbVar.setText(of6.M0(2131749309, null));
                         } else if (z3) {
-                            xbVar.setText(pf6.M0(2131749308, null));
+                            xbVar.setText(of6.M0(2131749308, null));
                         } else {
-                            xbVar.setText(pf6.M0(2131749302, null));
+                            xbVar.setText(of6.M0(2131749302, null));
                         }
                     } else {
                         return;
@@ -2085,21 +2085,21 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     }
                     if (ol.C1(tL_chatBannedRights2)) {
                         if (z2) {
-                            xbVar.setText(pf6.M0(2131753928, null));
+                            xbVar.setText(of6.M0(2131753928, null));
                         } else if (z3) {
-                            xbVar.setText(pf6.M0(2131753954, null));
+                            xbVar.setText(of6.M0(2131753954, null));
                         } else {
-                            xbVar.setText(pf6.M0(2131753919, null));
+                            xbVar.setText(of6.M0(2131753919, null));
                         }
                     } else {
                         if (z2) {
-                            xbVar.setText(pf6.a0("AttachPlainRestricted", null, 2131753929, pf6.v(M0.banned_rights.until_date)));
+                            xbVar.setText(of6.a0("AttachPlainRestricted", null, 2131753929, of6.v(M0.banned_rights.until_date)));
                         }
                         TLRPC.TL_chatBannedRights tL_chatBannedRights3 = M0.banned_rights;
                         if (z3) {
-                            xbVar.setText(pf6.a0("AttachGifRestricted", null, 2131753955, pf6.v(tL_chatBannedRights3.until_date)));
+                            xbVar.setText(of6.a0("AttachGifRestricted", null, 2131753955, of6.v(tL_chatBannedRights3.until_date)));
                         } else {
-                            xbVar.setText(pf6.a0("AttachStickersRestricted", null, 2131753920, pf6.v(tL_chatBannedRights3.until_date)));
+                            xbVar.setText(of6.a0("AttachStickersRestricted", null, 2131753920, of6.v(tL_chatBannedRights3.until_date)));
                         }
                     }
                 }
@@ -2301,14 +2301,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             setBackground(null);
             view.setBackground(null);
         } else if (!ol.E && !this.O1) {
-            int i = xtb.zf;
+            int i = wtb.zf;
             setBackgroundColor(x(i));
             if (this.e0) {
                 view.setBackgroundColor(x(i));
             }
         } else {
             Drawable background = getBackground();
-            int x16 = x(xtb.zf);
+            int x16 = x(wtb.zf);
             if (background != null && (background != this.G2 || x16 != this.H2)) {
                 this.G2 = background;
                 this.H2 = x16;
@@ -2318,8 +2318,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         w24 w24Var = this.J;
         if (w24Var != null) {
             if (this.v0) {
-                w24Var.setBackgroundColor(x(xtb.zf));
-                this.P.setBackgroundColor(x(xtb.Cf));
+                w24Var.setBackgroundColor(x(wtb.zf));
+                this.P.setBackgroundColor(x(wtb.Cf));
             } else {
                 w24Var.setBackground(null);
             }
@@ -2346,36 +2346,36 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 boolean z4 = this.v0;
                 View view2 = f44Var.f;
                 if (z4) {
-                    view2.setBackgroundColor(x(xtb.zf));
+                    view2.setBackgroundColor(x(wtb.zf));
                 } else {
                     view2.setBackground(null);
                 }
-                f44Var.e.setBackgroundColor(x(xtb.Cf));
-                o1a o1aVar = f44Var.c;
+                f44Var.e.setBackgroundColor(x(wtb.Cf));
+                n1a n1aVar = f44Var.c;
                 if (z) {
                     x12 = t(0.4f);
                 } else {
-                    x12 = x(xtb.Bf);
+                    x12 = x(wtb.Bf);
                 }
-                o1aVar.a(x12);
+                n1aVar.a(x12);
                 Drawable background2 = frameLayout.getBackground();
                 if (z) {
                     x13 = t(0.06f);
                 } else {
-                    x13 = x(xtb.Af);
+                    x13 = x(wtb.Af);
                 }
-                xtb.A1(x13, background2);
+                wtb.A1(x13, background2);
                 frameLayout.invalidate();
                 if (z) {
                     x14 = t(0.45f);
                 } else {
-                    x14 = x(xtb.Bf);
+                    x14 = x(wtb.Bf);
                 }
                 d44Var.setHintTextColor(x14);
                 if (z) {
                     x15 = t(0.8f);
                 } else {
-                    x15 = x(xtb.G6);
+                    x15 = x(wtb.G6);
                 }
                 d44Var.setTextColor(x15);
             }
@@ -2383,32 +2383,32 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         }
         Paint paint = this.t1;
         if (paint != null) {
-            paint.setColor(x(xtb.Sf));
+            paint.setColor(x(wtb.Sf));
         }
         e34 e34Var = this.Q;
         if (e34Var != null) {
-            e34Var.setGlowColor(x(xtb.zf));
+            e34Var.setGlowColor(x(wtb.zf));
         }
         z14 z14Var = this.E0;
         if (z14Var != null) {
-            z14Var.setGlowColor(x(xtb.zf));
+            z14Var.setGlowColor(x(wtb.zf));
         }
         e24 e24Var = this.C0;
         if (e24Var != null) {
-            e24Var.setIndicatorColor(x(xtb.If));
-            e24Var.setUnderlineColor(x(xtb.Cf));
+            e24Var.setIndicatorColor(x(wtb.If));
+            e24Var.setUnderlineColor(x(wtb.Cf));
             if (this.v0) {
-                e24Var.setBackgroundColor(x(xtb.zf));
+                e24Var.setBackgroundColor(x(wtb.zf));
             } else {
                 e24Var.setBackground(null);
             }
         }
         z24 z24Var = this.q0;
         if (z24Var != null) {
-            z24Var.setIndicatorColor(x(xtb.If));
-            z24Var.setUnderlineColor(x(xtb.Cf));
+            z24Var.setIndicatorColor(x(wtb.If));
+            z24Var.setUnderlineColor(x(wtb.Cf));
             if (this.v0) {
-                z24Var.setBackgroundColor(x(xtb.zf));
+                z24Var.setBackgroundColor(x(wtb.zf));
             } else {
                 z24Var.setBackground(null);
             }
@@ -2416,7 +2416,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         if (z) {
             x = t(0.6f);
         } else {
-            x = x(xtb.Jf);
+            x = x(wtb.Jf);
         }
         if (x != this.I2) {
             z2 = true;
@@ -2431,9 +2431,9 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             if (f44Var == null) {
                 Drawable background3 = h24Var.getBackground();
-                int i3 = xtb.zf;
-                xtb.F1(background3, x(i3), false);
-                xtb.F1(h24Var.getBackground(), x(i3), true);
+                int i3 = wtb.zf;
+                wtb.F1(background3, x(i3), false);
+                wtb.F1(h24Var.getBackground(), x(i3), true);
             }
         }
         ImageView imageView = this.E;
@@ -2447,24 +2447,24 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         xb xbVar = this.O0;
         if (xbVar != null) {
             if (xbVar.getBackground() instanceof ShapeDrawable) {
-                ((ShapeDrawable) xbVar.getBackground()).getPaint().setColor(x(xtb.hg));
+                ((ShapeDrawable) xbVar.getBackground()).getPaint().setColor(x(wtb.hg));
                 xbVar.invalidate();
             }
-            xbVar.setTextColor(x(xtb.gg));
+            xbVar.setTextColor(x(wtb.gg));
         }
         w34 w34Var = this.k0;
         if (w34Var != null) {
             y34 y34Var = w34Var.e;
-            int i4 = xtb.Df;
+            int i4 = wtb.Df;
             int x17 = x(i4);
             if (x17 != this.J2) {
                 this.J2 = x17;
                 y34Var.a.setColorFilter(new PorterDuffColorFilter(x17, PorterDuff.Mode.MULTIPLY));
             }
             y34Var.b.setTextColor(x(i4));
-            y34Var.c.setProgressColor(x(xtb.h6));
+            y34Var.c.setProgressColor(x(wtb.h6));
         }
-        int x18 = x(xtb.Fi);
+        int x18 = x(wtb.Fi);
         if (this.f2 == null || x18 != this.K2) {
             this.K2 = x18;
             this.f2 = new PorterDuffColorFilter(x18, PorterDuff.Mode.SRC_IN);
@@ -2479,16 +2479,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             if (z) {
                 x10 = t(0.4f);
             } else {
-                x10 = x(xtb.Ff);
+                x10 = x(wtb.Ff);
             }
-            xtb.C1(drawable, x10, false);
+            wtb.C1(drawable, x10, false);
             Drawable drawable2 = drawableArr[i5];
             if (z) {
                 x11 = t(0.8f);
             } else {
-                x11 = x(xtb.Gf);
+                x11 = x(wtb.Gf);
             }
-            xtb.C1(drawable2, x11, true);
+            wtb.C1(drawable2, x11, true);
             i5++;
         }
         if (w24Var != null && (x04Var = w24Var.y) != null) {
@@ -2504,16 +2504,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             if (z) {
                 x8 = t(0.4f);
             } else {
-                x8 = x(xtb.Ef);
+                x8 = x(wtb.Ef);
             }
-            xtb.C1(drawable3, x8, false);
+            wtb.C1(drawable3, x8, false);
             Drawable drawable4 = drawableArr2[i6];
             if (z) {
                 x9 = t(0.8f);
             } else {
-                x9 = x(xtb.Gf);
+                x9 = x(wtb.Gf);
             }
-            xtb.C1(drawable4, x9, true);
+            wtb.C1(drawable4, x9, true);
             i6++;
         }
         int i7 = 0;
@@ -2526,47 +2526,47 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             if (z) {
                 x6 = t(0.4f);
             } else {
-                x6 = x(xtb.Ef);
+                x6 = x(wtb.Ef);
             }
-            xtb.C1(drawable5, x6, false);
+            wtb.C1(drawable5, x6, false);
             Drawable drawable6 = drawableArr3[i7];
             if (z) {
                 x7 = t(0.8f);
             } else {
-                x7 = x(xtb.Gf);
+                x7 = x(wtb.Gf);
             }
-            xtb.C1(drawable6, x7, true);
+            wtb.C1(drawable6, x7, true);
             i7++;
         }
-        ltb ltbVar = this.b2;
-        if (ltbVar != null) {
+        ktb ktbVar = this.b2;
+        if (ktbVar != null) {
             if (z) {
                 x4 = t(0.4f);
             } else {
-                x4 = x(xtb.Ff);
+                x4 = x(wtb.Ff);
             }
-            xtb.C1(ltbVar, x4, false);
+            wtb.C1(ktbVar, x4, false);
             if (z) {
                 x5 = t(0.8f);
             } else {
-                x5 = x(xtb.Gf);
+                x5 = x(wtb.Gf);
             }
-            xtb.C1(ltbVar, x5, true);
+            wtb.C1(ktbVar, x5, true);
         }
-        ltb ltbVar2 = this.c2;
-        if (ltbVar2 != null) {
+        ktb ktbVar2 = this.c2;
+        if (ktbVar2 != null) {
             if (z) {
                 x2 = t(0.4f);
             } else {
-                x2 = x(xtb.If);
+                x2 = x(wtb.If);
             }
-            xtb.C1(ltbVar2, x2, false);
+            wtb.C1(ktbVar2, x2, false);
             if (z) {
                 x3 = t(0.8f);
             } else {
-                x3 = x(xtb.If);
+                x3 = x(wtb.If);
             }
-            xtb.C1(ltbVar2, x3, true);
+            wtb.C1(ktbVar2, x3, true);
         }
     }
 
@@ -2673,54 +2673,54 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         Drawable[] drawableArr = this.a1;
         if (!isEmpty) {
             this.s0 = 0;
-            z24Var.b(0, drawableArr[0]).setContentDescription(pf6.M0(2131746078, null));
+            z24Var.b(0, drawableArr[0]).setContentDescription(of6.M0(2131746078, null));
             i = 1;
         } else {
             i = 0;
         }
         this.t0 = i;
-        z24Var.b(1, drawableArr[1]).setContentDescription(pf6.M0(2131750791, null));
+        z24Var.b(1, drawableArr[1]).setContentDescription(of6.M0(2131750791, null));
         this.u0 = i + 1;
         Typeface typeface = ol.a;
         int i4 = this.d1;
-        ArrayList arrayList = zg7.s1(i4).y3;
+        ArrayList arrayList = yg7.s1(i4).y3;
         int size = arrayList.size();
         int i5 = 0;
         while (i5 < size) {
             String str = (String) arrayList.get(i5);
             ox3 g = sx3.g(str);
             if (g != null) {
-                TLRPC.Document V = hw6.d0(i4).V(str);
-                String k = dn9.k(i5 + 3, "tab");
+                TLRPC.Document V = gw6.d0(i4).V(str);
+                String k = cn9.k(i5 + 3, "tab");
                 int i6 = z24Var.y;
                 z24Var.y = i6 + 1;
-                p9b p9bVar = (p9b) z24Var.n.get(k);
-                if (p9bVar != null) {
-                    z24Var.g(k, p9bVar, i6);
+                o9b o9bVar = (o9b) z24Var.n.get(k);
+                if (o9bVar != null) {
+                    z24Var.g(k, o9bVar, i6);
                     i2 = currentPosition;
                     z3 = z2;
                 } else {
                     i2 = currentPosition;
                     z3 = z2;
-                    p9bVar = new p9b(z24Var.getContext(), 2);
-                    p9bVar.setFocusable(true);
-                    p9bVar.setOnClickListener(new xs8(z24Var, (byte) 13));
-                    p9bVar.setExpanded(z24Var.g0);
-                    p9bVar.a(z24Var.j0);
-                    z24Var.e.addView(p9bVar, i6);
+                    o9bVar = new o9b(z24Var.getContext(), 2);
+                    o9bVar.setFocusable(true);
+                    o9bVar.setOnClickListener(new ws8(z24Var, (byte) 13));
+                    o9bVar.setExpanded(z24Var.g0);
+                    o9bVar.a(z24Var.j0);
+                    z24Var.e.addView(o9bVar, i6);
                 }
-                p9bVar.d = false;
-                p9bVar.setTag(2131296463, Integer.valueOf(i6));
-                p9bVar.setTag(2131296593, g);
-                p9bVar.setTag(2131296587, V);
+                o9bVar.d = false;
+                o9bVar.setTag(2131296463, Integer.valueOf(i6));
+                o9bVar.setTag(2131296593, g);
+                o9bVar.setTag(2131296587, V);
                 if (i6 == z24Var.E) {
                     z4 = true;
                 } else {
                     z4 = false;
                 }
-                p9bVar.setSelected(z4);
-                z24Var.h.put(k, p9bVar);
-                p9bVar.setContentDescription(str);
+                o9bVar.setSelected(z4);
+                z24Var.h.put(k, o9bVar);
+                o9bVar.setContentDescription(str);
             } else {
                 i2 = currentPosition;
                 z3 = z2;
@@ -2742,7 +2742,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             return;
         }
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = jnc.a;
         if (z24Var.isLaidOut()) {
             if (!isEmpty) {
                 if (!z5) {
@@ -2757,10 +2757,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public final void X() {
         w34 w34Var;
         int size = this.j1.size();
-        long p = hw6.p(Integer.MAX_VALUE, this.j1);
-        ArrayList arrayList = new ArrayList(hw6.d0(this.d1).j0);
+        long p = gw6.p(Integer.MAX_VALUE, this.j1);
+        ArrayList arrayList = new ArrayList(gw6.d0(this.d1).j0);
         this.j1 = arrayList;
-        long p2 = hw6.p(Integer.MAX_VALUE, arrayList);
+        long p2 = gw6.p(Integer.MAX_VALUE, arrayList);
         if ((this.q0 != null && size == 0 && !this.j1.isEmpty()) || (size != 0 && this.j1.isEmpty())) {
             W();
         }
@@ -2775,7 +2775,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         boolean z3;
         byte b;
         boolean z4;
-        stb stbVar;
+        rtb rtbVar;
         boolean z5;
         boolean z6;
         ArrayList<TLRPC.Document> arrayList;
@@ -2785,7 +2785,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         int i;
         final e24 e24Var = this.C0;
         if (e24Var != null) {
-            lub lubVar = e24Var.e;
+            kub kubVar = e24Var.e;
             if (e24Var.s != null) {
                 return;
             }
@@ -2804,8 +2804,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             e24Var.d(z2);
             int i2 = this.d1;
-            hw6 d0 = hw6.d0(i2);
-            SharedPreferences sharedPreferences = zg7.s1(i2).Z3;
+            gw6 d0 = gw6.d0(i2);
+            SharedPreferences sharedPreferences = yg7.s1(i2).Z3;
             ArrayList arrayList3 = this.n1;
             arrayList3.clear();
             ArrayList arrayList4 = d0.t0[0];
@@ -2823,16 +2823,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             boolean isEmpty = arrayList4.isEmpty();
             long j = 0;
             Drawable[] drawableArr = this.Z0;
-            stb stbVar2 = null;
+            rtb rtbVar2 = null;
             if (!isEmpty && (arrayList3.isEmpty() || sharedPreferences.getLong("featured_hidden", 0L) == ((TLRPC.StickerSetCovered) arrayList4.get(0)).set.id)) {
                 if (d0.v0[0].isEmpty()) {
                     i = 2;
                 } else {
                     i = 3;
                 }
-                p9b c = e24Var.c(i, drawableArr[i]);
-                c.h.setText(pf6.M0(2131750788, null));
-                c.setContentDescription(pf6.M0(2131750790, null));
+                o9b c = e24Var.c(i, drawableArr[i]);
+                c.h.setText(of6.M0(2131750788, null));
+                c.setContentDescription(of6.M0(2131750790, null));
                 int i4 = this.F1;
                 this.I1 = i4;
                 this.F1 = i4 + 1;
@@ -2841,17 +2841,17 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 int i5 = this.F1;
                 this.H1 = i5;
                 this.F1 = i5 + 1;
-                p9b c2 = e24Var.c(1, drawableArr[1]);
-                c2.h.setText(pf6.M0(2131750795, null));
-                c2.setContentDescription(pf6.M0(2131750798, null));
+                o9b c2 = e24Var.c(1, drawableArr[1]);
+                c2.h.setText(of6.M0(2131750795, null));
+                c2.setContentDescription(of6.M0(2131750798, null));
             }
             if (!this.k1.isEmpty()) {
                 int i6 = this.F1;
                 this.G1 = i6;
                 this.F1 = i6 + 1;
-                p9b c3 = e24Var.c(0, drawableArr[0]);
-                c3.h.setText(pf6.M0(2131746077, null));
-                c3.setContentDescription(pf6.M0(2131746078, null));
+                o9b c3 = e24Var.c(0, drawableArr[0]);
+                c3.h.setText(of6.M0(2131746077, null));
+                c3.setContentDescription(of6.M0(2131746078, null));
             }
             ArrayList arrayList5 = this.e1;
             arrayList5.clear();
@@ -2893,7 +2893,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 j = j2;
             }
             long j3 = j;
-            ArrayList w0 = zg7.s1(i2).w0(arrayList6);
+            ArrayList w0 = yg7.s1(i2).w0(arrayList6);
             for (int i8 = 0; i8 < w0.size(); i8++) {
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) w0.get(i8);
                 TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet2.set;
@@ -2902,8 +2902,8 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
             }
             if (this.K1 != null) {
-                long j4 = zg7.s1(i2).Z3.getLong("group_hide_stickers_" + this.K1.id, -1L);
-                TLRPC.Chat M0 = zg7.s1(i2).M0(Long.valueOf(this.K1.id));
+                long j4 = yg7.s1(i2).Z3.getLong("group_hide_stickers_" + this.K1.id, -1L);
+                TLRPC.Chat M0 = yg7.s1(i2).M0(Long.valueOf(this.K1.id));
                 if (M0 != null && this.K1.stickerset != null && ne2.N(M0)) {
                     TLRPC.StickerSet stickerSet3 = this.K1.stickerset;
                     if (stickerSet3 != null) {
@@ -2957,7 +2957,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             int i9 = 0;
             while (i9 < arrayList5.size()) {
                 if (i9 == this.f1) {
-                    TLRPC.Chat M02 = zg7.s1(i2).M0(Long.valueOf(this.K1.id));
+                    TLRPC.Chat M02 = yg7.s1(i2).M0(Long.valueOf(this.K1.id));
                     if (M02 == null) {
                         arrayList5.remove(b2);
                         i9--;
@@ -2966,13 +2966,13 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                         String str = "chat" + M02.id;
                         int i10 = e24Var.y;
                         e24Var.y = i10 + 1;
-                        p9b p9bVar = (p9b) e24Var.n.get(str);
-                        if (p9bVar != null) {
-                            e24Var.g(str, p9bVar, i10);
+                        o9b o9bVar = (o9b) e24Var.n.get(str);
+                        if (o9bVar != null) {
+                            e24Var.g(str, o9bVar, i10);
                         } else {
-                            p9bVar = new p9b(e24Var.getContext(), b2);
-                            p9bVar.setFocusable(true);
-                            p9bVar.setOnClickListener(new View.OnClickListener() {
+                            o9bVar = new o9b(e24Var.getContext(), b2);
+                            o9bVar.setFocusable(true);
+                            o9bVar.setOnClickListener(new View.OnClickListener() {
                                 @Override
                                 public final void onClick(View view) {
                                     byte b3 = b2;
@@ -2987,32 +2987,32 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                     }
                                 }
                             });
-                            lubVar.addView(p9bVar, i10);
-                            p9bVar.x = true;
-                            oc0 oc0Var = new oc0(stbVar2);
+                            kubVar.addView(o9bVar, i10);
+                            o9bVar.x = true;
+                            oc0 oc0Var = new oc0(rtbVar2);
                             oc0Var.s(ol.M(14.0f));
                             oc0Var.p(M02);
                             int i11 = e24Var.a;
-                            af0 af0Var = p9bVar.e;
+                            af0 af0Var = o9bVar.e;
                             af0Var.setLayerNum(i11);
                             af0Var.g(M02, oc0Var);
                             af0Var.setAspectFit(true);
-                            p9bVar.setExpanded(e24Var.g0);
-                            p9bVar.a(e24Var.j0);
-                            p9bVar.h.setText(M02.title);
+                            o9bVar.setExpanded(e24Var.g0);
+                            o9bVar.a(e24Var.j0);
+                            o9bVar.h.setText(M02.title);
                         }
-                        p9bVar.d = true;
-                        p9bVar.setTag(2131296463, Integer.valueOf(i10));
+                        o9bVar.d = true;
+                        o9bVar.setTag(2131296463, Integer.valueOf(i10));
                         if (i10 == e24Var.E) {
                             z5 = true;
                         } else {
                             z5 = false;
                         }
-                        p9bVar.setSelected(z5);
-                        e24Var.h.put(str, p9bVar);
+                        o9bVar.setSelected(z5);
+                        e24Var.h.put(str, o9bVar);
                     }
                     b = 0;
-                    stbVar = null;
+                    rtbVar = null;
                 } else {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet5 = (TLRPC.TL_messages_stickerSet) arrayList5.get(i9);
                     TLRPC.StickerSet stickerSet5 = tL_messages_stickerSet5.set;
@@ -3031,20 +3031,20 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     } else {
                         z3 = false;
                     }
-                    Object x = qe4.x(tL_messages_stickerSet5.set.thumbs, 90, z3, null, z3);
+                    Object x = pe4.x(tL_messages_stickerSet5.set.thumbs, 90, z3, null, z3);
                     if (x == null || tL_messages_stickerSet5.set.gifs) {
                         x = document;
                     }
                     String str2 = "set" + tL_messages_stickerSet5.set.id;
                     int i13 = e24Var.y;
                     e24Var.y = i13 + 1;
-                    p9b p9bVar2 = (p9b) e24Var.n.get(str2);
-                    if (p9bVar2 != null) {
-                        e24Var.g(str2, p9bVar2, i13);
+                    o9b o9bVar2 = (o9b) e24Var.n.get(str2);
+                    if (o9bVar2 != null) {
+                        e24Var.g(str2, o9bVar2, i13);
                     } else {
-                        p9bVar2 = new p9b(e24Var.getContext(), 0);
-                        p9bVar2.setFocusable(true);
-                        p9bVar2.setOnClickListener(new View.OnClickListener() {
+                        o9bVar2 = new o9b(e24Var.getContext(), 0);
+                        o9bVar2.setFocusable(true);
+                        o9bVar2.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public final void onClick(View view) {
                                 byte b3 = b2;
@@ -3059,34 +3059,34 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                                 }
                             }
                         });
-                        p9bVar2.setExpanded(e24Var.g0);
-                        p9bVar2.a(e24Var.j0);
-                        lubVar.addView(p9bVar2, i13);
+                        o9bVar2.setExpanded(e24Var.g0);
+                        o9bVar2.a(e24Var.j0);
+                        kubVar.addView(o9bVar2, i13);
                     }
-                    p9bVar2.e.setLayerNum(e24Var.a);
+                    o9bVar2.e.setLayerNum(e24Var.a);
                     b = 0;
-                    p9bVar2.d = false;
-                    p9bVar2.setTag(x);
-                    p9bVar2.setTag(2131296463, Integer.valueOf(i13));
-                    p9bVar2.setTag(2131296593, tL_messages_stickerSet5);
-                    p9bVar2.setTag(2131296587, document);
+                    o9bVar2.d = false;
+                    o9bVar2.setTag(x);
+                    o9bVar2.setTag(2131296463, Integer.valueOf(i13));
+                    o9bVar2.setTag(2131296593, tL_messages_stickerSet5);
+                    o9bVar2.setTag(2131296587, document);
                     if (i13 == e24Var.E) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    p9bVar2.setSelected(z4);
-                    e24Var.h.put(str2, p9bVar2);
+                    o9bVar2.setSelected(z4);
+                    e24Var.h.put(str2, o9bVar2);
                     StringBuilder sb = new StringBuilder();
                     sb.append(tL_messages_stickerSet5.set.title);
                     sb.append(", ");
-                    stbVar = null;
-                    sb.append(pf6.M0(2131754752, null));
-                    p9bVar2.setContentDescription(sb.toString());
+                    rtbVar = null;
+                    sb.append(of6.M0(2131754752, null));
+                    o9bVar2.setContentDescription(sb.toString());
                 }
                 i9++;
                 b2 = b;
-                stbVar2 = stbVar;
+                rtbVar2 = rtbVar;
             }
             e24Var.h();
             e24Var.q();
@@ -3195,9 +3195,9 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        qic qicVar;
+        pic picVar;
         TLRPC.StickerSet stickerSet;
-        int i3 = es7.x0;
+        int i3 = ds7.x0;
         b34 b34Var = this.S;
         j14 j14Var = this.R2;
         if (i == i3) {
@@ -3216,35 +3216,35 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
                 b34Var.F(false);
             }
-        } else if (i == es7.r3) {
+        } else if (i == ds7.r3) {
             long longValue = ((Long) objArr[0]).longValue();
             boolean booleanValue = ((Boolean) objArr[1]).booleanValue();
             TLRPC.ChatFull chatFull = this.K1;
             if (chatFull != null && chatFull.id == longValue && booleanValue) {
                 b34Var.F(true);
             }
-        } else if (i == es7.X0) {
+        } else if (i == ds7.X0) {
             boolean booleanValue2 = ((Boolean) objArr[0]).booleanValue();
             int intValue = ((Integer) objArr[1]).intValue();
             if (booleanValue2 || intValue == 0 || intValue == 2) {
                 g(booleanValue2);
             }
-        } else if (i == es7.z0) {
+        } else if (i == ds7.z0) {
             a0();
-            wz7 wz7Var = this.x;
-            if (wz7Var != null) {
-                int childCount = wz7Var.getChildCount();
+            vz7 vz7Var = this.x;
+            if (vz7Var != null) {
+                int childCount = vz7Var.getChildCount();
                 for (int i4 = 0; i4 < childCount; i4++) {
-                    wz7Var.getChildAt(i4).invalidate();
+                    vz7Var.getChildAt(i4).invalidate();
                 }
             }
             Y(false);
-        } else if (i == es7.A0) {
+        } else if (i == ds7.A0) {
             if (b34Var != null) {
                 b34Var.F(false);
             }
         } else {
-            int i5 = es7.B0;
+            int i5 = ds7.B0;
             r34 r34Var = this.T;
             if (i == i5) {
                 Long l = (Long) objArr[0];
@@ -3270,14 +3270,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     Y(false);
                 }
                 HashMap hashMap = this.s1;
-                if (hashMap.containsKey(l) && objArr.length >= 2 && ((qic) hashMap.get(l)) != null && tL_messages_stickerSet != null && (qicVar = (qic) hashMap.remove(l)) != null) {
-                    qicVar.a(tL_messages_stickerSet);
+                if (hashMap.containsKey(l) && objArr.length >= 2 && ((pic) hashMap.get(l)) != null && tL_messages_stickerSet != null && (picVar = (pic) hashMap.remove(l)) != null) {
+                    picVar.a(tL_messages_stickerSet);
                 }
                 ol.r(j14Var);
                 ol.e3(j14Var, 100L);
                 return;
             }
-            int i6 = es7.l4;
+            int i6 = ds7.l4;
             e34 e34Var = this.Q;
             if (i == i6) {
                 z14 z14Var = this.E0;
@@ -3285,7 +3285,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     int childCount2 = z14Var.getChildCount();
                     for (int i7 = 0; i7 < childCount2; i7++) {
                         View childAt = z14Var.getChildAt(i7);
-                        if ((childAt instanceof o9b) || (childAt instanceof r8b)) {
+                        if ((childAt instanceof n9b) || (childAt instanceof q8b)) {
                             childAt.invalidate();
                         }
                     }
@@ -3306,19 +3306,19 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
                 z24 z24Var = this.q0;
                 if (z24Var != null) {
-                    lub lubVar = z24Var.e;
-                    int childCount4 = lubVar.getChildCount();
+                    kub kubVar = z24Var.e;
+                    int childCount4 = kubVar.getChildCount();
                     for (int i9 = 0; i9 < childCount4; i9++) {
-                        lubVar.getChildAt(i9).invalidate();
+                        kubVar.getChildAt(i9).invalidate();
                     }
                 }
-            } else if (i == es7.K2) {
+            } else if (i == ds7.K2) {
                 if (e34Var != null && this.e0) {
                     if ((this.W.c.k == 2 || e34Var.getAdapter() == r34Var) && !TextUtils.isEmpty(r34Var.w)) {
                         r34Var.E(r34Var.w, true);
                     }
                 }
-            } else if (i == es7.i5) {
+            } else if (i == ds7.i5) {
                 if (b34Var != null) {
                     b34Var.F(false);
                 }
@@ -3344,11 +3344,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             boolean drawChild = super.drawChild(canvas, view, j);
             float R0 = ol.R0(this.q2);
             if (R0 > 0.0f) {
-                int p1 = xtb.p1(R0, x(xtb.zf));
+                int p1 = wtb.p1(R0, x(wtb.zf));
                 int i = this.A2;
                 GradientDrawable gradientDrawable = this.z2;
                 if (i != p1) {
-                    gradientDrawable.setColors(new int[]{p1, xtb.p1(0.66f, p1), lo2.o(p1, 0)});
+                    gradientDrawable.setColors(new int[]{p1, wtb.p1(0.66f, p1), lo2.o(p1, 0)});
                     this.A2 = p1;
                 }
                 gradientDrawable.setBounds(0, getMeasuredHeight() - this.q2, getMeasuredWidth(), getMeasuredHeight());
@@ -3377,10 +3377,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         int size = this.k1.size();
         int size2 = this.l1.size();
         int i = this.d1;
-        this.k1 = hw6.d0(i).j0(0, true);
-        this.l1 = hw6.d0(i).j0(2, false);
-        if (ygc.h(i).p()) {
-            this.m1 = hw6.d0(i).j0(7, false);
+        this.k1 = gw6.d0(i).j0(0, true);
+        this.l1 = gw6.d0(i).j0(2, false);
+        if (xgc.h(i).p()) {
+            this.m1 = gw6.d0(i).j0(7, false);
         } else {
             this.m1 = new ArrayList();
         }
@@ -3398,10 +3398,10 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 }
             }
         }
-        if (zg7.s1(i).L3()) {
+        if (yg7.s1(i).L3()) {
             int i4 = 0;
             while (i4 < this.l1.size()) {
-                if (t87.W3((TLRPC.Document) this.l1.get(i4))) {
+                if (s87.W3((TLRPC.Document) this.l1.get(i4))) {
                     this.l1.remove(i4);
                     i4--;
                 }
@@ -3409,7 +3409,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             int i5 = 0;
             while (i5 < this.k1.size()) {
-                if (t87.W3((TLRPC.Document) this.k1.get(i5))) {
+                if (s87.W3((TLRPC.Document) this.k1.get(i5))) {
                     this.k1.remove(i5);
                     i5--;
                 }
@@ -3490,7 +3490,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         e34 e34Var = this.Q;
         r14 r14Var = this.W;
         if (s34Var != null && s34Var.z()) {
-            pd9 L = e34Var.L(0);
+            od9 L = e34Var.L(0);
             if (L == null) {
                 r14Var.e(true, !z);
             } else {
@@ -3504,7 +3504,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             N(false, !z);
             r14Var.setTranslationY(cn0Var.e * ol.M(15.0f));
         } else if (r14Var != null && e34Var != null) {
-            pd9 L2 = e34Var.L(0);
+            od9 L2 = e34Var.L(0);
             if (L2 != null) {
                 i = L2.a.getTop();
             } else {
@@ -3522,7 +3522,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             return;
         }
         boolean z = false;
-        pd9 L = this.Q.L(0);
+        od9 L = this.Q.L(0);
         int M = ol.M(38.0f) + i;
         if (M > 0 && (L == null || L.a.getBottom() < M)) {
             z = true;
@@ -3532,7 +3532,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
 
     public final void j(int i, View view) {
         e34 e34Var;
-        pd9 L;
+        od9 L;
         int i2;
         w24 w24Var = this.J;
         int[] iArr = this.R0;
@@ -3582,7 +3582,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         w14 w14Var = this.p0;
         if (s34Var != null && s34Var.z()) {
             boolean z3 = false;
-            pd9 L = u14Var.L(0);
+            od9 L = u14Var.L(0);
             if (L == null) {
                 w14Var.e(true, !z);
                 return;
@@ -3621,7 +3621,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 this.C0.k(this.z0.F(K02), i3);
             }
         } else if (i == 2) {
-            sc9 adapter = this.i0.getAdapter();
+            rc9 adapter = this.i0.getAdapter();
             w34 w34Var = this.o0;
             if (adapter == w34Var && w34Var.J >= 0 && this.t0 >= 0 && this.s0 >= 0 && (K0 = this.j0.K0()) != -1) {
                 if (K0 >= w34Var.J) {
@@ -3642,7 +3642,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         boolean z2 = false;
         d24 d24Var = this.H0;
         if (s34Var != null && s34Var.z()) {
-            pd9 L = z14Var.L(0);
+            od9 L = z14Var.L(0);
             if (L == null) {
                 d24Var.e(true, !z);
             } else {
@@ -3653,7 +3653,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             d24Var.setTranslationY(cn0Var.e * ol.M(15.0f));
         } else if (d24Var != null && z14Var != null) {
-            pd9 L2 = z14Var.L(0);
+            od9 L2 = z14Var.L(0);
             if (L2 != null) {
                 i = L2.a.getTop();
             } else {
@@ -3665,14 +3665,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     public final void o(int i, int i2) {
-        pd9 L;
+        od9 L;
         if (i == 1) {
             j(i2, this.Q);
             return;
         }
         s34 s34Var = this.u1;
         if ((s34Var == null || !s34Var.z()) && !this.K0) {
-            mc9 v = v(i);
+            lc9 v = v(i);
             if (i2 > 0 && v != null && v.getVisibility() == 0 && (L = v.L(0)) != null && L.a.getTop() + this.c1 >= v.getPaddingTop()) {
                 return;
             }
@@ -3695,22 +3695,22 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        hea heaVar = this.M2;
-        if (heaVar != null) {
-            heaVar.a();
+        gea geaVar = this.M2;
+        if (geaVar != null) {
+            geaVar.a();
             this.M2 = null;
         }
-        hea heaVar2 = (hea) new mv0(es7.f(this.d1), this).b;
-        heaVar2.d(es7.l4);
-        heaVar2.b(es7.K2);
-        heaVar2.b(es7.r3);
-        this.M2 = heaVar2;
+        gea geaVar2 = (gea) new mv0(ds7.f(this.d1), this).b;
+        geaVar2.d(ds7.l4);
+        geaVar2.b(ds7.K2);
+        geaVar2.b(ds7.r3);
+        this.M2 = geaVar2;
         if (this.z0 != null) {
-            heaVar2.b(es7.x0);
-            heaVar2.b(es7.X0);
-            heaVar2.b(es7.z0);
-            heaVar2.b(es7.B0);
-            heaVar2.b(es7.i5);
+            geaVar2.b(ds7.x0);
+            geaVar2.b(ds7.X0);
+            geaVar2.b(ds7.z0);
+            geaVar2.b(ds7.B0);
+            geaVar2.b(ds7.i5);
             ol.d3(new j14(this, (byte) 0));
         }
     }
@@ -3759,7 +3759,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     setElevation(0.0f);
                 }
                 if (this.v0) {
-                    int i3 = xtb.zf;
+                    int i3 = wtb.zf;
                     setBackgroundColor(x(i3));
                     if (z2) {
                         view.setBackgroundColor(x(i3));
@@ -3775,7 +3775,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             }
             setBackgroundResource(2131232758);
             Drawable background = getBackground();
-            int i4 = xtb.zf;
+            int i4 = wtb.zf;
             background.setColorFilter(new PorterDuffColorFilter(x(i4), PorterDuff.Mode.MULTIPLY));
             if (z2 && this.v0) {
                 view.setBackgroundColor(x(i4));
@@ -3789,7 +3789,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
 
     public final void p() {
         HashMap hashMap = sx3.a;
-        zg7.d1().edit().putBoolean("filled_default", true).commit();
+        yg7.d1().edit().putBoolean("filled_default", true).commit();
         sx3.h.clear();
         sx3.i.clear();
         sx3.r();
@@ -3798,9 +3798,9 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
 
     public final void q(long j, boolean z) {
         f44 f44Var;
-        v86 v86Var;
+        u86 u86Var;
         View view;
-        mc9 mc9Var;
+        lc9 lc9Var;
         int i;
         int i2;
         TLRPC.TL_messages_stickerSet p0;
@@ -3813,7 +3813,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         }
         int currentItem = this.h.getCurrentItem();
         int i3 = 2;
-        if (currentItem == 2 && j != -1 && (p0 = hw6.d0(this.d1).p0(j)) != null && (E = (j44Var = this.z0).E(p0)) >= 0 && E < j44Var.b()) {
+        if (currentItem == 2 && j != -1 && (p0 = gw6.d0(this.d1).p0(j)) != null && (E = (j44Var = this.z0).E(p0)) >= 0 && E < j44Var.b()) {
             F(E, ol.M(48.0f));
         }
         int i4 = 0;
@@ -3823,25 +3823,25 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         }
         int i5 = 0;
         while (i5 < 3) {
-            mc9 mc9Var2 = this.E0;
-            mc9 mc9Var3 = this.i0;
+            lc9 lc9Var2 = this.E0;
+            lc9 lc9Var3 = this.i0;
             w14 w14Var = this.p0;
-            mc9 mc9Var4 = this.Q;
+            lc9 lc9Var4 = this.Q;
             if (i5 == 0) {
                 f44Var = this.W;
-                v86Var = this.R;
+                u86Var = this.R;
                 view = this.J;
-                mc9Var = mc9Var4;
+                lc9Var = lc9Var4;
             } else if (i5 == 1) {
-                v86Var = this.j0;
+                u86Var = this.j0;
                 view = this.q0;
-                mc9Var = mc9Var3;
+                lc9Var = lc9Var3;
                 f44Var = w14Var;
             } else {
                 f44Var = this.H0;
-                v86Var = this.F0;
+                u86Var = this.F0;
                 view = this.C0;
-                mc9Var = mc9Var2;
+                lc9Var = lc9Var2;
             }
             if (f44Var == null) {
                 i2 = i4;
@@ -3866,7 +3866,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, property, fArr);
                         float[] fArr2 = new float[1];
                         fArr2[i6] = ol.M(36.0f);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(mc9Var, property, fArr2);
+                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(lc9Var, property, fArr2);
                         float[] fArr3 = new float[1];
                         fArr3[i6] = ol.M(36.0f);
                         ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(f44Var, property, fArr3);
@@ -3878,14 +3878,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     } else {
                         float[] fArr4 = new float[1];
                         fArr4[i6] = ol.M(36.0f) - i8;
-                        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(mc9Var, property, fArr4);
+                        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(lc9Var, property, fArr4);
                         Animator[] animatorArr2 = new Animator[1];
                         animatorArr2[i6] = ofFloat4;
                         animatorSet2.playTogether(animatorArr2);
                     }
                     this.N0.setDuration(200L);
                     this.N0.setInterpolator(j63.h);
-                    this.N0.addListener(new i8(this, v86Var, mc9Var, (byte) 6));
+                    this.N0.addListener(new i8(this, u86Var, lc9Var, (byte) 6));
                     this.N0.start();
                     i2 = i6;
                     i = i7;
@@ -3897,21 +3897,21 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                     if (view != null && i5 != i) {
                         view.setTranslationY(0.0f);
                     }
-                    if (mc9Var == mc9Var2) {
+                    if (lc9Var == lc9Var2) {
                         i2 = i6;
-                        mc9Var.setPadding(i2, ol.M(36.0f), i2, ol.M(44.0f) + this.q2);
+                        lc9Var.setPadding(i2, ol.M(36.0f), i2, ol.M(44.0f) + this.q2);
                     } else {
                         i2 = i6;
-                        if (mc9Var == mc9Var3) {
-                            mc9Var.setPadding(i2, ol.M(40.0f), i2, ol.M(44.0f) + this.q2);
+                        if (lc9Var == lc9Var3) {
+                            lc9Var.setPadding(i2, ol.M(40.0f), i2, ol.M(44.0f) + this.q2);
                         } else {
-                            if (mc9Var == mc9Var4) {
-                                mc9Var.setPadding(ol.M(5.0f), ol.M(36.0f), ol.M(5.0f), ol.M(44.0f) + this.q2);
+                            if (lc9Var == lc9Var4) {
+                                lc9Var.setPadding(ol.M(5.0f), ol.M(36.0f), ol.M(5.0f), ol.M(44.0f) + this.q2);
                             }
                             i2 = 0;
                         }
                     }
-                    v86Var.g1(i2, i2);
+                    u86Var.g1(i2, i2);
                 }
             }
             i5++;
@@ -3959,11 +3959,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     public void setBlurredBackgroundDrawableFactory(im0 im0Var) {
-        stb stbVar = this.a2;
+        rtb rtbVar = this.a2;
         View view = this.y;
         if (view != null) {
             gm0 c = im0Var.c(view, null, false);
-            c.q(i0e.e(stbVar));
+            c.q(h0e.e(rtbVar));
             c.s(ol.M(18.0f));
             c.r(ol.M(6.0f));
             view.setBackground(c);
@@ -3971,7 +3971,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         View view2 = this.F;
         if (view2 != null) {
             gm0 c2 = im0Var.c(view2, null, false);
-            c2.q(i0e.e(stbVar));
+            c2.q(h0e.e(rtbVar));
             c2.s(ol.M(18.0f));
             c2.r(ol.M(6.0f));
             view2.setBackground(c2);
@@ -3979,7 +3979,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         View view3 = this.x;
         if (view3 != null) {
             gm0 c3 = im0Var.c(view3, null, false);
-            c3.q(i0e.e(stbVar));
+            c3.q(h0e.e(rtbVar));
             c3.s(ol.M(18.0f));
             c3.r(ol.M(6.0f));
             view3.setBackground(c3);
@@ -3987,7 +3987,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
         View view4 = this.E;
         if (view4 != null) {
             gm0 c4 = im0Var.c(view4, null, false);
-            c4.q(i0e.e(stbVar));
+            c4.q(h0e.e(rtbVar));
             c4.s(ol.M(18.0f));
             c4.r(ol.M(6.0f));
             view4.setBackground(c4);
@@ -4077,26 +4077,26 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
             if (i != 8) {
                 sx3.s();
                 this.S.F(false);
-                hea heaVar = this.N2;
+                gea geaVar = this.N2;
                 int i2 = this.d1;
-                if (heaVar == null) {
-                    heaVar = (hea) new mv0(es7.f(i2), this).b;
-                    heaVar.b(es7.x0);
-                    this.N2 = heaVar;
+                if (geaVar == null) {
+                    geaVar = (gea) new mv0(ds7.f(i2), this).b;
+                    geaVar.b(ds7.x0);
+                    this.N2 = geaVar;
                 }
                 if (this.z0 != null) {
                     if (!this.O2) {
                         this.O2 = true;
-                        heaVar.b(es7.X0);
+                        geaVar.b(ds7.X0);
                     }
                     Y(false);
                     B();
                 }
                 g(true);
                 g(false);
-                hw6.d0(i2).Y0(true, true, false, 0);
-                hw6.d0(i2).Y0(false, true, false, 0);
-                hw6.d0(i2).Y0(false, true, false, 2);
+                gw6.d0(i2).Y0(true, true, false, 0);
+                gw6.d0(i2).Y0(false, true, false, 0);
+                gw6.d0(i2).Y0(false, true, false, 2);
             }
             k24 k24Var = this.U0;
             if (k24Var != null) {
@@ -4106,16 +4106,16 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     public final int t(float f) {
-        return lo2.o(xtb.v0(xtb.Nl, this.a2), (int) (f * 255.0f));
+        return lo2.o(wtb.v0(wtb.Nl, this.a2), (int) (f * 255.0f));
     }
 
-    public final m95 u(int i) {
+    public final l95 u(int i) {
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
                     return this.j0;
                 }
-                of6.i(dn9.k(i, "Unexpected argument: "));
+                nf6.i(cn9.k(i, "Unexpected argument: "));
                 return null;
             }
             return this.R;
@@ -4127,26 +4127,26 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     public final void updateColors() {
         try {
             T();
-            y25 y25Var = this.m2;
-            if (y25Var != null) {
-                y25Var.a(x(xtb.d6));
+            x25 x25Var = this.m2;
+            if (x25Var != null) {
+                x25Var.a(x(wtb.d6));
             }
-            wz7 wz7Var = this.x;
-            if (wz7Var != null) {
-                wz7Var.setIndicatorColor(lo2.o(x(xtb.Gf), 20));
+            vz7 vz7Var = this.x;
+            if (vz7Var != null) {
+                vz7Var.setIndicatorColor(lo2.o(x(wtb.Gf), 20));
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    public final mc9 v(int i) {
+    public final lc9 v(int i) {
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
                     return this.i0;
                 }
-                of6.i(dn9.k(i, "Unexpected argument: "));
+                nf6.i(cn9.k(i, "Unexpected argument: "));
                 return null;
             }
             return this.Q;
@@ -4160,7 +4160,7 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
                 if (i == 2) {
                     return this.q0;
                 }
-                of6.i(dn9.k(i, "Unexpected argument: "));
+                nf6.i(cn9.k(i, "Unexpected argument: "));
                 return null;
             }
             return this.J;
@@ -4169,11 +4169,11 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     public final int x(int i) {
-        stb stbVar = this.a2;
-        if (stbVar != null) {
-            return stbVar.i(i);
+        rtb rtbVar = this.a2;
+        if (rtbVar != null) {
+            return rtbVar.i(i);
         }
-        return xtb.w0(null, i, false);
+        return wtb.w0(null, i, false);
     }
 
     public final void y() {
@@ -4192,14 +4192,14 @@ public class r44 extends FrameLayout implements ptb, ta4, as7, zs5 {
     }
 
     public final void z() {
-        hea heaVar = this.M2;
-        if (heaVar != null) {
-            heaVar.a();
+        gea geaVar = this.M2;
+        if (geaVar != null) {
+            geaVar.a();
             this.M2 = null;
         }
-        hea heaVar2 = this.N2;
-        if (heaVar2 != null) {
-            heaVar2.a();
+        gea geaVar2 = this.N2;
+        if (geaVar2 != null) {
+            geaVar2.a();
             this.N2 = null;
             this.O2 = false;
         }

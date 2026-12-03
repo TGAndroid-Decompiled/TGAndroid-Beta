@@ -1,84 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class na4 extends zv3 {
-    public final sl f2;
-    public int g2;
-    public final tn h2;
-    public final int i2;
-    public final stb j2;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class na4 implements TextView.OnEditorActionListener {
+    public final ma4 a;
+    public final int b;
+    public final s87 c;
+    public final boolean d;
+    public final pd[] e;
+    public final View f;
+    public final qa4 g;
 
-    public na4(Activity activity, stb stbVar, int i, stb stbVar2) {
-        super(activity, stbVar);
-        this.i2 = i;
-        this.j2 = stbVar2;
-        this.f2 = new sl(this);
-        tn tnVar = new tn(false, true, true);
-        this.h2 = tnVar;
-        tnVar.n(0.2f, 160L, j63.h);
-        tnVar.w(ol.M(15.33f));
-        tnVar.setCallback(this);
-        tnVar.b = 5;
+    public na4(qa4 qa4Var, ma4 ma4Var, int i, s87 s87Var, boolean z, pd[] pdVarArr, View view) {
+        this.g = qa4Var;
+        this.a = ma4Var;
+        this.b = i;
+        this.c = s87Var;
+        this.d = z;
+        this.e = pdVarArr;
+        this.f = view;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = xtb.p7;
-        } else {
-            i = xtb.P5;
-        }
-        int a = this.f2.a(xtb.v0(i, this.j2), false);
-        tn tnVar = this.h2;
-        tnVar.u(a);
-        tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        tnVar.draw(canvas);
-    }
-
-    @Override
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new zdc(ol.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(pf6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new zdc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
-        menu.add(2131296498, 2131296500, 8, pf6.M0(2131751701, null));
-        menu.add(2131296498, 2131296505, 9, pf6.M0(2131746051, null));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        tn tnVar = this.h2;
-        if (tnVar != null) {
-            this.g2 = this.i2 - charSequence.length();
-            tnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.g2);
-            }
-            tnVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        String charSequence;
+        if (i != 6) {
             return false;
+        }
+        ma4 ma4Var = this.a;
+        if (ma4Var.getText().toString().length() > this.b) {
+            ol.A3(ma4Var);
+            return true;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {ma4Var.getText()};
+        qa4 qa4Var = this.g;
+        tL_textWithEntities.entities = gw6.d0(qa4Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        qa4Var.a(this.c, tL_textWithEntities, this.d);
+        pd[] pdVarArr = this.e;
+        pd pdVar = pdVarArr[0];
+        if (pdVar != null) {
+            pdVar.dismiss();
+        }
+        if (pdVarArr[0] == qa4.i) {
+            qa4.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
         }
         return true;
     }

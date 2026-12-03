@@ -1,165 +1,57 @@
 package defpackage;
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
-public final class iy6 extends b07 {
-    public final byte a;
-    public final pp b;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class iy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public iy6(pp ppVar, byte b) {
-        this.a = b;
-        this.b = ppVar;
+    public iy6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = vxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = vxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = vxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = vxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
     @Override
-    public final void d(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((iz6) ppVar).e();
-                return;
-            case 3:
-                ((tz6) ppVar).n();
-                return;
-        }
+    public final boolean areAllItemsEnabled() {
+        return false;
     }
 
     @Override
-    public final void e(g07 g07Var) {
-        nz3 b;
-        vz6 vz6Var;
-        byte b2 = this.a;
-        pp ppVar = this.b;
-        switch (b2) {
-            case 0:
-                ((ly6) ppVar).f();
-                return;
-            case 1:
-                ((yy6) ppVar).q(true);
-                return;
-            case 2:
-                ((iz6) ppVar).e();
-                return;
-            default:
-                tz6 tz6Var = (tz6) ppVar;
-                if (g07Var == tz6Var.r && g07.a() != null) {
-                    f07 f07Var = g07Var.a;
-                    i07.b();
-                    for (g07 g07Var2 : DesugarCollections.unmodifiableList(f07Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(tz6Var.r.v).contains(g07Var2) && (b = tz6Var.r.b(g07Var2)) != null && (vz6Var = (vz6) b.b) != null && vz6Var.d && !tz6Var.w.contains(g07Var2)) {
-                            tz6Var.o();
-                            tz6Var.l();
-                            return;
-                        }
-                    }
-                }
-                tz6Var.n();
-                return;
-        }
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iy6.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
     }
 
     @Override
-    public final void f(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((iz6) ppVar).e();
-                return;
-            case 3:
-                ((tz6) ppVar).n();
-                return;
-        }
+    public final boolean isEnabled(int i) {
+        return ((f07) getItem(i)).g;
     }
 
     @Override
-    public final void g(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).dismiss();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((iz6) ppVar).dismiss();
-                return;
-            case 3:
-                tz6 tz6Var = (tz6) ppVar;
-                tz6Var.r = g07Var;
-                tz6Var.o();
-                tz6Var.l();
-                return;
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        f07 f07Var = (f07) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                ((yy6) ppVar).q(false);
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                ((tz6) ppVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(g07 g07Var) {
-        lz6 lz6Var;
-        boolean z;
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                yy6 yy6Var = (yy6) ppVar;
-                SeekBar seekBar = (SeekBar) yy6Var.i0.get(g07Var);
-                int i = g07Var.p;
-                short s = yy6.G0;
-                if (seekBar != null && yy6Var.d0 != g07Var) {
-                    seekBar.setProgress(i);
-                    return;
-                }
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                int i2 = tz6.k0;
-                tz6 tz6Var = (tz6) ppVar;
-                if (tz6Var.N != g07Var && (lz6Var = (lz6) tz6Var.M.get(g07Var.c)) != null) {
-                    int i3 = lz6Var.v.p;
-                    if (i3 == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    lz6Var.u(z);
-                    lz6Var.x.setProgress(i3);
-                    return;
-                }
-                return;
-        }
+        f07Var.l();
     }
 }

@@ -7,9 +7,9 @@ public final class ji2 extends ReplacementSpan {
     public final byte a;
     public final Object b;
 
-    public ji2(l79 l79Var) {
+    public ji2(k79 k79Var) {
         this.a = (byte) 0;
-        this.b = l79Var;
+        this.b = k79Var;
     }
 
     @Override
@@ -18,11 +18,11 @@ public final class ji2 extends ReplacementSpan {
             case 0:
                 Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
                 int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                l79 l79Var = (l79) this.b;
+                k79 k79Var = (k79) this.b;
                 int i7 = (int) f;
-                l79Var.setBounds(i7, i6 - ol.M(12.0f), ol.M(24.0f) + i7, ol.M(12.0f) + i6);
-                l79Var.setAlpha(paint.getAlpha());
-                l79Var.draw(canvas);
+                k79Var.setBounds(i7, i6 - ol.M(12.0f), ol.M(24.0f) + i7, ol.M(12.0f) + i6);
+                k79Var.setAlpha(paint.getAlpha());
+                k79Var.draw(canvas);
                 return;
             case 1:
             case 2:
@@ -45,19 +45,19 @@ public final class ji2 extends ReplacementSpan {
                     int y = z00.y(12.0f, i4, i3);
                     fontMetricsInt.top = y;
                     fontMetricsInt.ascent = y;
-                    int e = ny6.e(12.0f, i4, fontMetricsInt2.descent);
+                    int e = my6.e(12.0f, i4, fontMetricsInt2.descent);
                     fontMetricsInt.bottom = e;
                     fontMetricsInt.descent = e;
                 }
                 return ol.M(32.0f);
             case 1:
-                return ((o77) obj).y;
+                return ((n77) obj).y;
             case 2:
-                return (int) ((rm7) obj).e2;
+                return (int) ((qm7) obj).e2;
             case 3:
                 return ((px3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
             default:
-                return (int) ((thc) obj).j2;
+                return (int) ((shc) obj).j2;
         }
     }
 

@@ -9,8 +9,8 @@ public final class vs3 implements jz2 {
     }
 
     @Override
-    public final Object fold(Object obj, av4 av4Var) {
-        return this.a.fold(obj, av4Var);
+    public final Object fold(Object obj, zu4 zu4Var) {
+        return this.a.fold(obj, zu4Var);
     }
 
     @Override

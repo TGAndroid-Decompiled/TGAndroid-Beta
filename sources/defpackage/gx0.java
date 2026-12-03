@@ -36,13 +36,13 @@ public final class gx0 implements View.OnLayoutChangeListener {
                 bo boVar = new bo((int[]) null);
                 boVar.d();
                 if (!ux0Var.H0 && !ux0Var.p()) {
-                    nva nvaVar = new nva((Object) lx0Var, (nn4) q32.c0, 0.0f);
-                    ova ovaVar = new ova(0.0f);
-                    ovaVar.a(0.75f);
-                    ovaVar.b(500.0f);
-                    nvaVar.m = ovaVar;
-                    nvaVar.a(new fx0(boVar, (byte) 0));
-                    nvaVar.h();
+                    mva mvaVar = new mva((Object) lx0Var, (mn4) q32.c0, 0.0f);
+                    nva nvaVar = new nva(0.0f);
+                    nvaVar.a(0.75f);
+                    nvaVar.b(500.0f);
+                    mvaVar.m = nvaVar;
+                    mvaVar.a(new fx0(boVar, (byte) 0));
+                    mvaVar.h();
                 } else {
                     lx0Var.e(lx0Var.getTopActionBarOffsetY() + (-lx0Var.getOffsetY()), false, new ss0(boVar, (byte) 5));
                 }
@@ -64,7 +64,7 @@ public final class gx0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.I.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = hpc.a(searchView);
+                    boolean a = gpc.a(searchView);
                     if (searchView.g0) {
                         i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
                     }

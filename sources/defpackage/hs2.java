@@ -8,15 +8,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
-public class hs2 extends Dialog implements f76, fz9 {
-    public h76 a;
+public class hs2 extends Dialog implements e76, ez9 {
+    public g76 a;
     public final dy b;
-    public final tw7 c;
+    public final sw7 c;
 
     public hs2(Context context, int i) {
         super(context, i);
         this.b = new dy(this);
-        this.c = new tw7(new be2(this, (byte) 13));
+        this.c = new sw7(new be2(this, (byte) 13));
     }
 
     public static final void b(hs2 hs2Var) {
@@ -54,14 +54,14 @@ public class hs2 extends Dialog implements f76, fz9 {
     }
 
     @Override
-    public final h76 m() {
-        h76 h76Var = this.a;
-        if (h76Var == null) {
-            h76 h76Var2 = new h76(this);
-            this.a = h76Var2;
-            return h76Var2;
+    public final g76 m() {
+        g76 g76Var = this.a;
+        if (g76Var == null) {
+            g76 g76Var2 = new g76(this);
+            this.a = g76Var2;
+            return g76Var2;
         }
-        return h76Var;
+        return g76Var;
     }
 
     @Override
@@ -75,18 +75,18 @@ public class hs2 extends Dialog implements f76, fz9 {
         if (Build.VERSION.SDK_INT >= 33) {
             OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
             onBackInvokedDispatcher.getClass();
-            tw7 tw7Var = this.c;
-            tw7Var.getClass();
-            tw7Var.e = onBackInvokedDispatcher;
-            tw7Var.b(tw7Var.g);
+            sw7 sw7Var = this.c;
+            sw7Var.getClass();
+            sw7Var.e = onBackInvokedDispatcher;
+            sw7Var.b(sw7Var.g);
         }
         this.b.g(bundle);
-        h76 h76Var = this.a;
-        if (h76Var == null) {
-            h76Var = new h76(this);
-            this.a = h76Var;
+        g76 g76Var = this.a;
+        if (g76Var == null) {
+            g76Var = new g76(this);
+            this.a = g76Var;
         }
-        h76Var.e(v66.ON_CREATE);
+        g76Var.e(u66.ON_CREATE);
     }
 
     @Override
@@ -100,22 +100,22 @@ public class hs2 extends Dialog implements f76, fz9 {
     @Override
     public final void onStart() {
         super.onStart();
-        h76 h76Var = this.a;
-        if (h76Var == null) {
-            h76Var = new h76(this);
-            this.a = h76Var;
+        g76 g76Var = this.a;
+        if (g76Var == null) {
+            g76Var = new g76(this);
+            this.a = g76Var;
         }
-        h76Var.e(v66.ON_RESUME);
+        g76Var.e(u66.ON_RESUME);
     }
 
     @Override
     public void onStop() {
-        h76 h76Var = this.a;
-        if (h76Var == null) {
-            h76Var = new h76(this);
-            this.a = h76Var;
+        g76 g76Var = this.a;
+        if (g76Var == null) {
+            g76Var = new g76(this);
+            this.a = g76Var;
         }
-        h76Var.e(v66.ON_DESTROY);
+        g76Var.e(u66.ON_DESTROY);
         this.a = null;
         super.onStop();
     }

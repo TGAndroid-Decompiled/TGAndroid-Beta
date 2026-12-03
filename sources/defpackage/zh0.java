@@ -1,12 +1,12 @@
 package defpackage;
-public final class zh0 implements tb6 {
-    public final tb6 a;
+public final class zh0 implements sb6 {
+    public final sb6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public zh0(tb6 tb6Var) {
-        this.a = tb6Var;
+    public zh0(sb6 sb6Var) {
+        this.a = sb6Var;
     }
 
     @Override
@@ -45,17 +45,17 @@ public final class zh0 implements tb6 {
         if (b == 0) {
             return;
         }
-        tb6 tb6Var = this.a;
+        sb6 sb6Var = this.a;
         if (b != 1) {
             if (b != 2) {
                 if (b == 3) {
-                    tb6Var.m0(this.c, this.d);
+                    sb6Var.m0(this.c, this.d);
                 }
             } else {
-                tb6Var.X(this.c, this.d);
+                sb6Var.X(this.c, this.d);
             }
         } else {
-            tb6Var.B(this.c, this.d);
+            sb6Var.B(this.c, this.d);
         }
         this.b = (byte) 0;
     }

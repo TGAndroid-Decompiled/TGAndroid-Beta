@@ -1,5 +1,5 @@
 package defpackage;
-public final class c54 implements ky9 {
+public final class c54 implements jy9 {
     @Override
     public final int a() {
         return 0;
@@ -16,7 +16,7 @@ public final class c54 implements ky9 {
     }
 
     @Override
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         rb3Var.setFlags(4);
         return -4;
     }

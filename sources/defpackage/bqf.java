@@ -1,38 +1,45 @@
 package defpackage;
-public final class bqf implements lrf {
-    public static final bqf b = new bqf((byte) 0);
-    public final byte a;
+public abstract class bqf implements Cloneable {
+    public final cqf a;
+    public cqf b;
 
-    public bqf(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final asf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (dqf.class.isAssignableFrom(cls)) {
-                    try {
-                        return (asf) dqf.k(cls.asSubclass(dqf.class)).h(3, null);
-                    } catch (Exception e) {
-                        rkc.f("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
-                    }
-                }
-                of6.i("Unsupported message type: ".concat(cls.getName()));
-                return null;
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public bqf(cqf cqfVar) {
+        this.a = cqfVar;
+        if (!cqfVar.g()) {
+            this.b = (cqf) cqfVar.h(4, null);
+        } else {
+            nf6.i("Default instance must be immutable.");
+            throw null;
         }
     }
 
-    @Override
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return dqf.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final defpackage.cqf a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bqf.a():cqf");
+    }
+
+    public final cqf b() {
+        boolean g = this.b.g();
+        cqf cqfVar = this.b;
+        if (!g) {
+            return cqfVar;
         }
+        cqfVar.getClass();
+        xrf.c.a(cqfVar.getClass()).a(cqfVar);
+        cqfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            cqf cqfVar = (cqf) this.a.h(4, null);
+            xrf.c.a(cqfVar.getClass()).c(cqfVar, this.b);
+            this.b = cqfVar;
+        }
+    }
+
+    public final Object clone() {
+        bqf bqfVar = (bqf) this.a.h(5, null);
+        bqfVar.b = b();
+        return bqfVar;
     }
 }

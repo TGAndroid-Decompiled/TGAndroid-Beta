@@ -1,12 +1,10 @@
 package defpackage;
 public final class go7 {
     public final int a;
-    public final byte b;
-    public final int c;
+    public final boolean b;
 
-    public go7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public go7(int i, int i2, boolean z) {
+        this.a = i2;
+        this.b = z;
     }
 }

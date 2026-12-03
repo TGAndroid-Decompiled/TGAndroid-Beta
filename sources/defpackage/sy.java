@@ -102,7 +102,7 @@ public final class sy implements p21 {
 
     @Override
     public final void c(t31 t31Var) {
-        jb8 jb8Var;
+        ib8 ib8Var;
         switch (this.a) {
             case 0:
             case 1:
@@ -120,10 +120,10 @@ public final class sy implements p21 {
             case 13:
                 return;
             case 14:
-                if (t31Var.a == 2 && (jb8Var = ((ta8) this.b).y.K1) != null) {
-                    hib hibVar = ((yhb) jb8Var).d;
-                    hibVar.Y0 = false;
-                    hibVar.U();
+                if (t31Var.a == 2 && (ib8Var = ((sa8) this.b).y.K1) != null) {
+                    gib gibVar = ((xhb) ib8Var).d;
+                    gibVar.Y0 = false;
+                    gibVar.U();
                     return;
                 }
                 return;
@@ -178,7 +178,7 @@ public final class sy implements p21 {
     public final int e(int i) {
         int i2;
         int i3;
-        hi8 hi8Var;
+        gi8 gi8Var;
         int M;
         float f;
         int[] iArr;
@@ -216,7 +216,7 @@ public final class sy implements p21 {
                 if (i == 1313167187 && bw1Var.d1 != null) {
                     return Math.round(oyVar.d() + ol.M(62.0f));
                 }
-                return Math.round(bw1Var.U.getInputBubbleHeight() + ol.M(16.0f) + bw1Var.t7(f7c.c) + oyVar.d());
+                return Math.round(bw1Var.U.getInputBubbleHeight() + ol.M(16.0f) + bw1Var.t7(e7c.c) + oyVar.d());
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 i2 = contactsActivity.l0;
@@ -233,39 +233,39 @@ public final class sy implements p21 {
             case 10:
                 return 0;
             case 11:
-                i3 = ((fn6) obj).P;
+                i3 = ((en6) obj).P;
                 i2 = ol.M(64.0f);
                 break;
             case 12:
-                i3 = dq6.Z((dq6) obj).d;
+                i3 = cq6.Z((cq6) obj).d;
                 i2 = ol.M(72.0f);
                 break;
             case 13:
-                xq7 xq7Var = (xq7) obj;
-                int i5 = xq7Var.H;
-                if (xq7Var.G0()) {
+                wq7 wq7Var = (wq7) obj;
+                int i5 = wq7Var.H;
+                if (wq7Var.G0()) {
                     i4 = 60;
                 }
                 return ol.M(i4 + 72) + i5;
             case 14:
-                if (((ta8) obj).y.r2) {
+                if (((sa8) obj).y.r2) {
                     return 0;
                 }
                 return ol.M(64.0f);
             case 15:
-                PhotoViewer photoViewer = ((di8) obj).y0;
+                PhotoViewer photoViewer = ((ci8) obj).y0;
                 if (photoViewer.Q4) {
-                    rg8 rg8Var = photoViewer.V1;
-                    if (rg8Var != null) {
-                        i4 = rg8Var.M.l;
-                        if (rg8Var.getVisibility() == 0 && ((hi8Var = photoViewer.d) == null || !hi8Var.z())) {
-                            i4 = dn9.w(12.0f, photoViewer.V1.getEditTextHeight(), i4);
+                    qg8 qg8Var = photoViewer.V1;
+                    if (qg8Var != null) {
+                        i4 = qg8Var.M.l;
+                        if (qg8Var.getVisibility() == 0 && ((gi8Var = photoViewer.d) == null || !gi8Var.z())) {
+                            i4 = cn9.w(12.0f, photoViewer.V1.getEditTextHeight(), i4);
                         }
                     }
                     gp0 gp0Var = photoViewer.Q0;
                     if (gp0Var != null && gp0Var.getVisibility() == 0) {
-                        rg8 rg8Var2 = photoViewer.V1;
-                        if (rg8Var2 == null || !rg8Var2.M.c()) {
+                        qg8 qg8Var2 = photoViewer.V1;
+                        if (qg8Var2 == null || !qg8Var2.M.c()) {
                             return i4 + photoViewer.Q0.getHeight();
                         }
                         return i4;
@@ -276,8 +276,8 @@ public final class sy implements p21 {
                 if (b6Var != null && b6Var.getVisibility() == 0) {
                     i4 = (int) ((photoViewer.j0.getAlpha() * photoViewer.j0.getHeight()) + 0.0f);
                 }
-                qh5 qh5Var = photoViewer.m1;
-                if (qh5Var != null && qh5Var.c()) {
+                ph5 ph5Var = photoViewer.m1;
+                if (ph5Var != null && ph5Var.c()) {
                     if (ol.P1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) {
                         return (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + i4);
                     }
@@ -293,16 +293,16 @@ public final class sy implements p21 {
                 } else {
                     M = ((int) (((ol.M(52.0f) - profileActivity.y5.getTranslationY()) - (((1.0f - profileActivity.z5[1].getAlpha()) * ol.M(72.0f)) * profileActivity.O.b0(9, false))) - (((1.0f - profileActivity.z5[0].getAlpha()) * ol.M(72.0f)) * profileActivity.O.b0(8, true)))) + profileActivity.P6 + profileActivity.O6;
                 }
-                qw8 qw8Var = profileActivity.O;
-                if (qw8Var != null && qw8Var.b0 != null) {
-                    f = qw8Var.b0(14, false);
+                pw8 pw8Var = profileActivity.O;
+                if (pw8Var != null && pw8Var.b0 != null) {
+                    f = pw8Var.b0(14, false);
                 } else {
                     f = 0.0f;
                 }
                 if (f > 0.0f) {
-                    rla rlaVar = profileActivity.O.b0;
+                    qla qlaVar = profileActivity.O.b0;
                     View view = profileActivity.fragmentView;
-                    FrameLayout frameLayout = rlaVar.r;
+                    FrameLayout frameLayout = qlaVar.r;
                     if (view != null && frameLayout != null && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
                         view.getLocationInWindow(new int[2]);
                         frameLayout.getLocationInWindow(new int[2]);
@@ -312,26 +312,26 @@ public final class sy implements p21 {
                 }
                 return M;
             case 18:
-                return ((k9a) obj).r.getPaddingBottom();
+                return ((j9a) obj).r.getPaddingBottom();
             case 19:
                 return 0;
             case 20:
-                FrameLayout frameLayout2 = ((nab) obj).r1;
+                FrameLayout frameLayout2 = ((mab) obj).r1;
                 if (frameLayout2 == null) {
                     return 0;
                 }
                 return frameLayout2.getHeight();
             case 21:
-                i3 = ((ohb) obj).d1.getEditTextHeight();
+                i3 = ((nhb) obj).d1.getEditTextHeight();
                 i2 = ol.M(12.0f);
                 break;
             default:
-                r5c r5cVar = (r5c) obj;
-                sw8 sw8Var = r5cVar.p0;
-                if (sw8Var == null || sw8Var.getVisibility() != 0) {
+                q5c q5cVar = (q5c) obj;
+                rw8 rw8Var = q5cVar.p0;
+                if (rw8Var == null || rw8Var.getVisibility() != 0) {
                     return 0;
                 }
-                return r5cVar.p0.getMeasuredHeight();
+                return q5cVar.p0.getMeasuredHeight();
         }
         return i2 + i3;
     }
@@ -377,7 +377,7 @@ public final class sy implements p21 {
     @Override
     public final void g(t31 t31Var) {
         lm0 c;
-        jb8 jb8Var;
+        ib8 ib8Var;
         byte b = this.a;
         float f = 16.0f;
         Object obj = this.b;
@@ -408,7 +408,7 @@ public final class sy implements p21 {
                     c.n = ol.M(6.0f);
                     c.r = ol.M(2.0f);
                 } else {
-                    c = i0e.c(zv1Var);
+                    c = h0e.c(zv1Var);
                 }
                 c2.q(c);
                 if (t31Var.l) {
@@ -430,9 +430,9 @@ public final class sy implements p21 {
                 return;
             case 10:
                 x21 x21Var2 = t31Var.e;
-                qz4 qz4Var = (qz4) obj;
-                gm0 c3 = qz4Var.k1.c(x21Var2, null, true);
-                c3.q(i0e.c(qz4Var.H0));
+                pz4 pz4Var = (pz4) obj;
+                gm0 c3 = pz4Var.k1.c(x21Var2, null, true);
+                c3.q(h0e.c(pz4Var.H0));
                 c3.s(ol.M(16.0f));
                 x21Var2.setCustomBackground(c3);
                 return;
@@ -441,10 +441,10 @@ public final class sy implements p21 {
             case 13:
                 return;
             case 14:
-                if (t31Var.a == 2 && (jb8Var = ((ta8) obj).y.K1) != null) {
-                    hib hibVar = ((yhb) jb8Var).d;
-                    hibVar.Y0 = true;
-                    hibVar.U();
+                if (t31Var.a == 2 && (ib8Var = ((sa8) obj).y.K1) != null) {
+                    gib gibVar = ((xhb) ib8Var).d;
+                    gibVar.Y0 = true;
+                    gibVar.U();
                     return;
                 }
                 return;
@@ -543,7 +543,7 @@ public final class sy implements p21 {
             case 14:
                 return ol.M(58.0f);
             case 15:
-                return a.getCurrentActionBarHeight() + ol.m + ((int) (((di8) obj).y0.W1.getAlpha() * photoViewer.W1.getEditTextHeight()));
+                return a.getCurrentActionBarHeight() + ol.m + ((int) (((ci8) obj).y0.W1.getAlpha() * photoViewer.W1.getEditTextHeight()));
             case 16:
                 return 0;
             case 17:
@@ -553,7 +553,7 @@ public final class sy implements p21 {
             case 18:
                 return 0;
             case 19:
-                return (int) (((y7b) obj).a + ol.M(58.0f));
+                return (int) (((x7b) obj).a + ol.M(58.0f));
             case 20:
             case 21:
             default:

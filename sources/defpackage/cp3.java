@@ -66,7 +66,7 @@ public final class cp3 implements cq3 {
     public float[] j0;
     public int k0;
     public String m0;
-    public final stb n;
+    public final rtb n;
     public int o0;
     public boolean p0;
     public long q0;
@@ -120,11 +120,11 @@ public final class cp3 implements cq3 {
                 Y.g0(tL_error, false);
                 return;
             } else {
-                Y.I(2131624213, pf6.M0(2131754986, null), ol.T2(pf6.M0(2131754987, null))).j();
+                Y.I(2131624213, of6.M0(2131754986, null), ol.T2(of6.M0(2131754987, null))).j();
                 return;
             }
         }
-        ve4.b("Dictation: style request failed (no error from the server)");
+        ue4.b("Dictation: style request failed (no error from the server)");
     }
 
     public static String L(String str) {
@@ -154,11 +154,11 @@ public final class cp3 implements cq3 {
         for (String str3 : split) {
             sb.append(g(str3));
         }
-        String K02 = pf6.K0(sb.toString());
+        String K02 = of6.K0(sb.toString());
         if (!TextUtils.isEmpty(K02)) {
             return K02;
         }
-        Locale locale = pf6.D0().y;
+        Locale locale = of6.D0().y;
         StringBuilder sb2 = new StringBuilder();
         StringBuilder sb3 = new StringBuilder();
         boolean z = true;
@@ -235,7 +235,7 @@ public final class cp3 implements cq3 {
     public static String t(String str) {
         String str2;
         String language = Locale.forLanguageTag(str.replace('_', '-')).getLanguage();
-        Locale locale = pf6.D0().y;
+        Locale locale = of6.D0().y;
         if (locale != null) {
             str2 = new Locale(language).getDisplayLanguage(locale);
         } else {
@@ -244,7 +244,7 @@ public final class cp3 implements cq3 {
         if (str2 != null && !str2.isEmpty() && !str2.equalsIgnoreCase(language)) {
             return str2.substring(0, 1).toUpperCase(locale) + str2.substring(1);
         }
-        String F0 = p9c.F0(language);
+        String F0 = o9c.F0(language);
         if (F0 != null) {
             return F0;
         }
@@ -317,7 +317,7 @@ public final class cp3 implements cq3 {
     }
 
     public final void E() {
-        ve4.b("Dictation: send from listening (" + z() + " chars)");
+        ue4.b("Dictation: send from listening (" + z() + " chars)");
         dq3 dq3Var = this.G;
         if (dq3Var != null) {
             dq3Var.c();
@@ -535,7 +535,7 @@ public final class cp3 implements cq3 {
             } else {
                 str = ((int) this.j0[0]) + "," + ((int) this.j0[1]) + " r" + ((int) this.j0[2]);
             }
-            ve4.b("Dictation: commit morph from circle ".concat(str));
+            ue4.b("Dictation: commit morph from circle ".concat(str));
             this.j0 = null;
             this.i0 = null;
             if (!z) {
@@ -570,7 +570,7 @@ public final class cp3 implements cq3 {
             if (!z) {
                 ol.e3(this.t0, 300L);
             }
-            if (zg7.e1().getInt("design_dictation_mode", 1) == 2) {
+            if (yg7.e1().getInt("design_dictation_mode", 1) == 2) {
                 z4 = true;
             } else {
                 z4 = false;
@@ -579,7 +579,7 @@ public final class cp3 implements cq3 {
             dq3 dq3Var = new dq3(this.h, chatActivityEnterView2.R, chatActivityEnterView2.F3, z4, this);
             this.G = dq3Var;
             dq3Var.A = true;
-            ve4.b("Dictation: start simulated=" + z4);
+            ue4.b("Dictation: start simulated=" + z4);
             dq3 dq3Var2 = this.G;
             dq3Var2.i();
             ui3 ui3Var = new ui3(this, dq3Var2, (byte) 17);
@@ -626,13 +626,13 @@ public final class cp3 implements cq3 {
             }
         }
         try {
-            psa psaVar = this.f.a.b2;
-            if (psaVar != null) {
+            osa osaVar = this.f.a.b2;
+            if (osaVar != null) {
                 z = true;
             } else {
                 z = false;
             }
-            if (z && (backgroundImage = psaVar.getBackgroundImage()) != null) {
+            if (z && (backgroundImage = osaVar.getBackgroundImage()) != null) {
                 Bitmap createBitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Rect rect = new Rect(backgroundImage.getBounds());
@@ -655,27 +655,27 @@ public final class cp3 implements cq3 {
             }
         } catch (Throwable unused) {
         }
-        int i8 = xtb.d6;
-        stb stbVar = this.n;
-        int v0 = xtb.v0(i8, stbVar);
+        int i8 = wtb.d6;
+        rtb rtbVar = this.n;
+        int v0 = wtb.v0(i8, rtbVar);
         boolean c = gp3.c(v0);
         gp3 gp3Var = this.x;
         if (gp3Var.h != c) {
             gp3Var.h = c;
         }
-        int i9 = xtb.Pe;
-        gp3.h(xtb.v0(i9, stbVar));
-        gp3Var.g(this.e0, xtb.v0(i9, stbVar));
+        int i9 = wtb.Pe;
+        gp3.h(wtb.v0(i9, rtbVar));
+        gp3Var.g(this.e0, wtb.v0(i9, rtbVar));
         int[] iArr = gp3Var.B;
         int i10 = iArr[0];
         int i11 = iArr[1];
-        if (m25.e != i10 || m25.f != i11) {
-            m25.e = i10;
-            m25.f = i11;
-            Arrays.fill(m25.g[0], (Object) null);
+        if (l25.e != i10 || l25.f != i11) {
+            l25.e = i10;
+            l25.f = i11;
+            Arrays.fill(l25.g[0], (Object) null);
         }
         if (this.s != null) {
-            int v02 = xtb.v0(i9, stbVar) | (-16777216);
+            int v02 = wtb.v0(i9, rtbVar) | (-16777216);
             fp3 fp3Var = this.s;
             int f = lo2.f(0.1f, v02, iArr[6]);
             int i12 = iArr[4];
@@ -688,7 +688,7 @@ public final class cp3 implements cq3 {
                 fp3Var.s0 = null;
                 fp3Var.invalidate();
             }
-            this.s.setDayIconBase(xtb.v0(xtb.Nl, stbVar));
+            this.s.setDayIconBase(wtb.v0(wtb.Nl, rtbVar));
         }
         this.x0 = null;
         ob2 ob2Var = this.b0;
@@ -697,15 +697,15 @@ public final class cp3 implements cq3 {
         }
         fp3 fp3Var2 = this.s;
         if (fp3Var2 != null) {
-            int i13 = xtb.Nl;
-            int v03 = xtb.v0(i13, stbVar);
-            int v04 = xtb.v0(i9, stbVar);
+            int i13 = wtb.Nl;
+            int v03 = wtb.v0(i13, rtbVar);
+            int v04 = wtb.v0(i9, rtbVar);
             fp3Var2.d.setColor(v03);
             fp3Var2.e.setColor(v04);
             fp3Var2.f.setColor(v04);
             fp3Var2.invalidate();
             fp3 fp3Var3 = this.s;
-            int v05 = xtb.v0(i13, stbVar);
+            int v05 = wtb.v0(i13, rtbVar);
             Paint paint = fp3Var3.d0;
             Paint paint2 = fp3Var3.c0;
             fp3Var3.p0 = c;
@@ -748,11 +748,11 @@ public final class cp3 implements cq3 {
             paint.setShadowLayer(O, 0.0f, O2, i5);
             fp3Var3.e0.setColor(v05);
             fp3Var3.invalidate();
-            this.s.setSendIconColor(xtb.v0(xtb.Tf, stbVar));
+            this.s.setSendIconColor(wtb.v0(wtb.Tf, rtbVar));
         }
         iq3 iq3Var = this.F;
         if (iq3Var != null) {
-            iq3Var.c(x(xtb.v0(i9, stbVar), v0, c), xtb.v0(xtb.Le, stbVar), c);
+            iq3Var.c(x(wtb.v0(i9, rtbVar), v0, c), wtb.v0(wtb.Le, rtbVar), c);
         }
         rp3 rp3Var = this.w;
         if (rp3Var != null) {
@@ -766,16 +766,16 @@ public final class cp3 implements cq3 {
         if (!DictationAsr.P(new long[2])) {
             concat = null;
         } else {
-            concat = " ".concat(pf6.a0(null, null, 2131744969, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d)))));
+            concat = " ".concat(of6.a0(null, null, 2131744969, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d)))));
         }
         if (z || !TextUtils.equals(concat, this.m0)) {
             this.m0 = concat;
             d dVar = this.f;
             if (concat == null) {
-                dVar.d(pf6.M0(2131744954, null));
+                dVar.d(of6.M0(2131744954, null));
                 return;
             }
-            String M0 = pf6.M0(2131744968, null);
+            String M0 = of6.M0(2131744968, null);
             ChatActivityEnterView chatActivityEnterView = dVar.a;
             chatActivityEnterView.W1("", true);
             vy1 vy1Var = chatActivityEnterView.F0;
@@ -811,7 +811,7 @@ public final class cp3 implements cq3 {
         }
         this.G = null;
         if (str2 != null) {
-            ve4.b("Dictation: stopped with error: ".concat(str2));
+            ue4.b("Dictation: stopped with error: ".concat(str2));
         }
         if (z() <= 0 && (this.O <= 0 || dVar.a.F0.getText().toString().trim().length() <= 0)) {
             m();
@@ -838,7 +838,7 @@ public final class cp3 implements cq3 {
         this.Q = 0.0f;
         ol.e3(this.u0, 460L);
         this.w.setStopMode(false);
-        this.w.e(pf6.M0(2131744966, null), false);
+        this.w.e(of6.M0(2131744966, null), false);
         vy1 vy1Var2 = dVar.a.F0;
         vy1Var2.setSelection(vy1Var2.length());
         if (!this.p0) {
@@ -888,9 +888,9 @@ public final class cp3 implements cq3 {
             this.W = SystemClock.uptimeMillis();
             rp3 rp3Var = this.w;
             if (zn3Var.d) {
-                a0 = pf6.M0(2131744965, null);
+                a0 = of6.M0(2131744965, null);
             } else {
-                a0 = pf6.a0(null, null, 2131744978, zn3Var.a());
+                a0 = of6.a0(null, null, 2131744978, zn3Var.a());
             }
             rp3Var.e(a0, true);
             this.F.a();
@@ -1065,7 +1065,7 @@ public final class cp3 implements cq3 {
         yl0 yl0Var;
         tm tmVar;
         d dVar = this.f;
-        psa psaVar = dVar.a.b2;
+        osa osaVar = dVar.a.b2;
         fp3 fp3Var = this.s;
         Context context = this.h;
         if (fp3Var == null) {
@@ -1076,9 +1076,9 @@ public final class cp3 implements cq3 {
         }
         ViewParent parent = this.s.getParent();
         fp3 fp3Var3 = this.s;
-        if (parent != psaVar) {
+        if (parent != osaVar) {
             ol.C2(fp3Var3);
-            psaVar.addView(this.s, tye.e(-1, -1, 80));
+            osaVar.addView(this.s, sye.e(-1, -1, 80));
         } else {
             fp3Var3.bringToFront();
         }
@@ -1096,9 +1096,9 @@ public final class cp3 implements cq3 {
         }
         ViewParent parent2 = rp3Var.getParent();
         rp3 rp3Var2 = this.w;
-        if (parent2 != psaVar) {
+        if (parent2 != osaVar) {
             ol.C2(rp3Var2);
-            psaVar.addView(this.w, tye.e(-1, -1, 80));
+            osaVar.addView(this.w, sye.e(-1, -1, 80));
         } else {
             rp3Var2.bringToFront();
         }

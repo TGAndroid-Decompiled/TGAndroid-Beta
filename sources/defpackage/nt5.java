@@ -1,4 +1,4 @@
 package defpackage;
 public interface nt5 {
-    void a(String str, ym6 ym6Var);
+    mt5 g1(sp4 sp4Var);
 }

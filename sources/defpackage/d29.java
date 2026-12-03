@@ -1,3 +1,4 @@
 package defpackage;
-public interface d29 extends e29 {
+public interface d29 {
+    Object mo11get();
 }

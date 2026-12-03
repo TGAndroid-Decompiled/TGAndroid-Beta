@@ -1,157 +1,73 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-public class bh9 extends Fragment {
-    public static final int b = 0;
-    public yt8 a;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class bh9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final ebc h;
+    public final dm4 i;
+    public int j;
+    public long k;
 
-    public static final class a implements Application.ActivityLifecycleCallbacks {
-        public static final ah9 Companion = new Object();
-
-        public static final void registerIn(Activity activity) {
-            Companion.getClass();
-            ah9.a(activity);
-        }
-
-        @Override
-        public void onActivityCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityPostCreated(Activity activity, Bundle bundle) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_CREATE);
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_RESUME);
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_START);
-        }
-
-        @Override
-        public void onActivityPreDestroyed(Activity activity) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_DESTROY);
-        }
-
-        @Override
-        public void onActivityPrePaused(Activity activity) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_PAUSE);
-        }
-
-        @Override
-        public void onActivityPreStopped(Activity activity) {
-            activity.getClass();
-            int i = bh9.b;
-            zg9.a(activity, v66.ON_STOP);
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-            activity.getClass();
-            bundle.getClass();
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            activity.getClass();
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-            activity.getClass();
-        }
+    public bh9(ebc ebcVar, tga tgaVar, dm4 dm4Var) {
+        double d = tgaVar.d;
+        double d2 = tgaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = tgaVar.f * 1000;
+        this.h = ebcVar;
+        this.i = dm4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    public final void a(v66 v66Var) {
-        if (Build.VERSION.SDK_INT < 29) {
-            Activity activity = getActivity();
-            activity.getClass();
-            zg9.a(activity, v66Var);
+    public final int a() {
+        int max;
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-    }
-
-    @Override
-    public final void onActivityCreated(Bundle bundle) {
-        super.onActivityCreated(bundle);
-        a(v66.ON_CREATE);
-    }
-
-    @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        a(v66.ON_DESTROY);
-        this.a = null;
-    }
-
-    @Override
-    public final void onPause() {
-        super.onPause();
-        a(v66.ON_PAUSE);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        yt8 yt8Var = this.a;
-        if (yt8Var != null) {
-            ((zt8) yt8Var.b).a();
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        if (size == this.e) {
+            max = Math.min(100, i + currentTimeMillis);
+        } else {
+            max = Math.max(0, i - currentTimeMillis);
         }
-        a(v66.ON_RESUME);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        yt8 yt8Var = this.a;
-        if (yt8Var != null) {
-            zt8 zt8Var = (zt8) yt8Var.b;
-            int i = zt8Var.a + 1;
-            zt8Var.a = i;
-            if (i == 1 && zt8Var.d) {
-                zt8Var.f.e(v66.ON_START);
-                zt8Var.d = false;
-            }
+        if (this.j != max) {
+            this.j = max;
+            this.k = System.currentTimeMillis();
         }
-        a(v66.ON_START);
+        return max;
     }
 
-    @Override
-    public final void onStop() {
-        super.onStop();
-        a(v66.ON_STOP);
+    public final void b(a90 a90Var, TaskCompletionSource taskCompletionSource) {
+        boolean z;
+        String str = "Sending report through Google DataTransport: " + a90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        if (SystemClock.elapsedRealtime() - this.d < 2000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.h.a(new ma0(null, a90Var.a, vr8.c, null), new hg(this, taskCompletionSource, z, a90Var, (byte) 6));
     }
 }

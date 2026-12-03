@@ -16,37 +16,37 @@ public final class g92 implements q22 {
 
     @Override
     public final void n(p1 p1Var) {
-        es7.f(this.b.J).d(p1Var);
+        ds7.f(this.b.J).d(p1Var);
     }
 
     @Override
     public final void t0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        yn9 yn9Var = this.b.K;
+        xn9 xn9Var = this.b.K;
         w22 w22Var = this.a;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
         if (i == 7 || i == 8) {
             HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
             ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            jl0 jl0Var = yn9Var.j4;
-            yn9Var.j4 = null;
+            jl0 jl0Var = xn9Var.j4;
+            xn9Var.j4 = null;
             int i4 = 0;
             while (true) {
                 if (i4 >= selectedPhotosOrder.size()) {
                     break;
                 }
                 Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof ls6) {
+                if (obj instanceof ks6) {
                     if (jl0Var != null) {
-                        yn9Var.W1(jl0Var, (ls6) obj);
+                        xn9Var.W1(jl0Var, (ks6) obj);
                     } else {
-                        yn9Var.h2((ls6) obj);
+                        xn9Var.h2((ks6) obj);
                     }
                 } else {
                     i4++;
                 }
             }
         }
-        yn9Var.j4 = null;
+        xn9Var.j4 = null;
         w22Var.W(true);
     }
 

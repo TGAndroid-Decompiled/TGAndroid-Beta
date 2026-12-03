@@ -37,22 +37,22 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.o;
-public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, ta4, b1a, z53, re6, l0a, v2a, rk2, aw7 {
+public final class uu2 implements a67, v67, d4a, ua6, jqa, j81, ewb, mj1, v57, sa4, a1a, z53, qe6, k0a, u2a, rk2, zv7 {
     public static volatile uu2 c;
     public Object a;
     public static final Object b = new Object();
-    public static final xmd d = new xmd((byte) 2);
+    public static final wmd d = new wmd((byte) 2);
 
     public uu2(byte b2) {
         switch (b2) {
             case 1:
-                rle rleVar = rle.c;
-                hxd hxdVar = new hxd(new tje[]{kqf.h, d});
-                Charset charset = qee.a;
-                this.a = hxdVar;
+                qle qleVar = qle.c;
+                gxd gxdVar = new gxd(new sje[]{jqf.h, d});
+                Charset charset = pee.a;
+                this.a = gxdVar;
                 return;
             case 21:
-                this.a = new v59(ux4.l, (byte) 2);
+                this.a = new u59(tx4.l, (byte) 2);
                 return;
             default:
                 this.a = new ConcurrentHashMap();
@@ -69,7 +69,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
             }
         }
         uu2 uu2Var = c;
-        v2f.h(uu2Var);
+        u2f.h(uu2Var);
         return uu2Var;
     }
 
@@ -260,16 +260,16 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
 
     @Override
     public final View A() {
-        return (ztc) this.a;
+        return (ytc) this.a;
     }
 
     @Override
-    public final boolean B(d67 d67Var, MenuItem menuItem) {
+    public final boolean B(c67 c67Var, MenuItem menuItem) {
         e9 e9Var = ((ActionMenuView) this.a).Q;
         if (e9Var != null) {
-            Iterator it = ((CopyOnWriteArrayList) ((Toolbar) ((gw8) e9Var).b).a0.c).iterator();
+            Iterator it = ((CopyOnWriteArrayList) ((Toolbar) ((fw8) e9Var).b).a0.c).iterator();
             while (it.hasNext()) {
-                if (((vs4) it.next()).a.p()) {
+                if (((us4) it.next()).a.p()) {
                     return true;
                 }
             }
@@ -284,11 +284,11 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     }
 
     @Override
-    public final boolean C(d67 d67Var) {
+    public final boolean C(c67 c67Var) {
         Window.Callback callback;
         np npVar = (np) this.a;
-        if (d67Var == d67Var.k() && npVar.P && (callback = npVar.f.getCallback()) != null && !npVar.a0) {
-            callback.onMenuOpened(108, d67Var);
+        if (c67Var == c67Var.k() && npVar.P && (callback = npVar.f.getCallback()) != null && !npVar.a0) {
+            callback.onMenuOpened(108, c67Var);
             return true;
         }
         return true;
@@ -300,12 +300,12 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         ((ha2) this.a).j0(f);
     }
 
     @Override
-    public final am6 D0() {
+    public final zl6 D0() {
         return null;
     }
 
@@ -325,19 +325,19 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     @Override
     public final void E0(Object obj) {
         CharSequence charSequence = (CharSequence) obj;
-        uk4 uk4Var = (uk4) this.a;
-        Handler handler = uk4Var.B0;
-        fw3 fw3Var = uk4Var.C0;
+        tk4 tk4Var = (tk4) this.a;
+        Handler handler = tk4Var.B0;
+        fw3 fw3Var = tk4Var.C0;
         handler.removeCallbacks(fw3Var);
-        TextView textView = uk4Var.H0;
+        TextView textView = tk4Var.H0;
         if (textView != null) {
             textView.setText(charSequence);
         }
         handler.postDelayed(fw3Var, 2000L);
     }
 
-    public final defpackage.ub3 F(defpackage.qk4 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uu2.F(qk4):ub3");
+    public final defpackage.ub3 F(defpackage.pk4 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uu2.F(pk4):ub3");
     }
 
     @Override
@@ -350,7 +350,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
                 ha2Var.F.setFocusableInTouchMode(false);
             }
         }
-        es7.e().k(es7.k1, 512);
+        ds7.e().k(ds7.k1, 512);
     }
 
     @Override
@@ -365,7 +365,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
 
     public final void L(Context context, ServiceConnection serviceConnection) {
         ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) this.a;
-        if (!(serviceConnection instanceof qgf) && concurrentHashMap.containsKey(serviceConnection)) {
+        if (!(serviceConnection instanceof pgf) && concurrentHashMap.containsKey(serviceConnection)) {
             try {
                 try {
                     context.unbindService((ServiceConnection) concurrentHashMap.get(serviceConnection));
@@ -382,10 +382,10 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
         }
     }
 
-    public final void M(int i, Object obj, pz9 pz9Var) {
+    public final void M(int i, Object obj, oz9 oz9Var) {
         om2 om2Var = (om2) this.a;
         om2Var.A(i, 3);
-        pz9Var.i((p3) obj, om2Var.a);
+        oz9Var.i((p3) obj, om2Var.a);
         om2Var.A(i, 4);
     }
 
@@ -396,14 +396,14 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
             String packageName = component.getPackageName();
             "com.google.android.gms".equals(packageName);
             try {
-                if ((aad.a(context).a.getPackageManager().getApplicationInfo(packageName, 0).flags & 2097152) != 0) {
+                if ((z9d.a(context).a.getPackageManager().getApplicationInfo(packageName, 0).flags & 2097152) != 0) {
                     Log.w("ConnectionTracker", "Attempted to bind to a service in a STOPPED package.");
                     return false;
                 }
             } catch (PackageManager.NameNotFoundException unused) {
             }
         }
-        if (!(serviceConnection instanceof qgf)) {
+        if (!(serviceConnection instanceof pgf)) {
             ServiceConnection serviceConnection2 = (ServiceConnection) concurrentHashMap.putIfAbsent(serviceConnection, serviceConnection);
             if (serviceConnection2 != null && serviceConnection != serviceConnection2) {
                 Log.w("ConnectionTracker", String.format("Duplicate binding with the same ServiceConnection: %s, %s, %s.", serviceConnection, str, intent.getAction()));
@@ -427,10 +427,10 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     }
 
     @Override
-    public final void Q1(d67 d67Var) {
-        v59 v59Var = ((ActionMenuView) this.a).L;
-        if (v59Var != null) {
-            v59Var.Q1(d67Var);
+    public final void Q1(c67 c67Var) {
+        u59 u59Var = ((ActionMenuView) this.a).L;
+        if (u59Var != null) {
+            u59Var.Q1(c67Var);
         }
     }
 
@@ -479,7 +479,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     }
 
     @Override
-    public final am6 a1() {
+    public final zl6 a1() {
         return null;
     }
 
@@ -489,7 +489,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
         if (xi1.n0(xi1Var) != null) {
             return xi1.o0(xi1Var).b();
         }
-        return xtb.I.o();
+        return wtb.I.o();
     }
 
     @Override
@@ -529,20 +529,20 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
     }
 
     @Override
-    public final void f(d67 d67Var, boolean z) {
+    public final void f(c67 c67Var, boolean z) {
         boolean z2;
         int i;
         mp mpVar;
         np npVar = (np) this.a;
-        d67 k = d67Var.k();
+        c67 k = c67Var.k();
         int i2 = 0;
-        if (k != d67Var) {
+        if (k != c67Var) {
             z2 = true;
         } else {
             z2 = false;
         }
         if (z2) {
-            d67Var = k;
+            c67Var = k;
         }
         mp[] mpVarArr = npVar.V;
         if (mpVarArr != null) {
@@ -553,7 +553,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
         while (true) {
             if (i2 < i) {
                 mpVar = mpVarArr[i2];
-                if (mpVar != null && mpVar.h == d67Var) {
+                if (mpVar != null && mpVar.h == c67Var) {
                     break;
                 }
                 i2++;
@@ -676,7 +676,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
                     Collections.sort(arrayList3, new ta((byte) 14));
                     Collections.sort(arrayList4, new ta((byte) 14));
                     Collections.sort(b81Var.h, new ta((byte) 14));
-                    bh3 bh3Var = new bh3(x71Var, r71Var, b81Var, new n17(x71Var, r71Var, (byte) 11));
+                    bh3 bh3Var = new bh3(x71Var, r71Var, b81Var, new m17(x71Var, r71Var, (byte) 11));
                     x71Var.a0 = bh3Var;
                     x71Var.showDialog(bh3Var);
                     return;
@@ -756,10 +756,10 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
         byte b2;
         nx nxVar = (nx) this.a;
         int round = Math.round(((nxVar.c - b2) * f) + nxVar.b);
-        if (round != mka.U0) {
-            mka.U0 = round;
-            SharedPreferences.Editor edit = zg7.e1().edit();
-            edit.putInt("iv_font_size", mka.U0);
+        if (round != lka.U0) {
+            lka.U0 = round;
+            SharedPreferences.Editor edit = yg7.e1().edit();
+            edit.putInt("iv_font_size", lka.U0);
             edit.commit();
             nxVar.f.v0[0].getAdapter().E.clear();
             o oVar = nxVar.f;
@@ -811,7 +811,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
 
     @Override
     public final void v(boolean z) {
-        ((ztc) this.a).setLanguagePillHidden(z);
+        ((ytc) this.a).setLanguagePillHidden(z);
     }
 
     @Override
@@ -830,7 +830,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
 
     @Override
     public final void z(RectF rectF) {
-        rectF.set(((ztc) this.a).T);
+        rectF.set(((ytc) this.a).T);
     }
 
     @Override
@@ -848,7 +848,7 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
             w22Var.j0().setText(spannableStringBuilder);
             w22Var.j0().setSelection(i + charSequence.length());
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -912,9 +912,9 @@ public final class uu2 implements b67, w67, e4a, va6, kqa, j81, fwb, mj1, w57, t
         this.a = obj;
     }
 
-    public uu2(vo5 vo5Var) {
-        v2f.h(vo5Var);
-        this.a = vo5Var;
+    public uu2(uo5 uo5Var) {
+        u2f.h(uo5Var);
+        this.a = uo5Var;
     }
 
     @Override

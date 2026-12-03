@@ -50,7 +50,7 @@ public final class t54 extends View {
         paint2.setColor(-16777216);
         setLayerType(2, null);
         setClickable(true);
-        this.h = pf6.M0(2131751998, null);
+        this.h = of6.M0(2131751998, null);
     }
 
     @Override
@@ -103,7 +103,7 @@ public final class t54 extends View {
         canvas.drawText(str, width, ol.M(6.0f) + height, paint2);
         canvas.drawText(str, width, height + ol.M(6.0f), paint3);
         if (this.a == null) {
-            eg0 Y = xtb.Y(xtb.w0(null, xtb.i6, false), 8, 8);
+            eg0 Y = wtb.Y(wtb.w0(null, wtb.i6, false), 8, 8);
             this.a = Y;
             Y.setCallback(this);
         }

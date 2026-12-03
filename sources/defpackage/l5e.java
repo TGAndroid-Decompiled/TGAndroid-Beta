@@ -1,17 +1,9 @@
 package defpackage;
-public final class l5e implements xv7 {
-    public static final l5e a = new Object();
-
-    static {
-        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class l5e {
+    public static final Object a(Object obj) {
+        if (obj instanceof or2) {
+            return j4f.a(((or2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

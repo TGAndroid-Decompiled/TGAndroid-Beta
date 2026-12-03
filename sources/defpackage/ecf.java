@@ -1,13 +1,26 @@
 package defpackage;
-public abstract class ecf {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            h7d.j(jg4.y("null value in entry: ", obj.toString(), "=null"));
-            return;
+
+import android.content.Context;
+import java.util.ArrayList;
+public final class ecf implements wbf {
+    public final ArrayList a;
+
+    public ecf(Context context, sbf sbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        sbfVar.getClass();
+        arrayList.add(new bdf(context, sbfVar));
+    }
+
+    @Override
+    public final void a(pib pibVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((wbf) obj).a(pibVar);
         }
-        h7d.j("null key in entry: null=".concat(String.valueOf(obj2)));
     }
 }

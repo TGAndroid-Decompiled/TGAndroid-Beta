@@ -1,18 +1,11 @@
 package defpackage;
-
-import android.os.SystemClock;
 public abstract class mmd {
-    public static final yld a;
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-    static {
-        yld yldVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            yldVar = new yld((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            yldVar = new yld((byte) 1);
-        }
-        a = yldVar;
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mmd.a():java.lang.ClassLoader");
     }
 }

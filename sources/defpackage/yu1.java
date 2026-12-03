@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yu1 implements ij7 {
+public final class yu1 implements hj7 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -24,7 +24,7 @@ public final class yu1 implements ij7 {
                 bw1 bw1Var = ((lv1) obj2).a;
                 if (i > 0 && bw1Var.getParentActivity() != null && bw1Var.fragmentView != null) {
                     b41 b0 = b41.b0(bw1Var);
-                    if (t87.J3(document)) {
+                    if (s87.J3(document)) {
                         a41Var = a41.H;
                     } else {
                         a41Var = a41.J;

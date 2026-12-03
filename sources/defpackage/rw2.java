@@ -63,7 +63,7 @@ public final class rw2 implements RequestDelegate {
                 ix2Var.n0++;
                 if (tL_error == null) {
                     if (d21.a) {
-                        ve4.b("contacts imported");
+                        ue4.b("contacts imported");
                     }
                     TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
                     if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
@@ -77,7 +77,7 @@ public final class rw2 implements RequestDelegate {
                         i = 0;
                         zArr[0] = z;
                         if (d21.a) {
-                            ve4.b("result has retry contacts");
+                            ue4.b("result has retry contacts");
                         }
                     } else {
                         z = true;
@@ -113,7 +113,7 @@ public final class rw2 implements RequestDelegate {
                     i = i6;
                     zArr[i] = true;
                     if (d21.a) {
-                        dn9.s(tL_error.text, new StringBuilder("import contacts error "));
+                        cn9.s(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
                 if (ix2Var.n0 == i2) {
@@ -121,7 +121,7 @@ public final class rw2 implements RequestDelegate {
                         boolean z5 = i;
                         ix2Var.getMessagesStorage().a1(hashMap, z5, z5);
                     }
-                    Utilities.d.c(new lu6(ix2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.c(new ku6(ix2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
                     return;
                 }
                 return;
@@ -129,14 +129,14 @@ public final class rw2 implements RequestDelegate {
                 int i8 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.C1;
-                ol.d3(new g46((LaunchActivity) this.d, (ok5) this.e, tLObject, this.b, (Long) this.f, (j11) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
+                ol.d3(new f46((LaunchActivity) this.d, (nk5) this.e, tLObject, this.b, (Long) this.f, (j11) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i8, bundle));
                 return;
         }
     }
 
-    public rw2(LaunchActivity launchActivity, ok5 ok5Var, boolean z, Long l, j11 j11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public rw2(LaunchActivity launchActivity, nk5 nk5Var, boolean z, Long l, j11 j11Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = ok5Var;
+        this.e = nk5Var;
         this.b = z;
         this.f = l;
         this.g = j11Var;

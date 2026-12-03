@@ -1,17 +1,20 @@
 package defpackage;
-public final class vkf {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
 
-    public vkf(wif wifVar) {
-        this.a = wifVar.a;
-        this.b = wifVar.b;
-        this.c = wifVar.c;
-        this.d = wifVar.d;
-        this.e = wifVar.e;
+import java.util.HashMap;
+public abstract class vkf {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
+
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i < 10) {
+                b.put(strArr[i], Integer.valueOf(i));
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

@@ -1,85 +1,51 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class ak5 extends EditTextBoldCursor {
-    public final TextPaint N1;
-    public String O1;
-    public final Rect P1;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class ak5 extends View implements hn4 {
+    public final tn a;
 
-    public ak5(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.N1 = textPaint;
-        this.P1 = new Rect();
-        textPaint.setColor(xtb.w0(null, xtb.H6, false));
-    }
-
-    public String getHintText() {
-        return this.O1;
+    public ak5(Activity activity) {
+        super(activity);
+        tn tnVar = new tn(true, true, true);
+        this.a = tnVar;
+        tnVar.n(0.35f, 300L, j63.h);
+        tnVar.u(-1);
+        tnVar.w(ol.M(14.0f));
+        tnVar.s(ol.M(1.4f), ol.M(0.4f), 1275068416);
+        tnVar.b = 1;
+        tnVar.setCallback(this);
+        tnVar.N = ol.q.x;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        float measureText;
-        Rect rect;
-        Canvas canvas2;
-        if (this.O1 != null && length() < this.O1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.O1.length()) {
-                int length = length();
-                TextPaint textPaint = this.N1;
-                if (i < length) {
-                    measureText = getPaint().measureText(getText(), i, i + 1);
-                } else {
-                    measureText = textPaint.measureText(this.O1, i, i + 1);
-                }
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.O1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
-                    B(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.O1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
-                }
-                i++;
-                canvas = canvas2;
-            }
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        tn tnVar = this.a;
+        tnVar.setBounds(0, 0, width, height);
+        tnVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.u(lo2.f(f, -1, -16777216));
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        invalidate();
-    }
-
-    public void setHintText(String str) {
-        this.O1 = str;
-        invalidate();
-        setText(getText());
-    }
-
-    @Override
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
-    }
-
-    public void B(int i) {
+        return true;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class qo6 extends v8c {
+public interface qo6 {
+    Object d(Object obj, Object obj2);
 }

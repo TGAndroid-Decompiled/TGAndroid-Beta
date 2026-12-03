@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.support.v4.media.session.c;
-public class zs6 extends c {
+public class zs6 extends ys6 {
 }

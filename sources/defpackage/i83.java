@@ -16,7 +16,7 @@ public interface i83 {
 
     long o(long j, long j2);
 
-    x79 v(long j);
+    w79 v(long j);
 
     long w(long j, long j2);
 }

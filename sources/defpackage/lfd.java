@@ -1,83 +1,54 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class lfd extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ofd d;
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class lfd extends lad implements IInterface {
+    public final byte b;
+    public final ofd c;
 
-    public lfd(ofd ofdVar, int i) {
-        super((byte) 2);
-        int size = ofdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = ofdVar;
-            return;
+    public lfd(ofd ofdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = ofdVar;
+    }
+
+    @Override
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        ofd ofdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ffd.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) ffd.a(parcel, Status.CREATOR);
+                ffd.b(parcel);
+                g7d.b();
+                return false;
+            case 102:
+                Status status2 = (Status) ffd.a(parcel, Status.CREATOR);
+                ffd.b(parcel);
+                switch (b) {
+                    case 0:
+                        ofdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) ffd.a(parcel, Status.CREATOR);
+                ffd.b(parcel);
+                switch (b) {
+                    case 1:
+                        ofdVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
         }
-        xt3.g(naf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        v95.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        v95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        parcel2.writeNoException();
+        return true;
     }
 }

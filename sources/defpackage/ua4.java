@@ -1,123 +1,78 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.os.Looper;
-import android.util.Log;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.Interpolator;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 public final class ua4 {
-    public final byte a;
-    public final ta4 b;
-    public Interpolator c;
-    public long d;
-    public byte e;
-    public float f;
-    public float g;
-    public boolean h;
-    public ValueAnimator i;
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static Class d;
+    public final ClassLoader a;
 
-    public ua4(int i, ta4 ta4Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
-        this.b = ta4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = f;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    public final void a(float f) {
-        if (Looper.myLooper() == Looper.getMainLooper()) {
-            if (this.h) {
-                b();
-            }
-            float f2 = this.f;
-            int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-            byte b = this.a;
-            ta4 ta4Var = this.b;
-            if (i == 0) {
-                ta4Var.G(f2, b);
-                return;
-            }
-            if (!this.h) {
-                this.h = true;
-            }
-            float f3 = f - f2;
-            long j = this.d;
-            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-                j = 0;
-            }
-            if (j <= 0) {
-                d(f, 1.0f);
-                if (this.h) {
-                    this.h = false;
-                }
-                ta4Var.G(f, b);
-                return;
-            }
-            this.g = f;
-            DecelerateInterpolator decelerateInterpolator = ho.a;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.i = ofFloat;
-            ofFloat.setDuration(j);
-            this.i.setInterpolator(this.c);
-            this.i.addUpdateListener(new iz1(this, f2, f3, (byte) 3));
-            this.i.addListener(new sa4(this, f2, f3, (byte) 0));
-            long j2 = this.e;
-            if (j2 != 0) {
-                this.i.setStartDelay(j2);
-            }
-            try {
-                this.i.start();
-                return;
-            } catch (Throwable th) {
-                Log.e("tgx", "Cannot start animation", th);
-                c(f);
-                return;
-            }
+    public ua4(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua4.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
+    }
+
+    public static c5d b(fj4 fj4Var, Object obj, Object obj2) {
+        return new c5d(fj4Var, obj, obj2, c, false, (byte) 6);
+    }
+
+    public static c5d c(fj4 fj4Var, Object obj, Object obj2, Object obj3) {
+        return new c5d(fj4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
+    }
+
+    public final ia d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
         }
-        v95.g();
-    }
-
-    public final boolean b() {
-        if (this.h) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (this.h) {
-                    this.h = false;
-                }
-                ValueAnimator valueAnimator = this.i;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.i = null;
-                    return true;
-                }
-                return true;
-            }
-            v95.g();
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
         }
-        return false;
-    }
-
-    public final void c(float f) {
-        boolean b = b();
-        if (!d(f, 1.0f) && !b) {
-            return;
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
         }
-        this.b.G(f, this.a);
+        Class a2 = a(classLoader, str5);
+        ia iaVar = new ia((byte) 2);
+        iaVar.b = 1;
+        iaVar.c = str;
+        iaVar.e = a;
+        iaVar.g = clsArr;
+        iaVar.h = a2;
+        return iaVar;
     }
 
-    public final boolean d(float f, float f2) {
-        if (this.f != f) {
-            this.f = f;
-            this.b.D(this.a, f, f2, this);
-            return true;
-        }
-        return false;
-    }
-
-    public ua4(int i, ta4 ta4Var, Interpolator interpolator, long j) {
-        this.a = i;
-        this.b = ta4Var;
-        this.c = interpolator;
-        this.d = j;
+    public final fj4 e(ia iaVar) {
+        fj4 fj4Var = new fj4((byte) 9, false);
+        fj4Var.b = iaVar;
+        return fj4Var;
     }
 }

@@ -43,7 +43,7 @@ public final class ze2 implements Runnable {
                             String str = user.first_name;
                             a31 a31Var = new a31(bw1Var.getParentActivity(), bw1Var.Da);
                             a31Var.h(2131624049, "Shield");
-                            dn9.r("UserAddedAsAdminHint", null, 2131743409, new Object[]{str}, a31Var.b);
+                            cn9.r("UserAddedAsAdminHint", null, 2131743409, new Object[]{str}, a31Var.b);
                             t31.g(bw1Var, a31Var, 1500).j();
                             return;
                         }

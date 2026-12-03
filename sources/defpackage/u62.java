@@ -3,7 +3,7 @@ package defpackage;
 import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class u62 extends spe {
+public final class u62 extends rpe {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -55,10 +55,10 @@ public final class u62 extends spe {
             case 0:
                 Object obj3 = ((Object[]) obj2)[i];
                 Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof ew4) && (obj4 instanceof ew4)) {
-                    ew4 ew4Var = (ew4) obj3;
-                    ew4 ew4Var2 = (ew4) obj4;
-                    if (ew4Var.a == ew4Var2.a && ew4Var.c == ew4Var2.c) {
+                if ((obj3 instanceof dw4) && (obj4 instanceof dw4)) {
+                    dw4 dw4Var = (dw4) obj3;
+                    dw4 dw4Var2 = (dw4) obj4;
+                    if (dw4Var.a == dw4Var2.a && dw4Var.c == dw4Var2.c) {
                         return true;
                     }
                 } else if (obj3 == obj4) {
@@ -107,18 +107,18 @@ public final class u62 extends spe {
             case 2:
                 return ((Integer) ((ArrayList) obj2).get(i)).equals(((b34) obj).n.get(i2));
             case 3:
-                nf5 nf5Var = (nf5) obj;
+                mf5 mf5Var = (mf5) obj;
                 ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= nf5Var.e.size()) {
+                if (i >= arrayList.size() || i2 >= mf5Var.e.size()) {
                     return false;
                 }
-                return ((me2) arrayList.get(i)).equals(nf5Var.e.get(i2));
+                return ((me2) arrayList.get(i)).equals(mf5Var.e.get(i2));
             case 4:
-                return Objects.equals(((ArrayList) obj2).get(i), ((hc9) obj).n.get(i2));
+                return Objects.equals(((ArrayList) obj2).get(i), ((gc9) obj).n.get(i2));
             case 5:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((y6a) obj).w0.get(i2));
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((x6a) obj).w0.get(i2));
             default:
-                if (((h6c) ((ArrayList) obj2).get(i)).a() == ((h6c) ((g6c) obj).c.get(i2)).a()) {
+                if (((g6c) ((ArrayList) obj2).get(i)).a() == ((g6c) ((f6c) obj).c.get(i2)).a()) {
                     return true;
                 }
                 return false;
@@ -137,13 +137,13 @@ public final class u62 extends spe {
             case 2:
                 return ((b34) obj).n.size();
             case 3:
-                return ((nf5) obj).e.size();
+                return ((mf5) obj).e.size();
             case 4:
-                return ((hc9) obj).n.size();
+                return ((gc9) obj).n.size();
             case 5:
-                return ((y6a) obj).w0.size();
+                return ((x6a) obj).w0.size();
             default:
-                return ((g6c) obj).c.size();
+                return ((f6c) obj).c.size();
         }
     }
 

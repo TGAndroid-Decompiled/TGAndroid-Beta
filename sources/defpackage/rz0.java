@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class rz0 implements jw7 {
+public final class rz0 implements iw7 {
     public long a;
     public long b;
     public Object c;
@@ -14,24 +14,24 @@ public final class rz0 implements jw7 {
         } else {
             z = false;
         }
-        w2f.p(z);
+        v2f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
-    public final k4a D() {
+    public final j4a D() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        w2f.p(z);
-        return new nd0((zm4) this.c, this.a, (byte) 1);
+        v2f.p(z);
+        return new nd0((ym4) this.c, this.a, (byte) 1);
     }
 
-    public final xc4 a(int i, long j) {
+    public final wc4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -48,13 +48,13 @@ public final class rz0 implements jw7 {
             }
             z |= z2;
         }
-        xc4 xc4Var = (xc4) this.c;
+        wc4 wc4Var = (wc4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new xc4(xc4Var.a, xc4Var.b, str);
+        return new wc4(wc4Var.a, wc4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -104,8 +104,8 @@ public final class rz0 implements jw7 {
 
     @Override
     public final void p0(long j) {
-        long[] jArr = (long[]) ((n17) this.d).b;
-        this.b = jArr[hic.f(jArr, j, true)];
+        long[] jArr = (long[]) ((m17) this.d).b;
+        this.b = jArr[gic.f(jArr, j, true)];
     }
 
     public rz0(Object obj, Object obj2, long j, long j2) {

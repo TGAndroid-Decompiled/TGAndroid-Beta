@@ -12,7 +12,7 @@ public final class at3 {
     public final ArrayList B;
     public final ArrayList C;
     public final String D;
-    public final ns6 E;
+    public final ms6 E;
     public final int F;
     public boolean G;
     public int H;
@@ -59,7 +59,7 @@ public final class at3 {
     public final int l;
     public final int m;
     public final int n;
-    public final ds6 o;
+    public final cs6 o;
     public final int p;
     public final int q;
     public final long r;
@@ -147,7 +147,7 @@ public final class at3 {
                             if (this.B == null) {
                                 this.B = new ArrayList();
                             }
-                            this.B.add(new nkc(nativeByteBuffer, true, true));
+                            this.B.add(new mkc(nativeByteBuffer, true, true));
                         }
                         if (nativeByteBuffer.readInt32(true) == 481674261) {
                             int readInt325 = nativeByteBuffer.readInt32(true);
@@ -166,42 +166,42 @@ public final class at3 {
                             if (readInt326 == 1450380236) {
                                 this.E = null;
                             } else if (readInt326 == -1318387530) {
-                                ns6 ns6Var = new ns6();
-                                this.E = ns6Var;
-                                ns6Var.a = nativeByteBuffer.readFloat(true);
-                                ns6Var.b = nativeByteBuffer.readFloat(true);
-                                ns6Var.c = nativeByteBuffer.readFloat(true);
-                                ns6Var.d = nativeByteBuffer.readFloat(true);
-                                ns6Var.e = nativeByteBuffer.readFloat(true);
-                                ns6Var.f = nativeByteBuffer.readFloat(true);
-                                ns6Var.g = nativeByteBuffer.readFloat(true);
-                                ns6Var.h = nativeByteBuffer.readInt32(true);
-                                ns6Var.i = nativeByteBuffer.readInt32(true);
-                                ns6Var.j = nativeByteBuffer.readFloat(true);
-                                ns6Var.k = nativeByteBuffer.readFloat(true);
-                                ns6Var.l = nativeByteBuffer.readFloat(true);
-                                ns6Var.m = nativeByteBuffer.readFloat(true);
-                                ns6Var.n = nativeByteBuffer.readInt32(true);
-                                ns6Var.o = nativeByteBuffer.readFloat(true);
-                                jx4 jx4Var = ns6Var.p;
-                                ((zd8) jx4Var.b).c(nativeByteBuffer);
-                                ((zd8) jx4Var.c).c(nativeByteBuffer);
-                                ((zd8) jx4Var.d).c(nativeByteBuffer);
-                                ((zd8) jx4Var.e).c(nativeByteBuffer);
-                                ns6Var.q = nativeByteBuffer.readFloat(true);
+                                ms6 ms6Var = new ms6();
+                                this.E = ms6Var;
+                                ms6Var.a = nativeByteBuffer.readFloat(true);
+                                ms6Var.b = nativeByteBuffer.readFloat(true);
+                                ms6Var.c = nativeByteBuffer.readFloat(true);
+                                ms6Var.d = nativeByteBuffer.readFloat(true);
+                                ms6Var.e = nativeByteBuffer.readFloat(true);
+                                ms6Var.f = nativeByteBuffer.readFloat(true);
+                                ms6Var.g = nativeByteBuffer.readFloat(true);
+                                ms6Var.h = nativeByteBuffer.readInt32(true);
+                                ms6Var.i = nativeByteBuffer.readInt32(true);
+                                ms6Var.j = nativeByteBuffer.readFloat(true);
+                                ms6Var.k = nativeByteBuffer.readFloat(true);
+                                ms6Var.l = nativeByteBuffer.readFloat(true);
+                                ms6Var.m = nativeByteBuffer.readFloat(true);
+                                ms6Var.n = nativeByteBuffer.readInt32(true);
+                                ms6Var.o = nativeByteBuffer.readFloat(true);
+                                ix4 ix4Var = ms6Var.p;
+                                ((yd8) ix4Var.b).c(nativeByteBuffer);
+                                ((yd8) ix4Var.c).c(nativeByteBuffer);
+                                ((yd8) ix4Var.d).c(nativeByteBuffer);
+                                ((yd8) ix4Var.e).c(nativeByteBuffer);
+                                ms6Var.q = nativeByteBuffer.readFloat(true);
                                 if (nativeByteBuffer.readInt32(true) == 1450380236) {
-                                    ns6Var.r = null;
+                                    ms6Var.r = null;
                                 } else {
-                                    PointF pointF = ns6Var.r;
+                                    PointF pointF = ms6Var.r;
                                     if (pointF == null) {
                                         pointF = new PointF();
-                                        ns6Var.r = pointF;
+                                        ms6Var.r = pointF;
                                     }
                                     pointF.x = nativeByteBuffer.readFloat(true);
-                                    ns6Var.r.y = nativeByteBuffer.readFloat(true);
+                                    ms6Var.r.y = nativeByteBuffer.readFloat(true);
                                 }
-                                ns6Var.s = nativeByteBuffer.readFloat(true);
-                                ns6Var.t = nativeByteBuffer.readFloat(true);
+                                ms6Var.s = nativeByteBuffer.readFloat(true);
+                                ms6Var.t = nativeByteBuffer.readFloat(true);
                             }
                             if (nativeByteBuffer.remaining() >= 4) {
                                 this.F = nativeByteBuffer.readInt32(true);
@@ -210,7 +210,7 @@ public final class at3 {
                                 if (nativeByteBuffer.readInt32(true) == 481674261) {
                                     nativeByteBuffer.readInt32(true);
                                 } else {
-                                    el4.i("Vector magic in StoryDraft parse error (5)");
+                                    dl4.i("Vector magic in StoryDraft parse error (5)");
                                     throw null;
                                 }
                             }
@@ -279,16 +279,16 @@ public final class at3 {
                                 this.j0 = new rm2(nativeByteBuffer.readString(true));
                                 this.k0 = new ArrayList();
                                 for (int i6 = 0; i6 < this.j0.e.size(); i6++) {
-                                    okc okcVar = new okc();
-                                    okcVar.readParams(nativeByteBuffer, true);
-                                    okcVar.r = (qm2) this.j0.e.get(i6);
-                                    this.k0.add(okcVar);
+                                    nkc nkcVar = new nkc();
+                                    nkcVar.readParams(nativeByteBuffer, true);
+                                    nkcVar.r = (qm2) this.j0.e.get(i6);
+                                    this.k0.add(nkcVar);
                                 }
                             }
                             if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1151577037) {
-                                ds6 ds6Var = new ds6();
-                                this.o = ds6Var;
-                                ds6Var.readParams(nativeByteBuffer, true);
+                                cs6 cs6Var = new cs6();
+                                this.o = cs6Var;
+                                cs6Var.readParams(nativeByteBuffer, true);
                             }
                             if (nativeByteBuffer.remaining() > 0 && (readInt32 = nativeByteBuffer.readInt32(true)) == 448771445) {
                                 this.P = TLRPC.InputDocument.TLdeserialize(nativeByteBuffer, readInt32, true);
@@ -296,130 +296,130 @@ public final class at3 {
                             }
                             return;
                         }
-                        el4.i("Vector magic in StoryDraft parse error (4)");
+                        dl4.i("Vector magic in StoryDraft parse error (4)");
                         throw null;
                     }
-                    el4.i("Vector magic in StoryDraft parse error (3)");
+                    dl4.i("Vector magic in StoryDraft parse error (3)");
                     throw null;
                 }
-                el4.i("Vector magic in StoryDraft parse error (2)");
+                dl4.i("Vector magic in StoryDraft parse error (2)");
                 throw null;
             }
-            el4.i("Vector magic in StoryDraft parse error (1)");
+            dl4.i("Vector magic in StoryDraft parse error (1)");
             throw null;
         }
-        el4.i("StoryDraft parse error");
+        dl4.i("StoryDraft parse error");
         throw null;
     }
 
-    public final wdb a() {
-        wdb wdbVar = new wdb();
-        wdbVar.b = this.a;
-        wdbVar.c = true;
-        wdbVar.d = this.b;
+    public final vdb a() {
+        vdb vdbVar = new vdb();
+        vdbVar.b = this.a;
+        vdbVar.c = true;
+        vdbVar.d = this.b;
         String str = this.c;
         if (!TextUtils.isEmpty(str)) {
-            wdbVar.O0 = new File(str);
+            vdbVar.O0 = new File(str);
         }
         String str2 = this.d;
         if (!TextUtils.isEmpty(str2)) {
-            wdbVar.N0 = new File(str2);
+            vdbVar.N0 = new File(str2);
         }
-        wdbVar.K = this.e;
+        vdbVar.K = this.e;
         String str3 = this.f;
         if (str3 != null) {
-            wdbVar.L = new File(str3);
+            vdbVar.L = new File(str3);
         }
-        wdbVar.M = this.g;
-        wdbVar.Y = this.h;
+        vdbVar.M = this.g;
+        vdbVar.Y = this.h;
         long j = this.r;
-        wdbVar.h0 = j;
+        vdbVar.h0 = j;
         if (j > 0) {
             float f = (float) j;
-            wdbVar.Z = ((float) this.i) / f;
-            wdbVar.a0 = ((float) this.j) / f;
+            vdbVar.Z = ((float) this.i) / f;
+            vdbVar.a0 = ((float) this.j) / f;
         } else {
-            wdbVar.Z = 0.0f;
-            wdbVar.a0 = 1.0f;
+            vdbVar.Z = 0.0f;
+            vdbVar.a0 = 1.0f;
         }
-        wdbVar.Q = this.k;
-        wdbVar.R = this.l;
-        wdbVar.k0 = this.m;
-        wdbVar.l0 = this.n;
-        wdbVar.m0 = this.o;
-        wdbVar.i0 = this.p;
-        wdbVar.j0 = this.q;
-        wdbVar.n0.setValues(this.s);
-        wdbVar.A0 = this.t;
-        wdbVar.B0 = this.u;
+        vdbVar.Q = this.k;
+        vdbVar.R = this.l;
+        vdbVar.k0 = this.m;
+        vdbVar.l0 = this.n;
+        vdbVar.m0 = this.o;
+        vdbVar.i0 = this.p;
+        vdbVar.j0 = this.q;
+        vdbVar.n0.setValues(this.s);
+        vdbVar.A0 = this.t;
+        vdbVar.B0 = this.u;
         ArrayList arrayList = null;
         String str4 = this.v;
         int i = 0;
         if (str4 != null) {
             SpannableString spannableString = new SpannableString(str4);
-            if (xtb.o2 == null) {
-                xtb.P();
+            if (wtb.o2 == null) {
+                wtb.P();
             }
-            CharSequence m = sx3.m(spannableString, xtb.o2.getFontMetricsInt(), true, null, 0);
-            t87.b(m, this.w, true, false, true, false, 0);
-            wdbVar.C0 = t87.B5(m, this.w, xtb.o2.getFontMetricsInt(), false);
+            CharSequence m = sx3.m(spannableString, wtb.o2.getFontMetricsInt(), true, null, 0);
+            s87.b(m, this.w, true, false, true, false, 0);
+            vdbVar.C0 = s87.B5(m, this.w, wtb.o2.getFontMetricsInt(), false);
         } else {
-            wdbVar.C0 = "";
+            vdbVar.C0 = "";
         }
-        ArrayList arrayList2 = wdbVar.F0;
+        ArrayList arrayList2 = vdbVar.F0;
         arrayList2.clear();
         arrayList2.addAll(this.x);
         String str5 = this.y;
         if (str5 != null) {
-            wdbVar.P0 = new File(str5);
+            vdbVar.P0 = new File(str5);
         }
         String str6 = this.z;
         if (str6 != null) {
-            wdbVar.R0 = new File(str6);
+            vdbVar.R0 = new File(str6);
         }
-        wdbVar.S0 = this.A;
-        wdbVar.T0 = this.B;
-        wdbVar.U0 = this.C;
+        vdbVar.S0 = this.A;
+        vdbVar.T0 = this.B;
+        vdbVar.U0 = this.C;
         String str7 = this.D;
         if (str7 != null) {
-            wdbVar.Z0 = new File(str7);
+            vdbVar.Z0 = new File(str7);
         }
-        wdbVar.a1 = this.E;
-        wdbVar.I0 = this.F;
-        wdbVar.g = this.G;
-        wdbVar.f = this.H;
-        wdbVar.e = this.I;
-        wdbVar.J = this.L;
-        wdbVar.I = this.K;
-        wdbVar.H = this.J;
-        wdbVar.w = this.M;
-        wdbVar.x = this.N;
-        wdbVar.y = this.O;
-        wdbVar.z = this.P;
-        wdbVar.A = this.Q;
-        wdbVar.B = this.R;
-        wdbVar.C = this.S;
-        wdbVar.D = this.T;
-        wdbVar.E = this.U;
-        wdbVar.F = this.V;
-        wdbVar.G = this.W;
+        vdbVar.a1 = this.E;
+        vdbVar.I0 = this.F;
+        vdbVar.g = this.G;
+        vdbVar.f = this.H;
+        vdbVar.e = this.I;
+        vdbVar.J = this.L;
+        vdbVar.I = this.K;
+        vdbVar.H = this.J;
+        vdbVar.w = this.M;
+        vdbVar.x = this.N;
+        vdbVar.y = this.O;
+        vdbVar.z = this.P;
+        vdbVar.A = this.Q;
+        vdbVar.B = this.R;
+        vdbVar.C = this.S;
+        vdbVar.D = this.T;
+        vdbVar.E = this.U;
+        vdbVar.F = this.V;
+        vdbVar.G = this.W;
         String str8 = this.X;
         if (str8 != null) {
-            wdbVar.o0 = new File(str8);
+            vdbVar.o0 = new File(str8);
         }
-        wdbVar.p0 = this.Y;
-        wdbVar.q0 = this.Z;
-        wdbVar.r0 = this.a0;
-        wdbVar.s0 = this.b0;
-        wdbVar.t0 = this.c0;
-        wdbVar.u0 = this.d0;
-        wdbVar.P = this.e0;
-        wdbVar.v0 = this.f0;
-        wdbVar.J0 = this.g0;
-        wdbVar.K0 = this.h0;
-        wdbVar.L0 = this.i0;
-        wdbVar.S = this.j0;
-        int i2 = okc.C;
+        vdbVar.p0 = this.Y;
+        vdbVar.q0 = this.Z;
+        vdbVar.r0 = this.a0;
+        vdbVar.s0 = this.b0;
+        vdbVar.t0 = this.c0;
+        vdbVar.u0 = this.d0;
+        vdbVar.P = this.e0;
+        vdbVar.v0 = this.f0;
+        vdbVar.J0 = this.g0;
+        vdbVar.K0 = this.h0;
+        vdbVar.L0 = this.i0;
+        vdbVar.S = this.j0;
+        int i2 = nkc.C;
         ArrayList arrayList3 = this.k0;
         if (arrayList3 != null) {
             arrayList = new ArrayList();
@@ -427,24 +427,24 @@ public final class at3 {
             while (i < size) {
                 Object obj = arrayList3.get(i);
                 i++;
-                okc okcVar = (okc) obj;
-                wdb wdbVar2 = new wdb();
-                wdbVar2.K = okcVar.b;
-                wdbVar2.Y = okcVar.c;
-                wdbVar2.L = new File(okcVar.d);
-                wdbVar2.P = okcVar.e;
-                wdbVar2.U = okcVar.i;
-                wdbVar2.X = okcVar.f;
-                wdbVar2.V = okcVar.j;
-                wdbVar2.W = okcVar.k;
-                wdbVar2.k0 = okcVar.l;
-                wdbVar2.l0 = okcVar.m;
-                wdbVar2.h0 = okcVar.o;
-                arrayList.add(wdbVar2);
+                nkc nkcVar = (nkc) obj;
+                vdb vdbVar2 = new vdb();
+                vdbVar2.K = nkcVar.b;
+                vdbVar2.Y = nkcVar.c;
+                vdbVar2.L = new File(nkcVar.d);
+                vdbVar2.P = nkcVar.e;
+                vdbVar2.U = nkcVar.i;
+                vdbVar2.X = nkcVar.f;
+                vdbVar2.V = nkcVar.j;
+                vdbVar2.W = nkcVar.k;
+                vdbVar2.k0 = nkcVar.l;
+                vdbVar2.l0 = nkcVar.m;
+                vdbVar2.h0 = nkcVar.o;
+                arrayList.add(vdbVar2);
             }
         }
-        wdbVar.T = arrayList;
-        return wdbVar;
+        vdbVar.T = arrayList;
+        return vdbVar;
     }
 
     public final void b(NativeByteBuffer nativeByteBuffer) {
@@ -521,7 +521,7 @@ public final class at3 {
         nativeByteBuffer.writeInt32(size3);
         if (arrayList4 != null) {
             for (int i5 = 0; i5 < arrayList4.size(); i5++) {
-                ((nkc) arrayList4.get(i5)).b(nativeByteBuffer, true);
+                ((mkc) arrayList4.get(i5)).b(nativeByteBuffer, true);
             }
         }
         nativeByteBuffer.writeInt32(481674261);
@@ -543,41 +543,41 @@ public final class at3 {
             str2 = "";
         }
         nativeByteBuffer.writeString(str2);
-        ns6 ns6Var = this.E;
-        if (ns6Var == null) {
+        ms6 ms6Var = this.E;
+        if (ms6Var == null) {
             nativeByteBuffer.writeInt32(1450380236);
         } else {
             nativeByteBuffer.writeInt32(-1318387530);
-            nativeByteBuffer.writeFloat(ns6Var.a);
-            nativeByteBuffer.writeFloat(ns6Var.b);
-            nativeByteBuffer.writeFloat(ns6Var.c);
-            nativeByteBuffer.writeFloat(ns6Var.d);
-            nativeByteBuffer.writeFloat(ns6Var.e);
-            nativeByteBuffer.writeFloat(ns6Var.f);
-            nativeByteBuffer.writeFloat(ns6Var.g);
-            nativeByteBuffer.writeInt32(ns6Var.h);
-            nativeByteBuffer.writeInt32(ns6Var.i);
-            nativeByteBuffer.writeFloat(ns6Var.j);
-            nativeByteBuffer.writeFloat(ns6Var.k);
-            nativeByteBuffer.writeFloat(ns6Var.l);
-            nativeByteBuffer.writeFloat(ns6Var.m);
-            nativeByteBuffer.writeInt32(ns6Var.n);
-            nativeByteBuffer.writeFloat(ns6Var.o);
-            jx4 jx4Var = ns6Var.p;
-            ((zd8) jx4Var.b).d(nativeByteBuffer);
-            ((zd8) jx4Var.c).d(nativeByteBuffer);
-            ((zd8) jx4Var.d).d(nativeByteBuffer);
-            ((zd8) jx4Var.e).d(nativeByteBuffer);
-            nativeByteBuffer.writeFloat(ns6Var.q);
-            if (ns6Var.r == null) {
+            nativeByteBuffer.writeFloat(ms6Var.a);
+            nativeByteBuffer.writeFloat(ms6Var.b);
+            nativeByteBuffer.writeFloat(ms6Var.c);
+            nativeByteBuffer.writeFloat(ms6Var.d);
+            nativeByteBuffer.writeFloat(ms6Var.e);
+            nativeByteBuffer.writeFloat(ms6Var.f);
+            nativeByteBuffer.writeFloat(ms6Var.g);
+            nativeByteBuffer.writeInt32(ms6Var.h);
+            nativeByteBuffer.writeInt32(ms6Var.i);
+            nativeByteBuffer.writeFloat(ms6Var.j);
+            nativeByteBuffer.writeFloat(ms6Var.k);
+            nativeByteBuffer.writeFloat(ms6Var.l);
+            nativeByteBuffer.writeFloat(ms6Var.m);
+            nativeByteBuffer.writeInt32(ms6Var.n);
+            nativeByteBuffer.writeFloat(ms6Var.o);
+            ix4 ix4Var = ms6Var.p;
+            ((yd8) ix4Var.b).d(nativeByteBuffer);
+            ((yd8) ix4Var.c).d(nativeByteBuffer);
+            ((yd8) ix4Var.d).d(nativeByteBuffer);
+            ((yd8) ix4Var.e).d(nativeByteBuffer);
+            nativeByteBuffer.writeFloat(ms6Var.q);
+            if (ms6Var.r == null) {
                 nativeByteBuffer.writeInt32(1450380236);
             } else {
                 nativeByteBuffer.writeInt32(-559038737);
-                nativeByteBuffer.writeFloat(ns6Var.r.x);
-                nativeByteBuffer.writeFloat(ns6Var.r.y);
+                nativeByteBuffer.writeFloat(ms6Var.r.x);
+                nativeByteBuffer.writeFloat(ms6Var.r.y);
             }
-            nativeByteBuffer.writeFloat(ns6Var.s);
-            nativeByteBuffer.writeFloat(ns6Var.t);
+            nativeByteBuffer.writeFloat(ms6Var.s);
+            nativeByteBuffer.writeFloat(ms6Var.t);
         }
         nativeByteBuffer.writeInt32(this.F);
         nativeByteBuffer.writeInt32(481674261);
@@ -662,16 +662,16 @@ public final class at3 {
             while (i < size5) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((okc) obj).serializeToStream(nativeByteBuffer);
+                ((nkc) obj).serializeToStream(nativeByteBuffer);
             }
         } else {
             nativeByteBuffer.writeInt32(1450380236);
         }
-        ds6 ds6Var = this.o;
-        if (ds6Var == null) {
+        cs6 cs6Var = this.o;
+        if (cs6Var == null) {
             nativeByteBuffer.writeInt32(1450380236);
         } else {
-            ds6Var.serializeToStream(nativeByteBuffer);
+            cs6Var.serializeToStream(nativeByteBuffer);
         }
         TLRPC.InputDocument inputDocument = this.P;
         if (inputDocument == null) {
@@ -681,7 +681,7 @@ public final class at3 {
         }
     }
 
-    public at3(wdb wdbVar) {
+    public at3(vdb vdbVar) {
         float[] fArr = new float[9];
         this.s = fArr;
         ArrayList arrayList = new ArrayList();
@@ -690,74 +690,74 @@ public final class at3 {
         this.W = 1.0f;
         this.d0 = 1.0f;
         this.e0 = 1.0f;
-        this.a = wdbVar.b;
-        this.b = wdbVar.d;
-        File file = wdbVar.O0;
+        this.a = vdbVar.b;
+        this.b = vdbVar.d;
+        File file = vdbVar.O0;
         this.c = file == null ? "" : file.toString();
-        File file2 = wdbVar.N0;
+        File file2 = vdbVar.N0;
         this.d = file2 == null ? "" : file2.toString();
-        this.e = wdbVar.K;
-        File file3 = wdbVar.L;
+        this.e = vdbVar.K;
+        File file3 = vdbVar.L;
         this.f = file3 == null ? "" : file3.toString();
-        this.g = wdbVar.M;
-        this.h = wdbVar.Y;
-        float f = wdbVar.Z;
-        long j = wdbVar.h0;
+        this.g = vdbVar.M;
+        this.h = vdbVar.Y;
+        float f = vdbVar.Z;
+        long j = vdbVar.h0;
         float f2 = (float) j;
         this.i = f * f2;
-        this.j = wdbVar.a0 * f2;
-        this.k = wdbVar.Q;
-        this.l = wdbVar.R;
-        this.m = wdbVar.k0;
-        this.n = wdbVar.l0;
-        this.o = wdbVar.m0;
-        this.p = wdbVar.i0;
-        this.q = wdbVar.j0;
+        this.j = vdbVar.a0 * f2;
+        this.k = vdbVar.Q;
+        this.l = vdbVar.R;
+        this.m = vdbVar.k0;
+        this.n = vdbVar.l0;
+        this.o = vdbVar.m0;
+        this.p = vdbVar.i0;
+        this.q = vdbVar.j0;
         this.r = j;
-        wdbVar.n0.getValues(fArr);
-        this.t = wdbVar.A0;
-        this.u = wdbVar.B0;
-        CharSequence[] charSequenceArr = {wdbVar.C0};
-        this.w = wdbVar.D0 ? hw6.d0(wdbVar.a).Y(charSequenceArr, true, true) : null;
+        vdbVar.n0.getValues(fArr);
+        this.t = vdbVar.A0;
+        this.u = vdbVar.B0;
+        CharSequence[] charSequenceArr = {vdbVar.C0};
+        this.w = vdbVar.D0 ? gw6.d0(vdbVar.a).Y(charSequenceArr, true, true) : null;
         CharSequence charSequence = charSequenceArr[0];
         this.v = charSequence == null ? "" : charSequence.toString();
-        arrayList.addAll(wdbVar.F0);
-        File file4 = wdbVar.P0;
+        arrayList.addAll(vdbVar.F0);
+        File file4 = vdbVar.P0;
         this.y = file4 == null ? "" : file4.toString();
-        File file5 = wdbVar.R0;
+        File file5 = vdbVar.R0;
         this.z = file5 == null ? "" : file5.toString();
-        this.A = wdbVar.S0;
-        this.B = wdbVar.T0;
-        this.C = wdbVar.U0;
-        File file6 = wdbVar.Z0;
+        this.A = vdbVar.S0;
+        this.B = vdbVar.T0;
+        this.C = vdbVar.U0;
+        File file6 = vdbVar.Z0;
         this.D = file6 != null ? file6.toString() : "";
-        this.E = wdbVar.a1;
-        this.F = wdbVar.I0;
-        this.M = wdbVar.w;
-        this.N = wdbVar.x;
-        this.O = wdbVar.y;
-        this.P = wdbVar.z;
-        this.Q = wdbVar.A;
-        this.R = wdbVar.B;
-        this.S = wdbVar.C;
-        this.T = wdbVar.D;
-        this.U = wdbVar.E;
-        this.V = wdbVar.F;
-        this.W = wdbVar.G;
-        File file7 = wdbVar.o0;
+        this.E = vdbVar.a1;
+        this.F = vdbVar.I0;
+        this.M = vdbVar.w;
+        this.N = vdbVar.x;
+        this.O = vdbVar.y;
+        this.P = vdbVar.z;
+        this.Q = vdbVar.A;
+        this.R = vdbVar.B;
+        this.S = vdbVar.C;
+        this.T = vdbVar.D;
+        this.U = vdbVar.E;
+        this.V = vdbVar.F;
+        this.W = vdbVar.G;
+        File file7 = vdbVar.o0;
         this.X = file7 != null ? file7.getAbsolutePath() : null;
-        this.Y = wdbVar.p0;
-        this.Z = wdbVar.q0;
-        this.a0 = wdbVar.r0;
-        this.b0 = wdbVar.s0;
-        this.c0 = wdbVar.t0;
-        this.d0 = wdbVar.u0;
-        this.e0 = wdbVar.P;
-        this.f0 = wdbVar.v0;
-        this.g0 = wdbVar.J0;
-        this.h0 = wdbVar.K0;
-        this.i0 = wdbVar.L0;
-        this.j0 = wdbVar.S;
-        this.k0 = okc.a(wdbVar);
+        this.Y = vdbVar.p0;
+        this.Z = vdbVar.q0;
+        this.a0 = vdbVar.r0;
+        this.b0 = vdbVar.s0;
+        this.c0 = vdbVar.t0;
+        this.d0 = vdbVar.u0;
+        this.e0 = vdbVar.P;
+        this.f0 = vdbVar.v0;
+        this.g0 = vdbVar.J0;
+        this.h0 = vdbVar.K0;
+        this.i0 = vdbVar.L0;
+        this.j0 = vdbVar.S;
+        this.k0 = nkc.a(vdbVar);
     }
 }

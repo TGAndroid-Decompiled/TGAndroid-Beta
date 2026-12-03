@@ -1,17 +1,12 @@
 package defpackage;
-public final class a4e implements xv7 {
-    public static final a4e a = new Object();
+public final class a4e {
+    public final q3e a;
+    public final Integer b;
+    public final lef c;
 
-    static {
-        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public a4e(myd mydVar) {
+        this.a = (q3e) mydVar.b;
+        this.b = (Integer) mydVar.c;
+        this.c = (lef) mydVar.d;
     }
 }

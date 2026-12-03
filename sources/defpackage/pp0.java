@@ -1,5 +1,5 @@
 package defpackage;
-public final class pp0 extends wzd {
+public final class pp0 extends vzd {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class pp0 extends wzd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ue4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 rp0 rp0Var = (rp0) obj;
                 gg2 gg2Var = rp0Var.j;
                 if (gg2Var != null) {
@@ -24,8 +24,8 @@ public final class pp0 extends wzd {
                 }
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((e48) obj).o(true);
+                ue4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((d48) obj).o(true);
                 return;
         }
     }
@@ -34,11 +34,11 @@ public final class pp0 extends wzd {
     public final void b() {
         switch (this.a) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationFailed");
+                ue4.b("BotBiometry onAuthenticationFailed");
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationFailed");
-                ((e48) this.b).o(true);
+                ue4.b("PasscodeView onAuthenticationFailed");
+                ((d48) this.b).o(true);
                 return;
         }
     }
@@ -49,7 +49,7 @@ public final class pp0 extends wzd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationSucceeded");
+                ue4.b("BotBiometry onAuthenticationSucceeded");
                 rp0 rp0Var = (rp0) obj;
                 gg2 gg2Var = rp0Var.j;
                 if (gg2Var != null) {
@@ -59,8 +59,8 @@ public final class pp0 extends wzd {
                 }
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationSucceeded");
-                ((e48) obj).n(true);
+                ue4.b("PasscodeView onAuthenticationSucceeded");
+                ((d48) obj).n(true);
                 return;
         }
     }

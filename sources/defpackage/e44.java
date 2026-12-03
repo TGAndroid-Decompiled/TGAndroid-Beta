@@ -1,19 +1,19 @@
 package defpackage;
 
 import android.content.Context;
-public final class e44 extends n8b {
+public final class e44 extends m8b {
     public final byte H3;
     public final f44 I3;
 
-    public e44(f44 f44Var, Context context, int i, stb stbVar, int i2) {
-        super(i, stbVar, context);
+    public e44(f44 f44Var, Context context, int i, rtb rtbVar, int i2) {
+        super(i, rtbVar, context);
         this.I3 = f44Var;
         this.H3 = i2;
     }
 
     @Override
     public final boolean I1() {
-        return gc6.e(8200);
+        return fc6.e(8200);
     }
 
     @Override

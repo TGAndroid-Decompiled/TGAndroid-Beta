@@ -2,9 +2,9 @@ package defpackage;
 
 import android.app.Dialog;
 import android.view.View;
-public final class qh3 extends bue {
+public final class qh3 extends aue {
     public final byte a = 0;
-    public final zr4 b;
+    public final yr4 b;
 
     public qh3(rh3 rh3Var, qh3 qh3Var) {
         this.b = rh3Var;
@@ -13,16 +13,16 @@ public final class qh3 extends bue {
     @Override
     public final View b(int i) {
         byte b = this.a;
-        zr4 zr4Var = this.b;
+        yr4 yr4Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((rh3) zr4Var).w0;
+                Dialog dialog = ((rh3) yr4Var).w0;
                 if (dialog != null) {
                     return dialog.findViewById(i);
                 }
                 return null;
             default:
-                throw new IllegalStateException("Fragment " + zr4Var + " does not have a view");
+                throw new IllegalStateException("Fragment " + yr4Var + " does not have a view");
         }
     }
 
@@ -36,7 +36,7 @@ public final class qh3 extends bue {
         }
     }
 
-    public qh3(zr4 zr4Var) {
-        this.b = zr4Var;
+    public qh3(yr4 yr4Var) {
+        this.b = yr4Var;
     }
 }

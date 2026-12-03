@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface q7f extends IInterface {
+public final class q7f extends rcf {
 }

@@ -12,8 +12,8 @@ public final class so1 implements View.OnLongClickListener {
 
     @Override
     public final boolean onLongClick(View view) {
-        t87 t87Var;
-        t87 t87Var2;
+        s87 s87Var;
+        s87 s87Var2;
         byte b = this.a;
         bw1 bw1Var = this.b;
         switch (b) {
@@ -22,21 +22,21 @@ public final class so1 implements View.OnLongClickListener {
             case 1:
                 bw1 bw1Var2 = this.b;
                 byte b2 = bw1Var2.hc;
-                if (b2 == 1 && (t87Var2 = bw1Var2.H5) != null) {
-                    bw1Var2.k(t87Var2.e1(), 0, true, 0, true, 0);
+                if (b2 == 1 && (s87Var2 = bw1Var2.H5) != null) {
+                    bw1Var2.k(s87Var2.e1(), 0, true, 0, true, 0);
                     return true;
-                } else if (bw1Var2.x5 == null || b2 != 2 || (t87Var = bw1Var2.F5) == null) {
+                } else if (bw1Var2.x5 == null || b2 != 2 || (s87Var = bw1Var2.F5) == null) {
                     return false;
                 } else {
-                    bw1Var2.k(t87Var.e1(), 0, true, 0, true, 0);
+                    bw1Var2.k(s87Var.e1(), 0, true, 0, true, 0);
                     return true;
                 }
             default:
-                t87 t87Var3 = bw1Var.v5;
-                if (t87Var3 == null) {
+                s87 s87Var3 = bw1Var.v5;
+                if (s87Var3 == null) {
                     return false;
                 }
-                if (!ol.g(t87Var3.T0)) {
+                if (!ol.g(s87Var3.T0)) {
                     return true;
                 }
                 new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).k(false).j();

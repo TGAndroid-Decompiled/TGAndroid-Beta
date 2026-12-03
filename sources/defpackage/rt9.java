@@ -1,12 +1,29 @@
 package defpackage;
-public final class rt9 extends od0 {
+
+import java.nio.ByteBuffer;
+public final class rt9 {
+    public final int a;
+    public final int b;
+    public final int c;
     public final int d;
     public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+    public final Object f;
 
-    public rt9(boolean r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rt9.<init>(boolean, boolean):void");
+    public rt9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.f = bArr;
+        this.e = i6;
+    }
+
+    public rt9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = byteBuffer;
     }
 }

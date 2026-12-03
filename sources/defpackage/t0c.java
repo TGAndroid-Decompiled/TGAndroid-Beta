@@ -1,11 +1,11 @@
 package defpackage;
-public enum t0c extends q2c {
+public enum t0c extends p2c {
     public t0c() {
-        super("ScriptDataEscapedEndTagName", 26);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        q2c.b(a0cVar, jl1Var, q2c.L);
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        p2c.a(zzbVar, jl1Var, p2c.S, p2c.L);
     }
 }

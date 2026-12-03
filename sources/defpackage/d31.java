@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class d31 implements q99 {
+public final class d31 implements p99 {
     public final e31 a;
 
     public d31(e31 e31Var) {
@@ -14,14 +14,14 @@ public final class d31 implements q99 {
     }
 
     @Override
-    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
+    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
         boolean z3;
         e31 e31Var = this.a;
         e eVar = e31Var.f;
         if (e31Var.e == null) {
             return;
         }
-        long e = ygc.h(eVar.getCurrentAccount()).e();
+        long e = xgc.h(eVar.getCurrentAccount()).e();
         if ((eVar instanceof bw1) && ((bw1) eVar).a() == e) {
             z3 = true;
         } else {
@@ -33,15 +33,15 @@ public final class d31 implements q99 {
             TLRPC.Message message = new TLRPC.Message();
             message.dialog_id = eVar.getUserConfig().e();
             message.id = keyAt;
-            t87 t87Var = new t87(eVar.getCurrentAccount(), message, false, false);
+            s87 s87Var = new s87(eVar.getCurrentAccount(), message, false, false);
             ArrayList arrayList = new ArrayList();
-            arrayList.add(fa9Var);
-            eVar.getSendMessagesHelper().r0(t87Var, arrayList, fa9Var, false, false, e31Var.f, null);
+            arrayList.add(ea9Var);
+            eVar.getSendMessagesHelper().r0(s87Var, arrayList, ea9Var, false, false, e31Var.f, null);
             i = message.id;
         }
         e31Var.j();
         t31.e();
-        ol.e3(new c31(this, fa9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        ol.e3(new c31(this, ea9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
     @Override

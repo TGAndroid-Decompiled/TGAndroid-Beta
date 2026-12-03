@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import java.util.ArrayList;
-public final class rf2 implements wub {
+public final class rf2 implements vub {
     public boolean a = false;
     public final eg2 b;
 
@@ -33,12 +33,12 @@ public final class rf2 implements wub {
             }
             this.a = true;
         }
-        l79 l79Var = eg2Var.u1;
-        int i3 = xtb.Fi;
-        int v0 = xtb.v0(i3, eg2Var.H0);
+        k79 k79Var = eg2Var.u1;
+        int i3 = wtb.Fi;
+        int v0 = wtb.v0(i3, eg2Var.H0);
         eg2Var.Z1 = v0;
-        l79Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-        eg2Var.t0(xtb.v0(xtb.a7, eg2Var.H0));
+        k79Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+        eg2Var.t0(wtb.v0(wtb.a7, eg2Var.H0));
         if (eg2Var.E1) {
             for (int i4 = 0; i4 < cg2Var.b(); i4++) {
                 ((dg2) cg2Var.d.get(i4)).getClass();
@@ -52,15 +52,15 @@ public final class rf2 implements wub {
         eu euVar = eg2Var.O1;
         if (euVar != null) {
             int M = ol.M(0.0f);
-            int v02 = xtb.v0(xtb.d6, eg2Var.H0);
-            int o = lo2.o(xtb.v0(i3, eg2Var.H0), 76);
-            euVar.setBackground(xtb.i0(M, M, M, M, v02, o, o));
+            int v02 = wtb.v0(wtb.d6, eg2Var.H0);
+            int o = lo2.o(wtb.v0(i3, eg2Var.H0), 76);
+            euVar.setBackground(wtb.i0(M, M, M, M, v02, o, o));
         }
         un unVar = eg2Var.P1;
         if (unVar != null) {
-            unVar.setTextColor(xtb.v0(i3, eg2Var.H0));
+            unVar.setTextColor(wtb.v0(i3, eg2Var.H0));
         }
-        int v03 = xtb.v0(xtb.h5, eg2Var.H0);
+        int v03 = wtb.v0(wtb.h5, eg2Var.H0);
         eg2Var.a2 = v03;
         eg2Var.o0(v03);
     }

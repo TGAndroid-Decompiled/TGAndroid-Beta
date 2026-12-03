@@ -1,22 +1,20 @@
 package defpackage;
 
 import android.os.Parcel;
-public abstract class iye extends mad implements o3f {
-    public iye() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+import android.os.Parcelable;
+public final class iye extends c4 {
+    public static final Parcelable.Creator<iye> CREATOR = new yse((byte) 19);
+    public final boolean a;
+
+    public iye(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        bsd.b(parcel);
-        t((fhe) bsd.a(parcel, fhe.CREATOR));
-        return true;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

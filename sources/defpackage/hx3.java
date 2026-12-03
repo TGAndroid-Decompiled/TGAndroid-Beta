@@ -25,10 +25,10 @@ public final class hx3 extends WebView {
             case 1:
                 super.draw(canvas);
                 ViewParent parent = getParent();
-                qh8 qh8Var = (qh8) this.c;
-                if (parent != qh8Var && qh8Var.h.getVisibility() == 0) {
+                ph8 ph8Var = (ph8) this.c;
+                if (parent != ph8Var && ph8Var.h.getVisibility() == 0) {
                     canvas.drawColor(-16777216);
-                    qh8Var.j(canvas, getWidth(), getHeight());
+                    ph8Var.j(canvas, getWidth(), getHeight());
                     return;
                 }
                 return;

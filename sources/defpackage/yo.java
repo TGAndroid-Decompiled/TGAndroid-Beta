@@ -7,22 +7,22 @@ import android.graphics.drawable.Drawable;
 import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.CheckBox;
-public final class yo extends CheckBox implements yyb {
+public final class yo extends CheckBox implements xyb {
     public final ap a;
-    public final jx4 b;
+    public final ix4 b;
     public final br c;
     public up d;
 
     public yo(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968716);
-        wyb.a(context);
-        zwb.a(getContext(), this);
+        vyb.a(context);
+        ywb.a(getContext(), this);
         ap apVar = new ap(this);
         this.a = apVar;
         apVar.e(attributeSet, 2130968716);
-        jx4 jx4Var = new jx4(this);
-        this.b = jx4Var;
-        jx4Var.h(attributeSet, 2130968716);
+        ix4 ix4Var = new ix4(this);
+        this.b = ix4Var;
+        ix4Var.h(attributeSet, 2130968716);
         br brVar = new br(this);
         this.c = brVar;
         brVar.f(attributeSet, 2130968716);
@@ -42,9 +42,9 @@ public final class yo extends CheckBox implements yyb {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.b();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.b();
         }
         br brVar = this.c;
         if (brVar != null) {
@@ -63,17 +63,17 @@ public final class yo extends CheckBox implements yyb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            return jx4Var.f();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            return ix4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            return jx4Var.g();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            return ix4Var.g();
         }
         return null;
     }
@@ -111,18 +111,18 @@ public final class yo extends CheckBox implements yyb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.i();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.j(i);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.j(i);
         }
     }
 
@@ -164,20 +164,20 @@ public final class yo extends CheckBox implements yyb {
 
     @Override
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((xqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.p(colorStateList);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.q(mode);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.q(mode);
         }
     }
 
@@ -215,6 +215,6 @@ public final class yo extends CheckBox implements yyb {
 
     @Override
     public void setButtonDrawable(int i) {
-        setButtonDrawable(wxd.a(getContext(), i));
+        setButtonDrawable(vxd.a(getContext(), i));
     }
 }

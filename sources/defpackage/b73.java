@@ -23,9 +23,9 @@ public final class b73 extends AnimatorListenerAdapter {
             default:
                 d73Var.a(false);
                 d73Var.j = 0.0f;
-                r99 r99Var = d73Var.n;
-                r99Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                r99Var.setSkipDraw(false);
+                q99 q99Var = d73Var.n;
+                q99Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                q99Var.setSkipDraw(false);
                 d73Var.c.setVisibility(8);
                 d73Var.f();
                 return;

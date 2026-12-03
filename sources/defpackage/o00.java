@@ -5,12 +5,12 @@ import android.content.Context;
 import android.content.Intent;
 public final class o00 extends BroadcastReceiver {
     public final o84 a;
-    public final tmb b;
-    public final qk4 c;
+    public final smb b;
+    public final pk4 c;
 
-    public o00(qk4 qk4Var, tmb tmbVar, o84 o84Var) {
-        this.c = qk4Var;
-        this.b = tmbVar;
+    public o00(pk4 pk4Var, smb smbVar, o84 o84Var) {
+        this.c = pk4Var;
+        this.b = smbVar;
         this.a = o84Var;
     }
 

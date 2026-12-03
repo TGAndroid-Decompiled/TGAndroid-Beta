@@ -1,36 +1,30 @@
 package defpackage;
-public final class yef extends dqf {
-    private static final yef zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? dqfVar = new dqf();
-        zzb = dqfVar;
-        dqf.e(yef.class, dqfVar);
+import java.util.Arrays;
+public final class yef {
+    public final vef a;
+    public final Integer b;
+
+    public yef(pib pibVar) {
+        this.a = (vef) pibVar.b;
+        this.b = (Integer) pibVar.c;
     }
 
-    @Override
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cqf(zzb);
-                }
-                return new dqf();
-            }
-            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", gl2.s, "zzh"});
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (byte) 1;
+        if (!(obj instanceof yef)) {
+            return false;
+        }
+        yef yefVar = (yef) obj;
+        if (p1f.a(this.a, yefVar.a) && p1f.a(this.b, yefVar.b) && p1f.a(null, null) && p1f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

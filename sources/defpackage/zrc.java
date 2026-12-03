@@ -1,27 +1,31 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
-public final class zrc implements jic {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class zrc implements RequestDelegate {
     public final byte a;
     public final VoIPService b;
+    public final oj7 c;
 
-    public zrc(VoIPService voIPService, byte b) {
+    public zrc(VoIPService voIPService, oj7 oj7Var, byte b) {
         this.a = b;
         this.b = voIPService;
+        this.c = oj7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
+        oj7 oj7Var = this.c;
         VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                voIPService.lambda$startOutgoingCall$11(oj7Var, tLObject, tL_error);
                 return;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                voIPService.lambda$acceptIncomingCall$100(oj7Var, tLObject, tL_error);
                 return;
         }
     }

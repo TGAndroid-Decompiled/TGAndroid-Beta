@@ -1,14 +1,6 @@
 package defpackage;
-public final class pte {
-    public final j4f a;
-    public final rse b;
-    public final dse c;
-    public final pze d;
-
-    public pte(hea heaVar) {
-        this.a = (j4f) heaVar.a;
-        this.b = (rse) heaVar.b;
-        this.c = (dse) heaVar.c;
-        this.d = (pze) heaVar.d;
+public abstract class pte {
+    public static final java.io.Serializable a(defpackage.ep4 r4, defpackage.fp4 r5, defpackage.wy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.a(ep4, fp4, wy2):java.io.Serializable");
     }
 }

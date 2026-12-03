@@ -29,7 +29,7 @@ public final class ph3 implements DialogInterface.OnDismissListener {
             default:
                 ImageView imageView = ((PhotoViewer) obj).E3;
                 if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new v58(this, (byte) 16)).setDuration(150L).start();
+                    imageView.animate().alpha(0.0f).withEndAction(new u58(this, (byte) 16)).setDuration(150L).start();
                     return;
                 }
                 return;

@@ -15,21 +15,21 @@ public final class h92 implements s42 {
     @Override
     public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         String str2;
-        yn9 yn9Var = this.b.K;
+        xn9 xn9Var = this.b.K;
         if (!arrayList.isEmpty()) {
-            yn9Var.e2((String) arrayList.get(0));
+            xn9Var.e2((String) arrayList.get(0));
         } else if (!arrayList3.isEmpty()) {
-            t87 t87Var = (t87) arrayList3.get(0);
-            yn9Var.getClass();
-            if (t87Var != null && t87Var.F0() != null) {
-                TLRPC.Document F0 = t87Var.F0();
-                TLRPC.Message message = t87Var.k;
+            s87 s87Var = (s87) arrayList3.get(0);
+            xn9Var.getClass();
+            if (s87Var != null && s87Var.F0() != null) {
+                TLRPC.Document F0 = s87Var.F0();
+                TLRPC.Message message = s87Var.k;
                 if (message != null) {
                     str2 = message.attachPath;
                 } else {
                     str2 = null;
                 }
-                yn9Var.f2(F0, str2);
+                xn9Var.f2(F0, str2);
             }
         }
         this.a.W(true);
@@ -42,7 +42,7 @@ public final class h92 implements s42 {
             intent.setType("*/*");
             this.b.d.k1.startActivityForResult(intent, 21);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

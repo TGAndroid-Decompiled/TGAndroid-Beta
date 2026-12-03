@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import android.view.WindowInsets;
-public final class j03 implements kt4, lw7 {
+public final class j03 implements jt4, kw7 {
     public final o03 a;
 
     public j03(o03 o03Var) {
@@ -24,18 +24,18 @@ public final class j03 implements kt4, lw7 {
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
+    public final d9d p0(View view, d9d d9dVar) {
         boolean z;
-        WindowInsets g = e9dVar.g();
+        WindowInsets g = d9dVar.g();
         o03 o03Var = this.a;
         o03Var.m0(g);
         cn0 cn0Var = o03Var.P1;
-        if (e9dVar.a.f(8).d > 0) {
+        if (d9dVar.a.f(8).d > 0) {
             z = true;
         } else {
             z = false;
         }
         cn0Var.a(z, true);
-        return e9d.b;
+        return d9d.b;
     }
 }

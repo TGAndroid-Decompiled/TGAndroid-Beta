@@ -1,136 +1,130 @@
 package defpackage;
 
 import android.os.Bundle;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.ui.ActionBar.e;
-public final class vka implements Runnable {
-    public final byte a;
-    public final uoa b;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
+public final class vka implements os4, mj7, ll3 {
+    public final toa a;
 
-    public vka(uoa uoaVar, byte b) {
-        this.a = b;
-        this.b = uoaVar;
+    public vka(toa toaVar) {
+        this.a = toaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        uoa uoaVar = this.b;
-        switch (b) {
-            case 0:
-                uoaVar.p2 = (int) uoaVar.S0.c(uoa.v2);
-                uoaVar.n();
-                if (uoaVar.b0 != null) {
-                    uoaVar.F1();
-                }
-                ona[] onaVarArr = uoaVar.n0;
-                if (onaVarArr != null) {
-                    for (ona onaVar : onaVarArr) {
-                        if (onaVar != null) {
-                            int paddingTop = onaVar.h.getPaddingTop();
-                            yla ylaVar = onaVar.h;
-                            int paddingLeft = ylaVar.getPaddingLeft();
-                            int T = uoaVar.T(onaVar.F);
-                            int paddingRight = onaVar.h.getPaddingRight();
-                            yla ylaVar2 = onaVar.h;
-                            int S = uoaVar.S(uoaVar.s0());
-                            ylaVar2.i3 = S;
-                            ylaVar.setPadding(paddingLeft, T, paddingRight, S);
-                            ol.K(onaVar.h, new yka(onaVar, paddingTop - onaVar.h.getPaddingTop(), (byte) 0));
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                qj.P(uoaVar.getContext(), uoaVar.y1, uoaVar.I1, new wka(uoaVar));
-                return;
-            case 2:
-                Bundle j = ny6.j(2, "type");
-                j.putLong("dialog_id", -uoaVar.g1.id);
-                dq6 dq6Var = new dq6(j, null);
-                dq6Var.c = uoaVar.g1;
-                uoaVar.y1.presentFragment(dq6Var);
-                return;
-            case 3:
-                e eVar = uoaVar.y1;
-                ohb D = ohb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
-                long j2 = uoaVar.m1;
-                String currentLang = uoaVar.a0.getCurrentLang();
-                D.w0 = j2;
-                D.x0 = currentLang;
-                D.R(null);
-                D.w0 = j2;
-                D.x0 = currentLang;
-                return;
-            case 4:
-                uoaVar.a0.f();
-                return;
-            case 5:
-                qla qlaVar = uoaVar.a0;
-                if (qlaVar.d()) {
-                    qlaVar.h();
-                    return;
-                } else {
-                    qlaVar.f();
-                    return;
-                }
-            case 6:
-                qla qlaVar2 = uoaVar.a0;
-                qlaVar2.b(qlaVar2.getCurrentLang());
-                return;
-            case 7:
-                e eVar2 = uoaVar.y1;
-                eVar2.getMessagesController().a5(false);
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", eVar2.getUserConfig().e());
-                eVar2.presentFragment(new bw1(bundle), true);
-                return;
-            case 8:
-                e eVar3 = uoaVar.y1;
-                try {
-                    hw6 mediaDataController = eVar3.getMediaDataController();
-                    long e = eVar3.getUserConfig().e();
-                    Pattern pattern = hw6.U1;
-                    mediaDataController.z0(e, 0, null);
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
-            case 9:
-                e eVar4 = uoaVar.y1;
-                TLRPC.User f = eVar4.getUserConfig().f();
-                qj.r(eVar4, false, null, f, false, true, false, true, new k2a(uoaVar, f, (byte) 5));
-                return;
-            case 10:
-                rla rlaVar = uoaVar.b0;
-                rlaVar.getClass();
-                rlaVar.h(new ty8(rlaVar, (byte) 1), null);
-                return;
-            case 11:
-                uoaVar.b0.setReordering(true);
-                return;
-            case 12:
-                if (!uoaVar.n0()) {
-                    uoaVar.C1();
-                    return;
-                }
-                return;
-            case 13:
-                uoaVar.l1(false);
-                bra braVar = uoaVar.I;
-                if (braVar != null) {
-                    braVar.w(true);
-                } else {
-                    uoaVar.H.r(true);
-                }
-                uoaVar.d1 = 0;
-                return;
-            default:
-                uoaVar.g0();
-                return;
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final void a(String str) {
+        this.a.w0(str);
+    }
+
+    public final void b(boolean z) {
+        toa toaVar = this.a;
+        if (!z) {
+            toaVar.requestLayout();
         }
+        toaVar.setVisibleHeight(toaVar.Q1);
+    }
+
+    @Override
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
+        UndoView undoView;
+        toa toaVar = this.a;
+        SparseArray[] sparseArrayArr = toaVar.c1;
+        e eVar = toaVar.y1;
+        ArrayList arrayList2 = new ArrayList();
+        boolean z3 = true;
+        int i3 = 1;
+        while (true) {
+            int i4 = 0;
+            if (i3 < 0) {
+                break;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
+                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
+            }
+            Collections.sort(arrayList3);
+            int size = arrayList3.size();
+            while (i4 < size) {
+                Object obj = arrayList3.get(i4);
+                i4++;
+                Integer num = (Integer) obj;
+                if (num.intValue() > 0) {
+                    arrayList2.add((s87) sparseArrayArr[i3].get(num.intValue()));
+                }
+            }
+            sparseArrayArr[i3].clear();
+            i3--;
+        }
+        toaVar.d1 = 0;
+        toaVar.l1(false);
+        doa doaVar = toaVar.U;
+        if (doaVar != null) {
+            doaVar.x.clear();
+        }
+        UndoView undoView2 = null;
+        if (arrayList.size() <= 1 && ((nj7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
+            long j = ((nj7) arrayList.get(0)).a;
+            Bundle l = wt2.l("scrollToTopOnResume", true);
+            if (uh3.B(j)) {
+                l.putInt("enc_id", (int) (j & 4294967295L));
+            } else {
+                if (uh3.D(j)) {
+                    l.putLong("user_id", j);
+                } else {
+                    l.putLong("chat_id", -j);
+                }
+                if (!eVar.getMessagesController().C(l, rl3Var, null, null)) {
+                    return true;
+                }
+            }
+            eVar.getNotificationCenter().k(ds7.s, new Object[0]);
+            bw1 bw1Var = new bw1(l);
+            jr4.a(bw1Var, (nj7) arrayList.get(0));
+            rl3Var.presentFragment(bw1Var, true);
+            bw1Var.cc(arrayList2);
+            return true;
+        }
+        toaVar.J1(true);
+        int i6 = 0;
+        while (i6 < arrayList.size()) {
+            long j2 = ((nj7) arrayList.get(i6)).a;
+            if (charSequence != null) {
+                eVar.getSendMessagesHelper().q0(ada.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
+            i6++;
+            z3 = z3;
+            undoView2 = undoView2;
+        }
+        boolean z4 = z3;
+        UndoView undoView3 = undoView2;
+        rl3Var.finishFragment();
+        if (eVar instanceof ProfileActivity) {
+            undoView = ((ProfileActivity) eVar).M;
+        } else {
+            undoView = undoView3;
+        }
+        if (undoView != null) {
+            if (arrayList.size() == z4) {
+                undoView.m(((nj7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
+                return z4;
+            }
+            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
+            return z4;
+        }
+        return z4;
+    }
+
+    @Override
+    public final boolean t(rl3 rl3Var) {
+        return false;
     }
 }

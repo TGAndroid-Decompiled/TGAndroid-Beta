@@ -1,98 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wf7 implements RequestDelegate {
-    public final byte a;
-    public final y71 b;
+public final class wf7 extends z71 {
+    public final yg7 e;
 
-    public wf7(y71 y71Var, byte b) {
-        this.a = b;
-        this.b = y71Var;
+    public wf7(yg7 yg7Var) {
+        this.e = yg7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        TLRPC.TL_help_appConfig tL_help_appConfig;
-        int i2;
-        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
-        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
-        byte b = this.a;
-        boolean z = true;
-        String str = "";
-        y71 y71Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
-                    Boolean bool = Boolean.TRUE;
-                    y71Var.a(bool, null, 0L, bool);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
-                    y71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    ve4.d("getting appconfig error ".concat(str));
-                    Boolean bool2 = Boolean.FALSE;
-                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                        z = false;
-                    }
-                    y71Var.a(bool2, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 1:
-                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
-                    Boolean bool3 = Boolean.TRUE;
-                    y71Var.a(bool3, null, 0L, bool3);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
-                    y71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    ve4.d("getting available effects error ".concat(str));
-                    Boolean bool4 = Boolean.FALSE;
-                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                        z = false;
-                    }
-                    y71Var.a(bool4, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 2:
-                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
-                    Boolean bool5 = Boolean.TRUE;
-                    y71Var.a(bool5, null, 0L, bool5);
-                    return;
-                }
-                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
-                Boolean bool6 = Boolean.FALSE;
-                if (z2) {
-                    y71Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
-                    return;
-                }
-                y71Var.a(bool6, null, 0L, Boolean.TRUE);
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
-                    Boolean bool7 = Boolean.TRUE;
-                    y71Var.a(bool7, null, 0L, bool7);
-                    return;
-                }
-                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
-                Boolean bool8 = Boolean.FALSE;
-                if (z3) {
-                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
-                    y71Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
-                    return;
-                }
-                y71Var.a(bool8, null, 0L, Boolean.TRUE);
-                return;
-        }
+    public final void e(int i, Object obj, iic iicVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.c(new uf7(i, (f) iicVar, (byte) 0));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, y71 y71Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
+        tL_help_getAppConfig.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new vf7(y71Var, (byte) 0));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        oj7.a0(i).a.c(new en3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Integer num = (Integer) obj;
+        return false;
     }
 }

@@ -23,17 +23,17 @@ public final class yy3 extends TimerTask {
                 ol.d3(new xx3(this, (byte) 4));
                 return;
             case 1:
-                if (((uj6) obj).O != null) {
-                    ol.d3(new qc6(this, (byte) 10));
+                if (((tj6) obj).O != null) {
+                    ol.d3(new pc6(this, (byte) 10));
                     return;
                 }
                 return;
             case 2:
-                ol.d3(new of7(this, (byte) 29));
+                ol.d3(new nf7(this, (byte) 29));
                 return;
             case 3:
                 try {
-                    Socket socket = ((la9) obj).a.a.g;
+                    Socket socket = ((ka9) obj).a.a.g;
                     if (socket != null) {
                         socket.close();
                         return;
@@ -43,22 +43,22 @@ public final class yy3 extends TimerTask {
                     return;
                 }
             default:
-                yx6 yx6Var = (yx6) obj;
-                ArrayDeque arrayDeque = yx6Var.h;
-                if (!arrayDeque.isEmpty() && yx6Var.k == null && yx6Var.b != 0) {
-                    ff9 ff9Var = yx6Var.c;
+                xx6 xx6Var = (xx6) obj;
+                ArrayDeque arrayDeque = xx6Var.h;
+                if (!arrayDeque.isEmpty() && xx6Var.k == null && xx6Var.b != 0) {
+                    ef9 ef9Var = xx6Var.c;
                     int[] e = qe1.e(arrayDeque);
-                    ff9Var.getClass();
-                    v2f.e("Must be called from the main thread.");
-                    if (!ff9Var.w()) {
-                        basePendingResult = ff9.t();
+                    ef9Var.getClass();
+                    u2f.e("Must be called from the main thread.");
+                    if (!ef9Var.w()) {
+                        basePendingResult = ef9.t();
                     } else {
-                        ald aldVar = new ald(ff9Var, e);
-                        ff9.x(aldVar);
-                        basePendingResult = aldVar;
+                        zkd zkdVar = new zkd(ef9Var, e);
+                        ef9.x(zkdVar);
+                        basePendingResult = zkdVar;
                     }
-                    yx6Var.k = basePendingResult;
-                    basePendingResult.i(new tgf(yx6Var, (byte) 1));
+                    xx6Var.k = basePendingResult;
+                    basePendingResult.i(new sgf(xx6Var, (byte) 1));
                     arrayDeque.clear();
                     return;
                 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class ai1 implements lic {
+public final class ai1 implements kic {
     public final xi1 a;
     public final int b;
     public final View c;
@@ -33,7 +33,7 @@ public final class ai1 implements lic {
             if (l.longValue() == 0) {
                 xi1Var.E = null;
             } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = zg7.p0(tL_starGiftUnique);
+                TLRPC.TL_emojiStatusCollectible p0 = yg7.p0(tL_starGiftUnique);
                 if (num != null) {
                     p0.flags |= 1;
                     p0.until = num.intValue();

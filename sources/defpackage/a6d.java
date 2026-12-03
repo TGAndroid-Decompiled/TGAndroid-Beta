@@ -1,228 +1,74 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import java.net.URLEncoder;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.ui.ActionBar.e;
-public final class a6d extends e {
-    public WebView a;
-    public r7 b;
-    public ty2 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final t87 n;
-    public final String r;
-    public ppa s;
+import java.util.regex.Pattern;
+public final class a6d {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final c38 a = new c38();
+    public final StringBuilder b = new StringBuilder();
 
-    public a6d(String str, String str2, String str3, String str4, t87 t87Var) {
-        super(null);
-        String i;
-        this.s = new ppa(this, (byte) 19);
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.n = t87Var;
-        this.r = str4;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(zg7.s1(this.currentAccount).N2);
-        sb.append("/");
-        sb.append(str2);
-        if (TextUtils.isEmpty(str4)) {
-            i = "";
-        } else {
-            i = z00.i("?game=", str4);
+    public static String a(c38 c38Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = c38Var.b;
+        int i2 = c38Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) c38Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
         }
-        sb.append(i);
-        this.h = sb.toString();
+        c38Var.O(i - c38Var.b);
+        return sb.toString();
     }
 
-    public static void a0(String str, t87 t87Var, Activity activity, String str2, String str3) {
-        String str4;
-        String str5;
-        try {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
-            String string = sharedPreferences.getString(String.valueOf(t87Var.e1()), null);
-            String str6 = "";
-            if (string == null) {
-                str4 = "";
-            } else {
-                str4 = string;
-            }
-            StringBuilder sb = new StringBuilder(str4);
-            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
-            if (string == null) {
-                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-                for (int i = 0; i < 20; i++) {
-                    sb.append(cArr[Utilities.b.nextInt(52)]);
-                }
-            }
-            sb2.append((CharSequence) sb);
-            int indexOf = str.indexOf(35);
-            if (indexOf < 0) {
-                str5 = str + "#" + ((Object) sb2);
-            } else {
-                String substring = str.substring(indexOf + 1);
-                if (substring.indexOf(61) < 0 && substring.indexOf(63) < 0) {
-                    if (substring.length() > 0) {
-                        str5 = str + "?" + ((Object) sb2);
-                    } else {
-                        str5 = str + ((Object) sb2);
+    public static String b(c38 c38Var, StringBuilder sb) {
+        c(c38Var);
+        if (c38Var.a() == 0) {
+            return null;
+        }
+        String a = a(c38Var, sb);
+        if (!a.isEmpty()) {
+            return a;
+        }
+        return String.valueOf((char) c38Var.A());
+    }
+
+    public static void c(c38 c38Var) {
+        while (true) {
+            for (boolean z = true; c38Var.a() > 0 && z; z = false) {
+                int i = c38Var.b;
+                byte[] bArr = c38Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = c38Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            c38Var.O(i2 - c38Var.b);
+                        }
                     }
                 } else {
-                    str5 = str + "&" + ((Object) sb2);
+                    c38Var.O(1);
                 }
             }
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
-            SerializedData serializedData = new SerializedData(t87Var.k.getObjectSize());
-            t87Var.k.serializeToStream(serializedData);
-            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
-            String str7 = ((Object) sb) + "_link";
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append("https://");
-            sb3.append(zg7.s1(t87Var.K1).N2);
-            sb3.append("/");
-            sb3.append(str3);
-            if (!TextUtils.isEmpty(str2)) {
-                str6 = "?game=" + str2;
-            }
-            sb3.append(str6);
-            edit.putString(str7, sb3.toString());
-            edit.commit();
-            k11.q(activity, str5, false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.I7));
-        hashSet.add(Integer.valueOf(xtb.H7));
-        hashSet.add(Integer.valueOf(xtb.d6));
-        hashSet.add(Integer.valueOf(xtb.E7));
-        hashSet.add(Integer.valueOf(xtb.D7));
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.v8));
-        hashSet.add(Integer.valueOf(xtb.s8));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new y5d(this));
-        r6 w = this.actionBar.w();
-        this.b = w.g(1, 2131232746, ol.M(54.0f));
-        w.a(0, 2131231250).e(2, 2131232273, pf6.M0(2131747510, null));
-        this.actionBar.setTitle(this.f);
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        aVar.setSubtitle("@" + this.e);
-        ty2 ty2Var = new ty2(context, 1);
-        this.c = ty2Var;
-        this.b.addView(ty2Var, tye.c(-1.0f, -1));
-        this.c.setAlpha(0.0f);
-        this.c.setScaleX(0.1f);
-        this.c.setScaleY(0.1f);
-        this.c.setVisibility(4);
-        ol.u(context, true);
-        WebView webView = new WebView(context);
-        this.a = webView;
-        webView.getSettings().setJavaScriptEnabled(true);
-        this.a.getSettings().setDomStorageEnabled(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.a.setLayerType(2, null);
-        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
-        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        this.a.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
-        this.a.addJavascriptInterface(new z5d(this), "TelegramWebviewProxy");
-        this.a.setWebViewClient(new ev(this, (byte) 4));
-        frameLayout.addView(this.a, tye.c(-1.0f, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new xub(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.G8));
-        arrayList.add(new xub(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.E8));
-        arrayList.add(new xub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.F8));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        ol.u(getParentActivity(), false);
-        ol.r(this.s);
-        this.a.setLayerType(0, null);
-        this.s = null;
-        try {
-            ViewParent parent = this.a.getParent();
-            if (parent != null) {
-                ((FrameLayout) parent).removeView(this.a);
-            }
-            this.a.stopLoading();
-            this.a.loadUrl("about:blank");
-            this.a.destroy();
-            this.a = null;
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        ol.r(this.s);
-        this.s.run();
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.M(xtb.w0(null, xtb.G8, false), false);
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        WebView webView;
-        if (z && !z2 && (webView = this.a) != null) {
-            webView.loadUrl(this.d);
+            return;
         }
     }
 }

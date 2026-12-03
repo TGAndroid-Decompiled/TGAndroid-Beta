@@ -1,127 +1,139 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class t4b extends FrameLayout {
-    public final stb a;
-    public final Drawable b;
-    public final Drawable c;
-    public final TextView d;
-    public final un e;
-    public SpannableString f;
-    public boolean h;
-    public int n;
-    public final tm r;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class t4b extends LinearLayout implements zr7 {
+    public long a;
+    public final int b;
+    public final gi2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    public t4b(Context context, stb stbVar) {
+    public t4b(int i, rtb rtbVar, Context context) {
         super(context);
-        int i;
-        this.r = new tm(this, 0L, 500L, j63.h);
-        this.a = stbVar;
-        Drawable e = z00.e(context, 2131232780);
-        this.b = e;
-        vub.x(this, e, xtb.h5, stbVar, PorterDuff.Mode.SRC_IN);
-        this.c = z00.e(context, 2131232779);
-        setWillNotDraw(false);
+        this.e = -1L;
+        this.b = i;
+        this.a = xgc.h(i).e();
+        setOrientation(1);
+        setGravity(21);
         TextView textView = new TextView(context);
-        this.d = textView;
-        op8.v(textView, 1, 15.0f);
-        vub.X(textView, xtb.G6, stbVar);
-        addView(textView, tye.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
-        un unVar = new un(context, false, false, false);
-        this.e = unVar;
-        unVar.setTextSize(ol.M(15.0f));
-        vub.U(unVar, xtb.z6, stbVar);
-        if (pf6.a0) {
-            i = 3;
+        int i2 = wtb.G6;
+        uub.X(textView, i2, rtbVar);
+        wt2.r(13.0f, 1, 2131744798, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(ol.o());
+        addView(textView, sye.r(-2, -2, 5));
+        gi2 gi2Var = new gi2(this, context, context.getResources().getDrawable(2131232779).mutate());
+        this.c = gi2Var;
+        gi2Var.n = true;
+        gi2Var.getDrawable().r(false, true);
+        gi2Var.setTypeface(ol.o());
+        uub.U(gi2Var, i2, rtbVar);
+        gi2Var.setTextSize(ol.M(13.0f));
+        gi2Var.setGravity(5);
+        gi2Var.setPadding(ol.M(19.0f), 0, 0, 0);
+        addView(gi2Var, sye.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(ol.M(15.0f), ol.M(4.0f), ol.M(15.0f), ol.M(4.0f));
+    }
+
+    public final void a(boolean z) {
+        boolean z2;
+        long j;
+        boolean z3;
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        b3b v = b3b.v(i, false);
+        gi2 gi2Var = this.c;
+        gi2Var.a();
+        if (this.a == xgc.h(i).e()) {
+            z3 = !v.e;
+            j = v.m().amount;
         } else {
-            i = 5;
+            TLRPC.TL_payments_starsRevenueStats h = iu0.g(i).h(this.a, false);
+            if (h != null && h.status != null) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
+                j = tL_starsRevenueStatus.current_balance.amount;
+            } else {
+                j = 0;
+            }
+            z3 = z2;
         }
-        unVar.setGravity(i);
-        addView(unVar, tye.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new cja(this, (byte) 11));
+            this.f.addListener(new qb9(this, (byte) 21));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
+        }
+        if (z3) {
+            if (this.d == null) {
+                SpannableString spannableString = new SpannableString("x");
+                this.d = spannableString;
+                spannableString.setSpan(new xe6(ol.M(48.0f), gi2Var), 0, this.d.length(), 33);
+            }
+            gi2Var.c(this.d, z, true);
+            this.e = -1L;
+            return;
+        }
+        gi2Var.setText(of6.E(j, ' '));
+        this.e = j;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
-        float f2;
-        Paint paint;
-        int i;
-        super.onDraw(canvas);
-        float e = this.r.e(false, this.n);
-        if (pf6.a0) {
-            f = -1.0f;
-        } else {
-            f = 1.0f;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ds7.z3) {
+            a(true);
+        } else if (i == ds7.D3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
         }
-        float M2 = ol.M(24.0f);
-        float M3 = ol.M(24.0f);
-        float M4 = ol.M(2.5f);
-        if (pf6.a0) {
-            M = (getWidth() - ol.M(19.0f)) - M2;
-        } else {
-            M = ol.M(19.0f);
-        }
-        int ceil = (int) Math.ceil(e);
-        while (true) {
-            ceil--;
-            f2 = 0.0f;
-            if (ceil < 0) {
-                break;
-            }
-            float i2 = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f3 = (((ceil - 1) - (1.0f - i2)) * M4 * f) + M;
-            float measuredHeight = (getMeasuredHeight() - M3) / 2.0f;
-            int i3 = (int) f3;
-            int i4 = (int) measuredHeight;
-            int i5 = (int) (f3 + M2);
-            int i6 = (int) (measuredHeight + M3);
-            Drawable drawable = this.b;
-            drawable.setBounds(i3, i4, i5, i6);
-            int i7 = (int) (i2 * 255.0f);
-            drawable.setAlpha(i7);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i3, i4, i5, i6);
-            drawable2.setAlpha(i7);
-            drawable2.draw(canvas);
-        }
-        if (this.h) {
-            stb stbVar = this.a;
-            if (stbVar != null) {
-                paint = stbVar.e("paintDivider");
-            } else {
-                paint = null;
-            }
-            if (paint == null) {
-                paint = xtb.j0;
-            }
-            Paint paint2 = paint;
-            if (!pf6.a0) {
-                f2 = ol.M(22.0f);
-            }
-            float measuredHeight2 = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (pf6.a0) {
-                i = ol.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f2, measuredHeight2, measuredWidth - i, getMeasuredHeight(), paint2);
-        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        ds7.f(i).b(this, ds7.z3);
+        ds7.f(i).b(this, ds7.D3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        ds7.f(i).n(this, ds7.z3);
+        ds7.f(i).n(this, ds7.D3);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
+        }
     }
 }

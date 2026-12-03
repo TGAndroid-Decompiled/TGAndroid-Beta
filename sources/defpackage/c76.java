@@ -1,4 +1,13 @@
 package defpackage;
-public interface c76 extends e76 {
-    void b(f76 f76Var, v66 v66Var);
+
+import android.app.Activity;
+import android.content.Intent;
+public interface c76 {
+    void a(String str, y66 y66Var);
+
+    y66 b(Class cls, String str);
+
+    Activity e();
+
+    void startActivityForResult(Intent intent, int i);
 }

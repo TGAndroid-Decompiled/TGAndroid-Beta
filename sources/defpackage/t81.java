@@ -3,14 +3,14 @@ package defpackage;
 import android.content.Context;
 import android.widget.FrameLayout;
 public final class t81 extends FrameLayout {
-    public final mc9 a;
+    public final lc9 a;
 
-    public t81(mc9 mc9Var, Context context) {
+    public t81(lc9 lc9Var, Context context) {
         super(context);
-        this.a = mc9Var;
+        this.a = lc9Var;
         setClipChildren(false);
         setClipToPadding(false);
         setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(mc9Var, new FrameLayout.LayoutParams(-1, -1));
+        addView(lc9Var, new FrameLayout.LayoutParams(-1, -1));
     }
 }

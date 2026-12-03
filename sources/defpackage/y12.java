@@ -4,8 +4,8 @@ import android.content.Context;
 public final class y12 extends c02 {
     public final w22 z0;
 
-    public y12(w22 w22Var, stb stbVar, Context context) {
-        super(2131232714, stbVar, context, false);
+    public y12(w22 w22Var, rtb rtbVar, Context context) {
+        super(2131232714, rtbVar, context, false);
         this.z0 = w22Var;
     }
 
@@ -21,6 +21,6 @@ public final class y12 extends c02 {
 
     @Override
     public final int getFillColor() {
-        return xtb.v0(xtb.S5, this.z0.a);
+        return wtb.v0(wtb.S5, this.z0.a);
     }
 }

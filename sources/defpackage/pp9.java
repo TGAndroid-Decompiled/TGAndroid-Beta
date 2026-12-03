@@ -1,265 +1,139 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class pp9 extends np9 {
-    public final op9[] Z;
-    public final int a0;
-    public int b0;
-    public op9 c0;
-    public op9 d0;
-    public final sk2 e0;
+public final class pp9 extends ReplacementSpan {
+    public final np9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public pp9(rq9 rq9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
-        super(rq9Var, rect, i);
-        this.b0 = -1;
-        this.e0 = new sk2(new v59(this, (byte) 5));
-        this.Z = new op9[pageblockbuttonrow.buttons.size()];
-        int size = pageblockbuttonrow.buttons.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            op9[] op9VarArr = this.Z;
-            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
-            op9VarArr[i2] = new op9(rq9Var, i, rq9Var.l(pageButton.text, rq9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, anb.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new ua9(this, (byte) 14));
-        }
-        if (pageblockbuttonrow.align_left) {
-            this.a0 = 1;
-        } else if (pageblockbuttonrow.align_center) {
-            this.a0 = 3;
-        } else if (pageblockbuttonrow.align_right) {
-            this.a0 = 2;
+    public pp9(defpackage.qq9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp9.<init>(qq9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        np9 np9Var = this.a;
+        int i7 = np9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
         } else {
-            this.a0 = 4;
+            i6 = 0;
         }
-        l0(k0());
-    }
-
-    @Override
-    public final int J() {
-        int c;
-        op9[] op9VarArr = this.Z;
-        if (op9VarArr.length == 0) {
-            c = ol.M(this.a.M + 18);
-        } else {
-            c = op9VarArr[0].c();
-        }
-        Rect rect = this.b;
-        return ol.M(4.333f) + rect.top + c + rect.bottom;
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        return k0() + rect.left + rect.right;
-    }
-
-    @Override
-    public final boolean R() {
-        if (this.d0 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void U() {
-        op9[] op9VarArr;
-        for (op9 op9Var : this.Z) {
-            op9Var.a.k(this.Y);
-        }
-    }
-
-    @Override
-    public final void W() {
-        op9[] op9VarArr;
-        for (op9 op9Var : this.Z) {
-            op9Var.a.h(this.Y);
-        }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view == null) {
-            return false;
-        }
-        return this.e0.a(view, motionEvent);
-    }
-
-    public final op9 j0(float f, float f2) {
-        int c;
-        int i;
-        n0();
-        op9[] op9VarArr = this.Z;
-        if (op9VarArr.length == 0) {
-            c = ol.M(this.a.M + 18);
-        } else {
-            c = op9VarArr[0].c();
-        }
-        float J = (J() - c) / 2.0f;
-        if (f2 >= J && f2 <= J + c) {
-            for (op9 op9Var : op9VarArr) {
-                if (f >= op9Var.d && f <= i + op9Var.e) {
-                    return op9Var;
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            nq9[] nq9VarArr = (nq9[]) ((Spanned) charSequence).getSpans(i, i2, nq9.class);
+            int length = nq9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((nq9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
                 }
             }
-            return null;
         }
-        return null;
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        if (!np9Var.s) {
+            i8 = ol.M(1.0f);
+        }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (np9Var.c() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + np9Var.e, np9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        np9Var.a(canvas);
+        canvas.restore();
     }
 
-    public final int k0() {
-        op9[] op9VarArr = this.Z;
-        int length = op9VarArr.length;
-        if (length == 0) {
-            return 0;
-        }
-        int M = (length - 1) * ol.M(7.0f);
-        for (op9 op9Var : op9VarArr) {
-            M += op9Var.h();
-        }
-        return Math.min(this.c, M);
-    }
-
-    public final void l0(int i) {
-        int i2;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         boolean z;
         int i3;
         int i4;
         int i5;
         int i6;
-        this.b0 = i;
-        op9[] op9VarArr = this.Z;
-        int length = op9VarArr.length;
-        if (length != 0) {
-            int M = ol.M(7.0f);
-            int i7 = (length - 1) * M;
-            int max = Math.max(0, i - i7);
-            int i8 = 0;
-            for (op9 op9Var : op9VarArr) {
-                int h = op9Var.h();
-                op9Var.e = h;
-                i8 += h;
-            }
-            int i9 = this.a0;
-            if (i8 > max) {
-                int i10 = 0;
-                for (op9 op9Var2 : op9VarArr) {
-                    i10 += op9Var2.e - op9Var2.e();
-                }
-                if (i10 <= 0) {
-                    for (op9 op9Var3 : op9VarArr) {
-                        op9Var3.e = op9Var3.e();
-                    }
-                } else {
-                    int min = Math.min(i8 - max, i10);
-                    int i11 = 0;
-                    int i12 = 0;
-                    while (i11 < op9VarArr.length) {
-                        op9 op9Var4 = op9VarArr[i11];
-                        int e = op9Var4.e - op9Var4.e();
-                        if (i11 == op9VarArr.length - 1) {
-                            i6 = min - i12;
-                            i5 = i11;
-                        } else {
-                            i5 = i11;
-                            i6 = (int) ((min * e) / i10);
-                        }
-                        int min2 = Math.min(i6, e);
-                        op9Var4.e -= min2;
-                        i12 += min2;
-                        i11 = i5 + 1;
-                    }
-                }
-            } else if (i9 == 4) {
-                boolean[] zArr = new boolean[op9VarArr.length];
-                int length2 = op9VarArr.length;
-                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
-                    int i13 = max / length2;
-                    z = false;
-                    for (int i14 = 0; i14 < op9VarArr.length; i14++) {
-                        if (!zArr[i14] && (i3 = op9VarArr[i14].e) > i13) {
-                            zArr[i14] = true;
-                            max -= i3;
-                            length2--;
-                            z = true;
-                        }
-                    }
-                }
-                if (length2 > 0) {
-                    int i15 = max / length2;
-                    int i16 = max - (length2 * i15);
-                    for (int i17 = 0; i17 < op9VarArr.length; i17++) {
-                        if (!zArr[i17]) {
-                            op9 op9Var5 = op9VarArr[i17];
-                            int i18 = i16 - 1;
-                            if (i16 > 0) {
-                                i2 = 1;
-                            } else {
-                                i2 = 0;
-                            }
-                            op9Var5.e = i2 + i15;
-                            i16 = i18;
-                        }
-                    }
-                }
-            }
-            for (op9 op9Var6 : op9VarArr) {
-                i7 += op9Var6.e;
-            }
-            int F = op8.F(i9);
-            if (F != 1) {
-                if (F != 2) {
-                    i4 = 0;
-                } else {
-                    i4 = (i - i7) / 2;
-                }
-            } else {
-                i4 = i - i7;
-            }
-            for (op9 op9Var7 : op9VarArr) {
-                op9Var7.d = i4;
-                i4 += op9Var7.e + M;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = ol.M(8.0f);
+        int M2 = ol.M(10.0f);
+        np9 np9Var = this.a;
+        if (fontMetricsInt != null && np9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
             }
         }
-    }
-
-    public final void m0(op9 op9Var) {
-        op9 op9Var2 = this.c0;
-        if (op9Var2 != op9Var) {
-            if (op9Var2 != null) {
-                op9Var2.m(false);
-            }
-            this.c0 = op9Var;
-            if (op9Var != null) {
-                op9Var.m(true);
-            }
+        int i16 = np9Var.e;
+        if (!np9Var.s) {
+            i8 = ol.M(1.0f) << 1;
         }
-    }
-
-    public final void n0() {
-        rq9 rq9Var = this.a;
-        int i = rq9Var.C;
-        int i2 = rq9Var.S;
-        Rect rect = this.b;
-        int max = Math.max(0, ((((i + i2) + rq9Var.T) - (i2 << 1)) - rect.left) - rect.right);
-        if (this.b0 != max) {
-            l0(max);
-        }
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
-        op9[] op9VarArr;
-        n0();
-        for (op9 op9Var : this.Z) {
-            canvas.save();
-            canvas.translate(op9Var.d, Math.round((J() - op9Var.c()) / 2.0f));
-            op9Var.a(canvas);
-            canvas.restore();
-        }
+        return i16 + i8;
     }
 }

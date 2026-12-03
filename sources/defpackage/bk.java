@@ -3,25 +3,25 @@ package defpackage;
 import j$.util.Objects;
 public final class bk {
     public final long a;
-    public final xxb b;
+    public final wxb b;
     public final int c;
-    public final s37 d;
+    public final r37 d;
     public final long e;
-    public final xxb f;
+    public final wxb f;
     public final int g;
-    public final s37 h;
+    public final r37 h;
     public final long i;
     public final long j;
 
-    public bk(long j, xxb xxbVar, int i, s37 s37Var, long j2, xxb xxbVar2, int i2, s37 s37Var2, long j3, long j4) {
+    public bk(long j, wxb wxbVar, int i, r37 r37Var, long j2, wxb wxbVar2, int i2, r37 r37Var2, long j3, long j4) {
         this.a = j;
-        this.b = xxbVar;
+        this.b = wxbVar;
         this.c = i;
-        this.d = s37Var;
+        this.d = r37Var;
         this.e = j2;
-        this.f = xxbVar2;
+        this.f = wxbVar2;
         this.g = i2;
-        this.h = s37Var2;
+        this.h = r37Var2;
         this.i = j3;
         this.j = j4;
     }

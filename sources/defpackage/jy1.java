@@ -25,13 +25,13 @@ public final class jy1 implements oj {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        o79 o79Var = chatActivityEnterView.h1;
-        if (o79Var != null) {
-            o79Var.setRotation(0.0f);
-            o79 o79Var2 = chatActivityEnterView.h1;
-            o79Var2.setPivotX(o79Var2.getWidth() / 2.0f);
-            o79 o79Var3 = chatActivityEnterView.h1;
-            o79Var3.setPivotY(o79Var3.getHeight() / 2.0f);
+        n79 n79Var = chatActivityEnterView.h1;
+        if (n79Var != null) {
+            n79Var.setRotation(0.0f);
+            n79 n79Var2 = chatActivityEnterView.h1;
+            n79Var2.setPivotX(n79Var2.getWidth() / 2.0f);
+            n79 n79Var3 = chatActivityEnterView.h1;
+            n79Var3.setPivotY(n79Var3.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {
                 chatActivityEnterView.h1.setProgress(0.0f);
             }

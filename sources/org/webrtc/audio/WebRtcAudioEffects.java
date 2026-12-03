@@ -24,7 +24,7 @@ public class WebRtcAudioEffects {
         if (z) {
             return;
         }
-        b37.c("Expected condition to be true");
+        a37.c("Expected condition to be true");
     }
 
     private boolean effectTypeIsVoIP(UUID uuid) {

@@ -1,5 +1,5 @@
 package defpackage;
-public final class yp0 extends f67 {
+public final class yp0 extends e67 {
     public final bq0 p;
 
     public yp0(bq0 bq0Var) {

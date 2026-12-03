@@ -39,39 +39,39 @@ public final class wm1 implements View.OnClickListener {
                 String str = (String) serializable;
                 Pattern pattern = qj.a;
                 if (bw1Var.getParentActivity() != null) {
-                    ky0 i4 = op8.i(bw1Var.getParentActivity(), false, 1, null);
+                    ky0 i4 = np8.i(bw1Var.getParentActivity(), false, 1, null);
                     if (z) {
                         i = 2131752151;
                     } else {
                         i = 2131752150;
                     }
-                    i4.O = pf6.M0(i, null);
+                    i4.O = of6.M0(i, null);
                     i4.P = true;
                     LinearLayout linearLayout = new LinearLayout(bw1Var.getParentActivity());
                     linearLayout.setOrientation(1);
                     TextView textView = new TextView(bw1Var.getParentActivity());
-                    linearLayout.addView(textView, tye.t(-1, -1, 0, 21, 0, 21, 8));
-                    vub.X(textView, xtb.G6, null);
+                    linearLayout.addView(textView, sye.t(-1, -1, 0, 21, 0, 21, 8));
+                    uub.X(textView, wtb.G6, null);
                     textView.setTextSize(1, 16.0f);
-                    textView.setText(ol.T2(pf6.a0("ChatWithAdminMessage", null, 2131752149, str, pf6.s(i3, false))));
+                    textView.setText(ol.T2(of6.a0("ChatWithAdminMessage", null, 2131752149, str, of6.s(i3, false))));
                     TextView textView2 = new TextView(bw1Var.getParentActivity());
                     textView2.setPadding(ol.M(34.0f), 0, ol.M(34.0f), 0);
                     textView2.setGravity(17);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setTypeface(ol.o());
-                    textView2.setText(pf6.M0(2131749020, null));
-                    vub.X(textView2, xtb.Ji, null);
+                    textView2.setText(of6.M0(2131749020, null));
+                    uub.X(textView2, wtb.Ji, null);
                     int M = ol.M(8.0f);
-                    int i5 = xtb.Fi;
-                    int w0 = xtb.w0(null, i5, false);
-                    int i6 = xtb.Hi;
-                    int w02 = xtb.w0(null, i6, false);
-                    eg0 i0 = xtb.i0(M, M, M, M, w0, w02, w02);
-                    rub M2 = vub.M(i5);
-                    rub M3 = vub.M(i6);
+                    int i5 = wtb.Fi;
+                    int w0 = wtb.w0(null, i5, false);
+                    int i6 = wtb.Hi;
+                    int w02 = wtb.w0(null, i6, false);
+                    eg0 i0 = wtb.i0(M, M, M, M, w0, w02, w02);
+                    qub M2 = uub.M(i5);
+                    qub M3 = uub.M(i6);
                     textView2.setBackground(i0);
-                    vub.j(textView2, i0, M2, M3, null);
-                    linearLayout.addView(textView2, tye.t(-1, 48, 0, 16, 12, 16, 8));
+                    uub.j(textView2, i0, M2, M3, null);
+                    linearLayout.addView(textView2, sye.t(-1, 48, 0, 16, 12, 16, 8));
                     i4.N = linearLayout;
                     i4.show();
                     textView2.setOnClickListener(new yg(i4, (byte) 0));
@@ -81,12 +81,12 @@ public final class wm1 implements View.OnClickListener {
             default:
                 rl3 rl3Var = (rl3) eVar;
                 ArrayList arrayList = (ArrayList) serializable;
-                String M0 = pf6.M0(2131743548, null);
-                int i7 = xtb.xj;
+                String M0 = of6.M0(2131743548, null);
+                int i7 = wtb.xj;
                 SpannableStringBuilder O2 = ol.O2(M0, i7, 0, new aj3(rl3Var, (byte) 19), null);
                 SpannableString spannableString = new SpannableString(">");
                 mo2 mo2Var = new mo2(2131230878, 0);
-                mo2Var.y = xtb.w0(null, i7, false);
+                mo2Var.y = wtb.w0(null, i7, false);
                 mo2Var.I = 0.7f;
                 mo2Var.J = 0.7f;
                 mo2Var.F = ol.M(12.0f);
@@ -98,9 +98,9 @@ public final class wm1 implements View.OnClickListener {
                 } else {
                     i2 = 2131743550;
                 }
-                b0.I(2131623990, pf6.M0(i2, null), O2).j();
-                zg7.s1(i3).R1().f(true, arrayList, new z5c((byte) 1));
-                zg7.s1(i3).R1().a();
+                b0.I(2131623990, of6.M0(i2, null), O2).j();
+                yg7.s1(i3).R1().f(true, arrayList, new y5c((byte) 1));
+                yg7.s1(i3).R1().a();
                 return;
         }
     }

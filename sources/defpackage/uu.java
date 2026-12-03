@@ -13,6 +13,6 @@ public final class uu extends kp {
     public final int i(int i) {
         yu yuVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = yuVar.s.items;
-        return ((l87) yuVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((k87) yuVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

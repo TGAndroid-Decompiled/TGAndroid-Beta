@@ -33,8 +33,8 @@ public final class ys0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ys0.run():void");
     }
 
-    public ys0(mq5 mq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = mq5Var;
+    public ys0(lq5 lq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = lq5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -44,13 +44,13 @@ public final class ys0 implements Runnable {
         this.c = j;
     }
 
-    public ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, stb stbVar, zu0 zu0Var, p pVar) {
+    public ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, rtb rtbVar, zu0 zu0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
         this.e = pdVar;
         this.f = context;
         this.c = j;
-        this.h = stbVar;
+        this.h = rtbVar;
         this.n = zu0Var;
         this.r = pVar;
     }

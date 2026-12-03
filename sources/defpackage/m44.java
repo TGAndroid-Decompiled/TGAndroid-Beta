@@ -11,7 +11,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class m44 extends lc9 {
+public final class m44 extends kc9 {
     public boolean E;
     public int M;
     public int N;
@@ -52,8 +52,8 @@ public final class m44 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 7) {
+    public final boolean D(od9 od9Var) {
+        if (od9Var.f == 7) {
             return true;
         }
         return false;
@@ -134,7 +134,7 @@ public final class m44 extends lc9 {
                 sparseArray2.put(i8, "packs");
                 int i9 = this.y;
                 this.y = i9 + 1;
-                sparseArray2.put(i9, pf6.G(this.e.count, "Stickers", new Object[0]));
+                sparseArray2.put(i9, of6.G(this.e.count, "Stickers", new Object[0]));
                 i4 = 3;
             } else {
                 i4 = 1;
@@ -153,7 +153,7 @@ public final class m44 extends lc9 {
                 sparseArray2.put(i12, document);
                 ArrayList arrayList2 = arrayList;
                 int i14 = i10;
-                TLRPC.TL_messages_stickerSet p0 = hw6.d0(i5).p0(hw6.r0(document));
+                TLRPC.TL_messages_stickerSet p0 = gw6.d0(i5).p0(gw6.r0(document));
                 if (p0 != null) {
                     sparseArray4.put(i12, p0);
                 }
@@ -190,7 +190,7 @@ public final class m44 extends lc9 {
             if (!isEmpty) {
                 int i18 = this.y;
                 this.y = i18 + 1;
-                sparseArray2.put(i18, pf6.M0(2131744517, null));
+                sparseArray2.put(i18, of6.M0(2131744517, null));
                 int i19 = i + 1;
                 int size3 = this.J.size();
                 int i20 = 0;
@@ -220,7 +220,7 @@ public final class m44 extends lc9 {
                         sparseArray2.put(i24, document2);
                         String str4 = str;
                         int i27 = i19;
-                        TLRPC.TL_messages_stickerSet p02 = hw6.d0(i2).p0(hw6.r0(document2));
+                        TLRPC.TL_messages_stickerSet p02 = gw6.d0(i2).p0(gw6.r0(document2));
                         if (p02 != null) {
                             sparseArray4.put(i24, p02);
                         }
@@ -257,7 +257,7 @@ public final class m44 extends lc9 {
             if (z3) {
                 int i30 = this.y;
                 this.y = i30 + 1;
-                sparseArray2.put(i30, pf6.M0(2131744518, null));
+                sparseArray2.put(i30, of6.M0(2131744518, null));
                 int i31 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {
@@ -270,7 +270,7 @@ public final class m44 extends lc9 {
                     int i35 = (i32 / j44Var.d) + i31;
                     TLRPC.Document document3 = (TLRPC.Document) this.L.get(i33);
                     sparseArray2.put(i34, document3);
-                    TLRPC.TL_messages_stickerSet p03 = hw6.d0(i2).p0(hw6.r0(document3));
+                    TLRPC.TL_messages_stickerSet p03 = gw6.d0(i2).p0(gw6.r0(document3));
                     if (p03 != null) {
                         sparseArray4.put(i34, p03);
                     }
@@ -291,61 +291,61 @@ public final class m44 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m44.t(pd9, int):void");
+    public final void t(defpackage.od9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m44.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         r44 r44Var = this.R;
-        stb stbVar = r44Var.a2;
+        rtb rtbVar = r44Var.a2;
         Context context = this.h;
         View view = null;
         switch (i) {
             case 0:
-                view = new i44(context, true, stbVar, (byte) 1);
+                view = new i44(context, true, rtbVar, (byte) 1);
                 break;
             case 1:
                 view = new w44(context);
                 break;
             case 2:
-                view = new o9b(this.h, false, false, r44Var.a2, r44Var.j2);
+                view = new n9b(this.h, false, false, r44Var.a2, r44Var.j2);
                 break;
             case 3:
-                ib4 ib4Var = new ib4(17, r44Var.a2, this.h, false, true);
-                ib4Var.setAddOnClickListener(new kj3(this, (byte) 8));
-                view = ib4Var;
+                hb4 hb4Var = new hb4(17, r44Var.a2, this.h, false, true);
+                hb4Var.setAddOnClickListener(new kj3(this, (byte) 8));
+                view = hb4Var;
                 break;
             case 4:
                 view = new View(context);
-                view.setLayoutParams(new bd9(-1, r44Var.c1));
+                view.setLayoutParams(new ad9(-1, r44Var.c1));
                 break;
             case 5:
                 gd gdVar = new gd((byte) 19, context, this);
                 ImageView imageView = new ImageView(context);
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
                 imageView.setImageResource(2131232788);
-                int i2 = xtb.Df;
-                vub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
+                int i2 = wtb.Df;
+                uub.s(imageView, i2, rtbVar, PorterDuff.Mode.MULTIPLY);
                 imageView.setTranslationY(-ol.M(24.0f));
-                gdVar.addView(imageView, tye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
+                gdVar.addView(imageView, sye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
                 TextView textView = new TextView(context);
-                jg4.u(16.0f, 2131747867, 1, textView, null);
-                vub.X(textView, i2, stbVar);
-                gdVar.addView(textView, tye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
-                gdVar.setLayoutParams(new bd9(-1, -2));
+                ig4.u(16.0f, 2131747867, 1, textView, null);
+                uub.X(textView, i2, rtbVar);
+                gdVar.addView(textView, sye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
+                gdVar.setLayoutParams(new ad9(-1, -2));
                 view = gdVar;
                 break;
             case 7:
-                bd9 bd9Var = new bd9(-1, ol.M(79.0f));
+                ad9 ad9Var = new ad9(-1, ol.M(79.0f));
                 view = this.c;
-                view.setLayoutParams(bd9Var);
+                view.setLayoutParams(ad9Var);
                 break;
             case 8:
                 view = new View(r44Var.getContext());
-                view.setLayoutParams(new bd9(-1, ol.M(68.0f)));
+                view.setLayoutParams(new ad9(-1, ol.M(68.0f)));
                 break;
         }
-        return new pd9(view);
+        return new od9(view);
     }
 }

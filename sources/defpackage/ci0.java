@@ -4,13 +4,13 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class ci0 extends c4 {
-    public static final Parcelable.Creator<ci0> CREATOR = new kcd((byte) 20);
+    public static final Parcelable.Creator<ci0> CREATOR = new jcd((byte) 20);
     public final boolean a;
     public final String b;
 
     public ci0(String str, boolean z) {
         if (z) {
-            v2f.h(str);
+            u2f.h(str);
         }
         this.a = z;
         this.b = str;
@@ -24,7 +24,7 @@ public final class ci0 extends c4 {
             return false;
         }
         ci0 ci0Var = (ci0) obj;
-        if (this.a == ci0Var.a && q1f.a(this.b, ci0Var.b)) {
+        if (this.a == ci0Var.a && p1f.a(this.b, ci0Var.b)) {
             return true;
         }
         return false;
@@ -36,10 +36,10 @@ public final class ci0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        w4f.l(parcel, 2, this.b);
-        w4f.s(parcel, r);
+        v4f.l(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

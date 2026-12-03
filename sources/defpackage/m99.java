@@ -1,33 +1,32 @@
 package defpackage;
-public final class m99 implements Runnable {
-    public final byte a;
-    public final p99 b;
 
-    public m99(p99 p99Var, byte b) {
-        this.a = b;
-        this.b = p99Var;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class m99 extends ImageReceiver {
+    public final byte K1;
+
+    public m99(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
             case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
-                    this.b.a.getImageReceiver().y().start();
+                if (drawable instanceof k79) {
+                    ((k79) drawable).J(0, false, true);
                 }
-                this.b.F = false;
-                return;
+                return super.h0(drawable, str, i, z, i2);
             default:
-                p99 p99Var = this.b;
-                r99 r99Var = p99Var.Q;
-                try {
-                    p99Var.performHapticFeedback(0);
-                } catch (Exception unused) {
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof k79)) {
+                    k79 k79Var = (k79) drawable;
+                    k79Var.J(0, false, true);
+                    k79Var.stop();
                 }
-                r99Var.n0 = r99Var.U.indexOf(p99Var.e);
-                r99Var.m0 = p99Var.e;
-                r99Var.invalidate();
-                return;
+                return h0;
         }
     }
 }

@@ -14,7 +14,7 @@ public final class xx implements og3 {
     }
 
     @Override
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+    public final void a(nqb nqbVar, nqb nqbVar2, int i) {
         s44 s44Var;
         String.valueOf(this.a);
         if (i == 1) {
@@ -22,21 +22,21 @@ public final class xx implements og3 {
         } else {
             s44Var = new s44((byte) 3);
         }
-        for (ym6 ym6Var = (ym6) oqbVar.f; ym6Var != null && ym6Var != oqbVar2; ym6Var = (ym6) ym6Var.f) {
-            s44Var.b(ym6Var);
+        for (xm6 xm6Var = (xm6) nqbVar.f; xm6Var != null && xm6Var != nqbVar2; xm6Var = (xm6) xm6Var.f) {
+            s44Var.b(xm6Var);
         }
         s44Var.g();
-        ym6 ym6Var2 = (ym6) oqbVar.f;
-        s44Var.f = ym6Var2;
-        if (ym6Var2 != null) {
-            ym6Var2.e = s44Var;
+        xm6 xm6Var2 = (xm6) nqbVar.f;
+        s44Var.f = xm6Var2;
+        if (xm6Var2 != null) {
+            xm6Var2.e = s44Var;
         }
-        s44Var.e = oqbVar;
-        oqbVar.f = s44Var;
-        ym6 ym6Var3 = (ym6) oqbVar.b;
-        s44Var.b = ym6Var3;
-        if (((ym6) s44Var.f) == null) {
-            ym6Var3.d = s44Var;
+        s44Var.e = nqbVar;
+        nqbVar.f = s44Var;
+        xm6 xm6Var3 = (xm6) nqbVar.b;
+        s44Var.b = xm6Var3;
+        if (((xm6) s44Var.f) == null) {
+            xm6Var3.d = s44Var;
         }
     }
 

@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.view.View;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
 import org.telegram.ui.Components.UndoView;
-public final class cfc implements View.OnClickListener {
-    public final byte a;
-    public final UndoView b;
+public final class cfc extends LinkMovementMethod {
+    public final UndoView a;
 
-    public cfc(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    public cfc(UndoView undoView) {
+        this.a = undoView;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
+            }
+            if (motionEvent.getAction() == 1) {
+                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                    this.a.b(characterStyleArr2[0]);
                 }
-                return;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                return;
+                Selection.removeSelection(spannable);
+                return true;
+            }
+            return super.onTouchEvent(textView, spannable, motionEvent);
+        } catch (Exception e) {
+            ue4.g(e, true);
+            return false;
         }
     }
 }

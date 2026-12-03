@@ -1,10 +1,6 @@
 package defpackage;
+public interface oja {
+    boolean D();
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class oja {
-    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
-    public TLObject b;
-    public int c;
-    public CharSequence d;
+    void u();
 }

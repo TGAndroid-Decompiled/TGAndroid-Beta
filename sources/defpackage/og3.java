@@ -1,6 +1,6 @@
 package defpackage;
 public interface og3 {
-    void a(oqb oqbVar, oqb oqbVar2, int i);
+    void a(nqb nqbVar, nqb nqbVar2, int i);
 
     char b();
 

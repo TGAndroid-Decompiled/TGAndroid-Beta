@@ -1,14 +1,14 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class d64 extends qt5 {
+public final class d64 extends pt5 {
     public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
     @Override
-    public final ym6 b() {
+    public final xm6 b() {
         String a = a(e);
         if (a != null) {
-            return e(yl5.a(a));
+            return e(xl5.a(a));
         }
         return null;
     }

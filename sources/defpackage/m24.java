@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
-public final class m24 extends ybc {
+public final class m24 extends xbc {
     public final r44 b;
 
     public m24(r44 r44Var) {
@@ -25,19 +25,19 @@ public final class m24 extends ybc {
     }
 
     @Override
-    public final boolean d(rbc rbcVar, MotionEvent motionEvent) {
+    public final boolean d(qbc qbcVar, MotionEvent motionEvent) {
         oy2 e = oy2.e();
         r44 r44Var = this.b;
         r44Var.getMeasuredHeight();
-        return e.h(motionEvent, rbcVar, r44Var.h2, r44Var.a2);
+        return e.h(motionEvent, qbcVar, r44Var.h2, r44Var.a2);
     }
 
     @Override
-    public final boolean e(rbc rbcVar, d99 d99Var, MotionEvent motionEvent) {
+    public final boolean e(qbc qbcVar, c99 c99Var, MotionEvent motionEvent) {
         oy2 e = oy2.e();
         r44 r44Var = this.b;
         r44Var.getMeasuredHeight();
-        return e.i(motionEvent, rbcVar, d99Var, r44Var.h2, r44Var.a2);
+        return e.i(motionEvent, qbcVar, c99Var, r44Var.h2, r44Var.a2);
     }
 
     @Override

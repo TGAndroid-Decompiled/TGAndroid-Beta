@@ -1,6 +1,6 @@
 package defpackage;
-public final class i74 implements ky9 {
-    public final dr4 a;
+public final class i74 implements jy9 {
+    public final cr4 a;
     public long[] c;
     public boolean d;
     public j74 e;
@@ -9,8 +9,8 @@ public final class i74 implements ky9 {
     public final aj2 b = new aj2((byte) 27);
     public long n = -9223372036854775807L;
 
-    public i74(j74 j74Var, dr4 dr4Var, boolean z) {
-        this.a = dr4Var;
+    public i74(j74 j74Var, cr4 cr4Var, boolean z) {
+        this.a = cr4Var;
         this.e = j74Var;
         this.c = j74Var.b;
         b(j74Var, z);
@@ -36,14 +36,14 @@ public final class i74 implements ky9 {
         this.c = jArr;
         long j3 = this.n;
         if (j3 != -9223372036854775807L) {
-            int b = hic.b(jArr, j3, true);
+            int b = gic.b(jArr, j3, true);
             this.h = b;
             if (this.d && b == this.c.length) {
                 j2 = j3;
             }
             this.n = j2;
         } else if (j != -9223372036854775807L) {
-            this.h = hic.b(jArr, j, false);
+            this.h = gic.b(jArr, j, false);
         }
     }
 
@@ -54,14 +54,14 @@ public final class i74 implements ky9 {
 
     @Override
     public final int m(long j) {
-        int max = Math.max(this.h, hic.b(this.c, j, true));
+        int max = Math.max(this.h, gic.b(this.c, j, true));
         int i = max - this.h;
         this.h = max;
         return i;
     }
 
     @Override
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         boolean z;
         int i2 = this.h;
         if (i2 == this.c.length) {
@@ -88,7 +88,7 @@ public final class i74 implements ky9 {
             rb3Var.setFlags(1);
             return -4;
         } else {
-            em4Var.c = this.a;
+            dm4Var.c = this.a;
             this.f = true;
             return -5;
         }

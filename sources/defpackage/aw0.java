@@ -60,22 +60,22 @@ public final class aw0 implements lv2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                vq8 vq8Var = ((yq8) obj4).e;
-                View pressedChildView = vq8Var.getPressedChildView();
+                uq8 uq8Var = ((xq8) obj4).e;
+                View pressedChildView = uq8Var.getPressedChildView();
                 if (pressedChildView == null) {
                     b = -1;
                 } else {
-                    b = vq8Var.U(pressedChildView).b();
+                    b = uq8Var.U(pressedChildView).b();
                 }
                 path.rewind();
-                Rect selectorRect = vq8Var.getSelectorRect();
+                Rect selectorRect = uq8Var.getSelectorRect();
                 RectF rectF = ol.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b == 0) {
                     Arrays.fill(fArr, 0, 4, ol.M(12.0f));
                 }
-                if (b == vq8Var.getAdapter().b() - 1) {
+                if (b == uq8Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, ol.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

@@ -1,25 +1,8 @@
 package defpackage;
-public final class gy4 extends hy4 {
-    public gy4(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
-        }
-    }
+public abstract class gy4 extends Exception {
+    public static final int a = 0;
 
-    public gy4(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        of6.i("type must not be empty");
-        throw null;
+    public gy4(java.lang.CharSequence r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy4.<init>(java.lang.CharSequence, java.lang.String):void");
     }
 }

@@ -1,32 +1,32 @@
 package defpackage;
-public final class yf implements dv7 {
+public final class yf implements cv7 {
     public final byte a;
-    public final fv7 b;
-    public final fv7 c;
-    public final fv7 d;
+    public final ev7 b;
+    public final ev7 c;
+    public final ev7 d;
 
-    public yf(fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, byte b) {
+    public yf(ev7 ev7Var, ev7 ev7Var2, ev7 ev7Var3, byte b) {
         this.a = b;
-        this.b = fv7Var;
-        this.c = fv7Var2;
-        this.d = fv7Var3;
+        this.b = ev7Var;
+        this.c = ev7Var2;
+        this.d = ev7Var3;
     }
 
     @Override
-    public final void e(fv7 fv7Var, int i) {
+    public final void e(ev7 ev7Var, int i) {
         byte b = this.a;
-        fv7 fv7Var2 = this.d;
-        fv7 fv7Var3 = this.c;
-        fv7 fv7Var4 = this.b;
+        ev7 ev7Var2 = this.d;
+        ev7 ev7Var3 = this.c;
+        ev7 ev7Var4 = this.b;
         switch (b) {
             case 0:
-                qj.v0(fv7Var4, fv7Var3, fv7Var2);
+                qj.v0(ev7Var4, ev7Var3, ev7Var2);
                 return;
             case 1:
-                qj.v0(fv7Var4, fv7Var3, fv7Var2);
+                qj.v0(ev7Var4, ev7Var3, ev7Var2);
                 return;
             default:
-                qj.b(fv7Var4, fv7Var3, fv7Var2);
+                qj.b(ev7Var4, ev7Var3, ev7Var2);
                 return;
         }
     }

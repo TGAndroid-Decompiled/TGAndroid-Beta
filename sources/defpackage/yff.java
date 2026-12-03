@@ -1,60 +1,31 @@
 package defpackage;
-public final class yff extends dqf {
-    private static final yff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
 
-    static {
-        ?? dqfVar = new dqf();
-        zzb = dqfVar;
-        dqf.e(yff.class, dqfVar);
-    }
+import android.content.Context;
+public final class yff implements fff {
+    public final e66 a;
+    public final pef b;
 
-    public static wff l() {
-        return (wff) zzb.j();
-    }
-
-    public static void m(yff yffVar, int i) {
-        yffVar.zzd |= 2;
-        yffVar.zzf = i;
-    }
-
-    public static void n(yff yffVar, int i) {
-        yffVar.zzd |= 4;
-        yffVar.zzg = i;
-    }
-
-    public static void o(yff yffVar, int i) {
-        yffVar.zzd |= 8;
-        yffVar.zzh = i;
-    }
-
-    public static void p(yff yffVar, int i) {
-        yffVar.zze = i - 1;
-        yffVar.zzd |= 1;
+    public yff(Context context, pef pefVar) {
+        this.b = pefVar;
+        o61 o61Var = o61.e;
+        fbc.b(context);
+        dbc c = fbc.a().c(o61Var);
+        if (o61.d.contains(new q54("json"))) {
+            new e66(new r9f(c, (byte) 4));
+        }
+        this.a = new e66(new r9f(c, (byte) 5));
     }
 
     @Override
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cqf(zzb);
-                }
-                return new dqf();
-            }
-            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", kj5.x, "zzf", "zzg", "zzh"});
+    public final void a(dy dyVar) {
+        ma0 ma0Var;
+        this.b.getClass();
+        ebc ebcVar = (ebc) this.a.get();
+        if (dyVar.b) {
+            ma0Var = ma0.a(dyVar.k());
+        } else {
+            ma0Var = new ma0(null, dyVar.k(), vr8.b, null);
         }
-        return (byte) 1;
+        ebcVar.a(ma0Var, new jnb((byte) 20));
     }
 }

@@ -10,7 +10,7 @@ public final class fy3 extends gt3 {
     public int O;
     public ArrayList P;
     public final ArrayList Q = new ArrayList();
-    public final boolean R = gc6.e(8200);
+    public final boolean R = fc6.e(8200);
     public final hy3 S;
 
     public fy3(hy3 hy3Var) {
@@ -124,9 +124,9 @@ public final class fy3 extends gt3 {
         while (true) {
             ArrayList arrayList = this.Q;
             if (i < arrayList.size()) {
-                fr5 fr5Var = ((gy3) arrayList.get(i)).n[this.L];
-                if (fr5Var != null) {
-                    fr5Var.c();
+                er5 er5Var = ((gy3) arrayList.get(i)).n[this.L];
+                if (er5Var != null) {
+                    er5Var.c();
                 }
                 i++;
             } else {

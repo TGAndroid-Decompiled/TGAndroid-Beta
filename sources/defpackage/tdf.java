@@ -1,9 +1,9 @@
 package defpackage;
 public abstract class tdf {
-    public static String a(yle yleVar) {
-        StringBuilder sb = new StringBuilder(yleVar.k());
-        for (int i = 0; i < yleVar.k(); i++) {
-            byte h = yleVar.h(i);
+    public static String a(h6e h6eVar) {
+        StringBuilder sb = new StringBuilder(h6eVar.j());
+        for (int i = 0; i < h6eVar.j(); i++) {
+            byte h = h6eVar.h(i);
             if (h != 34) {
                 if (h != 39) {
                     if (h != 92) {

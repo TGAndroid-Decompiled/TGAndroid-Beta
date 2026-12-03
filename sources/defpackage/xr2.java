@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class xr2 implements ez9 {
+public final class xr2 implements dz9 {
     public final byte a;
     public final Object b;
 
@@ -28,15 +28,15 @@ public final class xr2 implements ez9 {
                 bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) zr2Var.g.clone());
                 return bundle;
             case 1:
-                cs4 cs4Var = (cs4) obj;
+                bs4 bs4Var = (bs4) obj;
                 do {
-                } while (cs4.v(cs4Var.u()));
-                cs4Var.L.e(v66.ON_STOP);
+                } while (bs4.v(bs4Var.u()));
+                bs4Var.L.e(u66.ON_STOP);
                 return new Bundle();
             case 2:
-                return ((ct4) obj).Y();
+                return ((bt4) obj).Y();
             default:
-                return yy9.a((yy9) obj);
+                return xy9.a((xy9) obj);
         }
     }
 }

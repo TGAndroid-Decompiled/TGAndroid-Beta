@@ -1,25 +1,9 @@
 package defpackage;
+public final class my4 extends gy4 {
+    public static final int b = 0;
+    public static final int c = 0;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class my4 implements e6b {
-    public final TaskCompletionSource a;
-
-    public my4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(fb0 fb0Var) {
-        int i = fb0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(fb0Var.a);
-            return true;
-        }
-        return false;
+    public my4(defpackage.i1 r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.my4.<init>(i1, java.lang.String):void");
     }
 }

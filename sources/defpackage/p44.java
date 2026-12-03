@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class p44 extends lc9 {
+public final class p44 extends kc9 {
     public final boolean c;
     public final r44 d;
 
@@ -15,7 +15,7 @@ public final class p44 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(od9 od9Var) {
         return true;
     }
 
@@ -38,14 +38,14 @@ public final class p44 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         ArrayList arrayList;
         ArrayList<TLRPC.Document> arrayList2;
-        dr5 k;
+        cr5 k;
         int i2;
         String str;
         ColorFilter colorFilter;
-        af0 af0Var = (af0) pd9Var.a;
+        af0 af0Var = (af0) od9Var.a;
         boolean z = this.c;
         r44 r44Var = this.d;
         if (z) {
@@ -58,7 +58,7 @@ public final class p44 extends lc9 {
         if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
             arrayList2 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
         } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-            TLRPC.TL_messages_stickerSet n0 = hw6.d0(r44Var.d1).n0(hw6.b0(stickerSetCovered.set), false);
+            TLRPC.TL_messages_stickerSet n0 = gw6.d0(r44Var.d1).n0(gw6.b0(stickerSetCovered.set), false);
             if (n0 == null) {
                 arrayList2 = null;
             } else {
@@ -88,65 +88,65 @@ public final class p44 extends lc9 {
         }
         if (document != null) {
             if (z) {
-                if (t87.B4(document)) {
-                    colorFilter = xtb.n0(r44Var.a2);
+                if (s87.B4(document)) {
+                    colorFilter = wtb.n0(r44Var.a2);
                 } else {
                     colorFilter = null;
                 }
                 af0Var.setColorFilter(colorFilter);
             }
-            TLObject x = qe4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
-            cmb d = mr3.d(stickerSetCovered.set.thumbs, xtb.c7, 0.2f, false);
+            TLObject x = pe4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
+            bmb d = mr3.d(stickerSetCovered.set.thumbs, wtb.c7, 0.2f, false);
             if (d != null) {
                 d.e = 512;
                 d.f = 512;
             }
-            if (x == null || t87.M4(document)) {
+            if (x == null || s87.M4(document)) {
                 x = document;
             }
             boolean z2 = x instanceof TLRPC.Document;
             if (z2) {
-                k = dr5.c(qe4.x(document.thumbs, 90, false, null, false), document);
+                k = cr5.c(pe4.x(document.thumbs, 90, false, null, false), document);
             } else if (x instanceof TLRPC.PhotoSize) {
-                k = dr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
+                k = cr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
             } else {
                 return;
             }
-            dr5 dr5Var = k;
-            if (dr5Var != null) {
+            cr5 cr5Var = k;
+            if (cr5Var != null) {
                 if (z) {
                     i2 = 16388;
                 } else {
                     i2 = 1;
                 }
-                if (!gc6.e(i2)) {
+                if (!fc6.e(i2)) {
                     str = "30_30_firstframe";
                 } else {
                     str = "30_30";
                 }
                 String str2 = str;
-                if (z2 && (t87.K2(document, true) || t87.M4(document))) {
+                if (z2 && (s87.K2(document, true) || s87.M4(document))) {
                     if (d != null) {
-                        af0Var.q(dr5.b(document), str2, d, stickerSetCovered);
+                        af0Var.q(cr5.b(document), str2, d, stickerSetCovered);
                     } else {
-                        af0Var.j(dr5.b(document), str2, dr5Var, null, 0, stickerSetCovered);
+                        af0Var.j(cr5.b(document), str2, cr5Var, null, 0, stickerSetCovered);
                     }
-                } else if (dr5Var.p == 1) {
-                    af0Var.o(dr5Var, str2, "tgs", d, stickerSetCovered);
+                } else if (cr5Var.p == 1) {
+                    af0Var.o(cr5Var, str2, "tgs", d, stickerSetCovered);
                 } else {
-                    af0Var.o(dr5Var, null, "webp", d, stickerSetCovered);
+                    af0Var.o(cr5Var, null, "webp", d, stickerSetCovered);
                 }
             }
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         o44 o44Var = new o44(this, this.d.getContext());
         o44Var.u(ol.M(24.0f), ol.M(24.0f));
         o44Var.setLayerNum(1);
         o44Var.setAspectFit(true);
-        o44Var.setLayoutParams(new bd9(ol.M(34.0f), ol.M(34.0f)));
-        return new pd9(o44Var);
+        o44Var.setLayoutParams(new ad9(ol.M(34.0f), ol.M(34.0f)));
+        return new od9(o44Var);
     }
 }

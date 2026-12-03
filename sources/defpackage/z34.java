@@ -15,17 +15,17 @@ public final class z34 {
     public final void a(String str, boolean z) {
         r44 r44Var = this.b;
         int i = r44Var.d1;
-        String y = jg4.y("gif_search_", str, "_");
+        String y = ig4.y("gif_search_", str, "_");
         if (!z || !r44Var.m0.containsKey(y)) {
             String str2 = str;
             tj1 tj1Var = new tj1(this, str2, z, y, (byte) 5);
             ArrayList arrayList = this.a;
             if (z) {
                 arrayList.add(y);
-                pj7.a0(i).N(y, tj1Var);
+                oj7.a0(i).N(y, tj1Var);
                 return;
             }
-            zg7 s1 = zg7.s1(i);
+            yg7 s1 = yg7.s1(i);
             TLObject c2 = s1.c2(s1.p3);
             if (!(c2 instanceof TLRPC.User)) {
                 return;

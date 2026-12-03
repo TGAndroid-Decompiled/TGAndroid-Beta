@@ -9,11 +9,11 @@ public final class h54 implements ValueAnimator.AnimatorUpdateListener {
     public final Object c;
     public final Object d;
 
-    public h54(vma vmaVar, int i, yla ylaVar) {
+    public h54(uma umaVar, int i, xla xlaVar) {
         this.a = (byte) 3;
-        this.c = vmaVar;
+        this.c = umaVar;
         this.b = i;
-        this.d = ylaVar;
+        this.d = xlaVar;
     }
 
     @Override
@@ -41,28 +41,28 @@ public final class h54 implements ValueAnimator.AnimatorUpdateListener {
                 j54Var.a();
                 return;
             case 1:
-                t26 t26Var = (t26) obj2;
+                s26 s26Var = (s26) obj2;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t26Var.E1.a = lo2.f(floatValue2, ((Integer) obj).intValue(), i);
-                p26 p26Var = t26Var.W0;
-                if (p26Var != null) {
-                    p26Var.invalidate();
+                s26Var.E1.a = lo2.f(floatValue2, ((Integer) obj).intValue(), i);
+                o26 o26Var = s26Var.W0;
+                if (o26Var != null) {
+                    o26Var.invalidate();
                     return;
                 }
                 return;
             case 2:
-                c28 c28Var = (c28) obj2;
+                b28 b28Var = (b28) obj2;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c28Var.u1.a = lo2.f(floatValue3, ((Integer) obj).intValue(), i);
-                y18 y18Var = c28Var.N0;
-                if (y18Var != null) {
-                    y18Var.invalidate();
+                b28Var.u1.a = lo2.f(floatValue3, ((Integer) obj).intValue(), i);
+                x18 x18Var = b28Var.N0;
+                if (x18Var != null) {
+                    x18Var.invalidate();
                     return;
                 }
                 return;
             default:
-                ((vma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((yla) obj).invalidate();
+                ((uma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((xla) obj).invalidate();
                 return;
         }
     }

@@ -3,7 +3,7 @@ package defpackage;
 import java.io.EOFException;
 import java.io.InterruptedIOException;
 import java.util.Arrays;
-public final class bd3 implements ga4 {
+public final class bd3 implements fa4 {
     public final y83 b;
     public final long c;
     public long d;
@@ -13,7 +13,7 @@ public final class bd3 implements ga4 {
     public final byte[] a = new byte[4096];
 
     static {
-        dx6.a("media3.extractor");
+        cx6.a("media3.extractor");
     }
 
     public bd3(y83 y83Var, long j, long j2) {
@@ -89,7 +89,7 @@ public final class bd3 implements ga4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, hic.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+            this.e = Arrays.copyOf(this.e, gic.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 

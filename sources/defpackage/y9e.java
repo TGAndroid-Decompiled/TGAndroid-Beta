@@ -1,28 +1,83 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class y9e implements IInterface {
-    public final IBinder a;
+import android.os.Parcelable;
+import com.google.android.gms.common.internal.BinderWrapper;
+import com.google.android.gms.maps.model.LatLng;
+public final class y9e implements Parcelable.Creator {
+    public final byte a;
 
-    public y9e(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    public y9e(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final java.lang.Object createFromParcel(android.os.Parcel r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y9e.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new it5[i];
+            case 1:
+                return new mf0[i];
+            case 2:
+                return new u4e[i];
+            case 3:
+                return new v26[i];
+            case 4:
+                return new gxe[i];
+            case 5:
+                return new pge[i];
+            case 6:
+                return new LatLng[i];
+            case 7:
+                return new jt5[i];
+            case 8:
+                return new z9e[i];
+            case 9:
+                return new pf0[i];
+            case 10:
+                return new ce1[i];
+            case 11:
+                return new bae[i];
+            case 12:
+                return new eae[i];
+            case 13:
+                return new hke[i];
+            case 14:
+                return new tke[i];
+            case 15:
+                return new dle[i];
+            case 16:
+                return new rle[i];
+            case 17:
+                return new dme[i];
+            case 18:
+                return new bne[i];
+            case 19:
+                return new dhe[i];
+            case 20:
+                return new ehe[i];
+            case 21:
+                return new aq5[i];
+            case 22:
+                return new jo6[i];
+            case 23:
+                return new h94[i];
+            case 24:
+                return new of0[i];
+            case 25:
+                return new BinderWrapper[i];
+            case 26:
+                return new zne[i];
+            case 27:
+                return new loe[i];
+            case 28:
+                return new dpe[i];
+            default:
+                return new kne[i];
+        }
     }
 }

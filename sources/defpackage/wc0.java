@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Intent;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class wc0 implements as7 {
+public final class wc0 implements zr7 {
     public final byte a;
     public final Object b;
 
@@ -24,35 +24,35 @@ public final class wc0 implements as7 {
                 }
                 return;
             case 1:
-                fj6 fj6Var = (fj6) obj;
+                ej6 ej6Var = (ej6) obj;
                 int intValue = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent = (Intent) objArr[2];
-                es7.e().n(this, 309);
+                ds7.e().n(this, 309);
                 if (intValue == 200) {
                     try {
-                        fj6Var.G = (GoogleSignInAccount) sue.b(intent).getResult(no.class);
-                        fj6Var.h(null);
+                        ej6Var.G = (GoogleSignInAccount) rue.b(intent).getResult(no.class);
+                        ej6Var.h(null);
                         return;
                     } catch (no e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return;
                     }
                 }
                 return;
             default:
-                hk6 hk6Var = (hk6) obj;
+                gk6 gk6Var = (gk6) obj;
                 int intValue2 = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent2 = (Intent) objArr[2];
-                es7.e().n(this, 309);
+                ds7.e().n(this, 309);
                 if (intValue2 == 200) {
                     try {
-                        hk6Var.E = (GoogleSignInAccount) sue.b(intent2).getResult(no.class);
-                        hk6Var.h(null);
+                        gk6Var.E = (GoogleSignInAccount) rue.b(intent2).getResult(no.class);
+                        gk6Var.h(null);
                         return;
                     } catch (no e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                         return;
                     }
                 }

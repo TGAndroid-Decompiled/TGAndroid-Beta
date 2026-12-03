@@ -1,15 +1,15 @@
 package defpackage;
 public final class wd3 {
-    public pd9 a;
-    public pd9 b;
+    public od9 a;
+    public od9 b;
     public final int c;
     public final int d;
     public final int e;
     public final int f;
 
-    public wd3(pd9 pd9Var, pd9 pd9Var2, int i, int i2, int i3, int i4) {
-        this.a = pd9Var;
-        this.b = pd9Var2;
+    public wd3(od9 od9Var, od9 od9Var2, int i, int i2, int i3, int i4) {
+        this.a = od9Var;
+        this.b = od9Var2;
         this.c = i;
         this.d = i2;
         this.e = i3;

@@ -14,75 +14,75 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.Task;
 import java.lang.reflect.Field;
 import java.util.HashSet;
-public final class me1 extends iea {
-    public static final ji6 m = new ji6("CastSession", null);
+public final class me1 extends hea {
+    public static final ii6 m = new ii6("CastSession", null);
     public final Context c;
     public final HashSet d;
-    public final qjd e;
+    public final pjd e;
     public final le1 f;
-    public final bod g;
-    public final srf h;
-    public lqd i;
-    public ff9 j;
+    public final aod g;
+    public final rrf h;
+    public kqd i;
+    public ef9 j;
     public CastDevice k;
-    public nhe l;
+    public mhe l;
 
-    public me1(Context context, String str, String str2, le1 le1Var, bod bodVar, srf srfVar) {
+    public me1(Context context, String str, String str2, le1 le1Var, aod aodVar, rrf rrfVar) {
         super(context, str, str2);
         this.d = new HashSet();
         this.c = context.getApplicationContext();
         this.f = le1Var;
-        this.g = bodVar;
-        this.h = srfVar;
-        vo5 f = f();
-        chd chdVar = new chd(this);
-        ji6 ji6Var = eid.a;
-        qjd qjdVar = null;
+        this.g = aodVar;
+        this.h = rrfVar;
+        uo5 f = f();
+        bhd bhdVar = new bhd(this);
+        ii6 ii6Var = did.a;
+        pjd pjdVar = null;
         if (f != null) {
             try {
-                qjdVar = eid.b(context).Z(le1Var, f, chdVar);
-            } catch (RemoteException | el7 e) {
-                eid.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", zid.class.getSimpleName());
+                pjdVar = did.b(context).Z(le1Var, f, bhdVar);
+            } catch (RemoteException | dl7 e) {
+                did.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", yid.class.getSimpleName());
             }
         }
-        this.e = qjdVar;
+        this.e = pjdVar;
     }
 
     public static void g(me1 me1Var, int i) {
-        srf srfVar = me1Var.h;
-        if (srfVar.q) {
-            srfVar.q = false;
-            ff9 ff9Var = srfVar.n;
-            if (ff9Var != null) {
-                kmf kmfVar = srfVar.m;
-                v2f.e("Must be called from the main thread.");
-                if (kmfVar != null) {
-                    ff9Var.i.remove(kmfVar);
+        rrf rrfVar = me1Var.h;
+        if (rrfVar.q) {
+            rrfVar.q = false;
+            ef9 ef9Var = rrfVar.n;
+            if (ef9Var != null) {
+                jmf jmfVar = rrfVar.m;
+                u2f.e("Must be called from the main thread.");
+                if (jmfVar != null) {
+                    ef9Var.i.remove(jmfVar);
                 }
             }
-            srfVar.c.T(null);
-            rn2 rn2Var = srfVar.h;
+            rrfVar.c.T(null);
+            rn2 rn2Var = rrfVar.h;
             if (rn2Var != null) {
                 rn2Var.K();
                 rn2Var.f = null;
             }
-            rn2 rn2Var2 = srfVar.i;
+            rn2 rn2Var2 = rrfVar.i;
             if (rn2Var2 != null) {
                 rn2Var2.K();
                 rn2Var2.f = null;
             }
-            o17 o17Var = srfVar.p;
-            if (o17Var != null) {
-                o17Var.q0(null, null);
-                srfVar.p.s0(new MediaMetadataCompat(new Bundle()));
-                srfVar.j(0, null);
+            n17 n17Var = rrfVar.p;
+            if (n17Var != null) {
+                n17Var.q0(null, null);
+                rrfVar.p.s0(new MediaMetadataCompat(new Bundle()));
+                rrfVar.j(0, null);
             }
-            o17 o17Var2 = srfVar.p;
-            if (o17Var2 != null) {
-                o17Var2.n0(false);
-                b17 b17Var = (b17) srfVar.p.b;
-                MediaSession mediaSession = b17Var.a;
-                b17Var.e.kill();
+            n17 n17Var2 = rrfVar.p;
+            if (n17Var2 != null) {
+                n17Var2.n0(false);
+                a17 a17Var = (a17) rrfVar.p.b;
+                MediaSession mediaSession = a17Var.a;
+                a17Var.e.kill();
                 if (Build.VERSION.SDK_INT == 27) {
                     try {
                         Field declaredField = mediaSession.getClass().getDeclaredField("mCallback");
@@ -96,96 +96,96 @@ public final class me1 extends iea {
                     }
                 }
                 mediaSession.setCallback(null);
-                b17Var.b.a.set(null);
+                a17Var.b.a.set(null);
                 mediaSession.release();
-                srfVar.p = null;
+                rrfVar.p = null;
             }
-            srfVar.n = null;
-            srfVar.o = null;
-            srfVar.h();
+            rrfVar.n = null;
+            rrfVar.o = null;
+            rrfVar.h();
             if (i == 0) {
-                srfVar.i();
+                rrfVar.i();
             }
         }
-        lqd lqdVar = me1Var.i;
-        if (lqdVar != null) {
-            tpb b = upb.b();
-            b.a = kj5.e;
+        kqd kqdVar = me1Var.i;
+        if (kqdVar != null) {
+            spb b = tpb.b();
+            b.a = jj5.e;
             b.d = (char) 8403;
-            lqdVar.e(1, b.a());
-            lqdVar.h();
-            wb6 wb6Var = zo3.C(lqdVar.g, lqdVar.l, "castDeviceControllerListenerKey").b;
-            v2f.i(wb6Var, "Key must not be null");
-            lqdVar.c(wb6Var, 8415);
+            kqdVar.e(1, b.a());
+            kqdVar.h();
+            vb6 vb6Var = zo3.C(kqdVar.g, kqdVar.l, "castDeviceControllerListenerKey").b;
+            u2f.i(vb6Var, "Key must not be null");
+            kqdVar.c(vb6Var, 8415);
             me1Var.i = null;
         }
         me1Var.k = null;
-        ff9 ff9Var2 = me1Var.j;
-        if (ff9Var2 != null) {
-            ff9Var2.v(null);
+        ef9 ef9Var2 = me1Var.j;
+        if (ef9Var2 != null) {
+            ef9Var2.v(null);
             me1Var.j = null;
         }
     }
 
     public static void h(me1 me1Var, String str, Task task) {
-        ji6 ji6Var = m;
-        qjd qjdVar = me1Var.e;
-        if (qjdVar == null) {
+        ii6 ii6Var = m;
+        pjd pjdVar = me1Var.e;
+        if (pjdVar == null) {
             return;
         }
         try {
             if (task.isSuccessful()) {
-                rkf rkfVar = (rkf) task.getResult();
-                Status status = rkfVar.a;
+                qkf qkfVar = (qkf) task.getResult();
+                Status status = qkfVar.a;
                 if (status.b()) {
-                    ji6Var.b("%s() -> success result", str);
-                    ff9 ff9Var = new ff9(new kkd());
-                    me1Var.j = ff9Var;
-                    ff9Var.v(me1Var.i);
-                    me1Var.j.p(new kmf(me1Var, (byte) 0));
+                    ii6Var.b("%s() -> success result", str);
+                    ef9 ef9Var = new ef9(new jkd());
+                    me1Var.j = ef9Var;
+                    ef9Var.v(me1Var.i);
+                    me1Var.j.p(new jmf(me1Var, (byte) 0));
                     me1Var.j.u();
-                    srf srfVar = me1Var.h;
-                    ff9 ff9Var2 = me1Var.j;
-                    v2f.e("Must be called from the main thread.");
-                    srfVar.a(ff9Var2, me1Var.k);
-                    is isVar = rkfVar.b;
-                    v2f.h(isVar);
-                    String str2 = rkfVar.c;
-                    String str3 = rkfVar.d;
-                    v2f.h(str3);
-                    boolean z = rkfVar.e;
-                    fjd fjdVar = (fjd) qjdVar;
-                    Parcel R = fjdVar.R();
-                    trd.c(R, isVar);
+                    rrf rrfVar = me1Var.h;
+                    ef9 ef9Var2 = me1Var.j;
+                    u2f.e("Must be called from the main thread.");
+                    rrfVar.a(ef9Var2, me1Var.k);
+                    is isVar = qkfVar.b;
+                    u2f.h(isVar);
+                    String str2 = qkfVar.c;
+                    String str3 = qkfVar.d;
+                    u2f.h(str3);
+                    boolean z = qkfVar.e;
+                    ejd ejdVar = (ejd) pjdVar;
+                    Parcel R = ejdVar.R();
+                    srd.c(R, isVar);
                     R.writeString(str2);
                     R.writeString(str3);
                     R.writeInt(z ? 1 : 0);
-                    fjdVar.V(R, 4);
+                    ejdVar.V(R, 4);
                     return;
                 }
-                ji6Var.b("%s() -> failure result", str);
+                ii6Var.b("%s() -> failure result", str);
                 int i = status.a;
-                fjd fjdVar2 = (fjd) qjdVar;
-                Parcel R2 = fjdVar2.R();
+                ejd ejdVar2 = (ejd) pjdVar;
+                Parcel R2 = ejdVar2.R();
                 R2.writeInt(i);
-                fjdVar2.V(R2, 5);
+                ejdVar2.V(R2, 5);
                 return;
             }
             Exception exception = task.getException();
             if (exception instanceof no) {
                 int statusCode = ((no) exception).getStatusCode();
-                fjd fjdVar3 = (fjd) qjdVar;
-                Parcel R3 = fjdVar3.R();
+                ejd ejdVar3 = (ejd) pjdVar;
+                Parcel R3 = ejdVar3.R();
                 R3.writeInt(statusCode);
-                fjdVar3.V(R3, 5);
+                ejdVar3.V(R3, 5);
                 return;
             }
-            fjd fjdVar4 = (fjd) qjdVar;
-            Parcel R4 = fjdVar4.R();
+            ejd ejdVar4 = (ejd) pjdVar;
+            Parcel R4 = ejdVar4.R();
             R4.writeInt(2476);
-            fjdVar4.V(R4, 5);
+            ejdVar4.V(R4, 5);
         } catch (RemoteException e) {
-            ji6Var.a(e, "Unable to call %s on %s.", "methods", qjd.class.getSimpleName());
+            ii6Var.a(e, "Unable to call %s on %s.", "methods", pjd.class.getSimpleName());
         }
     }
 

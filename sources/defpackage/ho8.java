@@ -1,227 +1,45 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PopupNotificationActivity;
-public final class ho8 implements zz1 {
-    public final PopupNotificationActivity a;
+public final class ho8 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final PopupNotificationActivity b;
 
-    public ho8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public ho8(PopupNotificationActivity popupNotificationActivity, byte b) {
+        this.a = b;
+        this.b = popupNotificationActivity;
     }
 
     @Override
-    public final int D0() {
-        return 0;
-    }
-
-    @Override
-    public final TL_stories.StoryItem E0() {
-        return null;
-    }
-
-    @Override
-    public final boolean F0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean H0() {
-        return false;
-    }
-
-    @Override
-    public final qv1 J() {
-        return null;
-    }
-
-    @Override
-    public final boolean S0() {
-        return false;
-    }
-
-    @Override
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override
-    public final void o1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        t87 t87Var = popupNotificationActivity.R;
-        if (t87Var != null) {
-            zg7.s1(t87Var.K1).O4(0, popupNotificationActivity.L, t87.B0(popupNotificationActivity.R.k), 0L, null);
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        PopupNotificationActivity popupNotificationActivity = this.b;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = popupNotificationActivity.f;
+                if (frameLayout != null) {
+                    frameLayout.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                int D = np8.D(48.0f, a.getCurrentActionBarHeight(), 2);
+                FrameLayout frameLayout2 = popupNotificationActivity.f;
+                frameLayout2.setPadding(frameLayout2.getPaddingLeft(), D, popupNotificationActivity.f.getPaddingRight(), D);
+                return true;
+            default:
+                popupNotificationActivity.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (!popupNotificationActivity.c() && !popupNotificationActivity.Y) {
+                    ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) popupNotificationActivity.n.getLayoutParams();
+                    marginLayoutParams.topMargin = a.getCurrentActionBarHeight();
+                    marginLayoutParams.bottomMargin = ol.M(48.0f);
+                    marginLayoutParams.width = -1;
+                    marginLayoutParams.height = -1;
+                    popupNotificationActivity.n.setLayoutParams(marginLayoutParams);
+                    popupNotificationActivity.a(0);
+                }
+                return true;
         }
-    }
-
-    @Override
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
-        }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        zg7.s1(popupNotificationActivity.R.K1).q3(t87.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override
-    public final void B() {
-    }
-
-    @Override
-    public final void B1() {
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void C1(int i) {
-    }
-
-    @Override
-    public final void D1() {
-    }
-
-    @Override
-    public final void E1(boolean z) {
-    }
-
-    @Override
-    public final void I() {
-    }
-
-    @Override
-    public final void O1() {
-    }
-
-    @Override
-    public final void P1() {
-    }
-
-    @Override
-    public final void R() {
-    }
-
-    @Override
-    public final void R0() {
-    }
-
-    @Override
-    public final void S1() {
-    }
-
-    @Override
-    public final void V0() {
-    }
-
-    @Override
-    public final void W0() {
-    }
-
-    @Override
-    public final void Y0() {
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void e0() {
-    }
-
-    @Override
-    public final void e1() {
-    }
-
-    @Override
-    public final void f0() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n(float f) {
-    }
-
-    @Override
-    public final void o(boolean z) {
-    }
-
-    @Override
-    public final void p0() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void z0(int i) {
-    }
-
-    @Override
-    public final void y(float f, int i) {
-    }
-
-    @Override
-    public final void L0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

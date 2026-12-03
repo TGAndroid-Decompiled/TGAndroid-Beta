@@ -1,49 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class qgb extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class qgb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ohb b;
+    public final nhb b;
 
-    public qgb(ohb ohbVar, byte b) {
+    public qgb(nhb nhbVar, byte b) {
         this.a = b;
-        this.b = ohbVar;
+        this.b = nhbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ohb ohbVar = this.b;
+        nhb nhbVar = this.b;
         switch (b) {
             case 0:
-                ohbVar.k2 = null;
-                ohbVar.r.setTranslationY(0.0f);
-                ohbVar.r.b(0.0f);
-                return;
-            case 1:
-                ohbVar.n.removeView(ohbVar.N0);
-                ohbVar.N0 = null;
-                ohbVar.o2 = null;
-                ohbVar.q2 = null;
-                n16 n16Var = ohbVar.d1.M;
-                boolean z = true;
-                if (ohbVar.g0 == 1) {
-                    z = false;
-                }
-                n16Var.b(z);
+                nhbVar.d1.m();
                 return;
             default:
-                ygb ygbVar = ohbVar.E2;
-                if (ygbVar != null) {
-                    if (ygbVar.getParent() != null) {
-                        ((ViewGroup) ohbVar.E2.getParent()).removeView(ohbVar.E2);
-                    }
-                    ohbVar.E2 = null;
-                }
-                ohbVar.G2 = null;
-                super.onAnimationEnd(animator);
+                nhbVar.n0();
                 return;
         }
     }

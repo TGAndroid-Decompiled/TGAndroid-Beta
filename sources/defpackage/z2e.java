@@ -1,18 +1,20 @@
 package defpackage;
 
-import java.io.Closeable;
+import android.net.Uri;
 public abstract class z2e {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
             }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                hre.a(th, th2);
-            }
+            return buildUpon.build();
         }
+        return uri;
     }
 }

@@ -1,78 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class xy8 extends Drawable {
-    public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class xy8 extends yja {
+    public final e Q2;
+    public final qla R2;
 
-    public xy8(tla tlaVar) {
-        this.a = (byte) 1;
-        int M = ol.M(16.0f);
-        int M2 = ol.M(16.0f);
-        int i = xtb.d6;
-        stb stbVar = tlaVar.c;
-        this.b = xtb.c0(M, M2, xtb.v(xtb.v0(i, stbVar), xtb.p1(0.04f, xtb.v0(xtb.G6, stbVar))));
-        this.c = new Rect();
+    public xy8(qla qlaVar, Context context, String str, String str2, rtb rtbVar, e eVar) {
+        super(context, null, str, false, str2, false, rtbVar);
+        this.R2 = qlaVar;
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                rect.set(getBounds());
-                rect.inset(ol.M(2.0f), ol.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                return;
-            default:
-                rect.set(getBounds());
-                rect.inset(ol.M(2.0f), ol.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                return;
+    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        b41 b0;
+        String str;
+        if (z && (b0 = b41.b0(this.Q2)) != null) {
+            if (zl6Var.m() == 1) {
+                long j = zl6Var.j(0);
+                if (j == xgc.h(this.a).n) {
+                    t31 G = b0.G(2131624187, 5000, ol.T2(of6.a0(null, null, 2131749740, new Object[0])));
+                    G.s = false;
+                    G.j();
+                } else {
+                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                    int i3 = this.a;
+                    if (i2 < 0) {
+                        TLRPC.Chat M0 = yg7.s1(i3).M0(Long.valueOf(-j));
+                        if (tL_forumTopic != null) {
+                            str = tL_forumTopic.title;
+                        } else {
+                            str = M0.title;
+                        }
+                        t31 G2 = b0.G(2131624029, 5000, ol.T2(of6.a0(null, null, 2131749744, str)));
+                        G2.s = false;
+                        G2.j();
+                    } else {
+                        t31 G3 = b0.G(2131624029, 5000, ol.T2(of6.a0(null, null, 2131749744, yg7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                        G3.s = false;
+                        G3.j();
+                    }
+                }
+            } else {
+                t31 Q = b0.Q(2131624029, 36, ol.T2(of6.G(zl6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(zl6Var.m()))));
+                Q.s = false;
+                Q.j();
+            }
+            try {
+                this.R2.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public xy8(rla rlaVar) {
-        this.a = (byte) 0;
-        this.b = xtb.c0(ol.M(16.0f), ol.M(16.0f), 0);
-        this.c = new Rect();
     }
 }

@@ -9,11 +9,11 @@ public final class i51 extends EditTextBoldCursor {
     public final sl N1;
     public int O1;
     public final tn P1;
-    public final stb Q1;
+    public final rtb Q1;
 
-    public i51(Activity activity, stb stbVar) {
+    public i51(Activity activity, rtb rtbVar) {
         super(activity);
-        this.Q1 = stbVar;
+        this.Q1 = rtbVar;
         this.N1 = new sl(this);
         tn tnVar = new tn(false, true, true);
         this.P1 = tnVar;
@@ -28,11 +28,11 @@ public final class i51 extends EditTextBoldCursor {
         int i;
         super.dispatchDraw(canvas);
         if (this.O1 < 0) {
-            i = xtb.p7;
+            i = wtb.p7;
         } else {
-            i = xtb.P5;
+            i = wtb.P5;
         }
-        int a = this.N1.a(xtb.v0(i, this.Q1), false);
+        int a = this.N1.a(wtb.v0(i, this.Q1), false);
         tn tnVar = this.P1;
         tnVar.u(a);
         tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());

@@ -24,11 +24,11 @@ public final class fs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    qe4.K.c(new xgc((byte) 17, qe4.H(i), p));
+                    pe4.K.c(new wgc((byte) 17, pe4.H(i), p));
                 }
                 return;
             case 1:
-                gc6.h(intent);
+                fc6.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -39,18 +39,18 @@ public final class fs extends BroadcastReceiver {
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (d21.a) {
-                        ve4.b("screen off");
+                        ue4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(xgc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (d21.a) {
-                        ve4.b("screen on");
+                        ue4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(xgc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                es7.e().k(291, new Object[0]);
+                ds7.e().k(291, new Object[0]);
                 return;
         }
     }

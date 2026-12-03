@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-public abstract class gg0 extends ViewGroup implements msa {
+public abstract class gg0 extends ViewGroup implements lsa {
     public boolean a;
     public dg0 b;
     public int c;

@@ -42,7 +42,7 @@ public final class qy extends AnimatorListenerAdapter {
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        nva nvaVar;
+        mva mvaVar;
         byte b = this.a;
         w22 w22Var = this.b;
         switch (b) {
@@ -53,7 +53,7 @@ public final class qy extends AnimatorListenerAdapter {
                     w22Var.E = (byte) 0;
                     ol.d3(new c1(this, (byte) 28));
                 }
-                es7.e().k(100, 512);
+                ds7.e().k(100, 512);
                 return;
             case 1:
                 if (w22Var.A3 == animator) {
@@ -63,7 +63,7 @@ public final class qy extends AnimatorListenerAdapter {
                 return;
             default:
                 AnimatorSet animatorSet2 = w22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (nvaVar = w22Var.R3) != null && !nvaVar.f) {
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (mvaVar = w22Var.R3) != null && !mvaVar.f) {
                     po1 po1Var = w22Var.T3;
                     w22Var.T3 = null;
                     if (po1Var != null) {

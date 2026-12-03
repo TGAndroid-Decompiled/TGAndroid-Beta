@@ -1,15 +1,17 @@
 package defpackage;
+public final class roe implements wv7 {
+    public static final roe a = new Object();
 
-import java.util.Calendar;
-import java.util.Locale;
-public abstract class roe {
-    public static int a(int i) {
-        if (i < 100 && i >= 0) {
-            if (raf.G == null) {
-                raf.G = new raf((byte) 15);
-            }
-            return Integer.parseInt(String.format(Locale.US, "%s%02d", wt2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return i;
+        throw new ClassCastException();
     }
 }

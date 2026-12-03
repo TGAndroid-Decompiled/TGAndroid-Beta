@@ -7,7 +7,7 @@ public final class qi0 {
     public final boolean a;
 
     static {
-        l41 l41Var = crb.c;
+        l41 l41Var = brb.c;
         b = "\u200e";
         c = "\u200f";
         d = new qi0(false);
@@ -15,7 +15,7 @@ public final class qi0 {
     }
 
     public qi0(boolean z) {
-        l41 l41Var = crb.a;
+        l41 l41Var = brb.a;
         this.a = z;
     }
 

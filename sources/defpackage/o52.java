@@ -27,7 +27,7 @@ public final class o52 implements TextWatcher {
                     if (isEmpty) {
                         i = 2131746035;
                     }
-                    textView.setText(pf6.M0(i, null));
+                    textView.setText(of6.M0(i, null));
                     return;
                 }
                 return;
@@ -38,7 +38,7 @@ public final class o52 implements TextWatcher {
                     if (isEmpty2) {
                         i = 2131746035;
                     }
-                    textView.setText(pf6.M0(i, null));
+                    textView.setText(of6.M0(i, null));
                     return;
                 }
                 return;

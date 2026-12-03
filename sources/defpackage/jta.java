@@ -1,65 +1,57 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class jta implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final hta d;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
+public class jta extends v86 {
+    public final j63 r;
+    public int s;
+    public float t;
 
-    public jta(hta htaVar) {
-        this.d = htaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
-        }
-        return it;
+    public jta(Context context) {
+        super(context);
+        this.r = j63.f;
+        this.t = 1.0f;
     }
 
     @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        hta htaVar = this.d;
-        if (i < htaVar.a.size() || (!htaVar.b.isEmpty() && a().hasNext())) {
-            return true;
+    public final void g(View view, jd9 jd9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            jd9Var.b(-j, -k, m, this.r);
         }
-        return false;
+        ol.e3(new qk6(this, (byte) 28), Math.max(0, m));
     }
 
     @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        hta htaVar = this.d;
-        if (i < htaVar.a.size()) {
-            return (Map.Entry) htaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
+    public final int k(int i, View view) {
+        return super.k(i, view) - this.s;
     }
 
     @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = hta.f;
-            hta htaVar = this.d;
-            htaVar.c();
-            if (this.a < htaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                htaVar.i(i2);
-                return;
-            }
-            a().remove();
+    public final int m(int i) {
+        return Math.round(Math.min(super.m(i), 500) * this.t);
+    }
+
+    @Override
+    public final int n(int i) {
+        return Math.round(Math.min(super.n(i), 150) * this.t);
+    }
+
+    @Override
+    public final void q(jd9 jd9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            kd9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            jd9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
             return;
         }
-        knb.g("remove() was called before next()");
+        jd9Var.d = this.a;
+        h();
     }
 }

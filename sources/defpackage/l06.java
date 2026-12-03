@@ -1,105 +1,65 @@
 package defpackage;
+public final class l06 {
+    public static final l06 d = new l06();
+    public final no3 a = new no3((byte) 14);
+    public final jqf b = iod.a;
+    public final hf9 c = new hf9((byte) 26);
 
-import j$.util.Objects;
-import java.util.List;
-public final class l06 implements fa4 {
-    public ha4 b;
-    public byte c;
-    public int d;
-    public int e;
-    public ql7 g;
-    public bd3 h;
-    public oi2 i;
-    public bm7 j;
-    public final d38 a = new d38(2);
-    public long f = -1;
-
-    @Override
-    public final int b(defpackage.ga4 r26, defpackage.t21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l06.b(ga4, t21):int");
+    public final Object a(c16 c16Var, String str) {
+        byte b;
+        c16Var.getClass();
+        a8c a8cVar = new a8c(str);
+        Object l = new prf(this, cad.c, a8cVar, c16Var.d()).l(c16Var);
+        String str2 = (String) a8cVar.f;
+        int i = a8cVar.b;
+        while (i != -1 && i < str2.length()) {
+            int i2 = i + 1;
+            char charAt = str2.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                a8cVar.b = i2;
+                b = owd.a(charAt);
+                break;
+            }
+            i = i2;
+        }
+        a8cVar.b = str2.length();
+        b = 10;
+        if (b == 10) {
+            return l;
+        }
+        a8c.m(a8cVar, "Expected EOF after parsing, but had " + str.charAt(a8cVar.b - 1) + " instead", 0, 6);
+        throw null;
     }
 
-    @Override
-    public final boolean c(ga4 ga4Var) {
-        String v;
-        d38 d38Var = this.a;
-        d38Var.K(2);
-        ((bd3) ga4Var).d(d38Var.a, 0, 2, false);
-        if (d38Var.H() == 65496) {
-            while (true) {
-                bd3 bd3Var = (bd3) ga4Var;
-                d38Var.K(2);
-                bd3Var.d(d38Var.a, 0, 2, false);
-                int H = d38Var.H();
-                this.d = H;
-                if (H == 65498) {
-                    break;
-                }
-                d38Var.K(2);
-                bd3Var.d(d38Var.a, 0, 2, false);
-                int H2 = d38Var.H() - 2;
-                if (H2 < 0) {
-                    break;
-                } else if (this.d != 65505) {
-                    bd3Var.a(H2, false);
-                } else {
-                    d38Var.K(H2);
-                    bd3Var.d(d38Var.a, 0, H2, false);
-                    if (Objects.equals(d38Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = d38Var.v()) != null) {
-                        for (int i = 0; i < 4; i++) {
-                            if (v.contains(gpd.a[i] + "=\"1\"")) {
-                                return true;
-                            }
-                        }
-                        continue;
-                    }
-                }
+    public final String b(c16 c16Var, Object obj) {
+        char[] cArr;
+        Object removeLast;
+        c16Var.getClass();
+        xk1 xk1Var = new xk1((byte) 1);
+        wk1 wk1Var = wk1.c;
+        synchronized (wk1Var) {
+            ws wsVar = wk1Var.a;
+            cArr = null;
+            if (wsVar.isEmpty()) {
+                removeLast = null;
+            } else {
+                removeLast = wsVar.removeLast();
+            }
+            char[] cArr2 = (char[]) removeLast;
+            if (cArr2 != null) {
+                wk1Var.b -= cArr2.length;
+                cArr = cArr2;
             }
         }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.c = (byte) 0;
-            this.j = null;
-        } else if (this.c == 5) {
-            bm7 bm7Var = this.j;
-            bm7Var.getClass();
-            bm7Var.d(j, j2);
+        if (cArr == null) {
+            cArr = new char[128];
         }
-    }
-
-    @Override
-    public final List e() {
-        hs5 hs5Var = js5.b;
-        return te9.e;
-    }
-
-    @Override
-    public final void f(ha4 ha4Var) {
-        this.b = ha4Var;
-    }
-
-    public final void g() {
-        ha4 ha4Var = this.b;
-        ha4Var.getClass();
-        ha4Var.B();
-        this.b.m0(new nd0(-9223372036854775807L));
-        this.c = (byte) 6;
-    }
-
-    @Override
-    public final void release() {
-        bm7 bm7Var = this.j;
-        if (bm7Var != null) {
-            bm7Var.getClass();
+        xk1Var.b = cArr;
+        try {
+            new z30(new l41(xk1Var, (byte) 3), this, cad.c, new z30[cad.n.h()]).j(c16Var, obj);
+            return xk1Var.toString();
+        } finally {
+            xk1Var.b();
         }
-    }
-
-    @Override
-    public final fa4 a() {
-        return this;
     }
 }

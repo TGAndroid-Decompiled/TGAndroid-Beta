@@ -1,6 +1,4 @@
 package defpackage;
-public abstract class mv4 extends lv4 {
-    public mv4(int i, Class cls, String str, String str2, int i2) {
-        super(i, sa1.NO_RECEIVER, cls, str, str2, i2);
-    }
+public interface mv4 extends ep4 {
+    ep4 D(int i, v11 v11Var);
 }

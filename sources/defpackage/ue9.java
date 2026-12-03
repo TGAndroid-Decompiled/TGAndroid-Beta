@@ -1,26 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class ue9 extends js5 {
-    public final ve9 c;
+import java.util.Map;
+public final class ue9 extends us5 {
+    public final transient ms5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
 
-    public ue9(ve9 ve9Var) {
-        this.c = ve9Var;
+    public ue9(ms5 ms5Var, Object[] objArr, int i, int i2) {
+        this.d = ms5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
     @Override
-    public final Object get(int i) {
-        ve9 ve9Var = this.c;
-        w2f.j(i, ve9Var.h);
-        Object[] objArr = ve9Var.e;
-        int i2 = i << 1;
-        boolean z = ve9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
     }
 
     @Override
@@ -29,7 +38,17 @@ public final class ue9 extends js5 {
     }
 
     @Override
+    public final ufc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final is5 r() {
+        return new te9(this);
+    }
+
+    @Override
     public final int size() {
-        return this.c.h;
+        return this.h;
     }
 }

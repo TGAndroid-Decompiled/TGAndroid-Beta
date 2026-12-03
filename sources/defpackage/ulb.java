@@ -1,23 +1,12 @@
 package defpackage;
-public abstract class ulb extends xy2 implements kv4 {
-    private final int arity;
+public final class ulb {
+    public final float a;
+    public final float b;
+    public final float c;
 
-    public ulb(int i, wy2 wy2Var) {
-        super(wy2Var);
-        this.arity = i;
-    }
-
-    @Override
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override
-    public String toString() {
-        if (getCompletion() == null) {
-            ce9.a.getClass();
-            return de9.a(this);
-        }
-        return super.toString();
+    public ulb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

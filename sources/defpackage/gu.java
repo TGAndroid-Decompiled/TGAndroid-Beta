@@ -1,5 +1,5 @@
 package defpackage;
-public final class gu extends kta {
+public final class gu extends jta {
     @Override
     public final int p() {
         return -1;

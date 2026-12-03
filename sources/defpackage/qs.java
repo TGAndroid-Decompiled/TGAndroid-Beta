@@ -23,8 +23,8 @@ public final class qs extends FrameLayout implements Checkable {
     public final TextView b;
     public final TextView c;
     public final af0 d;
-    public final e19 e;
-    public final e19 f;
+    public final d19 e;
+    public final d19 f;
     public boolean h;
     public Button n;
     public AnimatorSet r;
@@ -36,42 +36,42 @@ public final class qs extends FrameLayout implements Checkable {
         super(context);
         this.a = z;
         if (z) {
-            e19 e19Var = new e19(context);
-            this.f = e19Var;
-            this.n = e19Var;
-            e19Var.setText(pf6.M0(2131754479, null));
-            vub.X(e19Var, xtb.Ji, null);
-            e19Var.setProgressColor(xtb.w0(null, xtb.Ei, false));
-            int i = xtb.Fi;
-            int w0 = xtb.w0(null, i, false);
-            xtb.w0(null, xtb.Hi, false);
-            e19Var.setBackground(otb.e(w0, 14.0f));
-            Drawable background = e19Var.getBackground();
-            rub M = vub.M(i);
-            e19Var.setBackground(background);
-            vub.j(e19Var, background, M, null, null);
-            addView(e19Var, tye.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+            d19 d19Var = new d19(context);
+            this.f = d19Var;
+            this.n = d19Var;
+            d19Var.setText(of6.M0(2131754479, null));
+            uub.X(d19Var, wtb.Ji, null);
+            d19Var.setProgressColor(wtb.w0(null, wtb.Ei, false));
+            int i = wtb.Fi;
+            int w0 = wtb.w0(null, i, false);
+            wtb.w0(null, wtb.Hi, false);
+            d19Var.setBackground(ntb.e(w0, 14.0f));
+            Drawable background = d19Var.getBackground();
+            qub M = uub.M(i);
+            d19Var.setBackground(background);
+            uub.j(d19Var, background, M, null, null);
+            addView(d19Var, sye.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
             int M2 = ol.M(60.0f);
-            e19 e19Var2 = new e19(context);
-            this.e = e19Var2;
-            e19Var2.setAllCaps(false);
-            e19Var2.setMinWidth(M2);
-            e19Var2.setMinimumWidth(M2);
-            e19Var2.setTextSize(1, 14.0f);
-            int i2 = xtb.Ii;
-            vub.X(e19Var2, i2, null);
-            e19Var2.setText(pf6.M0(2131744498, null));
-            eg0 H0 = xtb.H0(ol.M(3.0f), xtb.w0(null, i2, false));
-            rub g = vub.g(i2, 25);
-            e19Var2.setBackground(H0);
-            vub.j(e19Var2, H0, null, g, null);
-            e19Var2.setTypeface(ol.o());
-            j9f.a(e19Var2, 8.0f, 0.0f, 8.0f, 0.0f);
-            e19Var2.setOutlineProvider(null);
-            addView(e19Var2, tye.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+            d19 d19Var2 = new d19(context);
+            this.e = d19Var2;
+            d19Var2.setAllCaps(false);
+            d19Var2.setMinWidth(M2);
+            d19Var2.setMinimumWidth(M2);
+            d19Var2.setTextSize(1, 14.0f);
+            int i2 = wtb.Ii;
+            uub.X(d19Var2, i2, null);
+            d19Var2.setText(of6.M0(2131744498, null));
+            eg0 H0 = wtb.H0(ol.M(3.0f), wtb.w0(null, i2, false));
+            qub g = uub.g(i2, 25);
+            d19Var2.setBackground(H0);
+            uub.j(d19Var2, H0, null, g, null);
+            d19Var2.setTypeface(ol.o());
+            i9f.a(d19Var2, 8.0f, 0.0f, 8.0f, 0.0f);
+            d19Var2.setOutlineProvider(null);
+            addView(d19Var2, sye.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
             k1 k1Var = new k1(this, (byte) 10);
-            e19Var.setOnClickListener(k1Var);
-            e19Var2.setOnClickListener(k1Var);
+            d19Var.setOnClickListener(k1Var);
+            d19Var2.setOnClickListener(k1Var);
             c(false);
         } else {
             this.f = null;
@@ -79,24 +79,24 @@ public final class qs extends FrameLayout implements Checkable {
         }
         TextView textView = new TextView(context);
         this.b = textView;
-        vub.X(textView, xtb.G6, null);
-        op8.w(textView, 1, 16.0f, 1, 1);
+        uub.X(textView, wtb.G6, null);
+        np8.w(textView, 1, 16.0f, 1, 1);
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(tye.y());
-        addView(textView, tye.i(-2.0f, -2.0f, 8388611, 71.0f, 10.0f, 21.0f, 0.0f));
+        textView.setGravity(sye.y());
+        addView(textView, sye.i(-2.0f, -2.0f, 8388611, 71.0f, 10.0f, 21.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        vub.X(textView2, xtb.z6, null);
-        op8.w(textView2, 1, 13.0f, 1, 1);
+        uub.X(textView2, wtb.z6, null);
+        np8.w(textView2, 1, 13.0f, 1, 1);
         textView2.setSingleLine(true);
-        textView2.setGravity(tye.y());
-        addView(textView2, tye.i(-2.0f, -2.0f, 8388611, 71.0f, 35.0f, 21.0f, 0.0f));
+        textView2.setGravity(sye.y());
+        addView(textView2, sye.i(-2.0f, -2.0f, 8388611, 71.0f, 35.0f, 21.0f, 0.0f));
         af0 af0Var = new af0(context);
         this.d = af0Var;
         af0Var.setAspectFit(true);
         af0Var.setLayerNum(1);
-        addView(af0Var, tye.i(48.0f, 48.0f, 8388659, 12.0f, 8.0f, 0.0f, 0.0f));
+        addView(af0Var, sye.i(48.0f, 48.0f, 8388659, 12.0f, 8.0f, 0.0f, 0.0f));
     }
 
     public final void a(boolean z, boolean z2, boolean z3) {
@@ -109,22 +109,22 @@ public final class qs extends FrameLayout implements Checkable {
                 o oVar = (o) psVar;
                 ts tsVar = ((ss) oVar.b).d;
                 TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) oVar.c;
-                am6 am6Var = tsVar.a;
+                zl6 zl6Var = tsVar.a;
                 int i2 = 1;
                 if (z) {
                     a(false, false, false);
-                    if (am6Var.h(stickerSetCovered.set.id) < 0) {
-                        e19 e19Var = this.f;
-                        if (e19Var != null) {
-                            e19Var.a(true, true);
+                    if (zl6Var.h(stickerSetCovered.set.id) < 0) {
+                        d19 d19Var = this.f;
+                        if (d19Var != null) {
+                            d19Var.a(true, true);
                         }
-                        am6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+                        zl6Var.k(stickerSetCovered.set.id, stickerSetCovered);
                     } else {
                         return;
                     }
                 }
                 i = ((e) tsVar).currentAccount;
-                hw6 d0 = hw6.d0(i);
+                gw6 d0 = gw6.d0(i);
                 Activity parentActivity = tsVar.getParentActivity();
                 if (z) {
                     i2 = 2;
@@ -136,7 +136,7 @@ public final class qs extends FrameLayout implements Checkable {
 
     public final void b(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
         TLRPC.Document document;
-        dr5 k;
+        cr5 k;
         this.h = z;
         this.s = stickerSetCovered;
         setWillNotDraw(!z);
@@ -146,9 +146,9 @@ public final class qs extends FrameLayout implements Checkable {
         int i = stickerSet.count;
         TextView textView = this.c;
         if (z2) {
-            textView.setText(pf6.G(i, "EmojiCount", new Object[0]));
+            textView.setText(of6.G(i, "EmojiCount", new Object[0]));
         } else {
-            textView.setText(pf6.G(i, "Stickers", new Object[0]));
+            textView.setText(of6.G(i, "Stickers", new Object[0]));
         }
         if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
             ArrayList<TLRPC.Document> arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
@@ -184,23 +184,23 @@ public final class qs extends FrameLayout implements Checkable {
         }
         af0 af0Var = this.d;
         if (document != null) {
-            TLObject x = qe4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
+            TLObject x = pe4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
             if (x == null) {
                 x = document;
             }
-            cmb d = mr3.d(stickerSetCovered.set.thumbs, xtb.a7, 1.0f, false);
+            bmb d = mr3.d(stickerSetCovered.set.thumbs, wtb.a7, 1.0f, false);
             boolean z3 = x instanceof TLRPC.Document;
             if (z3) {
-                k = dr5.c(qe4.x(document.thumbs, 90, false, null, false), document);
+                k = cr5.c(pe4.x(document.thumbs, 90, false, null, false), document);
             } else {
-                k = dr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
+                k = cr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
             }
-            if (z3 && (t87.K2(document, true) || t87.M4(document))) {
+            if (z3 && (s87.K2(document, true) || s87.M4(document))) {
                 if (d != null) {
-                    af0Var.q(dr5.b(document), "50_50", d, stickerSetCovered);
+                    af0Var.q(cr5.b(document), "50_50", d, stickerSetCovered);
                     return;
                 } else {
-                    af0Var.j(dr5.b(document), "50_50", k, null, 0, stickerSetCovered);
+                    af0Var.j(cr5.b(document), "50_50", k, null, 0, stickerSetCovered);
                     return;
                 }
             } else if (k != null && k.p == 1) {
@@ -216,7 +216,7 @@ public final class qs extends FrameLayout implements Checkable {
 
     public final void c(boolean z) {
         int i;
-        e19 e19Var;
+        d19 d19Var;
         if (this.a) {
             AnimatorSet animatorSet = this.r;
             if (animatorSet != null) {
@@ -230,28 +230,28 @@ public final class qs extends FrameLayout implements Checkable {
                 f = 1.0f;
             }
             int i2 = 4;
-            e19 e19Var2 = this.f;
-            e19 e19Var3 = this.e;
+            d19 d19Var2 = this.f;
+            d19 d19Var3 = this.e;
             if (z) {
                 if (z2) {
-                    e19Var = e19Var3;
+                    d19Var = d19Var3;
                 } else {
-                    e19Var = e19Var2;
+                    d19Var = d19Var2;
                 }
-                this.n = e19Var;
-                e19Var2.setVisibility(0);
-                e19Var3.setVisibility(0);
+                this.n = d19Var;
+                d19Var2.setVisibility(0);
+                d19Var3.setVisibility(0);
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 this.r = animatorSet2;
                 animatorSet2.setDuration(250L);
                 AnimatorSet animatorSet3 = this.r;
                 Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(e19Var3, property, f2);
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(d19Var3, property, f2);
                 Property property2 = View.SCALE_X;
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(e19Var3, property2, f2);
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(d19Var3, property2, f2);
                 float[] fArr = {f2};
                 Property property3 = View.SCALE_Y;
-                animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(e19Var3, property3, fArr), ObjectAnimator.ofFloat(e19Var2, property, f), ObjectAnimator.ofFloat(e19Var2, property2, f), ObjectAnimator.ofFloat(e19Var2, property3, f));
+                animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(d19Var3, property3, fArr), ObjectAnimator.ofFloat(d19Var2, property, f), ObjectAnimator.ofFloat(d19Var2, property2, f), ObjectAnimator.ofFloat(d19Var2, property3, f));
                 this.r.addListener(new h0(this, (byte) 10));
                 this.r.setInterpolator(new OvershootInterpolator(1.02f));
                 this.r.start();
@@ -262,17 +262,17 @@ public final class qs extends FrameLayout implements Checkable {
             } else {
                 i = 4;
             }
-            e19Var3.setVisibility(i);
-            e19Var3.setAlpha(f2);
-            e19Var3.setScaleX(f2);
-            e19Var3.setScaleY(f2);
+            d19Var3.setVisibility(i);
+            d19Var3.setAlpha(f2);
+            d19Var3.setScaleX(f2);
+            d19Var3.setScaleY(f2);
             if (!this.x) {
                 i2 = 0;
             }
-            e19Var2.setVisibility(i2);
-            e19Var2.setAlpha(f);
-            e19Var2.setScaleX(f);
-            e19Var2.setScaleY(f);
+            d19Var2.setVisibility(i2);
+            d19Var2.setAlpha(f);
+            d19Var2.setScaleX(f);
+            d19Var2.setScaleY(f);
         }
     }
 
@@ -296,7 +296,7 @@ public final class qs extends FrameLayout implements Checkable {
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.h) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, xtb.j0);
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, wtb.j0);
         }
     }
 

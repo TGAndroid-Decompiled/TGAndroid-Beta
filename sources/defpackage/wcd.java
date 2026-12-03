@@ -1,35 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class wcd extends c4 {
-    public static final Parcelable.Creator<wcd> CREATOR = new kcd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-
-    public wcd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class wcd extends m35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        if (queryLocalInterface instanceof ged) {
+            return (ged) queryLocalInterface;
+        }
+        return new mad(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.s(parcel, r);
+    public final ab4[] f() {
+        return kpd.c;
+    }
+
+    @Override
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
     }
 }

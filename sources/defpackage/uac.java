@@ -2,10 +2,12 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class uac {
-    public ebb a;
-    public String d;
+    public st0 a;
+    public String e;
+    public int g;
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
-    public int e = 80;
-    public int f = -1;
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

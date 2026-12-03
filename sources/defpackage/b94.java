@@ -1,6 +1,6 @@
 package defpackage;
 public final class b94 {
-    public final s37 a;
+    public final r37 a;
     public final long b;
     public final long c;
     public final boolean d;
@@ -10,8 +10,8 @@ public final class b94 {
     public final boolean h;
     public final byte i;
 
-    public b94(s37 s37Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = s37Var;
+    public b94(r37 r37Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = r37Var;
         this.b = j;
         this.c = j2;
         this.d = z;

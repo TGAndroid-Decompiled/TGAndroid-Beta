@@ -14,8 +14,8 @@ public final class ns1 extends ChatActivityEnterView {
     public int b8;
     public final bw1 c8;
 
-    public ns1(bw1 bw1Var, Activity activity, psa psaVar, bw1 bw1Var2, boolean z, stb stbVar) {
-        super(activity, psaVar, bw1Var2, z, stbVar);
+    public ns1(bw1 bw1Var, Activity activity, osa osaVar, bw1 bw1Var2, boolean z, rtb rtbVar) {
+        super(activity, osaVar, bw1Var2, z, rtbVar);
         this.c8 = bw1Var;
     }
 
@@ -240,7 +240,7 @@ public final class ns1 extends ChatActivityEnterView {
         boolean z;
         super.setVisibility(i);
         bw1 bw1Var = this.c8;
-        qrf qrfVar = bw1Var.Bd;
+        prf prfVar = bw1Var.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -250,7 +250,7 @@ public final class ns1 extends ChatActivityEnterView {
         if (getMeasuredWidth() > 0 && !bw1Var.rd) {
             z2 = true;
         }
-        qrfVar.s(1, z, z2);
+        prfVar.s(1, z, z2);
     }
 
     @Override

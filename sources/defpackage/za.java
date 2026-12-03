@@ -6,10 +6,10 @@ public final class za extends di2 {
     public final byte d;
     public final ViewGroup e;
 
-    public za(ow4 ow4Var, Context context, w73 w73Var) {
+    public za(nw4 nw4Var, Context context, w73 w73Var) {
         super(24, w73Var, context);
         this.d = (byte) 2;
-        this.e = ow4Var;
+        this.e = nw4Var;
     }
 
     @Override
@@ -27,13 +27,13 @@ public final class za extends di2 {
                 return;
             default:
                 super.invalidate();
-                ((ow4) viewGroup).invalidate();
+                ((nw4) viewGroup).invalidate();
                 return;
         }
     }
 
-    public za(ViewGroup viewGroup, Context context, stb stbVar, byte b) {
-        super(21, stbVar, context);
+    public za(ViewGroup viewGroup, Context context, rtb rtbVar, byte b) {
+        super(21, rtbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

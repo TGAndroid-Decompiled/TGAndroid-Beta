@@ -1,43 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class bvc extends ve6 {
-    public final Paint M;
-    public final dvc N;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class bvc extends xxc {
+    public final byte E = 0;
+    public final Object F;
 
-    public bvc(dvc dvcVar, stb stbVar) {
-        super(stbVar);
-        this.N = dvcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public bvc(ozc ozcVar, Context context, hqc hqcVar) {
+        super(context, hqcVar, 0);
+        this.F = ozcVar;
     }
 
     @Override
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        dvc dvcVar = this.N;
-        RectF rectF = dvcVar.f;
-        if (dvcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            dvcVar.o0.c((ol.M(206.0f) - dvcVar.o0.j()) / 2.0f, (rectF.bottom - ol.M(7.0f)) - dvcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                cvc cvcVar = (cvc) obj;
+                cvcVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                cvcVar.a.invalidate();
+                return;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((ozc) obj).a.setVisibility(0);
+                return;
         }
     }
 
     @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((ozc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public bvc(cvc cvcVar, Context context, yuc yucVar) {
+        super(context, yucVar, 2);
+        this.F = cvcVar;
     }
 }

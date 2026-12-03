@@ -41,17 +41,17 @@ public abstract class xs2 extends ph0 {
         hashMap.clear();
     }
 
-    public abstract s37 u(Integer num, s37 s37Var);
+    public abstract r37 u(Integer num, r37 r37Var);
 
-    public abstract void x(Integer num, ph0 ph0Var, xxb xxbVar);
+    public abstract void x(Integer num, ph0 ph0Var, wxb wxbVar);
 
     public final void y(final Integer num, ph0 ph0Var) {
         HashMap hashMap = this.i;
-        w2f.f(!hashMap.containsKey(num));
-        ?? r1 = new t37() {
+        v2f.f(!hashMap.containsKey(num));
+        ?? r1 = new s37() {
             @Override
-            public final void a(ph0 ph0Var2, xxb xxbVar) {
-                xs2.this.x(num, ph0Var2, xxbVar);
+            public final void a(ph0 ph0Var2, wxb wxbVar) {
+                xs2.this.x(num, ph0Var2, wxbVar);
             }
         };
         vs2 vs2Var = new vs2(this, num);
@@ -70,11 +70,11 @@ public abstract class xs2 extends ph0 {
         obj2.a = handler2;
         obj2.b = vs2Var;
         copyOnWriteArrayList.add(obj2);
-        ol8 ol8Var = this.g;
-        ol8Var.getClass();
+        nl8 nl8Var = this.g;
+        nl8Var.getClass();
         kc3 kc3Var = this.h;
         kc3Var.getClass();
-        ph0Var.l(r1, ol8Var, kc3Var);
+        ph0Var.l(r1, nl8Var, kc3Var);
         if (this.b.isEmpty()) {
             ph0Var.d(r1);
         }

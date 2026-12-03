@@ -19,10 +19,10 @@ public final class mg2 implements Runnable {
         long j = this.b;
         switch (b) {
             case 0:
-                t9f.d(t9f.c(j), bitmap);
+                s9f.d(s9f.c(j), bitmap);
                 return;
             default:
-                t9f.d("thumb_" + j, bitmap);
+                s9f.d("thumb_" + j, bitmap);
                 return;
         }
     }

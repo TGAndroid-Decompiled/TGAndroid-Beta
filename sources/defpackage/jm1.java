@@ -21,7 +21,7 @@ public final class jm1 implements Runnable {
         int i2;
         int i3;
         ld2 ld2Var;
-        t87 messageObject;
+        s87 messageObject;
         byte b = this.a;
         boolean z = this.c;
         bw1 bw1Var = this.b;

@@ -1,12 +1,8 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import android.content.Intent;
 import org.telegram.ui.ThemeActivity;
-public final class fub implements Runnable {
+public final class fub implements wb9, md {
     public final byte a;
     public final ThemeActivity b;
 
@@ -16,24 +12,28 @@ public final class fub implements Runnable {
     }
 
     @Override
-    public final void run() {
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
         ThemeActivity themeActivity = this.b;
         switch (b) {
-            case 0:
-                themeActivity.b.j1(new gub(themeActivity, (byte) 0));
+            case 1:
+                qj.T(themeActivity, 0, null, null);
                 return;
             default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(xtb.x, xtb.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
                     }
-                } catch (Exception unused) {
                 }
-                ol.d3(new ieb(themeActivity, str, (byte) 11));
                 return;
         }
+    }
+
+    @Override
+    public final int run() {
+        return this.b.A0();
     }
 }

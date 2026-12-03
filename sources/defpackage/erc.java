@@ -1,33 +1,13 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class erc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final hrc b;
-
-    public erc(hrc hrcVar, byte b) {
-        this.a = b;
-        this.b = hrcVar;
+import org.webrtc.RendererCommon;
+public final class erc implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        ol.d3(new gya((byte) 12));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hrc hrcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = hrcVar.d;
-                layoutParams.x = (int) floatValue;
-                ol.O3(hrcVar.c, hrcVar.a, layoutParams);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = hrcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                ol.O3(hrcVar.c, hrcVar.a, layoutParams2);
-                return;
-        }
+    public final void onFirstFrameRendered() {
     }
 }

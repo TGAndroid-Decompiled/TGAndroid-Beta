@@ -1,17 +1,21 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
 public abstract class j6f {
-    public static ilb a(ilb ilbVar) {
-        if (!(ilbVar instanceof klb)) {
-            if (ilbVar instanceof jlb) {
-                return ilbVar;
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
+            ActivityInfo activityInfo = resolveInfo.activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
+                context.startActivity(putExtra);
+                return true;
             }
-            if (ilbVar instanceof Serializable) {
-                return new jlb(ilbVar);
-            }
-            return new klb(ilbVar);
         }
-        return ilbVar;
+        return false;
     }
 }

@@ -1,10 +1,19 @@
 package defpackage;
 
-import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
 public interface hdd {
-    void f(ru2 ru2Var);
+    void a();
 
-    void g1(Bundle bundle);
+    boolean b(efd efdVar);
 
-    void z0(int i);
+    hh0 c(hh0 hh0Var);
+
+    void d();
+
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void f();
+
+    boolean g();
 }

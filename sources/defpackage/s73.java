@@ -1,19 +1,19 @@
 package defpackage;
-public final class s73 implements dm4 {
-    public ju5 a;
-    public ju5 b;
-    public d29 c;
-    public d29 d;
-    public ju5 e;
-    public d29 f;
-    public ju5 g;
-    public d29 h;
-    public ju5 i;
-    public d29 j;
-    public d29 k;
-    public d29 l;
-    public d29 m;
-    public d29 n;
-    public d29 o;
-    public d29 p;
+public final class s73 implements cm4 {
+    public iu5 a;
+    public iu5 b;
+    public c29 c;
+    public c29 d;
+    public iu5 e;
+    public c29 f;
+    public iu5 g;
+    public c29 h;
+    public iu5 i;
+    public c29 j;
+    public c29 k;
+    public c29 l;
+    public c29 m;
+    public c29 n;
+    public c29 o;
+    public c29 p;
 }

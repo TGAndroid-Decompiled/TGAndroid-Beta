@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class z93 extends ulb implements av4 {
+public final class z93 extends tlb implements zu4 {
     public final byte a;
     public byte b;
     public Object c;
@@ -33,12 +33,12 @@ public final class z93 extends ulb implements av4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((z93) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((z93) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((z93) create((bu8) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((z93) create((au8) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 

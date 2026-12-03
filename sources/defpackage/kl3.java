@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class kl3 extends psa {
+public final class kl3 extends osa {
     public final Paint q0;
     public int r0;
     public int s0;
@@ -39,14 +39,14 @@ public final class kl3 extends psa {
     @Override
     public final void K(Canvas canvas, ArrayList arrayList) {
         yk3 yk3Var;
-        mc9 m;
+        lc9 m;
         rl3 rl3Var = this.y0;
         if (rl3Var.s3 && (yk3Var = rl3Var.D0) != null && yk3Var.getVisibility() == 0) {
             yk3 yk3Var2 = rl3Var.D0;
             View[] viewArr = yk3Var2.e;
             for (int i = 0; i < viewArr.length; i++) {
                 View view = viewArr[i];
-                if (view != null && view.getVisibility() == 0 && (m = woc.m(viewArr[i])) != null) {
+                if (view != null && view.getVisibility() == 0 && (m = voc.m(viewArr[i])) != null) {
                     for (int i2 = 0; i2 < m.getChildCount(); i2++) {
                         View childAt = m.getChildAt(i2);
                         if (childAt.getY() < ol.M(100.0f) + ol.M(203.0f)) {
@@ -63,10 +63,10 @@ public final class kl3 extends psa {
 
     @Override
     public final void L() {
-        e25 e25Var;
+        d25 d25Var;
         super.L();
-        e25Var = ((e) this.y0).glassEngine;
-        e25Var.g();
+        d25Var = ((e) this.y0).glassEngine;
+        d25Var.g();
     }
 
     @Override
@@ -91,9 +91,9 @@ public final class kl3 extends psa {
             f = 0.0f;
         }
         if (rl3Var.L) {
-            height = jg4.A(1.0f, rl3Var.w3, (1.0f - f) * (1.0f - rl3Var.z1) * ol.M(81.0f), height);
+            height = ig4.A(1.0f, rl3Var.w3, (1.0f - f) * (1.0f - rl3Var.z1) * ol.M(81.0f), height);
         }
-        return (int) jg4.A(1.0f, f, (1.0f - rl3Var.z1) * (1.0f - rl3Var.w3) * ol.M(48.0f), height + rl3Var.U);
+        return (int) ig4.A(1.0f, f, (1.0f - rl3Var.z1) * (1.0f - rl3Var.w3) * ol.M(48.0f), height + rl3Var.U);
     }
 
     public final int b0() {
@@ -106,7 +106,7 @@ public final class kl3 extends psa {
         } else {
             f = 0.0f;
         }
-        return (int) jg4.A(1.0f, rl3Var.z1, jg4.z(1.0f, f, 1.0f - rl3Var.w3, f2), -getY());
+        return (int) ig4.A(1.0f, rl3Var.z1, ig4.z(1.0f, f, 1.0f - rl3Var.w3, f2), -getY());
     }
 
     public final boolean c0(MotionEvent motionEvent, boolean z) {
@@ -168,7 +168,7 @@ public final class kl3 extends psa {
         if (view == rl3Var.L0) {
             return true;
         }
-        if (psa.p0) {
+        if (osa.p0) {
             return super.drawChild(canvas, view, j);
         }
         ql3[] ql3VarArr = rl3Var.f0;
@@ -180,7 +180,7 @@ public final class kl3 extends psa {
                 if (rl3Var.e4) {
                     canvas.translate((1.0f - rl3Var.d4) * ol.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float B = ny6.B(1.0f, rl3Var.d4, 0.05f, 1.0f);
+                    float B = my6.B(1.0f, rl3Var.d4, 0.05f, 1.0f);
                     canvas.translate((1.0f - rl3Var.d4) * (-ol.M(4.0f)), 0.0f);
                     aVar2 = ((e) rl3Var).actionBar;
                     if (aVar2.getOccupyStatusBar()) {
@@ -203,7 +203,7 @@ public final class kl3 extends psa {
             if (rl3Var.e4) {
                 canvas.translate((1.0f - rl3Var.d4) * ol.M(40.0f) * (-1), 0.0f);
             } else {
-                float B2 = ny6.B(1.0f, f, 0.05f, 1.0f);
+                float B2 = my6.B(1.0f, f, 0.05f, 1.0f);
                 canvas.translate((1.0f - rl3Var.d4) * (-ol.M(4.0f)), 0.0f);
                 canvas.scale(B2, B2, 0.0f, (-getY()) + rl3Var.O + a0());
             }

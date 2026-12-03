@@ -41,7 +41,7 @@ public abstract class d21 {
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
                 @Override
                 public final void uncaughtException(Thread thread, Throwable th) {
-                    ve4.i(th, false);
+                    ue4.i(th, false);
                     Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
                     if (uncaughtExceptionHandler != null) {
                         uncaughtExceptionHandler.uncaughtException(thread, th);
@@ -67,27 +67,27 @@ public abstract class d21 {
     }
 
     public static boolean b() {
-        gu8 gu8Var;
+        fu8 fu8Var;
         if (!aj0.n) {
             a.t();
             a();
             a.q();
-            if (aj0.h().j() && (gu8Var = aj0.l) != null) {
-                ArrayList arrayList = gu8Var.h;
+            if (aj0.h().j() && (fu8Var = aj0.l) != null) {
+                ArrayList arrayList = fu8Var.h;
                 int size = arrayList.size();
                 int i2 = 0;
                 while (i2 < size) {
                     Object obj = arrayList.get(i2);
                     i2++;
-                    ArrayList arrayList2 = ((fu8) obj).b.a;
+                    ArrayList arrayList2 = ((eu8) obj).b.a;
                     int size2 = arrayList2.size();
                     int i3 = 0;
                     while (i3 < size2) {
                         Object obj2 = arrayList2.get(i3);
                         i3++;
-                        du8 du8Var = (du8) obj2;
-                        for (String str : zg7.s1(ygc.t0).l4.J3.f) {
-                            if (Objects.equals(du8Var.c, str)) {
+                        cu8 cu8Var = (cu8) obj2;
+                        for (String str : yg7.s1(xgc.t0).l4.K3.f) {
+                            if (Objects.equals(cu8Var.c, str)) {
                                 return true;
                             }
                         }

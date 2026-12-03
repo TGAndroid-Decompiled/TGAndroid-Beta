@@ -2,13 +2,13 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class k94 extends bec {
+public final class k94 extends aec {
     static {
-        bec.h(new bec());
+        aec.h(new aec());
     }
 
-    public static cec i(String str, CharSequence charSequence, int i) {
-        cec L = cec.L(k94.class);
+    public static bec i(String str, CharSequence charSequence, int i) {
+        bec L = bec.L(k94.class);
         L.b = false;
         L.A = i;
         L.m = str;
@@ -17,12 +17,12 @@ public final class k94 extends bec {
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((l94) view).a(cecVar.A, cecVar.m, cecVar.n);
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        ((l94) view).a(becVar.A, becVar.m, becVar.n);
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new l94(0, stbVar, context);
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new l94(0, rtbVar, context);
     }
 }

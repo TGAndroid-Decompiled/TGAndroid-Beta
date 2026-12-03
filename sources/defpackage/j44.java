@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class j44 extends lc9 {
+public final class j44 extends kc9 {
     public final Context c;
     public int d;
     public final SparseArray e = new SparseArray();
@@ -32,8 +32,8 @@ public final class j44 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.a instanceof mc9;
+    public final boolean D(od9 od9Var) {
+        return od9Var.a instanceof lc9;
     }
 
     public final int E(Object obj) {
@@ -145,15 +145,15 @@ public final class j44 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         int i2;
         TLRPC.Chat chat;
         String str;
         int i3;
         r44 r44Var = this.w;
         int i4 = r44Var.d1;
-        int i5 = pd9Var.f;
-        View view = pd9Var.a;
+        int i5 = od9Var.f;
+        View view = od9Var.a;
         SparseArray sparseArray = this.h;
         if (i5 != 0) {
             int i6 = 1;
@@ -163,26 +163,26 @@ public final class j44 extends lc9 {
                 if (i5 != 2) {
                     if (i5 != 3) {
                         if (i5 == 5) {
-                            o9b o9bVar = (o9b) view;
-                            if (hw6.d0(i4).s0) {
+                            n9b n9bVar = (n9b) view;
+                            if (gw6.d0(i4).s0) {
                                 i3 = 2131750789;
                             } else {
                                 i3 = 2131750790;
                             }
-                            o9bVar.b(pf6.M0(i3, null), 2131232104, pf6.M0(2131754894, null), 0, 0);
+                            n9bVar.b(of6.M0(i3, null), 2131232104, of6.M0(2131754894, null), 0, 0);
                             return;
                         }
                         return;
                     }
-                    l9b l9bVar = (l9b) view;
+                    k9b k9bVar = (k9b) view;
                     if (i != this.s - 1) {
                         z = false;
                     }
-                    l9bVar.setIsLast(z);
+                    k9bVar.setIsLast(z);
                     return;
                 }
-                o9b o9bVar2 = (o9b) view;
-                o9bVar2.setHeaderOnClick(null);
+                n9b n9bVar2 = (n9b) view;
+                n9bVar2.setHeaderOnClick(null);
                 if (i == r44Var.g1) {
                     if (r44Var.h1 && r44Var.i1 == null) {
                         i2 = 0;
@@ -192,7 +192,7 @@ public final class j44 extends lc9 {
                         i2 = 2131232104;
                     }
                     if (r44Var.K1 != null) {
-                        chat = zg7.s1(i4).M0(Long.valueOf(r44Var.K1.id));
+                        chat = yg7.s1(i4).M0(Long.valueOf(r44Var.K1.id));
                     } else {
                         chat = null;
                     }
@@ -201,7 +201,7 @@ public final class j44 extends lc9 {
                     } else {
                         str = "Group Stickers";
                     }
-                    o9bVar2.a(i2, pf6.a0("CurrentGroupStickers", null, 2131751651, str));
+                    n9bVar2.a(i2, of6.a0("CurrentGroupStickers", null, 2131751651, str));
                     return;
                 }
                 Object obj = sparseArray.get(i);
@@ -209,9 +209,9 @@ public final class j44 extends lc9 {
                     final TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
                     TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
                     if (stickerSet != null) {
-                        o9bVar2.a(0, stickerSet.title);
+                        n9bVar2.a(0, stickerSet.title);
                         if (tL_messages_stickerSet.set.creator && !r44Var.S2) {
-                            o9bVar2.setEdit(new View.OnClickListener(this) {
+                            n9bVar2.setEdit(new View.OnClickListener(this) {
                                 public final j44 b;
 
                                 {
@@ -234,7 +234,7 @@ public final class j44 extends lc9 {
                                 }
                             });
                         }
-                        o9bVar2.setHeaderOnClick(new View.OnClickListener(this) {
+                        n9bVar2.setHeaderOnClick(new View.OnClickListener(this) {
                             public final j44 b;
 
                             {
@@ -260,13 +260,13 @@ public final class j44 extends lc9 {
                     }
                     return;
                 } else if (obj == r44Var.k1) {
-                    o9bVar2.b(pf6.M0(2131746078, null), 2131232104, pf6.M0(2131752020, null), 0, 0);
+                    n9bVar2.b(of6.M0(2131746078, null), 2131232104, of6.M0(2131752020, null), 0, 0);
                     return;
                 } else if (obj == r44Var.l1) {
-                    o9bVar2.a(0, pf6.M0(2131750798, null));
+                    n9bVar2.a(0, of6.M0(2131750798, null));
                     return;
                 } else if (obj == r44Var.m1) {
-                    o9bVar2.a(0, pf6.M0(2131746663, null));
+                    n9bVar2.a(0, of6.M0(2131746663, null));
                     return;
                 } else {
                     return;
@@ -308,44 +308,44 @@ public final class j44 extends lc9 {
             return;
         }
         TLRPC.Document document = (TLRPC.Document) sparseArray.get(i);
-        r8b r8bVar = (r8b) view;
-        r8bVar.d(document, null, this.n.get(i), null, false, false);
-        r8bVar.setRecent(r44Var.k1.contains(document));
+        q8b q8bVar = (q8b) view;
+        q8bVar.d(document, null, this.n.get(i), null, false, false);
+        q8bVar.setRecent(r44Var.k1.contains(document));
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         r44 r44Var = this.w;
-        stb stbVar = r44Var.a2;
+        rtb rtbVar = r44Var.a2;
         Context context = this.c;
         FrameLayout frameLayout = null;
         switch (i) {
             case 0:
-                frameLayout = new i44(context, true, stbVar, (byte) 0);
+                frameLayout = new i44(context, true, rtbVar, (byte) 0);
                 break;
             case 1:
                 frameLayout = new w44(context);
                 break;
             case 2:
-                o9b o9bVar = new o9b(this.c, false, false, r44Var.a2, r44Var.j2);
-                o9bVar.setOnIconClickListener(new ig3(this, o9bVar, (byte) 10));
-                frameLayout = o9bVar;
+                n9b n9bVar = new n9b(this.c, false, false, r44Var.a2, r44Var.j2);
+                n9bVar.setOnIconClickListener(new ig3(this, n9bVar, (byte) 10));
+                frameLayout = n9bVar;
                 break;
             case 3:
                 ?? linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 TextView textView = new TextView(context);
-                vub.X(textView, xtb.Of, null);
+                uub.X(textView, wtb.Of, null);
                 wt2.r(14.0f, 1, 2131749142, textView, null);
-                linearLayout.addView(textView, tye.t(-1, -2, 51, 17, 4, 17, 0));
+                linearLayout.addView(textView, sye.t(-1, -2, 51, 17, 4, 17, 0));
                 TextView textView2 = new TextView(context);
                 linearLayout.a = textView2;
                 textView2.setPadding(ol.M(17.0f), 0, ol.M(17.0f), 0);
                 textView2.setGravity(17);
-                jg4.w(textView2, xtb.Ji, null, 1, 14.0f);
-                textView2.setBackground(otb.f(xtb.Fi, 4.0f));
-                textView2.setText(pf6.M0(2131752073, null).toUpperCase());
-                linearLayout.addView(textView2, tye.t(-2, 28, 51, 17, 10, 14, 8));
+                ig4.w(textView2, wtb.Ji, null, 1, 14.0f);
+                textView2.setBackground(ntb.f(wtb.Fi, 4.0f));
+                textView2.setText(of6.M0(2131752073, null).toUpperCase());
+                linearLayout.addView(textView2, sye.t(-2, 28, 51, 17, 10, 14, 8));
                 linearLayout.setAddOnClickListener(new View.OnClickListener(this) {
                     public final j44 b;
 
@@ -369,9 +369,9 @@ public final class j44 extends lc9 {
                             case 1:
                                 r44 r44Var3 = j44Var.w;
                                 int i2 = r44Var3.d1;
-                                ArrayList arrayList = hw6.d0(i2).t0[0];
+                                ArrayList arrayList = gw6.d0(i2).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    zg7.s1(i2).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    yg7.s1(i2).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     j44 j44Var2 = r44Var3.z0;
                                     if (j44Var2 != null) {
                                         j44Var2.q(1, 2);
@@ -390,17 +390,17 @@ public final class j44 extends lc9 {
                         }
                     }
                 });
-                linearLayout.setLayoutParams(new bd9(-1, -2));
+                linearLayout.setLayoutParams(new ad9(-1, -2));
                 frameLayout = linearLayout;
                 break;
             case 4:
                 View view = new View(context);
-                view.setLayoutParams(new bd9(-1, r44Var.c1));
+                view.setLayoutParams(new ad9(-1, r44Var.c1));
                 frameLayout = view;
                 break;
             case 5:
-                o9b o9bVar2 = new o9b(this.c, false, false, r44Var.a2, r44Var.j2);
-                o9bVar2.setOnIconClickListener(new View.OnClickListener(this) {
+                n9b n9bVar2 = new n9b(this.c, false, false, r44Var.a2, r44Var.j2);
+                n9bVar2.setOnIconClickListener(new View.OnClickListener(this) {
                     public final j44 b;
 
                     {
@@ -423,9 +423,9 @@ public final class j44 extends lc9 {
                             case 1:
                                 r44 r44Var3 = j44Var.w;
                                 int i2 = r44Var3.d1;
-                                ArrayList arrayList = hw6.d0(i2).t0[0];
+                                ArrayList arrayList = gw6.d0(i2).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    zg7.s1(i2).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    yg7.s1(i2).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     j44 j44Var2 = r44Var3.z0;
                                     if (j44Var2 != null) {
                                         j44Var2.q(1, 2);
@@ -444,7 +444,7 @@ public final class j44 extends lc9 {
                         }
                     }
                 });
-                frameLayout = o9bVar2;
+                frameLayout = n9bVar2;
                 break;
             case 6:
                 p44 p44Var = new p44(r44Var, false);
@@ -454,7 +454,7 @@ public final class j44 extends lc9 {
                 ruVar.setClipToPadding(false);
                 ruVar.i(new bs1((byte) 3));
                 ruVar.setOnItemClickListener(new u(this, (byte) 25));
-                ruVar.setLayoutParams(new bd9(-1, ol.M(52.0f)));
+                ruVar.setLayoutParams(new ad9(-1, ol.M(52.0f)));
                 frameLayout = ruVar;
                 break;
             case 7:
@@ -463,12 +463,12 @@ public final class j44 extends lc9 {
                 linearLayout2.setOrientation(1);
                 linearLayout2.setGravity(17);
                 int M = ol.M(13.0f);
-                int i2 = xtb.Ef;
-                ShapeDrawable b0 = xtb.b0(M, xtb.p1(0.12f, r44Var.x(i2)));
-                rub K = vub.K(0.12f, i2);
+                int i2 = wtb.Ef;
+                ShapeDrawable b0 = wtb.b0(M, wtb.p1(0.12f, r44Var.x(i2)));
+                qub K = uub.K(0.12f, i2);
                 linearLayout2.setBackground(b0);
-                vub.j(linearLayout2, b0, K, null, stbVar);
-                e5f.b(linearLayout2, 0.1f, 1.5f);
+                uub.j(linearLayout2, b0, K, null, rtbVar);
+                d5f.b(linearLayout2, 0.1f, 1.5f);
                 linearLayout2.setOnClickListener(new View.OnClickListener(this) {
                     public final j44 b;
 
@@ -492,9 +492,9 @@ public final class j44 extends lc9 {
                             case 1:
                                 r44 r44Var3 = j44Var.w;
                                 int i22 = r44Var3.d1;
-                                ArrayList arrayList = hw6.d0(i22).t0[0];
+                                ArrayList arrayList = gw6.d0(i22).t0[0];
                                 if (!arrayList.isEmpty()) {
-                                    zg7.s1(i22).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
+                                    yg7.s1(i22).Z3.edit().putLong("featured_hidden", ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id).commit();
                                     j44 j44Var2 = r44Var3.z0;
                                     if (j44Var2 != null) {
                                         j44Var2.q(1, 2);
@@ -515,17 +515,17 @@ public final class j44 extends lc9 {
                 });
                 ImageView imageView = new ImageView(context);
                 imageView.setImageResource(2131231899);
-                vub.s(imageView, i2, stbVar, PorterDuff.Mode.SRC_IN);
-                linearLayout2.addView(imageView, tye.t(24, 24, 17, 0, 0, 0, 0));
+                uub.s(imageView, i2, rtbVar, PorterDuff.Mode.SRC_IN);
+                linearLayout2.addView(imageView, sye.t(24, 24, 17, 0, 0, 0, 0));
                 TextView textView3 = new TextView(context);
                 textView3.setGravity(17);
-                jg4.w(textView3, i2, stbVar, 1, 11.0f);
-                textView3.setText(pf6.M0(2131751710, null));
-                linearLayout2.addView(textView3, tye.t(-1, -2, 17, 0, 3, 0, 0));
-                frameLayout2.addView(linearLayout2, tye.d(-1, -1.0f, 119, 8.0f, 8.0f, 8.0f, 8.0f));
+                ig4.w(textView3, i2, rtbVar, 1, 11.0f);
+                textView3.setText(of6.M0(2131751710, null));
+                linearLayout2.addView(textView3, sye.t(-1, -2, 17, 0, 3, 0, 0));
+                frameLayout2.addView(linearLayout2, sye.d(-1, -1.0f, 119, 8.0f, 8.0f, 8.0f, 8.0f));
                 frameLayout = frameLayout2;
                 break;
         }
-        return new pd9(frameLayout);
+        return new od9(frameLayout);
     }
 }

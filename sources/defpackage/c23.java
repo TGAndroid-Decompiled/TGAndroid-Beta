@@ -25,12 +25,12 @@ public final class c23 {
     public static final b23 h = new b23((byte) 0);
     public static final p03 i = new p03((byte) 3);
     public final AtomicInteger a = new AtomicInteger(0);
-    public final zf4 b;
+    public final yf4 b;
     public final gd1 c;
     public final q03 d;
 
-    public c23(zf4 zf4Var, gd1 gd1Var, q03 q03Var) {
-        this.b = zf4Var;
+    public c23(yf4 yf4Var, gd1 gd1Var, q03 q03Var) {
+        this.b = yf4Var;
         this.c = gd1Var;
         this.d = q03Var;
     }
@@ -92,24 +92,24 @@ public final class c23 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        zf4 zf4Var = this.b;
-        arrayList.addAll(zf4.g(((File) zf4Var.f).listFiles()));
-        arrayList.addAll(zf4.g(((File) zf4Var.h).listFiles()));
+        yf4 yf4Var = this.b;
+        arrayList.addAll(yf4.g(((File) yf4Var.f).listFiles()));
+        arrayList.addAll(yf4.g(((File) yf4Var.h).listFiles()));
         b23 b23Var = h;
         Collections.sort(arrayList, b23Var);
-        List g2 = zf4.g(((File) zf4Var.e).listFiles());
+        List g2 = yf4.g(((File) yf4Var.e).listFiles());
         Collections.sort(g2, b23Var);
         arrayList.addAll(g2);
         return arrayList;
     }
 
     public final NavigableSet d() {
-        return new TreeSet(zf4.g(((File) this.b.d).list())).descendingSet();
+        return new TreeSet(yf4.g(((File) this.b.d).list())).descendingSet();
     }
 
     public final void e(u13 u13Var, String str, boolean z) {
         String str2;
-        zf4 zf4Var = this.b;
+        yf4 yf4Var = this.b;
         int i2 = this.c.c().a.a;
         g.getClass();
         String P = a23.a.P(u13Var);
@@ -120,19 +120,19 @@ public final class c23 {
             str2 = "";
         }
         try {
-            g(zf4Var.b(str, jg4.y("event", format, str2)), P);
+            g(yf4Var.b(str, ig4.y("event", format, str2)), P);
         } catch (IOException e2) {
             Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
         }
         p03 p03Var = new p03((byte) 4);
-        File file = new File((File) zf4Var.d, str);
+        File file = new File((File) yf4Var.d, str);
         file.mkdirs();
-        List<File> g2 = zf4.g(file.listFiles(p03Var));
+        List<File> g2 = yf4.g(file.listFiles(p03Var));
         Collections.sort(g2, new b23((byte) 1));
         int size = g2.size();
         for (File file2 : g2) {
             if (size > i2) {
-                zf4.f(file2);
+                yf4.f(file2);
                 size--;
             } else {
                 return;

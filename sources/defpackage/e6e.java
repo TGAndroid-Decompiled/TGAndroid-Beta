@@ -1,16 +1,17 @@
 package defpackage;
-public interface e6e {
-    Object a();
+public final class e6e implements wv7 {
+    public static final e6e a = new Object();
 
-    void b(Object obj);
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, emd emdVar);
-
-    void d(fud fudVar, fud fudVar2);
-
-    int e(fud fudVar);
-
-    boolean f(fud fudVar, fud fudVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,96 +1,94 @@
 package defpackage;
-public final class nme extends fud {
-    private static volatile j4e zzbg;
-    private static final nme zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+
+import java.io.IOException;
+public final class nme extends eud {
+    private static volatile i4e zzbg;
+    private static final nme zzbir;
+    private vvd zzbiq = h5e.c;
 
     static {
         nme nmeVar = new nme();
-        zzbiv = nmeVar;
-        fud.c(nme.class, nmeVar);
+        zzbir = nmeVar;
+        eud.c(nme.class, nmeVar);
     }
 
-    public static mme j() {
-        return (mme) ((dud) zzbiv.a(5));
+    public static nme f() {
+        return zzbir;
+    }
+
+    public static nme g(byte[] bArr) {
+        eud eudVar = (eud) zzbir.a(4);
+        try {
+            b5e b5eVar = b5e.c;
+            b5eVar.getClass();
+            b5eVar.a(eudVar.getClass()).c(eudVar, bArr, 0, bArr.length, new Object());
+            b5eVar.a(eudVar.getClass()).b(eudVar);
+            if (eudVar.zzex == 0) {
+                boolean z = true;
+                byte byteValue = ((Byte) eudVar.a(1)).byteValue();
+                if (byteValue != 1) {
+                    if (byteValue == 0) {
+                        z = false;
+                    } else {
+                        z = b5eVar.a(eudVar.getClass()).g(eudVar);
+                        eudVar.a(2);
+                    }
+                }
+                if (z) {
+                    return (nme) eudVar;
+                }
+                throw new IOException(new pr2().getMessage());
+            }
+            throw new RuntimeException();
+        } catch (IOException e) {
+            if (e.getCause() instanceof ewd) {
+                throw ((ewd) e.getCause());
+            }
+            throw new IOException(e.getMessage());
+        } catch (IndexOutOfBoundsException unused) {
+            throw ewd.a();
+        }
     }
 
     @Override
     public final Object a(int i) {
-        j4e j4eVar;
-        switch (yme.a[i - 1]) {
+        i4e i4eVar;
+        switch (xme.a[i - 1]) {
             case 1:
                 return new nme();
             case 2:
-                return new dud(zzbiv);
+                return new cud(zzbir);
             case 3:
-                return new o5e(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+                return new n5e(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", mme.class});
             case 4:
-                return zzbiv;
+                return zzbir;
             case 5:
-                j4e j4eVar2 = zzbg;
-                if (j4eVar2 == null) {
+                i4e i4eVar2 = zzbg;
+                if (i4eVar2 == null) {
                     synchronized (nme.class) {
-                        j4e j4eVar3 = zzbg;
-                        j4eVar = j4eVar3;
-                        if (j4eVar3 == null) {
+                        i4e i4eVar3 = zzbg;
+                        i4eVar = i4eVar3;
+                        if (i4eVar3 == null) {
                             ?? obj = new Object();
                             zzbg = obj;
-                            j4eVar = obj;
+                            i4eVar = obj;
                         }
                     }
-                    return j4eVar;
+                    return i4eVar;
                 }
-                return j4eVar2;
+                return i4eVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                h7d.b();
+                g7d.b();
                 break;
         }
         return null;
     }
 
-    public final int e() {
-        return this.zzya;
-    }
-
-    public final boolean f() {
-        if ((this.zzbb & 1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+    public final vvd e() {
+        return this.zzbiq;
     }
 }

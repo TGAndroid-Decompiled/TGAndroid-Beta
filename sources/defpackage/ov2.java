@@ -22,7 +22,7 @@ public final class ov2 implements Runnable {
             case 0:
                 if (user != null && yv2Var.N == null && yv2Var.O == null) {
                     if (user.phone == null && (str = yv2Var.M) != null) {
-                        user.phone = fc8.i(str, false);
+                        user.phone = ec8.i(str, false);
                     }
                     yv2Var.b.setText(user.first_name);
                     aw3 aw3Var = yv2Var.b.d;

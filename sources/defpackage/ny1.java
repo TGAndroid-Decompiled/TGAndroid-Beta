@@ -2,15 +2,15 @@ package defpackage;
 public final class ny1 implements su3 {
     public boolean a = false;
     public final float b;
-    public final mra c;
+    public final lra c;
 
-    public ny1(float f, mra mraVar) {
+    public ny1(float f, lra lraVar) {
         this.b = f;
-        this.c = mraVar;
+        this.c = lraVar;
     }
 
     @Override
-    public final void a(nva nvaVar, float f, float f2) {
+    public final void a(mva mvaVar, float f, float f2) {
         if (!this.a && f >= this.b) {
             this.a = true;
             try {

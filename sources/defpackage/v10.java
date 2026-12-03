@@ -48,7 +48,7 @@ public final class v10 implements View.OnClickListener {
                 }
                 return;
             case 3:
-                k05.a1(false, null);
+                j05.a1(false, null);
                 return;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -59,18 +59,18 @@ public final class v10 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.W0;
                 MediaController y = MediaController.y();
-                mlc mlcVar = y.F0;
-                if (mlcVar != null) {
-                    mlcVar.r0(false);
+                llc llcVar = y.F0;
+                if (llcVar != null) {
+                    llcVar.r0(false);
                 }
                 y.o0();
                 y.i();
-                t87 t87Var = y.v0;
-                if (t87Var != null) {
-                    es7 f = es7.f(t87Var.K1);
-                    t87 t87Var2 = y.v0;
-                    if (t87Var2 != null) {
-                        i = t87Var2.e1();
+                s87 s87Var = y.v0;
+                if (s87Var != null) {
+                    ds7 f = ds7.f(s87Var.K1);
+                    s87 s87Var2 = y.v0;
+                    if (s87Var2 != null) {
+                        i = s87Var2.e1();
                     } else {
                         i = 0;
                     }
@@ -87,14 +87,14 @@ public final class v10 implements View.OnClickListener {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new ywc());
+                    S.presentFragment(new xwc());
                     return;
                 }
                 return;
             case 11:
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new ywc());
+                    S2.presentFragment(new xwc());
                     return;
                 }
                 return;
@@ -107,7 +107,7 @@ public final class v10 implements View.OnClickListener {
                     view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
                     return;
                 } catch (ActivityNotFoundException e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 14:
@@ -122,7 +122,7 @@ public final class v10 implements View.OnClickListener {
                     sharedInstance.hangUp();
                     return;
                 } else {
-                    hrc.b();
+                    grc.b();
                     return;
                 }
         }

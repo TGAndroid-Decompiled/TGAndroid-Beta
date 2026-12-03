@@ -76,16 +76,16 @@ public abstract class t41 {
                 try {
                     return g(Class.forName(string2), "valueOf", r41Var).invoke(null, string);
                 } catch (ClassNotFoundException e) {
-                    throw new s41(jg4.y("Enum class [", string2, "] not found"), r41Var, e);
+                    throw new s41(ig4.y("Enum class [", string2, "] not found"), r41Var, e);
                 } catch (IllegalArgumentException e2) {
                     throw new s41(z00.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), r41Var, e2);
                 } catch (ReflectiveOperationException e3) {
-                    throw new s41(jg4.y("Enum of class [", string2, "] missing valueOf method"), r41Var, e3);
+                    throw new s41(ig4.y("Enum of class [", string2, "] missing valueOf method"), r41Var, e3);
                 }
             }
-            throw new s41(jg4.y("Missing enum className [", string2, "]"), r41Var);
+            throw new s41(ig4.y("Missing enum className [", string2, "]"), r41Var);
         }
-        throw new s41(jg4.y("Missing enum name [", string, "]"), r41Var);
+        throw new s41(ig4.y("Missing enum name [", string, "]"), r41Var);
     }
 
     public static Object c(Bundle bundle, r41 r41Var) {
@@ -260,7 +260,7 @@ public abstract class t41 {
                     r41Var2.close();
                     return obj;
                 case 10:
-                    obj = bc8.a(bundle);
+                    obj = ac8.a(bundle);
                     r41Var2.close();
                     return obj;
                 default:
@@ -481,8 +481,8 @@ public abstract class t41 {
                             bundle.putInt("tag_class_type", 8);
                             bundle.putString("tag_value", ((Class) obj).getName());
                         } else if (!obj.getClass().isArray()) {
-                            if (obj instanceof bc8) {
-                                n = ((bc8) obj).b();
+                            if (obj instanceof ac8) {
+                                n = ((ac8) obj).b();
                                 n.putInt("tag_class_type", 10);
                             } else {
                                 n = m(obj, r41Var2);

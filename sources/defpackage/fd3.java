@@ -21,9 +21,9 @@ public final class fd3 implements Callable {
         String byteArrayOutputStream;
         gd3 gd3Var = this.b;
         synchronized (gd3Var) {
-            oj5 oj5Var = (oj5) gd3Var.a.get();
-            ArrayList b = oj5Var.b();
-            oj5Var.a();
+            nj5 nj5Var = (nj5) gd3Var.a.get();
+            ArrayList b = nj5Var.b();
+            nj5Var.a();
             JSONArray jSONArray = new JSONArray();
             for (int i = 0; i < b.size(); i++) {
                 ta0 ta0Var = (ta0) b.get(i);
@@ -63,7 +63,7 @@ public final class fd3 implements Callable {
             default:
                 gd3 gd3Var = this.b;
                 synchronized (gd3Var) {
-                    ((oj5) gd3Var.a.get()).i(System.currentTimeMillis(), ((mf3) gd3Var.c.get()).a());
+                    ((nj5) gd3Var.a.get()).i(System.currentTimeMillis(), ((mf3) gd3Var.c.get()).a());
                 }
                 return null;
         }

@@ -6,13 +6,13 @@ public final class c51 extends bw3 {
     public final byte F;
     public final e51 G;
 
-    public c51(e51 e51Var, Context context, String str, int i, stb stbVar, byte b) {
-        super(context, str, false, false, i, stbVar);
+    public c51(e51 e51Var, Context context, String str, int i, rtb rtbVar, byte b) {
+        super(context, str, false, false, i, rtbVar);
         this.F = b;
         switch (b) {
             case 1:
                 this.G = e51Var;
-                super(context, str, true, false, i, stbVar);
+                super(context, str, true, false, i, rtbVar);
                 return;
             default:
                 this.G = e51Var;

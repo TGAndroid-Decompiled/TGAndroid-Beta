@@ -14,15 +14,15 @@ public final class gy3 extends View {
     public final hy3 e;
     public ImageReceiver f;
     public long h;
-    public final fr5[] n;
+    public final er5[] n;
     public ImageReceiver r;
     public final t51 s;
     public boolean w;
 
     public gy3(Context context, hy3 hy3Var) {
         super(context);
-        this.c = ygc.t0;
-        this.n = new fr5[2];
+        this.c = xgc.t0;
+        this.n = new er5[2];
         this.s = new t51(this);
         setPadding(ol.M(2.0f), ol.M(2.0f), ol.M(2.0f), ol.M(2.0f));
         this.e = hy3Var;
@@ -50,7 +50,7 @@ public final class gy3 extends View {
                 if (!z) {
                     i2 = 16388;
                 }
-                if (gc6.e(i2)) {
+                if (fc6.e(i2)) {
                     i = 3;
                 } else {
                     i = 13;
@@ -180,16 +180,16 @@ public final class gy3 extends View {
                     view = this.e;
                 }
                 imageReceiver3.p0(view);
-                TLRPC.PhotoSize x = qe4.x(document.thumbs, 90, false, null, false);
+                TLRPC.PhotoSize x = pe4.x(document.thumbs, 90, false, null, false);
                 if ("video/webm".equals(document.mime_type)) {
                     str = "80_80_g";
                 } else {
                     str = "80_80";
                 }
-                if (!gc6.e(1)) {
+                if (!fc6.e(1)) {
                     str = str.concat("_firstframe");
                 }
-                this.f.Z(dr5.b(document), str, dr5.c(x, document), "80_80", null, 0L, null, document, 0);
+                this.f.Z(cr5.b(document), str, cr5.c(x, document), "80_80", null, 0L, null, document, 0);
                 return;
             }
             return;

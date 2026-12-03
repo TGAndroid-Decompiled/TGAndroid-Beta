@@ -112,7 +112,7 @@ public abstract class tn2 {
     public static int a(String str, boolean z) {
         Pattern pattern;
         int parseInt;
-        w2f.f(!TextUtils.isEmpty(str));
+        v2f.f(!TextUtils.isEmpty(str));
         String replace = str.replace(" ", "");
         if (replace.charAt(0) == '#') {
             int parseLong = (int) Long.parseLong(replace.substring(1), 16);
@@ -122,7 +122,7 @@ public abstract class tn2 {
             if (replace.length() == 9) {
                 return ((parseLong & 255) << 24) | (parseLong >>> 8);
             }
-            zf8.d();
+            yf8.d();
             return 0;
         }
         if (replace.startsWith("rgba")) {
@@ -166,12 +166,12 @@ public abstract class tn2 {
                 return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
             }
         } else {
-            Integer num = (Integer) d.get(hyd.c(replace));
+            Integer num = (Integer) d.get(gyd.c(replace));
             if (num != null) {
                 return num.intValue();
             }
         }
-        zf8.d();
+        yf8.d();
         return 0;
     }
 }

@@ -14,9 +14,9 @@ public final class n52 extends EditTextBoldCursor {
     public final tn Q1;
     public final Object R1;
 
-    public n52(k0d k0dVar, Activity activity) {
+    public n52(j0d j0dVar, Activity activity) {
         super(activity);
-        this.R1 = k0dVar;
+        this.R1 = j0dVar;
         this.P1 = 960;
         this.O1 = new sl(this);
         tn tnVar = new tn(false, true, true);
@@ -41,11 +41,11 @@ public final class n52 extends EditTextBoldCursor {
             case 0:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i = xtb.p7;
+                    i = wtb.p7;
                 } else {
-                    i = xtb.P5;
+                    i = wtb.P5;
                 }
-                tnVar.u(slVar.a(xtb.v0(i, ((p52) obj).c), false));
+                tnVar.u(slVar.a(wtb.v0(i, ((p52) obj).c), false));
                 int M = ol.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
                 tnVar.setBounds(M - ol.M(48.0f), height - Math.min(ol.M(44.0f), getHeight()), M, height);
@@ -54,33 +54,33 @@ public final class n52 extends EditTextBoldCursor {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i2 = xtb.p7;
+                    i2 = wtb.p7;
                 } else {
-                    i2 = xtb.P5;
+                    i2 = wtb.P5;
                 }
-                tnVar.u(slVar.a(xtb.v0(i2, ((ug6) obj).getResourceProvider()), false));
+                tnVar.u(slVar.a(wtb.v0(i2, ((tg6) obj).getResourceProvider()), false));
                 tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 tnVar.draw(canvas);
                 return;
             case 2:
                 super.dispatchDraw(canvas);
                 if (this.P1 < 0) {
-                    i3 = xtb.p7;
+                    i3 = wtb.p7;
                 } else {
-                    i3 = xtb.P5;
+                    i3 = wtb.P5;
                 }
-                tnVar.u(slVar.a(xtb.v0(i3, (stb) obj), false));
+                tnVar.u(slVar.a(wtb.v0(i3, (rtb) obj), false));
                 tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 tnVar.draw(canvas);
                 return;
             default:
                 super.dispatchDraw(canvas);
                 if (this.P1 <= 0) {
-                    i4 = xtb.p7;
+                    i4 = wtb.p7;
                 } else {
-                    i4 = xtb.P5;
+                    i4 = wtb.P5;
                 }
-                tnVar.u(slVar.a(xtb.v0(i4, ((k0d) obj).getResourceProvider()), false));
+                tnVar.u(slVar.a(wtb.v0(i4, ((j0d) obj).getResourceProvider()), false));
                 int M2 = ol.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
                 tnVar.setBounds(M2 - ol.M(48.0f), height2 - Math.min(ol.M(44.0f), getHeight()), M2, height2);
@@ -188,9 +188,9 @@ public final class n52 extends EditTextBoldCursor {
         }
     }
 
-    public n52(Activity activity, stb stbVar) {
+    public n52(Activity activity, rtb rtbVar) {
         super(activity);
-        this.R1 = stbVar;
+        this.R1 = rtbVar;
         this.O1 = new sl(this);
         tn tnVar = new tn(false, true, true);
         this.Q1 = tnVar;
@@ -213,9 +213,9 @@ public final class n52 extends EditTextBoldCursor {
         tnVar.setCallback(this);
     }
 
-    public n52(ug6 ug6Var, Activity activity) {
+    public n52(tg6 tg6Var, Activity activity) {
         super(activity);
-        this.R1 = ug6Var;
+        this.R1 = tg6Var;
         this.O1 = new sl(this);
         tn tnVar = new tn(false, true, true);
         this.Q1 = tnVar;

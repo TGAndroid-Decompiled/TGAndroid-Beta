@@ -1,165 +1,197 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class qvb extends FrameLayout {
-    public final byte a;
-    public final as7 b;
-    public final Object c;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.p;
+public final class qvb implements yn2 {
+    public final mwb a;
 
-    public qvb(nwb nwbVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = nwbVar;
-                super(context);
-                this.c = new int[2];
+    public qvb(mwb mwbVar) {
+        this.a = mwbVar;
+    }
+
+    @Override
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        mwb mwbVar = this.a;
+        utb utbVar = mwbVar.w;
+        if (z) {
+            if (utbVar.r == null) {
+                mwbVar.finishFragment();
+                i2 = ((e) mwbVar).currentAccount;
+                yg7.s1(i2).I4(utbVar.b, utbVar);
+                ds7.e().k(ds7.v4, utbVar.b, utbVar);
                 return;
-            default:
-                this.b = nwbVar;
-                this.c = new Paint();
-                return;
+            }
+            StringBuilder sb = new StringBuilder("https://");
+            i = ((e) mwbVar).currentAccount;
+            sb.append(yg7.s1(i).N2);
+            sb.append("/addtheme/");
+            sb.append(utbVar.r.slug);
+            String sb2 = sb.toString();
+            mwbVar.showDialog(new yja(mwbVar.getParentActivity(), null, sb2, false, sb2, false, null));
+            return;
+        }
+        qj.T(mwbVar, 1, null, null);
+    }
+
+    @Override
+    public final void b() {
+        mwb mwbVar = this.a;
+        if (mwbVar.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mwbVar.getParentActivity());
+            String M0 = of6.M0(2131751441, null);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.S = M0;
+            pdVar.U = of6.M0(2131751442, null);
+            alertDialog$Builder.j(of6.M0(2131751555, null), new woa(this, (byte) 28));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+            mwbVar.showDialog(pdVar);
+            TextView textView = (TextView) pdVar.c(-1);
+            if (textView != null) {
+                uub.X(textView, wtb.q7, mwbVar.a);
+            }
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 3:
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void c(int i, int i2, boolean z) {
+        mwb mwbVar = this.a;
+        if (mwbVar.b == 2) {
+            mwbVar.f1(i, i2, true);
+            return;
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 3:
-                ywc ywcVar = (ywc) this.b;
-                if (view == ywcVar.A0 && ywcVar.G) {
-                    int save = canvas.save();
-                    canvas.concat(ywcVar.J);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restoreToCount(save);
-                    return drawChild;
+        Runnable runnable = mwbVar.a0;
+        utb utbVar = mwbVar.w;
+        if (i2 == -1) {
+            int i3 = mwbVar.n;
+            if (i3 == 1 || i3 == 2) {
+                long j = mwbVar.K;
+                if (j != 0) {
+                    utbVar.j = j;
+                } else {
+                    utbVar.j = 0L;
                 }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.a) {
-            case 1:
-                super.invalidate();
-                k7 k7Var = ((nwb) this.b).v0;
-                if (k7Var != null) {
-                    k7Var.invalidate();
-                    return;
+                long j2 = mwbVar.L;
+                if (j2 != 0) {
+                    utbVar.k = j2;
+                } else {
+                    utbVar.k = 0L;
                 }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 3:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((et1) this.c);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 3:
-                getViewTreeObserver().removeOnPreDrawListener((et1) this.c);
-                super.onDetachedFromWindow();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.c;
-        as7 as7Var = this.b;
-        switch (b) {
-            case 0:
-                int intrinsicHeight = xtb.i3.getIntrinsicHeight();
-                xtb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                xtb.i3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((nwb) as7Var).getThemedColor(xtb.Je));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                return;
-            case 1:
-                int[] iArr = (int[]) obj;
-                nwb nwbVar = (nwb) as7Var;
-                if (!ol.D) {
-                    getLocationInWindow(iArr);
-                    float translationY = nwbVar.u0.getTranslationY();
-                    int i = iArr[1];
-                    if (translationY != i) {
-                        nwbVar.u0.setTranslationY(-i);
-                        nwbVar.v0.invalidate();
+                long j3 = mwbVar.M;
+                if (j3 != 0) {
+                    utbVar.l = j3;
+                } else {
+                    utbVar.l = 0L;
+                }
+                long j4 = mwbVar.N;
+                if (j4 != 0) {
+                    utbVar.m = j4;
+                } else {
+                    utbVar.m = 0L;
+                }
+                utbVar.n = mwbVar.Q;
+                if (i3 == 2) {
+                    int C0 = wtb.C0(wtb.Ee);
+                    int C02 = wtb.C0(wtb.Fe);
+                    int C03 = wtb.C0(wtb.Ge);
+                    int C04 = wtb.C0(wtb.He);
+                    int i4 = (int) utbVar.k;
+                    int i5 = (int) utbVar.l;
+                    int i6 = (int) utbVar.m;
+                    int i7 = (int) utbVar.j;
+                    p pVar = mwbVar.X;
+                    if (i6 != 0) {
+                        C04 = i6;
                     }
-                    if (SystemClock.elapsedRealtime() < nwbVar.R) {
-                        invalidate();
-                        return;
+                    pVar.e(C04, 3);
+                    p pVar2 = mwbVar.X;
+                    if (i5 != 0) {
+                        C03 = i5;
                     }
-                    return;
+                    pVar2.e(C03, 2);
+                    p pVar3 = mwbVar.X;
+                    if (i4 != 0) {
+                        C02 = i4;
+                    }
+                    pVar3.e(C02, 1);
+                    p pVar4 = mwbVar.X;
+                    if (i7 != 0) {
+                        C0 = i7;
+                    }
+                    pVar4.e(C0, 0);
                 }
-                return;
-            case 2:
-                canvas.save();
-                grc grcVar = ((hrc) as7Var).b;
-                canvas.scale(grcVar.getScaleX(), grcVar.getScaleY(), grcVar.getPivotX() + grcVar.getLeft(), grcVar.getPivotY() + grcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(grcVar.getLeft() - ol.M(2.0f), grcVar.getTop() - ol.M(2.0f), ol.M(2.0f) + grcVar.getRight(), ol.M(2.0f) + grcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+            }
+            int i8 = mwbVar.n;
+            if (i8 == 1 || i8 == 3) {
+                int i9 = mwbVar.F;
+                if (i9 != 0) {
+                    utbVar.e = i9;
+                } else {
+                    utbVar.e = 0;
+                }
+                int i10 = mwbVar.G;
+                if (i10 != 0) {
+                    utbVar.f = i10;
+                } else {
+                    utbVar.f = 0;
+                }
+                int i11 = mwbVar.H;
+                if (i11 != 0) {
+                    utbVar.g = i11;
+                } else {
+                    utbVar.g = 0;
+                }
+                int i12 = mwbVar.I;
+                if (i12 != 0) {
+                    utbVar.h = i12;
+                } else {
+                    utbVar.h = 0;
+                    i12 = 0;
+                }
+                if (i8 == 3) {
+                    mwbVar.X.e(i12, 3);
+                    mwbVar.X.e(utbVar.g, 2);
+                    mwbVar.X.e(utbVar.f, 1);
+                    p pVar5 = mwbVar.X;
+                    int i13 = utbVar.e;
+                    if (i13 == 0) {
+                        i13 = utbVar.c;
+                    }
+                    pVar5.e(i13, 0);
+                }
+            }
+            wtb.r1(false, false);
+            mwbVar.w0.m1();
+            return;
+        }
+        int i14 = mwbVar.Z;
+        if (i14 != -1 && i14 != i2) {
+            runnable.run();
+        }
+        mwbVar.Y = i;
+        mwbVar.Z = i2;
+        if (z) {
+            runnable.run();
+        } else if (!mwbVar.b0) {
+            mwbVar.b0 = true;
+            mwbVar.fragmentView.postDelayed(runnable, 16L);
         }
     }
 
-    public qvb(ywc ywcVar, Context context) {
-        super(context);
-        this.a = (byte) 3;
-        this.b = ywcVar;
-        this.c = new et1(this, (byte) 8);
-    }
-
-    public qvb(hrc hrcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 2;
-        this.b = hrcVar;
-        this.c = drawable;
+    @Override
+    public final int d(int i) {
+        utb utbVar;
+        mwb mwbVar = this.a;
+        if (mwbVar.n == 3) {
+            vtb vtbVar = mwbVar.g0;
+            if (vtbVar.T && i == 0 && (utbVar = (utb) vtbVar.b0.get(wtb.n)) != null) {
+                return utbVar.e;
+            }
+            return 0;
+        }
+        return 0;
     }
 }

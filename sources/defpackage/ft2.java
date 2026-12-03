@@ -3,7 +3,7 @@ package defpackage;
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Comparator;
-public final class ft2 extends cz7 implements Serializable {
+public final class ft2 extends bz7 implements Serializable {
     public final Comparator[] a;
 
     public ft2(b61 b61Var, b61 b61Var2) {

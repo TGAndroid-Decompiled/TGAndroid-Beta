@@ -1,6 +1,14 @@
 package defpackage;
-public final class xr4 implements c76 {
-    @Override
-    public final void b(f76 f76Var, v66 v66Var) {
-    }
+
+import android.view.View;
+public final class xr4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public View i;
 }

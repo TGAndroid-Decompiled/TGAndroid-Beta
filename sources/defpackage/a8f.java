@@ -1,33 +1,17 @@
 package defpackage;
-public final class a8f {
-    public final yoe a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class a8f implements wv7 {
+    public static final a8f a = new Object();
 
-    public a8f(yoe yoeVar, String str, Object[] objArr) {
-        this.a = yoeVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+        throw new ClassCastException();
     }
 }

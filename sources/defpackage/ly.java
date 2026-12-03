@@ -59,7 +59,7 @@ public final class ly {
         Drawable drawable = this.a;
         drawable.setAlpha(255);
         int i5 = this.b;
-        drawable.setBounds(0, i2 - i5, i, dn9.w(45.0f, xyVar.e, i5));
+        drawable.setBounds(0, i2 - i5, i, cn9.w(45.0f, xyVar.e, i5));
         drawable.draw(canvas);
         if (xyVar.v < 1.0f) {
             int i6 = xyVar.w;

@@ -1,170 +1,182 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class uxb {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+import java.util.HashMap;
+public final class uxb extends wxb {
+    public final se9 e;
+    public final se9 f;
+    public final int[] g;
+    public final int[] h;
+    public final ms5 i;
 
-    static {
-        String str = hic.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
-    }
-
-    public uxb() {
-        ea eaVar = ea.c;
-    }
-
-    public final long a(int i2, int i3) {
-        ca a = ea.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
-        }
-        return -9223372036854775807L;
-    }
-
-    public final int b(long j2) {
+    public uxb(se9 se9Var, se9 se9Var2, int[] iArr) {
+        boolean z;
+        int i;
         int i2;
-        ca a;
-        int i3;
-        ea eaVar = ea.c;
-        long j3 = this.d;
-        int i4 = eaVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i5 = 0;
-            while (i5 < i4) {
-                eaVar.a(i5).getClass();
-                eaVar.a(i5).getClass();
-                if (0 > j2 && ((i3 = (a = eaVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
-                    break;
-                }
-                i5++;
-            }
-            if (i5 < i4) {
-                if (i2 != 0) {
-                    eaVar.a(i5).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i5;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        ea eaVar = ea.c;
-        int i2 = eaVar.a;
-        int i3 = i2 - 1;
-        if (i3 == i2 - 1) {
-            eaVar.a(i3).getClass();
-        }
-        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
-            eaVar.a(i3).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i3--;
-        }
-        if (i3 >= 0) {
-            ca a = eaVar.a(i3);
-            int i4 = a.a;
-            if (i4 != -1) {
-                for (int i5 = 0; i5 < i4; i5++) {
-                    int i6 = a.d[i5];
-                    if (i6 != 0 && i6 != 1) {
-                    }
-                }
-            }
-            return i3;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ea.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ea.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && uxb.class.equals(obj.getClass())) {
-                uxb uxbVar = (uxb) obj;
-                if (Objects.equals(this.a, uxbVar.a) && Objects.equals(this.b, uxbVar.b) && this.c == uxbVar.c && this.d == uxbVar.d && this.e == uxbVar.e && this.f == uxbVar.f) {
-                    ea eaVar = ea.c;
-                    if (eaVar.equals(eaVar)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean f(int i2) {
-        ea eaVar = ea.c;
-        int i3 = eaVar.a;
-        if (i2 == i3 - 1 && i2 == i3 - 1) {
-            eaVar.a(i2).getClass();
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ea.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ea eaVar = ea.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        Object obj = this.a;
-        int i2 = 0;
-        if (obj == null) {
-            hashCode = 0;
+        se9 se9Var3 = se9Var;
+        int i3 = se9Var3.d;
+        int i4 = se9Var3.d;
+        int i5 = 1;
+        if (i3 == iArr.length) {
+            z = true;
         } else {
-            hashCode = obj.hashCode();
+            z = false;
         }
-        int i3 = (217 + hashCode) * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i2 = obj2.hashCode();
+        v2f.f(z);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
         }
-        long j2 = this.d;
-        long j3 = this.e;
-        return ea.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+        fs5 p = is5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            vxb vxbVar = (vxb) se9Var3.get(i7);
+            if (i4 > i5 && Objects.equals(vxbVar.a, vxb.p)) {
+                vxb vxbVar2 = new vxb();
+                i = i7;
+                i2 = i4;
+                vxbVar2.b(new Object(), vxbVar.b, vxbVar.c, vxbVar.d, vxbVar.e, vxbVar.f, vxbVar.g, vxbVar.h, vxbVar.i, vxbVar.k, vxbVar.l, vxbVar.m, vxbVar.n, vxbVar.o);
+                vxbVar2.j = vxbVar.j;
+                vxbVar = vxbVar2;
+            } else {
+                i = i7;
+                i2 = i4;
+            }
+            p.c(vxbVar);
+            i7 = i + 1;
+            se9Var3 = se9Var;
+            i4 = i2;
+            i5 = 1;
+        }
+        this.e = p.f();
+        fs5 p2 = is5.p();
+        HashMap hashMap = new HashMap(tze.a(se9Var2.d));
+        for (int i8 = 0; i8 < se9Var2.d; i8++) {
+            txb txbVar = (txb) se9Var2.get(i8);
+            if (txbVar.b == null) {
+                txb txbVar2 = new txb();
+                Object obj = txbVar.a;
+                Object obj2 = new Object();
+                int i9 = txbVar.c;
+                long j = txbVar.d;
+                long j2 = txbVar.e;
+                ea eaVar = ea.c;
+                txbVar2.h(obj, obj2, i9, j, j2, txbVar.f);
+                txbVar = txbVar2;
+            }
+            p2.c(txbVar);
+            Object obj3 = txbVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
+            }
+        }
+        this.f = p2.f();
+        this.i = ms5.b(hashMap);
+    }
+
+    @Override
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        if (!z) {
+            return 0;
+        }
+        return this.g[0];
+    }
+
+    @Override
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        se9 se9Var = this.e;
+        if (z) {
+            return this.g[se9Var.d - 1];
+        }
+        return se9Var.d - 1;
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] + 1];
+        } else {
+            return i + 1;
+        }
+    }
+
+    @Override
+    public final txb f(int i, txb txbVar, boolean z) {
+        txb txbVar2 = (txb) this.f.get(i);
+        Object obj = txbVar2.a;
+        Object obj2 = txbVar2.b;
+        int i2 = txbVar2.c;
+        long j = txbVar2.d;
+        long j2 = txbVar2.e;
+        ea eaVar = ea.c;
+        txbVar.h(obj, obj2, i2, j, j2, txbVar2.f);
+        return txbVar;
+    }
+
+    @Override
+    public final int h() {
+        return this.f.d;
+    }
+
+    @Override
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] - 1];
+        } else {
+            return i - 1;
+        }
+    }
+
+    @Override
+    public final Object l(int i) {
+        Object obj = ((txb) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final vxb m(int i, vxb vxbVar, long j) {
+        vxb vxbVar2 = (vxb) this.e.get(i);
+        vxbVar.b(vxbVar2.a, vxbVar2.b, vxbVar2.c, vxbVar2.d, vxbVar2.e, vxbVar2.f, vxbVar2.g, vxbVar2.h, vxbVar2.i, vxbVar2.k, vxbVar2.l, vxbVar2.m, vxbVar2.n, vxbVar2.o);
+        vxbVar.j = vxbVar2.j;
+        return vxbVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.d;
     }
 }

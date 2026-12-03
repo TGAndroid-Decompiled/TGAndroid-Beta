@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.ui.Components.RadialProgressView;
-public final class ycc extends RadialProgressView {
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ycc extends odc {
+    public final TwoStepVerificationActivity l0;
+
+    public ycc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.l0 = twoStepVerificationActivity;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = ol.m / 2;
+    public final void G0() {
+        this.l0.O = true;
     }
 }

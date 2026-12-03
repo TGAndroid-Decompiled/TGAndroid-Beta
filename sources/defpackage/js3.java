@@ -5,13 +5,13 @@ public final class js3 implements Runnable {
     public final byte a;
     public final ms3 b;
     public final TLRPC.Document c;
-    public final t87 d;
+    public final s87 d;
 
-    public js3(ms3 ms3Var, TLRPC.Document document, t87 t87Var, byte b) {
+    public js3(ms3 ms3Var, TLRPC.Document document, s87 s87Var, byte b) {
         this.a = b;
         this.b = ms3Var;
         this.c = document;
-        this.d = t87Var;
+        this.d = s87Var;
     }
 
     @Override

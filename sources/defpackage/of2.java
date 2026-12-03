@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class of2 implements qic {
+public final class of2 implements pic {
     public final byte a;
     public final eg2 b;
 
@@ -25,12 +25,12 @@ public final class of2 implements qic {
                 xh1 xh1Var = (xh1) obj;
                 if (eg2Var.getContext() != null) {
                     bw1 bw1Var = eg2Var.q1;
-                    j86 j86Var = new j86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
-                    j86Var.m1(xh1Var);
-                    j86Var.l1(eg2Var.U1, true);
-                    j86Var.n1(eg2Var.q1.a());
-                    j86Var.H2 = new nf2(eg2Var, (byte) 2);
-                    j86Var.show();
+                    i86 i86Var = new i86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
+                    i86Var.m1(xh1Var);
+                    i86Var.l1(eg2Var.U1, true);
+                    i86Var.n1(eg2Var.q1.a());
+                    i86Var.H2 = new nf2(eg2Var, (byte) 2);
+                    i86Var.show();
                     return;
                 }
                 return;

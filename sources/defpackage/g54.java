@@ -3,11 +3,11 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
-public final class g54 extends qfc {
+public final class g54 extends pfc {
     public final byte n3;
 
-    public g54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
-        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar, i3, i4);
+    public g54(Context context, int i, int i2, boolean z, iic iicVar, nic nicVar, oic oicVar, rtb rtbVar, int i3, int i4) {
+        super(context, i, i2, z, iicVar, nicVar, oicVar, rtbVar, i3, i4);
         this.n3 = (byte) 9;
     }
 
@@ -15,9 +15,9 @@ public final class g54 extends qfc {
     public final boolean B1(View view) {
         switch (this.n3) {
             case 9:
-                if (view instanceof j8c) {
-                    j8c j8cVar = (j8c) view;
-                    if (j8cVar.K > 0.0f || j8cVar.N.d()) {
+                if (view instanceof i8c) {
+                    i8c i8cVar = (i8c) view;
+                    if (i8cVar.K > 0.0f || i8cVar.N.d()) {
                         return false;
                     }
                 }
@@ -31,7 +31,7 @@ public final class g54 extends qfc {
     public final Integer a1(int i) {
         switch (this.n3) {
             case 0:
-                cec G = this.g3.G(i);
+                bec G = this.g3.G(i);
                 if (G != null && G.d == 2) {
                     return 0;
                 }
@@ -75,13 +75,13 @@ public final class g54 extends qfc {
         }
     }
 
-    public g54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, byte b) {
-        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar);
+    public g54(Context context, int i, int i2, boolean z, iic iicVar, nic nicVar, oic oicVar, rtb rtbVar, byte b) {
+        super(context, i, i2, z, iicVar, nicVar, oicVar, rtbVar);
         this.n3 = b;
     }
 
-    public g54(e eVar, jic jicVar, oic oicVar, pic picVar, byte b) {
-        super(eVar, jicVar, oicVar, picVar);
+    public g54(e eVar, iic iicVar, nic nicVar, oic oicVar, byte b) {
+        super(eVar, iicVar, nicVar, oicVar);
         this.n3 = b;
     }
 }

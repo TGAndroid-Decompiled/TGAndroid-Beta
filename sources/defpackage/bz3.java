@@ -108,7 +108,7 @@ public final class bz3 extends View {
             TextPaint textPaint = this.a;
             textPaint.setTextSize(ol.M(14.0f));
             textPaint.setTypeface(ol.o());
-            String N0 = pf6.N0("Emoji");
+            String N0 = of6.N0("Emoji");
             int measuredWidth = getMeasuredWidth();
             Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
             StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
@@ -126,7 +126,7 @@ public final class bz3 extends View {
                 f2 = 0.0f;
             }
             this.e = f2;
-            StaticLayout staticLayout2 = new StaticLayout(pf6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            StaticLayout staticLayout2 = new StaticLayout(of6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
             this.f = staticLayout2;
             if (staticLayout2.getLineCount() >= 1) {
                 f3 = this.f.getLineWidth(0);
@@ -140,7 +140,7 @@ public final class bz3 extends View {
                 f4 = 0.0f;
             }
             this.n = f4;
-            StaticLayout staticLayout3 = new StaticLayout(pf6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            StaticLayout staticLayout3 = new StaticLayout(of6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
             this.r = staticLayout3;
             if (staticLayout3.getLineCount() >= 1) {
                 f5 = this.r.getLineWidth(0);

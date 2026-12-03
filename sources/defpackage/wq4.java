@@ -1,18 +1,16 @@
 package defpackage;
-public final class wq4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+public final class wq4 implements tq4 {
+    public final mq4 a;
+    public final mq4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public wq4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+    public wq4(mq4 mq4Var, mq4 mq4Var2, int i, int i2, String str) {
+        this.a = mq4Var;
+        this.b = mq4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

@@ -86,9 +86,9 @@ public final class fo2 extends View {
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = zze.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = yze.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = zze.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        float a2 = yze.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
         Rect rect = ol.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);
@@ -96,7 +96,7 @@ public final class fo2 extends View {
         drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
         drawable.draw(canvas);
         canvas.drawCircle(a, a2, M, paint);
-        e08.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), lo2.o(this.n.l1, 255), canvas);
+        d08.H1(a, a2, M - (paint.getStrokeWidth() / 2.0f), lo2.o(this.n.l1, 255), canvas);
     }
 
     @Override

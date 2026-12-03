@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class el0 extends ym6 {
+public abstract class el0 extends xm6 {
     @Override
-    public final void e(ym6 ym6Var) {
-        if (ym6Var instanceof el0) {
-            this.b = ym6Var;
+    public final void e(xm6 xm6Var) {
+        if (xm6Var instanceof el0) {
+            this.b = xm6Var;
         } else {
-            of6.i("Parent of block must also be block (can not be inline)");
+            nf6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

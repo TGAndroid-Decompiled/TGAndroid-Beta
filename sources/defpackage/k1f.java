@@ -1,13 +1,17 @@
 package defpackage;
+public final class k1f implements wv7 {
+    public static final k1f a = new Object();
 
-import java.io.DataInputStream;
-public abstract class k1f {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return fArr;
+        throw new ClassCastException();
     }
 }

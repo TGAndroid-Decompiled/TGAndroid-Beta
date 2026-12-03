@@ -1,5 +1,5 @@
 package defpackage;
-public final class no2 implements av4 {
+public final class no2 implements zu4 {
     public final byte a;
 
     public no2(byte b) {
@@ -59,11 +59,11 @@ public final class no2 implements av4 {
                     hz2 hz2Var6 = (hz2) obj2;
                     return null;
                 }
-                rkc.c();
+                qkc.c();
                 return null;
             default:
                 hz2 hz2Var7 = (hz2) obj2;
-                return (cxb) obj;
+                return (bxb) obj;
         }
     }
 }

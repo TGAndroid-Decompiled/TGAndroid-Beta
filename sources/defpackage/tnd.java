@@ -1,18 +1,23 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class tnd implements js2, hqf {
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class tnd {
+    public static final jqf a = new jqf((byte) 23);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
         }
-        return obj.toString();
     }
 
-    @Override
-    public final Object X(rn2 rn2Var) {
-        ek2 ek2Var = (ek2) rn2Var.b(ek2.class);
-        return new gl2((byte) 0);
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.vz8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tnd.b(android.content.Context, java.util.concurrent.Executor, vz8, boolean):void");
     }
 }

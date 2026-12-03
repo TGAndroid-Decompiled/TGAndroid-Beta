@@ -1,113 +1,108 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public abstract class s1d {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+public final class s1d {
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = 255;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final a2d n = new a2d((byte) 1);
+    public final b2d o = new Object();
+    public final a2d p = new a2d((byte) 0);
+    public final ipb q = new ipb((byte) 4);
 
-    public static boolean a(File file, File file2) {
-        boolean renameTo;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File parentFile = file2.getParentFile();
-            File file3 = new File(parentFile, file2.getName() + ".tmp");
-            FileInputStream fileInputStream = new FileInputStream(file);
-            FileOutputStream fileOutputStream = new FileOutputStream(file3);
-            try {
-                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                fileOutputStream.getFD().sync();
-                fileOutputStream.close();
-                fileInputStream.close();
-                renameTo = file3.renameTo(file2);
-                if (!renameTo) {
-                    file3.delete();
-                }
-            } catch (Throwable th) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        a2d a2dVar = this.p;
+        cjc cjcVar = a2dVar.a;
+        int round = Math.round(65535.0f * f);
+        if (a2dVar.c == null || cjcVar.c(bitmap) || round != a2dVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = a2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || a2dVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                a2dVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
             }
+            Utilities.applyMultiply(bitmap, a2dVar.c, f);
+            cjcVar.f(bitmap);
+            a2dVar.b = round;
         }
-        return renameTo;
+        return a2dVar.c;
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
-        }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (!file2.exists()) {
-            synchronized (b) {
-                File file3 = new File(a.h(), str);
-                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
-                    return file3;
-                }
-                return file2;
-            }
-        }
-        return file2;
+    public final int b() {
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
     }
 
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File parentFile = file.getParentFile();
-            File file2 = new File(parentFile, file.getName() + ".tmp");
-            FileOutputStream fileOutputStream = new FileOutputStream(file2);
-            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                fileOutputStream.close();
-                file2.delete();
-                return false;
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        ipb ipbVar = this.q;
+        cjc cjcVar = (cjc) ipbVar.b;
+        if (((Bitmap) ipbVar.c) == null || cjcVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) ipbVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) ipbVar.c).getHeight() != height) {
+                ipbVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
             }
-            fileOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (!renameTo) {
-                file2.delete();
-            }
-            return renameTo;
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) ipbVar.c, 255);
+            cjcVar.f(bitmap);
         }
+        return (Bitmap) ipbVar.c;
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        a2d a2dVar = this.n;
+        cjc cjcVar = a2dVar.a;
+        if (a2dVar.c == null || cjcVar.c(bitmap) || i != a2dVar.b) {
+            Bitmap bitmap2 = a2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || a2dVar.c.getHeight() != bitmap.getHeight()) {
+                a2dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            }
+            Utilities.applySoftLight(bitmap, a2dVar.c, i);
+            cjcVar.f(bitmap);
+            a2dVar.b = i;
         }
-        return b(str2);
+        return a2dVar.c;
     }
 
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        b2d b2dVar = this.o;
+        if (!b2dVar.f || i != b2dVar.c || i2 != b2dVar.d) {
+            if (b2dVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                b2dVar.a = Bitmap.createBitmap(1, 1, config);
+                b2dVar.b = Bitmap.createBitmap(1, 1, config);
+            }
+            b2dVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(b2dVar.a, b2dVar.b, i2);
+            b2dVar.e = b2dVar.b.getPixel(0, 0) | (-16777216);
+            b2dVar.c = i;
+            b2dVar.d = i2;
+            b2dVar.f = true;
         }
-        return b(str);
+        return b2dVar.e;
     }
 }

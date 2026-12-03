@@ -90,11 +90,11 @@ public abstract class yo2 {
             if (ze1Var.b() >= 24) {
                 return ze1Var.f(24);
             }
-            throw g38.a("AAC header insufficient data", null);
+            throw f38.a("AAC header insufficient data", null);
         } else if (f < 13) {
             return b[f];
         } else {
-            throw g38.a("AAC header wrong Sampling Frequency Index", null);
+            throw f38.a("AAC header wrong Sampling Frequency Index", null);
         }
     }
 
@@ -141,7 +141,7 @@ public abstract class yo2 {
         }
         int f2 = f(ze1Var);
         int f3 = ze1Var.f(4);
-        String k = dn9.k(f, "mp4a.40.");
+        String k = cn9.k(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(ze1Var);
             int f4 = ze1Var.f(5);
@@ -163,11 +163,11 @@ public abstract class yo2 {
                     case 23:
                         break;
                     default:
-                        throw g38.d("Unsupported audio object type: " + f);
+                        throw f38.d("Unsupported audio object type: " + f);
                 }
             }
             if (ze1Var.e()) {
-                bmd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                amd.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (ze1Var.e()) {
                 ze1Var.n(14);
@@ -195,11 +195,11 @@ public abstract class yo2 {
                     case 23:
                         int f5 = ze1Var.f(2);
                         if (f5 == 2 || f5 == 3) {
-                            throw g38.d("Unsupported epConfig: " + f5);
+                            throw f38.d("Unsupported epConfig: " + f5);
                         }
                 }
             } else {
-                h7d.b();
+                g7d.b();
                 return null;
             }
         }
@@ -211,7 +211,7 @@ public abstract class yo2 {
             obj.c = k;
             return obj;
         }
-        throw g38.a(null, null);
+        throw f38.a(null, null);
     }
 
     public static String k(String str) {

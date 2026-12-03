@@ -22,16 +22,16 @@ public final class um implements ToIntFunction {
             case 2:
                 return ((al0) obj).a;
             case 3:
-                return ((t87) obj).e1();
+                return ((s87) obj).e1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((ty4) obj).e.bid_date;
+                return ((sy4) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                em5 em5Var = (em5) obj;
-                return em5Var.d - em5Var.b;
+                dm5 dm5Var = (dm5) obj;
+                return dm5Var.d - dm5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:

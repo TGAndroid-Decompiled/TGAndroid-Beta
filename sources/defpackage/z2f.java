@@ -1,5 +1,9 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class z2f extends wpe implements g7f, RandomAccess {
+public abstract class z2f {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        g7d.j(str);
+    }
 }

@@ -1,38 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ki5 implements ina {
-    @Override
-    public final boolean Y() {
-        return false;
+import android.content.Context;
+import android.util.SparseArray;
+public final class ki5 extends toa {
+    public final ni5 x2;
+
+    public ki5(ni5 ni5Var, Context context, loa loaVar, ni5 ni5Var2, ji5 ji5Var, rtb rtbVar) {
+        super(context, 0L, loaVar, 0, null, null, null, 8, 0, ni5Var2, ji5Var, 0, rtbVar, null);
+        this.x2 = ni5Var;
     }
 
     @Override
-    public final mc9 e() {
-        return null;
+    public final int getInitialTab() {
+        return 8;
     }
 
     @Override
-    public final TLRPC.Chat f() {
-        return null;
+    public final String getStoriesHashtag() {
+        return this.x2.b;
     }
 
     @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
     }
 
     @Override
-    public final boolean u() {
+    public final boolean q0() {
         return true;
     }
 
     @Override
-    public final void K() {
+    public final void J0(SparseArray sparseArray) {
     }
 
     @Override
-    public final void W() {
+    public final void R0(boolean z) {
+    }
+
+    @Override
+    public final void T0(float f) {
+    }
+
+    @Override
+    public final void l1(boolean z) {
     }
 }

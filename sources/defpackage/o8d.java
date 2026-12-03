@@ -1,36 +1,15 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.animation.Interpolator;
-public abstract class o8d {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+public final class o8d {
+    public n8d a;
 
     public o8d(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
-    }
-
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        if (interpolator != null) {
-            return interpolator.getInterpolation(f);
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new m8d(te3.b(i, interpolator, j));
+        } else {
+            this.a = new n8d(i, interpolator, j);
         }
-        return f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
     }
 }

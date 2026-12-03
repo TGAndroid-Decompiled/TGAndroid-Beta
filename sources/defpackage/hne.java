@@ -1,22 +1,30 @@
 package defpackage;
-public final class hne implements xv7 {
-    public static final hne a = new Object();
-    public static final ld4 b = new ld4("maxMs", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("minMs", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("avgMs", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 e = new ld4("firstQuartileMs", z00.n(utb.p(qtd.class, new lrd(4))));
-    public static final ld4 f = new ld4("medianMs", z00.n(utb.p(qtd.class, new lrd(5))));
-    public static final ld4 g = new ld4("thirdQuartileMs", z00.n(utb.p(qtd.class, new lrd(6))));
+public enum hne implements ize {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
+
+    hne(int i) {
+        this.a = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        mef mefVar = (mef) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, mefVar.a);
-        yv7Var.a(c, mefVar.b);
-        yv7Var.a(d, mefVar.c);
-        yv7Var.a(e, mefVar.d);
-        yv7Var.a(f, mefVar.e);
-        yv7Var.a(g, mefVar.f);
+    public final String toString() {
+        return "<" + hne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

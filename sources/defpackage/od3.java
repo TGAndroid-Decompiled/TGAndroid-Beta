@@ -18,8 +18,8 @@ public final class od3 extends pg0 {
     public final int b;
     public final int c;
     public final String d;
-    public final tp4 e;
-    public final tp4 f;
+    public final sp4 e;
+    public final sp4 f;
     public m93 h;
     public HttpURLConnection n;
     public InputStream r;
@@ -28,14 +28,14 @@ public final class od3 extends pg0 {
     public long x;
     public long y;
 
-    public od3(String str, int i, int i2, boolean z, tp4 tp4Var) {
+    public od3(String str, int i, int i2, boolean z, sp4 sp4Var) {
         super(true);
         this.d = str;
         this.b = i;
         this.c = i2;
         this.a = z;
-        this.e = tp4Var;
-        this.f = new tp4();
+        this.e = sp4Var;
+        this.f = new sp4();
     }
 
     public final void a() {
@@ -44,7 +44,7 @@ public final class od3 extends pg0 {
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                bmd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+                amd.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
             }
         }
     }
@@ -57,8 +57,8 @@ public final class od3 extends pg0 {
                 try {
                     inputStream.close();
                 } catch (IOException e) {
-                    String str = hic.a;
-                    throw new gm5(e, 2000, 3);
+                    String str = gic.a;
+                    throw new fm5(e, 2000, 3);
                 }
             }
         } finally {
@@ -80,25 +80,25 @@ public final class od3 extends pg0 {
                 URL url2 = new URL(url, str);
                 String protocol = url2.getProtocol();
                 if (!"https".equals(protocol) && !"http".equals(protocol)) {
-                    throw new gm5(z00.i("Unsupported protocol redirect: ", protocol), 2001);
+                    throw new fm5(z00.i("Unsupported protocol redirect: ", protocol), 2001);
                 }
                 if (!this.a && !protocol.equals(url.getProtocol())) {
                     String protocol2 = url.getProtocol();
-                    throw new gm5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
+                    throw new fm5("Disallowed cross-protocol redirect (" + protocol2 + " to " + protocol + ")", 2001);
                 }
                 return url2;
             } catch (MalformedURLException e) {
-                throw new gm5(e, 2001, 1);
+                throw new fm5(e, 2001, 1);
             }
         }
-        throw new gm5("Null location redirect", 2001);
+        throw new fm5("Null location redirect", 2001);
     }
 
     @Override
     public final Map getResponseHeaders() {
         HttpURLConnection httpURLConnection = this.n;
         if (httpURLConnection == null) {
-            return ye9.h;
+            return xe9.h;
         }
         return new nd3(httpURLConnection.getHeaderFields());
     }
@@ -155,7 +155,7 @@ public final class od3 extends pg0 {
                 i = i2;
                 b2 = 1;
             } else {
-                throw new gm5(new NoRouteToHostException(dn9.k(i2, "Too many redirects: ")), 2001, 1);
+                throw new fm5(new NoRouteToHostException(cn9.k(i2, "Too many redirects: ")), 2001, 1);
             }
         }
         return j;
@@ -176,11 +176,11 @@ public final class od3 extends pg0 {
         for (Map.Entry entry : hashMap.entrySet()) {
             httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-        Pattern pattern = lm5.a;
+        Pattern pattern = km5.a;
         if (j == 0 && j2 == -1) {
             sb = null;
         } else {
-            StringBuilder o = op8.o(j, "bytes=", "-");
+            StringBuilder o = np8.o(j, "bytes=", "-");
             if (j2 != -1) {
                 o.append((j + j2) - 1);
             }
@@ -212,7 +212,7 @@ public final class od3 extends pg0 {
                 if (i == 3) {
                     str2 = "HEAD";
                 } else {
-                    knb.c();
+                    jnb.c();
                     return null;
                 }
             } else {
@@ -239,17 +239,17 @@ public final class od3 extends pg0 {
             byte[] bArr = new byte[4096];
             while (j > 0) {
                 InputStream inputStream = this.r;
-                String str = hic.a;
+                String str = gic.a;
                 int read = inputStream.read(bArr, 0, (int) Math.min(j, 4096L));
                 if (!Thread.currentThread().isInterrupted()) {
                     if (read != -1) {
                         j -= read;
                         bytesTransferred(read);
                     } else {
-                        throw new gm5();
+                        throw new fm5();
                     }
                 } else {
-                    throw new gm5(new InterruptedIOException(), 2000, 1);
+                    throw new fm5(new InterruptedIOException(), 2000, 1);
                 }
             }
         }
@@ -275,7 +275,7 @@ public final class od3 extends pg0 {
                 return -1;
             }
             InputStream inputStream = this.r;
-            String str = hic.a;
+            String str = gic.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 this.y += read;
@@ -284,8 +284,8 @@ public final class od3 extends pg0 {
             }
             return -1;
         } catch (IOException e) {
-            String str2 = hic.a;
-            throw gm5.a(e, 2);
+            String str2 = gic.a;
+            throw fm5.a(e, 2);
         }
     }
 }

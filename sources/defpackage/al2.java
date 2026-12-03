@@ -1,7 +1,7 @@
 package defpackage;
-public final class al2 implements ux6, tx6 {
-    public final ux6 a;
-    public tx6 b;
+public final class al2 implements tx6, sx6 {
+    public final tx6 a;
+    public sx6 b;
     public zk2[] c = new zk2[0];
     public long d;
     public boolean e;
@@ -11,9 +11,9 @@ public final class al2 implements ux6, tx6 {
     public long r;
     public cl2 s;
 
-    public al2(ux6 ux6Var, boolean z, long j, long j2, int i) {
+    public al2(tx6 tx6Var, boolean z, long j, long j2, int i) {
         long j3;
-        this.a = ux6Var;
+        this.a = tx6Var;
         if (z) {
             j3 = j;
         } else {
@@ -26,13 +26,13 @@ public final class al2 implements ux6, tx6 {
     }
 
     @Override
-    public final void a(ux6 ux6Var) {
+    public final void a(tx6 tx6Var) {
         if (this.s != null) {
             return;
         }
-        tx6 tx6Var = this.b;
-        tx6Var.getClass();
-        tx6Var.a(this);
+        sx6 sx6Var = this.b;
+        sx6Var.getClass();
+        sx6Var.a(this);
     }
 
     public final boolean b() {
@@ -43,8 +43,8 @@ public final class al2 implements ux6, tx6 {
     }
 
     @Override
-    public final long c(defpackage.f94[] r18, boolean[] r19, defpackage.ky9[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.al2.c(f94[], boolean[], ky9[], boolean[], long):long");
+    public final long c(defpackage.f94[] r18, boolean[] r19, defpackage.jy9[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.al2.c(f94[], boolean[], jy9[], boolean[], long):long");
     }
 
     @Override
@@ -71,25 +71,25 @@ public final class al2 implements ux6, tx6 {
     }
 
     @Override
-    public final long h(long j, l4a l4aVar) {
+    public final long h(long j, k4a k4aVar) {
         long j2;
         long j3 = this.n;
         if (j == j3) {
             return j3;
         }
-        long j4 = hic.j(l4aVar.a, 0L, j - j3);
-        long j5 = l4aVar.b;
+        long j4 = gic.j(k4aVar.a, 0L, j - j3);
+        long j5 = k4aVar.b;
         long j6 = this.r;
         if (j6 == Long.MIN_VALUE) {
             j2 = Long.MAX_VALUE;
         } else {
             j2 = j6 - j;
         }
-        long j7 = hic.j(j5, 0L, j2);
-        if (j4 != l4aVar.a || j7 != l4aVar.b) {
-            l4aVar = new l4a(j4, j7);
+        long j7 = gic.j(j5, 0L, j2);
+        if (j4 != k4aVar.a || j7 != k4aVar.b) {
+            k4aVar = new k4a(j4, j7);
         }
-        return this.a.h(j, l4aVar);
+        return this.a.h(j, k4aVar);
     }
 
     @Override
@@ -156,19 +156,19 @@ public final class al2 implements ux6, tx6 {
     }
 
     @Override
-    public final void o(tx6 tx6Var, long j) {
-        this.b = tx6Var;
+    public final void o(sx6 sx6Var, long j) {
+        this.b = sx6Var;
         this.a.o(this, j);
     }
 
     @Override
-    public final s7c q() {
+    public final r7c q() {
         return this.a.q();
     }
 
     @Override
-    public final boolean r(xe6 xe6Var) {
-        return this.a.r(xe6Var);
+    public final boolean r(we6 we6Var) {
+        return this.a.r(we6Var);
     }
 
     @Override
@@ -184,11 +184,11 @@ public final class al2 implements ux6, tx6 {
     }
 
     @Override
-    public final void t(vda vdaVar) {
-        ux6 ux6Var = (ux6) vdaVar;
-        tx6 tx6Var = this.b;
-        tx6Var.getClass();
-        tx6Var.t(this);
+    public final void t(uda udaVar) {
+        tx6 tx6Var = (tx6) udaVar;
+        sx6 sx6Var = this.b;
+        sx6Var.getClass();
+        sx6Var.t(this);
     }
 
     @Override

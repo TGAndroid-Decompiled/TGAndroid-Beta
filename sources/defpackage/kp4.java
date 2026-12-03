@@ -1,15 +1,21 @@
 package defpackage;
-public final class kp4 implements fp4 {
-    public final sfd a;
-    public final w93 b;
+public final class kp4 extends xy2 {
+    public Object a;
+    public int b;
+    public final dm4 c;
+    public dm4 d;
+    public fp4 e;
+    public px9 f;
 
-    public kp4(sfd sfdVar, w93 w93Var) {
-        this.a = sfdVar;
-        this.b = w93Var;
+    public kp4(dm4 dm4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = dm4Var;
     }
 
     @Override
-    public final java.lang.Object k(defpackage.gp4 r9, defpackage.wy2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp4.k(gp4, wy2):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.k(null, this);
     }
 }

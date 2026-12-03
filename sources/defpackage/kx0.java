@@ -27,7 +27,7 @@ public final class kx0 extends AnimatorListenerAdapter {
         rx0Var.setBackgroundColor(ux0Var.S);
         pw0 pw0Var = this.c;
         pw0Var.b(rx0Var, 1.0f);
-        ux0Var.a = pw0Var.a(xtb.zj);
+        ux0Var.a = pw0Var.a(wtb.zj);
         tx0Var.invalidate();
     }
 }

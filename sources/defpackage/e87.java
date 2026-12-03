@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class e87 {
+public interface e87 {
+    e89 a(Class cls);
+
+    boolean b(Class cls);
 }

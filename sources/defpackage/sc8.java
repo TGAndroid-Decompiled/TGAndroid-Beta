@@ -1,49 +1,88 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class sc8 implements vw4, k8, oj {
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class sc8 implements he8 {
     public final byte a;
-    public final wc8 b;
+    public final HashMap b;
+    public final ArrayList c;
+    public final vc8 d;
 
-    public sc8(wc8 wc8Var, byte b) {
+    public sc8(vc8 vc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = wc8Var;
+        this.d = vc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final boolean c(ls6 ls6Var) {
+    public final void b() {
         byte b = this.a;
-        wc8 wc8Var = this.b;
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final void j(Editable editable) {
+        byte b = this.a;
+        vc8 vc8Var = this.d;
         switch (b) {
             case 0:
-                return wc8Var.b.containsValue(ls6Var);
+                nw3 nw3Var = vc8Var.P;
+                vc8Var.a = editable;
+                nw3Var.setText(editable);
+                return;
             default:
-                return wc8Var.b.containsValue(ls6Var);
+                nw3 nw3Var2 = vc8Var.P;
+                vc8Var.a = editable;
+                nw3Var2.setText(editable);
+                return;
         }
     }
 
     @Override
-    public final void j(KeyEvent keyEvent) {
-        wc8 wc8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (wc8Var = this.b).L) != null && m8Var.isShowing()) {
-            wc8Var.L.d(true);
-        }
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
+    public final void q() {
         byte b = this.a;
-        wc8 wc8Var = this.b;
+    }
+
+    @Override
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        vc8 vc8Var = this.d;
         switch (b) {
-            case 3:
-                wc8Var.a0(wc8Var.b, wc8Var.c, z, i);
-                wc8Var.finishFragment();
+            case 0:
+                vc8Var.removeSelfFromStack();
+                if (!z) {
+                    vc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
                 return;
             default:
-                wc8Var.a0(wc8Var.b, wc8Var.c, z, i);
-                wc8Var.finishFragment();
+                vc8Var.removeSelfFromStack();
+                if (!z) {
+                    vc8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
                 return;
         }
+    }
+
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class oq extends qb6 implements qq {
+public final class oq extends pb6 implements qq {
     public CharSequence T;
     public lq U;
     public final Rect V;
@@ -82,7 +82,7 @@ public final class oq extends qb6 implements qq {
         Rect rect = rqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (hpc.a(rqVar)) {
+            if (gpc.a(rqVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class oq extends qb6 implements qq {
         } else {
             r(i3);
         }
-        if (hpc.a(rqVar)) {
+        if (gpc.a(rqVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

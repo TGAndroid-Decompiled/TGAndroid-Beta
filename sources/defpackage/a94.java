@@ -1,13 +1,13 @@
 package defpackage;
 public final class a94 {
     public boolean a;
-    public tk8 b;
+    public sk8 b;
     public int c;
     public boolean d;
     public byte e;
 
-    public a94(tk8 tk8Var) {
-        this.b = tk8Var;
+    public a94(sk8 sk8Var) {
+        this.b = sk8Var;
     }
 
     public final void a(int i) {

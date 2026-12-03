@@ -1,73 +1,38 @@
 package defpackage;
-public abstract class zle {
-    public static s23 a(String str, String str2) {
-        Exception a;
-        try {
-            p33 p33Var = new p33(new i1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = ype.a(new i1((byte) 0), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = ype.a(new i1((byte) 1), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = ype.a(new i1((byte) 2), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = ype.a(new i1((byte) 3), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = ype.a(new i1((byte) 4), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = ype.a(new i1((byte) 5), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = ype.a(new i1((byte) 6), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = ype.a(new i1((byte) 7), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = ype.a(new i1((byte) 8), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = ype.a(new i1((byte) 9), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = ype.a(new i1((byte) 10), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = ype.a(new i1((byte) 11), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = ype.a(new i1((byte) 12), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = ype.a(new i1((byte) 13), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = ype.a(new i1((byte) 14), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = ype.a(new i1((byte) 15), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = ype.a(new i1((byte) 16), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = ype.a(new i1((byte) 17), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = ype.a(new i1((byte) 18), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = ype.a(new i1((byte) 19), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = ype.a(new i1((byte) 20), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = ype.a(new i1((byte) 21), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = ype.a(new i1((byte) 22), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = ype.a(new i1((byte) 23), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = ype.a(new i1((byte) 24), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = ype.a(new i1((byte) 25), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = ype.a(new i1((byte) 26), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = ype.a(new i1((byte) 27), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = ype.a(new i1((byte) 28), str2, p33Var);
-            } else {
-                throw new Exception();
-            }
-            return (s23) a;
-        } catch (fu4 unused) {
-            return new r23(str2, str);
-        }
+public final class zle implements wv7 {
+    public static final zle a = new Object();
+    public static final kd4 b = new kd4("appId", z00.n(ttb.n(qid.class, new nhd(1))));
+    public static final kd4 c = new kd4("appVersion", z00.n(ttb.n(qid.class, new nhd(2))));
+    public static final kd4 d = new kd4("firebaseProjectId", z00.n(ttb.n(qid.class, new nhd(3))));
+    public static final kd4 e = new kd4("mlSdkVersion", z00.n(ttb.n(qid.class, new nhd(4))));
+    public static final kd4 f = new kd4("tfliteSchemaVersion", z00.n(ttb.n(qid.class, new nhd(5))));
+    public static final kd4 g = new kd4("gcmSenderId", z00.n(ttb.n(qid.class, new nhd(6))));
+    public static final kd4 h = new kd4("apiKey", z00.n(ttb.n(qid.class, new nhd(7))));
+    public static final kd4 i = new kd4("languages", z00.n(ttb.n(qid.class, new nhd(8))));
+    public static final kd4 j = new kd4("mlSdkInstanceId", z00.n(ttb.n(qid.class, new nhd(9))));
+    public static final kd4 k = new kd4("isClearcutClient", z00.n(ttb.n(qid.class, new nhd(10))));
+    public static final kd4 l = new kd4("isStandaloneMlkit", z00.n(ttb.n(qid.class, new nhd(11))));
+    public static final kd4 m = new kd4("isJsonLogging", z00.n(ttb.n(qid.class, new nhd(12))));
+    public static final kd4 n = new kd4("buildLevel", z00.n(ttb.n(qid.class, new nhd(13))));
+    public static final kd4 o = new kd4("optionalModuleVersion", z00.n(ttb.n(qid.class, new nhd(14))));
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        w7f w7fVar = (w7f) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, w7fVar.a);
+        xv7Var.a(c, w7fVar.b);
+        xv7Var.a(d, null);
+        xv7Var.a(e, w7fVar.c);
+        xv7Var.a(f, w7fVar.d);
+        xv7Var.a(g, null);
+        xv7Var.a(h, null);
+        xv7Var.a(i, w7fVar.e);
+        xv7Var.a(j, w7fVar.f);
+        xv7Var.a(k, w7fVar.g);
+        xv7Var.a(l, w7fVar.h);
+        xv7Var.a(m, w7fVar.i);
+        xv7Var.a(n, w7fVar.j);
+        xv7Var.a(o, w7fVar.k);
     }
 }

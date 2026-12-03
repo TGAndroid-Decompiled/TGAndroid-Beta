@@ -28,7 +28,7 @@ public final class oq2 implements DialogInterface.OnCancelListener {
                 return;
             default:
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((jic) obj).a(null, "CANCELLED");
+                ((iic) obj).a(null, "CANCELLED");
                 return;
         }
     }

@@ -19,7 +19,7 @@ public final class a03 {
     public final boolean E;
     public boolean F;
     public View G;
-    public final stb I;
+    public final rtb I;
     public boolean a;
     public Paint d;
     public boolean g;
@@ -43,14 +43,14 @@ public final class a03 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float l = 1.0f;
-    public int v = xtb.jg;
-    public int w = xtb.kg;
+    public int v = wtb.jg;
+    public int w = wtb.kg;
     public int z = 17;
     public byte H = 0;
 
-    public a03(View view, boolean z, stb stbVar) {
+    public a03(View view, boolean z, rtb rtbVar) {
         this.G = view;
-        this.I = stbVar;
+        this.I = rtbVar;
         this.E = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -72,9 +72,9 @@ public final class a03 {
         boolean z2 = true;
         if (b != 1 && b != 2) {
             int i = this.v;
-            stb stbVar = this.I;
-            int v0 = xtb.v0(i, stbVar);
-            int v02 = xtb.v0(this.w, stbVar);
+            rtb rtbVar = this.I;
+            int v0 = wtb.v0(i, rtbVar);
+            int v02 = wtb.v0(this.w, rtbVar);
             if (this.u != v0) {
                 this.u = v0;
                 this.e.setColor(v0);
@@ -99,7 +99,7 @@ public final class a03 {
                 if (i3 == i4) {
                     A = i3;
                 } else {
-                    A = jg4.A(1.0f, f3, i4, i3 * f3);
+                    A = ig4.A(1.0f, f3, i4, i3 * f3);
                 }
                 e(A);
                 if (this.j) {
@@ -129,9 +129,9 @@ public final class a03 {
                 if (this.E && (paint = this.d) != null) {
                     float f7 = ol.p * 11.5f;
                     canvas.drawRoundRect(rectF, f7, f7, paint);
-                    if (this.g && xtb.b1()) {
+                    if (this.g && wtb.b1()) {
                         float f8 = 11.5f * ol.p;
-                        canvas.drawRoundRect(rectF, f8, f8, xtb.h2);
+                        canvas.drawRoundRect(rectF, f8, f8, wtb.h2);
                     }
                 }
                 if (z) {
@@ -149,7 +149,7 @@ public final class a03 {
                     if (!z2) {
                         M4 = -M4;
                     }
-                    canvas.translate(f9, jg4.A(1.0f, f3, M4, M3));
+                    canvas.translate(f9, ig4.A(1.0f, f3, M4, M3));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.q.draw(canvas);
                     canvas.restore();
@@ -161,7 +161,7 @@ public final class a03 {
                     if (!z2) {
                         M6 = -M6;
                     }
-                    canvas.translate(f10, jg4.A(1.0f, f3, M6, M5));
+                    canvas.translate(f10, ig4.A(1.0f, f3, M6, M5));
                     this.e.setAlpha((int) (f3 * 255.0f));
                     this.n.draw(canvas);
                     canvas.restore();
@@ -226,9 +226,9 @@ public final class a03 {
             }
             float f3 = ol.p * 11.5f;
             canvas.drawRoundRect(rectF, f3, f3, this.d);
-            if (this.g && xtb.b1()) {
+            if (this.g && wtb.b1()) {
                 float f4 = 11.5f * ol.p;
-                canvas.drawRoundRect(rectF, f4, f4, xtb.h2);
+                canvas.drawRoundRect(rectF, f4, f4, wtb.h2);
             }
             if (z) {
                 canvas.restore();

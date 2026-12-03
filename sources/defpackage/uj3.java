@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class uj3 extends fd9 {
+public final class uj3 extends ed9 {
     public boolean a;
     public final ql3 b;
     public final kl3 c;
@@ -84,14 +84,14 @@ public final class uj3 extends fd9 {
         if (!arrayList2.isEmpty()) {
             int size = arrayList2.size();
             for (int i6 = 0; i6 < size; i6++) {
-                View view = ((pd9) arrayList2.get(i6)).a;
+                View view = ((od9) arrayList2.get(i6)).a;
                 view.setTranslationY(view.getTranslationY() + i5);
             }
         }
         if (!arrayList.isEmpty()) {
             int size2 = arrayList.size();
             for (int i7 = 0; i7 < size2; i7++) {
-                View view2 = ((pd9) arrayList.get(i7)).a;
+                View view2 = ((od9) arrayList.get(i7)).a;
                 view2.setTranslationY(view2.getTranslationY() + i5);
             }
         }
@@ -116,7 +116,7 @@ public final class uj3 extends fd9 {
             view3.invalidate();
         }
         if (rl3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i9 != -1) {
-            pd9 L = recyclerView.L(i9);
+            od9 L = recyclerView.L(i9);
             if (!rl3Var.y3() || (L != null && L.b() >= 0)) {
                 if (L != null) {
                     i4 = L.a.getTop();

@@ -30,12 +30,12 @@ public final class qt implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.qt.run():void");
     }
 
-    public qt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, t87 t87Var, boolean z, String str) {
+    public qt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, s87 s87Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = t87Var;
+        this.h = s87Var;
         this.d = z;
         this.n = str;
     }

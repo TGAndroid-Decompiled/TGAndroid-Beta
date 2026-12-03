@@ -12,20 +12,20 @@ public final class wv3 implements ActionMode.Callback {
     public Object b;
     public final Object c;
 
-    public wv3(lsb lsbVar) {
+    public wv3(ksb ksbVar) {
         this.a = (byte) 1;
-        this.c = lsbVar;
+        this.c = ksbVar;
         this.b = null;
     }
 
     public final void b(Menu menu) {
         boolean z;
-        pf6.D0().y.getLanguage();
+        of6.D0().y.getLanguage();
         MenuItem findItem = menu.findItem(3);
         if (findItem == null) {
             return;
         }
-        if (((lsb) this.c).k0 != null && ((String) this.b) != null && !pj9.c0().contains((String) this.b)) {
+        if (((ksb) this.c).k0 != null && ((String) this.b) != null && !oj9.c0().contains((String) this.b)) {
             z = true;
         } else {
             z = false;
@@ -35,7 +35,7 @@ public final class wv3 implements ActionMode.Callback {
 
     @Override
     public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        t87 t87Var;
+        s87 s87Var;
         CharSequence r;
         byte b = this.a;
         Object obj = this.c;
@@ -51,66 +51,66 @@ public final class wv3 implements ActionMode.Callback {
                     return true;
                 }
             default:
-                lsb lsbVar = (lsb) obj;
-                ocb ocbVar = lsbVar.m0;
-                if (lsbVar.w()) {
+                ksb ksbVar = (ksb) obj;
+                ncb ncbVar = ksbVar.m0;
+                if (ksbVar.w()) {
                     int itemId = menuItem.getItemId();
                     if (itemId == 16908321) {
-                        if (lsbVar.w() && lsbVar.a()) {
-                            if (!lsbVar.B()) {
-                                CharSequence q = lsbVar.q();
+                        if (ksbVar.w() && ksbVar.a()) {
+                            if (!ksbVar.B()) {
+                                CharSequence q = ksbVar.q();
                                 if (q != null) {
                                     ol.g(q);
                                 }
                             }
-                            lsbVar.t();
-                            lsbVar.e(true);
-                            v6f v6fVar = lsbVar.D;
-                            if (v6fVar != null) {
-                                v6fVar.b();
+                            ksbVar.t();
+                            ksbVar.e(true);
+                            u6f u6fVar = ksbVar.D;
+                            if (u6fVar != null) {
+                                u6fVar.b();
                             }
                         }
                     } else if (itemId == 16908319) {
-                        if (!lsbVar.I() && (r = lsbVar.r(lsbVar.W, false)) != null) {
-                            lsbVar.u = 0;
-                            lsbVar.v = r.length();
-                            lsbVar.t();
-                            lsbVar.v();
-                            ol.r(ocbVar);
-                            ol.d3(ocbVar);
+                        if (!ksbVar.I() && (r = ksbVar.r(ksbVar.W, false)) != null) {
+                            ksbVar.u = 0;
+                            ksbVar.v = r.length();
+                            ksbVar.t();
+                            ksbVar.v();
+                            ol.r(ncbVar);
+                            ol.d3(ncbVar);
                         }
                     } else if (itemId == 3) {
-                        if (lsbVar.k0 != null) {
-                            String language = pf6.D0().y.getLanguage();
-                            jt jtVar = lsbVar.k0;
-                            CharSequence q2 = lsbVar.q();
-                            ocb ocbVar2 = new ocb(this, (byte) 21);
+                        if (ksbVar.k0 != null) {
+                            String language = of6.D0().y.getLanguage();
+                            jt jtVar = ksbVar.k0;
+                            CharSequence q2 = ksbVar.q();
+                            ncb ncbVar2 = new ncb(this, (byte) 21);
                             o oVar = jtVar.a;
-                            p9c.L0(oVar.M, oVar.N, (String) this.b, language, q2, null, ocbVar2);
+                            o9c.L0(oVar.M, oVar.N, (String) this.b, language, q2, null, ncbVar2);
                         }
-                        lsbVar.t();
+                        ksbVar.t();
                     } else if (itemId == 2131296504) {
-                        if (lsbVar.w()) {
-                            gsb gsbVar = lsbVar.W;
-                            if (gsbVar instanceof ld2) {
-                                t87Var = ((ld2) gsbVar).getMessageObject();
+                        if (ksbVar.w()) {
+                            fsb fsbVar = ksbVar.W;
+                            if (fsbVar instanceof ld2) {
+                                s87Var = ((ld2) fsbVar).getMessageObject();
                             } else {
-                                t87Var = null;
+                                s87Var = null;
                             }
-                            if (t87Var != null && lsbVar.q() != null) {
-                                lsbVar.H(lsbVar.u, lsbVar.v, t87Var);
-                                lsbVar.e(true);
+                            if (s87Var != null && ksbVar.q() != null) {
+                                ksbVar.H(ksbVar.u, ksbVar.v, s87Var);
+                                ksbVar.e(true);
                             }
                         }
-                        lsbVar.t();
+                        ksbVar.t();
                     } else if (itemId == 16908320) {
-                        lsbVar.C();
-                        lsbVar.t();
+                        ksbVar.C();
+                        ksbVar.t();
                     } else if (itemId == 16908322) {
-                        lsbVar.G();
-                        lsbVar.t();
+                        ksbVar.G();
+                        ksbVar.t();
                     } else {
-                        lsbVar.e(false);
+                        ksbVar.e(false);
                     }
                 }
                 return true;
@@ -125,8 +125,8 @@ public final class wv3 implements ActionMode.Callback {
                 return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
             default:
                 menu.add(0, 16908321, 0, 17039361);
-                menu.add(0, 2131296504, 1, pf6.M0(2131746154, null));
-                menu.add(0, 3, 2, pf6.M0(2131743597, null));
+                menu.add(0, 2131296504, 1, of6.M0(2131746154, null));
+                menu.add(0, 3, 2, of6.M0(2131743597, null));
                 menu.add(0, 16908320, 3, 17039363);
                 menu.add(0, 16908322, 4, 17039371);
                 menu.add(0, 16908319, 5, 17039373);
@@ -151,30 +151,30 @@ public final class wv3 implements ActionMode.Callback {
         Context context;
         ClipboardManager clipboardManager;
         boolean z;
-        lsb lsbVar;
-        gsb gsbVar;
+        ksb ksbVar;
+        fsb fsbVar;
         switch (this.a) {
             case 0:
                 return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
             default:
                 MenuItem findItem = menu.findItem(2131296504);
                 if (findItem != null) {
-                    findItem.setVisible(((lsb) this.c).d());
+                    findItem.setVisible(((ksb) this.c).d());
                 }
                 MenuItem findItem2 = menu.findItem(16908321);
                 if (findItem2 != null) {
-                    findItem2.setVisible(((lsb) this.c).a());
+                    findItem2.setVisible(((ksb) this.c).a());
                 }
                 MenuItem findItem3 = menu.findItem(16908319);
-                if (findItem3 != null && (gsbVar = (lsbVar = (lsb) this.c).W) != null) {
-                    CharSequence r = lsbVar.r(gsbVar, false);
-                    if (!((lsb) this.c).a()) {
+                if (findItem3 != null && (fsbVar = (ksbVar = (ksb) this.c).W) != null) {
+                    CharSequence r = ksbVar.r(fsbVar, false);
+                    if (!((ksb) this.c).a()) {
                         findItem3.setVisible(false);
-                    } else if (((lsb) this.c).i()) {
+                    } else if (((ksb) this.c).i()) {
                         findItem3.setVisible(true);
                     } else {
-                        lsb lsbVar2 = (lsb) this.c;
-                        if (!lsbVar2.Z && (lsbVar2.u > 0 || lsbVar2.v < r.length() - 1)) {
+                        ksb ksbVar2 = (ksb) this.c;
+                        if (!ksbVar2.Z && (ksbVar2.u > 0 || ksbVar2.v < r.length() - 1)) {
                             findItem3.setVisible(true);
                         } else {
                             findItem3.setVisible(false);
@@ -183,16 +183,16 @@ public final class wv3 implements ActionMode.Callback {
                 }
                 MenuItem findItem4 = menu.findItem(16908320);
                 if (findItem4 != null) {
-                    findItem4.setVisible(((lsb) this.c) instanceof mn9);
+                    findItem4.setVisible(((ksb) this.c) instanceof ln9);
                 }
                 MenuItem findItem5 = menu.findItem(16908322);
                 if (findItem5 != null) {
-                    lsb lsbVar3 = (lsb) this.c;
-                    if (lsbVar3 instanceof mn9) {
+                    ksb ksbVar3 = (ksb) this.c;
+                    if (ksbVar3 instanceof ln9) {
                         try {
-                            ksb ksbVar = lsbVar3.C;
-                            if (ksbVar != null) {
-                                context = ksbVar.getContext();
+                            jsb jsbVar = ksbVar3.C;
+                            if (jsbVar != null) {
+                                context = jsbVar.getContext();
                             } else {
                                 context = a.b;
                             }
@@ -208,9 +208,9 @@ public final class wv3 implements ActionMode.Callback {
                     z = false;
                     findItem5.setVisible(z);
                 }
-                lsb lsbVar4 = (lsb) this.c;
-                if (lsbVar4.k0 != null && lsbVar4.q() != null) {
-                    kye.b(((lsb) this.c).q().toString(), new xrb(this, menu), new xrb(this, menu), false);
+                ksb ksbVar4 = (ksb) this.c;
+                if (ksbVar4.k0 != null && ksbVar4.q() != null) {
+                    jye.b(((ksb) this.c).q().toString(), new wrb(this, menu), new wrb(this, menu), false);
                 } else {
                     this.b = null;
                     b(menu);

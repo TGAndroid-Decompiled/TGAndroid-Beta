@@ -1,15 +1,15 @@
 package defpackage;
 
 import org.telegram.ui.Wallet.c;
-public final class ty1 implements qic {
+public final class ty1 implements pic {
     public final byte a;
     public final Object b;
     public final Object c;
 
-    public ty1(c cVar, j65 j65Var, jzc jzcVar) {
+    public ty1(c cVar, i65 i65Var, izc izcVar) {
         this.a = (byte) 28;
-        this.b = j65Var;
-        this.c = jzcVar;
+        this.b = i65Var;
+        this.c = izcVar;
     }
 
     @Override

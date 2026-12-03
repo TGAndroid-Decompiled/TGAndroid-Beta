@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
-public abstract class sa1 implements z06, Serializable {
+public abstract class sa1 implements y06, Serializable {
     public static final Object NO_RECEIVER = ra1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient z06 reflected;
+    private transient y06 reflected;
     private final String signature;
 
     public sa1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -31,18 +31,18 @@ public abstract class sa1 implements z06, Serializable {
         return getReflected().callBy(map);
     }
 
-    public z06 compute() {
-        z06 z06Var = this.reflected;
-        if (z06Var == null) {
-            z06 computeReflected = computeReflected();
+    public y06 compute() {
+        y06 y06Var = this.reflected;
+        if (y06Var == null) {
+            y06 computeReflected = computeReflected();
             this.reflected = computeReflected;
             return computeReflected;
         }
-        return z06Var;
+        return y06Var;
     }
 
-    public z06 computeReflected() {
-        ce9.a.getClass();
+    public y06 computeReflected() {
+        be9.a.getClass();
         return this;
     }
 
@@ -59,16 +59,16 @@ public abstract class sa1 implements z06, Serializable {
         return this.name;
     }
 
-    public a16 getOwner() {
+    public z06 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (this.isTopLevel) {
-            ce9.a.getClass();
-            return new nz7(cls);
+            be9.a.getClass();
+            return new mz7(cls);
         }
-        return ce9.a(cls);
+        return be9.a(cls);
     }
 
     @Override
@@ -76,10 +76,10 @@ public abstract class sa1 implements z06, Serializable {
         return getReflected().getParameters();
     }
 
-    public abstract z06 getReflected();
+    public abstract y06 getReflected();
 
     @Override
-    public e16 getReturnType() {
+    public d16 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -94,7 +94,7 @@ public abstract class sa1 implements z06, Serializable {
     }
 
     @Override
-    public f16 getVisibility() {
+    public e16 getVisibility() {
         return getReflected().getVisibility();
     }
 

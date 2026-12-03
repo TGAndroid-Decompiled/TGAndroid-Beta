@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
-public final class l82 extends fn8 {
+public final class l82 extends en8 {
     public final p30 G;
 
     public l82(p30 p30Var, Context context, int i) {
@@ -28,9 +28,9 @@ public final class l82 extends fn8 {
     }
 
     @Override
-    public final void k(fn8 fn8Var) {
+    public final void k(en8 en8Var) {
         j63 j63Var = o82.E1;
-        ((o82) this.G.e).q0(fn8Var);
+        ((o82) this.G.e).q0(en8Var);
     }
 
     @Override

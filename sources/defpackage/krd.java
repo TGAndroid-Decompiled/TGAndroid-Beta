@@ -1,26 +1,48 @@
 package defpackage;
-public final class krd extends znd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class krd implements ptd {
+    public final short a;
 
-    public krd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public krd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object get(int i) {
-        agf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final Class annotationType() {
+        return ptd.class;
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof ptd) {
+                ptd ptdVar = (ptd) obj;
+                if (this.a == ptdVar.zza() && jtd.a.equals(ptdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (jtd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jtd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final jtd zzb() {
+        return jtd.a;
     }
 }

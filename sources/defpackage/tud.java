@@ -1,20 +1,15 @@
 package defpackage;
-public final class tud implements Runnable {
-    public final c0e a;
-    public final iyd b;
+public final class tud extends Throwable {
+    public final byte a;
 
-    public tud(c0e c0eVar, iyd iydVar) {
-        this.a = c0eVar;
-        this.b = iydVar;
+    public tud(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            iyd iydVar = this.b;
-            if (kvd.h.f(this.a, this, c0e.h(iydVar))) {
-                c0e.j(this.a);
-            }
-        }
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

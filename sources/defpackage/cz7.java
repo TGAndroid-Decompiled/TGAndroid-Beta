@@ -1,8 +1,38 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class cz7 implements Comparator {
-    public cz7 a() {
-        return new dk9(this);
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public final class cz7 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = Integer.MIN_VALUE;
+
+    public cz7(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
+                if (this.c == Integer.MIN_VALUE) {
+                    this.c = launchActivity.getRequestedOrientation();
+                }
+                if (launchActivity.getRequestedOrientation() != 1) {
+                    launchActivity.setRequestedOrientation(1);
+                    return;
+                }
+                return;
+            }
+            int i = this.c;
+            if (i != Integer.MIN_VALUE) {
+                launchActivity.setRequestedOrientation(i);
+                this.c = Integer.MIN_VALUE;
+            }
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
     }
 }

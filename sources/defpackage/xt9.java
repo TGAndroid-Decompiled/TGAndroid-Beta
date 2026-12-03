@@ -1,31 +1,41 @@
 package defpackage;
-public final class xt9 implements Runnable {
-    public final byte a;
-    public final au9 b;
 
-    public xt9(au9 au9Var, byte b) {
-        this.a = b;
-        this.b = au9Var;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class xt9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final zt9 a;
+
+    public xt9(zt9 zt9Var) {
+        this.a = zt9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        au9 au9Var = this.b;
-        switch (b) {
-            case 0:
-                au9Var.c();
-                return;
-            default:
-                au9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(j63.h).setDuration(280L).start();
-                au9Var.c = System.currentTimeMillis();
-                au9Var.invalidate();
-                try {
-                    au9Var.performHapticFeedback(3);
-                } catch (Exception unused) {
+    public final void onCameraInit() {
+        zt9 zt9Var = this.a;
+        yt9 yt9Var = zt9Var.a;
+        if (zt9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(yt9Var.getCameraSessionObject(), zt9Var.b, false, new xt9(zt9Var), new wt9(zt9Var, (byte) 1), yt9Var, true);
+    }
+
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        zt9 zt9Var = this.a;
+        zt9Var.d = currentTimeMillis;
+        ol.r(zt9Var.h);
+        if (!zt9Var.y) {
+            if (j > 1000) {
+                zt9Var.a.destroy(true, null);
+                np0 np0Var = zt9Var.n;
+                if (np0Var != null) {
+                    np0Var.a(zt9Var.b, str, Long.valueOf(j));
+                    return;
                 }
-                ol.e3(au9Var.h, 59500L);
                 return;
+            }
+            zt9Var.a(false);
         }
     }
 }

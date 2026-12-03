@@ -1,7 +1,19 @@
 package defpackage;
+public final class udb {
+    public int a;
+    public int b;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-public interface udb {
-    Bitmap h(BitmapFactory.Options options);
+    public final int a() {
+        if (this.a == 6) {
+            int i = this.b;
+            if (i == 7) {
+                return 1;
+            }
+            if (i == 6) {
+                return 2;
+            }
+            return 0;
+        }
+        return 0;
+    }
 }

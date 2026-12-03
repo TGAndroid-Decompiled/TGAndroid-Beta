@@ -1,39 +1,46 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class d6c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l6c b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class d6c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final k6c d;
 
-    public d6c(l6c l6cVar, byte b) {
-        this.a = b;
-        this.b = l6cVar;
+    public d6c(k6c k6cVar, int i) {
+        this.d = k6cVar;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l6c l6cVar = this.b;
-        switch (b) {
-            case 0:
-                if (l6cVar.b0 == animator) {
-                    l6cVar.b0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (l6cVar.k0 == animator) {
-                    l6cVar.k0 = null;
-                }
-                l6cVar.b(1.0f);
-                return;
-            default:
-                if (l6cVar.K == animator) {
-                    l6cVar.K = null;
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = wtb.v0(wtb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

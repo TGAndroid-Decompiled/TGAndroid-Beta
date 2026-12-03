@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class y52 extends fd9 {
+public final class y52 extends ed9 {
     public final byte a;
     public final c62 b;
 
@@ -13,7 +13,7 @@ public final class y52 extends fd9 {
 
     @Override
     public final void a(RecyclerView recyclerView, int i) {
-        wb9 wb9Var;
+        vb9 vb9Var;
         byte b = this.a;
         c62 c62Var = this.b;
         boolean z = true;
@@ -31,8 +31,8 @@ public final class y52 extends fd9 {
                 if (i == 0) {
                     int q0 = w22Var.q0();
                     int i2 = w22Var.s;
-                    if (((w22Var.f3.b[0] - i2) - q0) + i2 < w22Var.N0() && (wb9Var = (wb9) ruVar.L(0)) != null) {
-                        View view = wb9Var.a;
+                    if (((w22Var.f3.b[0] - i2) - q0) + i2 < w22Var.N0() && (vb9Var = (vb9) ruVar.L(0)) != null) {
+                        View view = vb9Var.a;
                         if (view.getTop() > 0) {
                             ruVar.A0(0, view.getTop(), null);
                             return;

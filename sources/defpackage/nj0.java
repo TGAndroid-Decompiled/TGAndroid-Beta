@@ -1,10 +1,10 @@
 package defpackage;
-public final class nj0 extends wzb {
+public final class nj0 extends vzb {
     public final int c;
     public final int d;
 
-    public nj0(wzb wzbVar, int i, int i2) {
-        super(wzbVar);
+    public nj0(vzb vzbVar, int i, int i2) {
+        super(vzbVar);
         this.c = i;
         this.d = i2;
     }

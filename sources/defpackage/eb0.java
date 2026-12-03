@@ -23,7 +23,7 @@ public final class eb0 {
         if ((this.h & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

@@ -1,59 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class lz4 extends psa {
-    public final qz4 q0;
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class lz4 extends ChatActivityEnterView {
+    public final pz4 Z7;
 
-    public lz4(qz4 qz4Var, Context context) {
-        super(context, null);
-        this.q0 = qz4Var;
+    public lz4(pz4 pz4Var, Activity activity, kz4 kz4Var) {
+        super(activity, kz4Var, null, false, null);
+        this.Z7 = pz4Var;
     }
 
     @Override
-    public final boolean P() {
-        return false;
+    public final void F0(Menu menu) {
+        bw1.E6(menu, null, false, false, false, false);
     }
 
     @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void U(Drawable drawable) {
-        qz4 qz4Var = this.q0;
-        qz4Var.j1.a = qz4Var.i1.c(drawable);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            qz4 qz4Var = this.q0;
-            w25 w25Var = qz4Var.j1.a;
-            if (w25Var instanceof x25) {
-                ((x25) w25Var).b(getWidth(), getHeight());
-            }
-            qz4Var.j1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.q0.t1;
-        if (drawable != null) {
-            return drawable;
-        }
-        return super.getNewDrawable();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.q0.y0();
+    public final void f1(float f) {
+        pz4 pz4Var = this.Z7;
+        pz4Var.l1.setInputBubbleHeight(f);
+        pz4Var.y0();
     }
 }

@@ -51,7 +51,7 @@ public final class yg implements View.OnClickListener {
                     animatorSet2.setDuration(j);
                     ky0Var.y0.setInterpolator(j63.g);
                     ky0Var.y0.addListener(new pn(ky0Var, intValue, (byte) 2));
-                    es7.e().k(99, 512);
+                    ds7.e().k(99, 512);
                     ky0Var.y0.start();
                     if (ky0Var.W == 4 && (num = ky0Var.X) != null) {
                         int currentTextColor = ((ey0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();

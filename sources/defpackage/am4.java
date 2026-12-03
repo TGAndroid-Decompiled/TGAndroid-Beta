@@ -1,27 +1,29 @@
 package defpackage;
 
-import android.app.Application;
 import android.content.Context;
-import android.util.Log;
-public final class am4 {
-    public final cl4 a;
-    public final oga b;
+import java.io.File;
+public final class am4 implements ju4 {
+    public final byte a;
+    public final Context b;
 
-    public am4(cl4 cl4Var, oga ogaVar, jz2 jz2Var, mga mgaVar) {
-        cl4Var.getClass();
-        ogaVar.getClass();
-        jz2Var.getClass();
-        mgaVar.getClass();
-        this.a = cl4Var;
-        this.b = ogaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        cl4Var.a();
-        Context applicationContext = cl4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(mgaVar);
-            k1e.b(ile.a(jz2Var), new zl4(this, mgaVar, null, (byte) 0));
-            return;
+    public am4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = hoe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                bm4.b(a);
+                return a;
+            default:
+                File a2 = hoe.a(context, "firebaseSessions/sessionDataStore.data");
+                bm4.b(a2);
+                return a2;
         }
-        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
     }
 }

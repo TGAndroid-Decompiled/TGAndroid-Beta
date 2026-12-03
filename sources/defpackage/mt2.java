@@ -37,15 +37,15 @@ public final class mt2 implements RequestDelegate {
                 ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
                 return;
             case 1:
-                zg7 zg7Var = (zg7) obj4;
+                yg7 yg7Var = (yg7) obj4;
                 TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
                 z92 z92Var = (z92) obj2;
                 aa2 aa2Var = (aa2) obj;
-                zg7Var.getClass();
+                yg7Var.getClass();
                 if (tLObject != null) {
-                    zg7Var.X3((TLRPC.Updates) tLObject, false);
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
                     long j = this.b;
-                    TLRPC.ChatFull N0 = zg7Var.N0(j);
+                    TLRPC.ChatFull N0 = yg7Var.N0(j);
                     if (N0 != null) {
                         if (N0 instanceof TLRPC.TL_chatFull) {
                             N0.flags |= 262144;
@@ -54,18 +54,18 @@ public final class mt2 implements RequestDelegate {
                             N0.flags |= 1073741824;
                         }
                         N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        zg7Var.getMessagesStorage().P1(N0, false);
+                        yg7Var.getMessagesStorage().P1(N0, false);
                     }
-                    ol.d3(new zt6(zg7Var, z92Var, j, (byte) 5));
+                    ol.d3(new yt6(yg7Var, z92Var, j, (byte) 5));
                     return;
                 }
-                ol.d3(new wc7(aa2Var, tL_error, (byte) 8));
+                ol.d3(new vc7(aa2Var, tL_error, (byte) 8));
                 return;
             case 2:
-                ol.d3(new qt6(tL_error, (bw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                ol.d3(new pt6(tL_error, (bw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 return;
             default:
-                ol.d3(new on1((mcb) obj4, tLObject, this.b, (View) obj3, (kcb) obj2, (zg7) obj, (byte) 6));
+                ol.d3(new on1((lcb) obj4, tLObject, this.b, (View) obj3, (jcb) obj2, (yg7) obj, (byte) 6));
                 return;
         }
     }

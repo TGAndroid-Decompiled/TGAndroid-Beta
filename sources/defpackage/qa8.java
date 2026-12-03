@@ -1,60 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class qa8 implements q99 {
-    public final ob8 a;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class qa8 extends oeb {
+    public final gib I;
+    public final nb8 J;
 
-    public qa8(ob8 ob8Var) {
-        this.a = ob8Var;
+    public qa8(nb8 nb8Var, Context context, sa8 sa8Var, w73 w73Var, gib gibVar) {
+        super(context, sa8Var, w73Var);
+        this.J = nb8Var;
+        this.I = gibVar;
     }
 
     @Override
-    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
-        ob8 ob8Var = this.a;
-        if (!z) {
-            ob8Var.f0(new qf7(this, view, fa9Var, z, z2));
-        } else {
-            qj.X(ob8Var.w2, ob8Var.v1, 1, new yw1(this, z, fa9Var, view));
+    public final void b(boolean z) {
+        ib8 ib8Var = this.J.K1;
+        if (ib8Var != null) {
+            gib gibVar = ((xhb) ib8Var).d;
+            gibVar.i1 = z;
+            gibVar.U();
         }
     }
 
     @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        return this.a.I0();
-    }
-
-    @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        ob8 ob8Var = this.a;
-        Paint paint = ob8Var.h2;
-        qp qpVar = ob8Var.J1;
-        float f4 = -f2;
-        float f5 = -f3;
-        qpVar.j(f4, f5, ob8Var.getMeasuredWidth() + f4, ob8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) qpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            return;
-        }
-        canvas.drawRect(rectF, (Paint) qpVar.a);
-        canvas.drawRect(rectF, paint);
-    }
-
-    @Override
-    public final void r() {
-        ((yhb) this.a.K1).b(false);
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

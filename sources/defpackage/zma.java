@@ -1,18 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zma extends zja {
-    public final e Q2;
+public final class zma extends noa {
+    public final toa h;
 
-    public zma(Context context, String str, String str2, stb stbVar, e eVar) {
-        super(context, null, str, false, str2, false, stbVar);
-        this.Q2 = eVar;
+    public zma(toa toaVar, Context context) {
+        super(toaVar, context);
+        this.h = toaVar;
     }
 
     @Override
-    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        ol.e3(new q49(this.Q2, am6Var, i, (byte) 9), 100L);
+    public final void f() {
+        super.f();
+        toa toaVar = this.h;
+        nna P = toaVar.P(0);
+        if (P != null && P.n.getVisibility() == 0) {
+            toaVar.L.f();
+        }
     }
 }

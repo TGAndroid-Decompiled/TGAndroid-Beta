@@ -1,26 +1,15 @@
 package defpackage;
 
-import com.google.android.recaptcha.internal.zzqv;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import java.util.ArrayList;
 public abstract class u5f {
-    public static int a(int i, int i2, int i3) {
-        return (tue.m(i) * i2) + i3;
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        return tue.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return ppf.o(i) + i2 + i3;
+    public static ArrayList a(vub vubVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new wub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, vubVar, i));
+        }
+        return arrayList;
     }
 }

@@ -16,7 +16,7 @@ public final class aj3 implements Runnable {
 
     @Override
     public final void run() {
-        r5c r5cVar;
+        q5c q5cVar;
         byte b = this.a;
         rl3 rl3Var = this.b;
         switch (b) {
@@ -109,22 +109,22 @@ public final class aj3 implements Runnable {
                 rl3Var.getMessagesController().u4(0L, "SETUP_LOGIN_EMAIL");
                 return;
             case 16:
-                fk5 fk5Var = rl3Var.r0;
-                if (fk5Var != null) {
-                    fk5Var.f(true);
+                ek5 ek5Var = rl3Var.r0;
+                if (ek5Var != null) {
+                    ek5Var.f(true);
                 }
                 rl3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;
             case 17:
                 rl3Var.f0[0].a.requestLayout();
                 jk3 jk3Var = rl3Var.H3;
-                if (jk3Var != null && (jk3Var.getFragment() instanceof r5c)) {
-                    r5cVar = (r5c) rl3Var.H3.getFragment();
+                if (jk3Var != null && (jk3Var.getFragment() instanceof q5c)) {
+                    q5cVar = (q5c) rl3Var.H3.getFragment();
                 } else {
-                    r5cVar = null;
+                    q5cVar = null;
                 }
-                if (r5cVar != null) {
-                    r5cVar.C0();
+                if (q5cVar != null) {
+                    q5cVar.C0();
                 }
                 rl3Var.c3(false);
                 rl3Var.o5();

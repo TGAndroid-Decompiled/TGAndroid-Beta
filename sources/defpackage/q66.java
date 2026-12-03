@@ -1,29 +1,24 @@
 package defpackage;
+public final class q66 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final ffa c;
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class q66 extends FrameLayout {
-    public TextView a;
-
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(ol.M(54.0f), i));
+    static {
+        String str = gic.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-ol.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    public q66(int i, long j, ffa ffaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = ffaVar;
     }
 }

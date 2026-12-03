@@ -1,50 +1,17 @@
 package defpackage;
+public final class pud implements wv7 {
+    public static final pud a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class pud extends wtd {
-    public final xud s;
-
-    public pud(xud xudVar) {
-        super((byte) 4);
-        this.s = xudVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final htd B() {
-        return new jud(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return qcf.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final vfc u() {
-        return A().listIterator(0);
+        throw new ClassCastException();
     }
 }

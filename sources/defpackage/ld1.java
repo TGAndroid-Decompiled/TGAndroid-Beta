@@ -29,11 +29,11 @@ public abstract class ld1 {
                 }
                 throw new IllegalStateException("Unrecognized Car API level: " + readLine);
             } catch (IOException unused) {
-                knb.g("Unable to read Car API level file");
+                jnb.g("Unable to read Car API level file");
                 return 0;
             }
         }
-        knb.g("Car API level file car-app-api.level not found");
+        jnb.g("Car API level file car-app-api.level not found");
         return 0;
     }
 }

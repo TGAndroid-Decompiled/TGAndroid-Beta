@@ -1,20 +1,20 @@
 package defpackage;
 public final class uq1 extends m8 {
-    public final r99 o;
+    public final q99 o;
     public final bw1 p;
 
-    public uq1(bw1 bw1Var, ig1 ig1Var, r99 r99Var) {
+    public uq1(bw1 bw1Var, ig1 ig1Var, q99 q99Var) {
         super(ig1Var, -2, -2);
         this.p = bw1Var;
-        this.o = r99Var;
+        this.o = q99Var;
     }
 
     @Override
     public final void d(boolean z) {
         super.d(z);
-        r99 r99Var = this.o;
-        if (r99Var != null) {
-            r99Var.a(z);
+        q99 q99Var = this.o;
+        if (q99Var != null) {
+            q99Var.a(z);
         }
     }
 

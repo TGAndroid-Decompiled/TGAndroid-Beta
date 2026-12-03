@@ -27,7 +27,7 @@ public class u64 extends DialogFragment {
             AlertDialog alertDialog2 = this.c;
             if (alertDialog2 == null) {
                 Activity activity = getActivity();
-                v2f.h(activity);
+                u2f.h(activity);
                 AlertDialog create = new AlertDialog.Builder(activity).create();
                 this.c = create;
                 return create;

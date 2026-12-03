@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class wp2 implements oic, lw7 {
+public final class wp2 implements nic, kw7 {
     public final yp2 a;
 
     @Override
@@ -11,12 +11,12 @@ public final class wp2 implements oic, lw7 {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.a0((cec) obj);
+        this.a.a0((bec) obj);
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        this.a.Z(e9dVar.a.f(519).d);
-        return e9d.b;
+    public final d9d p0(View view, d9d d9dVar) {
+        this.a.Z(d9dVar.a.f(519).d);
+        return d9d.b;
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class wd implements md, c48 {
+public final class wd implements md, b48 {
     public final byte a;
     public final LaunchActivity b;
 
@@ -17,9 +17,9 @@ public final class wd implements md, c48 {
     }
 
     @Override
-    public final void a(e48 e48Var) {
+    public final void a(d48 d48Var) {
         String str = LaunchActivity.C1;
-        mka.A = false;
+        lka.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -47,11 +47,11 @@ public final class wd implements md, c48 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        es7.e().k(es7.o0, e48Var);
+        ds7.e().k(ds7.o0, d48Var);
         try {
-            fu7.n(ygc.t0).Y();
+            eu7.n(xgc.t0).Y();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -67,7 +67,7 @@ public final class wd implements md, c48 {
                     launchActivity.startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 1:
@@ -78,7 +78,7 @@ public final class wd implements md, c48 {
                 return;
             default:
                 String str = LaunchActivity.C1;
-                zg7.s1(launchActivity.P).I3(2);
+                yg7.s1(launchActivity.P).I3(2);
                 return;
         }
     }

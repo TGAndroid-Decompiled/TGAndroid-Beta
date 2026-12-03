@@ -1,81 +1,68 @@
 package defpackage;
 
-import android.view.View;
-public final class on9 extends v6f {
-    public final wn9 a;
-    public final yn9 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class on9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final xn9 e;
 
-    public on9(yn9 yn9Var, wn9 wn9Var) {
-        this.b = yn9Var;
-        this.a = wn9Var;
+    public on9(xn9 xn9Var, int i, int i2, int i3, int i4) {
+        this.e = xn9Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override
-    public final void a(boolean z) {
-        this.a.d();
-        yn9 yn9Var = this.b;
-        if (z) {
-            mn9 mn9Var = yn9Var.v3;
-            yn9Var.x3 = mn9Var.B0;
-            yn9Var.y3 = mn9Var.C0;
-            yn9Var.z3 = mn9Var.D0;
-            yn9Var.setEditTextsLocked(true);
-            yn9Var.q3();
-            yn9Var.Y2();
-            return;
-        }
-        final int i = yn9Var.x3;
-        final int i2 = yn9Var.y3;
-        final int i3 = yn9Var.z3;
-        yn9Var.x3 = -1;
-        yn9Var.y3 = -1;
-        yn9Var.z3 = 0;
-        boolean z2 = yn9Var.A3;
-        final float f = yn9Var.B3;
-        final float f2 = yn9Var.C3;
-        yn9Var.A3 = false;
-        yn9Var.setEditTextsLocked(false);
-        yn9Var.Y2();
-        if (z2) {
-            yn9Var.post(new Runnable() {
-                @Override
-                public final void run() {
-                    yn9 yn9Var2 = on9.this.b;
-                    for (int i4 = 0; i4 < yn9Var2.getChildCount(); i4++) {
-                        View childAt = yn9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof ur9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            ur9 ur9Var = (ur9) childAt;
-                            if (!yn9.o4(ur9Var.getEditText(), f3, f4)) {
-                                if (ur9Var.l() && yn9.o4(ur9Var.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof uk9) {
-                            if (yn9.o4(((uk9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof bl9) && yn9.o4(((bl9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        yn9Var2.F4(i5, i3, i2);
-                    }
-                }
-            });
-        } else if (i >= 0) {
-            yn9Var.post(new ym2(this, i, i3, i2, (byte) 3));
+    public final TL_iv.RichMessage a() {
+        int i;
+        TL_iv.PageBlock R4;
+        xn9 xn9Var = this.e;
+        ArrayList arrayList = xn9Var.t3;
+        int i2 = this.a;
+        jl0 jl0Var = (jl0) arrayList.get(i2);
+        ArrayList arrayList2 = xn9Var.t3;
+        int i3 = this.b;
+        jl0 jl0Var2 = (jl0) arrayList2.get(i3);
+        TL_iv.PageBlock pageBlock = jl0Var.b;
+        TL_iv.PageBlock pageBlock2 = jl0Var2.b;
+        int i4 = this.d;
+        if (i2 == i3) {
+            i = i4;
         } else {
-            View findFocus = yn9Var.findFocus();
-            if (findFocus instanceof nl9) {
-                yn9Var.post(new il9((nl9) findFocus, (byte) 2));
-            }
+            i = -1;
+        }
+        TL_iv.PageBlock R42 = xn9Var.R4(jl0Var, this.c, i);
+        if (i2 == i3) {
+            R4 = null;
+        } else {
+            R4 = xn9Var.R4(jl0Var2, 0, i4);
+        }
+        if (R42 != null) {
+            jl0Var.b = R42;
+        }
+        if (R4 != null) {
+            jl0Var2.b = R4;
+        }
+        try {
+            ArrayList<TL_iv.PageBlock> b3 = xn9Var.b3(i2, i3 + 1, 0, false);
+            ArrayList<TLRPC.Photo> D2 = xn9Var.D2(i2, i3);
+            ArrayList<TLRPC.Document> C2 = xn9Var.C2(i2, i3);
+            jl0Var.b = pageBlock;
+            jl0Var2.b = pageBlock2;
+            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
+            richMessage.blocks = b3;
+            richMessage.photos = D2;
+            richMessage.documents = C2;
+            return richMessage;
+        } catch (Throwable th) {
+            jl0Var.b = pageBlock;
+            jl0Var2.b = pageBlock2;
+            throw th;
         }
     }
 }

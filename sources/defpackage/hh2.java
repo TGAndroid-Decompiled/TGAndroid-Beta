@@ -19,23 +19,23 @@ public final class hh2 implements kh2 {
     @Override
     public final void b(long j) {
         rh2 rh2Var = this.a;
-        zg7 messagesController = rh2Var.getMessagesController();
+        yg7 messagesController = rh2Var.getMessagesController();
         ArrayList arrayList = rh2Var.F;
-        am6 am6Var = rh2Var.K;
+        zl6 zl6Var = rh2Var.K;
         TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
         if (X1 != null) {
             ol.e3(new xb2(this, X1, (byte) 15), 200L);
         }
-        if (am6Var.f(j) == null) {
+        if (zl6Var.f(j) == null) {
             lh2 A0 = rh2Var.A0();
             TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             tL_channelParticipantAdmin.peer = tL_peerUser;
             tL_peerUser.user_id = X1.id;
             tL_channelParticipantAdmin.date = rh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = ygc.h(rh2Var.getAccountInstance().a).n;
+            tL_channelParticipantAdmin.promoted_by = xgc.h(rh2Var.getAccountInstance().a).n;
             arrayList.add(tL_channelParticipantAdmin);
-            am6Var.k(X1.id, tL_channelParticipantAdmin);
+            zl6Var.k(X1.id, tL_channelParticipantAdmin);
             Collections.sort(arrayList, new ta((byte) 26));
             rh2Var.D0(A0);
         }
@@ -45,9 +45,9 @@ public final class hh2 implements kh2 {
     public final void c(long j, TLObject tLObject) {
         if (tLObject != null) {
             rh2 rh2Var = this.a;
-            am6 am6Var = rh2Var.K;
+            zl6 zl6Var = rh2Var.K;
             ArrayList arrayList = rh2Var.F;
-            if (am6Var.f(j) == null) {
+            if (zl6Var.f(j) == null) {
                 lh2 A0 = rh2Var.A0();
                 arrayList.add(tLObject);
                 rh2Var.K.k(j, tLObject);

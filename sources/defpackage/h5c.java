@@ -1,85 +1,87 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
-public final class h5c extends View {
-    public final HashMap a;
-    public final i5c b;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class h5c extends la {
+    public final q5c d;
 
-    public h5c(i5c i5cVar, Activity activity) {
-        super(activity);
-        this.b = i5cVar;
-        this.a = new HashMap();
+    public h5c(q5c q5cVar) {
+        this.d = q5cVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
+        if (i != 0 && i != 3) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.b.size() + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
+        }
+        return ((i5c) this.d.b.get(i)).a;
+    }
+
+    @Override
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.od9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h5c.t(od9, int):void");
+    }
+
+    @Override
+    public final od9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
         int i3;
         int i4;
-        float f;
-        int M;
-        boolean z;
-        int i5;
-        r5c r5cVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M2 = ol.M(64.0f);
-        int i6 = 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < r5cVar.b.size(); i8++) {
-            if (r5cVar.b.get(i8) != null && ((j5c) r5cVar.b.get(i8)).c != null) {
-                String str = ((j5c) r5cVar.b.get(i8)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    int i9 = 50;
-                    if (!pf6.a0) {
-                        if (r5cVar.isInPreviewMode()) {
-                            i5 = 11;
-                        } else {
-                            i5 = 50;
-                        }
-                        f = i5 + 4;
-                    } else {
-                        f = 18.0f;
-                    }
-                    int M3 = size - ol.M(f);
-                    if (!pf6.a0) {
-                        M = ol.M(22.0f);
-                    } else {
-                        if (r5cVar.isInPreviewMode()) {
-                            i9 = 11;
-                        }
-                        M = ol.M(i9 + 13);
-                    }
-                    if (xtb.A0[0].measureText(str) <= (M3 - M) - ((int) Math.ceil(xtb.H0.measureText("00:00")))) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    bool = Boolean.valueOf(z);
-                    hashMap.put(str, bool);
-                }
-                if (!bool.booleanValue()) {
-                    i4 = 20;
-                } else {
-                    i4 = 0;
-                }
-                int M4 = ol.M(i4 + 64);
-                if (((j5c) r5cVar.b.get(i8)).c.id == 1) {
-                    M2 = M4;
-                }
-                if (((j5c) r5cVar.b.get(i8)).c.hidden) {
-                    i6++;
-                }
-                i7 += M4;
+        q5c q5cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                g5c g5cVar = new g5c(this, q5cVar.getParentActivity());
+                q5cVar.F0 = g5cVar;
+                return new od9(g5cVar);
             }
+            kn4 kn4Var = new kn4(viewGroup.getContext(), null);
+            kn4Var.setViewType(24);
+            kn4Var.setIsSingleCell(true);
+            kn4Var.x = true;
+            return new od9(kn4Var);
         }
-        if (i6 > 0) {
-            i3 = (((r5cVar.O.getMeasuredHeight() - r5cVar.O.getPaddingTop()) - r5cVar.O.getPaddingBottom()) - i7) + M2;
-        } else {
-            i3 = 0;
+        n5c n5cVar = new n5c(q5cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) q5cVar).currentAccount;
+            boolean x = lhc.x(yg7.s1(i2).X1(Long.valueOf(-q5cVar.a)));
+            n5cVar.setForumIcon(jr4.e(gr4.k[0], ""));
+            if (!x) {
+                i3 = 2131753051;
+            } else {
+                i3 = 2131753053;
+            }
+            n5cVar.setTitleOverride(of6.M0(i3, null));
+            if (!x) {
+                i4 = 2131753052;
+            } else {
+                i4 = 2131753054;
+            }
+            n5cVar.setCustomMessage(of6.M0(i4, null));
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
+        z = ((e) q5cVar).inPreviewMode;
+        n5cVar.l0 = z;
+        n5cVar.setArchivedPullAnimation(q5cVar.x);
+        return new od9(n5cVar);
     }
 }

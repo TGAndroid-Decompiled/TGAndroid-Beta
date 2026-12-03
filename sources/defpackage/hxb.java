@@ -1,55 +1,40 @@
 package defpackage;
+public final class hxb implements xj7 {
+    public final long a;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class hxb extends c89 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
-
-    static {
-        String str = hic.a;
-        d = "1";
-        e = "2";
-    }
-
-    public hxb() {
-        this.b = false;
-        this.c = false;
+    public hxb(long j) {
+        this.a = j;
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
+    public final cr4 a() {
+        return null;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(c89.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof hxb) {
-            hxb hxbVar = (hxb) obj;
-            if (this.c == hxbVar.c && this.b == hxbVar.b) {
-                return true;
-            }
-            return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hxb.class == obj.getClass() && this.a == ((hxb) obj).a) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+        return qze.b(this.a) + 527;
     }
 
-    public hxb(boolean z) {
-        this.b = true;
-        this.c = z;
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override
+    public final void b(hx6 hx6Var) {
     }
 }

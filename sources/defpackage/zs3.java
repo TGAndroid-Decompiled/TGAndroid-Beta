@@ -5,12 +5,12 @@ import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
 public final class zs3 implements Runnable {
     public final byte a;
-    public final pj7 b;
+    public final oj7 b;
     public final at3 c;
 
-    public zs3(pj7 pj7Var, at3 at3Var, byte b) {
+    public zs3(oj7 oj7Var, at3 at3Var, byte b) {
         this.a = b;
-        this.b = pj7Var;
+        this.b = oj7Var;
         this.c = at3Var;
     }
 
@@ -22,14 +22,14 @@ public final class zs3 implements Runnable {
         int i = 0;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         at3 at3Var = this.c;
-        pj7 pj7Var = this.b;
+        oj7 oj7Var = this.b;
         switch (b) {
             case 0:
                 try {
                     try {
-                        sQLiteDatabase2 = pj7Var.b;
+                        sQLiteDatabase2 = oj7Var.b;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -66,9 +66,9 @@ public final class zs3 implements Runnable {
             default:
                 try {
                     try {
-                        sQLiteDatabase = pj7Var.b;
+                        sQLiteDatabase = oj7Var.b;
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }

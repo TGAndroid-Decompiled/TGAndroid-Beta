@@ -1,29 +1,35 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class bw9 implements md, lw7 {
-    public final ow9 a;
+import android.widget.TextView;
+public final class bw9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final pd b;
 
-    public bw9(ow9 ow9Var) {
-        this.a = ow9Var;
+    public bw9(pd pdVar, byte b) {
+        this.a = b;
+        this.b = pdVar;
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        pd pdVar = this.b;
+        switch (b) {
+            case 0:
+                ol.u1(textView);
+                View c = pdVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                pdVar.c(-1).callOnClick();
+                return true;
         }
-        this.a.dismiss();
-        es7.e().k(es7.u2, new Object[0]);
-    }
-
-    @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        fu5 g = e9dVar.a.g(647);
-        ow9 ow9Var = this.a;
-        ow9Var.R = g;
-        ow9Var.f.requestLayout();
-        return e9d.b;
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class kte {
-    public static final java.lang.Object a(defpackage.fxb r4, defpackage.w93 r5, java.lang.Throwable r6, defpackage.wy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kte.a(fxb, w93, java.lang.Throwable, wy2):java.lang.Object");
+public final class kte implements wv7 {
+    public static final kte a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

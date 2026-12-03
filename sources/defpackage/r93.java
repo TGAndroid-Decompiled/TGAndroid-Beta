@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.Serializable;
 import java.util.Iterator;
-public final class r93 extends ulb implements mu4 {
+public final class r93 extends tlb implements lu4 {
     public Object a;
     public Serializable b;
     public Object c;
@@ -11,12 +11,12 @@ public final class r93 extends ulb implements mu4 {
     public int f;
     public byte h;
     public final na3 n;
-    public final hea r;
+    public final gea r;
 
-    public r93(na3 na3Var, hea heaVar, wy2 wy2Var) {
+    public r93(na3 na3Var, gea geaVar, wy2 wy2Var) {
         super(1, wy2Var);
         this.n = na3Var;
-        this.r = heaVar;
+        this.r = geaVar;
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class r93 extends ulb implements mu4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((r93) create((wy2) obj)).invokeSuspend(gfc.a);
+        return ((r93) create((wy2) obj)).invokeSuspend(ffc.a);
     }
 
     @Override

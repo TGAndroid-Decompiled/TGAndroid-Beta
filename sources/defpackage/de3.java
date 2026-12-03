@@ -3,9 +3,9 @@ package defpackage;
 import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 public final class de3 {
-    public static final te9 q;
-    public final wxb a;
-    public final uxb b;
+    public static final se9 q;
+    public final vxb a;
+    public final txb b;
     public final zf0 c;
     public final long d;
     public final long e;
@@ -17,15 +17,15 @@ public final class de3 {
     public final long k;
     public final boolean l;
     public final long m;
-    public final ns5 n;
+    public final ms5 n;
     public final ConcurrentHashMap o;
     public long p;
 
     static {
-        hs5 hs5Var = js5.b;
+        gs5 gs5Var = is5.b;
         Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        m1f.a(6, objArr);
-        q = js5.o(6, objArr);
+        l1f.a(6, objArr);
+        q = is5.o(6, objArr);
     }
 
     public de3(zf0 zf0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
@@ -40,21 +40,21 @@ public final class de3 {
         a(i3, i, "maxBufferMs", "minBufferMs");
         a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
         a(0, 0, "backBufferDurationMs", "0");
-        this.a = new wxb();
-        this.b = new uxb();
+        this.a = new vxb();
+        this.b = new txb();
         this.c = zf0Var;
-        this.d = hic.T(i);
-        this.e = hic.T(i2);
-        this.f = hic.T(i3);
-        this.g = hic.T(i4);
-        this.h = hic.T(i5);
-        this.i = hic.T(i6);
-        this.j = hic.T(i7);
-        this.k = hic.T(i8);
+        this.d = gic.T(i);
+        this.e = gic.T(i2);
+        this.f = gic.T(i3);
+        this.g = gic.T(i4);
+        this.h = gic.T(i5);
+        this.i = gic.T(i6);
+        this.j = gic.T(i7);
+        this.k = gic.T(i8);
         this.l = z;
-        this.m = hic.T(0L);
+        this.m = gic.T(0L);
         this.o = new ConcurrentHashMap();
-        this.n = ns5.b(map);
+        this.n = ms5.b(map);
         this.p = -1L;
     }
 
@@ -65,12 +65,12 @@ public final class de3 {
         } else {
             z = false;
         }
-        w2f.i(z, "%s cannot be less than %s", str, str2);
+        v2f.i(z, "%s cannot be less than %s", str, str2);
     }
 
-    public final int b(ol8 ol8Var) {
+    public final int b(nl8 nl8Var) {
         int i;
-        ce3 ce3Var = (ce3) this.o.get(ol8Var);
+        ce3 ce3Var = (ce3) this.o.get(nl8Var);
         ce3Var.getClass();
         synchronized (ce3Var) {
             i = ce3Var.d;
@@ -78,8 +78,8 @@ public final class de3 {
         return i << 16;
     }
 
-    public final boolean c(defpackage.fe6 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.de3.c(fe6):boolean");
+    public final boolean c(defpackage.ee6 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.de3.c(ee6):boolean");
     }
 
     public final void d() {

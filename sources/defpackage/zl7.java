@@ -1,32 +1,36 @@
 package defpackage;
-public final class zl7 implements k4a {
-    public final long a;
-    public final am7[] b;
-    public final int c;
 
-    public zl7(long j, am7[] am7VarArr, int i) {
-        this.a = j;
-        this.b = am7VarArr;
-        this.c = i;
-    }
+import j$.util.Objects;
+public final class zl7 {
+    public final m7c a;
+    public final v7c b;
+    public final u7c c;
+    public final dcc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public cr4 h;
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final defpackage.j4a e(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl7.e(long):j4a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public zl7(m7c m7cVar, v7c v7cVar, u7c u7cVar) {
+        boolean z;
+        dcc dccVar;
+        this.a = m7cVar;
+        this.b = v7cVar;
+        this.c = u7cVar;
+        int i = m7cVar.b;
+        cr4 cr4Var = m7cVar.g;
+        if (i == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = z;
+        this.f = Objects.equals(cr4Var.t, "application/x-itut-t35");
+        if ("audio/true-hd".equals(cr4Var.t)) {
+            dccVar = new dcc();
+        } else {
+            dccVar = null;
+        }
+        this.d = dccVar;
     }
 }

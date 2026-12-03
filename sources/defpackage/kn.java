@@ -12,7 +12,7 @@ public final class kn extends Drawable implements Drawable.Callback {
     public static final int K = 0;
     public boolean E;
     public hn F;
-    public lxd G;
+    public kxd G;
     public boolean J;
     public hn a;
     public Rect b;
@@ -471,9 +471,9 @@ public final class kn extends Drawable implements Drawable.Callback {
     @Override
     public final void jumpToCurrentState() {
         e();
-        lxd lxdVar = this.G;
-        if (lxdVar != null) {
-            lxdVar.d();
+        kxd kxdVar = this.G;
+        if (kxdVar != null) {
+            kxdVar.d();
             this.G = null;
             h(this.H);
             this.H = -1;
@@ -653,10 +653,10 @@ public final class kn extends Drawable implements Drawable.Callback {
     @Override
     public final boolean setVisible(boolean z, boolean z2) {
         boolean j = j(z, z2);
-        lxd lxdVar = this.G;
-        if (lxdVar != null && (j || z2)) {
+        kxd kxdVar = this.G;
+        if (kxdVar != null && (j || z2)) {
             if (z) {
-                lxdVar.c();
+                kxdVar.c();
                 return j;
             }
             jumpToCurrentState();

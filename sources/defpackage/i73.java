@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
-public final class i73 extends View implements ptb {
+public final class i73 extends View implements otb {
     public final TextPaint a;
     public final TextPaint b;
     public final String c;
@@ -24,8 +24,8 @@ public final class i73 extends View implements ptb {
         this.d = str2;
         textPaint.setTextSize(ol.M(24.0f));
         textPaint2.setTextSize(ol.M(14.0f));
-        textPaint.setColor(xtb.w0(null, xtb.G6, false));
-        textPaint2.setColor(xtb.w0(null, xtb.H6, false));
+        textPaint.setColor(wtb.w0(null, wtb.G6, false));
+        textPaint2.setColor(wtb.w0(null, wtb.H6, false));
     }
 
     @Override
@@ -46,8 +46,8 @@ public final class i73 extends View implements ptb {
 
     @Override
     public final void updateColors() {
-        this.a.setColor(xtb.w0(null, xtb.G6, false));
-        this.b.setColor(xtb.w0(null, xtb.H6, false));
+        this.a.setColor(wtb.w0(null, wtb.G6, false));
+        this.b.setColor(wtb.w0(null, wtb.H6, false));
         invalidate();
     }
 

@@ -3,7 +3,7 @@ package defpackage;
 import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
-public final class yd0 implements oic, md {
+public final class yd0 implements nic, md {
     public final byte a;
     public final ae0 b;
 
@@ -14,15 +14,15 @@ public final class yd0 implements oic, md {
 
     @Override
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        cec cecVar = (cec) obj;
+        bec becVar = (bec) obj;
         final View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
         final ae0 ae0Var = this.b;
-        if (!ae0Var.c.h(cecVar)) {
-            int i = cecVar.d;
-            if (i != 2 && cecVar.a != 17) {
+        if (!ae0Var.c.h(becVar)) {
+            int i = becVar.d;
+            if (i != 2 && becVar.a != 17) {
                 if (i == 1) {
                     ae0Var.r = !ae0Var.r;
                     ae0Var.b.g3.O(true);
@@ -58,7 +58,7 @@ public final class yd0 implements oic, md {
                     ae0Var.Z(true);
                     return;
                 } else if (i == 8) {
-                    qj.x(ae0Var.getParentActivity(), pf6.M0(2131752796, null), pf6.M0(2131752798, null), ae0Var.F, new oj() {
+                    qj.x(ae0Var.getParentActivity(), of6.M0(2131752796, null), of6.M0(2131752798, null), ae0Var.F, new oj() {
                         @Override
                         public final void y(int i2, int i3, boolean z) {
                             byte b = r3;
@@ -67,12 +67,12 @@ public final class yd0 implements oic, md {
                             switch (b) {
                                 case 0:
                                     ae0Var2.F = i2;
-                                    ((qqb) view2).w(pf6.Q(i2), true);
+                                    ((pqb) view2).w(of6.Q(i2), true);
                                     ae0Var2.Z(true);
                                     return;
                                 default:
                                     ae0Var2.G = i2;
-                                    ((qqb) view2).w(pf6.Q(i2), true);
+                                    ((pqb) view2).w(of6.Q(i2), true);
                                     ae0Var2.Z(true);
                                     return;
                             }
@@ -80,7 +80,7 @@ public final class yd0 implements oic, md {
                     });
                     return;
                 } else if (i == 9) {
-                    qj.x(ae0Var.getParentActivity(), pf6.M0(2131752799, null), pf6.M0(2131752798, null), ae0Var.G, new oj() {
+                    qj.x(ae0Var.getParentActivity(), of6.M0(2131752799, null), of6.M0(2131752798, null), ae0Var.G, new oj() {
                         @Override
                         public final void y(int i2, int i3, boolean z) {
                             byte b = r3;
@@ -89,12 +89,12 @@ public final class yd0 implements oic, md {
                             switch (b) {
                                 case 0:
                                     ae0Var2.F = i2;
-                                    ((qqb) view2).w(pf6.Q(i2), true);
+                                    ((pqb) view2).w(of6.Q(i2), true);
                                     ae0Var2.Z(true);
                                     return;
                                 default:
                                     ae0Var2.G = i2;
-                                    ((qqb) view2).w(pf6.Q(i2), true);
+                                    ((pqb) view2).w(of6.Q(i2), true);
                                     ae0Var2.Z(true);
                                     return;
                             }
@@ -104,7 +104,7 @@ public final class yd0 implements oic, md {
                 } else if (i == 10) {
                     boolean z = !ae0Var.w;
                     ae0Var.w = z;
-                    ((uqb) view).setChecked(z);
+                    ((tqb) view).setChecked(z);
                     ae0Var.Z(true);
                     return;
                 } else {

@@ -7,7 +7,7 @@ import android.os.HandlerThread;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-public final class gy implements kq6 {
+public final class gy implements jq6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -99,7 +99,7 @@ public final class gy implements kq6 {
             cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(f63Var.g, f63Var.h));
         }
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(2, d).sendToTarget();
     }
 
@@ -112,7 +112,7 @@ public final class gy implements kq6 {
         d.d = j;
         d.e = i3;
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(1, d).sendToTarget();
     }
 
@@ -142,7 +142,7 @@ public final class gy implements kq6 {
                 jt2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                cqa.k(e);
+                bqa.k(e);
             }
         }
     }
@@ -151,7 +151,7 @@ public final class gy implements kq6 {
     public final void setParameters(Bundle bundle) {
         c();
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 

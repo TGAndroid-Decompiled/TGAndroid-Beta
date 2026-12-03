@@ -1,54 +1,71 @@
 package defpackage;
 
 import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class g56 implements qic {
+public final class g56 implements pic {
     public final byte a;
-    public final LaunchActivity b;
+    public final int b;
+    public final String c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public g56(LaunchActivity launchActivity, byte b) {
+    public g56(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+        this.b = i;
+        this.c = str;
     }
 
     @Override
     public final void a(Object obj) {
-        e lastFragment;
+        TLRPC.User user;
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
         switch (b) {
             case 0:
-                TLRPC.User user = (TLRPC.User) obj;
+                LaunchActivity launchActivity = (LaunchActivity) obj4;
+                yg7 yg7Var = (yg7) obj3;
+                j11 j11Var = (j11) obj2;
+                Long l = (Long) obj;
                 String str = LaunchActivity.C1;
-                zg7.s1(launchActivity.P).F3(null, user, null, 0, null, false, false);
+                if (l != null && l.longValue() > 0 && l.longValue() != Long.MAX_VALUE) {
+                    user = yg7Var.X1(l);
+                } else {
+                    user = null;
+                }
+                int i = this.b;
+                if (user != null && !lhc.D(user)) {
+                    launchActivity.X(i, user, this.c, j11Var);
+                    return;
+                }
+                if (j11Var != null) {
+                    j11Var.b();
+                }
+                if (user != null) {
+                    launchActivity.m0(i, user.id, null);
+                    return;
+                }
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    ttb.x(null, 2131747852, b41.b0(Q), null);
+                    return;
+                }
                 return;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                String str2 = LaunchActivity.C1;
-                if (launchActivity.p0 != null && booleanValue && gc6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof oc6)) {
-                    int b2 = gc6.b();
-                    b41 b0 = b41.b0(lastFragment);
-                    ai0 ai0Var = new ai0(b2 / 100.0f, lastFragment.getThemedColor(xtb.Y5));
-                    String M0 = pf6.M0(2131748458, null);
-                    String a0 = pf6.a0("LowPowerEnabledSubtitle", null, 2131748459, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = pf6.M0(2131751392, null);
-                    p36 p36Var = new p36(launchActivity, (byte) 9);
-                    b0.getClass();
-                    Context X = b0.X();
-                    stb stbVar = b0.c;
-                    q31 q31Var = new q31(X, stbVar);
-                    q31Var.a.setImageDrawable(ai0Var);
-                    q31Var.b.setText(M0);
-                    q31Var.c.setText(a0);
-                    r31 r31Var = new r31(stbVar, b0.X(), true);
-                    r31Var.e(M02);
-                    r31Var.b = p36Var;
-                    q31Var.setButton(r31Var);
-                    t31 b3 = b0.b(q31Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
+                Context context = (Context) obj3;
+                rtb rtbVar = (rtb) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                ((boolean[]) obj4)[0] = false;
+                if (arrayList != null) {
+                    new xwa(context, rtbVar, this.b, this.c, arrayList, false).show();
                     return;
                 }
                 return;

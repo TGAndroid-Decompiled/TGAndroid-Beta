@@ -28,7 +28,7 @@ public final class wj3 extends cm3 {
         pd pdVar = new pd(3, null, rl3Var.getParentActivity());
         TLRPC.RequestPeerType requestPeerType = rl3Var.H;
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = ny6.j(0, "step");
+            Bundle j = my6.j(0, "step");
             Boolean bool = rl3Var.H.has_username;
             if (bool != null) {
                 j.putBoolean("forcePublic", bool.booleanValue());
@@ -48,9 +48,9 @@ public final class wj3 extends cm3 {
             }
             bundle.putInt("chatType", i);
             bundle.putBoolean("canToggleTopics", false);
-            sg5 sg5Var = new sg5(bundle);
-            sg5Var.Z = new ok3(rl3Var, pdVar);
-            rl3Var.presentFragment(sg5Var);
+            rg5 rg5Var = new rg5(bundle);
+            rg5Var.Z = new ok3(rl3Var, pdVar);
+            rl3Var.presentFragment(rg5Var);
         }
     }
 
@@ -58,7 +58,7 @@ public final class wj3 extends cm3 {
     public final void M(TLRPC.User user) {
         int i;
         i = ((e) this.d0).currentAccount;
-        zg7.s1(i).F3(null, user, null, 0, null, false, false);
+        yg7.s1(i).F3(null, user, null, 0, null, false, false);
     }
 
     @Override
@@ -77,7 +77,7 @@ public final class wj3 extends cm3 {
         try {
             super.f();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         rl3 rl3Var = this.d0;
         if (rl3Var.T0 == 15) {
@@ -97,12 +97,12 @@ public final class wj3 extends cm3 {
         if (mh3Var.getMessage() != null) {
             rl3 rl3Var = this.d0;
             i = ((e) rl3Var).currentAccount;
-            TLRPC.TL_forumTopic f = rl3Var.getMessagesController().h4.f(-mh3Var.getDialogId(), t87.b2(i, mh3Var.getMessage().k, true, false));
+            TLRPC.TL_forumTopic f = rl3Var.getMessagesController().h4.f(-mh3Var.getDialogId(), s87.b2(i, mh3Var.getMessage().k, true, false));
             if (f != null) {
                 if (rl3Var.n2) {
                     rl3Var.k3(mh3Var.getDialogId(), f.id, false, null);
                 } else {
-                    kr4.n(rl3Var, -mh3Var.getDialogId(), f, 0);
+                    jr4.n(rl3Var, -mh3Var.getDialogId(), f, 0);
                 }
             }
         }

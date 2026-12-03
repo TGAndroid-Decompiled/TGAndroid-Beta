@@ -24,16 +24,16 @@ public final class kp3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kp3.run():void");
     }
 
-    public kp3(pj7 pj7Var, long j, List list, boolean z, int i) {
-        this.e = pj7Var;
+    public kp3(oj7 oj7Var, long j, List list, boolean z, int i) {
+        this.e = oj7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public kp3(pj7 pj7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = pj7Var;
+    public kp3(oj7 oj7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = oj7Var;
         this.d = z;
         this.f = str;
         this.c = j;

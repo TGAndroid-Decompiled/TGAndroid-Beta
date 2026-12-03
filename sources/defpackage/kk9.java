@@ -1,83 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public abstract class kk9 extends FrameLayout {
-    public jl0 a;
-    public final se1 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+public final class kk9 implements isb {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    public kk9(Context context) {
-        super(context);
-        ?? obj = new Object();
-        obj.b = Long.MIN_VALUE;
-        obj.a = -1;
-        this.b = obj;
+    public kk9(StaticLayout staticLayout, Rect rect) {
+        this.b = staticLayout;
+        this.c = rect;
     }
 
-    public final void c(jl0 jl0Var) {
-        this.b.a(jl0Var, new jk9(this, (byte) 0));
-    }
-
-    public int d() {
-        return 0;
-    }
-
-    public void e(int i) {
-        int d;
-        int i2;
-        int i3;
-        int i4;
-        int d2 = l4f.d(this.a);
-        int i5 = 0;
-        if (i <= 0 && d2 <= 0) {
-            d = 0;
-        } else {
-            d = d();
-        }
-        jl0 jl0Var = this.a;
-        if (jl0Var != null && jl0Var.n) {
-            if (jl0Var.l <= 0) {
-                i2 = 0;
-            } else {
-                i2 = ol.M(((i4 - 1) << 4) + 10);
-            }
-        } else {
-            i2 = this.e;
-        }
-        jl0 jl0Var2 = this.a;
-        if (jl0Var2 != null && jl0Var2.o) {
-            if (jl0Var2.m > 0) {
-                i5 = ol.M(((i3 - 1) << 4) + 10);
-            }
-        } else {
-            i5 = this.h;
-        }
-        int i6 = i + d;
-        int i7 = d2 + d;
-        int i8 = this.d;
-        int i9 = this.f;
-        if (pf6.a0) {
-            setPadding(i8 + i7, i2, i9 + i6, i5);
-        } else {
-            setPadding(i8 + i6, i2, i9 + i7, i5);
+    @Override
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (StaticLayout) obj;
+            default:
+                x7d x7dVar = (x7d) obj;
+                y7d y7dVar = x7dVar.h;
+                if (y7dVar == null) {
+                    y7d y7dVar2 = new y7d(x7dVar);
+                    x7dVar.h = y7dVar2;
+                    return y7dVar2;
+                }
+                return y7dVar;
         }
     }
 
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (pf6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
+    @Override
+    public final Rect c() {
+        switch (this.a) {
+            case 0:
+                return (Rect) this.c;
+            default:
+                return null;
         }
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((wr9) this.c).X;
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        switch (this.a) {
+            case 0:
+                StaticLayout staticLayout = (StaticLayout) this.b;
+                if (staticLayout == null) {
+                    return null;
+                }
+                return staticLayout.getText();
+            default:
+                Layout a = a();
+                if (a == null) {
+                    return null;
+                }
+                return a.getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                wr9 wr9Var = (wr9) this.c;
+                return (wr9Var.V - wr9Var.m0) + ((x7d) this.b).b;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return ((wr9) this.c).W + ((x7d) this.b).c;
+        }
+    }
+
+    public kk9(wr9 wr9Var, x7d x7dVar) {
+        this.c = wr9Var;
+        this.b = x7dVar;
     }
 }

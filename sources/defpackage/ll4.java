@@ -1,3 +1,3 @@
 package defpackage;
-public interface ll4 {
+public final class ll4 extends s40 {
 }

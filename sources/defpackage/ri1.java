@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ri1 implements qic {
+public final class ri1 implements pic {
     public final byte a;
     public final vi1 b;
 
@@ -19,20 +19,20 @@ public final class ri1 implements qic {
         View view = (View) obj;
         switch (b) {
             case 0:
-                if (view instanceof xwb) {
-                    view.setBackgroundColor(xtb.v0(xtb.i5, vi1Var.b));
+                if (view instanceof wwb) {
+                    view.setBackgroundColor(wtb.v0(wtb.i5, vi1Var.b));
                     return;
                 }
                 return;
             default:
-                if (view instanceof xwb) {
-                    xwb xwbVar = (xwb) view;
-                    if (xwbVar.H.a.b) {
+                if (view instanceof wwb) {
+                    wwb wwbVar = (wwb) view;
+                    if (wwbVar.H.a.b) {
                         wallPaper = null;
                     } else {
                         wallPaper = vi1Var.w;
                     }
-                    xwbVar.setFallbackWallpaper(wallPaper);
+                    wwbVar.setFallbackWallpaper(wallPaper);
                     return;
                 }
                 return;

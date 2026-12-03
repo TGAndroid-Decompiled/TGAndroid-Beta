@@ -15,4 +15,13 @@ public abstract class zrd {
         }
         return (Parcelable) creator.createFromParcel(parcel);
     }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
 }

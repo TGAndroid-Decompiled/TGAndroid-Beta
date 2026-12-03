@@ -1,18 +1,17 @@
 package defpackage;
+public final class lzd implements wv7 {
+    public static final lzd a = new Object();
 
-import android.util.Base64;
-public abstract class lzd {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return Base64.encodeToString(bArr, 11);
+        throw new ClassCastException();
     }
 }

@@ -6,52 +6,52 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class li1 extends FrameLayout implements ptb {
-    public ura a;
-    public nqb b;
+public final class li1 extends FrameLayout implements otb {
+    public tra a;
+    public mqb b;
     public bm c;
-    public stb d;
+    public rtb d;
     public boolean e;
     public int f;
 
     public final void a(int i, int i2, boolean z) {
-        qg7 qg7Var;
-        pg7 pg7Var = null;
+        pg7 pg7Var;
+        og7 og7Var = null;
         if (i2 < 0) {
             b(null);
         } else if (i2 < 7) {
-            this.f = xtb.v0(xtb.r8[i2], this.d);
+            this.f = wtb.v0(wtb.r8[i2], this.d);
         } else {
-            zg7 s1 = zg7.s1(i);
+            yg7 s1 = yg7.s1(i);
             if (z) {
-                qg7Var = s1.F3;
+                pg7Var = s1.F3;
             } else {
-                qg7Var = s1.G3;
+                pg7Var = s1.G3;
             }
-            if (qg7Var != null) {
-                pg7Var = qg7Var.d(i2);
+            if (pg7Var != null) {
+                og7Var = pg7Var.d(i2);
             }
-            b(pg7Var);
+            b(og7Var);
         }
         invalidate();
     }
 
-    public final void b(pg7 pg7Var) {
-        stb stbVar = this.d;
-        if (pg7Var == null) {
-            int i = xtb.s8;
-            if (ol.B(xtb.v0(i, stbVar)) > 0.8f) {
-                this.f = xtb.v0(xtb.n6, stbVar);
+    public final void b(og7 og7Var) {
+        rtb rtbVar = this.d;
+        if (og7Var == null) {
+            int i = wtb.s8;
+            if (ol.B(wtb.v0(i, rtbVar)) > 0.8f) {
+                this.f = wtb.v0(wtb.n6, rtbVar);
                 return;
-            } else if (ol.B(xtb.v0(i, stbVar)) < 0.2f) {
-                this.f = xtb.p1(0.5f, xtb.v0(xtb.A8, stbVar));
+            } else if (ol.B(wtb.v0(i, rtbVar)) < 0.2f) {
+                this.f = wtb.p1(0.5f, wtb.v0(wtb.A8, rtbVar));
                 return;
             } else {
-                this.f = xtb.v(xtb.v0(xtb.d6, stbVar), xtb.p1(0.7f, h98.z0(xtb.v0(i, stbVar))));
+                this.f = wtb.v(wtb.v0(wtb.d6, rtbVar), wtb.p1(0.7f, g98.z0(wtb.v0(i, rtbVar))));
                 return;
             }
         }
-        this.f = pg7Var.e(0, stbVar);
+        this.f = og7Var.e(0, rtbVar);
     }
 
     public final void c(long j, boolean z, boolean z2) {
@@ -60,7 +60,7 @@ public final class li1 extends FrameLayout implements ptb {
         if (i == 0) {
             bmVar.g(null, z2);
             if (this.b == null) {
-                this.b = new nqb(pf6.M0(2131752269, null), 16.0f, null);
+                this.b = new mqb(of6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             bmVar.j(j, z2);
@@ -74,7 +74,7 @@ public final class li1 extends FrameLayout implements ptb {
         if (document == null) {
             bmVar.g(null, false);
             if (this.b == null) {
-                this.b = new nqb(pf6.M0(2131752269, null), 16.0f, null);
+                this.b = new mqb(of6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             bmVar.i(document, false);
@@ -89,28 +89,28 @@ public final class li1 extends FrameLayout implements ptb {
         Paint paint;
         float M;
         int i;
-        stb stbVar = this.d;
+        rtb rtbVar = this.d;
         super.dispatchDraw(canvas);
         f();
         bm bmVar = this.c;
         bmVar.k(Integer.valueOf(this.f));
-        nqb nqbVar = this.b;
-        if (nqbVar != null) {
+        mqb mqbVar = this.b;
+        if (mqbVar != null) {
             canvas2 = canvas;
-            nqbVar.c((getMeasuredWidth() - this.b.j()) - ol.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, xtb.v0(xtb.q6, stbVar), canvas2);
+            mqbVar.c((getMeasuredWidth() - this.b.j()) - ol.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, wtb.v0(wtb.q6, rtbVar), canvas2);
         } else {
             canvas2 = canvas;
             bmVar.draw(canvas2);
         }
         if (this.e) {
-            if (stbVar != null) {
-                paint = stbVar.e("paintDivider");
+            if (rtbVar != null) {
+                paint = rtbVar.e("paintDivider");
             } else {
-                paint = xtb.j0;
+                paint = wtb.j0;
             }
             Paint paint2 = paint;
             if (paint2 != null) {
-                if (pf6.a0) {
+                if (of6.a0) {
                     M = 0.0f;
                 } else {
                     M = ol.M(23.0f);
@@ -118,7 +118,7 @@ public final class li1 extends FrameLayout implements ptb {
                 float f = M;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (pf6.a0) {
+                if (of6.a0) {
                     i = ol.M(23.0f);
                 } else {
                     i = 0;
@@ -129,13 +129,13 @@ public final class li1 extends FrameLayout implements ptb {
     }
 
     public final void e(int i) {
-        ura uraVar = this.a;
+        tra traVar = this.a;
         if (i <= 0) {
-            uraVar.i(null);
+            traVar.i(null);
             return;
         }
-        uraVar.i(new oc(i, this.d, getContext(), false));
-        uraVar.setDrawablePadding(ol.M(6.0f));
+        traVar.i(new oc(i, this.d, getContext(), false));
+        traVar.setDrawablePadding(ol.M(6.0f));
     }
 
     public final void f() {
@@ -162,9 +162,9 @@ public final class li1 extends FrameLayout implements ptb {
 
     @Override
     public final void updateColors() {
-        ura uraVar = this.a;
-        if (uraVar != null) {
-            uraVar.setTextColor(xtb.v0(xtb.G6, this.d));
+        tra traVar = this.a;
+        if (traVar != null) {
+            traVar.setTextColor(wtb.v0(wtb.G6, this.d));
         }
     }
 

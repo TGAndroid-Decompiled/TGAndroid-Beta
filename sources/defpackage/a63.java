@@ -40,13 +40,13 @@ public class a63 extends FrameLayout implements f53 {
     public final CropAreaView a;
     public final ImageView b;
     public final Matrix c;
-    public lkc d;
+    public kkc d;
     public t53 e;
     public final RectF f;
     public final RectF h;
     public float n;
     public final boolean r;
-    public final sfd s;
+    public final rfd s;
     public final Matrix w;
     public Bitmap x;
     public boolean y;
@@ -160,12 +160,12 @@ public class a63 extends FrameLayout implements f53 {
                 int size = arrayList.size();
                 int i5 = 0;
                 while (i5 < size) {
-                    nkc nkcVar = (nkc) arrayList.get(i5);
-                    float width = ((nkcVar.f / 2.0f) + nkcVar.c) * decodeFile.getWidth();
-                    float height = ((nkcVar.g / 2.0f) + nkcVar.d) * decodeFile.getHeight();
+                    mkc mkcVar = (mkc) arrayList.get(i5);
+                    float width = ((mkcVar.f / 2.0f) + mkcVar.c) * decodeFile.getWidth();
+                    float height = ((mkcVar.g / 2.0f) + mkcVar.d) * decodeFile.getHeight();
                     char c2 = c;
-                    float width2 = nkcVar.y * decodeFile.getWidth();
-                    float height2 = nkcVar.z * decodeFile.getHeight();
+                    float width2 = mkcVar.y * decodeFile.getWidth();
+                    float height2 = mkcVar.z * decodeFile.getHeight();
                     float[] fArr = new float[4];
                     fArr[0] = width;
                     fArr[1] = height;
@@ -178,25 +178,25 @@ public class a63 extends FrameLayout implements f53 {
                         width3 = decodeFile.getHeight();
                         height3 = decodeFile.getWidth();
                     }
-                    byte b = nkcVar.a;
+                    byte b = mkcVar.a;
                     if (b != 1 && b != 11) {
                         float f6 = i3;
                         float f7 = width3;
-                        nkcVar.q = (int) ((nkcVar.q / f6) * f7);
+                        mkcVar.q = (int) ((mkcVar.q / f6) * f7);
                         float f8 = i4;
                         float f9 = height3;
-                        nkcVar.r = (int) ((nkcVar.r / f8) * f9);
-                        nkcVar.f = ((nkcVar.f * f6) / f7) * f4 * f;
-                        nkcVar.g = ((nkcVar.g * f8) / f9) * f4 * f;
+                        mkcVar.r = (int) ((mkcVar.r / f8) * f9);
+                        mkcVar.f = ((mkcVar.f * f6) / f7) * f4 * f;
+                        mkcVar.g = ((mkcVar.g * f8) / f9) * f4 * f;
                     } else {
-                        nkcVar.f = ((nkcVar.f * i3) / bitmap.getWidth()) * f4 * f;
-                        nkcVar.g = ((nkcVar.g * i4) / bitmap.getHeight()) * f4 * f;
+                        mkcVar.f = ((mkcVar.f * i3) / bitmap.getWidth()) * f4 * f;
+                        mkcVar.g = ((mkcVar.g * i4) / bitmap.getHeight()) * f4 * f;
                     }
-                    nkcVar.c = (fArr[0] / bitmap.getWidth()) - (nkcVar.f / 2.0f);
-                    nkcVar.d = (fArr[1] / bitmap.getHeight()) - (nkcVar.g / 2.0f);
-                    nkcVar.y = fArr[c2] / bitmap.getWidth();
-                    nkcVar.z = fArr[3] / bitmap.getHeight();
-                    nkcVar.e = (float) (nkcVar.e - ((f2 + f3) * 0.017453292519943295d));
+                    mkcVar.c = (fArr[0] / bitmap.getWidth()) - (mkcVar.f / 2.0f);
+                    mkcVar.d = (fArr[1] / bitmap.getHeight()) - (mkcVar.g / 2.0f);
+                    mkcVar.y = fArr[c2] / bitmap.getWidth();
+                    mkcVar.z = fArr[3] / bitmap.getHeight();
+                    mkcVar.e = (float) (mkcVar.e - ((f2 + f3) * 0.017453292519943295d));
                     i5++;
                     i3 = i;
                     i4 = i2;
@@ -206,7 +206,7 @@ public class a63 extends FrameLayout implements f53 {
             }
             decodeFile.recycle();
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 
@@ -252,12 +252,12 @@ public class a63 extends FrameLayout implements f53 {
     }
 
     public static String g(String str) {
-        File A = qe4.A(4);
-        File file = new File(A, mka.p() + "_temp.jpg");
+        File A = pe4.A(4);
+        File file = new File(A, lka.p() + "_temp.jpg");
         try {
             ol.E(new File(str), file);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         return file.getAbsolutePath();
     }
@@ -283,7 +283,7 @@ public class a63 extends FrameLayout implements f53 {
         }
     }
 
-    public final void a(ds6 ds6Var) {
+    public final void a(cs6 cs6Var) {
         RectF rectF;
         float f;
         int i;
@@ -299,16 +299,16 @@ public class a63 extends FrameLayout implements f53 {
         matrix.getValues(fArr);
         y53 y53Var = this.M;
         float f3 = y53Var.f * cropWidth;
-        ds6Var.k = (int) y53Var.h;
+        cs6Var.k = (int) y53Var.h;
         if (d21.a) {
-            z00.q(ds6Var.k, new StringBuilder("set transformRotation = "));
+            z00.q(cs6Var.k, new StringBuilder("set transformRotation = "));
         }
         while (true) {
-            i = ds6Var.k;
+            i = cs6Var.k;
             if (i >= 0) {
                 break;
             }
-            ds6Var.k = i + 360;
+            cs6Var.k = i + 360;
         }
         if (i != 90 && i != 270) {
             y53 y53Var2 = this.M;
@@ -321,32 +321,32 @@ public class a63 extends FrameLayout implements f53 {
         }
         int i3 = (int) f2;
         float f4 = i2;
-        ds6Var.e = (float) (ceil / Math.ceil(f4 * f3));
+        cs6Var.e = (float) (ceil / Math.ceil(f4 * f3));
         float f5 = i3;
         float ceil3 = (float) (ceil2 / Math.ceil(f3 * f5));
-        ds6Var.f = ceil3;
-        float f6 = ds6Var.e;
+        cs6Var.f = ceil3;
+        float f6 = cs6Var.e;
         if (f6 > 1.0f || ceil3 > 1.0f) {
             float max = Math.max(f6, ceil3);
-            ds6Var.e /= max;
-            ds6Var.f /= max;
+            cs6Var.e /= max;
+            cs6Var.f /= max;
         }
-        ds6Var.c = Math.min(f4 / cropAreaView.getCropWidth(), f5 / cropAreaView.getCropHeight()) * this.M.e;
+        cs6Var.c = Math.min(f4 / cropAreaView.getCropWidth(), f5 / cropAreaView.getCropHeight()) * this.M.e;
         float f7 = fArr[2] / f4;
         y53 y53Var4 = this.M;
         float f8 = y53Var4.e;
-        ds6Var.a = f7 / f8;
-        ds6Var.b = (fArr[5] / f5) / f8;
-        ds6Var.d = y53Var4.i;
-        ds6Var.m = f8;
-        ds6Var.l = y53Var4.j;
-        ds6Var.o = cropWidth;
-        ds6Var.r = y53Var4.k;
-        ds6Var.s = ceil;
-        ds6Var.t = ceil2;
-        ds6Var.u = this.y;
-        ds6Var.v = cropAreaView.getLockAspectRatio();
-        ds6Var.C = true;
+        cs6Var.a = f7 / f8;
+        cs6Var.b = (fArr[5] / f5) / f8;
+        cs6Var.d = y53Var4.i;
+        cs6Var.m = f8;
+        cs6Var.l = y53Var4.j;
+        cs6Var.o = cropWidth;
+        cs6Var.r = y53Var4.k;
+        cs6Var.s = ceil;
+        cs6Var.t = ceil2;
+        cs6Var.u = this.y;
+        cs6Var.v = cropAreaView.getLockAspectRatio();
+        cs6Var.C = true;
     }
 
     public final void c(RectF rectF) {
@@ -422,9 +422,9 @@ public class a63 extends FrameLayout implements f53 {
             float f3 = (cropWidth - b) / 2.0f;
             y53 y53Var = this.M;
             float f4 = y53Var.e;
-            sfd sfdVar = this.s;
-            float[] fArr = (float[]) sfdVar.a;
-            float[] fArr2 = (float[]) sfdVar.a;
+            rfd rfdVar = this.s;
+            float[] fArr = (float[]) rfdVar.a;
+            float[] fArr2 = (float[]) rfdVar.a;
             float f5 = rectF2.left;
             fArr[0] = f5;
             float f6 = rectF2.top;
@@ -522,9 +522,9 @@ public class a63 extends FrameLayout implements f53 {
     }
 
     public int getCurrentHeight() {
-        lkc lkcVar = this.d;
-        if (lkcVar != null) {
-            return lkcVar.getVideoHeight();
+        kkc kkcVar = this.d;
+        if (kkcVar != null) {
+            return kkcVar.getVideoHeight();
         }
         Bitmap bitmap = this.x;
         if (bitmap == null) {
@@ -538,9 +538,9 @@ public class a63 extends FrameLayout implements f53 {
     }
 
     public int getCurrentWidth() {
-        lkc lkcVar = this.d;
-        if (lkcVar != null) {
-            return lkcVar.getVideoWidth();
+        kkc kkcVar = this.d;
+        if (kkcVar != null) {
+            return kkcVar.getVideoWidth();
         }
         Bitmap bitmap = this.x;
         if (bitmap == null) {
@@ -801,8 +801,8 @@ public class a63 extends FrameLayout implements f53 {
         this.J = true;
         String[] strArr = new String[8];
         Integer[][] numArr = {new Integer[]{3, 2}, new Integer[]{5, 3}, new Integer[]{4, 3}, new Integer[]{5, 4}, new Integer[]{7, 5}, new Integer[]{16, 9}};
-        strArr[0] = pf6.M0(2131751654, null);
-        strArr[1] = pf6.M0(2131751652, null);
+        strArr[0] = of6.M0(2131751654, null);
+        strArr[1] = of6.M0(2131751652, null);
         int i = 2;
         for (int i2 = 0; i2 < 6; i2++) {
             Integer[] numArr2 = numArr[i2];
@@ -856,7 +856,7 @@ public class a63 extends FrameLayout implements f53 {
         return true;
     }
 
-    public final void p(int i, t53 t53Var, ds6 ds6Var) {
+    public final void p(int i, t53 t53Var, cs6 cs6Var) {
         this.y = true;
         this.d = null;
         this.e = t53Var;
@@ -867,7 +867,7 @@ public class a63 extends FrameLayout implements f53 {
         int currentWidth = getCurrentWidth();
         int currentHeight = getCurrentHeight();
         this.M = new y53(this, currentWidth, currentHeight);
-        cropAreaView.getViewTreeObserver().addOnPreDrawListener(new w53(this, ds6Var, currentHeight, currentWidth, (byte) 0));
+        cropAreaView.getViewTreeObserver().addOnPreDrawListener(new w53(this, cs6Var, currentHeight, currentWidth, (byte) 0));
     }
 
     public final void q() {

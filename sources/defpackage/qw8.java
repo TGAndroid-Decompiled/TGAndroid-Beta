@@ -1,168 +1,360 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class qw8 extends uoa {
-    public boolean x2;
-    public final ProfileActivity y2;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public class qw8 extends af0 implements lsa {
+    public static final cn h0 = new cn("crossfadeProgress", (byte) 11);
+    public boolean H;
+    public float I;
+    public float J;
+    public int K;
+    public int L;
+    public int M;
+    public boolean N;
+    public final Path O;
+    public final RectF P;
+    public final Paint Q;
+    public boolean R;
+    public float S;
+    public float T;
+    public ImageReceiver U;
+    public final ImageReceiver V;
+    public float W;
+    public fr5 a0;
+    public boolean b0;
+    public float c0;
+    public ny8 d0;
+    public boolean e0;
+    public float f0;
+    public Runnable g0;
 
-    public qw8(ProfileActivity profileActivity, Context context, long j, moa moaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, stb stbVar, im0 im0Var) {
-        super(context, j, moaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, stbVar, im0Var);
-        this.y2 = profileActivity;
+    public qw8(Context context) {
+        super(context);
+        this.K = 0;
+        this.L = 0;
+        this.M = 0;
+        this.O = new Path();
+        this.P = new RectF();
+        this.R = true;
+        this.S = 1.0f;
+        this.b0 = true;
+        this.f0 = 1.0f;
+        this.g0 = null;
+        setLayerType(2, null);
+        this.V = new ImageReceiver(this);
+        Paint paint = new Paint(1);
+        this.Q = paint;
+        paint.setColor(-16777216);
     }
 
     @Override
-    public final void J0(SparseArray sparseArray) {
-        char c;
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            if (!uoa.t0(selectedTab) && selectedTab != 8) {
-                if (selectedTab == 9) {
-                    c = 1;
-                } else {
-                    c = 65535;
-                }
-            } else {
-                c = 0;
-            }
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.K1(size);
-                }
-                profileActivity.C5[c].c(size, true);
-            }
+    public final void d(Runnable runnable) {
+        this.g0 = runnable;
+    }
+
+    public float getForegroundAlpha() {
+        return this.W;
+    }
+
+    public l02 getPrevFragment() {
+        return null;
+    }
+
+    public int getRoundRadiusForExpand() {
+        if (!this.N) {
+            return getRoundRadius()[0];
         }
+        return this.L;
     }
 
     @Override
-    public final void K0() {
-        FrameLayout frameLayout;
-        qw8 qw8Var;
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1 && (frameLayout = profileActivity.z5[0]) != null && (qw8Var = profileActivity.O) != null) {
-            ProfileActivity.p3(frameLayout, 1.0f - qw8Var.getBottomButtonStoriesVisibility());
+    public final void invalidate() {
+        super.invalidate();
+        ny8 ny8Var = this.d0;
+        if (ny8Var != null) {
+            ny8Var.invalidate();
         }
-    }
-
-    @Override
-    public final void N1(boolean z) {
-        int i;
-        int i2;
-        super.N1(z);
-        ProfileActivity profileActivity = this.y2;
-        boolean z2 = profileActivity.t1;
-        rla rlaVar = this.b0;
-        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
-            if (!this.x2 && (i2 = profileActivity.u1) > 0 && rlaVar != null) {
-                this.x2 = true;
-                rlaVar.Q = i2;
-                rlaVar.e();
-            }
-            profileActivity.w1 = true;
-            f1(14);
-        } else if (profileActivity.t1 && profileActivity.w1 && !this.x2 && (i = profileActivity.u1) > 0 && rlaVar != null) {
-            this.x2 = true;
-            rlaVar.Q = i;
-            rlaVar.e();
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
         }
-    }
-
-    @Override
-    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.y2.g(chatParticipant, z, false, view);
-    }
-
-    @Override
-    public final void Q0() {
-        RectF rectF = ProfileActivity.Z6;
-        this.y2.X3(true);
-    }
-
-    @Override
-    public final void R0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.y2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        ol.z2(parentActivity, i);
-        profileActivity.a.G0();
-        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
-        eu euVar = profileActivity.Z;
-        euVar.setPivotX(euVar.getMeasuredWidth() / 2.0f);
-        ol.U3(profileActivity.Z, !z, 0.95f, true, true);
-        profileActivity.i4(false);
-    }
-
-    @Override
-    public final void S0() {
-        this.y2.W();
-    }
-
-    @Override
-    public final void T0(float f) {
-        K0();
-        ProfileActivity profileActivity = this.y2;
-        qw8 qw8Var = profileActivity.O;
-        if (qw8Var != null && profileActivity.s1) {
-            if (profileActivity.z5[0] != null) {
-                profileActivity.z5[0].setTranslationX(qw8Var.a0(8, true));
-            }
-            if (profileActivity.z5[1] != null) {
-                profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
-            }
-            profileActivity.K1(profileActivity.L6);
-            profileActivity.J3();
-        }
-    }
-
-    @Override
-    public final int c1(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override
-    public final boolean h0() {
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void l1(boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw8.l1(boolean):void");
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ol.d3(new rj8(this, (byte) 13));
+        this.V.I();
     }
 
     @Override
-    public final boolean r0() {
-        return this.y2.s1;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.V.K();
+        fr5 fr5Var = this.a0;
+        if (fr5Var != null) {
+            fr5Var.a();
+            this.a0 = null;
+        }
     }
 
     @Override
-    public final boolean s0() {
-        return this.y2.s1;
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        fy8 fy8Var;
+        float f;
+        ImageReceiver imageReceiver;
+        boolean z2;
+        float f2;
+        int i;
+        float f3;
+        float f4;
+        float f5;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ny8 ny8Var = this.d0;
+        boolean z3 = true;
+        if (ny8Var != null && ny8Var.getVisibility() == 0 && this.N && this.I > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            fy8 blurDrawer = this.d0.getBlurDrawer();
+            if (blurDrawer == null) {
+                z3 = false;
+            }
+            boolean z4 = z3;
+            fy8Var = blurDrawer;
+            z = z4;
+        } else {
+            fy8Var = null;
+        }
+        if (this.e0) {
+            f = (int) ol.O(3.5f);
+        } else {
+            f = 0.0f;
+        }
+        float z5 = ig4.z(1.0f, this.W, this.f0, (1.0f - this.c0) * f);
+        dm dmVar = this.e;
+        if (dmVar != null) {
+            imageReceiver = dmVar.k;
+        } else {
+            imageReceiver = this.a;
+        }
+        int i2 = this.L;
+        if (i2 > 0) {
+            this.O.rewind();
+            RectF rectF = ol.P;
+            rectF.set(z5, z5, measuredWidth - z5, measuredHeight - z5);
+            float f6 = i2;
+            this.O.addRoundRect(rectF, f6, f6, Path.Direction.CW);
+            canvas.clipPath(this.O);
+        }
+        canvas.save();
+        float f7 = this.S;
+        float f8 = measuredWidth;
+        float f9 = measuredHeight;
+        canvas.scale(f7, f7, f8 / 2.0f, f9 / 2.0f);
+        if (z) {
+            if (this.H) {
+                measuredHeight = Math.min(measuredHeight, measuredWidth);
+            } else {
+                measuredHeight = (int) (f9 - ol.S1(0.0f, this.M / this.J, this.I));
+            }
+        }
+        ImageReceiver imageReceiver2 = this.U;
+        if (imageReceiver2 != null) {
+            float f10 = this.T;
+            float f11 = (1.0f - f10) * 1.0f;
+            if (f10 > 0.0f) {
+                float f12 = imageReceiver2.L0;
+                float f13 = imageReceiver2.M0;
+                f2 = 0.0f;
+                float f14 = imageReceiver2.N0;
+                i = 0;
+                float f15 = imageReceiver2.O0;
+                float alpha = imageReceiver2.getAlpha();
+                float f16 = z5 * 2.0f;
+                z2 = z;
+                f5 = f11;
+                this.U.i0(z5, z5, f8 - f16, measuredHeight - f16);
+                this.U.setAlpha(f10);
+                this.U.h(canvas, null);
+                this.U.i0(f12, f13, f14, f15);
+                this.U.setAlpha(alpha);
+            } else {
+                z2 = z;
+                f2 = 0.0f;
+                f5 = f11;
+                i = 0;
+            }
+            f3 = f5;
+        } else {
+            z2 = z;
+            f2 = 0.0f;
+            i = 0;
+            f3 = 1.0f;
+        }
+        if (imageReceiver != null && f3 > f2 && (this.W < 1.0f || !this.b0)) {
+            float f17 = z5 * 2.0f;
+            imageReceiver.i0(z5, z5, f8 - f17, measuredHeight - f17);
+            float alpha2 = imageReceiver.getAlpha();
+            imageReceiver.setAlpha(alpha2 * f3);
+            if (this.R) {
+                int i3 = imageReceiver.X0[i];
+                if (z2) {
+                    imageReceiver.q0(i);
+                }
+                imageReceiver.h(canvas, null);
+                if (z2) {
+                    imageReceiver.q0(i3);
+                }
+            }
+            imageReceiver.setAlpha(alpha2);
+        }
+        if (this.W > f2 && this.b0 && f3 > f2) {
+            ImageReceiver imageReceiver3 = this.V;
+            if (imageReceiver3.t() != null) {
+                float f18 = z5 * 2.0f;
+                imageReceiver3.i0(z5, z5, f8 - f18, measuredHeight - f18);
+                imageReceiver3.setAlpha(this.W * f3);
+                imageReceiver3.h(canvas, null);
+            } else {
+                RectF rectF2 = this.P;
+                float f19 = f2;
+                rectF2.set(f19, f19, f8, measuredHeight);
+                Paint paint = this.Q;
+                paint.setAlpha((int) (this.W * f3 * 255.0f));
+                float f20 = imageReceiver3.X0[0];
+                canvas.drawRoundRect(rectF2, f20, f20, paint);
+            }
+        }
+        if (z2) {
+            float f21 = measuredHeight;
+            canvas.translate(z5, z5 + f21);
+            if (!this.H && !fy8Var.a && this.d0.getRealPosition() != 0) {
+                f4 = 1.0f;
+            } else {
+                f4 = 1.0f - this.I;
+            }
+            float f22 = z5 * 2.0f;
+            fy8Var.d(canvas, this, f8 - f22, f21 - f22, true, f4, f3);
+        }
+        canvas.restore();
+    }
+
+    public void setAnimateFromImageReceiver(ImageReceiver imageReceiver) {
+        this.U = imageReceiver;
+    }
+
+    public void setAvatarsViewPager(ny8 ny8Var) {
+        this.d0 = ny8Var;
+    }
+
+    public void setCrossfadeProgress(float f) {
+        this.T = f;
+        invalidate();
+    }
+
+    public void setForegroundAlpha(float f) {
+        this.W = f;
+        invalidate();
+    }
+
+    public void setForegroundImageDrawable(fr5 fr5Var) {
+        if (fr5Var != null) {
+            this.V.g0(fr5Var.d);
+        }
+        fr5 fr5Var2 = this.a0;
+        if (fr5Var2 != null) {
+            fr5Var2.a();
+            this.a0 = null;
+        }
+        this.a0 = fr5Var;
+    }
+
+    public void setHasStories(boolean z) {
+        if (this.e0 == z) {
+            return;
+        }
+        this.e0 = z;
+        invalidate();
+    }
+
+    public void setProgressToExpand(float f) {
+        if (this.c0 == f) {
+            return;
+        }
+        this.c0 = f;
+        invalidate();
+    }
+
+    public void setProgressToStoriesInsets(float f) {
+        if (f == this.f0) {
+            return;
+        }
+        this.f0 = f;
+        invalidate();
+    }
+
+    @Override
+    public void setRoundRadius(int i) {
+        super.setRoundRadius(i);
+        this.V.q0(i);
+    }
+
+    public void setRoundRadiusCollapse(int i) {
+        int i2 = this.K;
+        this.K = i;
+        if (i2 != i) {
+            super.invalidate();
+        }
+    }
+
+    public void setRoundRadiusForExpand(int i) {
+        if (!this.N) {
+            setRoundRadius(i);
+            return;
+        }
+        this.L = i;
+        setRoundRadius(i);
+    }
+
+    public final void v(int i) {
+        this.M = i;
+        this.N = true;
+    }
+
+    public final void w(cr5 cr5Var, String str, Drawable drawable) {
+        this.V.c0(cr5Var, str, drawable, 0L, null, null, 0);
+        fr5 fr5Var = this.a0;
+        if (fr5Var != null) {
+            fr5Var.a();
+            this.a0 = null;
+        }
+    }
+
+    @Override
+    public final void invalidate(Rect rect) {
+        super.invalidate(rect);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

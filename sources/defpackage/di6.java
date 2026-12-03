@@ -1,21 +1,10 @@
 package defpackage;
-public enum di6 implements v19 {
-    REASON_UNKNOWN(0),
-    MESSAGE_TOO_OLD(1),
-    CACHE_FULL(2),
-    PAYLOAD_TOO_BIG(3),
-    MAX_RETRIES_REACHED(4),
-    INVALID_PAYLOD(5),
-    SERVER_ERROR(6);
-    
-    public final byte a;
+public final class di6 {
+    public final long a;
+    public final ci6 b;
 
-    di6(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public di6(long j, ci6 ci6Var) {
+        this.a = j;
+        this.b = ci6Var;
     }
 }

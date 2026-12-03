@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82, d32 {
+public final class y02 implements md, fg9, bc9, km0, z15, a25, m7, a62, oj, n82, d32 {
     public final byte a;
     public final w22 b;
 
@@ -16,8 +16,8 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
     }
 
     @Override
-    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.om8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, om8, java.util.ArrayList, boolean, int, long):void");
+    public final void a(org.telegram.tgnet.TLRPC.MessageMedia r87, android.text.Editable r88, defpackage.nm8 r89, java.util.ArrayList r90, final boolean r91, final int r92, final long r93) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y02.a(org.telegram.tgnet.TLRPC$MessageMedia, android.text.Editable, nm8, java.util.ArrayList, boolean, int, long):void");
     }
 
     @Override
@@ -53,7 +53,7 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
     }
 
     @Override
-    public final void e(hg9 hg9Var) {
+    public final void e(gg9 gg9Var) {
         this.b.B0();
     }
 
@@ -78,12 +78,12 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
                     editable2 = null;
                 }
                 long j3 = bw1Var.l6;
-                t87 t87Var = bw1Var.F5;
-                t87 t87Var2 = bw1Var.m4;
-                t87 t87Var3 = bw1Var.H5;
-                naa X6 = bw1Var.X6();
-                uq3 uq3Var = dda.J;
-                new Thread(new zaa(null, arrayList, j3, accountInstance, editable2, false, null, t87Var3, t87Var, t87Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
+                s87 s87Var = bw1Var.F5;
+                s87 s87Var2 = bw1Var.m4;
+                s87 s87Var3 = bw1Var.H5;
+                maa X6 = bw1Var.X6();
+                uq3 uq3Var = cda.J;
+                new Thread(new yaa(null, arrayList, j3, accountInstance, editable2, false, null, s87Var3, s87Var, s87Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
                 bw1Var.E4();
                 return;
             }
@@ -97,7 +97,7 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
 
     @Override
     public final int g() {
-        return xtb.v0(xtb.d6, this.b.a);
+        return wtb.v0(wtb.d6, this.b.a);
     }
 
     @Override
@@ -106,29 +106,29 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
     }
 
     @Override
-    public final int l(stb stbVar, boolean z) {
+    public final int l(rtb rtbVar, boolean z) {
         float f;
         int i;
         byte b = this.a;
         w22 w22Var = this.b;
         switch (b) {
             case 4:
-                if (gc6.e(262144)) {
+                if (fc6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.76f;
                 }
                 if (z) {
-                    i = xtb.a7;
+                    i = wtb.a7;
                 } else {
-                    i = xtb.i5;
+                    i = wtb.i5;
                 }
-                int v0 = xtb.v0(i, stbVar);
-                int v02 = xtb.v0(xtb.d6, stbVar);
+                int v0 = wtb.v0(i, rtbVar);
+                int v02 = wtb.v0(wtb.d6, rtbVar);
                 if (w22Var.l3) {
                     return lo2.f(0.75f, v02, w22Var.m3);
                 }
-                return i0e.m(f, v0, v02);
+                return h0e.m(f, v0, v02);
             case 5:
                 if (w22Var.l3) {
                     return 0;
@@ -176,29 +176,29 @@ public final class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82,
     public final void o(int i) {
         boolean z;
         w22 w22Var = this.b;
-        e25 e25Var = w22Var.e;
-        s15 s15Var = w22Var.H4;
-        if (Build.VERSION.SDK_INT >= 31 && s15Var != null && e25.f().a) {
-            if (b0e.a(i, 4) || b0e.a(i, 2)) {
-                o25 e = e25Var.e();
+        d25 d25Var = w22Var.e;
+        r15 r15Var = w22Var.H4;
+        if (Build.VERSION.SDK_INT >= 31 && r15Var != null && d25.f().a) {
+            if (a0e.a(i, 4) || a0e.a(i, 2)) {
+                n25 e = d25Var.e();
                 e.b(0.0f, w22Var.d.getWidth(), w22Var.d.getHeight());
-                s15Var.g(e);
+                r15Var.g(e);
             }
-            s15Var.c = w22Var.L4;
-            s15Var.d = w22Var.d;
-            if (e25Var.j > 0) {
+            r15Var.c = w22Var.L4;
+            r15Var.d = w22Var.d;
+            if (d25Var.j > 0) {
                 z = true;
             } else {
                 z = false;
             }
-            s15Var.f(!z);
-            int i2 = e25Var.k;
-            int i3 = e25Var.l;
-            s15Var.t = i2;
-            s15Var.u = i3;
-            s15Var.h();
+            r15Var.f(!z);
+            int i2 = d25Var.k;
+            int i3 = d25Var.l;
+            r15Var.t = i2;
+            r15Var.u = i3;
+            r15Var.h();
             w22Var.M4++;
-            s15Var.e();
+            r15Var.e();
         }
     }
 

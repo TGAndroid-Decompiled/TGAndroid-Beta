@@ -1,8 +1,11 @@
 package defpackage;
-public final class coc {
-    public Object a;
+
+import android.view.ViewGroup;
+public final class coc extends ViewGroup.LayoutParams {
+    public boolean a;
     public int b;
-    public boolean c;
-    public float d;
-    public float e;
+    public float c;
+    public boolean d;
+    public int e;
+    public int f;
 }

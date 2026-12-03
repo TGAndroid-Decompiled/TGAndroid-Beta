@@ -26,7 +26,7 @@ public final class ns extends la {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         boolean z;
         boolean z2;
         if (i >= 0 && i < this.d.h.size()) {
@@ -38,54 +38,54 @@ public final class ns extends la {
             } else {
                 z = false;
             }
-            int i4 = pd9Var.f;
+            int i4 = od9Var.f;
             if (i4 == 0) {
-                ((gj5) pd9Var.a).setText(msVar.c);
+                ((fj5) od9Var.a).setText(msVar.c);
             } else if (i4 == 2) {
-                grb grbVar = (grb) pd9Var.a;
+                frb frbVar = (frb) od9Var.a;
                 if (TextUtils.isEmpty(msVar.c)) {
-                    grbVar.setFixedSize(12);
-                    grbVar.setText(null);
+                    frbVar.setFixedSize(12);
+                    frbVar.setText(null);
                     return;
                 }
-                grbVar.setFixedSize(0);
-                grbVar.setText(msVar.c);
+                frbVar.setFixedSize(0);
+                frbVar.setText(msVar.c);
             } else if (i4 == 1) {
-                uqb uqbVar = (uqb) pd9Var.a;
+                tqb tqbVar = (tqb) od9Var.a;
                 byte b = msVar.d;
                 if (b == 1) {
                     z2 = this.d.d.keep_archived_unmuted;
-                    uqbVar.setCheckBoxIcon(0);
+                    tqbVar.setCheckBoxIcon(0);
                 } else if (b == 4) {
                     z2 = this.d.d.keep_archived_folders;
-                    uqbVar.setCheckBoxIcon(0);
+                    tqbVar.setCheckBoxIcon(0);
                 } else if (b == 7) {
                     os osVar = this.d;
                     boolean z3 = osVar.d.archive_and_mute_new_noncontact_peers;
-                    if (!osVar.getUserConfig().p() && !this.d.getMessagesController().l4.U0.f) {
+                    if (!osVar.getUserConfig().p() && !this.d.getMessagesController().l4.V0.f) {
                         i3 = 2131232533;
                     }
-                    uqbVar.setCheckBoxIcon(i3);
+                    tqbVar.setCheckBoxIcon(i3);
                     z2 = z3;
                 } else {
                     return;
                 }
-                uqbVar.f(msVar.c, z2, z);
+                tqbVar.f(msVar.c, z2, z);
             }
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View grbVar;
+    public final od9 x(ViewGroup viewGroup, int i) {
+        View frbVar;
         os osVar = this.d;
         if (i == 0) {
-            grbVar = new gj5(osVar.getParentActivity());
+            frbVar = new fj5(osVar.getParentActivity());
         } else if (i == 1) {
-            grbVar = new uqb(osVar.getParentActivity());
+            frbVar = new tqb(osVar.getParentActivity());
         } else {
-            grbVar = new grb(osVar.getParentActivity());
+            frbVar = new frb(osVar.getParentActivity());
         }
-        return new pd9(grbVar);
+        return new od9(frbVar);
     }
 }

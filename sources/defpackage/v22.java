@@ -7,15 +7,15 @@ import java.util.WeakHashMap;
 public final class v22 extends View {
     public final int a;
     public final w73 b;
-    public final x45 c;
-    public final x45 d;
+    public final w45 c;
+    public final w45 d;
     public int e;
     public int f;
 
     public v22(Context context, int i, w73 w73Var) {
         super(context);
-        this.c = new x45(2);
-        this.d = new x45(2);
+        this.c = new w45(2);
+        this.d = new w45(2);
         this.e = -1;
         this.f = -1;
         this.b = w73Var;
@@ -23,8 +23,8 @@ public final class v22 extends View {
     }
 
     private int getStatusBarInset() {
-        WeakHashMap weakHashMap = knc.a;
-        e9d a = dnc.a(this);
+        WeakHashMap weakHashMap = jnc.a;
+        d9d a = cnc.a(this);
         if (a != null) {
             return ol.I0(a, false).b;
         }
@@ -39,12 +39,12 @@ public final class v22 extends View {
         }
         this.e = width;
         this.f = statusBarInset;
-        x45 x45Var = this.c;
-        x45Var.c(ol.M(12.0f) + statusBarInset, 0);
-        x45Var.setBounds(0, 0, width, ol.M(52.0f) + statusBarInset);
-        x45 x45Var2 = this.d;
-        x45Var2.c(statusBarInset / 3, 0);
-        x45Var2.setBounds(0, 0, width, statusBarInset);
+        w45 w45Var = this.c;
+        w45Var.c(ol.M(12.0f) + statusBarInset, 0);
+        w45Var.setBounds(0, 0, width, ol.M(52.0f) + statusBarInset);
+        w45 w45Var2 = this.d;
+        w45Var2.c(statusBarInset / 3, 0);
+        w45Var2.setBounds(0, 0, width, statusBarInset);
     }
 
     @Override
@@ -52,14 +52,14 @@ public final class v22 extends View {
         a();
         int i = this.a;
         w73 w73Var = this.b;
-        int p1 = xtb.p1(0.5f, xtb.v0(i, w73Var));
-        x45 x45Var = this.c;
-        x45Var.b(p1);
-        x45Var.draw(canvas);
-        int p12 = xtb.p1(0.95f, xtb.v0(i, w73Var));
-        x45 x45Var2 = this.d;
-        x45Var2.b(p12);
-        x45Var2.draw(canvas);
+        int p1 = wtb.p1(0.5f, wtb.v0(i, w73Var));
+        w45 w45Var = this.c;
+        w45Var.b(p1);
+        w45Var.draw(canvas);
+        int p12 = wtb.p1(0.95f, wtb.v0(i, w73Var));
+        w45 w45Var2 = this.d;
+        w45Var2.b(p12);
+        w45Var2.draw(canvas);
     }
 
     @Override

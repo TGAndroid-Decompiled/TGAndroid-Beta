@@ -14,23 +14,23 @@ public final class pu3 implements dx3 {
     public pu3(List list) {
         this.a = (byte) 0;
         this.f = list;
-        this.g = new v7c[list.size()];
+        this.g = new u7c[list.size()];
         this.c = -9223372036854775807L;
     }
 
     @Override
-    public final void b(d38 d38Var) {
-        v7c[] v7cVarArr;
+    public final void b(c38 c38Var) {
+        u7c[] u7cVarArr;
         boolean z;
         boolean z2;
         switch (this.a) {
             case 0:
                 if (this.b) {
                     if (this.d == 2) {
-                        if (d38Var.a() == 0) {
+                        if (c38Var.a() == 0) {
                             z2 = false;
                         } else {
-                            if (d38Var.A() != 32) {
+                            if (c38Var.A() != 32) {
                                 this.b = false;
                             }
                             this.d--;
@@ -41,10 +41,10 @@ public final class pu3 implements dx3 {
                         }
                     }
                     if (this.d == 1) {
-                        if (d38Var.a() == 0) {
+                        if (c38Var.a() == 0) {
                             z = false;
                         } else {
-                            if (d38Var.A() != 0) {
+                            if (c38Var.A() != 0) {
                                 this.b = false;
                             }
                             this.d--;
@@ -54,39 +54,39 @@ public final class pu3 implements dx3 {
                             return;
                         }
                     }
-                    int i = d38Var.b;
-                    int a = d38Var.a();
-                    for (v7c v7cVar : (v7c[]) this.g) {
-                        d38Var.N(i);
-                        v7cVar.e(a, d38Var);
+                    int i = c38Var.b;
+                    int a = c38Var.a();
+                    for (u7c u7cVar : (u7c[]) this.g) {
+                        c38Var.N(i);
+                        u7cVar.e(a, c38Var);
                     }
                     this.e += a;
                     return;
                 }
                 return;
             default:
-                d38 d38Var2 = (d38) this.f;
-                ((v7c) this.g).getClass();
+                c38 c38Var2 = (c38) this.f;
+                ((u7c) this.g).getClass();
                 if (this.b) {
-                    int a2 = d38Var.a();
+                    int a2 = c38Var.a();
                     int i2 = this.e;
                     if (i2 < 10) {
                         int min = Math.min(a2, 10 - i2);
-                        System.arraycopy(d38Var.a, d38Var.b, d38Var2.a, this.e, min);
+                        System.arraycopy(c38Var.a, c38Var.b, c38Var2.a, this.e, min);
                         if (this.e + min == 10) {
-                            d38Var2.N(0);
-                            if (73 == d38Var2.A() && 68 == d38Var2.A() && 51 == d38Var2.A()) {
-                                d38Var2.O(3);
-                                this.d = d38Var2.z() + 10;
+                            c38Var2.N(0);
+                            if (73 == c38Var2.A() && 68 == c38Var2.A() && 51 == c38Var2.A()) {
+                                c38Var2.O(3);
+                                this.d = c38Var2.z() + 10;
                             } else {
-                                bmd.f("Id3Reader", "Discarding invalid ID3 tag");
+                                amd.f("Id3Reader", "Discarding invalid ID3 tag");
                                 this.b = false;
                                 return;
                             }
                         }
                     }
                     int min2 = Math.min(a2, this.d - this.e);
-                    ((v7c) this.g).e(min2, d38Var);
+                    ((u7c) this.g).e(min2, c38Var);
                     this.e += min2;
                     return;
                 }
@@ -118,22 +118,22 @@ public final class pu3 implements dx3 {
                     if (this.c == -9223372036854775807L) {
                         z = false;
                     }
-                    w2f.p(z);
-                    for (v7c v7cVar : (v7c[]) this.g) {
-                        v7cVar.a(this.c, 1, this.e, 0, null);
+                    v2f.p(z);
+                    for (u7c u7cVar : (u7c[]) this.g) {
+                        u7cVar.a(this.c, 1, this.e, 0, null);
                     }
                     this.b = false;
                     return;
                 }
                 return;
             default:
-                ((v7c) this.g).getClass();
+                ((u7c) this.g).getClass();
                 if (this.b && (i = this.d) != 0 && this.e == i) {
                     if (this.c == -9223372036854775807L) {
                         z = false;
                     }
-                    w2f.p(z);
-                    ((v7c) this.g).a(this.c, 1, this.d, 0, null);
+                    v2f.p(z);
+                    ((u7c) this.g).a(this.c, 1, this.d, 0, null);
                     this.b = false;
                     return;
                 }
@@ -172,37 +172,37 @@ public final class pu3 implements dx3 {
     }
 
     @Override
-    public final void h(ha4 ha4Var, jcc jccVar) {
+    public final void h(ga4 ga4Var, icc iccVar) {
         switch (this.a) {
             case 0:
-                v7c[] v7cVarArr = (v7c[]) this.g;
-                for (int i = 0; i < v7cVarArr.length; i++) {
-                    icc iccVar = (icc) ((List) this.f).get(i);
-                    jccVar.a();
-                    jccVar.b();
-                    v7c e0 = ha4Var.e0(jccVar.d, 3);
-                    cr4 cr4Var = new cr4();
-                    jccVar.b();
-                    cr4Var.a = jccVar.e;
-                    cr4Var.r = jk7.n("video/mp2t");
-                    cr4Var.s = jk7.n("application/dvbsubs");
-                    cr4Var.v = Collections.singletonList(iccVar.b);
-                    cr4Var.d = iccVar.a;
-                    utb.v(cr4Var, e0);
-                    v7cVarArr[i] = e0;
+                u7c[] u7cVarArr = (u7c[]) this.g;
+                for (int i = 0; i < u7cVarArr.length; i++) {
+                    hcc hccVar = (hcc) ((List) this.f).get(i);
+                    iccVar.a();
+                    iccVar.b();
+                    u7c e0 = ga4Var.e0(iccVar.d, 3);
+                    br4 br4Var = new br4();
+                    iccVar.b();
+                    br4Var.a = iccVar.e;
+                    br4Var.r = ik7.n("video/mp2t");
+                    br4Var.s = ik7.n("application/dvbsubs");
+                    br4Var.v = Collections.singletonList(hccVar.b);
+                    br4Var.d = hccVar.a;
+                    ttb.v(br4Var, e0);
+                    u7cVarArr[i] = e0;
                 }
                 return;
             default:
-                jccVar.a();
-                jccVar.b();
-                v7c e02 = ha4Var.e0(jccVar.d, 5);
+                iccVar.a();
+                iccVar.b();
+                u7c e02 = ga4Var.e0(iccVar.d, 5);
                 this.g = e02;
-                cr4 cr4Var2 = new cr4();
-                jccVar.b();
-                cr4Var2.a = jccVar.e;
-                cr4Var2.r = jk7.n("video/mp2t");
-                cr4Var2.s = jk7.n("application/id3");
-                utb.v(cr4Var2, e02);
+                br4 br4Var2 = new br4();
+                iccVar.b();
+                br4Var2.a = iccVar.e;
+                br4Var2.r = ik7.n("video/mp2t");
+                br4Var2.s = ik7.n("application/id3");
+                ttb.v(br4Var2, e02);
                 return;
         }
     }
@@ -215,7 +215,7 @@ public final class pu3 implements dx3 {
 
     public pu3() {
         this.a = (byte) 1;
-        this.f = new d38(10);
+        this.f = new c38(10);
         this.c = -9223372036854775807L;
     }
 }

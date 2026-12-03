@@ -1,10 +1,17 @@
 package defpackage;
-public final class j8f {
-    public final t8f a;
-    public final sqd b;
+public final class j8f implements wv7 {
+    public static final j8f a = new Object();
 
-    public j8f(qib qibVar) {
-        this.a = (t8f) qibVar.b;
-        this.b = (sqd) qibVar.c;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

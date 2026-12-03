@@ -1,17 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-public final class d96 extends u39 {
-    public final g96 p1;
+import android.view.View;
+public final class d96 extends gd0 {
+    public final a91 e;
 
-    public d96(g96 g96Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.p1 = g96Var;
+    public d96(a91 a91Var, Context context) {
+        super(context, false);
+        this.e = a91Var;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.p1.F = null;
+    public final void onMeasure(int i, int i2) {
+        int h;
+        int min = Math.min(3, ((f96) this.e.d).x);
+        if (min == 0) {
+            h = 0;
+        } else {
+            h = cq1.h(min, 1, 20, 32);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(h), 1073741824), i2);
     }
 }

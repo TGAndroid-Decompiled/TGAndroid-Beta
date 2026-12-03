@@ -1,17 +1,12 @@
 package defpackage;
-public final class wp5 extends n35 {
-    @Override
-    public final bb4[] f() {
-        return bqd.c;
-    }
+public final class wp5 {
+    public static final ep8 c = new ep8("|S||P|");
+    public static final ep8 d = new ep8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final wy5 a;
+    public final String b;
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public wp5(defpackage.bl4 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.<init>(bl4):void");
     }
 }

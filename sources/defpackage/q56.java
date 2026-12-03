@@ -1,40 +1,74 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class q56 implements Runnable {
-    public final byte a;
-    public final r56 b;
-    public final k5 c;
+import org.telegram.ui.LaunchActivity;
+public final class q56 implements ng7 {
+    public final nk5 a;
+    public final String b;
+    public final e c;
     public final long d;
-    public final e e;
+    public final Integer e;
+    public final Bundle f;
+    public final LaunchActivity h;
 
-    public q56(r56 r56Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = r56Var;
-        this.c = k5Var;
+    public q56(LaunchActivity launchActivity, nk5 nk5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = nk5Var;
+        this.b = str;
+        this.c = eVar;
         this.d = j;
-        this.e = eVar;
+        this.e = num;
+        this.f = bundle;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ol.d3(new q56(this.b, this.c, this.d, this.e, (byte) 1));
-                return;
-            default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                zg7 s1 = zg7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                boolean z = false;
-                le2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(j2));
-                zg7.s1(i).j1(j);
-                brc.l(M0, null, false, Boolean.valueOf((g1 == null || !g1.b.rtmp_stream) ? true : true), this.b.h, this.e, k5Var);
-                return;
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            qj.r0((e) z00.g(1, launchActivity.e0), null, of6.M0(2131748821, null), null);
+        }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void m(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            String str = this.b;
+            long j = this.d;
+            e eVar = this.c;
+            if (str == null || !(eVar instanceof bw1) || ((bw1) eVar).a() != j) {
+                if (eVar instanceof bw1) {
+                    bw1 bw1Var = (bw1) eVar;
+                    if (bw1Var.a() == j && this.e == null) {
+                        ol.B3(5.0f, bw1Var.A0, null);
+                        vx0.APP_ERROR.a();
+                        ns1 ns1Var = bw1Var.a0;
+                        for (int i = 0; i < ns1Var.getChildCount(); i++) {
+                            ol.B3(5.0f, ns1Var.getChildAt(i), null);
+                        }
+                        a actionBar = bw1Var.getActionBar();
+                        for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                            ol.B3(5.0f, actionBar.getChildAt(i2), null);
+                        }
+                    }
+                }
+                eVar = new bw1(this.f);
+                ((ActionBarLayout) launchActivity.N()).S(eVar);
+            }
+            ol.e3(new ee7(this, this.b, this.d, eVar, (byte) 13), 150L);
         }
     }
 }

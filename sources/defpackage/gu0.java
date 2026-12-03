@@ -41,7 +41,7 @@ public final class gu0 {
             this.h = true;
             TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
             int i = this.a;
-            getsuggestedstarrefbots.peer = zg7.s1(i).j1(this.b);
+            getsuggestedstarrefbots.peer = yg7.s1(i).j1(this.b);
             getsuggestedstarrefbots.limit = 20;
             int i2 = this.g;
             if (i2 == 3) {

@@ -1,18 +1,156 @@
 package defpackage;
 
-import android.os.Process;
-public final class yfd extends Thread {
-    @Override
-    public final void run() {
-        Process.setThreadPriority(19);
-        synchronized (this) {
-            while (true) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            }
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Parcel;
+import j$.util.Objects;
+import java.util.concurrent.Callable;
+public final class yfd implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public yfd(si0 si0Var, q39 q39Var, String str) {
+        this.a = (byte) 3;
+        this.b = q39Var;
+        this.c = str;
+        Objects.requireNonNull(si0Var);
+        this.d = si0Var;
+    }
+
+    private final Object a() {
+        ojd ojdVar;
+        int readInt;
+        String str;
+        si0 si0Var = (si0) this.b;
+        jv2 jv2Var = (jv2) this.c;
+        iv2 iv2Var = (iv2) this.d;
+        if (!si0Var.n()) {
+            ej0 ej0Var = zud.h;
+            si0Var.y(2, 4, ej0Var);
+            jv2Var.d(ej0Var);
+            return null;
         }
+        String str2 = iv2Var.a;
+        try {
+            gsd.g("BillingClient", "Consuming purchase with token: ".concat(str2));
+            synchronized (si0Var.a) {
+                ojdVar = si0Var.i;
+            }
+            if (ojdVar == null) {
+                si0Var.g(jv2Var, str2, zud.h, 107, "Service has been reset to null.", null);
+                return null;
+            }
+            boolean z = si0Var.n;
+            Context context = si0Var.g;
+            if (z) {
+                String packageName = context.getPackageName();
+                boolean z2 = si0Var.n;
+                String str3 = si0Var.c;
+                String str4 = si0Var.d;
+                long longValue = si0Var.A.longValue();
+                Bundle bundle = new Bundle();
+                if (z2) {
+                    gsd.b(bundle, str3, str4, longValue);
+                }
+                Bundle Z = ((djd) ojdVar).Z(packageName, str2, bundle);
+                readInt = Z.getInt("RESPONSE_CODE");
+                str = gsd.f("BillingClient", Z);
+            } else {
+                String packageName2 = context.getPackageName();
+                djd djdVar = (djd) ojdVar;
+                Parcel X = djdVar.X();
+                X.writeInt(3);
+                X.writeString(packageName2);
+                X.writeString(str2);
+                Parcel Y = djdVar.Y(X, 5);
+                readInt = Y.readInt();
+                Y.recycle();
+                str = "";
+            }
+            ej0 a = zud.a(readInt, str);
+            if (readInt == 0) {
+                gsd.g("BillingClient", "Successfully consumed purchase.");
+                jv2Var.d(a);
+                return null;
+            }
+            si0Var.g(jv2Var, str2, a, 23, "Error consuming purchase with token. Response code: " + readInt, null);
+            return null;
+        } catch (DeadObjectException e) {
+            si0Var.g(jv2Var, str2, zud.h, 29, "Error consuming purchase!", e);
+            return null;
+        } catch (Exception e2) {
+            si0Var.g(jv2Var, str2, zud.f, 29, "Error consuming purchase!", e2);
+            return null;
+        }
+    }
+
+    private final java.lang.Object b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfd.b():java.lang.Object");
+    }
+
+    private final java.lang.Object c() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfd.c():java.lang.Object");
+    }
+
+    @Override
+    public final Object call() {
+        Bundle c;
+        ojd ojdVar;
+        switch (this.a) {
+            case 0:
+                return Boolean.valueOf(((SharedPreferences) this.b).getBoolean((String) this.c, ((Boolean) this.d).booleanValue()));
+            case 1:
+                return a();
+            case 2:
+                return b();
+            case 3:
+                return c();
+            case 4:
+                return Integer.valueOf(((SharedPreferences) this.b).getInt((String) this.c, ((Integer) this.d).intValue()));
+            case 5:
+                return Long.valueOf(((SharedPreferences) this.b).getLong((String) this.c, ((Long) this.d).longValue()));
+            case 6:
+                return ((SharedPreferences) this.b).getString((String) this.c, (String) this.d);
+            default:
+                si0 si0Var = (si0) this.b;
+                String str = (String) this.c;
+                String str2 = (String) this.d;
+                try {
+                    synchronized (si0Var.a) {
+                        ojdVar = si0Var.i;
+                    }
+                    if (ojdVar == null) {
+                        return gsd.c(zud.h, 107);
+                    }
+                    return ((djd) ojdVar).a0(si0Var.g.getPackageName(), str, str2);
+                } catch (DeadObjectException e) {
+                    ej0 ej0Var = zud.h;
+                    String a = hud.a(e);
+                    c = gsd.c(ej0Var, 5);
+                    if (a != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a);
+                    }
+                    return c;
+                } catch (Exception e2) {
+                    ej0 ej0Var2 = zud.f;
+                    String a2 = hud.a(e2);
+                    c = gsd.c(ej0Var2, 5);
+                    if (a2 != null) {
+                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
+                    }
+                    return c;
+                }
+        }
+    }
+
+    public yfd(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

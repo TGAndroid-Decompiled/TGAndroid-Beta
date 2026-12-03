@@ -6,9 +6,9 @@ public final class gl extends CharacterStyle {
     public final byte a;
     public final Object b;
 
-    public gl(b79 b79Var) {
+    public gl(a79 a79Var) {
         this.a = (byte) 1;
-        this.b = b79Var;
+        this.b = a79Var;
     }
 
     @Override
@@ -19,23 +19,23 @@ public final class gl extends CharacterStyle {
             case 0:
                 textPaint.setTypeface(ol.o());
                 int alpha = textPaint.getAlpha();
-                textPaint.setColor(xtb.v0(xtb.n6, (stb) obj));
+                textPaint.setColor(wtb.v0(wtb.n6, (rtb) obj));
                 textPaint.setAlpha(alpha);
                 return;
             case 1:
-                textPaint.setColor(xtb.v(xtb.p1(0.55f, textPaint.getColor()), xtb.p1(0.4f, ((b79) obj).J)));
+                textPaint.setColor(wtb.v(wtb.p1(0.55f, textPaint.getColor()), wtb.p1(0.4f, ((a79) obj).J)));
                 return;
             case 2:
-                textPaint.setColor(xtb.v(xtb.p1(0.55f, textPaint.getColor()), xtb.p1(0.4f, xtb.v0(xtb.Fi, ((ur9) obj).a))));
+                textPaint.setColor(wtb.v(wtb.p1(0.55f, textPaint.getColor()), wtb.p1(0.4f, wtb.v0(wtb.Fi, ((tr9) obj).a))));
                 return;
             case 3:
-                textPaint.setColor(((dvc) obj).t0);
+                textPaint.setColor(((cvc) obj).t0);
                 return;
             default:
-                float[] fArr = ((lxc) obj).b0;
+                float[] fArr = ((kxc) obj).b0;
                 int i = -9577217;
                 if (fArr != null) {
-                    i = lo2.f(fArr[8], tyc.p(-9577217, 0, fArr), tyc.p(-9577217, 3, fArr));
+                    i = lo2.f(fArr[8], syc.p(-9577217, 0, fArr), syc.p(-9577217, 3, fArr));
                 }
                 textPaint.setColor(i);
                 return;

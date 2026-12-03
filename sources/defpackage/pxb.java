@@ -1,8 +1,14 @@
 package defpackage;
 public final class pxb {
-    public static final pxb a = new Object();
+    public long a;
+    public final long b;
 
-    public static lxb a() {
-        return new lxb(System.currentTimeMillis());
+    public pxb(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

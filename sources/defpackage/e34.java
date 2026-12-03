@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class e34 extends mc9 {
+public final class e34 extends lc9 {
     public boolean f3;
     public final SparseArray g3;
     public final ArrayList h3;
@@ -123,7 +123,7 @@ public final class e34 extends mc9 {
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
                         if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) jg4.l(i4, arrayList);
+                            arrayList4 = (ArrayList) ig4.l(i4, arrayList);
                         } else {
                             arrayList4 = new ArrayList();
                         }
@@ -133,7 +133,7 @@ public final class e34 extends mc9 {
                 }
                 if (z && childAt != null && RecyclerView.S(childAt) == r44Var.t2 - i4) {
                     z2 = z;
-                    float interpolation = j63.g.getInterpolation(zze.a(((float) (SystemClock.elapsedRealtime() - r44Var.v2)) / 140.0f, f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(yze.a(((float) (SystemClock.elapsedRealtime() - r44Var.v2)) / 140.0f, f, 1.0f));
                     if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas2.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         float f2 = 1.0f - interpolation;
                         i = i5;
@@ -187,7 +187,7 @@ public final class e34 extends mc9 {
             }
             if (c34Var == null) {
                 if (!arrayList2.isEmpty()) {
-                    c34Var = (c34) jg4.l(1, arrayList2);
+                    c34Var = (c34) ig4.l(1, arrayList2);
                 } else {
                     c34Var = new c34(this);
                 }
@@ -265,7 +265,7 @@ public final class e34 extends mc9 {
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
                         if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) jg4.l(1, arrayList);
+                            arrayList4 = (ArrayList) ig4.l(1, arrayList);
                         } else {
                             arrayList4 = new ArrayList();
                         }
@@ -274,7 +274,7 @@ public final class e34 extends mc9 {
                     arrayList4.add((a44) childAt);
                 }
                 if (z && childAt != null && RecyclerView.S(childAt) == r44Var.t2 - 1) {
-                    float interpolation = j63.g.getInterpolation(zze.a(((float) (SystemClock.elapsedRealtime() - r44Var.v2)) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(yze.a(((float) (SystemClock.elapsedRealtime() - r44Var.v2)) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);
@@ -319,7 +319,7 @@ public final class e34 extends mc9 {
             }
             if (c34Var == null) {
                 if (!arrayList2.isEmpty()) {
-                    c34Var = (c34) jg4.l(1, arrayList2);
+                    c34Var = (c34) ig4.l(1, arrayList2);
                 } else {
                     c34Var = new c34(this);
                 }

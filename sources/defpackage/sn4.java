@@ -1,40 +1,39 @@
 package defpackage;
 
 import android.view.View;
-public final class sn4 implements Runnable {
-    public final byte a;
-    public final un4 b;
+public final class sn4 {
+    public final dp4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public sn4(un4 un4Var, byte b) {
-        this.a = b;
-        this.b = un4Var;
+    public sn4(dp4 dp4Var) {
+        this.a = dp4Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        un4 un4Var = this.b;
-        switch (b) {
-            case 0:
-                View view = un4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    tn4 tn4Var = un4Var.s;
-                    tn4Var.getClass();
-                    System.currentTimeMillis();
-                    tn4Var.c = false;
-                    un4Var.s.a();
-                    return;
-                }
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            dp4 dp4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = dp4Var.a;
+                ul0 ul0Var = dp4Var.l;
+                view.removeOnLayoutChangeListener(ul0Var);
+                dp4Var.a.addOnLayoutChangeListener(ul0Var);
+                dp4Var.c();
+                this.g = System.currentTimeMillis();
                 return;
-            default:
-                View view2 = un4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    tn4 tn4Var2 = un4Var.s;
-                    tn4Var2.b = false;
-                    tn4Var2.a();
-                    return;
-                }
+            }
+            bp4 bp4Var = dp4Var.b;
+            if (!bp4Var.e()) {
                 return;
+            }
+            bp4Var.G = true;
+            bp4Var.x.start();
+            bp4Var.D.setEmpty();
         }
     }
 }

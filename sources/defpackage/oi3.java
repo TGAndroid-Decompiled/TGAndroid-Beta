@@ -1,5 +1,5 @@
 package defpackage;
-public final class oi3 implements ij7 {
+public final class oi3 implements hj7 {
     public final byte a;
     public final rl3 b;
 
@@ -19,7 +19,7 @@ public final class oi3 implements ij7 {
                     z = false;
                 }
                 rl3Var.W1 = z;
-                zg7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).apply();
+                yg7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).apply();
                 rl3Var.C2(false);
                 return;
             default:
@@ -27,7 +27,7 @@ public final class oi3 implements ij7 {
                     z = false;
                 }
                 rl3Var.W1 = z;
-                zg7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).commit();
+                yg7.f1().edit().putBoolean("askAboutContacts", rl3Var.W1).commit();
                 rl3Var.C2(false);
                 return;
         }

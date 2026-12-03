@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class hd extends vsb {
+public final class hd extends usb {
     public final byte d;
 
     public hd(Context context, byte b) {
@@ -60,19 +60,19 @@ public final class hd extends vsb {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(xtb.H0(ol.M(20.0f), i));
+                setBackground(wtb.H0(ol.M(20.0f), i));
                 return;
             case 1:
                 super.setTextColor(i);
-                setBackground(xtb.H0(ol.M(20.0f), i));
+                setBackground(wtb.H0(ol.M(20.0f), i));
                 return;
             case 2:
                 super.setTextColor(i);
-                setBackground(xtb.H0(ol.M(20.0f), i));
+                setBackground(wtb.H0(ol.M(20.0f), i));
                 return;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(xtb.H0(ol.M(20.0f), i));
+                setBackgroundDrawable(wtb.H0(ol.M(20.0f), i));
                 return;
         }
     }

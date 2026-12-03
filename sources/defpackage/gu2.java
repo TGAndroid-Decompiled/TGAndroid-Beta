@@ -63,7 +63,7 @@ public final class gu2 extends tt2 {
             }
             this.f = unmodifiableSet;
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             this.f = this.d;
         }
     }

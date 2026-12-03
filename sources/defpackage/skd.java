@@ -1,5 +1,4 @@
 package defpackage;
 public abstract class skd {
-    private static boolean zzey = false;
-    protected int zzex;
+    public static final qaf a = new qaf((byte) 19);
 }

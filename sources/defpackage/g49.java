@@ -1,128 +1,30 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class g49 extends View {
-    public final int a;
-    public dm b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
-
-    public g49(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
-    }
+public final class g49 extends lc9 {
+    public r03 f3;
+    public v49 g3;
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        dm dmVar = this.b;
-        if (dmVar != null) {
-            dmVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dm dmVar = this.b;
-        if (dmVar != null) {
-            dmVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        ul ulVar;
-        if (isPressed()) {
-            f = 1.0f;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
         } else {
-            f = 0.0f;
+            canvas2 = canvas;
+            i = -1;
         }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = jg4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
+        r03 r03Var = this.f3;
+        if (r03Var != null) {
+            r03Var.accept(canvas2);
         }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            dm dmVar = this.b;
-            if (dmVar == null || (ulVar = dmVar.k) == null || !ulVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            dm dmVar2 = this.b;
-            if (dmVar2 != null) {
-                float f5 = width / 2.0f;
-                dmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                m49.b(canvas, this.b);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
-        } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = dm.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+        super.dispatchDraw(canvas2);
+        v49 v49Var = this.g3;
+        if (v49Var != null) {
+            v49Var.accept(canvas2);
+            canvas2.restoreToCount(i);
         }
     }
 }

@@ -1,8 +1,8 @@
 package defpackage;
-public final class tn9 {
-    public final yn9 a;
+public final class tn9 implements mo9 {
+    public final xn9 a;
 
-    public tn9(yn9 yn9Var) {
-        this.a = yn9Var;
+    public tn9(xn9 xn9Var) {
+        this.a = xn9Var;
     }
 }

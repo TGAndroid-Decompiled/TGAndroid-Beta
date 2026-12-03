@@ -24,17 +24,17 @@ public final class fi3 extends po2 {
         gk3 gk3Var = this.H;
         int i3 = gk3Var.b;
         if (i3 == 0) {
-            i = xtb.s8;
+            i = wtb.s8;
         } else {
-            i = xtb.M8;
+            i = wtb.M8;
         }
         int f = gk3Var.f(i);
         if (this.E != f) {
             this.E = f;
             if (i3 == 0) {
-                i2 = xtb.A8;
+                i2 = wtb.A8;
             } else {
-                i2 = xtb.P8;
+                i2 = wtb.P8;
             }
             int f2 = lo2.f(0.1f, gk3Var.f(i2), f);
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;

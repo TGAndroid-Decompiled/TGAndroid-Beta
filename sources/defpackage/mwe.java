@@ -1,17 +1,14 @@
 package defpackage;
-public final class mwe implements xv7 {
-    public static final mwe a = new Object();
+public abstract class mwe {
+    public static final dwe a = new Object();
+    public static final dwe b;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+        dwe dweVar = null;
+        try {
+            dweVar = (dwe) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = dweVar;
     }
 }

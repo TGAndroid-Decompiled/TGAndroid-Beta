@@ -1,35 +1,35 @@
 package defpackage;
+
+import j$.util.concurrent.ConcurrentHashMap;
 public final class vq5 implements Runnable {
     public final byte a;
-    public final xq5 b;
-    public final Boolean c;
+    public final wq5 b;
+    public final long c;
+    public final long d;
 
-    public vq5(xq5 xq5Var, Boolean bool, byte b) {
+    public vq5(wq5 wq5Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = xq5Var;
-        this.c = bool;
+        this.b = wq5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        xq5 xq5Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                xq5Var.h.u.remove(xq5Var.a.e);
-                ol.d3(new vq5(xq5Var, bool, (byte) 1));
+                wq5 wq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = wq5Var.h.u;
+                String str = wq5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                ol.d3(new vq5(wq5Var, j, j2, (byte) 1));
                 return;
             default:
-                boolean booleanValue = bool.booleanValue();
-                qq5 qq5Var = xq5Var.a;
-                if (booleanValue) {
-                    es7.f(qq5Var.o).k(143, qq5Var.e, qq5Var.p);
-                    return;
-                } else {
-                    es7.f(qq5Var.o).k(144, qq5Var.e, 2);
-                    return;
-                }
+                pq5 pq5Var = this.b.a;
+                ds7.f(pq5Var.o).k(142, pq5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
     }
 }

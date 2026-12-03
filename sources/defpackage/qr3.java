@@ -1,16 +1,16 @@
 package defpackage;
-public final class qr3 implements d29 {
+public final class qr3 implements c29 {
     public static final Object c = new Object();
-    public volatile d29 a;
+    public volatile c29 a;
     public volatile Object b;
 
-    public static d29 a(d29 d29Var) {
-        if (d29Var instanceof qr3) {
-            return d29Var;
+    public static c29 a(c29 c29Var) {
+        if (c29Var instanceof qr3) {
+            return c29Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = d29Var;
+        obj.a = c29Var;
         return obj;
     }
 

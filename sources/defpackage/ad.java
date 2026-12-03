@@ -52,7 +52,7 @@ public final class ad {
         yc ycVar = new yc();
         ycVar.b = new WeakReference(qdVar);
         this.z = ycVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, g79.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, f79.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

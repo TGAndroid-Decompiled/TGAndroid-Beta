@@ -1,18 +1,27 @@
 package defpackage;
-public final class uga {
-    public final d40 a;
-    public final h10 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+public final class uga implements Runnable {
+    public final byte a;
+    public final fha b;
 
-    public uga(long j, d40 d40Var, h10 h10Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = d40Var;
-        this.b = h10Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+    public uga(fha fhaVar, byte b) {
+        this.a = b;
+        this.b = fhaVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fha fhaVar = this.b;
+        switch (b) {
+            case 0:
+                fhaVar.c0();
+                return;
+            case 1:
+                k11.u(fhaVar.getParentActivity(), of6.M0(2131752111, null));
+                return;
+            default:
+                fhaVar.c.g3.O(true);
+                return;
+        }
     }
 }

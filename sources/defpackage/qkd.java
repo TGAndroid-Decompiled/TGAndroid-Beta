@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class qkd extends mad implements zkd {
-    public static final int b = 0;
+public interface qkd {
+    void b0(String str, long j, int i, bkd bkdVar, long j2, long j3);
+
+    void t0(String str, long j, long j2, long j3);
 }

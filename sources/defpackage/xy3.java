@@ -59,7 +59,7 @@ public final class xy3 extends wy3 {
         if (drawable == null) {
             ox3 f3 = sx3.f(null);
             this.i = f3;
-            boolean A = op8.A(f3);
+            boolean A = np8.A(f3);
             ox3Var = f3;
             if (A) {
                 f3.a = false;
@@ -83,7 +83,7 @@ public final class xy3 extends wy3 {
         if (this.i != null) {
             i = 28;
         }
-        dn9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + ol.M(6 + i)) - this.m, canvas);
+        cn9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (f4 + ol.M(6 + i)) - this.m, canvas);
         this.k.draw(canvas);
         canvas.restore();
     }

@@ -1,20 +1,17 @@
 package defpackage;
-public final class ja5 extends kp {
-    public final ed5 c;
+public final class ja5 extends yd3 {
+    public final dd5 F;
 
-    public ja5(ed5 ed5Var) {
-        this.c = ed5Var;
+    public ja5(dd5 dd5Var) {
+        this.F = dd5Var;
     }
 
     @Override
-    public final int i(int i) {
-        int size = this.c.c4.e.size();
-        if (size > 1 && size != 2) {
-            if (size != 3 || i == 0 || i == 1) {
-                return 3;
-            }
-            return 6;
-        }
-        return 6;
+    public final void P(od9 od9Var) {
+        dd5 dd5Var = this.F;
+        dd5Var.F1.invalidate();
+        dd5Var.P3.invalidate();
+        dd5Var.b.invalidate();
+        dd5Var.A1();
     }
 }

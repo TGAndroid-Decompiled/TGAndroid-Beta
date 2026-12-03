@@ -1,64 +1,58 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
-import android.view.ViewGroup;
 import org.telegram.ui.WallpapersListActivity;
-public final class q2d extends lc9 {
-    public final Context c;
-    public final WallpapersListActivity d;
+public final class q2d implements zb9 {
+    public final byte a;
+    public final Object b;
 
-    public q2d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
+    public q2d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 0) {
-            return true;
+    public final void c(int i, View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                r2d r2dVar = (r2d) obj;
+                String M0 = of6.M0(2131753723, null);
+                StringBuilder l = z00.l(M0, " ");
+                String[] strArr = WallpapersListActivity.k0;
+                l.append(of6.M0(WallpapersListActivity.l0[i], strArr[i]));
+                SpannableString spannableString = new SpannableString(l.toString());
+                spannableString.setSpan(new ForegroundColorSpan(wtb.w0(null, wtb.B8, false)), M0.length(), spannableString.length(), 33);
+                WallpapersListActivity wallpapersListActivity = r2dVar.F;
+                wallpapersListActivity.K.setSearchFieldCaption(spannableString);
+                wallpapersListActivity.K.setSearchFieldHint(null);
+                wallpapersListActivity.K.P("", true);
+                r2dVar.n = strArr[i];
+                r2dVar.E("", true);
+                return;
+            default:
+                tj4 tj4Var = (tj4) obj;
+                if (view instanceof nka) {
+                    tj4Var.e(i, view, ((nka) view).getMessage(), 0);
+                    return;
+                } else if (view instanceof qka) {
+                    tj4Var.e(i, view, ((qka) view).getMessage(), 0);
+                    return;
+                } else if (view instanceof jka) {
+                    tj4Var.e(i, view, ((jka) view).getMessage(), 0);
+                    return;
+                } else if (view instanceof sy2) {
+                    tj4Var.e(i, view, ((sy2) view).getMessageObject(), 0);
+                    return;
+                } else if (view instanceof mh3) {
+                    tj4Var.e(i, view, ((mh3) view).getMessage(), 0);
+                    return;
+                } else {
+                    return;
+                }
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.a;
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
-            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
-                return 2;
-            }
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.pd9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q2d.t(pd9, int):void");
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View qqbVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 3) {
-                qqbVar = new t32(this, context, (byte) 1);
-                qqbVar.setTag(-33024);
-            } else {
-                qqbVar = new grb(context);
-            }
-        } else {
-            qqbVar = new qqb(context);
-        }
-        return new pd9(qqbVar);
     }
 }

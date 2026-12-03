@@ -29,7 +29,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
     public final String L;
     public p30 a;
     private int autoDownloadRow;
-    public mc9 b;
+    public lc9 b;
     public final ArrayList c;
     public int d;
     public int e;
@@ -85,21 +85,21 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.y6));
-        hashSet.add(Integer.valueOf(xtb.N6));
-        hashSet.add(Integer.valueOf(xtb.M6));
-        hashSet.add(Integer.valueOf(xtb.B6));
-        hashSet.add(Integer.valueOf(xtb.z6));
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.g6));
-        hashSet.add(Integer.valueOf(xtb.e6));
-        hashSet.add(Integer.valueOf(xtb.f6));
-        hashSet.add(Integer.valueOf(xtb.L6));
-        hashSet.add(Integer.valueOf(xtb.i6));
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.v8));
-        hashSet.add(Integer.valueOf(xtb.s8));
+        hashSet.add(Integer.valueOf(wtb.y6));
+        hashSet.add(Integer.valueOf(wtb.N6));
+        hashSet.add(Integer.valueOf(wtb.M6));
+        hashSet.add(Integer.valueOf(wtb.B6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.g6));
+        hashSet.add(Integer.valueOf(wtb.e6));
+        hashSet.add(Integer.valueOf(wtb.f6));
+        hashSet.add(Integer.valueOf(wtb.L6));
+        hashSet.add(Integer.valueOf(wtb.i6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
     }
 
     @Override
@@ -108,50 +108,50 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         this.simpleActionBar.setBackButtonImage(2131231246);
         int i = this.f;
         if (i == 0) {
-            this.simpleActionBar.setTitle(pf6.M0(2131753809, null));
+            this.simpleActionBar.setTitle(of6.M0(2131753809, null));
         } else if (i == 1) {
-            this.simpleActionBar.setTitle(pf6.M0(2131753804, null));
+            this.simpleActionBar.setTitle(of6.M0(2131753804, null));
         } else if (i == 2) {
-            this.simpleActionBar.setTitle(pf6.M0(2131753807, null));
+            this.simpleActionBar.setTitle(of6.M0(2131753807, null));
         }
-        ro5 ro5Var = this.parentLayout;
-        if (ro5Var != null && ((ActionBarLayout) ro5Var).T0) {
+        qo5 qo5Var = this.parentLayout;
+        if (qo5Var != null && ((ActionBarLayout) qo5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 8));
         this.a = new p30(this, context, (byte) 2);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        mc9 mc9Var = new mc9(context, null);
-        this.b = mc9Var;
-        mc9Var.y1();
+        lc9 lc9Var = new lc9(context, null);
+        this.b = lc9Var;
+        lc9Var.y1();
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setSectionsDrawBackground(true);
         ((yd3) this.b.getItemAnimator()).C = false;
-        this.b.setLayoutManager(new v86(1, false));
-        frameLayout.addView(this.b, tye.e(-1, -1, 51));
+        this.b.setLayoutManager(new u86(1, false));
+        frameLayout.addView(this.b, sye.e(-1, -1, 51));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new dv2(this, (byte) 13));
         return this.fragmentView;
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new xub(this.b, 16, new Class[]{gj5.class, qt7.class, ssa.class}, (Paint) null, (Drawable[]) null, (wub) null, xtb.d6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.O6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.P6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.Q6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.R6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.S6));
-        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.T6));
-        arrayList.add(new xub(this.b, 0, new Class[]{qt7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.M6));
-        arrayList.add(new xub(this.b, 0, new Class[]{qt7.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.N6));
+        arrayList.add(new wub(this.b, 16, new Class[]{fj5.class, pt7.class, rsa.class}, (Paint) null, (Drawable[]) null, (vub) null, wtb.d6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.O6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.P6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.Q6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.R6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.S6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.T6));
+        arrayList.add(new wub(this.b, 0, new Class[]{pt7.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.M6));
+        arrayList.add(new wub(this.b, 0, new Class[]{pt7.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.N6));
         return arrayList;
     }
 
@@ -190,13 +190,13 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         } else {
             this.d = arrayList.indexOf(ls3Var);
         }
-        mc9 mc9Var = this.b;
-        if (mc9Var != null) {
-            pd9 L = mc9Var.L(this.usageProgressRow);
+        lc9 lc9Var = this.b;
+        if (lc9Var != null) {
+            od9 L = lc9Var.L(this.usageProgressRow);
             if (L != null) {
                 View view = L.a;
-                if (view instanceof ssa) {
-                    r0((ssa) view);
+                if (view instanceof rsa) {
+                    r0((rsa) view);
                     return;
                 }
             }
@@ -204,14 +204,14 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         }
     }
 
-    public final void o0(rqb rqbVar, rqb[] rqbVarArr, int i, vp6[] vp6VarArr, uqb[] uqbVarArr, AnimatorSet[] animatorSetArr, View view) {
+    public final void o0(qqb qqbVar, qqb[] qqbVarArr, int i, up6[] up6VarArr, tqb[] tqbVarArr, AnimatorSet[] animatorSetArr, View view) {
         if (view.isEnabled()) {
             boolean z = true;
-            rqbVar.setChecked(!rqbVar.b.h);
+            qqbVar.setChecked(!qqbVar.b.h);
             int i2 = 0;
             while (true) {
-                if (i2 < rqbVarArr.length) {
-                    if (rqbVarArr[i2].b.h) {
+                if (i2 < qqbVarArr.length) {
+                    if (qqbVarArr[i2].b.h) {
                         break;
                     }
                     i2++;
@@ -220,11 +220,11 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     break;
                 }
             }
-            if (i == this.videosRow && vp6VarArr[0].isEnabled() != z) {
+            if (i == this.videosRow && up6VarArr[0].isEnabled() != z) {
                 ArrayList arrayList = new ArrayList();
-                vp6VarArr[0].a(arrayList, z);
-                if (vp6VarArr[0].getSize() > 2097152) {
-                    uqbVarArr[0].e(arrayList, z);
+                up6VarArr[0].a(arrayList, z);
+                if (up6VarArr[0].getSize() > 2097152) {
+                    tqbVarArr[0].e(arrayList, z);
                 }
                 AnimatorSet animatorSet = animatorSetArr[0];
                 if (animatorSet != null) {
@@ -267,7 +267,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         }
     }
 
-    public final void p0(rqb[] rqbVarArr, int i, vp6[] vp6VarArr, int i2, uqb[] uqbVarArr, int i3, String str, String str2, sfd sfdVar, View view) {
+    public final void p0(qqb[] qqbVarArr, int i, up6[] up6VarArr, int i2, tqb[] tqbVarArr, int i3, String str, String str2, rfd rfdVar, View view) {
         int i4 = this.e;
         ls3 ls3Var = this.H;
         if (i4 != 3) {
@@ -280,7 +280,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
             }
         }
         for (int i5 = 0; i5 < 4; i5++) {
-            if (rqbVarArr[i5].b.h) {
+            if (qqbVarArr[i5].b.h) {
                 int[] iArr = ls3Var.a;
                 iArr[i5] = iArr[i5] | i;
             } else {
@@ -288,22 +288,22 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 iArr2[i5] = iArr2[i5] & (~i);
             }
         }
-        vp6 vp6Var = vp6VarArr[0];
-        if (vp6Var != null) {
-            vp6Var.getSize();
-            ls3Var.b[i2] = (int) vp6VarArr[0].getSize();
+        up6 up6Var = up6VarArr[0];
+        if (up6Var != null) {
+            up6Var.getSize();
+            ls3Var.b[i2] = (int) up6VarArr[0].getSize();
         }
-        uqb uqbVar = uqbVarArr[0];
-        if (uqbVar != null) {
+        tqb tqbVar = tqbVarArr[0];
+        if (tqbVar != null) {
             int i6 = this.videosRow;
-            Switch r9 = uqbVar.e;
+            Switch r9 = tqbVar.e;
             if (i3 == i6) {
                 ls3Var.c = r9.h;
             } else {
                 ls3Var.d = r9.h;
             }
         }
-        SharedPreferences.Editor edit = zg7.s1(this.currentAccount).Y3.edit();
+        SharedPreferences.Editor edit = yg7.s1(this.currentAccount).Y3.edit();
         edit.putString(str, ls3Var.toString());
         this.e = 3;
         edit.putInt(str2, 3);
@@ -317,8 +317,8 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
             ms3.q(i7).S = this.e;
         }
         edit.commit();
-        ((ky0) sfdVar.a).w0.run();
-        pd9 H = this.b.H(view);
+        ((ky0) rfdVar.a).w0.run();
+        od9 H = this.b.H(view);
         if (H != null) {
             this.h = true;
             this.a.t(H, i3);
@@ -336,9 +336,9 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         String str2;
         boolean z;
         boolean z2;
-        pd9 U;
-        sfd sfdVar;
-        final uqb[] uqbVarArr;
+        od9 U;
+        rfd rfdVar;
+        final tqb[] tqbVarArr;
         ?? r15;
         ArrayList arrayList;
         int i3;
@@ -360,7 +360,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         ls3 ls3Var3 = this.E;
         int i10 = this.f;
         ls3 ls3Var4 = this.H;
-        stb stbVar = null;
+        rtb rtbVar = null;
         if (i8 == i9) {
             int i11 = this.e;
             if (i11 != 3) {
@@ -372,26 +372,26 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     ls3Var4.c(ls3Var);
                 }
             }
-            uqb uqbVar = (uqb) view;
-            boolean z8 = uqbVar.e.h;
+            tqb tqbVar = (tqb) view;
+            boolean z8 = tqbVar.e.h;
             if (!z8 && ls3Var4.g) {
                 System.arraycopy(this.I.a, 0, ls3Var4.a, 0, 4);
             } else {
                 ls3Var4.g = !ls3Var4.g;
             }
             if (ls3Var4.g) {
-                i6 = xtb.f6;
+                i6 = wtb.f6;
             } else {
-                i6 = xtb.e6;
+                i6 = wtb.e6;
             }
             view.setTag(Integer.valueOf(i6));
             boolean z9 = !z8;
             if (ls3Var4.g) {
-                i7 = xtb.f6;
+                i7 = wtb.f6;
             } else {
-                i7 = xtb.e6;
+                i7 = wtb.e6;
             }
-            uqbVar.b(xtb.w0(null, i7, false), z9);
+            tqbVar.b(wtb.w0(null, i7, false), z9);
             s0();
             boolean z10 = ls3Var4.g;
             p30 p30Var = this.a;
@@ -402,7 +402,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 p30Var.q(i12, 9);
             }
             this.a.g(this.n ? 1 : 0);
-            SharedPreferences.Editor edit = zg7.s1(this.currentAccount).Y3.edit();
+            SharedPreferences.Editor edit = yg7.s1(this.currentAccount).Y3.edit();
             edit.putString(this.K, ls3Var4.toString());
             this.e = 3;
             edit.putInt(this.L, 3);
@@ -415,7 +415,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 ms3.q(i13).S = this.e;
             }
             edit.commit();
-            uqbVar.setChecked(z9);
+            tqbVar.setChecked(z9);
             ms3.q(this.currentAccount).g();
             this.J = true;
         } else if ((i8 == this.photosRow || i8 == this.videosRow || i8 == this.filesRow || i8 == this.storiesRow) && view.isEnabled()) {
@@ -443,44 +443,44 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 str = "roamingPreset";
                 str2 = "currentRoamingPreset";
             }
-            qt7 qt7Var = (qt7) view;
-            boolean z11 = qt7Var.e.h;
-            if (i8 != this.storiesRow && ((!pf6.a0 || f > ol.M(76.0f)) && (pf6.a0 || f < view.getMeasuredWidth() - ol.M(76.0f)))) {
+            pt7 pt7Var = (pt7) view;
+            boolean z11 = pt7Var.e.h;
+            if (i8 != this.storiesRow && ((!of6.a0 || f > ol.M(76.0f)) && (of6.a0 || f < view.getMeasuredWidth() - ol.M(76.0f)))) {
                 if (getParentActivity() == null) {
                     return;
                 }
-                sfd sfdVar2 = new sfd(getParentActivity(), null);
-                ky0 ky0Var = (ky0) sfdVar2.a;
+                rfd rfdVar2 = new rfd(getParentActivity(), null);
+                ky0 ky0Var = (ky0) rfdVar2.a;
                 ky0Var.t0 = false;
                 ky0Var.u0 = false;
                 LinearLayout linearLayout = new LinearLayout(getParentActivity());
                 linearLayout.setOrientation(1);
-                ((ky0) sfdVar2.a).N = linearLayout;
-                gj5 gj5Var = new gj5(getParentActivity(), xtb.n5, 21, 15, false, null);
+                ((ky0) rfdVar2.a).N = linearLayout;
+                fj5 fj5Var = new fj5(getParentActivity(), wtb.n5, 21, 15, false, null);
                 if (i8 == this.photosRow) {
-                    gj5Var.setText(pf6.M0(2131753800, null));
+                    fj5Var.setText(of6.M0(2131753800, null));
                 } else if (i8 == this.videosRow) {
-                    gj5Var.setText(pf6.M0(2131753789, null));
+                    fj5Var.setText(of6.M0(2131753789, null));
                 } else {
-                    gj5Var.setText(pf6.M0(2131753821, null));
+                    fj5Var.setText(of6.M0(2131753821, null));
                 }
-                linearLayout.addView(gj5Var, tye.c(-2.0f, -1));
-                vp6[] vp6VarArr = new vp6[1];
-                uqb[] uqbVarArr2 = new uqb[1];
+                linearLayout.addView(fj5Var, sye.c(-2.0f, -1));
+                up6[] up6VarArr = new up6[1];
+                tqb[] tqbVarArr2 = new tqb[1];
                 AnimatorSet[] animatorSetArr = new AnimatorSet[1];
                 int i15 = 4;
-                rqb[] rqbVarArr = new rqb[4];
+                qqb[] qqbVarArr = new qqb[4];
                 int i16 = 0;
                 while (i16 < i15) {
                     Activity parentActivity = getParentActivity();
                     ?? frameLayout = new FrameLayout(parentActivity);
-                    boolean z12 = pf6.a0;
+                    boolean z12 = of6.a0;
                     TextView textView = new TextView(parentActivity);
                     frameLayout.a = textView;
-                    vub.X(textView, xtb.j5, stbVar);
-                    op8.w(textView, 1, 16.0f, 1, 1);
+                    uub.X(textView, wtb.j5, rtbVar);
+                    np8.w(textView, 1, 16.0f, 1, 1);
                     textView.setSingleLine(true);
-                    if (pf6.a0) {
+                    if (of6.a0) {
                         i3 = 5;
                     } else {
                         i3 = 3;
@@ -503,7 +503,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     } else {
                         f3 = 66.0f;
                     }
-                    frameLayout.addView(textView, tye.d(-1, -1.0f, i17, f2, 0.0f, f3, 0.0f));
+                    frameLayout.addView(textView, sye.d(-1, -1.0f, i17, f2, 0.0f, f3, 0.0f));
                     CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, parentActivity, true);
                     frameLayout.b = checkBoxSquare;
                     checkBoxSquare.setDuplicateParentStateEnabled(false);
@@ -515,10 +515,10 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     } else {
                         i5 = 5;
                     }
-                    frameLayout.addView(checkBoxSquare, tye.d(18, 18.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                    rqbVarArr[i16] = frameLayout;
+                    frameLayout.addView(checkBoxSquare, sye.d(18, 18.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                    qqbVarArr[i16] = frameLayout;
                     if (i16 == 0) {
-                        String M0 = pf6.M0(2131753761, null);
+                        String M0 = of6.M0(2131753761, null);
                         if ((o.a[0] & i2) != 0) {
                             z7 = true;
                         } else {
@@ -526,7 +526,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                         }
                         frameLayout.a(M0, z7, true);
                     } else if (i16 == 1) {
-                        String M02 = pf6.M0(2131753759, null);
+                        String M02 = of6.M0(2131753759, null);
                         if ((o.a[1] & i2) != 0) {
                             z6 = true;
                         } else {
@@ -534,7 +534,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                         }
                         frameLayout.a(M02, z6, true);
                     } else if (i16 == 2) {
-                        String M03 = pf6.M0(2131753760, null);
+                        String M03 = of6.M0(2131753760, null);
                         if ((o.a[2] & i2) != 0) {
                             z5 = true;
                         } else {
@@ -542,7 +542,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                         }
                         frameLayout.a(M03, z5, true);
                     } else {
-                        String M04 = pf6.M0(2131753762, null);
+                        String M04 = of6.M0(2131753762, null);
                         if ((o.a[3] & i2) != 0) {
                             z3 = true;
                         } else {
@@ -555,69 +555,69 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                         }
                         frameLayout.a(M04, z3, z4);
                     }
-                    rqbVarArr[i16].setBackgroundDrawable(xtb.L0(false));
-                    a31 a31Var = rqbVarArr[i16];
+                    qqbVarArr[i16].setBackgroundDrawable(wtb.L0(false));
+                    a3c a3cVar = qqbVarArr[i16];
                     ls3 ls3Var5 = o;
-                    vp6[] vp6VarArr2 = vp6VarArr;
+                    up6[] up6VarArr2 = up6VarArr;
                     int i18 = i8;
-                    rqb[] rqbVarArr2 = rqbVarArr;
-                    k83 k83Var = new k83(this, (rqb) frameLayout, rqbVarArr2, i18, vp6VarArr2, uqbVarArr2, animatorSetArr);
+                    qqb[] qqbVarArr2 = qqbVarArr;
+                    k83 k83Var = new k83(this, (qqb) frameLayout, qqbVarArr2, i18, up6VarArr2, tqbVarArr2, animatorSetArr);
                     i8 = i18;
-                    a31Var.setOnClickListener(k83Var);
-                    linearLayout.addView(rqbVarArr2[i16], tye.c(50.0f, -1));
+                    a3cVar.setOnClickListener(k83Var);
+                    linearLayout.addView(qqbVarArr2[i16], sye.c(50.0f, -1));
                     i16++;
-                    vp6VarArr = vp6VarArr2;
-                    rqbVarArr = rqbVarArr2;
+                    up6VarArr = up6VarArr2;
+                    qqbVarArr = qqbVarArr2;
                     i15 = 4;
-                    stbVar = null;
+                    rtbVar = null;
                     animatorSetArr = animatorSetArr;
                     o = ls3Var5;
                 }
                 ls3 ls3Var6 = o;
-                final rqb[] rqbVarArr3 = rqbVarArr;
+                final qqb[] qqbVarArr3 = qqbVarArr;
                 AnimatorSet[] animatorSetArr2 = animatorSetArr;
-                final vp6[] vp6VarArr3 = vp6VarArr;
+                final up6[] up6VarArr3 = up6VarArr;
                 if (i8 != this.photosRow) {
-                    grb grbVar = new grb(getParentActivity());
-                    m83 m83Var = new m83(this, getParentActivity(), i8, grbVar, uqbVarArr2, animatorSetArr2);
-                    uqb[] uqbVarArr3 = uqbVarArr2;
-                    vp6VarArr3[0] = m83Var;
+                    frb frbVar = new frb(getParentActivity());
+                    m83 m83Var = new m83(this, getParentActivity(), i8, frbVar, tqbVarArr2, animatorSetArr2);
+                    tqb[] tqbVarArr3 = tqbVarArr2;
+                    up6VarArr3[0] = m83Var;
                     m83Var.setSize(ls3Var6.b[x]);
-                    linearLayout.addView(vp6VarArr3[0], tye.o(-1, 50));
-                    View uqbVar2 = new uqb(21, null, getParentActivity(), true);
-                    uqbVarArr3[0] = uqbVar2;
-                    linearLayout.addView(uqbVar2, tye.o(-1, 48));
-                    uqbVarArr3[0].setOnClickListener(new r91(uqbVarArr3, (byte) 25));
-                    vub.h(xtb.a7, null, grbVar);
-                    linearLayout.addView(grbVar, tye.o(-1, -2));
+                    linearLayout.addView(up6VarArr3[0], sye.o(-1, 50));
+                    View tqbVar2 = new tqb(21, null, getParentActivity(), true);
+                    tqbVarArr3[0] = tqbVar2;
+                    linearLayout.addView(tqbVar2, sye.o(-1, 48));
+                    tqbVarArr3[0].setOnClickListener(new r91(tqbVarArr3, (byte) 25));
+                    uub.h(wtb.a7, null, frbVar);
+                    linearLayout.addView(frbVar, sye.o(-1, -2));
                     i8 = i;
                     if (i8 == this.videosRow) {
-                        vp6VarArr3[0].setText(pf6.M0(2131753816, null));
-                        uqbVarArr3[0].f(pf6.M0(2131753796, null), ls3Var6.c, false);
-                        sfdVar = sfdVar2;
-                        grbVar.setText(pf6.a0("AutoDownloadPreloadVideoInfo", null, 2131753795, ol.j0(ls3Var6.b[x], false, false)));
-                        uqbVarArr = uqbVarArr3;
+                        up6VarArr3[0].setText(of6.M0(2131753816, null));
+                        tqbVarArr3[0].f(of6.M0(2131753796, null), ls3Var6.c, false);
+                        rfdVar = rfdVar2;
+                        frbVar.setText(of6.a0("AutoDownloadPreloadVideoInfo", null, 2131753795, ol.j0(ls3Var6.b[x], false, false)));
+                        tqbVarArr = tqbVarArr3;
                     } else {
-                        sfdVar = sfdVar2;
-                        vp6VarArr3[0].setText(pf6.M0(2131753817, null));
-                        uqbVarArr3[0].f(pf6.M0(2131753798, null), ls3Var6.d, false);
-                        grbVar.setText(pf6.M0(2131753797, null));
-                        uqbVarArr = uqbVarArr3;
+                        rfdVar = rfdVar2;
+                        up6VarArr3[0].setText(of6.M0(2131753817, null));
+                        tqbVarArr3[0].f(of6.M0(2131753798, null), ls3Var6.d, false);
+                        frbVar.setText(of6.M0(2131753797, null));
+                        tqbVarArr = tqbVarArr3;
                     }
                 } else {
-                    sfdVar = sfdVar2;
-                    vp6VarArr3[0] = null;
-                    uqbVarArr2[0] = null;
+                    rfdVar = rfdVar2;
+                    up6VarArr3[0] = null;
+                    tqbVarArr2[0] = null;
                     View view2 = new View(getParentActivity());
-                    vub.h(xtb.d7, null, view2);
+                    uub.h(wtb.d7, null, view2);
                     linearLayout.addView(view2, new LinearLayout.LayoutParams(-1, 1));
-                    uqbVarArr = uqbVarArr2;
+                    tqbVarArr = tqbVarArr2;
                 }
                 if (i8 == this.videosRow) {
                     int i19 = 0;
                     while (true) {
                         if (i19 < 4) {
-                            if (rqbVarArr3[i19].b.h) {
+                            if (qqbVarArr3[i19].b.h) {
                                 arrayList = null;
                                 r15 = 0;
                                 break;
@@ -626,37 +626,37 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                         } else {
                             r15 = 0;
                             arrayList = null;
-                            vp6VarArr3[0].a(null, false);
-                            uqbVarArr[0].e(null, false);
+                            up6VarArr3[0].a(null, false);
+                            tqbVarArr[0].e(null, false);
                             break;
                         }
                     }
                     if (ls3Var6.b[x] <= 2097152) {
-                        uqbVarArr[r15].e(arrayList, r15);
+                        tqbVarArr[r15].e(arrayList, r15);
                     }
                 }
                 FrameLayout frameLayout2 = new FrameLayout(getParentActivity());
                 frameLayout2.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
-                linearLayout.addView(frameLayout2, tye.o(-1, 52));
+                linearLayout.addView(frameLayout2, sye.o(-1, 52));
                 TextView textView2 = new TextView(getParentActivity());
                 textView2.setTextSize(1, 14.0f);
-                int i20 = xtb.n5;
-                vub.X(textView2, i20, null);
+                int i20 = wtb.n5;
+                uub.X(textView2, i20, null);
                 textView2.setGravity(17);
                 textView2.setTypeface(ol.o());
-                textView2.setText(pf6.M0(2131752562, null).toUpperCase());
+                textView2.setText(of6.M0(2131752562, null).toUpperCase());
                 textView2.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
-                frameLayout2.addView(textView2, tye.e(-2, 36, 51));
-                final sfd sfdVar3 = sfdVar;
-                textView2.setOnClickListener(new r91(sfdVar3, (byte) 26));
+                frameLayout2.addView(textView2, sye.e(-2, 36, 51));
+                final rfd rfdVar3 = rfdVar;
+                textView2.setOnClickListener(new r91(rfdVar3, (byte) 26));
                 TextView textView3 = new TextView(getParentActivity());
                 textView3.setTextSize(1, 14.0f);
-                vub.X(textView3, i20, null);
+                uub.X(textView3, i20, null);
                 textView3.setGravity(17);
                 textView3.setTypeface(ol.o());
-                textView3.setText(pf6.M0(2131745661, null).toUpperCase());
+                textView3.setText(of6.M0(2131745661, null).toUpperCase());
                 textView3.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
-                frameLayout2.addView(textView3, tye.e(-2, 36, 53));
+                frameLayout2.addView(textView3, sye.e(-2, 36, 53));
                 final String str3 = str;
                 final String str4 = str2;
                 final int i21 = i8;
@@ -664,10 +664,10 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 textView3.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public final void onClick(View view3) {
-                        DataAutoDownloadActivity.this.p0(rqbVarArr3, i22, vp6VarArr3, x, uqbVarArr, i21, str3, str4, sfdVar3, view);
+                        DataAutoDownloadActivity.this.p0(qqbVarArr3, i22, up6VarArr3, x, tqbVarArr, i21, str3, str4, rfdVar3, view);
                     }
                 });
-                showDialog((ky0) sfdVar3.a);
+                showDialog((ky0) rfdVar3.a);
                 return;
             }
             ls3 ls3Var7 = o;
@@ -714,7 +714,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                     i26++;
                 }
             }
-            SharedPreferences.Editor edit2 = zg7.s1(this.currentAccount).Y3.edit();
+            SharedPreferences.Editor edit2 = yg7.s1(this.currentAccount).Y3.edit();
             edit2.putString(str5, ls3Var4.toString());
             this.e = 3;
             edit2.putInt(str6, 3);
@@ -731,13 +731,13 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 }
             }
             edit2.commit();
-            qt7Var.setChecked(z11 ^ z2);
-            mc9 mc9Var = this.b;
-            View G = mc9Var.G(view);
+            pt7Var.setChecked(z11 ^ z2);
+            lc9 lc9Var = this.b;
+            View G = lc9Var.G(view);
             if (G == null) {
                 U = null;
             } else {
-                U = mc9Var.U(G);
+                U = lc9Var.U(G);
             }
             if (U != null) {
                 this.a.t(U, i8);
@@ -748,22 +748,22 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
         }
     }
 
-    public final void r0(ssa ssaVar) {
+    public final void r0(rsa rsaVar) {
         ArrayList arrayList = this.c;
         String[] strArr = new String[arrayList.size()];
         for (int i = 0; i < arrayList.size(); i++) {
             ls3 ls3Var = (ls3) arrayList.get(i);
             if (ls3Var == this.E) {
-                strArr[i] = pf6.M0(2131753818, null);
+                strArr[i] = of6.M0(2131753818, null);
             } else if (ls3Var == this.F) {
-                strArr[i] = pf6.M0(2131753814, null);
+                strArr[i] = of6.M0(2131753814, null);
             } else if (ls3Var == this.G) {
-                strArr[i] = pf6.M0(2131753819, null);
+                strArr[i] = of6.M0(2131753819, null);
             } else {
-                strArr[i] = pf6.M0(2131753825, null);
+                strArr[i] = of6.M0(2131753825, null);
             }
         }
-        ssaVar.b(this.d, null, strArr);
+        rsaVar.b(this.d, null, strArr);
     }
 
     public final void s0() {

@@ -17,7 +17,7 @@ public final class it3 implements Comparator, Parcelable {
     public it3(Parcel parcel) {
         this.c = parcel.readString();
         ht3[] ht3VarArr = (ht3[]) parcel.createTypedArray(ht3.CREATOR);
-        String str = hic.a;
+        String str = gic.a;
         this.a = ht3VarArr;
         this.d = ht3VarArr.length;
     }

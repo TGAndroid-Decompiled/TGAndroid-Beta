@@ -1,37 +1,83 @@
 package defpackage;
-public abstract class n2e {
-    public static x11 a(int i, v11 v11Var, int i2) {
-        int i3 = i2 & 2;
-        v11 v11Var2 = v11.a;
-        if (i3 != 0) {
-            v11Var = v11Var2;
+
+import java.util.ListIterator;
+public final class n2e extends ufc implements ListIterator {
+    public final int b;
+    public int c;
+    public final v2e d;
+
+    public n2e(v2e v2eVar, int i) {
+        super((byte) 11);
+        int size = v2eVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = v2eVar;
+            return;
         }
-        if (i != -2) {
-            if (i != -1) {
-                if (i != 0) {
-                    if (i != Integer.MAX_VALUE) {
-                        if (v11Var == v11Var2) {
-                            return new x11(i);
-                        }
-                        return new ku2(i, v11Var);
-                    }
-                    return new x11(Integer.MAX_VALUE);
-                } else if (v11Var == v11Var2) {
-                    return new x11(0);
-                } else {
-                    return new ku2(1, v11Var);
-                }
-            } else if (v11Var == v11Var2) {
-                return new ku2(1, v11.b);
-            } else {
-                of6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-                return null;
-            }
-        } else if (v11Var == v11Var2) {
-            yf1.p.getClass();
-            return new x11(xf1.b);
-        } else {
-            return new ku2(1, v11Var);
+        xt3.g(vcf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

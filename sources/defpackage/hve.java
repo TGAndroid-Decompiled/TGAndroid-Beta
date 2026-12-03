@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class hve {
-    public static void a() {
-        SharedPreferences.Editor edit = zg7.e1().edit();
-        for (hk5 hk5Var : hk5.values()) {
-            edit.remove(hk5Var.a);
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        edit.apply();
+        return null;
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

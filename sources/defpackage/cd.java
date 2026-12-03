@@ -17,11 +17,11 @@ public final class cd implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof vsb) {
-                    vsb vsbVar = (vsb) view;
-                    if (!vsbVar.a) {
-                        vsbVar.a = true;
-                        vsbVar.invalidate();
+                if (view instanceof usb) {
+                    usb usbVar = (usb) view;
+                    if (!usbVar.a) {
+                        usbVar.a = true;
+                        usbVar.invalidate();
                         return;
                     }
                     return;
@@ -47,16 +47,16 @@ public final class cd implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 return;
             case 8:
-                mka.H(0);
-                ((osb) view).c.c(pf6.M0(2131744040, null), true, true);
+                lka.H(0);
+                ((nsb) view).c.c(of6.M0(2131744040, null), true, true);
                 return;
             case 9:
-                mka.H(1);
-                ((osb) view).c.c(pf6.M0(2131744039, null), true, true);
+                lka.H(1);
+                ((nsb) view).c.c(of6.M0(2131744039, null), true, true);
                 return;
             default:
-                mka.H(2);
-                ((osb) view).c.c(pf6.M0(2131744038, null), true, true);
+                lka.H(2);
+                ((nsb) view).c.c(of6.M0(2131744038, null), true, true);
                 return;
         }
     }

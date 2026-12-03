@@ -1,35 +1,50 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class qkc implements Runnable {
+import android.media.AudioRecordingConfiguration;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+public final class qkc implements md, y1d {
     public final byte a;
-    public final VideoEncodingService b;
 
-    public qkc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public static AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static void c() {
+        throw new ClassCastException();
+    }
+
+    public static void d(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void e(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static void f(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static void g(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(2131623998);
+    }
+
+    @Override
+    public final void n(pd pdVar, int i) {
+        switch (this.a) {
+            case 4:
+                pdVar.dismiss();
                 return;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                qs6 qs6Var = MediaController.y().b0;
-                if (qs6Var != null) {
-                    videoEncodingService.a(qs6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
+                pdVar.dismiss();
+                return;
         }
     }
 }

@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.app.Activity;
-public final class bk1 extends qc9 {
+public final class bk1 extends pc9 {
     public final fk1 d0;
 
-    public bk1(fk1 fk1Var, Activity activity, stb stbVar, jk1 jk1Var) {
-        super(activity, stbVar, jk1Var);
+    public bk1(fk1 fk1Var, Activity activity, rtb rtbVar, jk1 jk1Var) {
+        super(activity, rtbVar, jk1Var);
         this.d0 = fk1Var;
     }
 

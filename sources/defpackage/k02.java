@@ -8,7 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
-public final class k02 extends View implements ptb {
+public final class k02 extends View implements otb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -19,13 +19,13 @@ public final class k02 extends View implements ptb {
     public om0 b;
     public int c;
     public int d;
-    public y25 e;
+    public x25 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public stb w;
+    public rtb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -75,9 +75,9 @@ public final class k02 extends View implements ptb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (xtb.g1(this.w)) {
-            int w0 = xtb.w0(null, xtb.Ca, false);
-            int w02 = xtb.w0(null, xtb.Da, false);
+        if (wtb.g1(this.w)) {
+            int w0 = wtb.w0(null, wtb.Ca, false);
+            int w02 = wtb.w0(null, wtb.Da, false);
             int measuredHeight = getMeasuredHeight();
             if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
                 this.G = w0;
@@ -191,8 +191,8 @@ public final class k02 extends View implements ptb {
         }
     }
 
-    public void setResourcesProvider(stb stbVar) {
-        this.w = stbVar;
+    public void setResourcesProvider(rtb rtbVar) {
+        this.w = rtbVar;
     }
 
     public void setup(im0 im0Var) {
@@ -202,20 +202,20 @@ public final class k02 extends View implements ptb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            y25 y25Var = new y25();
-            this.e = y25Var;
-            y25Var.a(xtb.w0(null, i, false));
-            y25 y25Var2 = this.e;
-            setup(new im0(y25Var2, y25Var2, y25Var2));
+            x25 x25Var = new x25();
+            this.e = x25Var;
+            x25Var.a(wtb.w0(null, i, false));
+            x25 x25Var2 = this.e;
+            setup(new im0(x25Var2, x25Var2, x25Var2));
         }
     }
 
     @Override
     public final void updateColors() {
         int i;
-        y25 y25Var = this.e;
-        if (y25Var != null && (i = this.f) != -1) {
-            y25Var.a(xtb.w0(null, i, false));
+        x25 x25Var = this.e;
+        if (x25Var != null && (i = this.f) != -1) {
+            x25Var.a(wtb.w0(null, i, false));
             invalidate();
         }
     }

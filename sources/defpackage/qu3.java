@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class qu3 extends nn4 {
+public final class qu3 extends mn4 {
     public final byte a;
 
     @Override

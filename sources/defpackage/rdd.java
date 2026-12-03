@@ -1,52 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
-public final class rdd extends icd implements u35, v35 {
-    public static final mv5 l = wdd.a;
-    public final Context c;
-    public final le9 d;
-    public final mv5 e;
-    public final Set f;
-    public final zf4 i;
-    public oqa j;
-    public fdd k;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class rdd extends tpb {
+    public final spb d;
 
-    public rdd(Context context, le9 le9Var, zf4 zf4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = le9Var;
-        this.i = zf4Var;
-        this.f = (Set) zf4Var.b;
-        this.e = l;
+    public rdd(spb spbVar, ab4[] ab4VarArr, boolean z, int i) {
+        super(ab4VarArr, z, i);
+        this.d = spbVar;
     }
 
     @Override
-    public final void U(led ledVar) {
-        this.d.post(new dxd((Object) this, (Object) ledVar, false, (byte) 13));
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override
-    public final void onConnectionFailed(ru2 ru2Var) {
-        this.k.b(ru2Var);
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        fdd fddVar = this.k;
-        ddd dddVar = (ddd) fddVar.f.s.get(fddVar.b);
-        if (dddVar != null) {
-            if (dddVar.k) {
-                dddVar.k(new ru2(17, null, null));
-            } else {
-                dddVar.onConnectionSuspended(i);
-            }
-        }
+    public final void c(m35 m35Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(m35Var, taskCompletionSource);
     }
 }

@@ -53,7 +53,7 @@ public final class u32 extends k22 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(pf6.M0(2131745378, null));
+        setHeaderTitle(of6.M0(2131745378, null));
         this.L.g1(0, 0);
     }
 
@@ -70,10 +70,10 @@ public final class u32 extends k22 {
             return Integer.MAX_VALUE;
         }
         View childAt = ruVar.getChildAt(0);
-        wb9 wb9Var = (wb9) ruVar.H(childAt);
+        vb9 vb9Var = (vb9) ruVar.H(childAt);
         int top = childAt.getTop();
         int M = ol.M(7.0f);
-        if (top < ol.M(7.0f) || wb9Var == null || wb9Var.b() != 0) {
+        if (top < ol.M(7.0f) || vb9Var == null || vb9Var.b() != 0) {
             top = M;
         }
         ruVar.setTopGlowOffset(top);

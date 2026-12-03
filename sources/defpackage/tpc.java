@@ -1,191 +1,80 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public abstract class tpc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final spc K;
-    public final spc L;
-    public boolean a;
-    public final String b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+public final class tpc extends ReplacementSpan {
+    public final byte a;
+    public final Object b;
     public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public ppc r;
-    public final qsc s;
-    public rqc w;
-    public final Matrix x;
-    public final Object y;
 
-    public tpc(String str) {
-        qsc qscVar = new qsc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new spc(this, false);
-        this.L = new spc(this, true);
-        this.b = str;
-        this.s = qscVar;
+    public tpc(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new j63(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (z) {
-            this.L.a(surfaceTexture);
-            synchronized (this.c) {
-                d1 d1Var = this.d;
-                if (d1Var != null) {
-                    d1Var.post(this.L);
-                } else {
-                    ve4.b("can't create background surface. render thread is null");
-                }
-            }
-            return;
-        }
-        this.K.a(surfaceTexture);
-        e(this.K);
-    }
-
-    public final void b(EglBase.Context context, int[] iArr, rqc rqcVar) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Initializing VoIPEglRenderer");
-                this.w = rqcVar;
-                this.a = false;
-                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-                handlerThread.start();
-                d1 d1Var = new d1(handlerThread.getLooper(), new rpc((ysb) this), (byte) 14);
-                this.d = d1Var;
-                d1Var.post(new uyb((ysb) this, context, iArr, (byte) 20));
-                this.d.post(this.K);
-            } else {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        float f;
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            Matrix matrix = this.x;
-            matrix.reset();
-            matrix.preTranslate(0.5f, 0.5f);
-            matrix.preRotate(this.I);
-            if (this.H) {
-                f = -1.0f;
-            } else {
-                f = 1.0f;
-            }
-            matrix.preScale(f, 1.0f);
-            matrix.preScale(1.0f, -1.0f);
-            matrix.preTranslate(-0.5f, -0.5f);
-            Iterator it = arrayList.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!z) {
-                        throw null;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float interpolation;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                j63 j63Var = (j63) obj;
+                canvas.save();
+                canvas.translate(f + ol.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
+                    if (min <= 0.425f) {
+                        interpolation = j63Var.getInterpolation(min / 0.425f);
+                    } else {
+                        interpolation = 1.0f - j63Var.getInterpolation((min - 0.425f) / 0.575f);
                     }
-                    it.remove();
-                    throw null;
+                    canvas.drawCircle(ol.O((j63Var.getInterpolation(min) * 16.0f) + 1.667f), ol.M(3.0f), ol.O(interpolation * 2.0f), paint);
                 }
-                rkc.c();
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(np3 np3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new sv6(this, z, np3Var, (byte) 28));
-            } else if (np3Var != null) {
-                np3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = 1.0E9f / f;
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
+                return;
+            default:
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float e = ig4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + ol.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(ol.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, e, ol.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(ol.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, wt2.B(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
+                return;
         }
     }
 
     @Override
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                VideoFrame videoFrame2 = this.E;
-                if (videoFrame2 != null) {
-                    videoFrame2.release();
-                }
-                this.E = videoFrame;
-                videoFrame.retain();
-                this.d.post(new qpc(this, (byte) 0));
-            }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return ol.M(20.0f);
+            default:
+                return ol.M(18.0f);
         }
+    }
+
+    public tpc() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

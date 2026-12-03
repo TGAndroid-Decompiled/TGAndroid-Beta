@@ -1,12 +1,10 @@
 package defpackage;
-public final class zw9 extends ar6 {
-    @Override
-    public final boolean V0(mq6 mq6Var) {
-        return false;
-    }
 
-    @Override
-    public final boolean W0(mq6 mq6Var) {
-        return false;
-    }
+import android.view.Surface;
+public interface zw9 {
+    void a(int i, int i2);
+
+    boolean b();
+
+    Surface getSurface();
 }

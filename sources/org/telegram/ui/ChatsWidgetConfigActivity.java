@@ -16,7 +16,7 @@ public class ChatsWidgetConfigActivity extends ExternalActionActivity {
             this.F = extras.getInt("appWidgetId", 0);
         }
         if (this.F != 0) {
-            jg4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            ig4.j(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
             vw3 vw3Var = new vw3(0, this.F);
             vw3Var.E = new re1(this, (byte) 28);
             if (ol.P1()) {

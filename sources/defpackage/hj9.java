@@ -1,22 +1,30 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Configuration;
 import android.content.res.Resources;
+import j$.util.Objects;
 public final class hj9 {
-    public final ColorStateList a;
-    public final Configuration b;
-    public final int c;
+    public final Resources a;
+    public final Resources.Theme b;
 
-    public hj9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
-        int hashCode;
-        this.a = colorStateList;
-        this.b = configuration;
-        if (theme == null) {
-            hashCode = 0;
-        } else {
-            hashCode = theme.hashCode();
+    public hj9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.c = hashCode;
+        if (obj != null && hj9.class == obj.getClass()) {
+            hj9 hj9Var = (hj9) obj;
+            if (this.a.equals(hj9Var.a) && Objects.equals(this.b, hj9Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

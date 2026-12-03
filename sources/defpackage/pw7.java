@@ -1,35 +1,14 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-public final class pw7 implements OnBackAnimationCallback {
-    public final mu4 a;
-    public final mu4 b;
-    public final ku4 c;
-    public final ku4 d;
+import android.window.OnBackInvokedCallback;
+public final class pw7 {
+    public static final pw7 a = new Object();
 
-    public pw7(mu4 mu4Var, mu4 mu4Var2, ku4 ku4Var, ku4 ku4Var2) {
-        this.a = mu4Var;
-        this.b = mu4Var2;
-        this.c = ku4Var;
-        this.d = ku4Var2;
-    }
-
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new ee0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new ee0(backEvent));
+    public final OnBackInvokedCallback a(lu4 lu4Var, lu4 lu4Var2, ju4 ju4Var, ju4 ju4Var2) {
+        lu4Var.getClass();
+        lu4Var2.getClass();
+        ju4Var.getClass();
+        ju4Var2.getClass();
+        return new ow7(lu4Var, lu4Var2, ju4Var, ju4Var2);
     }
 }

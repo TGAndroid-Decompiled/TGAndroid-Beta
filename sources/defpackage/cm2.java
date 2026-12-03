@@ -10,12 +10,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 public abstract class cm2 {
     public static int c;
-    public static final ds8 a = new ds8(new k32((byte) 15), new k32((byte) 16));
+    public static final cs8 a = new cs8(new k32((byte) 15), new k32((byte) 16));
     public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
     public static final Object d = new Object();
     public static final ArrayList e = new ArrayList();
 
-    public static void a(Spannable spannable, int i, int i2, g66 g66Var) {
+    public static void a(Spannable spannable, int i, int i2, f66 f66Var) {
         Object[] spans;
         vl2[] vl2VarArr;
         Object[] spans2;
@@ -42,8 +42,8 @@ public abstract class cm2 {
                 d(spannable, i, i2, am2Var);
                 spannable.removeSpan(am2Var);
             }
-            if (g66Var != null) {
-                int[] b2 = g66Var.b();
+            if (f66Var != null) {
+                int[] b2 = f66Var.b();
                 for (int i5 = 0; i5 < b2.length; i5 += 3) {
                     int i6 = b2[i5] + i;
                     int i7 = b2[i5 + 1] + i;
@@ -67,7 +67,7 @@ public abstract class cm2 {
         if (charSequence == null) {
             charSequence = "";
         }
-        String b2 = ds8.b(str);
+        String b2 = cs8.b(str);
         if (!b2.isEmpty() && charSequence.length() != 0) {
             String charSequence2 = charSequence.toString();
             ul2 ul2Var = new ul2(b2, charSequence2);
@@ -107,7 +107,7 @@ public abstract class cm2 {
 
     public static void c(Spannable spannable, final int i, final int i2, String str) {
         bm2 bm2Var;
-        cs8 cs8Var;
+        bs8 bs8Var;
         if (spannable == null) {
             return;
         }
@@ -133,14 +133,14 @@ public abstract class cm2 {
                     }
                 }
                 yl2 yl2Var2 = (yl2) bm2Var.b.put(Long.valueOf(j), yl2Var);
-                if (yl2Var2 != null && (cs8Var = yl2Var2.b) != null) {
-                    cs8Var.a = null;
+                if (yl2Var2 != null && (bs8Var = yl2Var2.b) != null) {
+                    bs8Var.a = null;
                 }
             }
             final bm2 bm2Var2 = bm2Var;
-            cs8 d2 = a.d(yl2Var.a, str, new as8() {
+            bs8 d2 = a.d(yl2Var.a, str, new zr8() {
                 @Override
-                public final void a(tp4 tp4Var) {
+                public final void a(sp4 sp4Var) {
                     boolean z;
                     bm2 bm2Var3 = bm2.this;
                     long j2 = j;
@@ -151,12 +151,12 @@ public abstract class cm2 {
                         Spannable spannable3 = (Spannable) bm2Var3.a.get();
                         if (spannable3 != null && bm2Var3.b.get(Long.valueOf(j2)) == yl2Var3) {
                             if ((spannable3 instanceof wl2) && !((wl2) spannable3).a) {
-                                cm2.a(spannable3, i3, i4, (g66) tp4Var.b);
+                                cm2.a(spannable3, i3, i4, (f66) sp4Var.b);
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            ol.d3(new sl2(bm2Var3, j2, yl2Var3, i3, i4, z, tp4Var));
+                            ol.d3(new sl2(bm2Var3, j2, yl2Var3, i3, i4, z, sp4Var));
                         }
                     }
                 }

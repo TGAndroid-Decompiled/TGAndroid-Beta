@@ -24,8 +24,8 @@ public final class nt1 extends FrameLayout {
             canvas.save();
             canvas.clipRect(0, 0, getMeasuredWidth(), ol.M(48.0f));
         }
-        ura[] uraVarArr = bw1Var.S2;
-        if (view != uraVarArr[0] && view != uraVarArr[1]) {
+        tra[] traVarArr = bw1Var.S2;
+        if (view != traVarArr[0] && view != traVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == bw1Var.O2) {
                 canvas.restore();

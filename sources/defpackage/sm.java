@@ -102,8 +102,8 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
     public final Paint[] r0;
     public pm s;
     public WeakReference s0;
-    public final be9 t0;
-    public final be9 u0;
+    public final ae9 t0;
+    public final ae9 u0;
     public AnimatedFileDrawableStream v0;
     public pm w;
     public boolean w0;
@@ -113,8 +113,8 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
     public boolean y0;
     public int z0;
 
-    public sm(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.dr5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.yk0 r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sm.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, dr5, java.lang.Object, long, int, boolean, int, int, yk0, int, boolean):void");
+    public sm(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.cr5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.yk0 r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sm.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, cr5, java.lang.Object, long, int, boolean, int, int, yk0, int, boolean):void");
     }
 
     public final void A(boolean z) {
@@ -218,41 +218,8 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
     }
 
     @Override
-    public final int a(Bitmap bitmap) {
-        int i;
-        if (this.O0 == null) {
-            return -1;
-        }
-        Canvas canvas = new Canvas(bitmap);
-        Bitmap bitmap2 = this.N0;
-        int[] iArr = this.d;
-        if (bitmap2 == null) {
-            bitmap2 = Bitmap.createBitmap(iArr[0], iArr[1], Bitmap.Config.ARGB_8888);
-            this.N0 = bitmap2;
-        }
-        this.O0.c(bitmap2, false, this.h0, this.i0, this.l0);
-        long j = this.M0;
-        if (j != 0 && ((i = iArr[3]) == 0 || j > i)) {
-            return 0;
-        }
-        int i2 = this.Q0;
-        int i3 = iArr[3];
-        if (i2 == i3) {
-            int i4 = this.P0 + 1;
-            this.P0 = i4;
-            if (i4 > 5) {
-                return 0;
-            }
-        }
-        this.Q0 = i3;
-        bitmap.eraseColor(0);
-        canvas.save();
-        float width = this.k0 / this.N0.getWidth();
-        canvas.scale(width, width);
-        canvas.drawBitmap(this.N0, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
-        this.M0 = iArr[3];
-        return 1;
+    public final int a(android.graphics.Bitmap r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sm.a(android.graphics.Bitmap):int");
     }
 
     @Override
@@ -442,14 +409,14 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
     }
 
     public final void j() {
-        be9 be9Var = this.u0;
-        Iterator it = be9Var.iterator();
+        ae9 ae9Var = this.u0;
+        Iterator it = ae9Var.iterator();
         int i = 0;
         int i2 = 0;
         while (it.hasNext()) {
             ImageReceiver imageReceiver = (ImageReceiver) it.next();
             if (!imageReceiver.y1) {
-                be9Var.remove(imageReceiver);
+                ae9Var.remove(imageReceiver);
             } else {
                 i++;
             }
@@ -697,8 +664,8 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
             qmVar.run();
         }
         if (this.E0 != null) {
-            bl0.c();
-            l79.U0.cancelRunnable(this.E0);
+            bl0.d();
+            k79.U0.cancelRunnable(this.E0);
             this.E0 = null;
         }
         if (this.e == null) {
@@ -762,18 +729,18 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
     }
 
     public final void v(ImageReceiver imageReceiver) {
-        be9 be9Var = this.u0;
-        be9Var.remove(imageReceiver);
-        if (be9Var.isEmpty()) {
+        ae9 ae9Var = this.u0;
+        ae9Var.remove(imageReceiver);
+        if (ae9Var.isEmpty()) {
             this.z0 = 0;
         }
         h();
     }
 
     public final void w(View view) {
-        be9 be9Var = this.t0;
-        be9Var.remove(view);
-        if (be9Var.isEmpty()) {
+        ae9 ae9Var = this.t0;
+        ae9Var.remove(view);
+        if (ae9Var.isEmpty()) {
             if (this.L) {
                 u();
                 return;
@@ -869,7 +836,7 @@ public final class sm extends BitmapDrawable implements Animatable, zk0 {
         this.x0 = true;
     }
 
-    public sm(File file, boolean z, long j, int i, TLRPC.Document document, dr5 dr5Var, Object obj, long j2, int i2, boolean z2) {
-        this(file, z, j, i, document, dr5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
+    public sm(File file, boolean z, long j, int i, TLRPC.Document document, cr5 cr5Var, Object obj, long j2, int i2, boolean z2) {
+        this(file, z, j, i, document, cr5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
     }
 }

@@ -1,18 +1,25 @@
 package defpackage;
 
+import java.util.ArrayList;
+import org.json.JSONArray;
 import org.json.JSONObject;
 public final class du8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
+    public final ArrayList a;
 
-    public du8(JSONObject jSONObject) {
-        this.d = jSONObject.optString("billingPeriod");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        jSONObject.optInt("recurrenceMode");
-        jSONObject.optInt("billingCycleCount");
+    public du8(JSONArray jSONArray) {
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new cu8(optJSONObject));
+                }
+            }
+        }
+        this.a = arrayList;
+    }
+
+    public du8(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

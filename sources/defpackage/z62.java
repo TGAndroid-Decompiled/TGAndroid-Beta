@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class z62 extends w86 {
+public final class z62 extends v86 {
     public final xr0 r;
 
     public z62(xr0 xr0Var, Context context) {

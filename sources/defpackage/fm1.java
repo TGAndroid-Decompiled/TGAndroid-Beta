@@ -6,7 +6,7 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
-public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v51, ResultCallback, cc9, gg5, xv2, gw1, cn4 {
+public final class fm1 implements mb2, md, fj7, ru5, vu5, u89, z15, p02, u51, v51, ResultCallback, bc9, fg5, xv2, gw1, bn4 {
     public final byte a;
     public final bw1 b;
 
@@ -43,19 +43,19 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
         bw1 bw1Var = this.b;
         boolean z = false;
         if (bw1Var.getParentActivity() != null) {
-            p57 adapter = bw1Var.X1.getAdapter();
+            o57 adapter = bw1Var.X1.getAdapter();
             if ((adapter.J != null || adapter.K != null) && i != 0) {
-                p57 adapter2 = bw1Var.X1.getAdapter();
+                o57 adapter2 = bw1Var.X1.getAdapter();
                 if (adapter2.x0 != null && !adapter2.i0) {
                     return false;
                 }
                 Object J = bw1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof m57) {
-                    m57 m57Var = (m57) J;
-                    if (bw1Var.X1.getAdapter().K != null && dec.h) {
+                if (J instanceof l57) {
+                    l57 l57Var = (l57) J;
+                    if (bw1Var.X1.getAdapter().K != null && cec.h) {
                         bw1Var.a0.setFieldText("");
                         ns1 ns1Var = bw1Var.a0;
-                        String str = m57Var.a;
+                        String str = l57Var.a;
                         TLRPC.Chat chat = bw1Var.e;
                         if (chat != null && chat.megagroup) {
                             z = true;
@@ -65,7 +65,7 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
                     }
                 } else if (J instanceof String) {
                     if (bw1Var.X1.getAdapter().K != null) {
-                        if (dec.h) {
+                        if (cec.h) {
                             bw1Var.a0.setFieldText("");
                             ns1 ns1Var2 = bw1Var.a0;
                             String str2 = (String) J;
@@ -78,12 +78,12 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
                         }
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bw1Var.Da, bw1Var.getParentActivity());
-                        String M0 = pf6.M0(2131689472, null);
+                        String M0 = of6.M0(2131689472, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131752019, null);
-                        alertDialog$Builder.j(pf6.M0(2131752056, null), new fm1(bw1Var, (byte) 22));
-                        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                        pdVar.U = of6.M0(2131752019, null);
+                        alertDialog$Builder.j(of6.M0(2131752056, null), new fm1(bw1Var, (byte) 22));
+                        alertDialog$Builder.g(of6.M0(2131752562, null), null);
                         bw1Var.showDialog(pdVar);
                         return true;
                     }
@@ -169,12 +169,12 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
     @Override
     public final void i(boolean z) {
         bw1 bw1Var = this.b;
-        es7 notificationCenter = bw1Var.getNotificationCenter();
-        int i = es7.s;
+        ds7 notificationCenter = bw1Var.getNotificationCenter();
+        int i = ds7.s;
         notificationCenter.n(bw1Var, i);
         bw1Var.getNotificationCenter().k(i, new Object[0]);
         bw1Var.finishFragment();
-        bw1Var.getNotificationCenter().k(es7.J2, Long.valueOf(bw1Var.l6), bw1Var.f, bw1Var.e, Boolean.valueOf(z));
+        bw1Var.getNotificationCenter().k(ds7.J2, Long.valueOf(bw1Var.l6), bw1Var.f, bw1Var.e, Boolean.valueOf(z));
     }
 
     @Override
@@ -183,9 +183,9 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
         bw1 bw1Var = this.b;
         switch (b) {
             case 2:
-                x87 x87Var = bw1Var.x5;
-                if (x87Var != null) {
-                    x87Var.d(null, bw1Var.l6);
+                w87 w87Var = bw1Var.x5;
+                if (w87Var != null) {
+                    w87Var.d(null, bw1Var.l6);
                 }
                 bw1Var.D6();
                 return;
@@ -204,13 +204,13 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
             case 17:
             case 18:
             default:
-                p57 adapter = bw1Var.X1.getAdapter();
+                o57 adapter = bw1Var.X1.getAdapter();
                 adapter.x.c();
                 adapter.J.clear();
                 adapter.f();
-                u57 u57Var = adapter.W;
-                if (u57Var != null) {
-                    u57Var.a(false);
+                t57 t57Var = adapter.W;
+                if (t57Var != null) {
+                    t57Var.a(false);
                     return;
                 }
                 return;
@@ -233,8 +233,8 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
                 bw1Var.getLocationController().k(bw1Var.l6);
                 return;
             case 15:
-                x87 x87Var2 = bw1Var.x5;
-                if (x87Var2 != null && x87Var2.d != null) {
+                w87 w87Var2 = bw1Var.x5;
+                if (w87Var2 != null && w87Var2.d != null) {
                     bw1Var.ra(0);
                     return;
                 }
@@ -243,11 +243,11 @@ public final class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v5
                 bw1Var.D7(true);
                 return;
             case 19:
-                t87 t87Var = (t87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
-                if (t87Var == null) {
-                    t87Var = (t87) bw1Var.G6[0].get(bw1Var.Z4);
+                s87 s87Var = (s87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
+                if (s87Var == null) {
+                    s87Var = (s87) bw1Var.G6[0].get(bw1Var.Z4);
                 }
-                bw1Var.Jc(t87Var);
+                bw1Var.Jc(s87Var);
                 return;
         }
     }

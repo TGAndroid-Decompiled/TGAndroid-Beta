@@ -1,12 +1,12 @@
 package defpackage;
 public final class we0 implements Runnable {
     public final byte a;
-    public final jx4 b;
+    public final ix4 b;
     public final Object c;
 
-    public we0(jx4 jx4Var, Object obj, byte b) {
+    public we0(ix4 ix4Var, Object obj, byte b) {
         this.a = b;
-        this.b = jx4Var;
+        this.b = ix4Var;
         this.c = obj;
     }
 
@@ -14,19 +14,19 @@ public final class we0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        jx4 jx4Var = this.b;
+        ix4 ix4Var = this.b;
         switch (b) {
             case 0:
-                if (jx4Var.a == 0) {
-                    jx4Var.t(obj);
+                if (ix4Var.a == 0) {
+                    ix4Var.t(obj);
                     return;
                 }
                 return;
             default:
-                int i = jx4Var.a - 1;
-                jx4Var.a = i;
+                int i = ix4Var.a - 1;
+                ix4Var.a = i;
                 if (i == 0) {
-                    jx4Var.t(obj);
+                    ix4Var.t(obj);
                     return;
                 }
                 return;

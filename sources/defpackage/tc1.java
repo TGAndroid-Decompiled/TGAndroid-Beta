@@ -25,13 +25,13 @@ public abstract class tc1 extends pc1 {
     public boolean U0;
     public final ImageView V0;
     public final oc1 W0;
-    public cy5 X0;
+    public by5 X0;
     public final oc Y0;
     public final ImageView Z0;
-    public fk5 a1;
+    public ek5 a1;
     public int b1;
     public final int[] c1;
-    public final fk5 d1;
+    public final ek5 d1;
     public final Runnable e1;
     public final RectF f1;
     public final Drawable g1;
@@ -45,11 +45,11 @@ public abstract class tc1 extends pc1 {
     public boolean o1;
     public final qc1 p1;
     public boolean q1;
-    public qic r1;
+    public pic r1;
     public boolean s1;
 
-    public tc1(Context context, z zVar, psa psaVar, FrameLayout frameLayout, stb stbVar, qm0 qm0Var, Runnable runnable) {
-        super(context, zVar, psaVar, frameLayout, stbVar, qm0Var);
+    public tc1(Context context, z zVar, osa osaVar, FrameLayout frameLayout, rtb rtbVar, qm0 qm0Var, Runnable runnable) {
+        super(context, zVar, osaVar, frameLayout, rtbVar, qm0Var);
         int i;
         float f;
         float f2;
@@ -75,12 +75,12 @@ public abstract class tc1 extends pc1 {
         tnVar.w(ol.M(14.0f));
         tnVar.N = ol.q.x;
         tnVar.u(-1);
-        boolean z = this instanceof sg8;
+        boolean z = this instanceof rg8;
         if (z) {
-            tnVar.t(pf6.M0(2131748068, null), true, true);
+            tnVar.t(of6.M0(2131748068, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231846);
         } else {
-            tnVar.t(pf6.M0(2131748067, null), true, true);
+            tnVar.t(of6.M0(2131748067, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231845);
         }
         ImageView imageView = new ImageView(context);
@@ -89,7 +89,7 @@ public abstract class tc1 extends pc1 {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        imageView.setBackground(xtb.f0(1090519039, 1, ol.M(18.0f)));
+        imageView.setBackground(wtb.f0(1090519039, 1, ol.M(18.0f)));
         C(false);
         if (z) {
             i = 48;
@@ -110,13 +110,13 @@ public abstract class tc1 extends pc1 {
             f3 = 0.0f;
         }
         float f7 = f3;
-        addView(imageView, tye.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
+        addView(imageView, sye.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
         ImageView imageView2 = new ImageView(context);
         this.V0 = imageView2;
         oc1 oc1Var = new oc1(5);
         this.W0 = oc1Var;
         imageView2.setImageDrawable(oc1Var);
-        imageView2.setBackground(xtb.f0(1090519039, 1, ol.M(18.0f)));
+        imageView2.setBackground(wtb.f0(1090519039, 1, ol.M(18.0f)));
         imageView2.setScaleType(scaleType);
         E(false, false);
         if (z) {
@@ -135,30 +135,30 @@ public abstract class tc1 extends pc1 {
         } else {
             f5 = 6.0f;
         }
-        addView(imageView2, tye.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
+        addView(imageView2, sye.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
         if (z) {
             i3 = 1;
         } else {
             i3 = 3;
         }
-        fk5 fk5Var = new fk5(context, i3);
-        this.d1 = fk5Var;
-        fk5Var.r(12.0f);
+        ek5 ek5Var = new ek5(context, i3);
+        this.d1 = ek5Var;
+        ek5Var.r(12.0f);
         int M = ol.M(12.0f);
         if (z) {
             f6 = 8.0f;
         } else {
             f6 = f7;
         }
-        fk5Var.setPadding(M, ol.M(f6), ol.M(12.0f), ol.M(z ? f7 : 8.0f));
-        fk5Var.o(1.0f, -21.0f);
-        fk5Var.q(true);
+        ek5Var.setPadding(M, ol.M(f6), ol.M(12.0f), ol.M(z ? f7 : 8.0f));
+        ek5Var.o(1.0f, -21.0f);
+        ek5Var.q(true);
         if (z) {
             i4 = 48;
         } else {
             i4 = 80;
         }
-        addView(fk5Var, tye.e(-1, 80, i4 | 5));
+        addView(ek5Var, sye.e(-1, 80, i4 | 5));
         ImageView imageView3 = new ImageView(context);
         this.Z0 = imageView3;
         oc ocVar = new oc(context);
@@ -166,10 +166,10 @@ public abstract class tc1 extends pc1 {
         imageView3.setImageDrawable(ocVar);
         imageView3.setScaleType(scaleType);
         imageView3.setColorFilter(new PorterDuffColorFilter(-1140850689, PorterDuff.Mode.MULTIPLY));
-        imageView3.setBackground(xtb.f0(1090519039, 1, ol.M(16.0f)));
-        addView(imageView3, tye.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
-        imageView3.setContentDescription(pf6.M0(2131755003, null));
-        e5f.a(imageView3);
+        imageView3.setBackground(wtb.f0(1090519039, 1, ol.M(16.0f)));
+        addView(imageView3, sye.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
+        imageView3.setContentDescription(of6.M0(2131755003, null));
+        d5f.a(imageView3);
         this.f.getEditText().addTextChangedListener(new b7(this, (byte) 3));
         imageView3.setVisibility(8);
         imageView3.setAlpha(0.0f);
@@ -277,7 +277,7 @@ public abstract class tc1 extends pc1 {
         float f2;
         if (this.s1 != z) {
             if (z) {
-                zg7.s1(this.V).Q1().b();
+                yg7.s1(this.V).Q1().b();
             }
             this.s1 = z;
             ImageView imageView = this.Z0;
@@ -304,30 +304,30 @@ public abstract class tc1 extends pc1 {
                 oc ocVar = this.Y0;
                 Objects.requireNonNull(ocVar);
                 imageView.postDelayed(new nc(ocVar, (byte) 1), 220L);
-                fk5 fk5Var = this.a1;
-                if (fk5Var != null) {
-                    fk5Var.f(true);
+                ek5 ek5Var = this.a1;
+                if (ek5Var != null) {
+                    ek5Var.f(true);
                     this.a1 = null;
                 }
-                if (zg7.e1().getInt("aihintshown", 0) < 3) {
-                    fk5 fk5Var2 = new fk5(getContext(), 3);
-                    this.a1 = fk5Var2;
-                    fk5Var2.q(true);
-                    this.a1.u(pf6.M0(2131754989, null));
+                if (yg7.e1().getInt("aihintshown", 0) < 3) {
+                    ek5 ek5Var2 = new ek5(getContext(), 3);
+                    this.a1 = ek5Var2;
+                    ek5Var2.q(true);
+                    this.a1.u(of6.M0(2131754989, null));
                     this.a1.p(1.0f, ((-imageView.getWidth()) / 2.0f) + ol.M(4.0f));
-                    addView(this.a1, tye.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
-                    fk5 fk5Var3 = this.a1;
-                    fk5Var3.r0 = new x31(this, fk5Var2, (byte) 14);
-                    fk5Var3.d = 4000L;
-                    fk5Var3.w();
-                    zg7.e1().edit().putInt("aihintshown", zg7.e1().getInt("aihintshown", 0) + 1).apply();
+                    addView(this.a1, sye.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
+                    ek5 ek5Var3 = this.a1;
+                    ek5Var3.r0 = new x31(this, ek5Var2, (byte) 14);
+                    ek5Var3.d = 4000L;
+                    ek5Var3.w();
+                    yg7.e1().edit().putInt("aihintshown", yg7.e1().getInt("aihintshown", 0) + 1).apply();
                     return;
                 }
                 return;
             }
-            fk5 fk5Var4 = this.a1;
-            if (fk5Var4 != null) {
-                fk5Var4.f(true);
+            ek5 ek5Var4 = this.a1;
+            if (ek5Var4 != null) {
+                ek5Var4.f(true);
                 this.a1 = null;
             }
         }
@@ -335,16 +335,16 @@ public abstract class tc1 extends pc1 {
 
     public abstract boolean G();
 
-    public final void H(stb stbVar) {
-        this.a = stbVar;
-        this.h.setColorFilter(new PorterDuffColorFilter(xtb.w0(null, xtb.U5, false), PorterDuff.Mode.SRC_IN));
+    public final void H(rtb rtbVar) {
+        this.a = rtbVar;
+        this.h.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.U5, false), PorterDuff.Mode.SRC_IN));
         int M = ol.M(16.0f);
-        int i = xtb.qg;
-        ShapeDrawable K = xtb.K(M, xtb.v0(i, stbVar));
+        int i = wtb.qg;
+        ShapeDrawable K = wtb.K(M, wtb.v0(i, rtbVar));
         po2 po2Var = this.n;
         po2Var.a = K;
         po2Var.invalidateSelf();
-        this.W0.g(-1, xtb.v0(i, stbVar), -1);
+        this.W0.g(-1, wtb.v0(i, rtbVar), -1);
     }
 
     @Override
@@ -390,9 +390,9 @@ public abstract class tc1 extends pc1 {
             }
             this.T0.setVisibility(i2);
         }
-        fk5 fk5Var = this.d1;
-        if (fk5Var != null) {
-            fk5Var.f(true);
+        ek5 ek5Var = this.d1;
+        if (ek5Var != null) {
+            ek5Var.f(true);
         }
     }
 
@@ -406,7 +406,7 @@ public abstract class tc1 extends pc1 {
         ImageView imageView = this.Z0;
         if (imageView != null) {
             imageView.setTranslationX(-ol.M((1.0f - this.o0) * 4.0f));
-            if (this instanceof sg8) {
+            if (this instanceof rg8) {
                 f2 = rectF.bottom - ol.M(44.0f);
                 i = 1;
             } else {
@@ -420,15 +420,15 @@ public abstract class tc1 extends pc1 {
         if (f3 > 0.0f) {
             float a = this.i1.a(0.03f);
             int M = ol.M((1.0f - this.o0) * 4.0f);
-            boolean z = this instanceof sg8;
+            boolean z = this instanceof rg8;
             tn tnVar = this.h1;
             RectF rectF2 = this.f1;
             if (z) {
                 f = 1.0f;
-                rectF2.set(ol.M(7.0f) + M, rectF.bottom + ol.M(10.0f), dn9.v(tnVar.c(), ol.M(11.0f), d, ol.M(44.0f) + M), rectF.bottom + ol.M(42.0f));
+                rectF2.set(ol.M(7.0f) + M, rectF.bottom + ol.M(10.0f), cn9.v(tnVar.c(), ol.M(11.0f), d, ol.M(44.0f) + M), rectF.bottom + ol.M(42.0f));
             } else {
                 f = 1.0f;
-                rectF2.set(ol.M(7.0f) + M, rectF.top - ol.M(42.0f), dn9.v(tnVar.c(), ol.M(11.0f), d, ol.M(44.0f) + M), rectF.top - ol.M(10.0f));
+                rectF2.set(ol.M(7.0f) + M, rectF.top - ol.M(42.0f), cn9.v(tnVar.c(), ol.M(11.0f), d, ol.M(44.0f) + M), rectF.top - ol.M(10.0f));
             }
             if (f3 < f) {
                 canvas.saveLayerAlpha(rectF2, (int) (f3 * 255.0f), 31);
@@ -441,7 +441,7 @@ public abstract class tc1 extends pc1 {
             if (im0Var != null) {
                 if (this.j1 == null) {
                     gm0 c = im0Var.c(this, null, false);
-                    c.q(i0e.i(this.a));
+                    c.q(h0e.i(this.a));
                     c.r(ol.M(5.0f));
                     c.s(ol.M(16.0f));
                     this.j1 = c;
@@ -484,12 +484,12 @@ public abstract class tc1 extends pc1 {
         } else if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && t51Var.i) {
             if (motionEvent.getAction() == 1) {
                 A();
-                if (this instanceof sg8) {
+                if (this instanceof rg8) {
                     i = 2131748068;
                 } else {
                     i = 2131748067;
                 }
-                this.h1.t(pf6.M0(i, null), true, true);
+                this.h1.t(of6.M0(i, null), true, true);
             }
             t51Var.c(false);
             return true;
@@ -510,12 +510,12 @@ public abstract class tc1 extends pc1 {
 
     @Override
     public int getCaptionDefaultLimit() {
-        return zg7.s1(this.V).l4.p1.f();
+        return yg7.s1(this.V).l4.q1.f();
     }
 
     @Override
     public int getCaptionLimit() {
-        if (ygc.h(this.V).p()) {
+        if (xgc.h(this.V).p()) {
             return getCaptionPremiumLimit();
         }
         return getCaptionDefaultLimit();
@@ -523,7 +523,7 @@ public abstract class tc1 extends pc1 {
 
     @Override
     public int getCaptionPremiumLimit() {
-        return zg7.s1(this.V).l4.q1.f();
+        return yg7.s1(this.V).l4.r1.f();
     }
 
     @Override
@@ -548,7 +548,7 @@ public abstract class tc1 extends pc1 {
     public final void r(int i) {
         float f;
         float M = (-Math.min(ol.M(34.0f), i)) - ol.M(10.0f);
-        if (this instanceof sg8) {
+        if (this instanceof rg8) {
             f = -1.0f;
         } else {
             f = 1.0f;
@@ -591,8 +591,8 @@ public abstract class tc1 extends pc1 {
         this.T0.setOnClickListener(onClickListener);
     }
 
-    public void setOnTimerChange(qic qicVar) {
-        this.r1 = qicVar;
+    public void setOnTimerChange(pic picVar) {
+        this.r1 = picVar;
     }
 
     @Override
@@ -615,9 +615,9 @@ public abstract class tc1 extends pc1 {
             z = false;
         }
         this.W0.f(max, z, true);
-        fk5 fk5Var = this.d1;
-        if (fk5Var != null) {
-            fk5Var.f(true);
+        ek5 ek5Var = this.d1;
+        if (ek5Var != null) {
+            ek5Var.f(true);
         }
     }
 
@@ -649,7 +649,7 @@ public abstract class tc1 extends pc1 {
         boolean z;
         qc1 qc1Var = this.p1;
         ol.r(qc1Var);
-        if (zg7.s1(this.V).Y3.getInt("movecaptionhint", 0) >= 24) {
+        if (yg7.s1(this.V).Y3.getInt("movecaptionhint", 0) >= 24) {
             boolean z2 = d21.a;
             z = false;
         } else {
@@ -657,7 +657,7 @@ public abstract class tc1 extends pc1 {
         }
         this.o1 = z;
         if (z) {
-            SharedPreferences sharedPreferences = zg7.s1(this.V).Y3;
+            SharedPreferences sharedPreferences = yg7.s1(this.V).Y3;
             sharedPreferences.edit().putInt("movecaptionhint", sharedPreferences.getInt("movecaptionhint", 0) + 1).apply();
             invalidate();
             ol.e3(qc1Var, 5000L);

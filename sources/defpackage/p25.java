@@ -1,16 +1,16 @@
 package defpackage;
 public final class p25 {
-    public static final p25 c = new p25(false, Float.POSITIVE_INFINITY);
-    public final float a;
-    public final boolean b;
+    public final o25 a;
+    public final o25 b;
+    public float c;
+    public float d;
 
-    public p25(boolean z, float f) {
-        if (!Float.isNaN(f) && f >= 0.0f) {
-            this.a = f;
-            this.b = z;
-            return;
-        }
-        of6.i("distance must be >= 0");
-        throw null;
+    static {
+        o25 o25Var = o25.c;
+    }
+
+    public p25(o25 o25Var, o25 o25Var2) {
+        this.a = o25Var;
+        this.b = o25Var2;
     }
 }

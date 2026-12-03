@@ -1,49 +1,51 @@
 package defpackage;
-public final class jce extends vye {
-    private static final c0f zzd = new kgd((byte) 2);
-    private static final jce zze;
-    private static volatile l7f zzf;
-    private h0f zzc = vye.i();
+public final class jce extends uye {
+    private static final jce zzg;
+    private static volatile k7f zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
         jce jceVar = new jce();
-        zze = jceVar;
-        vye.g(jce.class, jceVar);
+        zzg = jceVar;
+        uye.g(jce.class, jceVar);
     }
 
     @Override
     public final Object d(int i) {
-        l7f l7fVar;
-        switch (ude.a[i - 1]) {
+        k7f k7fVar;
+        switch (tde.a[i - 1]) {
             case 1:
                 return new jce();
             case 2:
-                return new rye(zze);
+                return new qye(zzg);
             case 3:
-                return new a8f(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", kee.h});
+                return new z7f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", jee.h, "zze", jee.i, "zzf"});
             case 4:
-                return zze;
+                return zzg;
             case 5:
-                l7f l7fVar2 = zzf;
-                if (l7fVar2 == null) {
+                k7f k7fVar2 = zzh;
+                if (k7fVar2 == null) {
                     synchronized (jce.class) {
-                        l7f l7fVar3 = zzf;
-                        l7fVar = l7fVar3;
-                        if (l7fVar3 == null) {
+                        k7f k7fVar3 = zzh;
+                        k7fVar = k7fVar3;
+                        if (k7fVar3 == null) {
                             ?? obj = new Object();
-                            zzf = obj;
-                            l7fVar = obj;
+                            zzh = obj;
+                            k7fVar = obj;
                         }
                     }
-                    return l7fVar;
+                    return k7fVar;
                 }
-                return l7fVar2;
+                return k7fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                h7d.b();
+                g7d.b();
                 break;
         }
         return null;

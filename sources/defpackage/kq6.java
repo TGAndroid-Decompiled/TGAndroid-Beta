@@ -1,18 +1,8 @@
 package defpackage;
+public class kq6 extends pb3 {
+    public final int a;
 
-import android.os.Bundle;
-public interface kq6 {
-    void a(int i, f63 f63Var, long j, int i2);
-
-    void b(int i, int i2, int i3, long j);
-
-    void c();
-
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+    public kq6(java.lang.IllegalStateException r3, defpackage.lq6 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq6.<init>(java.lang.IllegalStateException, lq6):void");
+    }
 }

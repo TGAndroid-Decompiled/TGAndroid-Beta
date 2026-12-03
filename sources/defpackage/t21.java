@@ -4,13 +4,13 @@ import android.animation.ObjectAnimator;
 public final class t21 implements w21 {
     public long a;
 
-    public t21(t87 t87Var) {
-        this.a = t87.B0(t87Var.k);
-        t87Var.e1();
+    public t21(s87 s87Var) {
+        this.a = s87.B0(s87Var.k);
+        s87Var.e1();
     }
 
-    public final boolean a(wm6 wm6Var) {
-        if (wm6Var.b == this.a && xm5.c(wm6Var)) {
+    public final boolean a(vm6 vm6Var) {
+        if (vm6Var.b == this.a && wm5.c(vm6Var)) {
             return true;
         }
         return false;

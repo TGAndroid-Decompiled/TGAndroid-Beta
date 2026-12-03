@@ -1,17 +1,30 @@
 package defpackage;
-public final class dce implements xv7 {
-    public static final dce a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class dce extends gdf {
+    public final ipb a = new ipb((byte) 14);
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        ipb ipbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ipbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) ipbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw new ClassCastException();
+        List<Throwable> list = (List) concurrentHashMap.get(new sbe(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

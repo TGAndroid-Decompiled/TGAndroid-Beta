@@ -1,22 +1,17 @@
 package defpackage;
-public final class cm7 implements yj7 {
-    public final float a;
-    public final float b;
+public final class cm7 implements xj7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public cm7(float f, float f2) {
-        boolean z;
-        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.e("Invalid latitude or longitude", z);
-        this.a = f;
-        this.b = f2;
+    public cm7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     @Override
-    public final dr4 a() {
+    public final cr4 a() {
         return null;
     }
 
@@ -29,24 +24,26 @@ public final class cm7 implements yj7 {
         if (this == obj) {
             return true;
         }
-        if (obj != null && cm7.class == obj.getClass()) {
-            cm7 cm7Var = (cm7) obj;
-            if (this.a == cm7Var.a && this.b == cm7Var.b) {
-                return true;
-            }
+        if (!(obj instanceof cm7)) {
+            return false;
+        }
+        cm7 cm7Var = (cm7) obj;
+        if (this.a == cm7Var.a && this.b == cm7Var.b && this.c == cm7Var.c) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+        int b = qze.b(this.b);
+        return qze.b(this.c) + ((b + ((qze.b(this.a) + 527) * 31)) * 31);
     }
 
     public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
     }
 
     @Override
-    public final void b(ix6 ix6Var) {
+    public final void b(hx6 hx6Var) {
     }
 }

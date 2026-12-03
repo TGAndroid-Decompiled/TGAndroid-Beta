@@ -1,5 +1,5 @@
 package defpackage;
-public final class da3 extends ulb implements av4 {
+public final class da3 extends tlb implements zu4 {
     public final byte a;
     public byte b;
     public final na3 c;
@@ -25,14 +25,14 @@ public final class da3 extends ulb implements av4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         rz2 rz2Var = (rz2) obj;
         wy2 wy2Var = (wy2) obj2;
         switch (b) {
             case 0:
-                return ((da3) create(rz2Var, wy2Var)).invokeSuspend(gfcVar);
+                return ((da3) create(rz2Var, wy2Var)).invokeSuspend(ffcVar);
             default:
-                return ((da3) create(rz2Var, wy2Var)).invokeSuspend(gfcVar);
+                return ((da3) create(rz2Var, wy2Var)).invokeSuspend(ffcVar);
         }
     }
 

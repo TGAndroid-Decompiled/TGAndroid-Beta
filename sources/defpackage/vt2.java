@@ -52,7 +52,7 @@ public final class vt2 extends tt2 {
         try {
             this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             this.f = this.d;
         }
     }

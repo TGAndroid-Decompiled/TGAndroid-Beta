@@ -1,331 +1,287 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import com.google.android.gms.common.data.DataHolder;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-public final class aod implements Runnable {
-    public final byte a;
-    public Object b;
+import java.util.Set;
+public final class aod extends lad implements IInterface {
+    public static final ii6 i = new ii6("MediaRouterProxy", null);
+    public final h07 b;
+    public final le1 c;
+    public final HashMap d;
+    public final ipd e;
+    public final boolean f;
 
-    public aod(aqf aqfVar) {
-        this.a = (byte) 8;
-        ygf ygfVar = ygf.UNKNOWN_EVENT;
-        this.b = aqfVar;
+    public aod(Context context, h07 h07Var, le1 le1Var, id4 id4Var) {
+        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
+        this.d = new HashMap();
+        this.b = h07Var;
+        this.c = le1Var;
+        int i2 = Build.VERSION.SDK_INT;
+        ii6 ii6Var = i;
+        if (i2 <= 32) {
+            Log.i(ii6Var.a, ii6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
+            return;
+        }
+        ii6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
+        this.e = new ipd(le1Var);
+        Intent intent = new Intent(context, k47.class);
+        intent.setPackage(context.getPackageName());
+        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
+        this.f = !isEmpty;
+        if (!isEmpty) {
+            qgf.a(scf.CAST_OUTPUT_SWITCHER_ENABLED);
+        }
+        id4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new pib(this, le1Var, false, (byte) 15));
     }
 
-    @Override
-    public final void run() {
-        iyd iydVar;
-        vud vudVar;
-        long j;
-        m3 m3Var;
-        m3 m3Var2;
-        double d = 75.0d;
-        int i = 3;
-        m3 m3Var3 = null;
-        long j2 = 0;
-        switch (this.a) {
-            case 0:
-                hod hodVar = (hod) this.b;
-                si0 si0Var = hodVar.e;
-                si0Var.k(0);
-                ej0 ej0Var = avd.i;
-                si0Var.j(24, hodVar.d, ej0Var);
-                hodVar.c(ej0Var);
-                return;
-            case 1:
-                c0e c0eVar = (c0e) this.b;
-                if (c0eVar != null && (iydVar = c0eVar.n) != null) {
-                    this.b = null;
-                    if (iydVar.isDone()) {
-                        Object obj = c0eVar.a;
-                        if (obj == null) {
-                            if (iydVar.isDone()) {
-                                if (kvd.h.f(c0eVar, null, c0e.h(iydVar))) {
-                                    c0e.j(c0eVar);
-                                    return;
-                                }
-                                return;
-                            }
-                            tud tudVar = new tud(c0eVar, iydVar);
-                            if (kvd.h.f(c0eVar, null, tudVar)) {
-                                try {
-                                    iydVar.c(tudVar, kwd.a);
-                                    return;
-                                } catch (Throwable th) {
-                                    try {
-                                        vudVar = new vud(th);
-                                    } catch (Error | Exception unused) {
-                                        vudVar = vud.b;
-                                    }
-                                    kvd.h.f(c0eVar, tudVar, vudVar);
-                                    return;
-                                }
-                            }
-                            obj = c0eVar.a;
-                        }
-                        if (obj instanceof sud) {
-                            iydVar.cancel(((sud) obj).a);
-                            return;
-                        }
-                        return;
-                    }
-                    try {
-                        ScheduledFuture scheduledFuture = c0eVar.r;
-                        c0eVar.r = null;
-                        String str = "Timed out";
-                        if (scheduledFuture != null) {
-                            long abs = Math.abs(scheduledFuture.getDelay(TimeUnit.MILLISECONDS));
-                            if (abs > 10) {
-                                str = "Timed out (timeout delayed by " + abs + " ms after scheduled time)";
-                            }
-                        }
-                        if (kvd.h.f(c0eVar, null, new vud(new TimeoutException(str + ": " + iydVar.toString())))) {
-                            c0e.j(c0eVar);
-                        }
-                        iydVar.cancel(true);
-                        return;
-                    } catch (Throwable th2) {
-                        iydVar.cancel(true);
-                        throw th2;
-                    }
-                }
-                return;
-            case 2:
-                List list = ((yzd) this.b).e;
-                if (list != null) {
-                    list.isEmpty();
-                }
-                throw null;
-            case 3:
-                m3f m3fVar = (m3f) this.b;
-                v7f v7fVar = m3fVar.g;
-                if (v7fVar != null) {
-                    m3fVar.a.a((hff) m3fVar.c.b(v7fVar).a(), 223);
-                }
-                m3fVar.e();
-                return;
-            case 4:
-                rgf rgfVar = (rgf) this.b;
-                HashSet hashSet = rgfVar.f;
-                SharedPreferences sharedPreferences = rgfVar.b;
-                HashSet hashSet2 = rgfVar.g;
-                if (!hashSet.isEmpty()) {
-                    if (true != hashSet2.equals(hashSet)) {
-                        j = 86400000;
-                    } else {
-                        j = 172800000;
-                    }
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j3 = rgfVar.h;
-                    if (j3 == 0 || currentTimeMillis - j3 >= j) {
-                        rgf.i.b("Upload the feature usage report.", new Object[0]);
-                        pef l = sef.l();
-                        String str2 = rgf.j;
-                        l.c();
-                        sef.n((sef) l.b, str2);
-                        String str3 = rgfVar.c;
-                        l.c();
-                        sef.m((sef) l.b, str3);
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.addAll(hashSet);
-                        wdf l2 = zdf.l();
-                        l2.c();
-                        zdf.n((zdf) l2.b, arrayList);
-                        l2.c();
-                        zdf.m((zdf) l2.b, (sef) l.a());
-                        fff m = hff.m();
-                        m.c();
-                        hff.s((hff) m.b, (zdf) l2.a());
-                        rgfVar.a.a((hff) m.a(), 243);
-                        SharedPreferences.Editor edit = sharedPreferences.edit();
-                        if (!hashSet2.equals(hashSet)) {
-                            hashSet2.clear();
-                            hashSet2.addAll(hashSet);
-                            Iterator it = hashSet2.iterator();
-                            while (it.hasNext()) {
-                                String num = Integer.toString(((tcf) it.next()).a);
-                                String i2 = z00.i("feature_usage_timestamp_reported_feature_", num);
-                                if (!sharedPreferences.contains(i2)) {
-                                    i2 = z00.i("feature_usage_timestamp_detected_feature_", num);
-                                }
-                                String i3 = z00.i("feature_usage_timestamp_reported_feature_", num);
-                                if (!TextUtils.equals(i2, i3)) {
-                                    long j4 = j2;
-                                    long j5 = sharedPreferences.getLong(i2, j4);
-                                    edit.remove(i2);
-                                    if (j5 != j4) {
-                                        edit.putLong(i3, j5);
-                                    }
-                                    j2 = j4;
-                                }
-                            }
-                        }
-                        rgfVar.h = currentTimeMillis;
-                        edit.putLong("feature_usage_last_report_time", currentTimeMillis).apply();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                iff iffVar = (iff) this.b;
-                m4f m4fVar = m4f.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
-                HashMap hashMap = iffVar.j;
-                uid uidVar = (uid) hashMap.get(m4fVar);
-                if (uidVar != null) {
-                    uid uidVar2 = uidVar;
-                    ogd ogdVar = uidVar2.a;
-                    if (ogdVar == null) {
-                        uid uidVar3 = uidVar2;
-                        ogd ogdVar2 = new ogd(uidVar3, uidVar3.c);
-                        uidVar2.a = ogdVar2;
-                        ogdVar = ogdVar2;
-                    }
-                    Iterator it2 = ogdVar.iterator();
-                    while (it2.hasNext()) {
-                        Object next = it2.next();
-                        Object obj2 = (Collection) uidVar.c.get(next);
-                        if (obj2 == null) {
-                            obj2 = new ArrayList(3);
-                        }
-                        List list2 = (List) obj2;
-                        if (list2 instanceof RandomAccess) {
-                            m3Var = new m3(uidVar, next, list2, (m3) null);
-                        } else {
-                            m3Var = new m3(uidVar, next, list2, (m3) null);
-                        }
-                        ArrayList arrayList2 = new ArrayList(m3Var);
-                        Collections.sort(arrayList2);
-                        ?? obj3 = new Object();
-                        int size = arrayList2.size();
-                        long j6 = 0;
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj4 = arrayList2.get(i4);
-                            i4++;
-                            j6 = ((Long) obj4).longValue() + j6;
-                        }
-                        obj3.c = Long.valueOf((j6 / arrayList2.size()) & Long.MAX_VALUE);
-                        obj3.a = Long.valueOf(iff.a(arrayList2, 100.0d) & Long.MAX_VALUE);
-                        obj3.f = Long.valueOf(iff.a(arrayList2, d) & Long.MAX_VALUE);
-                        obj3.e = Long.valueOf(iff.a(arrayList2, 50.0d) & Long.MAX_VALUE);
-                        obj3.d = Long.valueOf(iff.a(arrayList2, 25.0d) & Long.MAX_VALUE);
-                        obj3.b = Long.valueOf(iff.a(arrayList2, 0.0d) & Long.MAX_VALUE);
-                        b1f b1fVar = new b1f(obj3);
-                        int size2 = arrayList2.size();
-                        ?? obj5 = new Object();
-                        obj5.c = b4f.TYPE_THIN;
-                        nyd nydVar = new nyd((byte) 1);
-                        nydVar.c = Integer.valueOf(size2 & Integer.MAX_VALUE);
-                        nydVar.b = (l0e) next;
-                        nydVar.d = b1fVar;
-                        obj5.f = new x0e(nydVar);
-                        utb.c(1, new de1(iffVar, new dy((qp) obj5, 0), m4fVar, iffVar.b(), (byte) 4));
-                        d = 75.0d;
-                    }
-                    hashMap.remove(m4fVar);
-                    return;
-                }
-                return;
-            case 6:
-                ((srf) this.b).g(false);
-                return;
-            case 7:
-                DataHolder dataHolder = (DataHolder) this.b;
-                int i5 = dataHolder.e;
-                dataHolder.close();
-                return;
-            default:
-                aqf aqfVar = (aqf) this.b;
-                ygf ygfVar = ygf.AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE;
-                HashMap hashMap2 = aqfVar.j;
-                dtf dtfVar = (dtf) hashMap2.get(ygfVar);
-                if (dtfVar != null) {
-                    dtf dtfVar2 = dtfVar;
-                    gbf gbfVar = dtfVar2.a;
-                    if (gbfVar == null) {
-                        dtf dtfVar3 = dtfVar2;
-                        gbf gbfVar2 = new gbf(dtfVar3, dtfVar3.c);
-                        dtfVar2.a = gbfVar2;
-                        gbfVar = gbfVar2;
-                    }
-                    Iterator it3 = gbfVar.iterator();
-                    while (it3.hasNext()) {
-                        Object next2 = it3.next();
-                        Object obj6 = (Collection) dtfVar.c.get(next2);
-                        if (obj6 == null) {
-                            obj6 = new ArrayList(i);
-                        }
-                        List list3 = (List) obj6;
-                        if (list3 instanceof RandomAccess) {
-                            m3Var2 = new m3(dtfVar, next2, list3, m3Var3);
-                        } else {
-                            m3Var2 = new m3(dtfVar, next2, list3, m3Var3);
-                        }
-                        ArrayList arrayList3 = new ArrayList(m3Var2);
-                        Collections.sort(arrayList3);
-                        ?? obj7 = new Object();
-                        int size3 = arrayList3.size();
-                        long j7 = 0;
-                        int i6 = 0;
-                        while (i6 < size3) {
-                            Object obj8 = arrayList3.get(i6);
-                            i6++;
-                            j7 = ((Long) obj8).longValue() + j7;
-                        }
-                        obj7.c = Long.valueOf((j7 / arrayList3.size()) & Long.MAX_VALUE);
-                        obj7.a = Long.valueOf(aqf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
-                        obj7.f = Long.valueOf(aqf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
-                        obj7.e = Long.valueOf(aqf.a(arrayList3, 50.0d) & Long.MAX_VALUE);
-                        obj7.d = Long.valueOf(aqf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
-                        obj7.b = Long.valueOf(aqf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
-                        mef mefVar = new mef(obj7);
-                        int size4 = arrayList3.size();
-                        ?? obj9 = new Object();
-                        obj9.c = egf.TYPE_THIN;
-                        nyd nydVar2 = new nyd((byte) 3);
-                        nydVar2.c = Integer.valueOf(size4 & Integer.MAX_VALUE);
-                        nydVar2.b = (r3e) next2;
-                        nydVar2.d = mefVar;
-                        obj9.h = new b4e(nydVar2);
-                        aqf aqfVar2 = aqfVar;
-                        ygf ygfVar2 = ygfVar;
-                        utb.c(1, new de1(aqfVar2, new dy((zf4) obj9, 0), ygfVar2, aqfVar.c(), (byte) 5));
-                        ygfVar = ygfVar2;
-                        aqfVar = aqfVar2;
-                        i = 3;
-                        m3Var3 = null;
-                    }
-                    hashMap2.remove(ygfVar);
-                    return;
-                }
-                return;
+    public final void T(n17 n17Var) {
+        no3 no3Var;
+        this.b.getClass();
+        h07.b();
+        j35 c = h07.c();
+        c.D = n17Var;
+        if (n17Var != null) {
+            no3Var = new no3(c, n17Var, (byte) 6);
+        } else {
+            no3Var = null;
+        }
+        no3 no3Var2 = c.C;
+        if (no3Var2 != null) {
+            no3Var2.o();
+        }
+        c.C = no3Var;
+        if (no3Var != null) {
+            c.l();
         }
     }
 
-    public aod(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final void U(zz6 zz6Var, int i2) {
+        Set<a07> set = (Set) this.d.get(zz6Var);
+        if (set != null) {
+            for (a07 a07Var : set) {
+                this.b.a(zz6Var, a07Var, i2);
+            }
+        }
     }
 
-    public aod(pgd pgdVar, DataHolder dataHolder) {
-        this.a = (byte) 7;
-        this.b = dataHolder;
+    public final void V(zz6 zz6Var) {
+        Set<a07> set = (Set) this.d.get(zz6Var);
+        if (set != null) {
+            for (a07 a07Var : set) {
+                this.b.h(a07Var);
+            }
+        }
     }
 
-    public aod() {
-        this.a = (byte) 1;
+    @Override
+    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
+        boolean z;
+        ujd ujdVar = null;
+        Bundle bundle = null;
+        HashMap hashMap = this.d;
+        int i3 = 0;
+        h07 h07Var = this.b;
+        switch (i2) {
+            case 1:
+                Bundle bundle2 = (Bundle) srd.a(parcel, Bundle.CREATOR);
+                IBinder readStrongBinder = parcel.readStrongBinder();
+                if (readStrongBinder != null) {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
+                    if (queryLocalInterface instanceof ujd) {
+                        ujdVar = (ujd) queryLocalInterface;
+                    } else {
+                        ujdVar = new mad(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+                    }
+                }
+                srd.b(parcel);
+                zz6 b = zz6.b(bundle2);
+                if (b != null) {
+                    if (!hashMap.containsKey(b)) {
+                        hashMap.put(b, new HashSet());
+                    }
+                    ((Set) hashMap.get(b)).add(new ald(ujdVar));
+                }
+                parcel2.writeNoException();
+                return true;
+            case 2:
+                int readInt = parcel.readInt();
+                srd.b(parcel);
+                zz6 b2 = zz6.b((Bundle) srd.a(parcel, Bundle.CREATOR));
+                if (b2 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        U(b2, readInt);
+                    } else {
+                        new ke9(Looper.getMainLooper(), (byte) 3).post(new vq(this, b2, readInt, (byte) 6));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 3:
+                srd.b(parcel);
+                zz6 b3 = zz6.b((Bundle) srd.a(parcel, Bundle.CREATOR));
+                if (b3 != null) {
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        V(b3);
+                    } else {
+                        new ke9(Looper.getMainLooper(), (byte) 3).post(new ov4(this, b3, (byte) 19));
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 4:
+                int readInt2 = parcel.readInt();
+                srd.b(parcel);
+                zz6 b4 = zz6.b((Bundle) srd.a(parcel, Bundle.CREATOR));
+                if (b4 != null) {
+                    h07Var.getClass();
+                    h07.b();
+                    j35 c = h07.c();
+                    ArrayList arrayList = c.j;
+                    if (!b4.d()) {
+                        if ((readInt2 & 2) != 0 || !c.p) {
+                            j07 j07Var = c.u;
+                            if (j07Var != null && j07Var.c && c.f()) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            int size = arrayList.size();
+                            for (int i4 = 0; i4 < size; i4++) {
+                                f07 f07Var = (f07) arrayList.get(i4);
+                                if (((readInt2 & 1) != 0 && f07Var.d()) || ((z && !f07Var.d() && f07Var.c() != c.r) || !f07Var.h(b4))) {
+                                }
+                            }
+                        }
+                        i3 = 1;
+                    }
+                }
+                parcel2.writeNoException();
+                parcel2.writeInt(i3);
+                return true;
+            case 5:
+                String readString = parcel.readString();
+                srd.b(parcel);
+                ii6 ii6Var = i;
+                ii6Var.b("select route with routeId = %s", readString);
+                h07Var.getClass();
+                h07.b();
+                ArrayList arrayList2 = h07.c().j;
+                int size2 = arrayList2.size();
+                int i5 = 0;
+                while (true) {
+                    if (i5 < size2) {
+                        Object obj = arrayList2.get(i5);
+                        i5++;
+                        f07 f07Var2 = (f07) obj;
+                        if (f07Var2.c.equals(readString)) {
+                            ii6Var.b("media route is found and selected", new Object[0]);
+                            h07.b();
+                            h07.c().i(f07Var2, 3);
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                return true;
+            case 6:
+                h07Var.getClass();
+                h07.b();
+                f07 f07Var3 = h07.c().v;
+                if (f07Var3 != null) {
+                    h07.b();
+                    h07.c().i(f07Var3, 3);
+                    parcel2.writeNoException();
+                    return true;
+                }
+                jnb.g("There is no default route.  The media router has not yet been fully initialized.");
+                return false;
+            case 7:
+                h07Var.getClass();
+                h07.b();
+                f07 f07Var4 = h07.c().v;
+                if (f07Var4 != null) {
+                    boolean equals = h07.f().c.equals(f07Var4.c);
+                    parcel2.writeNoException();
+                    int i6 = srd.a;
+                    parcel2.writeInt(equals ? 1 : 0);
+                    return true;
+                }
+                jnb.g("There is no default route.  The media router has not yet been fully initialized.");
+                return false;
+            case 8:
+                String readString2 = parcel.readString();
+                srd.b(parcel);
+                h07Var.getClass();
+                h07.b();
+                ArrayList arrayList3 = h07.c().j;
+                int size3 = arrayList3.size();
+                int i7 = 0;
+                while (true) {
+                    if (i7 < size3) {
+                        Object obj2 = arrayList3.get(i7);
+                        i7++;
+                        f07 f07Var5 = (f07) obj2;
+                        if (f07Var5.c.equals(readString2)) {
+                            bundle = f07Var5.s;
+                        }
+                    }
+                }
+                parcel2.writeNoException();
+                if (bundle == null) {
+                    parcel2.writeInt(0);
+                    return true;
+                }
+                parcel2.writeInt(1);
+                bundle.writeToParcel(parcel2, 1);
+                return true;
+            case 9:
+                h07Var.getClass();
+                String str = h07.f().c;
+                parcel2.writeNoException();
+                parcel2.writeString(str);
+                return true;
+            case 10:
+                parcel2.writeNoException();
+                parcel2.writeInt(12451000);
+                return true;
+            case 11:
+                for (Set<a07> set : hashMap.values()) {
+                    for (a07 a07Var : set) {
+                        h07Var.h(a07Var);
+                    }
+                }
+                hashMap.clear();
+                parcel2.writeNoException();
+                return true;
+            case 12:
+                h07Var.getClass();
+                h07.b();
+                f07 f07Var6 = h07.c().w;
+                if (f07Var6 != null && h07.f().c.equals(f07Var6.c)) {
+                    i3 = 1;
+                }
+                parcel2.writeNoException();
+                int i8 = srd.a;
+                parcel2.writeInt(i3);
+                return true;
+            case 13:
+                int readInt3 = parcel.readInt();
+                srd.b(parcel);
+                h07Var.getClass();
+                h07.j(readInt3);
+                parcel2.writeNoException();
+                return true;
+            default:
+                return false;
+        }
     }
 }

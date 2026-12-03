@@ -1,45 +1,58 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.RectF;
+import android.view.View;
 import org.telegram.ui.ProfileActivity;
-public final class jv8 extends yd3 {
-    public int F = -1;
-    public final ProfileActivity G;
+public final class jv8 extends u86 {
+    public final ProfileActivity I;
 
     public jv8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+        this.I = profileActivity;
     }
 
     @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override
-    public final void N() {
-        ol.d3(new rj8(this, (byte) 10));
-    }
-
-    @Override
-    public final void P(pd9 pd9Var) {
-        RectF rectF = ProfileActivity.Z6;
-        this.G.J3();
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new mt7(this, (byte) 19));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.d2();
+            boolean z = true;
+            if (!profileActivity.p2) {
+                if (top > i) {
+                    if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !ol.B1() && ((!profileActivity.o2 && !ol.P1()) || profileActivity.J0)) {
+                        if (profileActivity.K2 != null) {
+                            z = false;
+                        }
+                        profileActivity.p2 = z;
+                    }
+                    i = top;
+                }
+            } else if (i >= top) {
+                profileActivity.p2 = false;
+                i = top;
+            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                i /= 2;
+            }
         }
-        super.m();
+        if (profileActivity.O1 && !profileActivity.a.Q0) {
+            return 0;
+        }
+        return super.n0(i, dj2Var, ld9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        if (this.I.r0 != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void y0(ld9 ld9Var, int[] iArr) {
+        super.y0(ld9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.Z6;
+        iArr[0] = Math.max(i, this.I.c2());
     }
 }

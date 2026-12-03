@@ -1,33 +1,36 @@
 package defpackage;
+public final class kv5 extends qp5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class kv5 {
-    public static final Charset a;
-    public static final byte[] b;
-
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new km2(bArr, 0, 0, false).e(0);
-        } catch (wv5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public kv5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && kv5.class == obj.getClass()) {
+                kv5 kv5Var = (kv5) obj;
+                if (this.c.equals(kv5Var.c) && this.b.equals(kv5Var.b) && this.d.equals(kv5Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        h7d.j(str);
+        return true;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public final int hashCode() {
+        return this.d.hashCode() + wt2.j(wt2.j(527, 31, this.b), 31, this.c);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

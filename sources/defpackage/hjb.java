@@ -1,53 +1,39 @@
 package defpackage;
 public abstract class hjb extends gjb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
+    public static String c(String str, String str2, String str3) {
         str.getClass();
-        int length = str.length();
-        if (length != 0) {
-            int i3 = 0;
-            char charAt = str.charAt(0);
-            int i4 = -2147483647;
-            if (pv5.b(charAt, 48) < 0) {
-                i = 1;
-                if (length != 1) {
-                    if (charAt != '+') {
-                        if (charAt == '-') {
-                            i4 = Integer.MIN_VALUE;
-                            z = true;
-                        } else {
-                            return null;
-                        }
-                    } else {
-                        z = false;
-                    }
-                } else {
-                    return null;
-                }
-            } else {
-                z = false;
-                i = 0;
-            }
-            int i5 = -59652323;
-            while (i < length) {
-                int digit = Character.digit((int) str.charAt(i), 10);
-                if (digit >= 0) {
-                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                        return null;
-                    }
-                    i3 = i2 - digit;
-                    i++;
-                } else {
-                    return null;
-                }
-            }
-            if (z) {
-                return Integer.valueOf(i3);
-            }
-            return Integer.valueOf(-i3);
+        str3.getClass();
+        int e = zib.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
         }
-        return null;
+        int length = str2.length();
+        int i = 1;
+        if (length >= 1) {
+            i = length;
+        }
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 >= 0) {
+            StringBuilder sb = new StringBuilder(length2);
+            int i2 = 0;
+            do {
+                sb.append((CharSequence) str, i2, e);
+                sb.append(str3);
+                i2 = e + length;
+                if (e >= str.length()) {
+                    break;
+                }
+                e = zib.e(e + i, str, str2, false);
+            } while (e > 0);
+            sb.append((CharSequence) str, i2, str.length());
+            return sb.toString();
+        }
+        throw new OutOfMemoryError();
+    }
+
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

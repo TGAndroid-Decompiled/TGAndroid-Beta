@@ -1,71 +1,115 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ah4 implements TextWatcher {
-    public final byte a;
-    public boolean b;
-    public final EditTextBoldCursor c;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class ah4 extends ug4 {
+    public final bh4 F;
 
-    public ah4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.c = editTextBoldCursor;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        switch (b) {
-            case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    ol.A3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    return;
-                }
-                return;
-            default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    ol.A3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public ah4(bh4 bh4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = bh4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = ol.M(8.0f);
+        int i = wtb.e7;
+        int w0 = wtb.w0(null, i, false);
+        int w02 = wtb.w0(null, i, false);
+        int i2 = wtb.i6;
+        int v = wtb.v(w02, wtb.w0(null, i2, false));
+        Drawable i0 = wtb.i0(M, M, M, M, w0, v, v);
+        qub M2 = uub.M(i);
+        qub p = uub.p(i, i2);
+        frameLayout.setBackground(i0);
+        uub.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new rg4(this, (byte) 0));
+        addView(frameLayout, sye.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        tra traVar = new tra(activity);
+        this.b = traVar;
+        traVar.setTextSize(16);
+        int i3 = wtb.G6;
+        uub.W(traVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new psb(obj, 0), 0, spannableString.length(), 33);
+        traVar.l(spannableString, false);
+        traVar.setAlpha(1.0f);
+        frameLayout.addView(traVar, sye.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        tra traVar2 = new tra(activity);
+        this.c = traVar2;
+        traVar2.setTextSize(16);
+        uub.W(traVar2, i3, null);
+        traVar2.l(spannableString, false);
+        traVar2.setAlpha(0.0f);
+        frameLayout.addView(traVar2, sye.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        uub.s(imageView, wtb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(of6.M0(2131754834, null));
+        imageView.setOnClickListener(new rg4(this, (byte) 1));
+        frameLayout.addView(imageView, sye.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        tg4 tg4Var = new tg4(activity);
+        this.e = tg4Var;
+        addView(tg4Var, sye.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        xb xbVar = new xb(activity, (byte) 19);
+        this.f = xbVar;
+        xbVar.setGravity(17);
+        int i4 = wtb.Ji;
+        uub.X(xbVar, i4, null);
+        xbVar.setBackground(wtb.Y(822083583, 8, 8));
+        xbVar.setTypeface(ol.o());
+        xbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new mo2(0, activity.getDrawable(2131232112)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new kh3(ol.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) of6.M0(2131748669, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new kh3(ol.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        xbVar.setText(spannableStringBuilder);
+        xbVar.setOnClickListener(new rg4(this, (byte) 2));
+        xbVar.setAlpha(0.0f);
+        xbVar.setVisibility(8);
+        tg4Var.addView(xbVar, sye.e(-1, -1, 3));
+        xb xbVar2 = new xb(activity, (byte) 20);
+        this.h = xbVar2;
+        xbVar2.setGravity(17);
+        uub.X(xbVar2, i4, null);
+        xbVar2.setBackground(wtb.Y(822083583, 8, 8));
+        xbVar2.setTypeface(ol.o());
+        xbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new mo2(0, activity.getDrawable(2131232372)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new kh3(ol.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) of6.M0(2131748668, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new kh3(ol.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        xbVar2.setText(spannableStringBuilder2);
+        xbVar2.setOnClickListener(new rg4(this, (byte) 3));
+        xbVar2.setAlpha(0.0f);
+        xbVar2.setVisibility(8);
+        tg4Var.addView(xbVar2, sye.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        uub.X(textView, i4, null);
+        textView.setBackground(wtb.Y(822083583, 8, 8));
+        textView.setTypeface(ol.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new v10(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        tg4Var.addView(textView, sye.c(-1.0f, -1));
     }
 }

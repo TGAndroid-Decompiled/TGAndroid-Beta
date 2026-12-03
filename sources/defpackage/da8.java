@@ -2,87 +2,49 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
 public final class da8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final boolean b;
-    public final ob8 c;
+    public final nb8 b;
 
-    public da8(ob8 ob8Var, boolean z, byte b) {
+    public da8(nb8 nb8Var, byte b) {
         this.a = b;
-        this.c = ob8Var;
-        this.b = z;
+        this.b = nb8Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        float f;
-        float hideInterfaceAlpha;
+        ha8 ha8Var;
+        Runnable runnable;
         byte b = this.a;
-        boolean z = this.b;
-        ob8 ob8Var = this.c;
+        nb8 nb8Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    ob8Var.l3.setVisibility(8);
-                    ob8Var.l3.k();
-                    return;
-                }
+                nb8Var.n3 = 0.0f;
+                nb8Var.l3.setAlpha(1.0f);
+                nb8Var.l3.setVisibility(8);
+                nb8Var.l3.k();
                 return;
             default:
-                tfb tfbVar = ob8Var.w0;
-                b6 b6Var = ob8Var.s0;
-                ImageView imageView = ob8Var.r0;
-                ImageView imageView2 = ob8Var.q0;
-                lb8 lb8Var = ob8Var.i1;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
+                super.onAnimationEnd(animator);
+                nb8Var.H2.e();
+                nb8Var.B2 = nb8Var.i2;
+                fa8 fa8Var = nb8Var.V1;
+                if (fa8Var != null && (runnable = fa8Var.x) != null) {
+                    runnable.run();
+                    fa8Var.x = null;
                 }
-                ob8Var.X3 = f;
-                lb8Var.setTranslationY((-ol.M(8.0f)) * ob8Var.X3);
-                lb8Var.setAlpha(1.0f - ob8Var.X3);
-                imageView2.setTranslationY((-ol.M(8.0f)) * ob8Var.X3);
-                imageView2.setAlpha(1.0f - ob8Var.X3);
-                imageView.setTranslationY((-ol.M(8.0f)) * ob8Var.X3);
-                imageView.setAlpha(1.0f - ob8Var.X3);
-                b6Var.setTranslationY((-ol.M(8.0f)) * ob8Var.X3);
-                b6Var.setAlpha((1.0f - ob8Var.X3) * ob8Var.Y2);
-                oa8 oa8Var = ob8Var.Q1;
-                if (oa8Var != null) {
-                    oa8Var.setTranslationY(ol.M(8.0f) * ob8Var.X3);
-                    ob8Var.Q1.setAlpha(1.0f - ob8Var.X3);
+                if (nb8Var.E1 && !nb8Var.p2) {
+                    gib gibVar = ((xhb) nb8Var.K1).d;
+                    if (gibVar.y) {
+                        gibVar.y = false;
+                        gibVar.U();
+                    }
                 }
-                if (tfbVar != null) {
-                    tfbVar.setTranslationY((-ol.M(8.0f)) * ob8Var.X3);
-                    tfbVar.setAlpha(1.0f - ob8Var.X3);
+                if (!nb8Var.p2 && (ha8Var = nb8Var.X2) != null) {
+                    ha8Var.setVisibility(8);
                 }
-                ob8Var.E0.setAlpha(1.0f - ob8Var.X3);
-                jb8 jb8Var = ob8Var.K1;
-                if (jb8Var != null) {
-                    f2 = ((yhb) jb8Var).d.W;
-                }
-                hideInterfaceAlpha = ob8Var.getHideInterfaceAlpha();
-                oa8 oa8Var2 = ob8Var.x0;
-                if (oa8Var2 != null) {
-                    oa8Var2.setAlpha((1.0f - ob8Var.X3) * (1.0f - f2) * hideInterfaceAlpha);
-                }
-                ImageView imageView3 = ob8Var.H0;
-                if (imageView3 != null) {
-                    imageView3.setAlpha((1.0f - ob8Var.X3) * (1.0f - f2) * hideInterfaceAlpha);
-                }
-                oa8 oa8Var3 = ob8Var.J0;
-                if (oa8Var3 != null) {
-                    oa8Var3.setAlpha((1.0f - ob8Var.X3) * (1.0f - f2) * hideInterfaceAlpha);
-                }
-                ga8 ga8Var = ob8Var.V1;
-                if (ga8Var != null) {
-                    ga8Var.setAlpha(1.0f - ob8Var.X3);
-                    ob8Var.invalidate();
-                }
-                ob8Var.W0.invalidate();
+                nb8Var.P2 = true;
+                nb8Var.invalidate();
                 return;
         }
     }

@@ -46,7 +46,7 @@ public abstract class xy2 extends ng0 {
             do {
                 unsafe = qx.a;
                 j = zq3.n;
-            } while (unsafe.getObjectVolatile(zq3Var, j) == rdc.b);
+            } while (unsafe.getObjectVolatile(zq3Var, j) == qdc.b);
             Object objectVolatile = unsafe.getObjectVolatile(zq3Var, j);
             if (objectVolatile instanceof vb1) {
                 vb1Var = (vb1) objectVolatile;

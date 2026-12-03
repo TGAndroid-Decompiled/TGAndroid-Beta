@@ -1,84 +1,48 @@
 package defpackage;
+public final class gn8 implements Runnable {
+    public final byte a;
+    public final on8 b;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-public final class gn8 extends rm8 {
-    public final tn d;
-    public final q79 e;
-    public final cn0 f;
-    public float h;
-
-    public gn8(View view, stb stbVar) {
-        super(stbVar);
-        q79 q79Var = new q79(view);
-        this.e = q79Var;
-        q79Var.d(null, true, false);
-        q79Var.t = 650.0f;
-        q79Var.e(false, 0.69f);
-        q79Var.p.setStrokeWidth(ol.M(1.5f));
-        this.f = new cn0(260L, view, j63.h);
-        tn tnVar = new tn(true, false, false);
-        this.d = tnVar;
-        tnVar.x(ol.o());
-        tnVar.w(ol.M(13.0f));
-        tnVar.b = 17;
-        int v0 = xtb.v0(xtb.i6, stbVar);
-        if (this.b != v0) {
-            xtb.F1(this.a, v0, false);
-            this.b = v0;
-        }
+    public gn8(on8 on8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = on8Var;
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
-    }
-
-    public final float b() {
-        return this.f.e;
-    }
-
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
-    }
-
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+    public final void run() {
+        byte b = this.a;
+        on8 on8Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new gn8(on8Var, (byte) 3));
+                ld2 ld2Var = on8Var.M;
+                if (ld2Var != null) {
+                    ld2Var.setVisibility(0);
+                    ld2 ld2Var2 = on8Var.M;
+                    ld2Var2.g6 = null;
+                    ld2Var2.invalidate();
+                }
+                uu1 uu1Var = on8Var.f0;
+                if (uu1Var != null) {
+                    ol.d3(uu1Var);
+                    on8Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                on8Var.b(false);
+                return;
+            case 2:
+                on8Var.b(false);
+                return;
+            default:
+                on8Var.c();
+                return;
         }
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            ct3.b(canvas, this.d, 1.0f - f);
-        }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int M = ol.M(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
+    public gn8(on8 on8Var, byte b) {
+        this.a = b;
+        this.b = on8Var;
     }
 }

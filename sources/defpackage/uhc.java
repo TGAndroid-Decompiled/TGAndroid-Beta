@@ -2,31 +2,40 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
-public final class uhc extends c4 {
-    public static final Parcelable.Creator<uhc> CREATOR = new vkd((byte) 20);
-    public final boolean a;
+public enum uhc implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<uhc> CREATOR = new ukd((byte) 21);
+    public final String a;
 
-    public uhc(boolean z) {
-        this.a = z;
+    uhc(String str) {
+        this.a = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uhc) || this.a != ((uhc) obj).a) {
-            return false;
+    public static uhc a(String str) {
+        uhc[] values;
+        for (uhc uhcVar : values()) {
+            if (str.equals(uhcVar.a)) {
+                return uhcVar;
+            }
         }
-        return true;
+        throw new Exception(ig4.y("User verification requirement ", str, " not supported"));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        w4f.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }

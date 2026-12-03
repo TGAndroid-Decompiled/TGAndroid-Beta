@@ -32,7 +32,7 @@ public final class mw2 implements Runnable {
         synchronized (ix2Var.c) {
             ix2Var.b = false;
         }
-        ix2Var.getNotificationCenter().k(es7.N, new Object[0]);
+        ix2Var.getNotificationCenter().k(ds7.N, new Object[0]);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class mw2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                if (ygc.h(i2).f() != null) {
+                                if (xgc.h(i2).f() != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == ix2Var.currentAccount) {
                                             ix2Var.a = account;
@@ -90,7 +90,7 @@ public final class mw2 implements Runnable {
             case 1:
                 ix2 ix2Var2 = this.b;
                 if (d21.a) {
-                    ve4.b("force import contacts");
+                    ue4.b("force import contacts");
                 }
                 ix2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -101,7 +101,7 @@ public final class mw2 implements Runnable {
                 ix2 ix2Var3 = this.b;
                 if (ix2Var3.e()) {
                     if (d21.a) {
-                        ve4.b("detected contacts change");
+                        ue4.b("detected contacts change");
                     }
                     ix2Var3.F(ix2.q(ix2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -130,8 +130,8 @@ public final class mw2 implements Runnable {
                 b();
                 return;
             case 8:
-                pj7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.c(new pi7(messagesStorage, true, (byte) 0));
+                oj7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.c(new oi7(messagesStorage, true, (byte) 0));
                 return;
             default:
                 ix2 ix2Var6 = this.b;

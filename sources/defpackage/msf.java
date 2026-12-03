@@ -1,50 +1,121 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class msf extends AbstractList implements RandomAccess, arf {
-    public final yqf a;
+import sun.misc.Unsafe;
+public final class msf extends bgc {
+    public final byte b;
 
-    public msf(yqf yqfVar) {
-        this.a = yqfVar;
+    public msf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
     @Override
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        }
     }
 
     @Override
-    public final Object get(int i) {
-        return this.a.get(i);
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
     }
 
     @Override
-    public final Iterator iterator() {
-        return new pnd(this);
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (nsf.g) {
+                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (nsf.g) {
+                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return new oae(this, i);
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (nsf.g) {
+                    nsf.c(obj, j, b);
+                    return;
+                } else {
+                    nsf.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (nsf.g) {
+                    nsf.c(obj, j, b);
+                    return;
+                } else {
+                    nsf.d(obj, j, b);
+                    return;
+                }
+        }
     }
 
     @Override
-    public final int size() {
-        return this.a.b.size();
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
     }
 
     @Override
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
     }
 
     @Override
-    public final arf zzd() {
-        return this;
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (nsf.g) {
+                    return nsf.j(obj, j);
+                }
+                return nsf.k(obj, j);
+            default:
+                if (nsf.g) {
+                    return nsf.j(obj, j);
+                }
+                return nsf.k(obj, j);
+        }
     }
 }

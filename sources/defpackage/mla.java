@@ -1,67 +1,29 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class mla implements Runnable {
+public final class mla implements pic {
     public final byte a;
-    public final pd[] b;
-    public final int c;
-    public final int d;
+    public final toa b;
 
-    public mla(pd[] pdVarArr, int i, int i2, byte b) {
+    public mla(toa toaVar, byte b) {
         this.a = b;
-        this.b = pdVarArr;
-        this.c = i;
-        this.d = i2;
+        this.b = toaVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        jca jcaVar;
         byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        pd[] pdVarArr = this.b;
+        toa toaVar = this.b;
+        qbb qbbVar = (qbb) obj;
         switch (b) {
             case 0:
-                pd pdVar = pdVarArr[0];
-                if (pdVar != null) {
-                    pdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    pdVarArr[0].show();
-                    return;
-                }
-                return;
+                toaVar.getClass();
+                jcaVar = new jca(toaVar, qbbVar, (byte) 10);
+                break;
             default:
-                pd pdVar2 = pdVarArr[0];
-                if (pdVar2 != null) {
-                    pdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
-                        }
-                    });
-                    pdVarArr[0].show();
-                    return;
-                }
-                return;
+                int[] iArr = toa.t2;
+                jcaVar = new jca(toaVar, qbbVar, (byte) 10);
+                break;
         }
+        ol.e3(jcaVar, 100L);
     }
 }

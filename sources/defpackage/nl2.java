@@ -1,16 +1,16 @@
 package defpackage;
-public final class nl2 extends ym6 {
+public final class nl2 extends xm6 {
     public final byte g;
     public String h;
 
     @Override
-    public final void a(bxd bxdVar) {
+    public final void a(axd axdVar) {
         switch (this.g) {
             case 0:
-                bxdVar.c(this);
+                axdVar.c(this);
                 return;
             default:
-                bxdVar.q(this);
+                axdVar.q(this);
                 return;
         }
     }

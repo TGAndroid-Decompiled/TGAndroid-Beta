@@ -4,8 +4,8 @@ import android.content.Context;
 public final class ea2 extends l73 {
     public final ha2 j2;
 
-    public ea2(ha2 ha2Var, Context context, stb stbVar, int i) {
-        super(i, stbVar, context);
+    public ea2(ha2 ha2Var, Context context, rtb rtbVar, int i) {
+        super(i, rtbVar, context);
         this.j2 = ha2Var;
     }
 

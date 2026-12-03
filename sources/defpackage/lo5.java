@@ -1,17 +1,22 @@
 package defpackage;
+public final class lo5 {
+    public static final lo5 a;
+    public static final lo5 b;
+    public static final lo5[] c;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class lo5 extends ActionBarLayout {
-    public final m0 z1;
-
-    public lo5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
+    static {
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new lo5[]{r0, r1};
     }
 
-    @Override
-    public final ky0 getBottomSheet() {
-        return ((ky0[]) this.z1.b)[0];
+    public static lo5 valueOf(String str) {
+        return (lo5) Enum.valueOf(lo5.class, str);
+    }
+
+    public static lo5[] values() {
+        return (lo5[]) c.clone();
     }
 }

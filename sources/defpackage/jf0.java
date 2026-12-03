@@ -1,17 +1,17 @@
 package defpackage;
 
 import android.graphics.Paint;
-public final class jf0 extends m86 {
-    public final stb q;
+public final class jf0 extends l86 {
+    public final rtb q;
     public final Paint r;
     public int s;
 
-    public jf0(ol1 ol1Var, stb stbVar) {
+    public jf0(ol1 ol1Var, rtb rtbVar) {
         super(ol1Var, false, null);
         Paint paint = new Paint();
         this.r = paint;
         this.s = 0;
-        this.q = stbVar;
+        this.q = rtbVar;
         Paint paint2 = this.c;
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);
@@ -22,6 +22,6 @@ public final class jf0 extends m86 {
     @Override
     public final void a() {
         super.a();
-        this.s = lo2.f(0.3f, xtb.v0(xtb.d6, this.q), this.m);
+        this.s = lo2.f(0.3f, wtb.v0(wtb.d6, this.q), this.m);
     }
 }

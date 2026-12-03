@@ -1,35 +1,20 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 public final class alb {
-    public final stb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public alb(stb stbVar) {
-        this.a = stbVar;
-    }
-
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(pf6.M0(2131743984, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
-        }
-        sb.append(pf6.M0(i, null));
-    }
-
-    public final void a(defpackage.t87 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.alb.a(t87):void");
+    public alb(View view) {
+        this.a = (TextView) view.findViewById(16908308);
+        this.b = (TextView) view.findViewById(16908309);
+        this.c = (ImageView) view.findViewById(16908295);
+        this.d = (ImageView) view.findViewById(16908296);
+        this.e = (ImageView) view.findViewById(2131296422);
     }
 }

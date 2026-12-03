@@ -164,7 +164,7 @@ public final class lr {
                 }
             }
         } else {
-            knb.g("No available text sizes to choose from.");
+            jnb.g("No available text sizes to choose from.");
             return 0;
         }
     }

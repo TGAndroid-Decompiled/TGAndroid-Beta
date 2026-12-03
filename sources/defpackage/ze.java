@@ -70,7 +70,7 @@ public final class ze implements Runnable {
                         wq3Var.g++;
                         wq3Var.c.add(vq3Var);
                         wq3Var.b.put(vq3Var.index, wq3Var.b.get(vq3Var.index, 0) + 1);
-                        if (mm5.b) {
+                        if (lm5.b) {
                             vq3Var.setPriority(1);
                         } else if (vq3Var.getPriority() != 10) {
                             vq3Var.setPriority(10);
@@ -92,12 +92,12 @@ public final class ze implements Runnable {
                 }
                 return;
             case 7:
-                es7.e().k(259, arrayList);
+                ds7.e().k(259, arrayList);
                 return;
             case 8:
-                u08.h = arrayList;
-                u08.i = false;
-                es7.e().k(335, new Object[0]);
+                t08.h = arrayList;
+                t08.i = false;
+                ds7.e().k(335, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -116,7 +116,7 @@ public final class ze implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
             i++;

@@ -3,12 +3,12 @@ package defpackage;
 import java.util.Comparator;
 public final class jw2 implements Comparator {
     public final byte a;
-    public final zg7 b;
+    public final yg7 b;
     public final int c;
 
-    public jw2(zg7 zg7Var, int i, byte b) {
+    public jw2(yg7 yg7Var, int i, byte b) {
         this.a = b;
-        this.b = zg7Var;
+        this.b = yg7Var;
         this.c = i;
     }
 

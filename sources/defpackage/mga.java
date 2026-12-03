@@ -1,51 +1,18 @@
 package defpackage;
+public final class mga extends xy2 {
+    public Object a;
+    public final nga b;
+    public int c;
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-public final class mga implements Application.ActivityLifecycleCallbacks {
-    public final npa a;
-
-    public mga(npa npaVar) {
-        npaVar.getClass();
-        this.a = npaVar;
+    public mga(nga ngaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = ngaVar;
     }
 
     @Override
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
-    }
-
-    @Override
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

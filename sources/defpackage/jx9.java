@@ -1,29 +1,24 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class jx9 extends qg0 {
-    public int d;
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class jx9 {
+    public static final int a = 0;
 
-    @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = vwe.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = mk7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
+            }
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        if (obj != null && jx9.class == obj.getClass() && this.d == ((jx9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

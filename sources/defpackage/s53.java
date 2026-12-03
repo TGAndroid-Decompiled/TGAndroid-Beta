@@ -44,7 +44,7 @@ public final class s53 extends FrameLayout {
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131232289);
-        imageView.setBackgroundDrawable(xtb.f0(1090519039, 1, -1));
+        imageView.setBackgroundDrawable(wtb.f0(1090519039, 1, -1));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setOnClickListener(new View.OnClickListener(this) {
@@ -84,12 +84,12 @@ public final class s53 extends FrameLayout {
             }
         });
         imageView.setOnLongClickListener(new lt(this, (byte) 3));
-        imageView.setContentDescription(pf6.M0(2131754835, null));
-        addView(imageView, tye.e(70, 64, 19));
+        imageView.setContentDescription(of6.M0(2131754835, null));
+        addView(imageView, sye.e(70, 64, 19));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(2131232287);
-        imageView2.setBackgroundDrawable(xtb.f0(1090519039, 1, -1));
+        imageView2.setBackgroundDrawable(wtb.f0(1090519039, 1, -1));
         imageView2.setScaleType(scaleType);
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final s53 b;
@@ -128,12 +128,12 @@ public final class s53 extends FrameLayout {
             }
         });
         imageView2.setVisibility(8);
-        imageView2.setContentDescription(pf6.M0(2131754918, null));
-        addView(imageView2, tye.e(70, 64, 19));
+        imageView2.setContentDescription(of6.M0(2131754918, null));
+        addView(imageView2, sye.e(70, 64, 19));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(2131232290);
-        imageView3.setBackgroundDrawable(xtb.f0(1090519039, 1, -1));
+        imageView3.setBackgroundDrawable(wtb.f0(1090519039, 1, -1));
         imageView3.setScaleType(scaleType);
         imageView3.setOnClickListener(new View.OnClickListener(this) {
             public final s53 b;
@@ -171,8 +171,8 @@ public final class s53 extends FrameLayout {
                 }
             }
         });
-        imageView3.setContentDescription(pf6.M0(2131754778, null));
-        addView(imageView3, tye.e(70, 64, 21));
+        imageView3.setContentDescription(of6.M0(2131754778, null));
+        addView(imageView3, sye.e(70, 64, 21));
         TextPaint textPaint = new TextPaint(1);
         this.h = textPaint;
         textPaint.setColor(-1);
@@ -273,7 +273,7 @@ public final class s53 extends FrameLayout {
                 paint3.setAlpha(255);
                 RectF rectF = s53Var2.r;
                 rectF.left = (width - ol.M(2.5f)) / 2;
-                rectF.top = op8.D(22.0f, height, 2);
+                rectF.top = np8.D(22.0f, height, 2);
                 rectF.right = (ol.M(2.5f) + width) / 2;
                 rectF.bottom = (ol.M(22.0f) + height) / 2;
                 canvas3.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), paint3);
@@ -303,7 +303,7 @@ public final class s53 extends FrameLayout {
             }
         } else if (actionMasked != 1 && actionMasked != 3) {
             if (actionMasked == 2) {
-                float f = utb.f(this.n, (float) ((((this.s - x) / ol.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                float f = ttb.f(this.n, (float) ((((this.s - x) / ol.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
                 if (Build.VERSION.SDK_INT >= 27) {
                     try {
                         if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
@@ -354,7 +354,7 @@ public final class s53 extends FrameLayout {
     public void setMirrored(boolean z) {
         PorterDuffColorFilter porterDuffColorFilter = null;
         if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(xtb.w0(null, xtb.qg, false), PorterDuff.Mode.MULTIPLY);
+            porterDuffColorFilter = new PorterDuffColorFilter(wtb.w0(null, wtb.qg, false), PorterDuff.Mode.MULTIPLY);
         }
         this.e.setColorFilter(porterDuffColorFilter);
     }
@@ -362,7 +362,7 @@ public final class s53 extends FrameLayout {
     public void setRotated(boolean z) {
         PorterDuffColorFilter porterDuffColorFilter = null;
         if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(xtb.w0(null, xtb.qg, false), PorterDuff.Mode.MULTIPLY);
+            porterDuffColorFilter = new PorterDuffColorFilter(wtb.w0(null, wtb.qg, false), PorterDuff.Mode.MULTIPLY);
         }
         this.d.setColorFilter(porterDuffColorFilter);
     }

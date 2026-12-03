@@ -23,7 +23,7 @@ public final class jl1 {
             b();
             return;
         }
-        of6.i("Must be true");
+        nf6.i("Must be true");
         throw null;
     }
 

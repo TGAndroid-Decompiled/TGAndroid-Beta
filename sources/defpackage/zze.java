@@ -1,22 +1,17 @@
 package defpackage;
-public abstract class zze {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+public final class zze implements wv7 {
+    public static final zze a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        throw new ClassCastException();
     }
 }

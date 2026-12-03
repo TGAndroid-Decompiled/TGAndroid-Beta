@@ -49,7 +49,7 @@ public final class tk3 extends UndoView {
             }
             if (i2 >= 0) {
                 rl3Var.f0[0].d.f();
-                ol.d3(new fj7(this, i2, (TLRPC.Dialog) rl3Var.T1.remove(i2), (byte) 18));
+                ol.d3(new ej7(this, i2, (TLRPC.Dialog) rl3Var.T1.remove(i2), (byte) 18));
             } else {
                 rl3Var.U4(false, true);
             }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class abc extends Exception {
+public @interface abc {
 }

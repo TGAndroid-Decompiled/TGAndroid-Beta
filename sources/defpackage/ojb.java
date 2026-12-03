@@ -1,87 +1,78 @@
 package defpackage;
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
-public final class ojb extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
+public final class ojb extends Drawable {
+    public zl0 a;
+    public int b;
+    public int c;
+    public int f;
+    public q25 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final t25 h = new t25();
+    public final float[] i = new float[8];
+    public int k = uub.b;
 
-    public ojb() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
+    public final void a() {
+        this.k = uub.b;
+        zl0 zl0Var = this.a;
+        if (zl0Var == null) {
+            return;
         }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
+        this.b = wtb.p1(this.d, zl0Var.V());
+        this.c = wtb.p1(this.d, this.a.v0());
+        this.j = new q25(ol.O(1.0f), this.b, ol.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.k != uub.b) {
+            try {
+                a();
+            } catch (Exception e) {
+                ue4.g(e, true);
             }
         }
-        this.b = z;
-        this.c = z2;
-    }
-
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
         }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
         }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
         }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
     }
 
     @Override
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
     }
 
     @Override
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

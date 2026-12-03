@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class ys2 implements vda {
-    public final vda a;
-    public final js5 b;
+public final class ys2 implements uda {
+    public final uda a;
+    public final is5 b;
 
-    public ys2(vda vdaVar, List list) {
-        this.a = vdaVar;
-        this.b = js5.q(list);
+    public ys2(uda udaVar, List list) {
+        this.a = udaVar;
+        this.b = is5.q(list);
     }
 
     @Override
@@ -21,8 +21,8 @@ public final class ys2 implements vda {
     }
 
     @Override
-    public final boolean r(xe6 xe6Var) {
-        return this.a.r(xe6Var);
+    public final boolean r(we6 we6Var) {
+        return this.a.r(we6Var);
     }
 
     @Override

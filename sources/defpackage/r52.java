@@ -33,19 +33,19 @@ public final class r52 implements Runnable {
                 ol.d3(new r52(c62Var, (byte) 7));
                 return;
             case 5:
-                wg6 wg6Var = c62Var.f0;
+                vg6 vg6Var = c62Var.f0;
                 c62Var.r0();
                 if (c62Var.C0) {
                     c62Var.C0 = false;
                     return;
                 }
-                h45 h45Var = c62Var.V;
-                if (h45Var != null && (location = c62Var.A0) != null) {
-                    location.setLatitude(((vn5) h45Var.d().b).a);
-                    c62Var.A0.setLongitude(((vn5) c62Var.V.d().b).b);
+                g45 g45Var = c62Var.V;
+                if (g45Var != null && (location = c62Var.A0) != null) {
+                    location.setLatitude(((un5) g45Var.d().b).a);
+                    c62Var.A0.setLongitude(((un5) c62Var.V.d().b).b);
                 }
-                wg6Var.L(c62Var.A0);
-                wg6Var.H();
+                vg6Var.L(c62Var.A0);
+                vg6Var.H();
                 return;
             case 6:
                 View view = c62Var.d0;

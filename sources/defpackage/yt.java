@@ -9,10 +9,10 @@ public final class yt implements RequestDelegate {
     public final byte a = 0;
     public final long b;
     public final int c;
-    public final as7 d;
+    public final zr7 d;
 
-    public yt(zg7 zg7Var, long j, int i) {
-        this.d = zg7Var;
+    public yt(yg7 yg7Var, long j, int i) {
+        this.d = yg7Var;
         this.b = j;
         this.c = i;
     }
@@ -20,17 +20,17 @@ public final class yt implements RequestDelegate {
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        as7 as7Var = this.d;
+        zr7 zr7Var = this.d;
         switch (b) {
             case 0:
-                ol.d3(new ub7((o) as7Var, tLObject, this.c, this.b, (byte) 2));
+                ol.d3(new tb7((o) zr7Var, tLObject, this.c, this.b, (byte) 2));
                 return;
             default:
-                zg7 zg7Var = (zg7) as7Var;
-                HashMap hashMap = zg7Var.i5;
+                yg7 yg7Var = (yg7) zr7Var;
+                HashMap hashMap = yg7Var.i5;
                 hashMap.remove(this.b + "_" + this.c);
                 if (tL_error == null && tLObject != null) {
-                    zg7Var.X3((TLRPC.Updates) tLObject, false);
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;

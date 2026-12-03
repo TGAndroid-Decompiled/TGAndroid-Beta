@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class oxe {
-    public static pnc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (pnc) newInstance;
-        } catch (IllegalAccessException e) {
-            dx9.f("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            dx9.f("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            dx9.f("Cannot create an instance of ", cls, e3);
-            return null;
+public final class oxe implements wv7 {
+    public static final oxe a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

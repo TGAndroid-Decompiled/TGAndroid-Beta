@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.util.SparseIntArray;
-public class r94 extends m95 {
+public class r94 extends l95 {
     public final boolean Q;
     public final SparseIntArray R;
     public final SparseIntArray S;
@@ -17,34 +17,34 @@ public class r94 extends m95 {
         this.Q = z;
     }
 
-    public static gsa A1(gsa gsaVar) {
-        if (gsaVar == null) {
+    public static fsa A1(fsa fsaVar) {
+        if (fsaVar == null) {
             return null;
         }
-        float f = gsaVar.a;
+        float f = fsaVar.a;
         float f2 = 100.0f;
         if (f == 0.0f) {
-            gsaVar.a = 100.0f;
+            fsaVar.a = 100.0f;
             f = 100.0f;
         }
-        float f3 = gsaVar.b;
+        float f3 = fsaVar.b;
         if (f3 == 0.0f) {
-            gsaVar.b = 100.0f;
+            fsaVar.b = 100.0f;
         } else {
             f2 = f3;
         }
         float f4 = f / f2;
         if (f4 <= 4.0f && f4 >= 0.2f) {
-            return gsaVar;
+            return fsaVar;
         }
         float max = Math.max(f, f2);
-        gsaVar.a = max;
-        gsaVar.b = max;
-        return gsaVar;
+        fsaVar.a = max;
+        fsaVar.b = max;
+        return fsaVar;
     }
 
-    public gsa B1(int i) {
-        return new gsa(100.0f, 100.0f);
+    public fsa B1(int i) {
+        return new fsa(100.0f, 100.0f);
     }
 
     public final boolean C1(int i) {
@@ -56,12 +56,12 @@ public class r94 extends m95 {
     }
 
     @Override
-    public final int H(dj2 dj2Var, md9 md9Var) {
-        return md9Var.b();
+    public final int H(dj2 dj2Var, ld9 ld9Var) {
+        return ld9Var.b();
     }
 
     @Override
-    public final int u(dj2 dj2Var, md9 md9Var) {
+    public final int u(dj2 dj2Var, ld9 ld9Var) {
         return 1;
     }
 
@@ -71,7 +71,7 @@ public class r94 extends m95 {
     }
 
     public final void z1() {
-        gsa gsaVar;
+        fsa fsaVar;
         int i;
         int min;
         boolean z;
@@ -105,11 +105,11 @@ public class r94 extends m95 {
             int i7 = i3;
             while (i5 < i4) {
                 if (i5 < z4) {
-                    gsaVar = A1(B1(i5));
+                    fsaVar = A1(B1(i5));
                 } else {
-                    gsaVar = null;
+                    fsaVar = null;
                 }
-                if (gsaVar == null) {
+                if (fsaVar == null) {
                     if (i6 != 0) {
                         z2 = true;
                     } else {
@@ -119,13 +119,13 @@ public class r94 extends m95 {
                     min = i3;
                 } else {
                     i = M;
-                    min = Math.min(i3, (int) Math.floor((((gsaVar.a / gsaVar.b) * M) / f2) * i3));
+                    min = Math.min(i3, (int) Math.floor((((fsaVar.a / fsaVar.b) * M) / f2) * i3));
                     if (i7 >= min && (min <= 33 || i7 >= min - 15)) {
                         z = false;
                     } else {
                         z = true;
                     }
-                    if (gsaVar.c) {
+                    if (fsaVar.c) {
                         sparseIntArray.put(i5, i7);
                         this.V++;
                         f = f2;

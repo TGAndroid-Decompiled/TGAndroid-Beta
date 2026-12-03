@@ -1,36 +1,60 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class wnf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class wnf extends hdf implements ScheduledFuture, ub6, Future {
+    public final cnf c;
+    public final ScheduledFuture d;
 
-    public wnf(rn2 rn2Var) {
-        this.a = (Boolean) rn2Var.b;
-        this.b = (Boolean) rn2Var.c;
-        this.c = (Boolean) rn2Var.d;
-        this.d = (Boolean) rn2Var.e;
-        this.e = (Boolean) rn2Var.f;
+    public wnf(cnf cnfVar, ScheduledFuture scheduledFuture) {
+        this.c = cnfVar;
+        this.d = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wnf)) {
-            return false;
-        }
-        wnf wnfVar = (wnf) obj;
-        if (q1f.a(this.a, wnfVar.a) && q1f.a(this.b, wnfVar.b) && q1f.a(this.c, wnfVar.c) && q1f.a(this.d, wnfVar.d) && q1f.a(this.e, wnfVar.e)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.c.b(runnable, executor);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.c.cancel(z);
+        if (cancel) {
+            this.d.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.d.compareTo(delayed);
+    }
+
+    @Override
+    public final Object get() {
+        return this.c.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.d.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.c.a instanceof umf;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.c.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.c.get(j, timeUnit);
     }
 }

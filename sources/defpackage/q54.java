@@ -6,7 +6,7 @@ public final class q54 {
         if (str != null) {
             this.a = str;
         } else {
-            h7d.j("name is null");
+            g7d.j("name is null");
             throw null;
         }
     }

@@ -1,59 +1,33 @@
 package defpackage;
-public final class gt5 implements p4a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final ft5 d;
+public final class gt5 extends is5 {
+    public final rs5 c;
 
-    public gt5(long j, long j2, long j3) {
-        this.d = new ft5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = z0f.a(j3 - j2, j);
+    public gt5(rs5 rs5Var) {
+        this.c = rs5Var;
     }
 
     @Override
-    public final long a() {
-        return this.b;
-    }
-
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final j4a e(long j) {
-        return this.d.e(j);
-    }
-
-    @Override
-    public final long f(long j) {
-        ft5 ft5Var = this.d;
-        ld ldVar = ft5Var.b;
-        if (ldVar.b == 0) {
-            return -9223372036854775807L;
+    public final Object get(int i) {
+        rs5 rs5Var = this.c;
+        switch (rs5Var.d) {
+            case 0:
+                tv7 tv7Var = ((ye9) rs5Var.e).e;
+                v2f.j(i, tv7Var.c);
+                return new sv7(tv7Var, i);
+            default:
+                tv7 tv7Var2 = ((ye9) rs5Var.e).e;
+                v2f.j(i, tv7Var2.c);
+                return tv7Var2.a[i];
         }
-        return ldVar.i0(hic.c(ft5Var.a, j));
     }
 
     @Override
-    public final int g() {
-        return this.c;
+    public final boolean m() {
+        return this.c.m();
     }
 
     @Override
-    public final long h() {
-        return this.d.c;
+    public final int size() {
+        return this.c.size();
     }
 }

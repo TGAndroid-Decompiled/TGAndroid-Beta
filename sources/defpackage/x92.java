@@ -6,15 +6,15 @@ import android.view.View;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class x92 extends fg0 implements ptb {
+public final class x92 extends fg0 implements otb {
     public int E;
     public final ImageView s;
     public w92 w;
     public TLRPC.Chat x;
     public boolean y;
 
-    public x92(Context context, stb stbVar) {
-        super(context, stbVar);
+    public x92(Context context, rtb rtbVar) {
+        super(context, rtbVar);
         int i;
         float f;
         float f2;
@@ -24,13 +24,13 @@ public final class x92 extends fg0 implements ptb {
         this.s = imageView;
         imageView.setFocusable(false);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int w0 = xtb.w0(null, xtb.Mi, false);
+        int w0 = wtb.w0(null, wtb.Mi, false);
         this.E = w0;
-        imageView.setBackground(xtb.f0(w0, 1, -1));
+        imageView.setBackground(wtb.f0(w0, 1, -1));
         imageView.setImageResource(2131232581);
-        vub.s(imageView, xtb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(pf6.M0(2131751555, null));
-        boolean z = pf6.a0;
+        uub.s(imageView, wtb.m6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(of6.M0(2131751555, null));
+        boolean z = of6.a0;
         if (z) {
             i = 3;
         } else {
@@ -47,14 +47,14 @@ public final class x92 extends fg0 implements ptb {
         } else {
             f2 = 3.0f;
         }
-        addView(imageView, tye.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
+        addView(imageView, sye.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
         cg0 cg0Var = this.d;
-        if (pf6.a0) {
+        if (of6.a0) {
             f3 = 24.0f;
         } else {
             f3 = 0.0f;
         }
-        cg0Var.setPadding(ol.M(f3), 0, ol.M(pf6.a0 ? 0.0f : 24.0f), 0);
+        cg0Var.setPadding(ol.M(f3), 0, ol.M(of6.a0 ? 0.0f : 24.0f), 0);
     }
 
     public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
@@ -81,14 +81,14 @@ public final class x92 extends fg0 implements ptb {
                 } else {
                     str2 = "Members";
                 }
-                M0 = pf6.G(i2, str2, new Object[0]);
+                M0 = of6.G(i2, str2, new Object[0]);
             } else {
                 if (V) {
                     i3 = 2131751347;
                 } else {
                     i3 = 2131754872;
                 }
-                M0 = pf6.M0(i3, null);
+                M0 = of6.M0(i3, null);
             }
             setSubtitle(M0);
         } else {
@@ -97,9 +97,9 @@ public final class x92 extends fg0 implements ptb {
             } else {
                 str = "BoostingGroupWillReceiveBoost";
             }
-            setSubtitle(pf6.G(i, str, new Object[0]));
+            setSubtitle(of6.G(i, str, new Object[0]));
         }
-        vub.W(this.e, xtb.r5, this.a);
+        uub.W(this.e, wtb.r5, this.a);
         setDivider(true);
         ImageView imageView = this.s;
         if (z) {
@@ -127,15 +127,15 @@ public final class x92 extends fg0 implements ptb {
     @Override
     public final void updateColors() {
         try {
-            int w0 = xtb.w0(null, xtb.Mi, false);
+            int w0 = wtb.w0(null, wtb.Mi, false);
             ImageView imageView = this.s;
             if (imageView != null && w0 != this.E) {
                 this.E = w0;
-                xtb.F1(imageView.getBackground(), w0, true);
+                wtb.F1(imageView.getBackground(), w0, true);
                 imageView.invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

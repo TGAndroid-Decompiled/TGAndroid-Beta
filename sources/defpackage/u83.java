@@ -16,8 +16,8 @@ public final class u83 extends b2 {
             case 1:
                 writableByteChannel.write(d());
                 ByteBuffer allocate = ByteBuffer.allocate(8);
-                xwe.f(0, allocate);
-                xwe.e(0, allocate);
+                wwe.f(0, allocate);
+                wwe.e(0, allocate);
                 allocate.putInt(this.b.size());
                 writableByteChannel.write((ByteBuffer) allocate.rewind());
                 c(writableByteChannel);

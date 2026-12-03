@@ -1,11 +1,11 @@
 package defpackage;
 
 import android.content.Context;
-public final class zgb extends k53 {
-    public final ohb F;
+public final class zgb extends p53 {
+    public final nhb G;
 
-    public zgb(ohb ohbVar, Context context, dhb dhbVar) {
-        super(context, dhbVar);
-        this.F = ohbVar;
+    public zgb(nhb nhbVar, Context context, chb chbVar) {
+        super(context, chbVar);
+        this.G = nhbVar;
     }
 }

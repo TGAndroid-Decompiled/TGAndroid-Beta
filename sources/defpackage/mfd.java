@@ -1,54 +1,46 @@
 package defpackage;
+public final class mfd extends nfd {
+    public final transient int r;
+    public final transient int s;
+    public final nfd w;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class mfd extends mad implements IInterface {
-    public final byte b;
-    public final pfd c;
-
-    public mfd(pfd pfdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = pfdVar;
+    public mfd(nfd nfdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = nfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        pfd pfdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) gfd.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) gfd.a(parcel, Status.CREATOR);
-                gfd.b(parcel);
-                h7d.b();
-                return false;
-            case 102:
-                Status status2 = (Status) gfd.a(parcel, Status.CREATOR);
-                gfd.b(parcel);
-                switch (b) {
-                    case 0:
-                        pfdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) gfd.a(parcel, Status.CREATOR);
-                gfd.b(parcel);
-                switch (b) {
-                    case 1:
-                        pfdVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
-        }
-        parcel2.writeNoException();
-        return true;
+    public final Object get(int i) {
+        maf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final nfd subList(int i, int i2) {
+        maf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

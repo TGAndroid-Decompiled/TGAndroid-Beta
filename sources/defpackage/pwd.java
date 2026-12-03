@@ -1,9 +1,21 @@
 package defpackage;
-public abstract class pwd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return yk1.b[c];
-        }
-        return (byte) 0;
+
+import java.io.Serializable;
+public enum pwd {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(ood.class, ood.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    pwd(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

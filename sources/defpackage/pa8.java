@@ -1,65 +1,60 @@
 package defpackage;
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class pa8 implements tu5 {
-    public final ob8 a;
+public final class pa8 implements p99 {
+    public final nb8 a;
 
-    public pa8(ob8 ob8Var) {
-        this.a = ob8Var;
+    public pa8(nb8 nb8Var) {
+        this.a = nb8Var;
     }
 
     @Override
-    public final void I(ls6 ls6Var, pkc pkcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        ob8 ob8Var = this.a;
-        TL_stories.StoryItem storyItem = ob8Var.I1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = ob8Var.v1;
-            if (ls6Var.b) {
-                accountInstance3 = ob8Var.getAccountInstance();
-                String str = ls6Var.I;
-                long j2 = ob8Var.v1;
-                ArrayList arrayList = ls6Var.n;
-                dda.a0(ls6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, pkcVar, ls6Var.a, str, null, arrayList, null, storyItem, z, false, ls6Var.M);
-            } else if (ls6Var.h != null) {
-                accountInstance2 = ob8Var.getAccountInstance();
-                dda.Y(accountInstance2, ls6Var.h, ls6Var.c, null, ob8Var.v1, null, null, null, ls6Var.n, ls6Var.r, null, ls6Var.x, null, pkcVar, z, i, false, ls6Var.a, null, 0L, j, 0L, null);
-            } else if (ls6Var.I != null) {
-                accountInstance = ob8Var.getAccountInstance();
-                dda.Y(accountInstance, ls6Var.I, ls6Var.c, null, ob8Var.v1, null, null, null, ls6Var.n, ls6Var.r, null, ls6Var.x, null, pkcVar, z, i, false, ls6Var.a, null, 0L, j, 0L, null);
-            }
-            if (j <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            ob8Var.c0(z3);
+    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
+        nb8 nb8Var = this.a;
+        if (!z) {
+            nb8Var.f0(new pf7(this, view, ea9Var, z, z2));
+        } else {
+            qj.X(nb8Var.w2, nb8Var.v1, 1, new yw1(this, z, ea9Var, view));
         }
     }
 
     @Override
-    public final int getClassGuid() {
-        return this.a.t2;
+    public final boolean l() {
+        return true;
     }
 
     @Override
-    public final View getFragmentView() {
-        return this.a;
+    public final boolean m() {
+        return this.a.I0();
     }
 
     @Override
-    public final Activity getParentActivity() {
-        return ol.X(this.a.getContext());
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        nb8 nb8Var = this.a;
+        Paint paint = nb8Var.h2;
+        qp qpVar = nb8Var.J1;
+        float f4 = -f2;
+        float f5 = -f3;
+        qpVar.j(f4, f5, nb8Var.getMeasuredWidth() + f4, nb8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) qpVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            return;
+        }
+        canvas.drawRect(rectF, (Paint) qpVar.a);
+        canvas.drawRect(rectF, paint);
     }
 
     @Override
-    public final boolean y() {
+    public final void r() {
+        ((xhb) this.a.K1).b(false);
+    }
+
+    @Override
+    public final boolean u() {
         return false;
     }
 }

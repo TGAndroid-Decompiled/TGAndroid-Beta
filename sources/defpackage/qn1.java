@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.style.CharacterStyle;
-public final class qn1 implements jic {
+public final class qn1 implements iic {
     public final byte a;
     public final Object b;
     public final Object c;

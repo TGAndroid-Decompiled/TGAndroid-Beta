@@ -15,7 +15,7 @@ public final class vl3 implements Runnable {
         switch (b) {
             case 0:
                 for (ql3 ql3Var : cm3Var.S.f0) {
-                    ((v86) ql3Var.a.getLayoutManager()).u = false;
+                    ((u86) ql3Var.a.getLayoutManager()).u = false;
                 }
                 return;
             default:

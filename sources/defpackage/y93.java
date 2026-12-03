@@ -1,5 +1,5 @@
 package defpackage;
-public final class y93 implements gp4 {
+public final class y93 implements fp4 {
     public final byte a;
     public final Object b;
 

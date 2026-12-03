@@ -29,10 +29,10 @@ public final class eq extends aj2 {
         super.D(attributeSet, 2130968924);
         dq dqVar = this.r;
         Context context = dqVar.getContext();
-        int[] iArr = g79.g;
-        ys9 v = ys9.v(context, attributeSet, iArr, 2130968924);
+        int[] iArr = f79.g;
+        xs9 v = xs9.v(context, attributeSet, iArr, 2130968924);
         TypedArray typedArray = (TypedArray) v.c;
-        knc.k(dqVar, dqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
+        jnc.k(dqVar, dqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
         Drawable p = v.p(0);
         if (p != null) {
             dqVar.setThumb(p);

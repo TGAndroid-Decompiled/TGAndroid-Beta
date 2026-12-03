@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class gfd {
-    public static final int a = 0;
+import java.util.Arrays;
+public final class gfd implements jo {
+    public static final gfd c;
+    public final boolean a;
+    public final String b;
 
     static {
-        gfd.class.getClassLoader();
+        pib pibVar = new pib((byte) 12, false);
+        pibVar.b = Boolean.FALSE;
+        c = new gfd(pibVar);
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public gfd(pib pibVar) {
+        this.a = ((Boolean) pibVar.b).booleanValue();
+        this.b = (String) pibVar.c;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+        if (!(obj instanceof gfd)) {
+            return false;
+        }
+        gfd gfdVar = (gfd) obj;
+        if (p1f.a(null, null) && this.a == gfdVar.a && p1f.a(this.b, gfdVar.b)) {
+            return true;
+        }
+        return false;
     }
 
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

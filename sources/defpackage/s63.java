@@ -7,10 +7,10 @@ public final class s63 extends ContentObserver {
     public final byte a;
     public final Object b;
 
-    public s63(clb clbVar) {
+    public s63(blb blbVar) {
         super(new Handler());
         this.a = (byte) 0;
-        this.b = clbVar;
+        this.b = blbVar;
     }
 
     @Override
@@ -28,21 +28,21 @@ public final class s63 extends ContentObserver {
         Cursor cursor;
         switch (this.a) {
             case 0:
-                clb clbVar = (clb) this.b;
-                if (clbVar.b && (cursor = clbVar.c) != null && !cursor.isClosed()) {
-                    clbVar.a = clbVar.c.requery();
+                blb blbVar = (blb) this.b;
+                if (blbVar.b && (cursor = blbVar.c) != null && !cursor.isClosed()) {
+                    blbVar.a = blbVar.c.requery();
                     return;
                 }
                 return;
             case 1:
-                ol.d3(new vl4(this, (byte) 13));
+                ol.d3(new ul4(this, (byte) 13));
                 return;
             default:
-                ahd ahdVar = (ahd) this.b;
-                synchronized (ahdVar.d) {
-                    ahdVar.e = null;
+                zgd zgdVar = (zgd) this.b;
+                synchronized (zgdVar.d) {
+                    zgdVar.e = null;
                 }
-                ((ahd) this.b).b();
+                ((zgd) this.b).b();
                 return;
         }
     }

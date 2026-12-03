@@ -1,5 +1,5 @@
 package defpackage;
-public final class ni2 extends fz5 implements mi2 {
+public final class ni2 extends ez5 implements mi2 {
     public final pi2 e;
 
     public ni2(pi2 pi2Var) {
@@ -12,7 +12,7 @@ public final class ni2 extends fz5 implements mi2 {
     }
 
     @Override
-    public final bz5 getParent() {
+    public final az5 getParent() {
         return j();
     }
 
@@ -23,6 +23,6 @@ public final class ni2 extends fz5 implements mi2 {
 
     @Override
     public final void l(Throwable th) {
-        ((pz5) this.e).i(j());
+        ((oz5) this.e).i(j());
     }
 }

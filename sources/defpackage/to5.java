@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.os.Binder;
-public abstract class to5 extends Binder implements uo5 {
-    public static final int a = 0;
+import android.os.IInterface;
+public interface to5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

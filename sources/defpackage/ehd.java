@@ -1,29 +1,76 @@
 package defpackage;
-public final class ehd extends zq2 {
-    public final byte f;
-    public final br2 h;
 
-    public ehd(br2 br2Var, byte b) {
-        super(br2Var, (byte) 0);
-        this.f = b;
-        this.h = br2Var;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
+public final class ehd extends m35 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
+
+    public ehd(int i, yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
+        super(4, yf4Var, t35Var, u35Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
+    }
+
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+        }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        br2 br2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = br2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new vid(br2Var, i);
-            default:
-                Object[] objArr2 = br2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof dof) {
+            return (dof) queryLocalInterface;
+        }
+        return new dof(iBinder);
+    }
+
+    @Override
+    public final ab4[] f() {
+        return uvd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

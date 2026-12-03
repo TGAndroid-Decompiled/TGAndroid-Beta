@@ -1,26 +1,29 @@
 package defpackage;
-public final class dhd extends rqf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class dhd extends zq2 {
+    public final byte f;
+    public final br2 h;
 
-    public dhd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public dhd(br2 br2Var, byte b) {
+        super(br2Var, (byte) 0);
+        this.f = b;
+        this.h = br2Var;
     }
 
     @Override
-    public final Object get(int i) {
-        oef.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final Object b(int i) {
+        byte b = this.f;
+        br2 br2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = br2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new uid(br2Var, i);
+            default:
+                Object[] objArr2 = br2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

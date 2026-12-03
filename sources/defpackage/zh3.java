@@ -44,11 +44,11 @@ public final class zh3 extends e {
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.v8));
-        hashSet.add(Integer.valueOf(xtb.s8));
-        hashSet.add(Integer.valueOf(xtb.d6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
+        hashSet.add(Integer.valueOf(wtb.d6));
         rl3 rl3Var = this.a;
         if (rl3Var != null) {
             rl3Var.addThemeColorKeys(hashSet);
@@ -62,16 +62,16 @@ public final class zh3 extends e {
     @Override
     public final View createView(Context context) {
         float f;
-        mc9 mc9Var;
-        s1a s1aVar;
+        lc9 lc9Var;
+        r1a r1aVar;
         ContactsActivity contactsActivity = this.b;
         rl3 rl3Var = this.a;
         yh3[] yh3VarArr = this.f;
         this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setTitle(pf6.M0(2131753672, null));
-        ro5 ro5Var = this.parentLayout;
+        this.actionBar.setTitle(of6.M0(2131753672, null));
+        qo5 qo5Var = this.parentLayout;
         boolean z = false;
-        if (ro5Var != null && ((ActionBarLayout) ro5Var).T0) {
+        if (qo5Var != null && ((ActionBarLayout) qo5Var).T0) {
             this.actionBar.setOccupyStatusBar(false);
         }
         float f2 = 44.0f;
@@ -85,11 +85,11 @@ public final class zh3 extends e {
         a.N();
         a.I = new o20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(pf6.M0(2131745551, null));
+        a.setSearchFieldHint(of6.M0(2131745551, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
-        this.actionBar.addView(this.e, tye.e(-1, 44, 83));
+        this.actionBar.addView(this.e, sye.e(-1, 44, 83));
         this.e.setDelegate(new uu2(this));
         this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
         xh3 xh3Var = new xh3(this, context);
@@ -101,7 +101,7 @@ public final class zh3 extends e {
         while (i < yh3VarArr.length) {
             yh3 yh3Var = new yh3(this, context);
             yh3VarArr[i] = yh3Var;
-            xh3Var.addView(yh3Var, tye.c(-1.0f, -1));
+            xh3Var.addView(yh3Var, sye.c(-1.0f, -1));
             if (i == 0) {
                 yh3 yh3Var2 = yh3VarArr[i];
                 yh3Var2.a = rl3Var;
@@ -110,11 +110,11 @@ public final class zh3 extends e {
                 rl3Var.i3();
                 yk3 yk3Var = rl3Var.D0;
                 if (yk3Var != null) {
-                    s1aVar = yk3Var.b0;
+                    r1aVar = yk3Var.b0;
                 } else {
-                    s1aVar = null;
+                    r1aVar = null;
                 }
-                yh3Var2.e = s1aVar;
+                yh3Var2.e = r1aVar;
             } else {
                 f = f2;
                 if (i == 1) {
@@ -130,31 +130,31 @@ public final class zh3 extends e {
             yh3 yh3Var5 = yh3VarArr[i];
             yh3Var5.c = yh3Var5.a.getActionBar();
             yh3 yh3Var6 = yh3VarArr[i];
-            yh3Var6.addView(yh3Var6.b, tye.c(-1.0f, -1));
+            yh3Var6.addView(yh3Var6.b, sye.c(-1.0f, -1));
             ol.C2(yh3VarArr[i].c);
             yh3 yh3Var7 = yh3VarArr[i];
-            yh3Var7.addView(yh3Var7.c, tye.c(-2.0f, -1));
+            yh3Var7.addView(yh3Var7.c, sye.c(-2.0f, -1));
             yh3VarArr[i].c.setVisibility(8);
             for (int i2 = 0; i2 < 2; i2++) {
                 if (i2 == 0) {
-                    mc9Var = yh3VarArr[i].d;
+                    lc9Var = yh3VarArr[i].d;
                 } else {
-                    mc9Var = yh3VarArr[i].e;
+                    lc9Var = yh3VarArr[i].e;
                 }
-                if (mc9Var != null) {
-                    mc9Var.setClipToPadding(false);
-                    mc9Var.setOnScrollListener(new ck1(this, mc9Var.getOnScrollListener(), (byte) 3));
+                if (lc9Var != null) {
+                    lc9Var.setClipToPadding(false);
+                    lc9Var.setOnScrollListener(new ck1(this, lc9Var.getOnScrollListener(), (byte) 3));
                 }
             }
             i++;
             f2 = f;
         }
         float f3 = f2;
-        xh3Var.addView(this.actionBar, tye.c(-2.0f, -1));
+        xh3Var.addView(this.actionBar, sye.c(-2.0f, -1));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
         if (scrollSlidingTextTabStrip2 != null) {
-            scrollSlidingTextTabStrip2.a(0, pf6.M0(2131753675, null), null);
-            this.e.a(1, pf6.M0(2131753674, null), null);
+            scrollSlidingTextTabStrip2.a(0, of6.M0(2131753675, null), null);
+            this.e.a(1, of6.M0(2131753674, null), null);
             this.e.setVisibility(0);
             this.actionBar.setExtraHeight(ol.M(f3));
             int currentTabId = this.e.getCurrentTabId();
@@ -174,10 +174,10 @@ public final class zh3 extends e {
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new xub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (wub) null, xtb.I8));
-        arrayList.add(new xub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (wub) null, xtb.J8));
-        arrayList.add(new xub(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (wub) null, xtb.K8));
-        arrayList.add(new xub((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (wub) null, xtb.L8));
+        arrayList.add(new wub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (vub) null, wtb.I8));
+        arrayList.add(new wub(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (vub) null, wtb.J8));
+        arrayList.add(new wub(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (vub) null, wtb.K8));
+        arrayList.add(new wub((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (vub) null, wtb.L8));
         arrayList.addAll(this.a.getThemeDescriptions());
         arrayList.addAll(this.b.getThemeDescriptions());
         return arrayList;
@@ -189,11 +189,11 @@ public final class zh3 extends e {
     }
 
     public final void o0(TLRPC.User user) {
-        if (zg7.J2(user)) {
-            qj.t0(pf6.M0(2131751062, null), this);
+        if (yg7.J2(user)) {
+            qj.t0(of6.M0(2131751062, null), this);
         } else {
-            zg7.s1(this.currentAccount).u(user.id);
-            qj.t0(pf6.M0(2131743402, null), this);
+            yg7.s1(this.currentAccount).u(user.id);
+            qj.t0(of6.M0(2131743402, null), this);
         }
         finishFragment();
     }
@@ -246,7 +246,7 @@ public final class zh3 extends e {
                 rl3Var.onThemeColorsChanged();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         try {
             ContactsActivity contactsActivity = this.b;
@@ -254,7 +254,7 @@ public final class zh3 extends e {
                 contactsActivity.onThemeColorsChanged();
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -264,9 +264,9 @@ public final class zh3 extends e {
         for (int i = 0; i < yh3VarArr.length; i++) {
             int i2 = (int) f;
             yh3VarArr[i].d.setPinnedSectionOffsetY(i2);
-            s1a s1aVar = yh3VarArr[i].e;
-            if (s1aVar != null) {
-                s1aVar.setPinnedSectionOffsetY(i2);
+            r1a r1aVar = yh3VarArr[i].e;
+            if (r1aVar != null) {
+                r1aVar.setPinnedSectionOffsetY(i2);
             }
         }
         this.fragmentView.invalidate();
@@ -275,41 +275,41 @@ public final class zh3 extends e {
     public final void q0(TLRPC.User user) {
         if (user != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = pf6.M0(2131753677, null);
+            String M0 = of6.M0(2131753677, null);
             pd pdVar = alertDialog$Builder.a;
             pdVar.S = M0;
-            pdVar.U = ol.T2(pf6.a0("AreYouSureBlockContact2", null, 2131754104, ix2.m(0, user.first_name, user.last_name)));
-            alertDialog$Builder.j(pf6.M0(2131753678, null), new e92(this, user, (byte) 23));
-            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+            pdVar.U = ol.T2(of6.a0("AreYouSureBlockContact2", null, 2131754104, ix2.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(of6.M0(2131753678, null), new e92(this, user, (byte) 23));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
             showDialog(pdVar);
             TextView textView = (TextView) pdVar.c(-1);
             if (textView != null) {
-                vub.X(textView, xtb.q7, null);
+                uub.X(textView, wtb.q7, null);
             }
         }
     }
 
     public final void r0(boolean z) {
-        mc9 mc9Var;
+        lc9 lc9Var;
         yh3[] yh3VarArr = this.f;
         for (int i = 0; i < yh3VarArr.length; i++) {
             yh3VarArr[i].d.G0();
-            s1a s1aVar = yh3VarArr[i].e;
-            if (s1aVar != null) {
-                s1aVar.G0();
+            r1a r1aVar = yh3VarArr[i].e;
+            if (r1aVar != null) {
+                r1aVar.G0();
             }
         }
         for (int i2 = 0; i2 < 2; i2++) {
             if (i2 == 0) {
-                mc9Var = yh3VarArr[z ? 1 : 0].d;
+                lc9Var = yh3VarArr[z ? 1 : 0].d;
             } else {
-                mc9Var = yh3VarArr[z ? 1 : 0].e;
+                lc9Var = yh3VarArr[z ? 1 : 0].e;
             }
-            if (mc9Var != null) {
-                mc9Var.getAdapter();
-                mc9Var.setPinnedHeaderShadowDrawable(null);
+            if (lc9Var != null) {
+                lc9Var.getAdapter();
+                lc9Var.setPinnedHeaderShadowDrawable(null);
                 if (this.actionBar.getTranslationY() != 0.0f) {
-                    ((v86) mc9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                    ((u86) lc9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
                 }
             }
         }

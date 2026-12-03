@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
 import android.os.Looper;
-import android.view.Choreographer;
-public abstract class gi5 {
-    private static volatile Choreographer choreographer;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class gi5 implements Executor {
+    public final byte a;
+    public final Object b;
 
-    static {
-        Object rj9Var;
-        try {
-            rj9Var = new fi5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            rj9Var = new rj9(th);
-        }
-        if (rj9Var instanceof rj9) {
-            rj9Var = null;
-        }
-        fi5 fi5Var = (fi5) rj9Var;
+    public gi5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new ke9(looper, (byte) 4);
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
+    @Override
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ke9) obj).post(runnable);
+                return;
+            case 1:
+                ((ExecutorService) obj).execute(new yx9(runnable, (byte) 0));
+                return;
+            default:
+                ((ke9) obj).post(runnable);
+                return;
         }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
-        }
+    }
+
+    public gi5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

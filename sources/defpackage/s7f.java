@@ -1,3 +1,7 @@
 package defpackage;
-public final class s7f extends nad {
+
+import android.os.Binder;
+import android.os.IInterface;
+public abstract class s7f extends Binder implements zse, IInterface {
+    public static final int a = 0;
 }

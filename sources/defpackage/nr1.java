@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class nr1 implements ij7 {
+public final class nr1 implements hj7 {
     public final byte a;
     public final boolean b;
     public final Object c;

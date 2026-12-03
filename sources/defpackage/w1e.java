@@ -1,33 +1,24 @@
 package defpackage;
-public final class w1e extends lde {
-    private static final w1e zzb;
-    private int zzd;
-    private String zze = "";
 
-    static {
-        w1e w1eVar = new w1e();
-        zzb = w1eVar;
-        lde.k(w1e.class, w1eVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class w1e extends c4 {
+    public static final Parcelable.Creator<w1e> CREATOR = new z0e((byte) 2);
+    public final int a;
+    public final ArrayList b;
+
+    public w1e(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nbe(zzb);
-                }
-                return new w1e();
-            }
-            return new dme(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.p(parcel, 3, this.b);
+        v4f.s(parcel, r);
     }
 }

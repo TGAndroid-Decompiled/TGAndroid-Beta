@@ -1,28 +1,29 @@
 package defpackage;
+public final class yva implements wy2, tz2 {
+    public final wy2 a;
+    public final jz2 b;
 
-import android.graphics.Paint;
-public final class yva extends m86 {
-    public final Paint q;
-    public int r;
-    public final stb s;
-
-    public yva(ol1 ol1Var, stb stbVar) {
-        super(ol1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = stbVar;
-        this.c.setStrokeWidth(ol.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public yva(wy2 wy2Var, jz2 jz2Var) {
+        this.a = wy2Var;
+        this.b = jz2Var;
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.r = lo2.f(0.3f, xtb.v0(xtb.d6, this.s), this.m);
+    public final tz2 getCallerFrame() {
+        wy2 wy2Var = this.a;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
+        }
+        return null;
+    }
+
+    @Override
+    public final jz2 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

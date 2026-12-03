@@ -1,3 +1,10 @@
 package defpackage;
-public final class n4e extends nad {
+
+import java.util.logging.Logger;
+public abstract class n4e {
+    public static final int a = 0;
+
+    static {
+        Logger.getLogger(n4e.class.getName());
+    }
 }

@@ -20,7 +20,7 @@ public final class pf implements TextView.OnEditorActionListener {
         int b;
         int b2;
         byte b3 = this.a;
-        pd9 pd9Var = null;
+        od9 od9Var = null;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b3) {
@@ -34,7 +34,7 @@ public final class pf implements TextView.OnEditorActionListener {
                 return true;
             case 1:
                 jk1 jk1Var = (jk1) obj2;
-                p7b p7bVar = (p7b) obj;
+                o7b o7bVar = (o7b) obj;
                 if (i != 5) {
                     return false;
                 }
@@ -43,20 +43,20 @@ public final class pf implements TextView.OnEditorActionListener {
                 twoStepVerificationActivity.a0 = (byte) 1;
                 twoStepVerificationActivity.c0 = qj1Var;
                 jk1Var.G0.setLoading(true);
-                twoStepVerificationActivity.x0(new rj1(jk1Var, p7bVar, twoStepVerificationActivity, (byte) 1));
+                twoStepVerificationActivity.x0(new rj1(jk1Var, o7bVar, twoStepVerificationActivity, (byte) 1));
                 return true;
             case 2:
                 m82 m82Var = (m82) obj;
                 o82 o82Var = (o82) ((p30) obj2).e;
-                nub nubVar = o82Var.L;
+                mub mubVar = o82Var.L;
                 if (i != 5) {
                     return false;
                 }
-                View G = nubVar.G(m82Var);
+                View G = mubVar.G(m82Var);
                 if (G != null) {
-                    pd9Var = nubVar.U(G);
+                    od9Var = mubVar.U(G);
                 }
-                if (pd9Var != null && (b = pd9Var.b()) != -1) {
+                if (od9Var != null && (b = od9Var.b()) != -1) {
                     int i2 = b - o82Var.F0;
                     int i3 = o82Var.b0;
                     if (i2 == i3 - 1) {
@@ -66,42 +66,42 @@ public final class pf implements TextView.OnEditorActionListener {
                             o82Var.d.j(m82Var.getTextView());
                         }
                     } else {
-                        pd9 L = nubVar.L(b + 1);
+                        od9 L = mubVar.L(b + 1);
                         if (L != null) {
                             View view = L.a;
-                            if (view instanceof fn8) {
-                                ((fn8) view).getTextView().requestFocus();
+                            if (view instanceof en8) {
+                                ((en8) view).getTextView().requestFocus();
                             }
                         }
                     }
                 }
                 return true;
             default:
-                zm8 zm8Var = (zm8) obj;
-                cn8 cn8Var = ((an8) obj2).d;
+                ym8 ym8Var = (ym8) obj;
+                bn8 bn8Var = ((zm8) obj2).d;
                 if (i != 5) {
                     return false;
                 }
-                nub nubVar2 = cn8Var.c;
-                View G2 = nubVar2.G(zm8Var);
+                mub mubVar2 = bn8Var.c;
+                View G2 = mubVar2.G(ym8Var);
                 if (G2 != null) {
-                    pd9Var = nubVar2.U(G2);
+                    od9Var = mubVar2.U(G2);
                 }
-                if (pd9Var != null && (b2 = pd9Var.b()) != -1) {
-                    int i4 = b2 - cn8Var.o0;
-                    int i5 = cn8Var.E;
+                if (od9Var != null && (b2 = od9Var.b()) != -1) {
+                    int i4 = b2 - bn8Var.o0;
+                    int i5 = bn8Var.E;
                     if (i4 == i5 - 1) {
-                        if (i5 < cn8Var.n) {
-                            cn8Var.h0();
+                        if (i5 < bn8Var.n) {
+                            bn8Var.h0();
                         } else {
-                            ol.u1(zm8Var.getTextView());
+                            ol.u1(ym8Var.getTextView());
                         }
                     } else {
-                        pd9 L2 = cn8Var.c.L(b2 + 1);
+                        od9 L2 = bn8Var.c.L(b2 + 1);
                         if (L2 != null) {
                             View view2 = L2.a;
-                            if (view2 instanceof fn8) {
-                                ((fn8) view2).getTextView().requestFocus();
+                            if (view2 instanceof en8) {
+                                ((en8) view2).getTextView().requestFocus();
                             }
                         }
                     }

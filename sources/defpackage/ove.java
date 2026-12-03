@@ -1,12 +1,17 @@
 package defpackage;
+public final class ove implements wv7 {
+    public static final ove a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ove {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

@@ -1,31 +1,16 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class k3f extends whd {
-    public final byte c;
-    public final TaskCompletionSource d;
+import java.util.Arrays;
+public final class k3f extends dye {
+    public final byte[] c;
 
-    public k3f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public k3f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
     @Override
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                return;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                return;
-            default:
-                taskCompletionSource.setResult(bundle);
-                return;
-        }
+    public final byte[] T() {
+        return this.c;
     }
 }

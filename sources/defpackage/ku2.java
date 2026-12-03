@@ -9,10 +9,10 @@ public final class ku2 extends x11 {
             if (i >= 1) {
                 return;
             }
-            cqa.h(jg4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            bqa.h(ig4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        String b = ce9.a(x11.class).b();
+        String b = be9.a(x11.class).b();
         throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
     }
 
@@ -23,7 +23,7 @@ public final class ku2 extends x11 {
     @Override
     public final Object a(wy2 wy2Var, Object obj) {
         if (!(G(obj, true) instanceof ok1)) {
-            return gfc.a;
+            return ffc.a;
         }
         throw n();
     }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import com.google.android.gms.common.api.Status;
-public final class ne1 implements rb8 {
+public final class ne1 implements qb8 {
     public final byte a;
 
     public ne1(byte b) {

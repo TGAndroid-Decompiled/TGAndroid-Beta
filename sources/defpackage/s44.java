@@ -1,21 +1,21 @@
 package defpackage;
-public final class s44 extends ym6 {
+public final class s44 extends xm6 {
     public final byte g;
 
     @Override
-    public final void a(bxd bxdVar) {
+    public final void a(axd axdVar) {
         switch (this.g) {
             case 0:
-                bxdVar.e(this);
+                axdVar.e(this);
                 return;
             case 1:
-                bxdVar.r(this);
+                axdVar.r(this);
                 return;
             case 2:
-                bxdVar.t(this);
+                axdVar.t(this);
                 return;
             default:
-                bxdVar.u(this);
+                axdVar.u(this);
                 return;
         }
     }

@@ -8,12 +8,12 @@ public final class qt1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public qt1(hw6 hw6Var, int i, boolean z, qic qicVar) {
+    public qt1(gw6 gw6Var, int i, boolean z, pic picVar) {
         this.a = (byte) 8;
-        this.d = hw6Var;
+        this.d = gw6Var;
         this.c = i;
         this.b = z;
-        this.e = qicVar;
+        this.e = picVar;
     }
 
     @Override
@@ -29,9 +29,9 @@ public final class qt1 implements Runnable {
         this.c = i;
     }
 
-    public qt1(eta etaVar, boolean z, int i, ld2 ld2Var) {
+    public qt1(dta dtaVar, boolean z, int i, ld2 ld2Var) {
         this.a = (byte) 10;
-        this.d = etaVar;
+        this.d = dtaVar;
         this.b = z;
         this.c = i;
         this.e = ld2Var;

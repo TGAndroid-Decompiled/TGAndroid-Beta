@@ -37,7 +37,7 @@ public final class sh3 extends gg0 {
         Canvas canvas2;
         if (this.H) {
             canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), xtb.t0);
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), wtb.t0);
         } else {
             canvas2 = canvas;
         }
@@ -53,15 +53,15 @@ public final class sh3 extends gg0 {
             try {
                 this.E.draw(canvas2);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
             canvas2.restore();
         }
         if (this.F) {
-            gg0.s(this.w, ol.M(16.5f), xtb.e1);
-            gg0.s(this.w, ol.M(16.5f), xtb.i1);
-            xtb.e1.draw(canvas2);
-            xtb.i1.draw(canvas2);
+            gg0.s(this.w, ol.M(16.5f), wtb.e1);
+            gg0.s(this.w, ol.M(16.5f), wtb.i1);
+            wtb.e1.draw(canvas2);
+            wtb.i1.draw(canvas2);
         }
         this.h.h(canvas2, null);
     }

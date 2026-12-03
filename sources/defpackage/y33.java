@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class y33 implements e29 {
+public final class y33 implements d29 {
     public final byte a;
     public final nz3 b;
 
@@ -16,11 +16,11 @@ public final class y33 implements e29 {
         nz3 nz3Var = this.b;
         switch (b) {
             case 0:
-                return new o17((Context) nz3Var.b, new Object(), new rdf((byte) 28), false, (byte) 26);
+                return new n17((Context) nz3Var.b, new Object(), new qdf((byte) 28), false, (byte) 26);
             default:
                 String packageName = ((Context) nz3Var.b).getPackageName();
                 if (packageName == null) {
-                    h7d.j("Cannot return null from a non-@Nullable @Provides method");
+                    g7d.j("Cannot return null from a non-@Nullable @Provides method");
                     return null;
                 }
                 return packageName;

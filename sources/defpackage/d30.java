@@ -33,7 +33,7 @@ public final class d30 implements Runnable {
                     ol.d3(new d30(e30Var, new ArrayList(), str3));
                     return;
                 }
-                String S0 = pf6.D0().S0(lowerCase, true, false);
+                String S0 = of6.D0().S0(lowerCase, true, false);
                 if (!lowerCase.equals(S0) && S0.length() != 0) {
                     str2 = S0;
                 }
@@ -50,18 +50,18 @@ public final class d30 implements Runnable {
                 }
                 ArrayList arrayList2 = new ArrayList();
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    t87 t87Var = (t87) arrayList.get(i3);
+                    s87 s87Var = (s87) arrayList.get(i3);
                     int i4 = 0;
                     while (true) {
                         if (i4 < i2) {
                             String str4 = strArr[i4];
-                            String I0 = t87Var.I0();
+                            String I0 = s87Var.I0();
                             if (I0 != null && I0.length() != 0) {
                                 if (I0.toLowerCase().contains(str4)) {
-                                    arrayList2.add(t87Var);
+                                    arrayList2.add(s87Var);
                                 } else {
-                                    int i5 = t87Var.D;
-                                    TLRPC.Message message = t87Var.k;
+                                    int i5 = s87Var.D;
+                                    TLRPC.Message message = s87Var.k;
                                     if (i5 == 0) {
                                         document = message.media.webpage.document;
                                     } else {
@@ -89,7 +89,7 @@ public final class d30 implements Runnable {
                                         }
                                     }
                                     if (z) {
-                                        arrayList2.add(t87Var);
+                                        arrayList2.add(s87Var);
                                     }
                                 }
                             }
@@ -107,7 +107,7 @@ public final class d30 implements Runnable {
                     e30Var.e = str3;
                     e30Var.f();
                     f30Var.o1.m0(0);
-                    dn9.r(null, null, 2131747958, new Object[]{str3}, f30Var.s1);
+                    cn9.r(null, null, 2131747958, new Object[]{str3}, f30Var.s1);
                     return;
                 }
                 return;

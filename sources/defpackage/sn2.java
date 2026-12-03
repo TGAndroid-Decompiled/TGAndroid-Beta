@@ -18,7 +18,7 @@ public final class sn2 {
     public int g;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,7 +40,7 @@ public final class sn2 {
         if (i2 != -1) {
             if (i2 != 1) {
                 if (i2 != 2) {
-                    return dn9.k(i2, "Undefined color range ");
+                    return cn9.k(i2, "Undefined color range ");
                 }
                 return "Limited range";
             }
@@ -54,7 +54,7 @@ public final class sn2 {
             if (i2 != 6) {
                 if (i2 != 1) {
                     if (i2 != 2) {
-                        return dn9.k(i2, "Undefined color space ");
+                        return cn9.k(i2, "Undefined color space ");
                     }
                     return "BT601";
                 }
@@ -73,7 +73,7 @@ public final class sn2 {
                         if (i2 != 3) {
                             if (i2 != 6) {
                                 if (i2 != 7) {
-                                    return dn9.k(i2, "Undefined color transfer ");
+                                    return cn9.k(i2, "Undefined color transfer ");
                                 }
                                 return "HLG";
                             }

@@ -2,17 +2,14 @@ package defpackage;
 
 import java.util.AbstractList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.RandomAccess;
-public final class tw4 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final ew4[] b;
-    public final xw4 c;
+public final class tw4 extends AbstractList implements RandomAccess {
+    public final dw4[] a;
+    public final ww4 b;
 
-    public tw4(List list, ew4[] ew4VarArr, xw4 xw4Var) {
-        this.a = list.toArray();
-        this.b = ew4VarArr;
-        this.c = xw4Var;
+    public tw4(dw4[] dw4VarArr, ww4 ww4Var) {
+        this.a = dw4VarArr;
+        this.b = ww4Var;
     }
 
     @Override
@@ -25,43 +22,32 @@ public final class tw4 extends AbstractList implements List, RandomAccess {
 
     @Override
     public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
-        }
-        return this.c.a(this.b[i - objArr.length]);
+        return this.b.a(this.a[i]);
     }
 
     @Override
     public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i < objArr.length) {
-                if (objArr[i] == obj) {
+        dw4 dw4Var;
+        if (obj instanceof ks6) {
+            dw4Var = this.b.b((ks6) obj);
+        } else {
+            dw4Var = null;
+        }
+        if (dw4Var != null) {
+            b23 b23Var = dw4.k;
+            dw4[] dw4VarArr = this.a;
+            int binarySearch = Arrays.binarySearch(dw4VarArr, dw4Var, b23Var);
+            if (binarySearch >= 0 && dw4VarArr[binarySearch] == dw4Var) {
+                return binarySearch;
+            }
+            for (int i = 0; i < dw4VarArr.length; i++) {
+                if (dw4VarArr[i].a == dw4Var.a) {
                     return i;
                 }
-                i++;
-            } else if (obj instanceof ls6) {
-                ew4 b = this.c.b((ls6) obj);
-                ew4[] ew4VarArr = this.b;
-                if (b != null && (binarySearch = Arrays.binarySearch(ew4VarArr, b, ew4.k)) >= 0 && ew4VarArr[binarySearch] == b) {
-                    return objArr.length + binarySearch;
-                }
-                if (b != null) {
-                    for (int i2 = 0; i2 < ew4VarArr.length; i2++) {
-                        if (ew4VarArr[i2].a == b.a) {
-                            return objArr.length + i2;
-                        }
-                    }
-                    return -1;
-                }
-                return -1;
-            } else {
-                return -1;
             }
+            return -1;
         }
+        return -1;
     }
 
     @Override
@@ -71,14 +57,6 @@ public final class tw4 extends AbstractList implements List, RandomAccess {
 
     @Override
     public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return dn9.l(sb, this.b.length, "]");
+        return this.a.length;
     }
 }

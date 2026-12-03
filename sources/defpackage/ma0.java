@@ -2,23 +2,23 @@ package defpackage;
 public final class ma0 {
     public final Integer a;
     public final Object b;
-    public final wr8 c;
+    public final vr8 c;
     public final gb0 d;
 
-    public ma0(Integer num, Object obj, wr8 wr8Var, gb0 gb0Var) {
+    public ma0(Integer num, Object obj, vr8 vr8Var, gb0 gb0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = wr8Var;
+            this.c = vr8Var;
             this.d = gb0Var;
             return;
         }
-        h7d.j("Null payload");
+        g7d.j("Null payload");
         throw null;
     }
 
     public static ma0 a(Object obj) {
-        return new ma0(null, obj, wr8.a, null);
+        return new ma0(null, obj, vr8.a, null);
     }
 
     public final boolean equals(Object obj) {

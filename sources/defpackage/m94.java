@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityManager;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.WeakHashMap;
-public final class m94 extends if9 {
+public final class m94 extends hf9 {
     public final n94 f;
 
     public m94(n94 n94Var) {
@@ -84,7 +84,7 @@ public final class m94 extends if9 {
             }
             return false;
         }
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = jnc.a;
         return view.performAccessibilityAction(i2, bundle);
     }
 }

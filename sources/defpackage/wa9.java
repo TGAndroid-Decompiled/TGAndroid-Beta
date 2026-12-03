@@ -1,19 +1,42 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class wa9 extends qfc {
-    public final int n3;
+import org.telegram.tgnet.TLObject;
+public final class wa9 extends aec {
+    public static final int b = 0;
 
-    public wa9(e eVar, va9 va9Var, int i) {
-        super(eVar, va9Var, null, null);
-        this.n3 = i;
+    static {
+        aec.h(new aec());
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(ol.M(220.0f), View.MeasureSpec.getSize(i));
-        View.MeasureSpec.getSize(i2);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(zze.b(this.n3, 1, 5) * 48), 1073741824));
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        ba7 ba7Var = (ba7) view;
+        ba7Var.a((TLObject) becVar.H, becVar.A, true);
+        ba7Var.setOnClickListener(becVar.E);
+    }
+
+    @Override
+    public final boolean c(bec becVar, bec becVar2) {
+        if (becVar.C == becVar2.C) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        ba7 ba7Var = new ba7(context);
+        ba7Var.setBackground(wtb.L0(false));
+        return ba7Var;
+    }
+
+    @Override
+    public final boolean e(bec becVar, bec becVar2) {
+        if (becVar.C == becVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

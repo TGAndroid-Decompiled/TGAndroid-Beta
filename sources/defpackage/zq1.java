@@ -4,24 +4,24 @@ public final class zq1 implements Runnable {
     public final boolean b;
     public final int c;
     public final boolean d;
-    public final r99 e;
+    public final q99 e;
     public final float f;
     public final float h;
-    public final fa9 n;
-    public final t87 r;
+    public final ea9 n;
+    public final s87 r;
     public final bw1 s;
 
-    public zq1(bw1 bw1Var, boolean z, boolean z2, int i, boolean z3, r99 r99Var, float f, float f2, fa9 fa9Var, t87 t87Var) {
+    public zq1(bw1 bw1Var, boolean z, boolean z2, int i, boolean z3, q99 q99Var, float f, float f2, ea9 ea9Var, s87 s87Var) {
         this.s = bw1Var;
         this.a = z;
         this.b = z2;
         this.c = i;
         this.d = z3;
-        this.e = r99Var;
+        this.e = q99Var;
         this.f = f;
         this.h = f2;
-        this.n = fa9Var;
-        this.r = t87Var;
+        this.n = ea9Var;
+        this.r = s87Var;
     }
 
     @Override

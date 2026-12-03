@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class cg0 extends ura {
+public final class cg0 extends tra {
     public final byte N0;
 
     public cg0(Context context, byte b) {

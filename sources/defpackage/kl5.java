@@ -1,35 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 public final class kl5 {
-    public final dr4 a;
-    public final String b;
-    public final String c;
+    public final jl5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public kl5(dr4 dr4Var, String str, String str2) {
-        cr4 a = dr4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new dr4(a);
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof kl5) {
-                kl5 kl5Var = (kl5) obj;
-                if (this.a.equals(kl5Var.a) && Objects.equals(this.b, kl5Var.b) && Objects.equals(this.c, kl5Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public kl5(jl5 jl5Var, String str, Uri uri, int i) {
+        this.a = jl5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public final us5 a() {
+        return us5.q(this.b.keySet());
+    }
+
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class h9f implements xv7 {
-    public static final h9f a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+public final class h9f {
+    public final id4 a;
+    public final AtomicLong b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public h9f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new q35(context, id4.o, new gqb("mlkit:vision"), p35.c);
+                return;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new q35(context, id4.o, new gqb("mlkit:natural_language"), p35.c);
+                return;
         }
-        throw new ClassCastException();
     }
 }

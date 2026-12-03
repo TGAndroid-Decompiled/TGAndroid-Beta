@@ -33,16 +33,16 @@ public final class hg2 implements Runnable {
         this.b = str;
     }
 
-    public hg2(d75 d75Var, long j, String str, boolean z, qic qicVar) {
-        this.e = d75Var;
+    public hg2(c75 c75Var, long j, String str, boolean z, pic picVar) {
+        this.e = c75Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = qicVar;
+        this.f = picVar;
     }
 
-    public hg2(pj7 pj7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = pj7Var;
+    public hg2(oj7 oj7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = oj7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

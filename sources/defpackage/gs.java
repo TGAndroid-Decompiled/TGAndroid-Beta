@@ -30,14 +30,14 @@ public final class gs implements Application.ActivityLifecycleCallbacks {
                 this.b = false;
             }
             if (d21.a) {
-                ve4.b("switch to foreground");
+                ue4.b("switch to foreground");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((br4) it.next()).b();
+                    ((ar4) it.next()).b();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }
@@ -91,14 +91,14 @@ public final class gs implements Application.ActivityLifecycleCallbacks {
             this.c = SystemClock.elapsedRealtime();
             this.b = true;
             if (d21.a) {
-                ve4.b("switch to background");
+                ue4.b("switch to background");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((br4) it.next()).a();
+                    ((ar4) it.next()).a();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }

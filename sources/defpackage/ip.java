@@ -24,7 +24,7 @@ public final class ip implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            of6.i("Window callback may not be null");
+            nf6.i("Window callback may not be null");
             throw null;
         }
     }
@@ -47,7 +47,7 @@ public final class ip implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        e8d.a(this.a, list, menu, i);
+        d8d.a(this.a, list, menu, i);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class ip implements Window.Callback {
 
     @Override
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof d67)) {
+        if (i == 0 && !(menu instanceof c67)) {
             return false;
         }
         return this.a.onCreatePanelMenu(i, menu);
@@ -135,7 +135,7 @@ public final class ip implements Window.Callback {
 
     @Override
     public final boolean onMenuOpened(int i, Menu menu) {
-        i8d p;
+        h8d p;
         b(i, menu);
         if (i == 108 && (p = this.e.p()) != null) {
             ArrayList arrayList = p.m;
@@ -143,7 +143,7 @@ public final class ip implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    rkc.c();
+                    qkc.c();
                     return false;
                 }
             }
@@ -160,14 +160,14 @@ public final class ip implements Window.Callback {
         c(i, menu);
         np npVar = this.e;
         if (i == 108) {
-            i8d p = npVar.p();
+            h8d p = npVar.p();
             if (p != null) {
                 ArrayList arrayList = p.m;
                 if (p.l) {
                     p.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        rkc.c();
+                        qkc.c();
                     }
                 }
             }
@@ -181,35 +181,35 @@ public final class ip implements Window.Callback {
 
     @Override
     public final void onPointerCaptureChanged(boolean z) {
-        f8d.a(this.a, z);
+        e8d.a(this.a, z);
     }
 
     @Override
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        d67 d67Var;
-        if (menu instanceof d67) {
-            d67Var = (d67) menu;
+        c67 c67Var;
+        if (menu instanceof c67) {
+            c67Var = (c67) menu;
         } else {
-            d67Var = null;
+            c67Var = null;
         }
-        if (i == 0 && d67Var == null) {
+        if (i == 0 && c67Var == null) {
             return false;
         }
-        if (d67Var != null) {
-            d67Var.x = true;
+        if (c67Var != null) {
+            c67Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (d67Var != null) {
-            d67Var.x = false;
+        if (c67Var != null) {
+            c67Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        d67 d67Var = this.e.o(0).h;
-        if (d67Var != null) {
-            d(list, d67Var, i);
+        c67 c67Var = this.e.o(0).h;
+        if (c67Var != null) {
+            d(list, c67Var, i);
         } else {
             d(list, menu, i);
         }
@@ -217,7 +217,7 @@ public final class ip implements Window.Callback {
 
     @Override
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return d8d.a(this.a, searchEvent);
+        return c8d.a(this.a, searchEvent);
     }
 
     @Override

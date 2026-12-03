@@ -1,5 +1,5 @@
 package defpackage;
-public final class i32 implements md, p32, wx4 {
+public final class i32 implements md, p32, vx4 {
     public final r32 a;
 
     public i32(r32 r32Var) {

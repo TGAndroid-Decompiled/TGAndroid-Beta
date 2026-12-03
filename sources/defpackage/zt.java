@@ -33,7 +33,7 @@ public final class zt implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                ol.d3(new qt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (t87) obj2, this.c, (String) obj));
+                ol.d3(new qt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (s87) obj2, this.c, (String) obj));
                 return;
             default:
                 ol.d3(new qt((j11) obj4, (pd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
@@ -41,11 +41,11 @@ public final class zt implements RequestDelegate {
         }
     }
 
-    public zt(o oVar, int i, TLRPC.WebPage webPage, t87 t87Var, boolean z, String str) {
+    public zt(o oVar, int i, TLRPC.WebPage webPage, s87 s87Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = t87Var;
+        this.f = s87Var;
         this.c = z;
         this.g = str;
     }

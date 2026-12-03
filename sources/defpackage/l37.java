@@ -1,4 +1,4 @@
 package defpackage;
 public interface l37 {
-    void a(u07 u07Var, int i);
+    Object l(u17 u17Var, t07 t07Var, int i);
 }

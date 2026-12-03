@@ -14,8 +14,8 @@ public abstract class it2 {
         b = unsafe.objectFieldOffset(it2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public it2(s4a s4aVar) {
-        this._prev$volatile = s4aVar;
+    public it2(r4a r4aVar) {
+        this._prev$volatile = r4aVar;
     }
 
     public final void b() {

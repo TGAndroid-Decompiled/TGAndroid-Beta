@@ -1,36 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class wrc implements RequestDelegate {
+public final class wrc implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final VoIPService b;
+    public final TLRPC.Updates c;
+    public final long d;
 
-    public wrc(Object obj, Object obj2, Object obj3, byte b) {
+    public wrc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (trc) obj, tLObject, tL_error);
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 return;
             default:
-                ol.d3(new c05((Object) ((ed5) obj3), (Object) ((pd) obj2), tLObject, (TLObject) ((TL_phone.exportGroupCallInvite) obj), tL_error, (byte) 5));
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 return;
         }
     }

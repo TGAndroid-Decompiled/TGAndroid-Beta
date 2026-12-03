@@ -6,10 +6,10 @@ public final class kw1 {
     public int d;
     public boolean e;
 
-    public final boolean a(t87 t87Var) {
-        if (t87Var != null) {
-            if (t87Var.e1() != this.b) {
-                if (this.c != 0 && t87Var.c1() == this.c) {
+    public final boolean a(s87 s87Var) {
+        if (s87Var != null) {
+            if (s87Var.e1() != this.b) {
+                if (this.c != 0 && s87Var.c1() == this.c) {
                     return true;
                 }
                 return false;

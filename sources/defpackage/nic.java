@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.io.Serializable;
 public interface nic {
-    void a(Object obj, Object obj2, Object obj3, Object obj4);
+    void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
 }

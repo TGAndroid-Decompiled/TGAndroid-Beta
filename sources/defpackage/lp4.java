@@ -2,14 +2,13 @@ package defpackage;
 public final class lp4 extends xy2 {
     public Object a;
     public int b;
-    public final em4 c;
-    public em4 d;
-    public gp4 e;
-    public qx9 f;
+    public final m17 c;
+    public m17 d;
+    public fp4 e;
 
-    public lp4(em4 em4Var, wy2 wy2Var) {
+    public lp4(m17 m17Var, wy2 wy2Var) {
         super(wy2Var);
-        this.c = em4Var;
+        this.c = m17Var;
     }
 
     @Override

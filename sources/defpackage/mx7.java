@@ -1,35 +1,35 @@
 package defpackage;
 
-import org.telegram.messenger.PushListenerController;
-public final class mx7 implements Runnable {
-    public final byte a = 0;
-    public final String b;
-    public final int c;
+import android.content.DialogInterface;
+public final class mx7 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    public mx7(int i, String str) {
-        this.c = i;
-        this.b = str;
+    public mx7(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        long j = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                t31 t = tx7.h().t(pf6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                if (!zArr[0]) {
+                    sx7.g(j);
+                    return;
+                }
                 return;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                if (!zArr[0]) {
+                    sx7.g(j);
+                    return;
+                }
                 return;
         }
-    }
-
-    public mx7(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

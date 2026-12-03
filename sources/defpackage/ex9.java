@@ -1,21 +1,23 @@
 package defpackage;
 
+import java.util.List;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class ex9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class ex9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
 
-    public ex9(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
+    public ex9(List list) {
+        this.a = list;
     }
 
     @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
     }
 
     @Override
     public final void run(long j) {
-        RtpReceiver.e(this.a, j);
+        RtpSender.c(j, this.a);
     }
 }

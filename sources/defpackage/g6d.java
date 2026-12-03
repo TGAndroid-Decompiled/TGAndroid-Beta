@@ -1,15 +1,18 @@
 package defpackage;
-public final class g6d implements Comparable {
-    public final int a;
-    public final c6d b;
+public final class g6d {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-    public g6d(int i, c6d c6dVar) {
-        this.a = i;
-        this.b = c6dVar;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((g6d) obj).a);
+    public final defpackage.k63 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g6d.a():k63");
     }
 }

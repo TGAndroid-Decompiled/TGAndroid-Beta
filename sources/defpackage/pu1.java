@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.Components.r;
-public final class pu1 extends psa {
+public final class pu1 extends osa {
     public final nu1 A0;
     public final RectF B0;
     public float C0;
@@ -42,15 +42,15 @@ public final class pu1 extends psa {
     public int y0;
     public final nu1 z0;
 
-    public pu1(bw1 bw1Var, Context context, ro5 ro5Var) {
-        super(context, ro5Var);
+    public pu1(bw1 bw1Var, Context context, qo5 qo5Var) {
+        super(context, qo5Var);
         this.H0 = bw1Var;
         this.q0 = 0;
         this.t0 = new ArrayList();
         this.u0 = new ArrayList();
         this.v0 = new ArrayList();
         this.w0 = new ArrayList();
-        this.z0 = new tm5(this) {
+        this.z0 = new sm5(this) {
             public final pu1 b;
 
             {
@@ -58,9 +58,9 @@ public final class pu1 extends psa {
             }
 
             @Override
-            public final void a(nkb nkbVar, RectF rectF) {
+            public final void a(mkb mkbVar, RectF rectF) {
                 byte b = r2;
-                nkbVar.b = true;
+                mkbVar.b = true;
             }
 
             @Override
@@ -131,7 +131,7 @@ public final class pu1 extends psa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, xtb.l0(xtb.p1(f * 0.85f, bw1Var3.getThemedColor(xtb.d6))));
+                                canvas.drawRect(rectF2, wtb.l0(wtb.p1(f * 0.85f, bw1Var3.getThemedColor(wtb.d6))));
                             }
                             rl0.b(pu1Var.z0, canvas, rectF, bw1Var3.A0, pu1Var, i2);
                             ru ruVar = bw1Var3.a4;
@@ -156,7 +156,7 @@ public final class pu1 extends psa {
                 }
             }
         };
-        this.A0 = new tm5(this) {
+        this.A0 = new sm5(this) {
             public final pu1 b;
 
             {
@@ -164,9 +164,9 @@ public final class pu1 extends psa {
             }
 
             @Override
-            public final void a(nkb nkbVar, RectF rectF) {
+            public final void a(mkb mkbVar, RectF rectF) {
                 byte b = r2;
-                nkbVar.b = true;
+                mkbVar.b = true;
             }
 
             @Override
@@ -237,7 +237,7 @@ public final class pu1 extends psa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, xtb.l0(xtb.p1(f * 0.85f, bw1Var3.getThemedColor(xtb.d6))));
+                                canvas.drawRect(rectF2, wtb.l0(wtb.p1(f * 0.85f, bw1Var3.getThemedColor(wtb.d6))));
                             }
                             rl0.b(pu1Var.z0, canvas, rectF, bw1Var3.A0, pu1Var, i2);
                             ru ruVar = bw1Var3.a4;
@@ -283,13 +283,13 @@ public final class pu1 extends psa {
             }
             ht1Var.setTranslationY(i);
         }
-        fk5 fk5Var = bw1Var.L1;
-        if (fk5Var != null) {
-            fk5Var.setTranslationY(0.0f);
+        ek5 ek5Var = bw1Var.L1;
+        if (ek5Var != null) {
+            ek5Var.setTranslationY(0.0f);
         }
-        fk5 fk5Var2 = bw1Var.K1;
-        if (fk5Var2 != null) {
-            fk5Var2.setTranslationY(0.0f);
+        ek5 ek5Var2 = bw1Var.K1;
+        if (ek5Var2 != null) {
+            ek5Var2.setTranslationY(0.0f);
         }
         bw1Var.f1.setTranslationY(0.0f);
         bw1Var.R.setTranslationY(0.0f);
@@ -336,10 +336,10 @@ public final class pu1 extends psa {
         boolean z;
         boolean z2;
         bw1 bw1Var = this.H0;
-        n1d n1dVar = bw1Var.Y;
-        w25 c = n1dVar.c(drawable);
-        float B = ol.B(n1dVar.b(c));
-        float B2 = ol.B(n1dVar.a(c));
+        m1d m1dVar = bw1Var.Y;
+        v25 c = m1dVar.c(drawable);
+        float B = ol.B(m1dVar.b(c));
+        float B2 = ol.B(m1dVar.a(c));
         int i = 0;
         if (B <= 0.721f) {
             z = true;
@@ -354,9 +354,9 @@ public final class pu1 extends psa {
         }
         bw1Var.xc = z2;
         bw1Var.N.a = c;
-        b35 b35Var = bw1Var.J;
-        if (b35Var != null) {
-            Iterator it = b35Var.w.iterator();
+        a35 a35Var = bw1Var.J;
+        if (a35Var != null) {
+            Iterator it = a35Var.w.iterator();
             while (it.hasNext()) {
                 em0 em0Var = ((gm0) it.next()).h0;
                 if (em0Var != null) {
@@ -364,9 +364,9 @@ public final class pu1 extends psa {
                 }
             }
         }
-        b35 b35Var2 = bw1Var.K;
-        if (b35Var2 != null) {
-            Iterator it2 = b35Var2.w.iterator();
+        a35 a35Var2 = bw1Var.K;
+        if (a35Var2 != null) {
+            Iterator it2 = a35Var2.w.iterator();
             while (it2.hasNext()) {
                 em0 em0Var2 = ((gm0) it2.next()).h0;
                 if (em0Var2 != null) {
@@ -377,7 +377,7 @@ public final class pu1 extends psa {
         k02 k02Var = bw1Var.Z;
         if (k02Var != null) {
             if (bw1Var.T7()) {
-                i = bw1Var.getThemedColor(xtb.va);
+                i = bw1Var.getThemedColor(wtb.va);
             }
             k02Var.setOverlayColor(i);
             bw1Var.Z.invalidate();
@@ -479,7 +479,7 @@ public final class pu1 extends psa {
     public final boolean c0(View view) {
         if (view != this.M) {
             bw1 bw1Var = this.H0;
-            if (view != bw1Var.N2 && view != bw1Var.F1 && view != bw1Var.L9 && view != bw1Var.Z && view != bw1Var.Z3 && view != bw1Var.n0 && !(view instanceof kra)) {
+            if (view != bw1Var.N2 && view != bw1Var.F1 && view != bw1Var.L9 && view != bw1Var.Z && view != bw1Var.Z3 && view != bw1Var.n0 && !(view instanceof jra)) {
                 return false;
             }
             return true;
@@ -525,9 +525,9 @@ public final class pu1 extends psa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         float f;
         bw1 bw1Var = this.H0;
-        l6c l6cVar = bw1Var.n0;
-        if (view != l6cVar && ((view == null || (view != this.M && view != this.N)) && view != bw1Var.Z && !(view instanceof kra) && l6cVar != null)) {
-            f = l6cVar.getProgress() * bw1Var.n0.getContentWidth();
+        k6c k6cVar = bw1Var.n0;
+        if (view != k6cVar && ((view == null || (view != this.M && view != this.N)) && view != bw1Var.Z && !(view instanceof jra) && k6cVar != null)) {
+            f = k6cVar.getProgress() * bw1Var.n0.getContentWidth();
         } else {
             f = 0.0f;
         }
@@ -551,7 +551,7 @@ public final class pu1 extends psa {
     }
 
     public Drawable getCompactBackground() {
-        int themedColor = this.H0.getThemedColor(xtb.ua);
+        int themedColor = this.H0.getThemedColor(wtb.ua);
         ColorDrawable colorDrawable = this.G0;
         if (colorDrawable == null || colorDrawable.getColor() != themedColor) {
             this.G0 = new ColorDrawable(themedColor);
@@ -605,20 +605,20 @@ public final class pu1 extends psa {
 
     @Override
     public final void onAttachedToWindow() {
-        ro5 ro5Var;
-        ro5 ro5Var2;
-        ro5 ro5Var3;
+        qo5 qo5Var;
+        qo5 qo5Var2;
+        qo5 qo5Var3;
         wr1 wr1Var;
         super.onAttachedToWindow();
         bw1 bw1Var = this.H0;
         if (!bw1Var.ob) {
-            ro5Var = ((e) bw1Var).parentLayout;
-            if (ro5Var != null) {
-                ro5Var2 = ((e) bw1Var).parentLayout;
-                if (((ActionBarLayout) ro5Var2).b) {
+            qo5Var = ((e) bw1Var).parentLayout;
+            if (qo5Var != null) {
+                qo5Var2 = ((e) bw1Var).parentLayout;
+                if (((ActionBarLayout) qo5Var2).b) {
                     hb hbVar = this.I;
-                    ro5Var3 = ((e) bw1Var).parentLayout;
-                    hbVar.b = (FrameLayout) ro5Var3.getView().getParent().getParent().getParent().getParent();
+                    qo5Var3 = ((e) bw1Var).parentLayout;
+                    hbVar.b = (FrameLayout) qo5Var3.getView().getParent().getParent().getParent().getParent();
                 }
             }
         } else {
@@ -626,8 +626,8 @@ public final class pu1 extends psa {
         }
         this.I.c();
         bw1Var.a0.setAdjustPanLayoutHelper(this.I);
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null && ((t87Var.g4() || t87.K4(t87Var.k)) && t87Var.T == 0 && t87.B0(t87Var.k) == bw1Var.l6)) {
+        s87 s87Var = MediaController.y().v0;
+        if (s87Var != null && ((s87Var.g4() || s87.K4(s87Var.k)) && s87Var.T == 0 && s87.B0(s87Var.k) == bw1Var.l6)) {
             MediaController.y().r0(bw1Var.e6(false), bw1Var.M8, bw1Var.K8, true);
         }
         qe2 qe2Var = bw1Var.oa;
@@ -637,7 +637,7 @@ public final class pu1 extends psa {
             if (dmVar != null && (wr1Var = qe2Var.b0) != null) {
                 dmVar.b(wr1Var);
             }
-            es7.f(qe2Var.f0).b(qe2Var, 2);
+            ds7.f(qe2Var.f0).b(qe2Var, 2);
         }
         bw1Var.Wa.i();
     }
@@ -650,7 +650,7 @@ public final class pu1 extends psa {
         bw1 bw1Var = this.H0;
         qe2 qe2Var = bw1Var.oa;
         if (qe2Var != null) {
-            es7.f(qe2Var.f0).n(qe2Var, 2);
+            ds7.f(qe2Var.f0).n(qe2Var, 2);
             qe2Var.G.K();
             dm dmVar = qe2Var.l0;
             if (dmVar != null && (wr1Var = qe2Var.b0) != null) {

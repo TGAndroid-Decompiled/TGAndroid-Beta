@@ -17,7 +17,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public abstract class x61 extends View implements ptb {
+public abstract class x61 extends View implements otb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -36,7 +36,7 @@ public abstract class x61 extends View implements ptb {
     public final tn O;
     public final tn P;
     public final tn Q;
-    public w0b R;
+    public v0b R;
     public boolean S;
     public boolean T;
     public int U;
@@ -57,15 +57,15 @@ public abstract class x61 extends View implements ptb {
     public final RectF y;
 
     static {
-        int i = xtb.ck;
-        int i2 = xtb.Yj;
-        int i3 = xtb.Zj;
-        int i4 = xtb.gk;
-        int i5 = xtb.dk;
-        int i6 = xtb.ak;
-        int i7 = xtb.ek;
-        int i8 = xtb.hk;
-        int i9 = xtb.bk;
+        int i = wtb.ck;
+        int i2 = wtb.Yj;
+        int i3 = wtb.Zj;
+        int i4 = wtb.gk;
+        int i5 = wtb.dk;
+        int i6 = wtb.ak;
+        int i7 = wtb.ek;
+        int i8 = wtb.hk;
+        int i9 = wtb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
         c0 = -1L;
@@ -107,7 +107,7 @@ public abstract class x61 extends View implements ptb {
         this.w = new v61[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(xtb.w0(null, xtb.i6, false));
+        paint.setColor(wtb.w0(null, wtb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
@@ -123,13 +123,13 @@ public abstract class x61 extends View implements ptb {
         paint2.setStrokeJoin(Paint.Join.ROUND);
         tnVar.n(0.2f, 450L, j63Var);
         tnVar.B = 0.6f;
-        tnVar.u(xtb.w0(null, xtb.G6, false));
+        tnVar.u(wtb.w0(null, wtb.G6, false));
         tnVar.x(ol.o());
         tnVar.w(ol.M(32.0f));
         tnVar.b = 17;
         tnVar2.n(0.6f, 450L, j63Var);
         tnVar2.B = 0.6f;
-        tnVar2.u(xtb.w0(null, xtb.y6, false));
+        tnVar2.u(wtb.w0(null, wtb.y6, false));
         tnVar2.w(ol.M(12.0f));
         tnVar2.b = 17;
         tnVar3.n(0.2f, 450L, j63Var);
@@ -150,8 +150,8 @@ public abstract class x61 extends View implements ptb {
             if (i3 < v61VarArr.length) {
                 v61 v61Var = new v61(this);
                 v61VarArr[i3] = v61Var;
-                int v = xtb.v(xtb.w0(null, iArr[i3], false), 50331648);
-                int v2 = xtb.v(xtb.w0(null, iArr[i3], false), 822083583);
+                int v = wtb.v(wtb.w0(null, iArr[i3], false), 50331648);
+                int v2 = wtb.v(wtb.w0(null, iArr[i3], false), 822083583);
                 Typeface typeface = ol.a;
                 RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, ol.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
                 v61Var.v = radialGradient;
@@ -221,7 +221,7 @@ public abstract class x61 extends View implements ptb {
                     boolean z = this.e;
                     int[] iArr = this.f;
                     if (z) {
-                        v61Var.b = dmb.d(iArr[i], ol.M(16.0f), ol.M(16.0f), -1);
+                        v61Var.b = cmb.d(iArr[i], ol.M(16.0f), ol.M(16.0f), -1);
                     } else {
                         v61Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                     }
@@ -274,9 +274,9 @@ public abstract class x61 extends View implements ptb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        w0b w0bVar = this.R;
-        if (w0bVar != null) {
-            w0bVar.a.set(0.0f, 0.0f, ol.M(140.0f), ol.M(140.0f));
+        v0b v0bVar = this.R;
+        if (v0bVar != null) {
+            v0bVar.a.set(0.0f, 0.0f, ol.M(140.0f), ol.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -319,22 +319,22 @@ public abstract class x61 extends View implements ptb {
     @Override
     public final void updateColors() {
         try {
-            this.E.setColor(xtb.w0(null, xtb.i6, false));
+            this.E.setColor(wtb.w0(null, wtb.i6, false));
             try {
                 tn tnVar = this.N;
                 if (tnVar != null) {
-                    tnVar.u(xtb.w0(null, xtb.G6, false));
+                    tnVar.u(wtb.w0(null, wtb.G6, false));
                 }
                 tn tnVar2 = this.O;
                 if (tnVar2 != null) {
-                    tnVar2.u(xtb.w0(null, xtb.y6, false));
+                    tnVar2.u(wtb.w0(null, wtb.y6, false));
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 

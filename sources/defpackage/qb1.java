@@ -19,7 +19,7 @@ public final class qb1 implements rb1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((mu4) obj).invoke(th);
+                ((lu4) obj).invoke(th);
                 return;
             default:
                 ((fr3) obj).dispose();
@@ -34,7 +34,7 @@ public final class qb1 implements rb1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((mu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((lu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
             default:
                 return "DisposeOnCancel[" + ((fr3) obj) + ']';
         }

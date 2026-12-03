@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class mq1 extends bi8 {
+public final class mq1 extends ai8 {
     public final bw1 a;
 
     public mq1(bw1 bw1Var) {
@@ -9,7 +9,7 @@ public final class mq1 extends bi8 {
     }
 
     @Override
-    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, okc okcVar, boolean z, int i2, int i3, boolean z2) {
         if (i >= 0) {
             bw1 bw1Var = this.a;
             if (i < bw1Var.hb.size()) {
@@ -19,7 +19,7 @@ public final class mq1 extends bi8 {
     }
 
     @Override
-    public final defpackage.ii8 M(defpackage.t87 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mq1.M(t87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
+    public final defpackage.hi8 M(defpackage.s87 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mq1.M(s87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):hi8");
     }
 }

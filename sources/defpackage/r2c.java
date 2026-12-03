@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class r2c {
+public final class r2c {
+    public int a;
+    public int b;
+    public byte[] c;
+    public int[] d;
 }

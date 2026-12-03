@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class voe {
-    public static defpackage.pq4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.voe.a(android.content.Context):pq4");
+public final class voe implements wv7 {
+    public static final voe a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, new lud(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

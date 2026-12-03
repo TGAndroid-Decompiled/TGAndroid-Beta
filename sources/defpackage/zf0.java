@@ -12,7 +12,7 @@ public final class zf0 {
 
     public zf0(mm2 mm2Var) {
         this.c = 0;
-        Charset charset = kv5.a;
+        Charset charset = jv5.a;
         this.d = mm2Var;
         mm2Var.b = this;
     }
@@ -35,14 +35,14 @@ public final class zf0 {
         if (((mm2) this.d).b() == i) {
             return;
         }
-        throw wv5.e();
+        throw vv5.e();
     }
 
     public final void B(int i) {
         if ((this.a & 7) == i) {
             return;
         }
-        throw wv5.b();
+        throw vv5.b();
     }
 
     public final synchronized void C(int i) {
@@ -68,7 +68,7 @@ public final class zf0 {
     }
 
     public final synchronized void E() {
-        int max = Math.max(0, hic.g(this.a, 65536) - this.b);
+        int max = Math.max(0, gic.g(this.a, 65536) - this.b);
         int i = this.c;
         if (max >= i) {
             return;
@@ -134,11 +134,11 @@ public final class zf0 {
         return bArr;
     }
 
-    public final void e(Object obj, pz9 pz9Var, w94 w94Var) {
+    public final void e(Object obj, oz9 oz9Var, w94 w94Var) {
         int i = this.b;
         this.b = ((this.a >>> 3) << 3) | 4;
         try {
-            pz9Var.h(obj, this, w94Var);
+            oz9Var.h(obj, this, w94Var);
             if (this.a == this.b) {
                 return;
             }
@@ -148,13 +148,13 @@ public final class zf0 {
         }
     }
 
-    public final void f(Object obj, pz9 pz9Var, w94 w94Var) {
+    public final void f(Object obj, oz9 oz9Var, w94 w94Var) {
         mm2 mm2Var = (mm2) this.d;
         int v = mm2Var.v();
         if (mm2Var.a < 100) {
             int e = mm2Var.e(v);
             mm2Var.a++;
-            pz9Var.h(obj, this, w94Var);
+            oz9Var.h(obj, this, w94Var);
             mm2Var.a(0);
             mm2Var.a--;
             mm2Var.d(e);
@@ -163,7 +163,7 @@ public final class zf0 {
         throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
     }
 
-    public final void g(jv5 jv5Var) {
+    public final void g(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -171,15 +171,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Boolean.valueOf(mm2Var.f()));
+                    iv5Var.add(Boolean.valueOf(mm2Var.f()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Boolean.valueOf(mm2Var.f()));
+            iv5Var.add(Boolean.valueOf(mm2Var.f()));
             if (mm2Var.c()) {
                 return;
             }
@@ -193,12 +193,12 @@ public final class zf0 {
         return ((mm2) this.d).g();
     }
 
-    public final void i(jv5 jv5Var) {
+    public final void i(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         if ((this.a & 7) == 2) {
             do {
-                jv5Var.add(h());
+                iv5Var.add(h());
                 if (mm2Var.c()) {
                     return;
                 }
@@ -207,10 +207,10 @@ public final class zf0 {
             this.c = u;
             return;
         }
-        throw wv5.b();
+        throw vv5.b();
     }
 
-    public final void j(jv5 jv5Var) {
+    public final void j(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -220,14 +220,14 @@ public final class zf0 {
                 G(v);
                 int b = mm2Var.b() + v;
                 do {
-                    jv5Var.add(Double.valueOf(mm2Var.h()));
+                    iv5Var.add(Double.valueOf(mm2Var.h()));
                 } while (mm2Var.b() < b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Double.valueOf(mm2Var.h()));
+            iv5Var.add(Double.valueOf(mm2Var.h()));
             if (mm2Var.c()) {
                 return;
             }
@@ -236,7 +236,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void k(jv5 jv5Var) {
+    public final void k(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -244,15 +244,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.i()));
+                    iv5Var.add(Integer.valueOf(mm2Var.i()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.i()));
+            iv5Var.add(Integer.valueOf(mm2Var.i()));
             if (mm2Var.c()) {
                 return;
             }
@@ -261,9 +261,9 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final Object l(t9d t9dVar, Class cls, w94 w94Var) {
+    public final Object l(s9d s9dVar, Class cls, w94 w94Var) {
         mm2 mm2Var = (mm2) this.d;
-        switch (t9dVar.ordinal()) {
+        switch (s9dVar.ordinal()) {
             case 0:
                 B(1);
                 return Double.valueOf(mm2Var.h());
@@ -293,12 +293,12 @@ public final class zf0 {
                 return mm2Var.t();
             case 9:
             default:
-                of6.i("unsupported field type.");
+                nf6.i("unsupported field type.");
                 return null;
             case 10:
                 B(2);
-                pz9 a = y19.c.a(cls);
-                sx4 a2 = a.a();
+                oz9 a = x19.c.a(cls);
+                rx4 a2 = a.a();
                 f(a2, a, w94Var);
                 a.c(a2);
                 return a2;
@@ -325,14 +325,14 @@ public final class zf0 {
         }
     }
 
-    public final void m(jv5 jv5Var) {
+    public final void m(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.j()));
+                    iv5Var.add(Integer.valueOf(mm2Var.j()));
                     if (!mm2Var.c()) {
                         u = mm2Var.u();
                     } else {
@@ -342,17 +342,17 @@ public final class zf0 {
                 this.c = u;
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         int v = mm2Var.v();
         F(v);
         int b = mm2Var.b() + v;
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.j()));
+            iv5Var.add(Integer.valueOf(mm2Var.j()));
         } while (mm2Var.b() < b);
     }
 
-    public final void n(jv5 jv5Var) {
+    public final void n(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -362,14 +362,14 @@ public final class zf0 {
                 G(v);
                 int b = mm2Var.b() + v;
                 do {
-                    jv5Var.add(Long.valueOf(mm2Var.k()));
+                    iv5Var.add(Long.valueOf(mm2Var.k()));
                 } while (mm2Var.b() < b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Long.valueOf(mm2Var.k()));
+            iv5Var.add(Long.valueOf(mm2Var.k()));
             if (mm2Var.c()) {
                 return;
             }
@@ -378,14 +378,14 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void o(jv5 jv5Var) {
+    public final void o(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    jv5Var.add(Float.valueOf(mm2Var.l()));
+                    iv5Var.add(Float.valueOf(mm2Var.l()));
                     if (!mm2Var.c()) {
                         u = mm2Var.u();
                     } else {
@@ -395,17 +395,17 @@ public final class zf0 {
                 this.c = u;
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         int v = mm2Var.v();
         F(v);
         int b = mm2Var.b() + v;
         do {
-            jv5Var.add(Float.valueOf(mm2Var.l()));
+            iv5Var.add(Float.valueOf(mm2Var.l()));
         } while (mm2Var.b() < b);
     }
 
-    public final void p(jv5 jv5Var) {
+    public final void p(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -413,15 +413,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.m()));
+                    iv5Var.add(Integer.valueOf(mm2Var.m()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.m()));
+            iv5Var.add(Integer.valueOf(mm2Var.m()));
             if (mm2Var.c()) {
                 return;
             }
@@ -430,7 +430,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void q(jv5 jv5Var) {
+    public final void q(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -438,15 +438,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Long.valueOf(mm2Var.n()));
+                    iv5Var.add(Long.valueOf(mm2Var.n()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Long.valueOf(mm2Var.n()));
+            iv5Var.add(Long.valueOf(mm2Var.n()));
             if (mm2Var.c()) {
                 return;
             }
@@ -455,14 +455,14 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void r(jv5 jv5Var) {
+    public final void r(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
         if (i != 2) {
             if (i == 5) {
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.o()));
+                    iv5Var.add(Integer.valueOf(mm2Var.o()));
                     if (!mm2Var.c()) {
                         u = mm2Var.u();
                     } else {
@@ -472,17 +472,17 @@ public final class zf0 {
                 this.c = u;
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         int v = mm2Var.v();
         F(v);
         int b = mm2Var.b() + v;
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.o()));
+            iv5Var.add(Integer.valueOf(mm2Var.o()));
         } while (mm2Var.b() < b);
     }
 
-    public final void s(jv5 jv5Var) {
+    public final void s(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -492,14 +492,14 @@ public final class zf0 {
                 G(v);
                 int b = mm2Var.b() + v;
                 do {
-                    jv5Var.add(Long.valueOf(mm2Var.p()));
+                    iv5Var.add(Long.valueOf(mm2Var.p()));
                 } while (mm2Var.b() < b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Long.valueOf(mm2Var.p()));
+            iv5Var.add(Long.valueOf(mm2Var.p()));
             if (mm2Var.c()) {
                 return;
             }
@@ -508,7 +508,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void t(jv5 jv5Var) {
+    public final void t(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -516,15 +516,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.q()));
+                    iv5Var.add(Integer.valueOf(mm2Var.q()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.q()));
+            iv5Var.add(Integer.valueOf(mm2Var.q()));
             if (mm2Var.c()) {
                 return;
             }
@@ -533,7 +533,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void u(jv5 jv5Var) {
+    public final void u(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -541,15 +541,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Long.valueOf(mm2Var.r()));
+                    iv5Var.add(Long.valueOf(mm2Var.r()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Long.valueOf(mm2Var.r()));
+            iv5Var.add(Long.valueOf(mm2Var.r()));
             if (mm2Var.c()) {
                 return;
             }
@@ -558,7 +558,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void v(jv5 jv5Var, boolean z) {
+    public final void v(iv5 iv5Var, boolean z) {
         String s;
         int u;
         mm2 mm2Var = (mm2) this.d;
@@ -571,7 +571,7 @@ public final class zf0 {
                     B(2);
                     s = mm2Var.s();
                 }
-                jv5Var.add(s);
+                iv5Var.add(s);
                 if (mm2Var.c()) {
                     return;
                 }
@@ -580,10 +580,10 @@ public final class zf0 {
             this.c = u;
             return;
         }
-        throw wv5.b();
+        throw vv5.b();
     }
 
-    public final void w(jv5 jv5Var) {
+    public final void w(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -591,15 +591,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Integer.valueOf(mm2Var.v()));
+                    iv5Var.add(Integer.valueOf(mm2Var.v()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Integer.valueOf(mm2Var.v()));
+            iv5Var.add(Integer.valueOf(mm2Var.v()));
             if (mm2Var.c()) {
                 return;
             }
@@ -608,7 +608,7 @@ public final class zf0 {
         this.c = u;
     }
 
-    public final void x(jv5 jv5Var) {
+    public final void x(iv5 iv5Var) {
         int u;
         mm2 mm2Var = (mm2) this.d;
         int i = this.a & 7;
@@ -616,15 +616,15 @@ public final class zf0 {
             if (i == 2) {
                 int b = mm2Var.b() + mm2Var.v();
                 do {
-                    jv5Var.add(Long.valueOf(mm2Var.w()));
+                    iv5Var.add(Long.valueOf(mm2Var.w()));
                 } while (mm2Var.b() < b);
                 A(b);
                 return;
             }
-            throw wv5.b();
+            throw vv5.b();
         }
         do {
-            jv5Var.add(Long.valueOf(mm2Var.w()));
+            iv5Var.add(Long.valueOf(mm2Var.w()));
             if (mm2Var.c()) {
                 return;
             }

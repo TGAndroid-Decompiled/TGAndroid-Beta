@@ -83,7 +83,7 @@ public final class hy extends MediaCodec.Callback {
         synchronized (this.a) {
             this.d.a(i);
             zo3 zo3Var = this.o;
-            if (zo3Var != null && (x84Var = ((pq6) zo3Var.b).Y) != null) {
+            if (zo3Var != null && (x84Var = ((oq6) zo3Var.b).Y) != null) {
                 x84Var.a();
             }
         }
@@ -102,7 +102,7 @@ public final class hy extends MediaCodec.Callback {
             this.e.a(i);
             this.f.add(bufferInfo);
             zo3 zo3Var = this.o;
-            if (zo3Var != null && (x84Var = ((pq6) zo3Var.b).Y) != null) {
+            if (zo3Var != null && (x84Var = ((oq6) zo3Var.b).Y) != null) {
                 x84Var.a();
             }
         }

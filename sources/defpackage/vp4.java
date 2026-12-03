@@ -1,24 +1,14 @@
 package defpackage;
-public final class vp4 implements gp4 {
-    public final byte a;
-    public final zd9 b;
-
-    public vp4(zd9 zd9Var, byte b) {
-        this.a = b;
-        this.b = zd9Var;
-    }
+public final class vp4 extends xy2 {
+    public yd9 a;
+    public up4 b;
+    public Object c;
+    public int d;
 
     @Override
-    public final Object c(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        zd9 zd9Var = this.b;
-        switch (b) {
-            case 0:
-                zd9Var.a = obj;
-                throw new j1(this);
-            default:
-                zd9Var.a = obj;
-                throw new j1(this);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return qte.a(null, this);
     }
 }

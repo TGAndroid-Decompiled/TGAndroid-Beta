@@ -23,6 +23,6 @@ public final class i90 extends c13 {
     }
 
     public final String toString() {
-        return dn9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return cn9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

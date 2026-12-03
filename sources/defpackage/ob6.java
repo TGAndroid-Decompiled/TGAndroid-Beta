@@ -1,40 +1,25 @@
 package defpackage;
 
-import java.util.WeakHashMap;
-public final class ob6 implements Runnable {
-    public final byte a;
-    public final qb6 b;
+import android.widget.AbsListView;
+public final class ob6 implements AbsListView.OnScrollListener {
+    public final pb6 a;
 
-    public ob6(qb6 qb6Var, byte b) {
-        this.a = b;
-        this.b = qb6Var;
+    public ob6(pb6 pb6Var) {
+        this.a = pb6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qb6 qb6Var = this.b;
-        switch (b) {
-            case 0:
-                wt3 wt3Var = qb6Var.c;
-                if (wt3Var != null) {
-                    wt3Var.setListSelectionHidden(true);
-                    wt3Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                wt3 wt3Var2 = qb6Var.c;
-                if (wt3Var2 != null) {
-                    WeakHashMap weakHashMap = knc.a;
-                    if (wt3Var2.isAttachedToWindow() && qb6Var.c.getCount() > qb6Var.c.getChildCount() && qb6Var.c.getChildCount() <= qb6Var.y) {
-                        qb6Var.P.setInputMethodMode(2);
-                        qb6Var.h();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        pb6 pb6Var = this.a;
+        nb6 nb6Var = pb6Var.H;
+        zp zpVar = pb6Var.P;
+        if (i == 1 && zpVar.getInputMethodMode() != 2 && zpVar.getContentView() != null) {
+            pb6Var.L.removeCallbacks(nb6Var);
+            nb6Var.run();
         }
+    }
+
+    @Override
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

@@ -1,6 +1,14 @@
 package defpackage;
-public interface snc {
-    pnc c(Class cls, b43 b43Var);
 
-    pnc f(zj2 zj2Var, b43 b43Var);
+import java.util.LinkedHashMap;
+public final class snc {
+    public final LinkedHashMap a = new LinkedHashMap();
+
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (onc oncVar : linkedHashMap.values()) {
+            oncVar.a();
+        }
+        linkedHashMap.clear();
+    }
 }

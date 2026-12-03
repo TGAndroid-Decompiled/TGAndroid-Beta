@@ -1,5 +1,4 @@
 package defpackage;
 public abstract class e79 {
-    public static final int[] a = {16842755, 16842960, 16842961};
-    public static final int[] b = {16842755, 16842961};
+    public static final int[] a = {16843071, 16843072, 2130968781, 2130968782, 2130968865};
 }

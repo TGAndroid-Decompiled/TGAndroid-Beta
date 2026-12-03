@@ -19,10 +19,10 @@ public final class p64 {
             this.e.a.add(ephemeralMessage);
         } else if (ephemeralMessage.welcome) {
             TLRPC.TL_message b = q64.b(ephemeralMessage);
-            t87 t87Var = new t87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+            s87 s87Var = new s87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
             b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
             b.flags |= 32768;
-            this.b.a(ephemeralMessage, b, t87Var);
+            this.b.a(ephemeralMessage, b, s87Var);
         } else {
             this.d.a.add(ephemeralMessage);
         }
@@ -34,7 +34,7 @@ public final class p64 {
             this.e.a.add(ephemeralMessage);
         } else if (ephemeralMessage.welcome) {
             TLRPC.TL_message b = q64.b(ephemeralMessage);
-            this.a.a(ephemeralMessage, b, new t87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+            this.a.a(ephemeralMessage, b, new s87(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
         } else {
             this.c.a.add(ephemeralMessage);
         }

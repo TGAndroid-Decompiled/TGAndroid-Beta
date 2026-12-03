@@ -1,35 +1,21 @@
 package defpackage;
-public final class dve extends lde {
-    private static final dve zzb;
 
-    static {
-        ?? ldeVar = new lde();
-        zzb = ldeVar;
-        lde.k(dve.class, ldeVar);
-    }
-
-    public static dve n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nbe(zzb);
-                }
-                return new lde();
+import java.nio.ByteBuffer;
+public abstract class dve {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
             }
-            return new dme(zzb, "\u0004\u0000", null);
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        return (byte) 1;
+        return i2;
     }
 }

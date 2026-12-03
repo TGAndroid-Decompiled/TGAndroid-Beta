@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class ku extends v6f {
+public final class ku extends u6f {
     public final byte a;
     public final o b;
 
@@ -36,7 +36,7 @@ public final class ku extends v6f {
         switch (this.a) {
             case 0:
                 if (ol.D3()) {
-                    new b41(this.b.h0, null).i(pf6.M0(2131743833, null)).j();
+                    new b41(this.b.h0, null).i(of6.M0(2131743833, null)).j();
                     return;
                 }
                 return;

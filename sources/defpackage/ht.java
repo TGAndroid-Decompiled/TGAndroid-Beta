@@ -179,7 +179,7 @@ public final class ht implements View.OnClickListener {
                 if (nwVar != null) {
                     ol.g(nwVar.d.getText());
                     if (ol.D3()) {
-                        Toast.makeText(oVar.M, pf6.M0(2131743833, null), 0).show();
+                        Toast.makeText(oVar.M, of6.M0(2131743833, null), 0).show();
                     }
                 }
                 m8 m8Var = oVar.I;

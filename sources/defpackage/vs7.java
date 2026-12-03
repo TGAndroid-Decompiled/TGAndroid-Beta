@@ -1,13 +1,13 @@
 package defpackage;
 
 import android.app.Notification;
-import android.app.Person;
+import android.net.Uri;
 public abstract class vs7 {
-    public static Notification.MessagingStyle a(Person person) {
-        return new Notification.MessagingStyle(person);
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
-        return messagingStyle.setGroupConversation(z);
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

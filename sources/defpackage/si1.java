@@ -1,8 +1,8 @@
 package defpackage;
-public final class si1 extends xwb {
+public final class si1 extends wwb {
     @Override
     public final String c() {
-        return pf6.M0(2131752304, null);
+        return of6.M0(2131752304, null);
     }
 
     @Override

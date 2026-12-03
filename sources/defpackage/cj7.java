@@ -1,21 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class cj7 implements Runnable {
-    public final pj7 a;
-    public final int b;
-    public final ArrayList c;
-    public final boolean d;
-    public final int e;
+    public final oj7 a;
+    public final String b;
+    public final long c;
+    public final TLRPC.Reaction d;
+    public final short e;
     public final int f;
+    public final boolean h;
+    public final mic n;
 
-    public cj7(pj7 pj7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
-        this.a = pj7Var;
-        this.b = i;
-        this.c = arrayList;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public cj7(oj7 oj7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, mic micVar) {
+        this.a = oj7Var;
+        this.b = str;
+        this.c = j;
+        this.d = reaction;
+        this.e = i;
+        this.f = i2;
+        this.h = z;
+        this.n = micVar;
     }
 
     @Override

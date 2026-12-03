@@ -14,7 +14,7 @@ public final class c04 extends kp {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
         TLRPC.StickerSet stickerSet;
         o04 o04Var = this.c;
-        m95 m95Var = o04Var.t1;
+        l95 l95Var = o04Var.t1;
         a04 a04Var = o04Var.k1;
         tw twVar = o04Var.m1;
         if (twVar.getAdapter() != null && twVar.getAdapter().d(i) == 1) {
@@ -27,7 +27,7 @@ public final class c04 extends kp {
                 }
                 int size = arrayListArr[i2].size();
                 if (a04Var.c.length > 1) {
-                    size = Math.min(m95Var.J << 1, size);
+                    size = Math.min(l95Var.J << 1, size);
                 }
                 i3 += size + 2;
                 if (i < i3) {
@@ -46,6 +46,6 @@ public final class c04 extends kp {
             }
             return 5;
         }
-        return m95Var.J;
+        return l95Var.J;
     }
 }

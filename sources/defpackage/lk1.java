@@ -5,10 +5,10 @@ public final class lk1 extends t51 {
     public final byte k;
     public final Object l;
 
-    public lk1(qx8 qx8Var) {
+    public lk1(px8 px8Var) {
         super((View) null);
         this.k = (byte) 2;
-        this.l = qx8Var;
+        this.l = px8Var;
     }
 
     @Override
@@ -23,7 +23,7 @@ public final class lk1 extends t51 {
                 ((ld2) obj).r2();
                 return;
             default:
-                ((qx8) obj).invalidateSelf();
+                ((px8) obj).invalidateSelf();
                 return;
         }
     }

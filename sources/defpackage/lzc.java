@@ -1,63 +1,61 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
-public final class lzc extends bec {
-    public static final int b = 0;
+import java.util.HashSet;
+public final class lzc extends LinearLayout implements otb {
+    public final rtb a;
+    public final TextView b;
+    public final TextView c;
+    public final ImageView d;
 
-    static {
-        bec.h(new bec());
+    public lzc(Context context, rtb rtbVar) {
+        super(context);
+        setOrientation(0);
+        this.a = rtbVar;
+        setPadding(ol.M(20.0f), 0, ol.M(13.0f), 0);
+        LinearLayout j = cn9.j(context, 1);
+        j.setPadding(0, ol.M(10.0f), 0, ol.M(10.0f));
+        addView(j, sye.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(ol.o1("fonts/rmono.ttf"));
+        TextView m = np8.m(j, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.c = m;
+        m.setTextSize(1, 14.0f);
+        j.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131230878);
+        addView(imageView, sye.t(21, 21, 21, 9, 0, 0, 0));
+        updateColors();
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        float f;
-        float f2;
-        mzc mzcVar = (mzc) view;
-        String charSequence = cecVar.m.toString();
-        long j = cecVar.C;
-        int i = cecVar.A;
-        boolean z2 = cecVar.r;
-        TextView textView = mzcVar.c;
-        TextView textView2 = mzcVar.b;
-        textView2.setText(hzc.a0(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) pf6.M0(2131748522, null));
-            spannableStringBuilder.setSpan(new ye6(ol.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
-        }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(pf6.V(null, null, 2131742667, spannableStringBuilder, pf6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        float f3 = 1.0f;
-        if (z2) {
-            f = 0.5f;
-        } else {
-            f = 1.0f;
-        }
-        textView2.setAlpha(f);
-        if (z2) {
-            f2 = 0.5f;
-        } else {
-            f2 = 1.0f;
-        }
-        textView.setAlpha(f2);
-        ImageView imageView = mzcVar.d;
-        if (z2) {
-            f3 = 0.5f;
-        }
-        imageView.setAlpha(f3);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.z6));
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new mzc(context, stbVar);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = wtb.G6;
+        rtb rtbVar = this.a;
+        this.b.setTextColor(wtb.v0(i, rtbVar));
+        int i2 = wtb.z6;
+        this.c.setTextColor(wtb.v0(i2, rtbVar));
+        this.d.setColorFilter(new PorterDuffColorFilter(wtb.v0(i2, rtbVar), PorterDuff.Mode.SRC_IN));
     }
 }

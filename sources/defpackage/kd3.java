@@ -5,19 +5,19 @@ import android.os.SystemClock;
 import java.util.HashMap;
 import java.util.Iterator;
 public final class kd3 {
-    public final ll5 a;
+    public final kl5 a;
     public final HashMap b;
     public final boolean c;
     public final ld3 d;
 
-    public kd3(ld3 ld3Var, ll5 ll5Var, boolean z) {
+    public kd3(ld3 ld3Var, kl5 kl5Var, boolean z) {
         this.d = ld3Var;
-        this.a = ll5Var;
+        this.a = kl5Var;
         HashMap hashMap = new HashMap();
-        vfc n = ll5Var.a().n();
+        ufc n = kl5Var.a().n();
         while (n.hasNext()) {
             String str = (String) n.next();
-            Uri uri = (Uri) ll5Var.b.get(str);
+            Uri uri = (Uri) kl5Var.b.get(str);
             uri.getClass();
             hashMap.put(uri, new jd3(this.d, uri, str));
         }
@@ -28,19 +28,19 @@ public final class kd3 {
     public final boolean a(long j, Uri uri, String str) {
         Uri uri2;
         HashMap hashMap = this.b;
-        w2f.p(hashMap.containsKey(uri));
+        v2f.p(hashMap.containsKey(uri));
         jd3 jd3Var = (jd3) hashMap.get(uri);
         jd3Var.getClass();
         jd3Var.r = SystemClock.elapsedRealtime() + j;
         ld3 ld3Var = this.d;
-        pk5 pk5Var = ld3Var.y;
-        if (((pk5Var == null || !pk5Var.k || str != null) && f(str, false)) || ((uri2 = ld3Var.I) != null && !uri.equals(uri2))) {
+        ok5 ok5Var = ld3Var.y;
+        if (((ok5Var == null || !ok5Var.k || str != null) && f(str, false)) || ((uri2 = ld3Var.I) != null && !uri.equals(uri2))) {
             return true;
         }
-        js5 js5Var = ld3Var.E;
+        is5 is5Var = ld3Var.E;
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        for (int i = 0; i < js5Var.size(); i++) {
-            Uri b = ((ll5) js5Var.get(i)).b();
+        for (int i = 0; i < is5Var.size(); i++) {
+            Uri b = ((kl5) is5Var.get(i)).b();
             kd3 kd3Var = (kd3) ld3Var.d.get(b);
             kd3Var.getClass();
             if (!kd3Var.c(elapsedRealtime, b)) {
@@ -52,9 +52,9 @@ public final class kd3 {
         return false;
     }
 
-    public final al5 b(Uri uri) {
+    public final zk5 b(Uri uri) {
         HashMap hashMap = this.b;
-        w2f.p(hashMap.containsKey(uri));
+        v2f.p(hashMap.containsKey(uri));
         jd3 jd3Var = (jd3) hashMap.get(uri);
         jd3Var.getClass();
         return jd3Var.e;
@@ -62,7 +62,7 @@ public final class kd3 {
 
     public final boolean c(long j, Uri uri) {
         HashMap hashMap = this.b;
-        w2f.p(hashMap.containsKey(uri));
+        v2f.p(hashMap.containsKey(uri));
         jd3 jd3Var = (jd3) hashMap.get(uri);
         jd3Var.getClass();
         if (j <= jd3Var.r) {
@@ -73,7 +73,7 @@ public final class kd3 {
 
     public final void d(Uri uri, Uri uri2) {
         HashMap hashMap = this.b;
-        w2f.p(hashMap.containsKey(uri));
+        v2f.p(hashMap.containsKey(uri));
         jd3 jd3Var = (jd3) hashMap.get(uri);
         jd3Var.getClass();
         jd3Var.c(uri2);
@@ -82,7 +82,7 @@ public final class kd3 {
     public final void e(Uri uri, boolean z) {
         Uri uri2;
         HashMap hashMap = this.b;
-        w2f.p(hashMap.containsKey(uri));
+        v2f.p(hashMap.containsKey(uri));
         jd3 jd3Var = (jd3) hashMap.get(uri);
         jd3Var.getClass();
         if (z) {
@@ -95,7 +95,7 @@ public final class kd3 {
 
     public final boolean f(String str, boolean z) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        ll5 ll5Var = this.a;
+        kl5 kl5Var = this.a;
         HashMap hashMap = this.b;
         if (str != null) {
             for (jd3 jd3Var : hashMap.values()) {
@@ -108,7 +108,7 @@ public final class kd3 {
             while (true) {
                 if (it.hasNext()) {
                     jd3 jd3Var2 = (jd3) it.next();
-                    if (!jd3Var2.b.contains(ll5Var.d) && elapsedRealtime > jd3Var2.r) {
+                    if (!jd3Var2.b.contains(kl5Var.d) && elapsedRealtime > jd3Var2.r) {
                         str = (String) jd3Var2.b.iterator().next();
                         break;
                     }
@@ -121,10 +121,10 @@ public final class kd3 {
         if (str == null) {
             return false;
         }
-        Uri b = ll5Var.b();
-        w2f.p(ll5Var.b.containsKey(str));
-        ll5Var.d = str;
-        Uri b2 = ll5Var.b();
+        Uri b = kl5Var.b();
+        v2f.p(kl5Var.b.containsKey(str));
+        kl5Var.d = str;
+        Uri b2 = kl5Var.b();
         ld3 ld3Var = this.d;
         if (b.equals(ld3Var.I)) {
             ld3Var.h(b2, z);

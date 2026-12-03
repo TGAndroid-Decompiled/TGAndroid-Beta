@@ -1,41 +1,116 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import java.io.BufferedInputStream;
+import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 public abstract class y1f {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
+        String b;
+        do {
+            b = b(bufferedInputStream, arrayList);
+            if (b == null) {
+                xt3.e("Unexpected EOF in header");
+                return null;
+            }
+        } while (b.startsWith("#"));
+        return b;
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2;
-        int i3 = b & 255;
-        int i4 = b & 3;
-        if (i4 != 0) {
-            i = 2;
-            if (i4 != 1 && i4 != 2) {
-                i = b2 & 63;
+    public static java.lang.String b(java.io.BufferedInputStream r5, java.util.ArrayList r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y1f.b(java.io.BufferedInputStream, java.util.ArrayList):java.lang.String");
+    }
+
+    public static int c(String str, String str2) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt > 0) {
+                return parseInt;
             }
-        } else {
-            i = 1;
+            throw new IOException("Invalid " + str2 + ": " + parseInt);
+        } catch (NumberFormatException e) {
+            throw new IOException(ig4.q("Invalid ", str2, ": ", str), e);
         }
-        int i5 = i3 >> 3;
-        int i6 = i5 & 3;
-        if (i5 >= 16) {
-            i2 = 2500 << i6;
-        } else if (i5 >= 12) {
-            i2 = 10000 << (i5 & 1);
-        } else if (i6 == 3) {
-            i2 = 60000;
-        } else {
-            i2 = 10000 << i6;
+    }
+
+    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
+        String b = b(bufferedInputStream, arrayList);
+        if ("P5".equals(b)) {
+            int c = c(a(bufferedInputStream, arrayList), "width");
+            int c2 = c(a(bufferedInputStream, arrayList), "height");
+            int c3 = c(a(bufferedInputStream, arrayList), "maxval");
+            if (c3 == 255) {
+                Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
+                int rowBytes = createBitmap.getRowBytes();
+                byte[] bArr = new byte[rowBytes * c2];
+                ByteBuffer wrap = ByteBuffer.wrap(bArr);
+                byte[] bArr2 = new byte[c];
+                int i = 0;
+                for (int i2 = 0; i2 < c2; i2++) {
+                    int i3 = 0;
+                    while (i3 < c) {
+                        int read = bufferedInputStream.read(bArr2, i3, c - i3);
+                        if (read >= 0) {
+                            i3 += read;
+                        } else {
+                            xt3.e("Unexpected EOF");
+                            return null;
+                        }
+                    }
+                    System.arraycopy(bArr2, 0, bArr, i, c);
+                    i += rowBytes;
+                }
+                createBitmap.copyPixelsFromBuffer(wrap);
+                return createBitmap;
+            }
+            xt3.e(cn9.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
+            return null;
         }
-        return i * i2;
+        xt3.e(z00.i("Not a binary PGM (P5), got: ", b));
+        return null;
+    }
+
+    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
+        String replace;
+        if (bitmap.getConfig() == Bitmap.Config.ALPHA_8) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
+            if (list != null && !list.isEmpty()) {
+                Iterator it = list.iterator();
+                while (it.hasNext()) {
+                    String str = (String) it.next();
+                    if (str == null) {
+                        replace = "";
+                    } else {
+                        replace = str.replace('\r', ' ').replace('\n', ' ');
+                    }
+                    gZIPOutputStream.write(ig4.y("#", replace, "\n").getBytes(StandardCharsets.US_ASCII));
+                }
+            }
+            Charset charset = StandardCharsets.US_ASCII;
+            gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
+            gZIPOutputStream.write("255\n".getBytes(charset));
+            int rowBytes = bitmap.getRowBytes();
+            byte[] bArr = new byte[rowBytes * height];
+            bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
+            int i = 0;
+            int i2 = 0;
+            while (i < height) {
+                gZIPOutputStream.write(bArr, i2, width);
+                i++;
+                i2 += rowBytes;
+            }
+            return;
+        }
+        nf6.i("Only Bitmap.Config.ALPHA_8 is supported");
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class o81 extends yoa {
+public final class o81 extends xoa {
     public final p81 H0;
 
     public o81(p81 p81Var, Context context, ns2 ns2Var, int i) {

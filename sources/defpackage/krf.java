@@ -1,11 +1,6 @@
 package defpackage;
-public abstract class krf {
-    public static final int a = 0;
+public interface krf {
+    zrf zzb(Class cls);
 
-    static {
-        try {
-            jrf jrfVar = (jrf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-    }
+    boolean zzc(Class cls);
 }

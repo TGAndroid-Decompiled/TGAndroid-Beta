@@ -1,31 +1,30 @@
 package defpackage;
 
 import org.telegram.ui.LaunchActivity;
-public final class j46 implements qic {
+public final class j46 implements z78 {
     public final byte a;
-    public final caa b;
+    public final baa b;
 
-    public j46(caa caaVar, byte b) {
+    public j46(baa baaVar, byte b) {
         this.a = b;
-        this.b = caaVar;
+        this.b = baaVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void c(int i) {
         byte b = this.a;
-        caa caaVar = this.b;
-        String str = (String) obj;
+        baa baaVar = this.b;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                if (caaVar != null && "paid".equals(str)) {
-                    caaVar.run();
+                String str = LaunchActivity.C1;
+                if (i == 1) {
+                    baaVar.run();
                     return;
                 }
                 return;
             default:
-                if (caaVar != null && "paid".equals(str)) {
-                    caaVar.run();
+                if (i == 1) {
+                    baaVar.run();
                     return;
                 }
                 return;

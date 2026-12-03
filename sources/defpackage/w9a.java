@@ -1,9 +1,26 @@
 package defpackage;
-public abstract class w9a {
-    public static final int a = m6f.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final iu5 b = new iu5("PERMIT");
-    public static final iu5 c = new iu5("TAKEN");
-    public static final iu5 d = new iu5("BROKEN");
-    public static final iu5 e = new iu5("CANCELLED");
-    public static final int f = m6f.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class w9a extends r4a {
+    public final AtomicReferenceArray g;
+
+    public w9a(long j, w9a w9aVar, int i) {
+        super(j, w9aVar, i);
+        this.g = new AtomicReferenceArray(v9a.f);
+    }
+
+    @Override
+    public final int g() {
+        return v9a.f;
+    }
+
+    @Override
+    public final void h(int i, jz2 jz2Var) {
+        this.g.set(i, v9a.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    }
 }

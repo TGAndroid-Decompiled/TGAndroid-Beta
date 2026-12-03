@@ -10,9 +10,9 @@ public final class d93 implements View.OnClickListener {
     public final Object d;
     public final Object e;
 
-    public d93(b68 b68Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+    public d93(a68 a68Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
         this.a = (byte) 1;
-        this.c = b68Var;
+        this.c = a68Var;
         this.d = arrayList;
         this.e = tL_secureRequiredType;
         this.b = z;
@@ -23,12 +23,12 @@ public final class d93 implements View.OnClickListener {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.d93.onClick(android.view.View):void");
     }
 
-    public d93(z7b z7bVar, TLRPC.User user, int i, stb stbVar) {
+    public d93(y7b y7bVar, TLRPC.User user, int i, rtb rtbVar) {
         this.a = (byte) 6;
-        this.c = z7bVar;
+        this.c = y7bVar;
         this.d = user;
         this.b = i;
-        this.e = stbVar;
+        this.e = rtbVar;
     }
 
     public d93(Object obj, Object obj2, boolean z, Object obj3, byte b) {

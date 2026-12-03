@@ -1,26 +1,27 @@
 package defpackage;
-public final class k28 implements Runnable {
-    public final byte a;
-    public final m28 b;
-    public final dy c;
 
-    public k28(m28 m28Var, dy dyVar, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k28 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l28 b;
+
+    public k28(l28 l28Var, byte b) {
         this.a = b;
-        this.b = m28Var;
-        this.c = dyVar;
+        this.b = l28Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        dy dyVar = this.c;
-        m28 m28Var = this.b;
+        l28 l28Var = this.b;
         switch (b) {
             case 0:
-                m28Var.p(dyVar, true);
+                l28Var.K = null;
+                l28Var.f.f(new nf7(this, (byte) 22));
                 return;
             default:
-                m28Var.f.f(new k28(m28Var, dyVar, (byte) 0));
+                l28Var.f.f(new nf7(this, (byte) 23));
                 return;
         }
     }

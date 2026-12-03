@@ -1,11 +1,11 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 public final class o59 {
-    public byte a;
-    public int b;
-    public int c;
-    public int d;
+    public bm a;
+    public long b;
+    public Bitmap c;
+    public Paint d;
     public int e;
-    public int f;
-    public int g;
-    public int h;
 }

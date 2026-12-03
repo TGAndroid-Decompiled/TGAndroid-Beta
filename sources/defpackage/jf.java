@@ -21,7 +21,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
-public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstance.PayloadCallback {
+public final class jf implements md, kv2, nic, um7, lic, dw6, nmb, NativeInstance.PayloadCallback {
     public final byte a;
     public final int b;
     public final Object c;
@@ -36,13 +36,13 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
 
     @Override
     public final void a(Canvas canvas) {
-        qq9 qq9Var = (qq9) this.c;
-        AtomicReference atomicReference = qq9Var.E;
-        StaticLayout staticLayout = qq9Var.b;
-        ArrayList arrayList = qq9Var.x;
-        fva.h((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        pva.a(canvas, qq9Var.b);
-        om.drawAnimatedEmojis(canvas, qq9Var.b, qq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+        pq9 pq9Var = (pq9) this.c;
+        AtomicReference atomicReference = pq9Var.E;
+        StaticLayout staticLayout = pq9Var.b;
+        ArrayList arrayList = pq9Var.x;
+        eva.h((View) this.d, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        ova.a(canvas, pq9Var.b);
+        om.drawAnimatedEmojis(canvas, pq9Var.b, pq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     @Override
@@ -52,28 +52,28 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
 
     @Override
     public final void b(String str, ArrayList arrayList) {
-        tab tabVar = (tab) this.c;
+        sab sabVar = (sab) this.c;
         HashMap hashMap = (HashMap) this.d;
-        uab uabVar = tabVar.a;
-        int i = uabVar.Q;
-        HashMap hashMap2 = uabVar.J;
+        tab tabVar = sabVar.a;
+        int i = tabVar.Q;
+        HashMap hashMap2 = tabVar.J;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((dw6) arrayList.get(i2)).a;
+                String str2 = ((cw6) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    tabVar.a();
+                    sabVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        uabVar.K.add(arrayList2);
+                        tabVar.K.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                uabVar.f();
+                tabVar.f();
             }
         }
     }
@@ -81,7 +81,7 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
     @Override
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         Integer num = (Integer) number;
-        ((xq7) this.c).M0(this.b, (uq7) this.d, (cec) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+        ((wq7) this.c).M0(this.b, (tq7) this.d, (bec) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
     @Override
@@ -90,15 +90,15 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
         String str = "😀";
-        String V = t87.V(document, "😀", Integer.valueOf(i));
+        String V = s87.V(document, "😀", Integer.valueOf(i));
         if (!TextUtils.isEmpty(V)) {
             str = V;
         }
         pd pdVar = new pd(3, null, context);
         TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet = new TLRPC.TL_stickers_addStickerToSet();
-        tL_stickers_addStickerToSet.stickerset = hw6.b0(tL_messages_stickerSet.set);
-        tL_stickers_addStickerToSet.sticker = hw6.c0(document, str);
-        ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_stickers_addStickerToSet, new cv0(pdVar, i, document, obj, tL_stickers_addStickerToSet, (byte) 13));
+        tL_stickers_addStickerToSet.stickerset = gw6.b0(tL_messages_stickerSet.set);
+        tL_stickers_addStickerToSet.sticker = gw6.c0(document, str);
+        ConnectionsManager.getInstance(xgc.t0).sendRequest(tL_stickers_addStickerToSet, new cv0(pdVar, i, document, obj, tL_stickers_addStickerToSet, (byte) 13));
         try {
             pdVar.q(350L);
         } catch (Exception unused) {
@@ -121,10 +121,10 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
         switch (b) {
             case 0:
                 pj pjVar = (pj) obj2;
-                nj7 nj7Var = (nj7) obj;
+                mj7 mj7Var = (mj7) obj;
                 String trim = pjVar.getText().toString().trim();
                 if (trim.length() <= i3 && !trim.isEmpty()) {
-                    nj7Var.a(trim);
+                    mj7Var.a(trim);
                     pdVar.dismiss();
                     return;
                 }
@@ -160,7 +160,7 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
                 x21Var.postDelayed(new h21(x21Var, (byte) 2), 550L);
                 return;
             case 3:
-                ((bw1) obj2).C9(i3, (t87) obj);
+                ((bw1) obj2).C9(i3, (s87) obj);
                 return;
             case 4:
             case 5:
@@ -173,10 +173,10 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
                 return;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                ed5 ed5Var = ((ac5) obj2).n1.b;
-                ed5Var.P2.C(i3, editTextBoldCursor.getText().toString());
+                dd5 dd5Var = ((zb5) obj2).n1.b;
+                dd5Var.P2.C(i3, editTextBoldCursor.getText().toString());
                 ol.u1(editTextBoldCursor);
-                UndoView X0 = ed5Var.X0();
+                UndoView X0 = dd5Var.X0();
                 if (i3 == 0) {
                     i2 = 39;
                 } else {
@@ -194,30 +194,30 @@ public final class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstanc
                 String str = LaunchActivity.C1;
                 ArrayList arrayList = launchActivity.e0;
                 if (!arrayList.isEmpty() && ol.I1((e) z00.g(1, arrayList))) {
-                    vg6 vg6Var = new vg6(0);
-                    vg6Var.M0 = new dh(hashMap, i3, (byte) 9);
-                    launchActivity.t0(vg6Var);
+                    ug6 ug6Var = new ug6(0);
+                    ug6Var.M0 = new dh(hashMap, i3, (byte) 9);
+                    launchActivity.t0(ug6Var);
                     return;
                 }
                 return;
             case 8:
-                ((vg6) obj2).I0(900, i3, (TLRPC.User) obj);
+                ((ug6) obj2).I0(900, i3, (TLRPC.User) obj);
                 return;
             case 11:
-                ywc.O0(i3, (stb) obj, (Context) obj2);
+                xwc.O0(i3, (rtb) obj, (Context) obj2);
                 return;
             case 12:
-                ((PasscodeActivity) obj2).r0((fv7) obj, i3);
+                ((PasscodeActivity) obj2).r0((ev7) obj, i3);
                 return;
             case 15:
-                u1a u1aVar = (u1a) obj2;
+                t1a t1aVar = (t1a) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = u1aVar.getText().toString();
+                String obj4 = t1aVar.getText().toString();
                 if (obj4.length() > 12) {
-                    ol.A3(u1aVar);
+                    ol.A3(t1aVar);
                     return;
                 }
-                zg7.s1(i3).v4(fa9.d(reaction), obj4);
+                yg7.s1(i3).v4(ea9.d(reaction), obj4);
                 pdVar.dismiss();
                 return;
             case 16:

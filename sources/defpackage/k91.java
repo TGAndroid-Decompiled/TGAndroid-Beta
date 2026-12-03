@@ -21,7 +21,7 @@ public final class k91 implements View.OnClickListener {
                 TLRPC.Chat M0 = ia1Var.getMessagesController().M0(l);
                 ia1Var.M = M0;
                 if (g1 != null) {
-                    brc.l(M0, null, false, null, ia1Var.getParentActivity(), ia1Var, ia1Var.getAccountInstance());
+                    arc.l(M0, null, false, null, ia1Var.getParentActivity(), ia1Var, ia1Var.getAccountInstance());
                     return;
                 }
                 ia1Var.N = l;

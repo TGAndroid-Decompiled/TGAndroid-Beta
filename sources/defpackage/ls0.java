@@ -9,11 +9,11 @@ public final class ls0 {
     }
 
     public final void a() {
-        e25 e25Var;
+        d25 d25Var;
         os0 os0Var = this.a;
         is0 is0Var = os0Var.n;
-        e25Var = ((e) os0Var).glassEngine;
-        e25Var.g();
+        d25Var = ((e) os0Var).glassEngine;
+        d25Var.g();
         eu euVar = os0Var.c;
         if (euVar != null) {
             euVar.invalidate();

@@ -26,13 +26,13 @@ public final class xb2 implements Runnable {
     }
 
     private final void a() {
-        h66 h66Var = (h66) this.b;
-        f29 f29Var = (f29) this.c;
-        synchronized (h66Var) {
-            if (h66Var.b == null) {
-                h66Var.a.add(f29Var);
+        g66 g66Var = (g66) this.b;
+        e29 e29Var = (e29) this.c;
+        synchronized (g66Var) {
+            if (g66Var.b == null) {
+                g66Var.a.add(e29Var);
             } else {
-                h66Var.b.add(f29Var.get());
+                g66Var.b.add(e29Var.get());
             }
         }
     }
@@ -42,15 +42,15 @@ public final class xb2 implements Runnable {
         qf3 qf3Var;
         int i;
         int i2 = 4;
-        m1d m1dVar = null;
+        l1d l1dVar = null;
         switch (this.a) {
             case 0:
                 ((yb2) this.b).y.d.Q = false;
-                ((i06) this.c).run();
+                ((h06) this.c).run();
                 return;
             case 1:
                 ((yb2) this.b).y.d.P = false;
-                ((j06) this.c).run();
+                ((i06) this.c).run();
                 return;
             case 2:
                 cc2 cc2Var = ((yb2) this.b).y.d;
@@ -66,9 +66,9 @@ public final class xb2 implements Runnable {
                 return;
             case 4:
                 ld2 ld2Var = (ld2) this.b;
-                t87 t87Var = (t87) this.c;
-                if (ld2Var.T5 == t87Var && ld2Var.E8 && ld2Var.ib != null) {
-                    if (((wj8) bk8.b.get(Long.valueOf(t87Var.F0().id))) != null) {
+                s87 s87Var = (s87) this.c;
+                if (ld2Var.T5 == s87Var && ld2Var.E8 && ld2Var.ib != null) {
+                    if (((vj8) ak8.b.get(Long.valueOf(s87Var.F0().id))) != null) {
                         ld2Var.J8 = ld2Var.I8;
                         ld2Var.H8 = true;
                         ld2Var.ib.l1(ld2Var, false);
@@ -109,9 +109,9 @@ public final class xb2 implements Runnable {
                 ou0 ou0Var = (ou0) this.b;
                 Bitmap bitmap = (Bitmap) this.c;
                 if (bitmap != null) {
-                    m1dVar = new m1d(bitmap, 0, null);
+                    l1dVar = new l1d(bitmap, 0, null);
                 }
-                ou0Var.a(m1dVar);
+                ou0Var.a(l1dVar);
                 return;
             case 14:
                 ((rh2) this.b).getMessagesController().d3(0, ((TLRPC.Updates) this.c).chats.get(0).id, true);
@@ -127,7 +127,7 @@ public final class xb2 implements Runnable {
             case 16:
                 th2 th2Var = (th2) this.b;
                 w41.a(th2Var.a).b();
-                ((ni7) this.c).run();
+                ((mi7) this.c).run();
                 th2Var.dismiss();
                 return;
             case 17:
@@ -164,18 +164,18 @@ public final class xb2 implements Runnable {
                 ((nq2) this.b).p1.presentFragment(bw1.ga(((tp2) this.c).b.id));
                 return;
             case 22:
-                yy7 yy7Var = (yy7) this.b;
-                f29 f29Var = (f29) this.c;
-                if (yy7Var.b == yy7.d) {
-                    synchronized (yy7Var) {
-                        qf3Var = yy7Var.a;
-                        yy7Var.a = null;
-                        yy7Var.b = f29Var;
+                xy7 xy7Var = (xy7) this.b;
+                e29 e29Var = (e29) this.c;
+                if (xy7Var.b == xy7.d) {
+                    synchronized (xy7Var) {
+                        qf3Var = xy7Var.a;
+                        xy7Var.a = null;
+                        xy7Var.b = e29Var;
                     }
-                    qf3Var.i(f29Var);
+                    qf3Var.i(e29Var);
                     return;
                 }
-                knb.g("provide() can be called only once.");
+                jnb.g("provide() can be called only once.");
                 return;
             case 23:
                 a();
@@ -184,7 +184,7 @@ public final class xb2 implements Runnable {
                 ((ConferenceCall) this.b).lambda$processUpdates$4((TLRPC.Updates) this.c);
                 return;
             case 25:
-                ((o17) this.b).F((pu2) this.c);
+                ((n17) this.b).F((pu2) this.c);
                 return;
             case 26:
                 ((ix2) this.b).j(((Long) this.c).longValue());
@@ -199,14 +199,14 @@ public final class xb2 implements Runnable {
                     ix2Var.g0.put(Long.valueOf(user2.id), tL_contact);
                 }
                 ix2Var.d(true);
-                es7 notificationCenter = ix2Var.getNotificationCenter();
-                int i4 = zg7.s5;
+                ds7 notificationCenter = ix2Var.getNotificationCenter();
+                int i4 = yg7.s5;
                 notificationCenter.k(2, 1);
                 ix2Var.getNotificationCenter().k(25, new Object[0]);
                 return;
             case 28:
                 ix2 ix2Var2 = (ix2) this.b;
-                ws8 ws8Var = (ws8) this.c;
+                vs8 vs8Var = (vs8) this.c;
                 AccountManager accountManager = AccountManager.get(a.b);
                 try {
                     Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
@@ -217,7 +217,7 @@ public final class xb2 implements Runnable {
                         int i6 = 0;
                         while (true) {
                             if (i6 < i2) {
-                                TLRPC.User f = ygc.h(i6).f();
+                                TLRPC.User f = xgc.h(i6).f();
                                 if (f != null) {
                                     String str = account.name;
                                     i = i2;
@@ -261,7 +261,7 @@ public final class xb2 implements Runnable {
                 ix2Var2.m0.clear();
                 ix2Var2.getNotificationCenter().k(25, new Object[0]);
                 ix2Var2.A(0L, false);
-                ws8Var.run();
+                vs8Var.run();
                 return;
             default:
                 ((ix2) this.b).a((TLRPC.User) this.c);

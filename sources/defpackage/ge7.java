@@ -1,86 +1,75 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 public final class ge7 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final as7 d;
+    public final long b;
+    public final Object c;
+    public final Object d;
     public final Object e;
     public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
 
-    public ge7(as7 as7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
-        this.a = b;
-        this.d = as7Var;
-        this.e = obj;
-        this.f = obj2;
-        this.h = obj3;
-        this.n = obj4;
-        this.b = z;
-        this.c = z2;
-        this.r = obj5;
+    public ge7(z2b z2bVar, TLObject tLObject, yg7 yg7Var, TLRPC.TL_error tL_error, long j) {
+        this.a = (byte) 20;
+        this.e = z2bVar;
+        this.c = tLObject;
+        this.d = yg7Var;
+        this.f = tL_error;
+        this.b = j;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge7.a():void");
     }
 
     @Override
     public final void run() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.r;
-        boolean z2 = this.c;
-        boolean z3 = this.b;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        as7 as7Var = this.d;
-        switch (b) {
-            case 0:
-                zg7 zg7Var = (zg7) as7Var;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
-                e eVar = (e) obj3;
-                TLObject tLObject = (TLObject) obj2;
-                TLRPC.InputUser inputUser = (TLRPC.InputUser) obj;
-                if (((lg7) obj5) == null) {
-                    int i = zg7Var.currentAccount;
-                    if (z3 && !z2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    qj.c0(i, tL_error, eVar, tLObject, Boolean.valueOf(z));
-                }
-                if (z3 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
-                    zg7Var.getNotificationCenter().k(2, 8192);
-                    return;
-                }
-                return;
-            default:
-                bw1 bw1Var = (bw1) as7Var;
-                String str = (String) obj5;
-                CharacterStyle characterStyle = (CharacterStyle) obj4;
-                t87 t87Var = (t87) obj3;
-                ld2 ld2Var = (ld2) obj2;
-                rv0 rv0Var = (rv0) obj;
-                if (str.startsWith("video?")) {
-                    bw1Var.m6(characterStyle, false, t87Var, ld2Var);
-                    return;
-                } else if (z3 && !z2) {
-                    rv0Var.run();
-                    bw1Var.getParentActivity();
-                    k11.p(str);
-                    return;
-                } else {
-                    bw1Var.Y9(t87Var, false, false);
-                    rv0Var.run();
-                    bw1Var.oa(characterStyle, str, false, ld2Var, t87Var);
-                    return;
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge7.run():void");
+    }
+
+    public ge7(iu0 iu0Var, pd pdVar, TLObject tLObject, long j, pic picVar) {
+        this.a = (byte) 1;
+        this.d = iu0Var;
+        this.e = pdVar;
+        this.f = tLObject;
+        this.b = j;
+        this.c = picVar;
+    }
+
+    public ge7(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.e = obj2;
+        this.c = obj3;
+        this.f = obj4;
+    }
+
+    public ge7(Object obj, Object obj2, long j, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = j;
+        this.c = obj3;
+        this.f = obj4;
+    }
+
+    public ge7(Object obj, Object obj2, Object obj3, long j, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.b = j;
+        this.f = obj4;
+    }
+
+    public ge7(Object obj, Object obj2, Object obj3, Object obj4, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = obj3;
+        this.f = obj4;
+        this.b = j;
     }
 }

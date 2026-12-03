@@ -1,6 +1,8 @@
 package defpackage;
-public interface il5 {
-    h38 e(el5 el5Var, al5 al5Var);
 
-    h38 q();
+import android.net.Uri;
+public interface il5 {
+    void a();
+
+    boolean b(Uri uri, ld ldVar, boolean z);
 }

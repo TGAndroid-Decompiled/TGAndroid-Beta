@@ -73,19 +73,19 @@ public final class xh3 extends FrameLayout {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        ro5 ro5Var;
-        ro5 ro5Var2;
+        qo5 qo5Var;
+        qo5 qo5Var2;
         a aVar;
         a aVar2;
         super.dispatchDraw(canvas);
         zh3 zh3Var = this.n;
-        ro5Var = ((e) zh3Var).parentLayout;
-        if (ro5Var != null) {
-            ro5Var2 = ((e) zh3Var).parentLayout;
+        qo5Var = ((e) zh3Var).parentLayout;
+        if (qo5Var != null) {
+            qo5Var2 = ((e) zh3Var).parentLayout;
             aVar = ((e) zh3Var).actionBar;
             int measuredHeight = aVar.getMeasuredHeight();
             aVar2 = ((e) zh3Var).actionBar;
-            ((ActionBarLayout) ro5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
+            ((ActionBarLayout) qo5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
         }
     }
 
@@ -95,7 +95,7 @@ public final class xh3 extends FrameLayout {
         a aVar2;
         zh3 zh3Var = this.n;
         Paint paint = zh3Var.d;
-        paint.setColor(xtb.w0(null, xtb.d6, false));
+        paint.setColor(wtb.w0(null, wtb.d6, false));
         aVar = ((e) zh3Var).actionBar;
         aVar2 = ((e) zh3Var).actionBar;
         canvas.drawRect(0.0f, aVar2.getTranslationY() + aVar.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight(), paint);
@@ -125,13 +125,13 @@ public final class xh3 extends FrameLayout {
         for (int i3 = 0; i3 < yh3VarArr.length; i3++) {
             yh3 yh3Var = yh3VarArr[i3];
             if (yh3Var != null) {
-                mc9 mc9Var = yh3Var.d;
-                if (mc9Var != null) {
-                    mc9Var.setPadding(0, measuredHeight, 0, 0);
+                lc9 lc9Var = yh3Var.d;
+                if (lc9Var != null) {
+                    lc9Var.setPadding(0, measuredHeight, 0, 0);
                 }
-                s1a s1aVar = yh3VarArr[i3].e;
-                if (s1aVar != null) {
-                    s1aVar.setPadding(0, measuredHeight, 0, 0);
+                r1a r1aVar = yh3VarArr[i3].e;
+                if (r1aVar != null) {
+                    r1aVar.setPadding(0, measuredHeight, 0, 0);
                 }
             }
         }
@@ -150,7 +150,7 @@ public final class xh3 extends FrameLayout {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ro5 ro5Var;
+        qo5 qo5Var;
         float f;
         float f2;
         a aVar;
@@ -166,9 +166,9 @@ public final class xh3 extends FrameLayout {
         int i;
         zh3 zh3Var = this.n;
         yh3[] yh3VarArr = zh3Var.f;
-        ro5Var = ((e) zh3Var).parentLayout;
+        qo5Var = ((e) zh3Var).parentLayout;
         boolean z4 = false;
-        if (((ActionBarLayout) ro5Var).h() || a()) {
+        if (((ActionBarLayout) qo5Var).h() || a()) {
             return false;
         }
         if (motionEvent != null) {

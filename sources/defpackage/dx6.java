@@ -1,23 +1,30 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class dx6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import android.os.Bundle;
+public final class dx6 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public static synchronized void a(String str) {
-        synchronized (dx6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    static {
+        String str = gic.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (dx6.class) {
-            str = b;
+    public static dx6 a(Bundle bundle) {
+        Bundle o = gic.o(bundle.getBundle(a));
+        bundle.getBoolean(b, false);
+        bundle.getBoolean(c, false);
+        bundle.getBoolean(d, false);
+        if (o == null) {
+            o = Bundle.EMPTY;
         }
-        return str;
+        ?? obj = new Object();
+        new Bundle(o);
+        return obj;
     }
 }

@@ -15,7 +15,7 @@ public final class up {
     }
 
     public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, g79.i, i, 0);
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, f79.i, i, 0);
         try {
             boolean z = true;
             if (obtainStyledAttributes.hasValue(14)) {
@@ -30,10 +30,10 @@ public final class up {
     }
 
     public final void b(boolean z) {
-        ((xqe) this.b.a).b(z);
+        ((wqe) this.b.a).b(z);
     }
 
     public final void c(boolean z) {
-        ((xqe) this.b.a).c(z);
+        ((wqe) this.b.a).c(z);
     }
 }

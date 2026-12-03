@@ -27,7 +27,7 @@ public abstract class DictationLid {
         long j2;
         Context applicationContext = context.getApplicationContext();
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
-        if (System.currentTimeMillis() - zg7.e1().getLong("tinylid_checked", 0L) > 3600000) {
+        if (System.currentTimeMillis() - yg7.e1().getLong("tinylid_checked", 0L) > 3600000) {
             z3 = true;
         } else {
             z3 = false;
@@ -70,7 +70,7 @@ public abstract class DictationLid {
     }
 
     public static void b() {
-        zg7.e1().edit().remove("tinylid_lang").apply();
+        yg7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static void c() {
@@ -133,7 +133,7 @@ public abstract class DictationLid {
             }
             long nativeLoad = nativeLoad(bArr);
             if (nativeLoad == 0) {
-                ve4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
+                ue4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
             } else {
                 long j2 = c;
                 d = nativeLanguages(nativeLoad);
@@ -141,7 +141,7 @@ public abstract class DictationLid {
                 if (j2 != 0) {
                     nativeFree(j2);
                 }
-                ve4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                ue4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
             }
             fileInputStream.close();
         } finally {
@@ -178,12 +178,12 @@ public abstract class DictationLid {
         if (c == 0) {
             return;
         }
-        a.execute(new et6(bArr, i2, lp3Var, str, (byte) 22));
+        a.execute(new dt6(bArr, i2, lp3Var, str, (byte) 22));
     }
 
     public static void j(String str) {
-        if (str != null && !str.equals(zg7.e1().getString("tinylid_lang", null))) {
-            zg7.e1().edit().putString("tinylid_lang", str).apply();
+        if (str != null && !str.equals(yg7.e1().getString("tinylid_lang", null))) {
+            yg7.e1().edit().putString("tinylid_lang", str).apply();
         }
     }
 

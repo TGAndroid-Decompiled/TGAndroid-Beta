@@ -8,7 +8,7 @@ public interface e84 {
 
     d84 d();
 
-    gu4 f(byte[] bArr);
+    fu4 f(byte[] bArr);
 
     byte[] g();
 
@@ -16,7 +16,7 @@ public interface e84 {
 
     void j(byte[] bArr);
 
-    void l(sfd sfdVar);
+    void l(rfd rfdVar);
 
     byte[] o(byte[] bArr, byte[] bArr2);
 
@@ -28,7 +28,7 @@ public interface e84 {
 
     int u();
 
-    void v(byte[] bArr, ol8 ol8Var);
+    void v(byte[] bArr, nl8 nl8Var);
 
     boolean z(String str, byte[] bArr);
 }

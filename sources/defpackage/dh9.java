@@ -1,71 +1,37 @@
 package defpackage;
 
+import android.net.Uri;
 import java.util.ArrayList;
-public final class dh9 extends fh9 implements i83 {
-    public final t4a f;
+public final class dh9 extends eh9 {
+    public final w79 f;
+    public final xt8 h;
 
-    public dh9(dr4 dr4Var, js5 js5Var, t4a t4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(dr4Var, js5Var, t4aVar, arrayList, arrayList2, arrayList3);
-        this.f = t4aVar;
-    }
-
-    @Override
-    public final boolean H() {
-        return this.f.j();
-    }
-
-    @Override
-    public final long Q() {
-        return this.f.d;
-    }
-
-    @Override
-    public final long W(long j) {
-        return this.f.e(j);
-    }
-
-    @Override
-    public final long Y(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override
-    public final long f(long j) {
-        return this.f.h(j);
-    }
-
-    @Override
-    public final long k(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override
-    public final long l(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override
-    public final long o(long j, long j2) {
-        t4a t4aVar = this.f;
-        if (t4aVar.f != null) {
-            return -9223372036854775807L;
+    public dh9(cr4 cr4Var, is5 is5Var, w4a w4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(cr4Var, is5Var, w4aVar, arrayList, arrayList2, arrayList3);
+        w79 w79Var;
+        Uri.parse(((uh0) is5Var.get(0)).a);
+        long j = w4aVar.e;
+        if (j <= 0) {
+            w79Var = null;
+        } else {
+            w79Var = new w79(w4aVar.d, j, null);
         }
-        long c = t4aVar.c(j, j2) + t4aVar.d(j, j2);
-        return (t4aVar.f(c, j) + t4aVar.h(c)) - t4aVar.i;
+        this.f = w79Var;
+        this.h = w79Var == null ? new xt8(new w79(0L, -1L, null), (byte) 17) : null;
     }
 
     @Override
-    public final x79 v(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override
-    public final long w(long j, long j2) {
-        return this.f.g(j, j2);
+    public final String a() {
+        return null;
     }
 
     @Override
     public final i83 b() {
-        return this;
+        return this.h;
+    }
+
+    @Override
+    public final w79 c() {
+        return this.f;
     }
 }

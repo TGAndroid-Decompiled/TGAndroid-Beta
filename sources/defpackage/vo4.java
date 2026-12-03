@@ -1,45 +1,40 @@
 package defpackage;
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-public final class vo4 extends Animation {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final cp4 e;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+public final class vo4 extends ArrayAdapter {
+    public final bp4 a;
 
-    public vo4(cp4 cp4Var, float f, float f2, int i, byte b) {
-        this.a = b;
-        this.e = cp4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+    public vo4(bp4 bp4Var, Context context) {
+        super(context, 0);
+        this.a = bp4Var;
     }
 
     @Override
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        int i = this.d;
-        cp4 cp4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
-        switch (b) {
-            case 0:
-                float A = jg4.A(f2, f3, f, f3);
-                cp4Var.getClass();
-                cp4Var.i.setX(A + (cp4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                cp4Var.l.setAlpha(f4);
-                cp4Var.j.setAlpha(f4);
-                return;
-            default:
-                float A2 = jg4.A(f2, f3, f, f3);
-                cp4Var.getClass();
-                cp4Var.i.setX(A2 + (cp4Var.f.getWidth() - i));
-                cp4Var.l.setAlpha(f);
-                cp4Var.j.setAlpha(f);
-                return;
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        bp4 bp4Var = this.a;
+        ap4 ap4Var = bp4Var.q;
+        MenuItem menuItem = (MenuItem) getItem(i);
+        int width = bp4Var.I.getWidth();
+        boolean z = false;
+        if (view != null) {
+            int i2 = ap4Var.b;
+            if (ap4Var.e.Q.j != null) {
+                z = true;
+            }
+            dp4.e(view, menuItem, z);
+        } else {
+            dp4 dp4Var = ap4Var.e.Q;
+            Context context = ap4Var.d;
+            qo4 qo4Var = dp4.p;
+            view = dp4Var.b(context, menuItem, true, false, false);
+            int i3 = ap4Var.c;
+            view.setPadding(i3, 0, i3, 0);
         }
+        view.setMinimumWidth(width);
+        return view;
     }
 }

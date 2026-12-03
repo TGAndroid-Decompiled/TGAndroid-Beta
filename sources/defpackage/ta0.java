@@ -11,7 +11,7 @@ public final class ta0 {
             this.b = arrayList;
             return;
         }
-        h7d.j("Null userAgent");
+        g7d.j("Null userAgent");
         throw null;
     }
 

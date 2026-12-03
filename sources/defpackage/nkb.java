@@ -1,29 +1,10 @@
 package defpackage;
-public final class nkb {
-    public static final nkb c = new nkb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+public interface nkb {
+    void E(byte[] bArr, int i, int i2, mkb mkbVar, kv2 kv2Var);
 
-    public nkb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
-    }
+    int K();
 
-    public final void a(long j) {
-        this.a = hw6.r(this.a, j);
-    }
+    void reset();
 
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
-        }
-        a(j);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
-    }
+    dkb s(int i, int i2, byte[] bArr);
 }

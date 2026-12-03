@@ -28,12 +28,12 @@ public final class ym2 implements Runnable {
         switch (b) {
             case 0:
                 an2 an2Var = (an2) ((zm2) obj).b;
-                wdb wdbVar = an2Var.n;
-                if (wdbVar != null) {
-                    if (wdbVar.k0 != i3 || wdbVar.l0 != i2 || wdbVar.Q != i) {
-                        wdbVar.k0 = i3;
-                        wdbVar.l0 = i2;
-                        wdbVar.Q = i;
+                vdb vdbVar = an2Var.n;
+                if (vdbVar != null) {
+                    if (vdbVar.k0 != i3 || vdbVar.l0 != i2 || vdbVar.Q != i) {
+                        vdbVar.k0 = i3;
+                        vdbVar.l0 = i2;
+                        vdbVar.Q = i;
                         TextureView textureView = an2Var.e;
                         if (textureView != null) {
                             textureView.requestLayout();
@@ -45,18 +45,18 @@ public final class ym2 implements Runnable {
                 }
                 return;
             case 1:
-                pj7 pj7Var = (pj7) obj;
+                oj7 oj7Var = (oj7) obj;
                 SQLitePreparedStatement sQLitePreparedStatement = null;
                 try {
                     try {
-                        sQLitePreparedStatement = pj7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement = oj7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindInteger(1, i3);
                         sQLitePreparedStatement.bindInteger(2, i2);
                         sQLitePreparedStatement.bindInteger(3, i);
                         sQLitePreparedStatement.step();
                     } catch (Exception e) {
-                        pj7Var.p(e, true);
+                        oj7Var.p(e, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -70,15 +70,15 @@ public final class ym2 implements Runnable {
                     throw th;
                 }
             case 2:
-                yn9 yn9Var = (yn9) obj;
-                View J4 = yn9Var.J4(i3);
-                if (J4 instanceof yrb) {
-                    yn9Var.v3.a0(i2, i, (yrb) J4);
+                xn9 xn9Var = (xn9) obj;
+                View J4 = xn9Var.J4(i3);
+                if (J4 instanceof xrb) {
+                    xn9Var.v3.a0(i2, i, (xrb) J4);
                     return;
                 }
                 return;
             default:
-                ((on9) obj).b.F4(i3, i2, i);
+                ((nn9) obj).b.F4(i3, i2, i);
                 return;
         }
     }

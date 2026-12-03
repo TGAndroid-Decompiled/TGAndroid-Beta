@@ -1,36 +1,97 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class whe extends zfe {
-    public final transient iie s;
-    public final transient cie w;
+import java.math.RoundingMode;
+import java.util.Arrays;
+public final class whe {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public whe(iie iieVar, cie cieVar) {
-        super((byte) 5);
-        this.s = iieVar;
-        this.w = cieVar;
+    public whe(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (aje.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (((length - 1) & length) != 0) {
+                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                        }
+                    case 2:
+                    case 3:
+                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+                this.d = numberOfLeadingZeros;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                int i = 1 << (3 - numberOfTrailingZeros);
+                this.e = i;
+                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                this.c = length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i];
+                for (int i2 = 0; i2 < this.f; i2++) {
+                    int i3 = this.d;
+                    RoundingMode roundingMode2 = RoundingMode.CEILING;
+                    zArr[odf.a(i2 << 3, i3)] = true;
+                }
+                this.h = z;
+                return;
+            }
+            throw new IllegalArgumentException("x (0) must be > 0");
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(cn9.k(cArr.length, "Illegal alphabet length "), e);
+        }
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof whe) {
+            whe wheVar = (whe) obj;
+            if (this.h == wheVar.h && Arrays.equals(this.b, wheVar.b)) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (true != this.h) {
+            i = 1237;
+        } else {
+            i = 1231;
+        }
+        return hashCode + i;
     }
 
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
+    public final String toString() {
+        return this.a;
     }
 
-    @Override
-    public final int size() {
-        return this.s.h;
+    public whe(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.whe.<init>(java.lang.String, char[]):void");
     }
 }

@@ -20,13 +20,13 @@ public final class d7 extends hl2 {
             case 0:
                 return ((r7) obj).c.b.s0;
             case 1:
-                return xtb.v0(xtb.Bf, (stb) obj);
+                return wtb.v0(wtb.Bf, (rtb) obj);
             case 2:
-                return xtb.v0(xtb.Bf, ((f44) obj).H.a2);
+                return wtb.v0(wtb.Bf, ((f44) obj).H.a2);
             case 3:
-                return xtb.v0(xtb.Q5, ((n1a) obj).e);
+                return wtb.v0(wtb.Q5, ((m1a) obj).e);
             default:
-                return xtb.v0(xtb.Bf, ((p5a) obj).G.a1);
+                return wtb.v0(wtb.Bf, ((o5a) obj).G.a1);
         }
     }
 
@@ -35,17 +35,17 @@ public final class d7 extends hl2 {
         this.i = frameLayout;
     }
 
-    public d7(stb stbVar) {
+    public d7(rtb rtbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = stbVar;
+        this.i = rtbVar;
         this.f = ol.M(7.0f);
     }
 
-    public d7(p5a p5aVar) {
+    public d7(o5a o5aVar) {
         super(1.25f);
         this.h = (byte) 4;
-        this.i = p5aVar;
+        this.i = o5aVar;
         this.f = ol.M(7.0f);
     }
 }

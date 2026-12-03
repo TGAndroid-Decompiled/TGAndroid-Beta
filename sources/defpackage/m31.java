@@ -22,7 +22,7 @@ public class m31 extends View {
     public long w;
     public final RectF x;
 
-    public m31(Context context, stb stbVar) {
+    public m31(Context context, rtb rtbVar) {
         super(context);
         this.r = 1.0f;
         this.x = new RectF();
@@ -35,7 +35,7 @@ public class m31 extends View {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(ol.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(xtb.v0(xtb.yj, stbVar));
+        setColor(wtb.v0(wtb.yj, rtbVar));
     }
 
     @Override
@@ -93,7 +93,7 @@ public class m31 extends View {
                 textPaint.setAlpha((int) (alpha * f4));
             }
             canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), ny6.B(1.0f, this.r, ol.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ol.M(0.5f));
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), my6.B(1.0f, this.r, ol.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ol.M(0.5f));
             this.f.draw(canvas);
             if (this.r != 1.0f) {
                 textPaint.setAlpha(alpha);

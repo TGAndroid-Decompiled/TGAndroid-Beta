@@ -18,12 +18,12 @@ public final class jz1 implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public final boolean onPreDraw() {
-        pda pdaVar;
+        oda odaVar;
         vy1 vy1Var = this.a;
         vy1Var.getViewTreeObserver().removeOnPreDrawListener(this);
         ChatActivityEnterView chatActivityEnterView = this.d;
         vx1 vx1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == vy1Var && (pdaVar = chatActivityEnterView.q0) != null && pdaVar.getVisibility() != 0) {
+        if (chatActivityEnterView.F0 == vy1Var && (odaVar = chatActivityEnterView.q0) != null && odaVar.getVisibility() != 0) {
             float left = (this.b - vy1Var.getLeft()) - chatActivityEnterView.I;
             float left2 = this.c - vx1Var.getLeft();
             ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);

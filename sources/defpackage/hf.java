@@ -33,7 +33,7 @@ public final class hf implements TextView.OnEditorActionListener {
         switch (b) {
             case 0:
                 pj pjVar = (pj) editTextBoldCursor;
-                nj7 nj7Var = (nj7) obj;
+                mj7 mj7Var = (mj7) obj;
                 if (i != 6) {
                     return false;
                 }
@@ -41,7 +41,7 @@ public final class hf implements TextView.OnEditorActionListener {
                 if (obj2.length() > i2) {
                     ol.A3(pjVar);
                 } else {
-                    nj7Var.a(obj2);
+                    mj7Var.a(obj2);
                     pd pdVar = pdVarArr[0];
                     if (pdVar != null) {
                         pdVar.dismiss();

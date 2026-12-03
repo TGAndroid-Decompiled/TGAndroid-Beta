@@ -1,51 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class bk5 extends View implements in4 {
-    public final tn a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class bk5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fk5 b;
 
-    public bk5(Activity activity) {
-        super(activity);
-        tn tnVar = new tn(true, true, true);
-        this.a = tnVar;
-        tnVar.n(0.35f, 300L, j63.h);
-        tnVar.u(-1);
-        tnVar.w(ol.M(14.0f));
-        tnVar.s(ol.M(1.4f), ol.M(0.4f), 1275068416);
-        tnVar.b = 1;
-        tnVar.setCallback(this);
-        tnVar.N = ol.q.x;
+    public bk5(fk5 fk5Var, byte b) {
+        this.a = b;
+        this.b = fk5Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        tn tnVar = this.a;
-        tnVar.setBounds(0, 0, width, height);
-        tnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.N = getMeasuredWidth();
-    }
-
-    @Override
-    public void setInvert(float f) {
-        this.a.u(lo2.f(f, -1, -16777216));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fk5 fk5Var = this.b;
+        switch (b) {
+            case 0:
+                fk5Var.d = null;
+                qc5 qc5Var = new qc5(this, (byte) 10);
+                fk5Var.e = qc5Var;
+                ol.e3(qc5Var, fk5Var.w);
+                return;
+            default:
+                fk5Var.setVisibility(4);
+                fk5Var.c = null;
+                fk5Var.d = null;
+                return;
         }
-        return true;
     }
 }

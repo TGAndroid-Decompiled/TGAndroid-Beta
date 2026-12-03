@@ -13,7 +13,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public final class t04 extends LinearLayout {
-    public final am6 a;
+    public final zl6 a;
     public final Paint b;
     public final RectF c;
     public final RectF d;
@@ -28,7 +28,7 @@ public final class t04 extends LinearLayout {
         this.r = a14Var;
         this.h = z;
         this.n = z2;
-        this.a = new am6();
+        this.a = new zl6();
         this.b = new Paint(1);
         this.c = new RectF();
         this.d = new RectF();
@@ -37,7 +37,7 @@ public final class t04 extends LinearLayout {
     }
 
     public final void a(RectF rectF, int i) {
-        View childAt = getChildAt(zze.b(i, 0, getChildCount() - 1));
+        View childAt = getChildAt(yze.b(i, 0, getChildCount() - 1));
         if (childAt == null) {
             return;
         }
@@ -93,15 +93,15 @@ public final class t04 extends LinearLayout {
         }
         float f6 = a14Var.L;
         float f7 = (1.0f - f6) * 4.0f * f6;
-        float z2 = utb.z(f7, 0.3f, 1.0f, rectF3.width() / 2.0f);
-        float B = utb.B(f7, 0.05f, 1.0f, rectF3.height() / 2.0f);
+        float z2 = ttb.z(f7, 0.3f, 1.0f, rectF3.width() / 2.0f);
+        float B = ttb.B(f7, 0.05f, 1.0f, rectF3.height() / 2.0f);
         rectF3.set(rectF3.centerX() - z2, rectF3.centerY() - B, rectF3.centerX() + z2, rectF3.centerY() + B);
         float M = ol.M(ol.S1(8.0f, 16.0f, f3));
         int k = a14Var.k();
         Paint paint = this.b;
         paint.setColor(k);
         if (z) {
-            paint.setAlpha((int) utb.B(f3, 0.5f, 1.0f, paint.getAlpha() * e));
+            paint.setAlpha((int) ttb.B(f3, 0.5f, 1.0f, paint.getAlpha() * e));
         } else {
             paint.setAlpha((int) (paint.getAlpha() * e));
         }
@@ -145,7 +145,7 @@ public final class t04 extends LinearLayout {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        am6 am6Var;
+        zl6 zl6Var;
         long j;
         TLRPC.StickerSet stickerSet;
         a14 a14Var = this.r;
@@ -156,7 +156,7 @@ public final class t04 extends LinearLayout {
             int i6 = 0;
             while (true) {
                 int childCount = getChildCount();
-                am6Var = this.a;
+                zl6Var = this.a;
                 if (i6 >= childCount) {
                     break;
                 }
@@ -194,7 +194,7 @@ public final class t04 extends LinearLayout {
                             childAt.setScaleY(0.0f);
                             childAt.setAlpha(0.0f);
                             ViewPropertyAnimator alpha = childAt.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f);
-                            if (mm5.d()) {
+                            if (lm5.d()) {
                                 j = 0;
                             } else {
                                 j = 200;
@@ -203,15 +203,15 @@ public final class t04 extends LinearLayout {
                         }
                     }
                     if (l != null) {
-                        Integer num = (Integer) am6Var.f(l.longValue());
+                        Integer num = (Integer) zl6Var.f(l.longValue());
                         if (num != null && num.intValue() != paddingLeft && Math.abs(num.intValue() - paddingLeft) < ol.M(45.0f)) {
                             childAt.setTranslationX(num.intValue() - paddingLeft);
                             childAt.animate().translationX(0.0f).setDuration(250L).setInterpolator(j63.h).start();
                         }
-                        am6Var.k(l.longValue(), Integer.valueOf(paddingLeft));
+                        zl6Var.k(l.longValue(), Integer.valueOf(paddingLeft));
                     }
                     if ((childAt != a14Var.y || a14Var.W) && (childAt != a14Var.E || a14Var.b0)) {
-                        paddingLeft = dn9.w(3.0f, childAt.getMeasuredWidth(), paddingLeft);
+                        paddingLeft = cn9.w(3.0f, childAt.getMeasuredWidth(), paddingLeft);
                     }
                 }
                 i6++;
@@ -226,11 +226,11 @@ public final class t04 extends LinearLayout {
                     x04Var.layout(paddingLeft, i5 - (x04Var.getMeasuredHeight() / 2), x04Var.getMeasuredWidth() + paddingLeft, (x04Var.getMeasuredHeight() / 2) + i5);
                 }
                 if (l3 != null) {
-                    if (am6Var.f(l3.longValue()) != null && ((Integer) am6Var.f(l3.longValue())).intValue() != paddingLeft) {
-                        x04Var.setTranslationX(((Integer) am6Var.f(l3.longValue())).intValue() - paddingLeft);
+                    if (zl6Var.f(l3.longValue()) != null && ((Integer) zl6Var.f(l3.longValue())).intValue() != paddingLeft) {
+                        x04Var.setTranslationX(((Integer) zl6Var.f(l3.longValue())).intValue() - paddingLeft);
                         x04Var.animate().translationX(0.0f).setDuration(350L).start();
                     }
-                    am6Var.k(l3.longValue(), Integer.valueOf(paddingLeft));
+                    zl6Var.k(l3.longValue(), Integer.valueOf(paddingLeft));
                     return;
                 }
                 return;

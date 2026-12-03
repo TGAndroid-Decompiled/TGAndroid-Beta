@@ -1,6 +1,6 @@
 package defpackage;
 public final class la3 extends xy2 {
-    public xd9 a;
+    public wd9 a;
     public Object b;
     public final na3 c;
     public int d;

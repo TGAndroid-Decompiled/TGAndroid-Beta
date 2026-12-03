@@ -27,24 +27,24 @@ public final class iv3 {
                 }
                 return;
             case 1:
-                e25 e25Var = (e25) obj;
-                e25Var.h++;
-                int i4 = e25Var.j;
+                d25 d25Var = (d25) obj;
+                d25Var.h++;
+                int i4 = d25Var.j;
                 if (!z) {
                     i2 = -1;
                 }
-                e25Var.j = i4 + i2;
+                d25Var.j = i4 + i2;
                 return;
             case 2:
                 ((Runnable) obj).run();
                 return;
             default:
-                ywc ywcVar = (ywc) obj;
-                ppa ppaVar = ywcVar.w;
-                if ((i == 1 || i == 3) && (waVar = ywcVar.a) != null) {
-                    ywcVar.s = z;
-                    waVar.removeCallbacks(ppaVar);
-                    ppaVar.run();
+                xwc xwcVar = (xwc) obj;
+                opa opaVar = xwcVar.w;
+                if ((i == 1 || i == 3) && (waVar = xwcVar.a) != null) {
+                    xwcVar.s = z;
+                    waVar.removeCallbacks(opaVar);
+                    opaVar.run();
                     return;
                 }
                 return;

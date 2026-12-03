@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
-public final class js0 implements tm5 {
+public final class js0 implements sm5 {
     public final byte a;
     public final Object b;
 
@@ -18,9 +18,9 @@ public final class js0 implements tm5 {
     }
 
     @Override
-    public final void a(nkb nkbVar, RectF rectF) {
+    public final void a(mkb mkbVar, RectF rectF) {
         byte b = this.a;
-        nkbVar.b = true;
+        mkbVar.b = true;
     }
 
     @Override
@@ -111,12 +111,12 @@ public final class js0 implements tm5 {
                 rl0.a(z14Var, canvas, rectF, z14Var, r44Var);
                 return;
             case 5:
-                ((vg6) obj).e0(canvas, rectF);
+                ((ug6) obj).e0(canvas, rectF);
                 return;
             case 6:
                 PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                mc9 mc9Var = premiumPreviewFragment.a;
-                rl0.a(mc9Var, canvas, rectF, mc9Var, premiumPreviewFragment.e0);
+                lc9 lc9Var = premiumPreviewFragment.a;
+                rl0.a(lc9Var, canvas, rectF, lc9Var, premiumPreviewFragment.e0);
                 return;
             case 7:
                 RectF rectF3 = ProfileActivity.Z6;
@@ -127,48 +127,48 @@ public final class js0 implements tm5 {
                 return;
             case 8:
                 RectF rectF4 = ProfileActivity.Z6;
-                sx8 sx8Var = ((ProfileActivity) obj).d1;
-                int i2 = sx8.R;
-                sx8Var.P = true;
-                sx8Var.draw(canvas);
-                sx8Var.P = false;
+                rx8 rx8Var = ((ProfileActivity) obj).d1;
+                int i2 = rx8.R;
+                rx8Var.P = true;
+                rx8Var.draw(canvas);
+                rx8Var.P = false;
                 return;
             case 9:
-                iv8 iv8Var = (iv8) obj;
-                wk0 wk0Var = iv8Var.S2;
+                hv8 hv8Var = (hv8) obj;
+                wk0 wk0Var = hv8Var.S2;
                 if (wk0Var != null) {
                     wk0Var.e(canvas, rectF);
                     return;
                 }
-                yb9 yb9Var = iv8Var.H2;
-                if (yb9Var != null) {
-                    yb9Var.e(canvas, rectF);
+                xb9 xb9Var = hv8Var.H2;
+                if (xb9Var != null) {
+                    xb9Var.e(canvas, rectF);
                     return;
                 }
                 return;
             case 10:
-                c7a c7aVar = (c7a) obj;
-                mc9 mc9Var2 = c7aVar.j1;
-                rl0.b(mc9Var2, canvas, rectF, mc9Var2, c7aVar.b, 255);
+                b7a b7aVar = (b7a) obj;
+                lc9 lc9Var2 = b7aVar.j1;
+                rl0.b(lc9Var2, canvas, rectF, lc9Var2, b7aVar.b, 255);
                 return;
             case 11:
-                zja zjaVar = (zja) obj;
-                zia ziaVar = zjaVar.w1;
-                rl0.a(ziaVar, canvas, rectF, ziaVar, zjaVar.b);
+                yja yjaVar = (yja) obj;
+                yia yiaVar = yjaVar.w1;
+                rl0.a(yiaVar, canvas, rectF, yiaVar, yjaVar.b);
                 return;
             default:
-                ywc ywcVar = (ywc) obj;
-                wa waVar = ywcVar.a;
-                rl0.a(waVar, canvas, rectF, waVar, (ViewGroup) ywcVar.fragmentView);
-                mwc mwcVar = ywcVar.e;
-                if (mwcVar != null && ywcVar.n != null && mwcVar.getVisibility() == 0 && ywcVar.e.getAlpha() > 0.0f) {
+                xwc xwcVar = (xwc) obj;
+                wa waVar = xwcVar.a;
+                rl0.a(waVar, canvas, rectF, waVar, (ViewGroup) xwcVar.fragmentView);
+                lwc lwcVar = xwcVar.e;
+                if (lwcVar != null && xwcVar.n != null && lwcVar.getVisibility() == 0 && xwcVar.e.getAlpha() > 0.0f) {
                     int save = canvas.save();
-                    canvas.translate(ywcVar.n.getX() + ywcVar.e.getLeft(), ywcVar.n.getY() + ywcVar.e.getTop());
-                    canvas.concat(ywcVar.e.getMatrix());
-                    if (ywcVar.e.getAlpha() < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, ywcVar.e.getWidth(), ywcVar.e.getHeight(), (int) (ywcVar.e.getAlpha() * 255.0f));
+                    canvas.translate(xwcVar.n.getX() + xwcVar.e.getLeft(), xwcVar.n.getY() + xwcVar.e.getTop());
+                    canvas.concat(xwcVar.e.getMatrix());
+                    if (xwcVar.e.getAlpha() < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, xwcVar.e.getWidth(), xwcVar.e.getHeight(), (int) (xwcVar.e.getAlpha() * 255.0f));
                     }
-                    ywcVar.e.draw(canvas);
+                    xwcVar.e.draw(canvas);
                     canvas.restoreToCount(save);
                     return;
                 }

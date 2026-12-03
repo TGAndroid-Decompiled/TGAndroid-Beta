@@ -13,18 +13,18 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.HashSet;
-public final class bq0 extends View implements ptb {
+public final class bq0 extends View implements otb {
     public final eg0 E;
     public boolean F;
     public int G;
-    public l79 H;
+    public k79 H;
     public int I;
     public int J;
     public final RectF a;
     public final Paint b;
     public final TextPaint c;
     public final yp0 d;
-    public final l79 e;
+    public final k79 e;
     public boolean f;
     public float h;
     public String n;
@@ -42,9 +42,9 @@ public final class bq0 extends View implements ptb {
         this.c = textPaint;
         yp0 yp0Var = new yp0(this);
         this.d = yp0Var;
-        l79 l79Var = new l79(2131623945, ol.M(20.0f), ol.M(20.0f));
-        this.e = l79Var;
-        this.n = pf6.M0(2131752864, null);
+        k79 k79Var = new k79(2131623945, ol.M(20.0f), ol.M(20.0f));
+        this.e = k79Var;
+        this.n = of6.M0(2131752864, null);
         this.F = true;
         updateColors();
         yp0Var.n = true;
@@ -55,21 +55,21 @@ public final class bq0 extends View implements ptb {
         yp0Var.a.setStrokeCap(Paint.Cap.ROUND);
         yp0Var.l = true;
         int M = ol.M(16.0f);
-        int w0 = xtb.w0(null, xtb.Hi, false);
+        int w0 = wtb.w0(null, wtb.Hi, false);
         this.G = w0;
-        eg0 i0 = xtb.i0(M, M, M, M, 0, w0, w0);
+        eg0 i0 = wtb.i0(M, M, M, M, 0, w0, w0);
         this.E = i0;
         i0.setCallback(this);
-        l79Var.setCallback(this);
-        l79Var.M(this);
-        setContentDescription(pf6.M0(2131754913, "AccDescrBotMenu"));
+        k79Var.setCallback(this);
+        k79Var.N(this);
+        setContentDescription(of6.M0(2131754913, "AccDescrBotMenu"));
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.Uf));
-        hashSet.add(Integer.valueOf(xtb.Wf));
-        hashSet.add(Integer.valueOf(xtb.Hi));
+        hashSet.add(Integer.valueOf(wtb.Uf));
+        hashSet.add(Integer.valueOf(wtb.Wf));
+        hashSet.add(Integer.valueOf(wtb.Hi));
     }
 
     @Override
@@ -108,13 +108,13 @@ public final class bq0 extends View implements ptb {
                 this.c.setAlpha((int) (255.0f * interpolation));
             }
             if (this.F) {
-                this.a.set(0.0f, 0.0f, dn9.v(this.s, ol.M(4.0f), interpolation, ol.M(40.0f)), getMeasuredHeight());
+                this.a.set(0.0f, 0.0f, cn9.v(this.s, ol.M(4.0f), interpolation, ol.M(40.0f)), getMeasuredHeight());
                 canvas.drawRoundRect(this.a, ol.M(16.0f), ol.M(16.0f), this.b);
-                int w0 = xtb.w0(null, xtb.Hi, false);
+                int w0 = wtb.w0(null, wtb.Hi, false);
                 if (w0 != this.G) {
                     eg0 eg0Var = this.E;
                     this.G = w0;
-                    xtb.F1(eg0Var, w0, true);
+                    wtb.F1(eg0Var, w0, true);
                 }
                 eg0 eg0Var2 = this.E;
                 RectF rectF = this.a;
@@ -124,11 +124,11 @@ public final class bq0 extends View implements ptb {
             if (this.x) {
                 canvas.save();
                 canvas.translate(ol.M(9.5f), ol.M(6.0f));
-                l79 l79Var = this.e;
-                l79Var.setBounds(0, 0, l79Var.b, l79Var.c);
-                l79Var.draw(canvas);
+                k79 k79Var = this.e;
+                k79Var.setBounds(0, 0, k79Var.b, k79Var.c);
+                k79Var.draw(canvas);
                 canvas.restore();
-                if (l79Var.l0) {
+                if (k79Var.l0) {
                     invalidate();
                 }
             } else {
@@ -170,7 +170,7 @@ public final class bq0 extends View implements ptb {
             this.J = size;
             CharSequence m = sx3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0);
             int i3 = (int) (ol.q.x * 0.6f);
-            StaticLayout c = g6b.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
+            StaticLayout c = f6b.c(m, textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
             this.r = c;
             if (c.getLineCount() > 0) {
                 f = this.r.getLineWidth(0);
@@ -181,7 +181,7 @@ public final class bq0 extends View implements ptb {
         }
         int M = ol.M(40.0f);
         if (this.f) {
-            M = dn9.w(4.0f, (int) this.s, M);
+            M = cn9.w(4.0f, (int) this.s, M);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
     }
@@ -199,14 +199,14 @@ public final class bq0 extends View implements ptb {
         int i = 1;
         if (this.x) {
             if (this.y != z) {
-                l79 l79Var = this.e;
-                l79Var.stop();
-                l79Var.h = true;
+                k79 k79Var = this.e;
+                k79Var.stop();
+                k79Var.h = true;
                 if (z) {
-                    i = l79Var.e[0];
+                    i = k79Var.e[0];
                 }
-                l79Var.K(i);
-                l79Var.start();
+                k79Var.L(i);
+                k79Var.start();
                 this.y = z;
                 return;
             }
@@ -229,16 +229,16 @@ public final class bq0 extends View implements ptb {
     public final void updateColors() {
         TextPaint textPaint = this.c;
         try {
-            this.b.setColor(xtb.w0(null, xtb.Uf, false));
-            int w0 = xtb.w0(null, xtb.Wf, false);
+            this.b.setColor(wtb.w0(null, wtb.Uf, false));
+            int w0 = wtb.w0(null, wtb.Wf, false);
             yp0 yp0Var = this.d;
             yp0Var.k = w0;
             yp0Var.j = w0;
-            l79 l79Var = this.e;
-            if (l79Var != null && (l79Var != this.H || w0 != this.I)) {
-                this.H = l79Var;
+            k79 k79Var = this.e;
+            if (k79Var != null && (k79Var != this.H || w0 != this.I)) {
+                this.H = k79Var;
                 this.I = w0;
-                l79Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+                k79Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
             }
             int alpha = textPaint.getAlpha();
             textPaint.setColor(w0);
@@ -247,7 +247,7 @@ public final class bq0 extends View implements ptb {
             }
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

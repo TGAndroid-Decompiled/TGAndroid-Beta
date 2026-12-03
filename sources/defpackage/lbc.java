@@ -1,25 +1,254 @@
 package defpackage;
-public final class lbc implements osa {
-    public int a;
-    public boolean b;
-    public final mbc c;
 
-    public lbc(mbc mbcVar) {
-        this.c = mbcVar;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class lbc extends osa {
+    public final Paint q0;
+    public boolean r0;
+    public boolean s0;
+    public boolean t0;
+    public ValueAnimator u0;
+    public float v0;
+    public final float[] w0;
+    public boolean x0;
+    public final mbc y0;
+
+    public lbc(mbc mbcVar, Context context) {
+        super(context, null);
+        this.y0 = mbcVar;
+        this.q0 = new Paint(1);
+        this.r0 = false;
+        this.s0 = false;
+        this.t0 = false;
+        this.v0 = 0.0f;
+        this.w0 = new float[8];
+        setWillNotDraw(false);
+        int i = mbcVar.s0;
+        setPadding(i, 0, i, 0);
+        setDelegate(new kbc(this));
+    }
+
+    public final float Z() {
+        mbc mbcVar = this.y0;
+        return Math.min(1.0f, Math.max(0.0f, mbcVar.k1 / (mbcVar.h1 * 2.0f)));
     }
 
     @Override
-    public final void M(int i, boolean z) {
-        if (this.a != i || this.b != z) {
-            this.a = i;
-            this.b = z;
-            if (i > ol.M(20.0f)) {
-                mbc mbcVar = this.c;
-                if (!mbcVar.r0) {
-                    mbcVar.y0.p0 = false;
-                    mbcVar.r0 = true;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        Canvas canvas2;
+        int v0;
+        int max;
+        boolean z3;
+        float f;
+        float f2;
+        mbc mbcVar = this.y0;
+        acc accVar = mbcVar.j1;
+        int i = mbcVar.h1;
+        GradientDrawable gradientDrawable = mbcVar.i1;
+        float Z = Z();
+        boolean z4 = false;
+        if (Z == 0.0f && !mbcVar.I) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (this.t0 != z) {
+            ValueAnimator valueAnimator = this.u0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.t0 = z;
+            ValueAnimator valueAnimator2 = this.u0;
+            float f3 = this.v0;
+            if (valueAnimator2 == null) {
+                if (z) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.0f;
                 }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
+                this.u0 = ofFloat;
+                ofFloat.addUpdateListener(new s2c(this, (byte) 7));
+                this.u0.setDuration(200L);
+            } else {
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                valueAnimator2.setFloatValues(f3, f);
+            }
+            this.u0.start();
+        }
+        if (this.v0 > 0.5f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (this.x0 != z2) {
+            this.x0 = z2;
+            if (ol.B(wtb.v0(wtb.h5, mbcVar.H0)) > 0.721f) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (ol.B(wtb.v(wtb.v0(wtb.s8, mbcVar.H0), 855638016)) > 0.721f) {
+                z4 = true;
+            }
+            if (!z2) {
+                z3 = z4;
+            }
+            ol.o3(mbcVar.getWindow(), z3);
+        }
+        if (this.v0 > 0.0f) {
+            int v02 = wtb.v0(wtb.h5, mbcVar.H0);
+            Paint paint = this.q0;
+            paint.setColor(v02);
+            float max2 = (int) Math.max(0.0f, accVar.getTranslationY() + (ol.m - i) + ((1.0f - Z()) * i) + mbcVar.k1 + ol.M(24.0f));
+            canvas2 = canvas;
+            canvas2.drawRect(mbcVar.s0, ol.V1(this.v0, max, -ol.m), getMeasuredWidth() - mbcVar.s0, max2, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas);
+        canvas2.save();
+        canvas2.translate(0.0f, (accVar.getTranslationY() + ol.m) - i);
+        int M = ol.M(36.0f);
+        int M2 = ol.M(4.0f);
+        int i2 = (int) ((1.0f - Z) * M2 * 2.0f);
+        gradientDrawable.setCornerRadius(ol.M(2.0f));
+        gradientDrawable.setColor(lo2.o(wtb.v0(wtb.zj, mbcVar.H0), (int) (Color.alpha(v0) * Z)));
+        gradientDrawable.setBounds((getWidth() - M) / 2, cn9.w(10.0f, mbcVar.k1, i2), (getWidth() + M) / 2, ol.M(10.0f) + mbcVar.k1 + i2 + M2);
+        gradientDrawable.draw(canvas2);
+        canvas2.restore();
+    }
+
+    @Override
+    public final float getTranslationY() {
+        return this.y0.j1.getTranslationY();
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        ol.e3(new cyb(this, (byte) 10), 200L);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i;
+        mbc mbcVar = this.y0;
+        GradientDrawable gradientDrawable = mbcVar.i1;
+        acc accVar = mbcVar.j1;
+        if (accVar.c()) {
+            mbcVar.k1 = accVar.getContentTopOffset();
+            mbcVar.b.invalidate();
+        }
+        super.onDraw(canvas);
+        float Z = Z();
+        int i2 = mbcVar.h1;
+        int i3 = (int) ((1.0f - Z) * i2);
+        int i4 = ol.m - i2;
+        canvas.save();
+        canvas.translate(0.0f, accVar.getTranslationY() + i4);
+        Drawable drawable = mbcVar.q0;
+        int i5 = (mbcVar.k1 - mbcVar.r0) + i3;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        if (i4 < 0) {
+            i = -i4;
+        } else {
+            i = 0;
+        }
+        drawable.setBounds(0, i5, measuredWidth, measuredHeight + i);
+        mbcVar.q0.draw(canvas);
+        if (Z > 0.0f && Z < 1.0f) {
+            float M = ol.M(12.0f) * Z;
+            gradientDrawable.setColor(wtb.v0(wtb.h5, mbcVar.H0));
+            float[] fArr = this.w0;
+            fArr[3] = M;
+            fArr[2] = M;
+            fArr[1] = M;
+            fArr[0] = M;
+            gradientDrawable.setCornerRadii(fArr);
+            gradientDrawable.setBounds(mbcVar.s0, mbcVar.k1 + i3, getWidth() - mbcVar.s0, ol.M(24.0f) + mbcVar.k1 + i3);
+            gradientDrawable.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            mbc mbcVar = this.y0;
+            if (mbcVar.k1 != 0 && motionEvent.getY() < mbcVar.k1) {
+                mbcVar.dismiss();
+                return true;
             }
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = ol.m;
+        int R = R();
+        int size = (int) (((View.MeasureSpec.getSize(getMeasuredHeight()) - i5) + R) * 0.2f);
+        this.s0 = true;
+        int M = ol.M(20.0f);
+        mbc mbcVar = this.y0;
+        acc accVar = mbcVar.j1;
+        if (R > M) {
+            accVar.a(true);
+            mbcVar.p0 = false;
+            this.r0 = true;
+        } else {
+            accVar.a(false);
+            mbcVar.p0 = true;
+            this.r0 = false;
+        }
+        accVar.setContentViewPaddingTop(size);
+        if (getPaddingTop() != i5) {
+            int i6 = mbcVar.s0;
+            setPadding(i6, i5, i6, 0);
+        }
+        this.s0 = false;
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.y0.I && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.s0) {
+            super.requestLayout();
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        this.y0.j1.setTranslationY(f);
+        invalidate();
     }
 }

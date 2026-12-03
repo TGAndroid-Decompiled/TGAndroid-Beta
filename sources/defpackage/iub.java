@@ -2,91 +2,52 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
+import android.graphics.Paint;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.ThemeActivity;
-public final class iub extends FrameLayout implements ptb {
-    public final f4a a;
-    public final byte b;
-    public final TextPaint c;
-    public int d;
-    public final ThemeActivity e;
+import android.widget.Button;
+public final class iub extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    public iub(ThemeActivity themeActivity, Context context) {
+    public iub(Context context) {
         super(context);
-        this.e = themeActivity;
-        this.b = (byte) 17;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(ol.M(16.0f));
-        f4a f4aVar = new f4a(context);
-        this.a = f4aVar;
-        f4aVar.setReportChanges(true);
-        f4aVar.setSeparatorsCount(18);
-        f4aVar.setDelegate(new v59(this, (byte) 15));
-        f4aVar.setImportantForAccessibility(2);
-        addView(f4aVar, tye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.Mj));
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int w0 = xtb.w0(null, xtb.I6, false);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(w0);
-        canvas.drawText(String.valueOf(mka.T0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = ol.M(5.0f);
+        float M2 = ol.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
+        }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(of6.M0(2131751972, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        this.a.setProgress(mka.T0 / this.b);
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void updateColors() {
-        f4a f4aVar = this.a;
-        if (f4aVar == null) {
-            return;
-        }
-        try {
-            int w0 = xtb.w0(null, xtb.Mj, false);
-            if (w0 != this.d) {
-                this.d = w0;
-                f4aVar.setOuterColor(w0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824));
     }
 }

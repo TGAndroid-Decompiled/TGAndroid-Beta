@@ -36,7 +36,7 @@ public abstract class mh0 extends la {
         }
         this.w = true;
         uq3 uq3Var = Utilities.g;
-        kh0 kh0Var = new kh0((xg6) this, str, (byte) 0);
+        kh0 kh0Var = new kh0((wg6) this, str, (byte) 0);
         this.r = kh0Var;
         uq3Var.d(kh0Var, 400L);
     }

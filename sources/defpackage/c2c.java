@@ -1,39 +1,11 @@
 package defpackage;
-public enum c2c extends q2c {
+public enum c2c extends p2c {
     public c2c() {
-        super("AfterDoctypePublicIdentifier", 58);
+        super("Rawtext", 4);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    l0c l0cVar = q2c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            a0cVar.m(this);
-                            a0cVar.c = q2c.D0;
-                            return;
-                        }
-                        a0cVar.l(this);
-                        a0cVar.j();
-                        a0cVar.c = l0cVar;
-                        return;
-                    }
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.c = q2c.B0;
-                return;
-            }
-            a0cVar.m(this);
-            a0cVar.c = q2c.A0;
-            return;
-        }
-        a0cVar.c = q2c.x0;
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        p2c.d(zzbVar, jl1Var, this, p2c.y);
     }
 }

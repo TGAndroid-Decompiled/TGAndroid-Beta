@@ -1,44 +1,28 @@
 package defpackage;
+public final class iof {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final epd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class iof extends vnf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
-
-    public iof(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
-    }
-
-    @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        mof mofVar = new mof(Executors.callable(runnable, null));
-        return new xnf(mofVar, this.b.schedule(mofVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        hof hofVar = new hof(runnable);
-        return new xnf(hofVar, this.b.scheduleAtFixedRate(hofVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        hof hofVar = new hof(runnable);
-        return new xnf(hofVar, this.b.scheduleWithFixedDelay(hofVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        mof mofVar = new mof(callable);
-        return new xnf(mofVar, this.b.schedule(mofVar, j, timeUnit));
+    public iof(w3f w3fVar) {
+        this.a = w3fVar.a;
+        this.b = w3fVar.b;
+        this.c = w3fVar.c;
+        this.d = w3fVar.d;
+        this.e = (epd) w3fVar.k;
+        this.f = w3fVar.e;
+        this.g = w3fVar.f;
+        this.h = w3fVar.g;
+        this.i = w3fVar.h;
+        this.j = w3fVar.i;
+        this.k = w3fVar.j;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class eg3 implements jic {
+public final class eg3 implements iic {
     public final byte a;
     public final lg3 b;
 

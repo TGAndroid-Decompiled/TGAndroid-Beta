@@ -64,14 +64,14 @@ public final class un3 implements GLSurfaceView.Renderer {
         } else {
             try {
                 long nanoTime = System.nanoTime();
-                qv4 qv4Var = this.d.a;
+                pv4 pv4Var = this.d.a;
                 long j = this.a;
                 if (j == 0) {
                     min = 0.016666668f;
                 } else {
                     min = Math.min(0.1f, ((float) (nanoTime - j)) / 1.0E9f);
                 }
-                qv4Var.G = min;
+                pv4Var.G = min;
                 this.a = nanoTime;
                 wn3 wn3Var = this.d;
                 wn3Var.a.c.A = wn3Var.x;
@@ -120,7 +120,7 @@ public final class un3 implements GLSurfaceView.Renderer {
                 }
                 throw new IllegalStateException("Diamond GL error: " + glGetError);
             } catch (RuntimeException e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 this.d.r = true;
                 this.d.post(new bf3(this, (byte) 15));
             }
@@ -145,12 +145,12 @@ public final class un3 implements GLSurfaceView.Renderer {
         this.b = false;
         this.a = 0L;
         this.d.r = false;
-        qv4 qv4Var = this.d.a;
-        qv4Var.c = null;
+        pv4 pv4Var = this.d.a;
+        pv4Var.c = null;
         try {
-            qv4Var.onSurfaceCreated(gl10, eGLConfig);
+            pv4Var.onSurfaceCreated(gl10, eGLConfig);
         } catch (RuntimeException e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             this.d.r = true;
             this.d.post(new bf3(this, (byte) 15));
         }

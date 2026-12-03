@@ -50,8 +50,8 @@ public abstract class uh3 {
     public static String G(ImageReceiver imageReceiver, oc0 oc0Var, TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) tLObject;
-            if (mhc.B(user)) {
-                String M0 = pf6.M0(2131745980, null);
+            if (lhc.B(user)) {
+                String M0 = of6.M0(2131745980, null);
                 if (oc0Var != null) {
                     oc0Var.f(12);
                 }
@@ -59,8 +59,8 @@ public abstract class uh3 {
                     imageReceiver.U(null, oc0Var, null);
                 }
                 return M0;
-            } else if (mhc.D(user)) {
-                String M02 = pf6.M0(2131745616, null);
+            } else if (lhc.D(user)) {
+                String M02 = of6.M0(2131745616, null);
                 if (oc0Var != null) {
                     oc0Var.f(1);
                 }
@@ -69,7 +69,7 @@ public abstract class uh3 {
                 }
                 return M02;
             } else {
-                String r = mhc.r(user);
+                String r = lhc.r(user);
                 if (oc0Var != null) {
                     oc0Var.q(user);
                 }
@@ -238,12 +238,12 @@ public abstract class uh3 {
     }
 
     public static String k(int i, long j) {
-        return l(zg7.s1(i).b2(j));
+        return l(yg7.s1(i).b2(j));
     }
 
     public static String l(TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
-            return ol.D2(ol.B2(mhc.r((TLRPC.User) tLObject)));
+            return ol.D2(ol.B2(lhc.r((TLRPC.User) tLObject)));
         }
         if (tLObject instanceof TLRPC.Chat) {
             return ((TLRPC.Chat) tLObject).title;
@@ -332,16 +332,16 @@ public abstract class uh3 {
     }
 
     public static String r(int i, long j) {
-        return t(zg7.s1(i).b2(j));
+        return t(yg7.s1(i).b2(j));
     }
 
     public static String s(long j) {
-        return t(zg7.s1(ygc.t0).b2(j));
+        return t(yg7.s1(xgc.t0).b2(j));
     }
 
     public static String t(TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
-            return ol.D2(ol.B2(mhc.l((TLRPC.User) tLObject)));
+            return ol.D2(ol.B2(lhc.l((TLRPC.User) tLObject)));
         }
         if (tLObject instanceof TLRPC.Chat) {
             return ol.D2(ol.B2(((TLRPC.Chat) tLObject).title));
@@ -382,10 +382,10 @@ public abstract class uh3 {
     }
 
     public static String v(long j) {
-        int i = ygc.t0;
-        TLObject b2 = zg7.s1(i).b2(j);
+        int i = xgc.t0;
+        TLObject b2 = yg7.s1(i).b2(j);
         if (b2 instanceof TLRPC.User) {
-            return pf6.d0(i, (TLRPC.User) b2, null, null);
+            return of6.d0(i, (TLRPC.User) b2, null, null);
         }
         if (b2 instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) b2;
@@ -393,13 +393,13 @@ public abstract class uh3 {
                 boolean V = ne2.V(chat);
                 int i2 = chat.participants_count;
                 if (V) {
-                    return pf6.H(',', "Subscribers", i2);
+                    return of6.H(',', "Subscribers", i2);
                 }
-                return pf6.H(',', "Members", i2);
+                return of6.H(',', "Members", i2);
             } else if (ne2.V(chat)) {
-                return pf6.M0(2131751347, null);
+                return of6.M0(2131751347, null);
             } else {
-                return pf6.M0(2131754872, null);
+                return of6.M0(2131754872, null);
             }
         }
         return "";
@@ -445,7 +445,7 @@ public abstract class uh3 {
     }
 
     public static boolean z() {
-        TLRPC.User X1 = zg7.s1(ygc.t0).X1(0L);
+        TLRPC.User X1 = yg7.s1(xgc.t0).X1(0L);
         if (X1 == null) {
             return false;
         }

@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.Utilities;
-public class wp implements mj0, ov4, pja {
+public class wp implements mj0, nv4, oja {
     public final byte a;
     public int b;
     public Object c;
@@ -36,7 +36,7 @@ public class wp implements mj0, ov4, pja {
                 return;
             default:
                 int i = bl0.y;
-                this.c = new as5[i];
+                this.c = new zr5[i];
                 this.d = new Bitmap[i];
                 return;
         }
@@ -57,20 +57,20 @@ public class wp implements mj0, ov4, pja {
         ValueAnimator ofInt = ValueAnimator.ofInt(0, i);
         this.c = ofInt;
         ofInt.addUpdateListener(new sk(this, iArr, (byte) 25));
-        ((ValueAnimator) this.c).addListener(new nc9(this, i, iArr));
+        ((ValueAnimator) this.c).addListener(new mc9(this, i, iArr));
         ((ValueAnimator) this.c).setDuration(j);
         ((ValueAnimator) this.c).setInterpolator(j63Var);
         ((ValueAnimator) this.c).start();
     }
 
     public final void B(long j, int i, long j2) {
-        gx6 gx6Var = new gx6(1, i, null, 3, null, hic.i0(j), hic.i0(j2));
-        s37 s37Var = (s37) this.c;
-        s37Var.getClass();
-        h(new bw2(this, s37Var, gx6Var, (byte) 18));
+        fx6 fx6Var = new fx6(1, i, null, 3, null, gic.i0(j), gic.i0(j2));
+        r37 r37Var = (r37) this.c;
+        r37Var.getClass();
+        h(new bw2(this, r37Var, fx6Var, (byte) 18));
     }
 
-    public final void C(String str, bb4 bb4Var) {
+    public final void C(String str, ab4 ab4Var) {
         Object[] objArr = (Object[]) this.c;
         int length = objArr.length;
         int i = (this.b + 1) << 1;
@@ -86,26 +86,27 @@ public class wp implements mj0, ov4, pja {
                 objArr = Arrays.copyOf(objArr, i2);
                 this.c = objArr;
             } else {
-                b37.c("cannot store more than MAX_VALUE elements");
+                a37.c("cannot store more than MAX_VALUE elements");
                 return;
             }
         }
         int i3 = this.b;
         int i4 = i3 << 1;
         objArr[i4] = str;
-        objArr[i4 + 1] = bb4Var;
+        objArr[i4 + 1] = ab4Var;
         this.b = i3 + 1;
     }
 
     @Override
     public final boolean D() {
-        xq7 xq7Var = (xq7) this.d;
-        xq7Var.e1(xq7Var.t0(this.b, (t87) this.c, "forward", "copy_link"));
+        wq7 wq7Var = (wq7) this.d;
+        wq7Var.e1(wq7Var.t0(this.b, (s87) this.c, "forward", "copy_link"));
         return false;
     }
 
     public final void a(int i, int i2) {
         boolean z;
+        Bitmap bitmap;
         int i3 = (i2 << 16) + i;
         if (this.b != i3) {
             z = true;
@@ -114,16 +115,16 @@ public class wp implements mj0, ov4, pja {
         }
         this.b = i3;
         for (int i4 = 0; i4 < bl0.y; i4++) {
-            if (z || ((Bitmap[]) this.d)[i4] == null) {
-                Bitmap bitmap = ((Bitmap[]) this.d)[i4];
-                if (bitmap != null) {
-                    Utilities.e.c(new e00(bitmap, (byte) 10));
+            if (z || (bitmap = ((Bitmap[]) this.d)[i4]) == null || bitmap.isRecycled()) {
+                Bitmap bitmap2 = ((Bitmap[]) this.d)[i4];
+                if (bitmap2 != null) {
+                    Utilities.e.c(new e00(bitmap2, (byte) 10));
                 }
                 ((Bitmap[]) this.d)[i4] = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
             }
-            as5[] as5VarArr = (as5[]) this.c;
-            if (as5VarArr[i4] == null) {
-                as5VarArr[i4] = new as5((i2 * i) << 1);
+            zr5[] zr5VarArr = (zr5[]) this.c;
+            if (zr5VarArr[i4] == null) {
+                zr5VarArr[i4] = new zr5((i2 * i) << 1);
             }
         }
     }
@@ -136,7 +137,7 @@ public class wp implements mj0, ov4, pja {
                 long j3 = bd3Var.d;
                 long j4 = j(bd3Var);
                 long e = bd3Var.e();
-                bd3Var.a(Math.max(6, ((zm4) this.c).c), false);
+                bd3Var.a(Math.max(6, ((ym4) this.c).c), false);
                 long j5 = j(bd3Var);
                 long e2 = bd3Var.e();
                 if (j4 <= j && j5 > j) {
@@ -149,17 +150,17 @@ public class wp implements mj0, ov4, pja {
             default:
                 long j6 = bd3Var.d;
                 int min = (int) Math.min(112800L, bd3Var.c - j6);
-                d38 d38Var = (d38) this.d;
-                d38Var.K(min);
-                bd3Var.d(d38Var.a, 0, min, false);
-                int i = d38Var.c;
+                c38 c38Var = (c38) this.d;
+                c38Var.K(min);
+                bd3Var.d(c38Var.a, 0, min, false);
+                int i = c38Var.c;
                 long j7 = -1;
                 long j8 = -1;
                 long j9 = -9223372036854775807L;
                 while (true) {
-                    if (d38Var.a() >= 188) {
-                        byte[] bArr = d38Var.a;
-                        int i2 = d38Var.b;
+                    if (c38Var.a() >= 188) {
+                        byte[] bArr = c38Var.a;
+                        int i2 = c38Var.b;
                         while (true) {
                             if (i2 < i) {
                                 j2 = -9223372036854775807L;
@@ -172,9 +173,9 @@ public class wp implements mj0, ov4, pja {
                         }
                         int i3 = i2 + 188;
                         if (i3 <= i) {
-                            long a = g8f.a(d38Var, i2, this.b);
+                            long a = f8f.a(c38Var, i2, this.b);
                             if (a != j2) {
-                                long b = ((syb) this.c).b(a);
+                                long b = ((ryb) this.c).b(a);
                                 if (b > j) {
                                     if (j9 == j2) {
                                         return new lj0(b, -1, j6);
@@ -187,7 +188,7 @@ public class wp implements mj0, ov4, pja {
                                 }
                                 j8 = i2;
                             }
-                            d38Var.N(i3);
+                            c38Var.N(i3);
                             j7 = i3;
                         }
                     } else {
@@ -210,7 +211,7 @@ public class wp implements mj0, ov4, pja {
             if (f54Var != null) {
                 int[] drawableState = imageView.getDrawableState();
                 PorterDuff.Mode mode = rp.b;
-                gj9.n(drawable, f54Var, drawableState);
+                fj9.n(drawable, f54Var, drawableState);
             }
         }
     }
@@ -221,39 +222,39 @@ public class wp implements mj0, ov4, pja {
             case 4:
                 return;
             default:
-                byte[] bArr = hic.b;
-                ((d38) this.d).L(bArr.length, bArr);
+                byte[] bArr = gic.b;
+                ((c38) this.d).L(bArr.length, bArr);
                 return;
         }
     }
 
-    public final ye9 e(boolean z) {
-        ms5 ms5Var;
-        ms5 ms5Var2;
-        if (z && (ms5Var2 = (ms5) this.d) != null) {
-            throw ms5Var2.a();
+    public final xe9 e(boolean z) {
+        ls5 ls5Var;
+        ls5 ls5Var2;
+        if (z && (ls5Var2 = (ls5) this.d) != null) {
+            throw ls5Var2.a();
         }
-        ye9 g = ye9.g(this.b, (Object[]) this.c, this);
-        if (z && (ms5Var = (ms5) this.d) != null) {
-            throw ms5Var.a();
+        xe9 g = xe9.g(this.b, (Object[]) this.c, this);
+        if (z && (ls5Var = (ls5) this.d) != null) {
+            throw ls5Var.a();
         }
         return g;
     }
 
-    public ns5 f() {
+    public ms5 f() {
         return e(false);
     }
 
     public final void h(kv2 kv2Var) {
         Iterator it = ((CopyOnWriteArrayList) this.d).iterator();
         while (it.hasNext()) {
-            v37 v37Var = (v37) it.next();
-            hic.X(v37Var.a, new mr6(kv2Var, v37Var.b, (byte) 14));
+            u37 u37Var = (u37) it.next();
+            gic.X(u37Var.a, new lr6(kv2Var, u37Var.b, (byte) 14));
         }
     }
 
-    public final void i(int i, dr4 dr4Var, int i2, Object obj, long j) {
-        h(new qq6(this, new gx6(1, i, dr4Var, i2, obj, hic.i0(j), -9223372036854775807L), (byte) 7));
+    public final void i(int i, cr4 cr4Var, int i2, Object obj, long j) {
+        h(new pq6(this, new fx6(1, i, cr4Var, i2, obj, gic.i0(j), -9223372036854775807L), (byte) 7));
     }
 
     public final long j(bd3 bd3Var) {
@@ -262,29 +263,29 @@ public class wp implements mj0, ov4, pja {
         int i;
         long j2 = bd3Var.c;
         t21 t21Var = (t21) this.d;
-        zm4 zm4Var = (zm4) this.c;
+        ym4 ym4Var = (ym4) this.c;
         while (true) {
             if (bd3Var.e() < j2 - 6) {
                 int i2 = this.b;
                 long e = bd3Var.e();
-                d38 d38Var = new d38(17);
-                bd3Var.d(d38Var.a, 0, 2, false);
-                if (d38Var.g(0, ByteOrder.BIG_ENDIAN) != i2) {
+                c38 c38Var = new c38(17);
+                bd3Var.d(c38Var.a, 0, 2, false);
+                if (c38Var.g(0, ByteOrder.BIG_ENDIAN) != i2) {
                     bd3Var.f = 0;
                     bd3Var.a((int) (e - bd3Var.d), false);
                     a = false;
                     j = 6;
                 } else {
-                    byte[] bArr = d38Var.a;
+                    byte[] bArr = c38Var.a;
                     int i3 = 0;
                     j = 6;
                     while (i3 < 15 && (i = bd3Var.i(2 + i3, 15 - i3, bArr)) != -1) {
                         i3 += i;
                     }
-                    d38Var.M(i3 + 2);
+                    c38Var.M(i3 + 2);
                     bd3Var.f = 0;
                     bd3Var.a((int) (e - bd3Var.d), false);
-                    a = kse.a(d38Var, zm4Var, i2, t21Var);
+                    a = jse.a(c38Var, ym4Var, i2, t21Var);
                 }
                 if (a) {
                     break;
@@ -297,7 +298,7 @@ public class wp implements mj0, ov4, pja {
         }
         if (bd3Var.e() >= j2 - j) {
             bd3Var.a((int) (j2 - bd3Var.e()), false);
-            return zm4Var.j;
+            return ym4Var.j;
         }
         return t21Var.a;
     }
@@ -325,9 +326,9 @@ public class wp implements mj0, ov4, pja {
         int i = this.b + 1;
         for (int i2 = 0; i2 < i; i2++) {
             Object obj = ((Object[]) this.c)[i2];
-            if (obj instanceof bea) {
-                bea beaVar = (bea) obj;
-                boolean a = pv5.a(beaVar.e(), qjb.c);
+            if (obj instanceof aea) {
+                aea aeaVar = (aea) obj;
+                boolean a = ov5.a(aeaVar.e(), pjb.c);
                 int[] iArr = (int[]) this.d;
                 if (a) {
                     if (iArr[i2] != -1) {
@@ -339,10 +340,10 @@ public class wp implements mj0, ov4, pja {
                     int i3 = iArr[i2];
                     if (i3 >= 0) {
                         sb.append(".");
-                        sb.append(beaVar.g(i3));
+                        sb.append(aeaVar.g(i3));
                     }
                 }
-            } else if (obj != xk7.c) {
+            } else if (obj != wk7.c) {
                 sb.append("['");
                 sb.append(obj);
                 sb.append("']");
@@ -359,59 +360,59 @@ public class wp implements mj0, ov4, pja {
         return false;
     }
 
-    public final void o(je6 je6Var, int i, int i2, dr4 dr4Var, int i3, Object obj, long j, long j2) {
-        h(new u37(this, je6Var, new gx6(i, i2, dr4Var, i3, obj, hic.i0(j), hic.i0(j2)), (byte) 1));
+    public final void o(ie6 ie6Var, int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2) {
+        h(new t37(this, ie6Var, new fx6(i, i2, cr4Var, i3, obj, gic.i0(j), gic.i0(j2)), (byte) 1));
     }
 
     @Override
     public final void onSuccess(Object obj) {
         List list = (List) obj;
-        n27 n27Var = (n27) this.d;
-        v17 v17Var = n27Var.j;
-        u07 u07Var = (u07) this.c;
+        m27 m27Var = (m27) this.d;
+        u17 u17Var = m27Var.j;
+        t07 t07Var = (t07) this.c;
         int i = this.b;
-        v17Var.getClass();
-        v17 v17Var2 = n27Var.j;
+        u17Var.getClass();
+        u17 u17Var2 = m27Var.j;
         if (i == -1) {
-            v17Var2.t();
-            v17Var2.t.w0(list);
+            u17Var2.t();
+            u17Var2.t.w0(list);
         } else {
-            v17Var2.t();
-            v17Var2.t.Z(i, list);
+            u17Var2.t();
+            u17Var2.t.Z(i, list);
         }
-        el8 el8Var = new el8();
-        el8Var.a.b(20);
-        el8Var.b();
-        v17Var2.n(u07Var);
+        dl8 dl8Var = new dl8();
+        dl8Var.a.b(20);
+        dl8Var.b();
+        u17Var2.n(t07Var);
     }
 
-    public final void p(je6 je6Var, int i) {
-        q(je6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public final void p(ie6 ie6Var, int i) {
+        q(ie6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
     }
 
-    public final void q(je6 je6Var, int i, int i2, dr4 dr4Var, int i3, Object obj, long j, long j2) {
-        h(new u37(this, je6Var, new gx6(i, i2, dr4Var, i3, obj, hic.i0(j), hic.i0(j2)), (byte) 0));
+    public final void q(ie6 ie6Var, int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2) {
+        h(new t37(this, ie6Var, new fx6(i, i2, cr4Var, i3, obj, gic.i0(j), gic.i0(j2)), (byte) 0));
     }
 
-    public final void r(je6 je6Var, int i, int i2, dr4 dr4Var, int i3, Object obj, long j, long j2, IOException iOException, boolean z) {
-        h(new zf(this, je6Var, new gx6(i, i2, dr4Var, i3, obj, hic.i0(j), hic.i0(j2)), iOException, z));
+    public final void r(ie6 ie6Var, int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2, IOException iOException, boolean z) {
+        h(new zf(this, ie6Var, new fx6(i, i2, cr4Var, i3, obj, gic.i0(j), gic.i0(j2)), iOException, z));
     }
 
-    public final void s(je6 je6Var, int i, IOException iOException, boolean z) {
-        r(je6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, iOException, z);
+    public final void s(ie6 ie6Var, int i, IOException iOException, boolean z) {
+        r(ie6Var, i, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, iOException, z);
     }
 
     public final void t(AttributeSet attributeSet, int i) {
         int resourceId;
         ImageView imageView = (ImageView) this.c;
         Context context = imageView.getContext();
-        int[] iArr = g79.f;
-        ys9 v = ys9.v(context, attributeSet, iArr, i);
+        int[] iArr = f79.f;
+        xs9 v = xs9.v(context, attributeSet, iArr, i);
         TypedArray typedArray = (TypedArray) v.c;
-        knc.k(imageView, imageView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        jnc.k(imageView, imageView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
         try {
             Drawable drawable = imageView.getDrawable();
-            if (drawable == null && (resourceId = typedArray.getResourceId(1, -1)) != -1 && (drawable = wxd.a(imageView.getContext(), resourceId)) != null) {
+            if (drawable == null && (resourceId = typedArray.getResourceId(1, -1)) != -1 && (drawable = vxd.a(imageView.getContext(), resourceId)) != null) {
                 imageView.setImageDrawable(drawable);
             }
             if (drawable != null) {
@@ -437,17 +438,17 @@ public class wp implements mj0, ov4, pja {
         }
     }
 
-    public final void v(je6 je6Var, int i, int i2, dr4 dr4Var, int i3, Object obj, long j, long j2, int i4) {
-        h(new mn(this, je6Var, new gx6(i, i2, dr4Var, i3, obj, hic.i0(j), hic.i0(j2)), i4, (byte) 5));
+    public final void v(ie6 ie6Var, int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2, int i4) {
+        h(new mn(this, ie6Var, new fx6(i, i2, cr4Var, i3, obj, gic.i0(j), gic.i0(j2)), i4, (byte) 5));
     }
 
     public wp x(Object obj, Object obj2) {
         int i = (this.b + 1) << 1;
         Object[] objArr = (Object[]) this.c;
         if (i > objArr.length) {
-            this.c = Arrays.copyOf(objArr, cs5.b(objArr.length, i));
+            this.c = Arrays.copyOf(objArr, bs5.b(objArr.length, i));
         }
-        f3e.a(obj, obj2);
+        e3e.a(obj, obj2);
         Object[] objArr2 = (Object[]) this.c;
         int i2 = this.b;
         int i3 = i2 << 1;
@@ -458,11 +459,11 @@ public class wp implements mj0, ov4, pja {
     }
 
     public wp y(Set set) {
-        if (op8.A(set)) {
+        if (np8.A(set)) {
             int size = (set.size() + this.b) << 1;
             Object[] objArr = (Object[]) this.c;
             if (size > objArr.length) {
-                this.c = Arrays.copyOf(objArr, cs5.b(objArr.length, size));
+                this.c = Arrays.copyOf(objArr, bs5.b(objArr.length, size));
             }
         }
         Iterator it = set.iterator();
@@ -509,9 +510,9 @@ public class wp implements mj0, ov4, pja {
         this.b = i;
     }
 
-    public wp(mc9 mc9Var) {
+    public wp(lc9 lc9Var) {
         this.a = (byte) 12;
-        this.d = mc9Var;
+        this.d = lc9Var;
     }
 
     public wp(ImageView imageView) {
@@ -520,25 +521,25 @@ public class wp implements mj0, ov4, pja {
         this.c = imageView;
     }
 
-    public wp(dx9 dx9Var) {
+    public wp(cx9 cx9Var) {
         this.a = (byte) 14;
         this.c = new SparseArray();
-        this.d = dx9Var;
+        this.d = cx9Var;
         this.b = -1;
     }
 
-    public wp(zm4 zm4Var, int i) {
+    public wp(ym4 ym4Var, int i) {
         this.a = (byte) 4;
-        this.c = zm4Var;
+        this.c = ym4Var;
         this.b = i;
         this.d = new Object();
     }
 
-    public wp(int i, syb sybVar) {
+    public wp(int i, ryb rybVar) {
         this.a = (byte) 16;
         this.b = i;
-        this.c = sybVar;
-        this.d = new d38();
+        this.c = rybVar;
+        this.d = new c38();
     }
 
     public wp(int i) {
@@ -551,17 +552,17 @@ public class wp implements mj0, ov4, pja {
         this.a = b;
     }
 
-    public wp(dr4 dr4Var, int i, String str) {
+    public wp(cr4 cr4Var, int i, String str) {
         this.a = (byte) 7;
-        this.c = dr4Var;
+        this.c = cr4Var;
         this.b = i;
         this.d = str;
     }
 
-    public wp(n27 n27Var, u07 u07Var, int i) {
+    public wp(m27 m27Var, t07 t07Var, int i) {
         this.a = (byte) 8;
-        this.d = n27Var;
-        this.c = u07Var;
+        this.d = m27Var;
+        this.c = t07Var;
         this.b = i;
     }
 }

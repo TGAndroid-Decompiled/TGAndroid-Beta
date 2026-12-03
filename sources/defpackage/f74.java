@@ -19,8 +19,8 @@ public abstract class f74 extends a74 implements vf3 {
     }
 
     @Override
-    public fr3 a(long j, lyb lybVar, jz2 jz2Var) {
-        return ad3.a.a(j, lybVar, jz2Var);
+    public fr3 a(long j, kyb kybVar, jz2 jz2Var) {
+        return ad3.a.a(j, kybVar, jz2Var);
     }
 
     @Override
@@ -54,7 +54,7 @@ public abstract class f74 extends a74 implements vf3 {
         Unsafe unsafe2;
         Runnable runnable;
         long j;
-        iu5 iu5Var = lkd.b;
+        hu5 hu5Var = kkd.b;
         long j2 = r;
         if (!i()) {
             k();
@@ -65,17 +65,17 @@ public abstract class f74 extends a74 implements vf3 {
                 if (objectVolatile == null) {
                     f74Var = this;
                     break;
-                } else if (objectVolatile instanceof zh6) {
-                    zh6 zh6Var = (zh6) objectVolatile;
-                    Object d = zh6Var.d();
-                    if (d != zh6.e) {
+                } else if (objectVolatile instanceof yh6) {
+                    yh6 yh6Var = (yh6) objectVolatile;
+                    Object d = yh6Var.d();
+                    if (d != yh6.e) {
                         Runnable runnable2 = (Runnable) d;
                         f74Var = this;
                         runnable = runnable2;
                         unsafe2 = unsafe;
                         break;
                     }
-                    zh6 c = zh6Var.c();
+                    yh6 c = yh6Var.c();
                     while (true) {
                         Unsafe unsafe3 = qx.a;
                         f74Var = this;
@@ -86,7 +86,7 @@ public abstract class f74 extends a74 implements vf3 {
                     this = f74Var;
                 } else {
                     f74Var = this;
-                    if (objectVolatile == iu5Var) {
+                    if (objectVolatile == hu5Var) {
                         break;
                     }
                     do {
@@ -115,12 +115,12 @@ public abstract class f74 extends a74 implements vf3 {
             if (j != 0) {
                 Object objectVolatile2 = unsafe.getObjectVolatile(f74Var, j2);
                 if (objectVolatile2 != null) {
-                    if (objectVolatile2 instanceof zh6) {
-                        long longVolatile = unsafe2.getLongVolatile((zh6) objectVolatile2, zh6.g);
+                    if (objectVolatile2 instanceof yh6) {
+                        long longVolatile = unsafe2.getLongVolatile((yh6) objectVolatile2, yh6.g);
                         if (((int) (1073741823 & longVolatile)) != ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
                             return 0L;
                         }
-                    } else if (objectVolatile2 == iu5Var) {
+                    } else if (objectVolatile2 == hu5Var) {
                         return Long.MAX_VALUE;
                     }
                 }
@@ -215,13 +215,13 @@ public abstract class f74 extends a74 implements vf3 {
             }
             Object objectVolatile = unsafe.getObjectVolatile(this, r);
             if (objectVolatile != null) {
-                if (objectVolatile instanceof zh6) {
-                    long longVolatile = unsafe.getLongVolatile((zh6) objectVolatile, zh6.g);
+                if (objectVolatile instanceof yh6) {
+                    long longVolatile = unsafe.getLongVolatile((yh6) objectVolatile, yh6.g);
                     if (((int) (1073741823 & longVolatile)) == ((int) ((longVolatile & 1152921503533105152L) >> 30))) {
                         return true;
                     }
                     return false;
-                } else if (objectVolatile == lkd.b) {
+                } else if (objectVolatile == kkd.b) {
                 }
             }
             return true;
@@ -268,7 +268,7 @@ public abstract class f74 extends a74 implements vf3 {
         if (c != 0) {
             if (c != 1) {
                 if (c != 2) {
-                    knb.g("unexpected result");
+                    jnb.g("unexpected result");
                     return;
                 }
                 return;
@@ -293,44 +293,44 @@ public abstract class f74 extends a74 implements vf3 {
 
     @Override
     public void shutdown() {
-        iu5 iu5Var;
+        hu5 hu5Var;
         Unsafe unsafe;
         d74 d74Var;
-        axb.a.set(null);
+        zwb.a.set(null);
         qx.a.putIntVolatile(this, n, 1);
-        iu5 iu5Var2 = lkd.b;
+        hu5 hu5Var2 = kkd.b;
         long j = r;
         loop0: while (true) {
             Object objectVolatile = qx.a.getObjectVolatile(this, j);
             if (objectVolatile != null) {
-                iu5Var = iu5Var2;
-                if (objectVolatile instanceof zh6) {
-                    ((zh6) objectVolatile).b();
+                hu5Var = hu5Var2;
+                if (objectVolatile instanceof yh6) {
+                    ((yh6) objectVolatile).b();
                     break;
-                } else if (objectVolatile == iu5Var) {
+                } else if (objectVolatile == hu5Var) {
                     break;
                 } else {
-                    zh6 zh6Var = new zh6(8, true);
-                    zh6Var.a((Runnable) objectVolatile);
+                    yh6 yh6Var = new yh6(8, true);
+                    yh6Var.a((Runnable) objectVolatile);
                     do {
                         unsafe = qx.a;
-                        if (unsafe.compareAndSwapObject(this, r, objectVolatile, zh6Var)) {
+                        if (unsafe.compareAndSwapObject(this, r, objectVolatile, yh6Var)) {
                             break loop0;
                         }
                     } while (unsafe.getObjectVolatile(this, j) == objectVolatile);
-                    iu5Var2 = iu5Var;
+                    hu5Var2 = hu5Var;
                 }
             } else {
                 while (true) {
                     Unsafe unsafe2 = qx.a;
-                    iu5Var = iu5Var2;
-                    if (unsafe2.compareAndSwapObject(this, r, (Object) null, iu5Var2)) {
+                    hu5Var = hu5Var2;
+                    if (unsafe2.compareAndSwapObject(this, r, (Object) null, hu5Var2)) {
                         break loop0;
                     } else if (unsafe2.getObjectVolatile(this, j) == null) {
-                        iu5Var2 = iu5Var;
+                        hu5Var2 = hu5Var;
                     }
                 }
-                iu5Var2 = iu5Var;
+                hu5Var2 = hu5Var;
             }
         }
         do {

@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class j67 extends FrameLayout implements dn2 {
-    public final CollapsibleActionView a;
+import android.view.MenuItem;
+public final class j67 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final k67 b;
 
-    public j67(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
+    public j67(k67 k67Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = k67Var;
+        this.a = onActionExpandListener;
     }
 
     @Override
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
     }
 
     @Override
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

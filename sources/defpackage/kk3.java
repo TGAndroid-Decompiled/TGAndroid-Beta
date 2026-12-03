@@ -6,14 +6,14 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class kk3 extends y6a {
-    public final o6a[] f2;
+public final class kk3 extends x6a {
+    public final n6a[] f2;
     public final rl3 g2;
 
-    public kk3(rl3 rl3Var, rl3 rl3Var2, Activity activity, Integer num, stb stbVar, o6a[] o6aVarArr) {
-        super(rl3Var2, activity, true, num, 0, stbVar);
+    public kk3(rl3 rl3Var, rl3 rl3Var2, Activity activity, Integer num, rtb rtbVar, n6a[] n6aVarArr) {
+        super(rl3Var2, activity, true, num, 0, rtbVar);
         this.g2 = rl3Var;
-        this.f2 = o6aVarArr;
+        this.f2 = n6aVarArr;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class kk3 extends y6a {
         int i;
         if (tL_starGiftUnique != null) {
             i = ((e) this.g2).currentAccount;
-            if (c3b.v(i, false).k(tL_starGiftUnique.id) != null && zg7.e1().getInt("statusgiftpage", 0) < 2) {
+            if (b3b.v(i, false).k(tL_starGiftUnique.id) != null && yg7.e1().getInt("statusgiftpage", 0) < 2) {
                 return false;
             }
             return true;
@@ -34,30 +34,30 @@ public final class kk3 extends y6a {
         int i;
         int i2;
         int i3;
-        stb stbVar;
+        rtb rtbVar;
         TLRPC.TL_emojiStatusEmpty tL_emojiStatusEmpty;
-        o6a[] o6aVarArr = this.f2;
+        n6a[] n6aVarArr = this.f2;
         rl3 rl3Var = this.g2;
         if (l == null) {
             tL_emojiStatusEmpty = new TLRPC.TL_emojiStatusEmpty();
         } else if (tL_starGiftUnique != null) {
             i = ((e) rl3Var).currentAccount;
-            TL_stars.SavedStarGift k = c3b.v(i, false).k(tL_starGiftUnique.id);
-            if (k != null && zg7.e1().getInt("statusgiftpage", 0) < 2) {
-                zg7.e1().edit().putInt("statusgiftpage", zg7.e1().getInt("statusgiftpage", 0) + 1).apply();
+            TL_stars.SavedStarGift k = b3b.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && yg7.e1().getInt("statusgiftpage", 0) < 2) {
+                yg7.e1().edit().putInt("statusgiftpage", yg7.e1().getInt("statusgiftpage", 0) + 1).apply();
                 Context context = getContext();
                 i2 = ((e) rl3Var).currentAccount;
                 i3 = ((e) rl3Var).currentAccount;
-                long e = ygc.h(i3).e();
-                stbVar = ((e) rl3Var).resourceProvider;
-                q0b q0bVar = new q0b(context, i2, e, stbVar, null);
-                q0bVar.i2(k, null);
-                q0bVar.n2();
-                q0bVar.show();
-                o6a o6aVar = o6aVarArr[0];
-                if (o6aVar != null) {
+                long e = xgc.h(i3).e();
+                rtbVar = ((e) rl3Var).resourceProvider;
+                p0b p0bVar = new p0b(context, i2, e, rtbVar, null);
+                p0bVar.i2(k, null);
+                p0bVar.n2();
+                p0bVar.show();
+                n6a n6aVar = n6aVarArr[0];
+                if (n6aVar != null) {
                     rl3Var.N0 = null;
-                    o6aVar.dismiss();
+                    n6aVar.dismiss();
                     return;
                 }
                 return;
@@ -89,10 +89,10 @@ public final class kk3 extends y6a {
             obj.h = longValue;
             lnVar.a(obj);
         }
-        o6a o6aVar2 = o6aVarArr[0];
-        if (o6aVar2 != null) {
+        n6a n6aVar2 = n6aVarArr[0];
+        if (n6aVar2 != null) {
             rl3Var.N0 = null;
-            o6aVar2.dismiss();
+            n6aVar2.dismiss();
         }
     }
 }

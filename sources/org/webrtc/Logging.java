@@ -116,7 +116,7 @@ public class Logging {
                 return;
             }
         }
-        of6.i("Logging tag or message may not be null.");
+        nf6.i("Logging tag or message may not be null.");
     }
 
     public static void v(String str, String str2) {

@@ -13,10 +13,10 @@ public final class mx2 extends AbstractThreadedSyncAdapter {
         try {
             mx2 mx2Var = ContactsSyncAdapterService.a;
             if (d21.a) {
-                ve4.b("performSync: " + account.toString());
+                ue4.b("performSync: " + account.toString());
             }
         } catch (OperationCanceledException e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

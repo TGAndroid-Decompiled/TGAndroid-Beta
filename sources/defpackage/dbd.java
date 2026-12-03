@@ -1,3 +1,4 @@
 package defpackage;
-public interface dbd extends ebd {
+public interface dbd {
+    Object a();
 }

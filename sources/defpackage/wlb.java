@@ -1,7 +1,10 @@
 package defpackage;
+
+import android.graphics.RectF;
 public final class wlb {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
+    public final RectF a;
+
+    public wlb(RectF rectF) {
+        this.a = rectF;
+    }
 }

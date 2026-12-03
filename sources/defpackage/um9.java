@@ -1,84 +1,25 @@
 package defpackage;
-
-import android.view.View;
 public final class um9 implements Runnable {
     public final byte a;
-    public final yn9 b;
-    public final jl0 c;
+    public final xn9 b;
+    public final int c;
     public final int d;
 
-    public um9(yn9 yn9Var, jl0 jl0Var, int i, byte b) {
+    public um9(xn9 xn9Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = yn9Var;
-        this.c = jl0Var;
-        this.d = i;
+        this.b = xn9Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        View view = null;
-        int i = this.d;
-        jl0 jl0Var = this.c;
-        yn9 yn9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (jl0Var != null) {
-                    view = yn9Var.J1(jl0Var);
-                }
-                if (view instanceof ur9) {
-                    ur9 ur9Var = (ur9) view;
-                    ur9Var.A();
-                    ur9Var.getEditText().setSelection(Math.min(i, ur9Var.getEditText().length()));
-                    return;
-                }
-                return;
-            case 1:
-                if (jl0Var != null) {
-                    view = yn9Var.J1(jl0Var);
-                }
-                if (view instanceof ur9) {
-                    ur9 ur9Var2 = (ur9) view;
-                    ur9Var2.A();
-                    ur9Var2.getEditText().setSelection(Math.min(i, ur9Var2.getEditText().length()));
-                    return;
-                }
-                return;
-            case 2:
-                View J1 = yn9Var.J1(jl0Var);
-                if (J1 instanceof ur9) {
-                    ur9 ur9Var3 = (ur9) J1;
-                    ur9Var3.A();
-                    ur9Var3.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var3.getEditText().length())));
-                    return;
-                }
-                return;
-            case 3:
-                View J12 = yn9Var.J1(jl0Var);
-                if (J12 instanceof ur9) {
-                    ur9 ur9Var4 = (ur9) J12;
-                    ur9Var4.A();
-                    ur9Var4.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var4.getEditText().length())));
-                    return;
-                }
-                return;
-            case 4:
-                View J13 = yn9Var.J1(jl0Var);
-                if (J13 instanceof ur9) {
-                    ur9 ur9Var5 = (ur9) J13;
-                    ur9Var5.A();
-                    ur9Var5.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var5.getEditText().length())));
-                    return;
-                }
+                this.b.b2(this.c, this.d);
                 return;
             default:
-                View J14 = yn9Var.J1(jl0Var);
-                if (J14 instanceof ur9) {
-                    ur9 ur9Var6 = (ur9) J14;
-                    ur9Var6.A();
-                    ur9Var6.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var6.getEditText().length())));
-                    return;
-                }
+                this.b.n4(this.c, this.d);
                 return;
         }
     }

@@ -1,7 +1,7 @@
 package defpackage;
 public final class ol1 {
     public long[] a;
-    public em4 b;
+    public dm4 b;
     public String c;
     public String d;
     public int g;

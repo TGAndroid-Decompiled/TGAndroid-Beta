@@ -1,5 +1,5 @@
 package defpackage;
-public final class gv2 extends fv2 implements p4a {
+public final class gv2 extends fv2 implements o4a {
     public final long i;
     public final long j;
 
@@ -20,15 +20,15 @@ public final class gv2 extends fv2 implements p4a {
     }
 
     @Override
-    public final j4a e(long j) {
+    public final i4a e(long j) {
         long j2 = this.i;
         if (j2 != -9223372036854775807L && j >= j2) {
             long j3 = this.j;
             if (j3 != -1) {
                 long j4 = this.c;
                 long j5 = this.b;
-                m4a m4aVar = new m4a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new j4a(m4aVar, m4aVar);
+                l4a l4aVar = new l4a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new i4a(l4aVar, l4aVar);
             }
         }
         return super.e(j);

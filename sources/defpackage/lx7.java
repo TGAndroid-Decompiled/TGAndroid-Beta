@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class lx7 implements qic {
-    public final byte a;
-    public final Context b;
+import org.telegram.messenger.PushListenerController;
+public final class lx7 implements Runnable {
+    public final byte a = 0;
+    public final String b;
     public final int c;
-    public final stb d;
-    public final kx7 e;
 
-    public lx7(Context context, int i, stb stbVar, kx7 kx7Var, byte b) {
-        this.a = b;
-        this.b = context;
+    public lx7(int i, String str) {
         this.c = i;
-        this.d = stbVar;
-        this.e = kx7Var;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        kx7 kx7Var = this.e;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                b41 j = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j, (String) obj, null);
+                t31 t = sx7.h().t(of6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
                 return;
             default:
-                b41 j2 = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j2, (String) obj, null);
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
                 return;
         }
+    }
+
+    public lx7(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

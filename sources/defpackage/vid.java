@@ -1,76 +1,30 @@
 package defpackage;
 
-import java.util.Map;
-public final class vid extends n3 {
-    public final Object b;
-    public int c;
-    public final br2 d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vid extends c4 {
+    public static final Parcelable.Creator<vid> CREATOR = new dgd((byte) 20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public vid(br2 br2Var, int i) {
-        super((byte) 2, false);
-        this.d = br2Var;
-        Object[] objArr = br2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
+    public vid(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
         this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        br2 br2Var = this.d;
-        if (i != -1 && i < br2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = br2Var.d;
-            objArr.getClass();
-            if (zcf.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = br2.w;
-        this.c = br2Var.s(obj);
+        this.d = i2;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        br2 br2Var = this.d;
-        Map m = br2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = br2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        br2 br2Var = this.d;
-        Map m = br2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            br2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = br2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        v4f.s(parcel, r);
     }
 }

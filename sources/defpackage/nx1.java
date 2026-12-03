@@ -5,11 +5,11 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 public final class nx1 implements DialogInterface.OnDismissListener {
     public final byte a;
     public final boolean b;
-    public final as7 c;
+    public final zr7 c;
 
-    public nx1(as7 as7Var, boolean z, byte b) {
+    public nx1(zr7 zr7Var, boolean z, byte b) {
         this.a = b;
-        this.c = as7Var;
+        this.c = zr7Var;
         this.b = z;
     }
 
@@ -18,10 +18,10 @@ public final class nx1 implements DialogInterface.OnDismissListener {
         byte b = this.a;
         boolean z = true;
         boolean z2 = this.b;
-        as7 as7Var = this.c;
+        zr7 zr7Var = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) as7Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) zr7Var;
                 int i = ChatActivityEnterView.Y7;
                 if (mc.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
                     z = false;
@@ -32,11 +32,11 @@ public final class nx1 implements DialogInterface.OnDismissListener {
                 }
                 return;
             default:
-                ohb ohbVar = (ohb) as7Var;
-                ohbVar.B2 = false;
-                ohbVar.Y0.x(7, true);
+                nhb nhbVar = (nhb) zr7Var;
+                nhbVar.B2 = false;
+                nhbVar.Y0.x(7, true);
                 if (z2) {
-                    ohbVar.p(true);
+                    nhbVar.p(true);
                     return;
                 }
                 return;

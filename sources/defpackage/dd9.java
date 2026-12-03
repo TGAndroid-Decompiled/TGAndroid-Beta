@@ -1,4 +1,11 @@
 package defpackage;
-public abstract class dd9 {
-    public abstract boolean a(int i, int i2);
+
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public interface dd9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

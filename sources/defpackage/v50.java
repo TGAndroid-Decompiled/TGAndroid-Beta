@@ -6,18 +6,18 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class v50 extends c4 {
-    public static final Parcelable.Creator<v50> CREATOR = new srd((byte) 7);
-    public final xic a;
-    public final fae b;
+    public static final Parcelable.Creator<v50> CREATOR = new rrd((byte) 7);
+    public final wic a;
+    public final eae b;
     public final w50 c;
-    public final tne d;
+    public final sne d;
     public final String e;
 
-    public v50(xic xicVar, fae faeVar, w50 w50Var, tne tneVar, String str) {
-        this.a = xicVar;
-        this.b = faeVar;
+    public v50(wic wicVar, eae eaeVar, w50 w50Var, sne sneVar, String str) {
+        this.a = wicVar;
+        this.b = eaeVar;
         this.c = w50Var;
-        this.d = tneVar;
+        this.d = sneVar;
         this.e = str;
     }
 
@@ -34,13 +34,13 @@ public final class v50 extends c4 {
                     throw new RuntimeException("Error encoding AuthenticationExtensionsCredPropsOutputs to JSON object", e);
                 }
             }
-            xic xicVar = this.a;
-            if (xicVar != null) {
-                jSONObject.put("uvm", xicVar.b());
+            wic wicVar = this.a;
+            if (wicVar != null) {
+                jSONObject.put("uvm", wicVar.b());
             }
-            tne tneVar = this.d;
-            if (tneVar != null) {
-                jSONObject.put("prf", tneVar.b());
+            sne sneVar = this.d;
+            if (sneVar != null) {
+                jSONObject.put("prf", sneVar.b());
             }
             String str = this.e;
             if (str != null) {
@@ -48,7 +48,7 @@ public final class v50 extends c4 {
             }
             return jSONObject;
         } catch (JSONException e2) {
-            rkc.f("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
+            qkc.f("Error encoding AuthenticationExtensionsClientOutputs to JSON object", e2);
             return null;
         }
     }
@@ -58,7 +58,7 @@ public final class v50 extends c4 {
             return false;
         }
         v50 v50Var = (v50) obj;
-        if (!q1f.a(this.a, v50Var.a) || !q1f.a(this.b, v50Var.b) || !q1f.a(this.c, v50Var.c) || !q1f.a(this.d, v50Var.d) || !q1f.a(this.e, v50Var.e)) {
+        if (!p1f.a(this.a, v50Var.a) || !p1f.a(this.b, v50Var.b) || !p1f.a(this.c, v50Var.c) || !p1f.a(this.d, v50Var.d) || !p1f.a(this.e, v50Var.e)) {
             return false;
         }
         return true;
@@ -69,17 +69,17 @@ public final class v50 extends c4 {
     }
 
     public final String toString() {
-        return jg4.y("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
+        return ig4.y("AuthenticationExtensionsClientOutputs{", b().toString(), "}");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.k(parcel, 2, this.b, i);
-        w4f.k(parcel, 3, this.c, i);
-        w4f.k(parcel, 4, this.d, i);
-        w4f.l(parcel, 5, this.e);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.k(parcel, 2, this.b, i);
+        v4f.k(parcel, 3, this.c, i);
+        v4f.k(parcel, 4, this.d, i);
+        v4f.l(parcel, 5, this.e);
+        v4f.s(parcel, r);
     }
 }

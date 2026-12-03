@@ -1,71 +1,48 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.media.Rating;
 public abstract class c89 {
-    public static final String a;
-
-    static {
-        String str = hic.a;
-        a = "0";
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public static c89 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        boolean z = false;
-        boolean z2 = true;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i == 3) {
-                        String str2 = hxb.d;
-                        if (bundle.getInt(str, -1) != 3) {
-                            z2 = false;
-                        }
-                        w2f.f(z2);
-                        if (bundle.getBoolean(hxb.d, false)) {
-                            return new hxb(bundle.getBoolean(hxb.e, false));
-                        }
-                        return new hxb();
-                    }
-                    of6.i(dn9.k(i, "Unknown RatingType: "));
-                    return null;
-                }
-                String str3 = y0b.d;
-                if (bundle.getInt(str, -1) == 2) {
-                    z = true;
-                }
-                w2f.f(z);
-                int i2 = bundle.getInt(y0b.d, 5);
-                float f = bundle.getFloat(y0b.e, -1.0f);
-                if (f == -1.0f) {
-                    return new y0b(i2);
-                }
-                return new y0b(i2, f);
-            }
-            String str4 = ub8.c;
-            if (bundle.getInt(str, -1) == 1) {
-                z = true;
-            }
-            w2f.f(z);
-            float f2 = bundle.getFloat(ub8.c, -1.0f);
-            if (f2 == -1.0f) {
-                return new ub8();
-            }
-            return new ub8(f2);
-        }
-        String str5 = pj5.d;
-        if (bundle.getInt(str, -1) != 0) {
-            z2 = false;
-        }
-        w2f.f(z2);
-        if (bundle.getBoolean(pj5.d, false)) {
-            return new pj5(bundle.getBoolean(pj5.e, false));
-        }
-        return new pj5();
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
     }
 
-    public abstract boolean b();
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
 
-    public abstract Bundle c();
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
+    }
 }

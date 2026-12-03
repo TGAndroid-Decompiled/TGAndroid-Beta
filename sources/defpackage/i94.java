@@ -22,12 +22,12 @@ public final class i94 {
         String str;
         int parentWidth;
         String str2;
-        SpannableStringBuilder e = ncb.e(new Object[0], 2131750831, false);
-        t87 messageObject = ld2Var.getMessageObject();
+        SpannableStringBuilder e = mcb.e(new Object[0], 2131750831, false);
+        s87 messageObject = ld2Var.getMessageObject();
         if (messageObject != null && (message = messageObject.k) != null) {
             TLRPC.MessageMedia messageMedia = message.media;
             if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User X1 = zg7.s1(ld2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
+                TLRPC.User X1 = yg7.s1(ld2Var.d6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
                 if (X1 == null) {
                     str = "DELETED";
                 } else {
@@ -39,22 +39,22 @@ public final class i94 {
                     parentWidth = ld2Var.getParentWidth();
                 }
                 int i = (int) (parentWidth * 0.4f);
-                int ceil = (int) Math.ceil(xtb.X2.measureText(pf6.M0(2131750461, null).concat(" ")));
+                int ceil = (int) Math.ceil(wtb.X2.measureText(of6.M0(2131750461, null).concat(" ")));
                 if (str == null) {
                     str = "";
                 }
-                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), xtb.Y2, i - ceil, TextUtils.TruncateAt.END);
-                String M0 = pf6.M0(2131750457, null);
+                String str3 = (String) TextUtils.ellipsize(str.replace('\n', ' '), wtb.Y2, i - ceil, TextUtils.TruncateAt.END);
+                String M0 = of6.M0(2131750457, null);
                 int indexOf = M0.indexOf("%1$s");
                 String format = String.format(M0, str3);
                 if (indexOf >= 0) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new zdc(ol.o()), indexOf, str3.length() + indexOf, 33);
+                    spannableStringBuilder.setSpan(new ydc(ol.o()), indexOf, str3.length() + indexOf, 33);
                     str2 = spannableStringBuilder;
                 } else {
                     str2 = format;
                 }
-                TextPaint textPaint = xtb.Z2;
+                TextPaint textPaint = wtb.Z2;
                 int M = ol.M(10.0f);
                 Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                 this.b = new StaticLayout(e, textPaint, M + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);

@@ -1,25 +1,35 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-public final class y46 implements Runnable {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class y46 implements RequestDelegate {
     public final byte a;
-    public final TLObject b;
-    public final int c;
+    public final LaunchActivity b;
 
-    public y46(int i, TLObject tLObject) {
-        this.a = (byte) 2;
-        this.c = i;
-        this.b = tLObject;
+    public y46(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y46.run():void");
-    }
-
-    public y46(TLObject tLObject, int i, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = i;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (tLObject != null) {
+                    ol.d3(new nk5(launchActivity, (TL_account.Password) tLObject, (byte) 21));
+                    return;
+                }
+                return;
+            default:
+                String str2 = LaunchActivity.C1;
+                ol.d3(new nk5(launchActivity, tLObject, (byte) 27));
+                return;
+        }
     }
 }

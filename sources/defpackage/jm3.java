@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public class jm3 extends lfc {
+public class jm3 extends kfc {
     public final int Q;
     public final int R;
     public final boolean S;
@@ -27,8 +27,8 @@ public class jm3 extends lfc {
     public boolean j0;
     public final wl3 k0;
 
-    public jm3(mc9 mc9Var, Context context, int i, int i2, boolean z, stb stbVar) {
-        super(mc9Var, context, i, 0, true, null, stbVar);
+    public jm3(lc9 lc9Var, Context context, int i, int i2, boolean z, rtb rtbVar) {
+        super(lc9Var, context, i, 0, true, null, rtbVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.W = new ArrayList();
@@ -40,21 +40,21 @@ public class jm3 extends lfc {
         this.R = i2;
         this.S = z;
         this.T = new im3(i, new em3(this, (byte) 1));
-        this.Z = ol.E2(ol.O2(pf6.M0(2131754162, null), -1, 0, new ef0(this, stbVar, context), null), true);
+        this.Z = ol.E2(ol.O2(of6.M0(2131754162, null), -1, 0, new ef0(this, rtbVar, context), null), true);
         O(false);
-        hw6.d0(i).P0(true);
+        gw6.d0(i).P0(true);
     }
 
     public final void W() {
         boolean isEmpty = TextUtils.isEmpty(this.h0);
-        mc9 mc9Var = this.d;
+        lc9 lc9Var = this.d;
         if (!isEmpty) {
-            if (this.e0 && !this.c0 && mc9Var != null) {
+            if (this.e0 && !this.c0 && lc9Var != null) {
                 int i = 0;
                 while (true) {
-                    if (i >= mc9Var.getChildCount()) {
+                    if (i >= lc9Var.getChildCount()) {
                         break;
-                    } else if (mc9Var.getChildAt(i) instanceof ln4) {
+                    } else if (lc9Var.getChildAt(i) instanceof kn4) {
                         if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
                             X(true);
                         }
@@ -65,9 +65,9 @@ public class jm3 extends lfc {
             }
         } else {
             if (!this.j0) {
-                if (mc9Var != null) {
-                    for (int i2 = 0; i2 < mc9Var.getChildCount(); i2++) {
-                        if (!(mc9Var.getChildAt(i2) instanceof ln4)) {
+                if (lc9Var != null) {
+                    for (int i2 = 0; i2 < lc9Var.getChildCount(); i2++) {
+                        if (!(lc9Var.getChildAt(i2) instanceof kn4)) {
                         }
                     }
                 }

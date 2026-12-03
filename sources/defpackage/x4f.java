@@ -1,18 +1,17 @@
 package defpackage;
-public final class x4f {
-    public final mcf a;
-    public final m4f b;
-    public final b4f c;
-    public final j8f d;
-    public final y7f e;
-    public final x0e f;
+public final class x4f implements wv7 {
+    public static final x4f a = new Object();
 
-    public x4f(qp qpVar) {
-        this.a = (mcf) qpVar.a;
-        this.b = (m4f) qpVar.b;
-        this.c = (b4f) qpVar.c;
-        this.d = (j8f) qpVar.d;
-        this.e = (y7f) qpVar.e;
-        this.f = (x0e) qpVar.f;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

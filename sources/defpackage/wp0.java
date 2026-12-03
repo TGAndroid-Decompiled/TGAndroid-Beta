@@ -19,10 +19,10 @@ public abstract class wp0 extends FrameLayout {
     public wp e;
     public final up0[] f;
     public up0 h;
-    public qic n;
+    public pic n;
     public Runnable r;
 
-    public wp0(Context context, stb stbVar) {
+    public wp0(Context context, rtb rtbVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
@@ -37,9 +37,9 @@ public abstract class wp0 extends FrameLayout {
         this.e = wpVar;
         this.f = r9;
         setWillNotDraw(false);
-        paint2.setColor(xtb.p1(0.1f, -16777216));
+        paint2.setColor(wtb.p1(0.1f, -16777216));
         wp wpVar2 = this.e;
-        int v0 = xtb.v0(xtb.d6, stbVar);
+        int v0 = wtb.v0(wtb.d6, rtbVar);
         wpVar2.b = v0;
         paint.setColor(v0);
         up0[] up0VarArr = {new up0(this), new up0(this)};
@@ -209,7 +209,7 @@ public abstract class wp0 extends FrameLayout {
             canvas.save();
             float S13 = ol.S1(0.7f, 1.0f, d) * up0Var.j.a(0.02f);
             canvas.scale(S13, S13, S12, V1);
-            paint2.setColor(xtb.p1(d, up0Var.f.a(vp0Var.g, false)));
+            paint2.setColor(wtb.p1(d, up0Var.f.a(vp0Var.g, false)));
             canvas.drawRoundRect(rectF, ol.M(9.0f), ol.M(9.0f), paint2);
             if (d2 < 1.0f) {
                 canvas.save();
@@ -218,12 +218,12 @@ public abstract class wp0 extends FrameLayout {
                 canvas.scale(S14, S14, S12, V1);
                 canvas.translate(0.0f, ol.M(-10.0f) * d2);
                 float f8 = f7 * d;
-                int p1 = xtb.p1(f8, slVar.a(vp0Var.h, false));
+                int p1 = wtb.p1(f8, slVar.a(vp0Var.h, false));
                 if (tnVar.a0 != p1) {
                     tnVar.a0 = p1;
                     tnVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
                 }
-                tnVar.u(xtb.p1(f8, slVar.a(vp0Var.h, false)));
+                tnVar.u(wtb.p1(f8, slVar.a(vp0Var.h, false)));
                 tnVar.p(rectF);
                 tnVar.draw(canvas);
                 canvas.restore();
@@ -234,7 +234,7 @@ public abstract class wp0 extends FrameLayout {
                 canvas.scale(S15, S15, S12, V1);
                 canvas.translate(0.0f, (1.0f - d2) * ol.M(10.0f));
                 sj2 sj2Var3 = sj2Var;
-                sj2Var3.b(xtb.p1(d2 * d, slVar.a(vp0Var.h, false)));
+                sj2Var3.b(wtb.p1(d2 * d, slVar.a(vp0Var.h, false)));
                 sj2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 sj2Var3.draw(canvas);
                 canvas.restore();
@@ -243,7 +243,7 @@ public abstract class wp0 extends FrameLayout {
                 f4 = 0.0f;
             }
             if (d3 > f4) {
-                int p12 = xtb.p1(d * d3, slVar.a(vp0Var.h, false));
+                int p12 = wtb.p1(d * d3, slVar.a(vp0Var.h, false));
                 gf1 gf1Var3 = gf1Var;
                 gf1Var3.b(p12, 64);
                 wp0Var = this;
@@ -251,12 +251,12 @@ public abstract class wp0 extends FrameLayout {
             } else {
                 wp0Var = this;
             }
-            if (up0Var.m != xtb.p1(0.15f, vp0Var.h)) {
-                int p13 = xtb.p1(0.15f, vp0Var.h);
+            if (up0Var.m != wtb.p1(0.15f, vp0Var.h)) {
+                int p13 = wtb.p1(0.15f, vp0Var.h);
                 up0Var.m = p13;
                 eg0Var = eg0Var2;
                 i4 = 1;
-                xtb.F1(eg0Var, p13, true);
+                wtb.F1(eg0Var, p13, true);
             } else {
                 eg0Var = eg0Var2;
                 i4 = 1;
@@ -308,12 +308,12 @@ public abstract class wp0 extends FrameLayout {
 
     @Override
     public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), op8.E(109.0f, 1, 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), np8.E(109.0f, 1, 1073741824));
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qic qicVar;
+        pic picVar;
         boolean z;
         if (motionEvent.getAction() == 0) {
             up0 a = a(motionEvent.getX(), motionEvent.getY());
@@ -327,13 +327,13 @@ public abstract class wp0 extends FrameLayout {
             if (motionEvent.getAction() == 1) {
                 up0 a2 = a(motionEvent.getX(), motionEvent.getY());
                 up0 up0Var = this.h;
-                if (a2 == up0Var && (qicVar = this.n) != null) {
+                if (a2 == up0Var && (picVar = this.n) != null) {
                     if (up0Var == this.f[0]) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    qicVar.a(Boolean.valueOf(z));
+                    picVar.a(Boolean.valueOf(z));
                 }
             }
             this.h.j.c(false);
@@ -346,8 +346,8 @@ public abstract class wp0 extends FrameLayout {
         return true;
     }
 
-    public void setOnButtonClickListener(qic qicVar) {
-        this.n = qicVar;
+    public void setOnButtonClickListener(pic picVar) {
+        this.n = picVar;
     }
 
     public void setOnResizeListener(Runnable runnable) {

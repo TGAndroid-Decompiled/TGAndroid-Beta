@@ -1,5 +1,5 @@
 package defpackage;
-public final class r72 implements qic {
+public final class r72 implements pic {
     public final byte a;
     public final o82 b;
     public final int c;
@@ -17,10 +17,10 @@ public final class r72 implements qic {
         o82 o82Var = this.b;
         switch (b) {
             case 0:
-                o82Var.v0(i, (fm8) obj);
+                o82Var.v0(i, (em8) obj);
                 return;
             default:
-                o82Var.v0(i, new km8((String) obj));
+                o82Var.v0(i, new jm8((String) obj));
                 return;
         }
     }

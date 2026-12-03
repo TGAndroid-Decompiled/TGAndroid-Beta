@@ -39,7 +39,7 @@ public final class y14 implements Runnable {
                     m44Var.K = l44Var.n;
                     m44Var.L = new ArrayList(arrayList);
                     r44Var.H0.d(false);
-                    sc9 adapter = r44Var.E0.getAdapter();
+                    rc9 adapter = r44Var.E0.getAdapter();
                     m44 m44Var2 = r44Var.A0;
                     if (adapter != m44Var2) {
                         r44Var.E0.setAdapter(m44Var2);

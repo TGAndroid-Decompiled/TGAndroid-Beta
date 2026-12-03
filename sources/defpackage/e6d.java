@@ -1,11 +1,16 @@
 package defpackage;
-public final class e6d {
-    public static final ysa c = new ysa((byte) 16);
-    public final f6d a;
-    public final int b;
 
-    public e6d(f6d f6dVar, int i) {
-        this.a = f6dVar;
+import java.util.Set;
+public final class e6d {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Set d;
+
+    public e6d(String str, int i, String str2, Set set) {
         this.b = i;
+        this.a = str;
+        this.c = str2;
+        this.d = set;
     }
 }

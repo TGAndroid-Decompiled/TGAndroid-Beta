@@ -30,13 +30,13 @@ public final class x43 implements i43 {
     @Override
     public final void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var) {
         context.getClass();
-        if9 if9Var = (if9) e43Var;
+        hf9 hf9Var = (hf9) e43Var;
         CredentialManager credentialManager = this.a;
         if (credentialManager == null) {
-            if9Var.a(new r23("Your device doesn't support credential manager", (byte) 3));
+            hf9Var.a(new r23("Your device doesn't support credential manager", (byte) 3));
             return;
         }
-        w43 w43Var = new w43(if9Var, (q33) y23Var, this);
+        w43 w43Var = new w43(hf9Var, (q33) y23Var, this);
         credentialManager.getClass();
         Bundle bundle = y23Var.a;
         w23 w23Var = y23Var.c;
@@ -56,20 +56,20 @@ public final class x43 implements i43 {
     }
 
     @Override
-    public final void onGetCredential(Context context, jy4 jy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var) {
+    public final void onGetCredential(Context context, iy4 iy4Var, CancellationSignal cancellationSignal, Executor executor, e43 e43Var) {
         executor.getClass();
         CredentialManager credentialManager = this.a;
         if (credentialManager == null) {
-            e43Var.a(new gy4("Your device doesn't support credential manager", (byte) 3));
+            e43Var.a(new fy4("Your device doesn't support credential manager", (byte) 3));
             return;
         }
         w43 w43Var = new w43(e43Var, this);
         credentialManager.getClass();
         Bundle l = wt2.l("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
-        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", jy4Var.b);
+        l.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", iy4Var.b);
         l.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
         GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(l);
-        for (h43 h43Var : jy4Var.a) {
+        for (h43 h43Var : iy4Var.a) {
             builder.addCredentialOption(new CredentialOption.Builder(h43Var.a, h43Var.b, h43Var.c).setIsSystemProviderRequired(false).setAllowedProviders(h43Var.d).build());
         }
         GetCredentialRequest build = builder.build();

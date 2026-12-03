@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class jw extends FrameLayout implements ks3, yrb {
+public final class jw extends FrameLayout implements ks3, xrb {
     public static final int W = 0;
     public int E;
     public int F;
@@ -34,9 +34,9 @@ public final class jw extends FrameLayout implements ks3, yrb {
     public boolean R;
     public boolean S;
     public boolean T;
-    public l87 U;
+    public k87 U;
     public boolean V;
-    public final sm5 a;
+    public final rm5 a;
     public final px b;
     public nw c;
     public nw d;
@@ -50,9 +50,9 @@ public final class jw extends FrameLayout implements ks3, yrb {
     public boolean x;
     public int y;
 
-    public jw(Context context, sm5 sm5Var, px pxVar, int i) {
+    public jw(Context context, rm5 rm5Var, px pxVar, int i) {
         super(context);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
         setWillNotDraw(false);
         ImageReceiver imageReceiver = new ImageReceiver(this);
@@ -64,8 +64,8 @@ public final class jw extends FrameLayout implements ks3, yrb {
         this.r = radialProgress2;
         radialProgress2.d = -1;
         radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.L = ms3.q(((o) sm5Var).Y).k();
-        qu quVar = new qu(context, sm5Var, pxVar, 1);
+        this.L = ms3.q(((o) rm5Var).Y).k();
+        qu quVar = new qu(context, rm5Var, pxVar, 1);
         this.s = quVar;
         ux uxVar = new ux(context);
         this.h = uxVar;
@@ -75,10 +75,10 @@ public final class jw extends FrameLayout implements ks3, yrb {
         textureView.setOpaque(false);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.f = frameLayout;
-        uxVar.addView(textureView, tye.e(-1, -2, 1));
-        frameLayout.addView(uxVar, tye.e(-1, -1, 17));
-        addView(frameLayout, tye.c(-2.0f, -1));
-        addView(quVar, tye.c(-2.0f, -1));
+        uxVar.addView(textureView, sye.e(-1, -2, 1));
+        frameLayout.addView(uxVar, sye.e(-1, -1, 17));
+        addView(frameLayout, sye.c(-2.0f, -1));
+        addView(quVar, sye.c(-2.0f, -1));
     }
 
     private int getIconForCurrentState() {
@@ -125,9 +125,9 @@ public final class jw extends FrameLayout implements ks3, yrb {
             boolean z = this.Q;
             px pxVar = this.b;
             if (z) {
-                imageReceiver.Z(dr5.b(this.P), null, dr5.c(qe4.x(this.P.thumbs, 40, false, null, false), this.P), "80_80_b", null, this.P.size, null, pxVar.F, 1);
+                imageReceiver.Z(cr5.b(this.P), null, cr5.c(pe4.x(this.P.thumbs, 40, false, null, false), this.P), "80_80_b", null, this.P.size, null, pxVar.F, 1);
             } else {
-                qe4.H(i).Z(this.P, pxVar.F, 1, 1);
+                pe4.H(i).Z(this.P, pxVar.F, 1, 1);
             }
             this.J = 1;
             radialProgress2.setIcon(getIconForCurrentState(), true, true);
@@ -137,7 +137,7 @@ public final class jw extends FrameLayout implements ks3, yrb {
             if (this.Q) {
                 imageReceiver.c();
             } else {
-                qe4.H(i).g(this.P);
+                pe4.H(i).g(this.P);
             }
             this.J = 0;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
@@ -152,15 +152,15 @@ public final class jw extends FrameLayout implements ks3, yrb {
 
     public final void b(TL_iv.pageBlockVideo pageblockvideo, kw kwVar, boolean z, boolean z2) {
         boolean z3;
-        sm5 sm5Var;
+        rm5 rm5Var;
         VideoPlayerHolderBase videoPlayerHolderBase;
         TL_iv.pageBlockVideo pageblockvideo2 = this.M;
-        if (pageblockvideo2 != null && (videoPlayerHolderBase = (sm5Var = this.a).x) != null && sm5Var.y == this) {
-            am6 am6Var = sm5Var.E;
+        if (pageblockvideo2 != null && (videoPlayerHolderBase = (rm5Var = this.a).x) != null && rm5Var.y == this) {
+            zl6 zl6Var = rm5Var.E;
             long j = pageblockvideo2.video_id;
             kw a = kw.a(videoPlayerHolderBase, this);
             this.N = a;
-            am6Var.k(j, a);
+            zl6Var.k(j, a);
         }
         this.M = pageblockvideo;
         this.N = kwVar;
@@ -174,7 +174,7 @@ public final class jw extends FrameLayout implements ks3, yrb {
         } else {
             this.P = null;
         }
-        if (!t87.J4(document) && !t87.s3(this.P, false)) {
+        if (!s87.J4(document) && !s87.s3(this.P, false)) {
             z3 = false;
         } else {
             z3 = true;
@@ -217,16 +217,16 @@ public final class jw extends FrameLayout implements ks3, yrb {
         } else {
             this.V = false;
             TL_iv.pageBlockVideo pageblockvideo = this.M;
-            sm5 sm5Var = this.a;
-            if (pageblockvideo != null && (videoPlayerHolderBase = sm5Var.x) != null && sm5Var.y == this) {
-                am6 am6Var = sm5Var.E;
+            rm5 rm5Var = this.a;
+            if (pageblockvideo != null && (videoPlayerHolderBase = rm5Var.x) != null && rm5Var.y == this) {
+                zl6 zl6Var = rm5Var.E;
                 long j = pageblockvideo.video_id;
                 kw a = kw.a(videoPlayerHolderBase, this);
                 c(a);
-                am6Var.k(j, a);
+                zl6Var.k(j, a);
             }
             imageReceiver.K();
-            ms3.q(((o) sm5Var).Y).v(this);
+            ms3.q(((o) rm5Var).Y).v(this);
         }
     }
 
@@ -238,12 +238,12 @@ public final class jw extends FrameLayout implements ks3, yrb {
     public final void e(boolean z) {
         boolean z2;
         int i = ((o) this.a).Y;
-        String s = qe4.s(null, this.P);
-        qe4.H(i);
-        File J = qe4.J(this.P);
-        qe4.H(i);
+        String s = pe4.s(null, this.P);
+        pe4.H(i);
+        File J = pe4.J(this.P);
+        pe4.H(i);
         boolean z3 = true;
-        File L = qe4.L(this.P, null, true, true);
+        File L = pe4.L(this.P, null, true, true);
         if (!J.exists() && !L.exists()) {
             z2 = false;
         } else {
@@ -270,7 +270,7 @@ public final class jw extends FrameLayout implements ks3, yrb {
             if (kwVar != null && kwVar.b != null) {
                 this.J = -1;
             } else {
-                if (!qe4.H(i).U(s)) {
+                if (!pe4.H(i).U(s)) {
                     if (!this.T && this.S && this.Q) {
                         this.J = 1;
                     } else {
@@ -278,7 +278,7 @@ public final class jw extends FrameLayout implements ks3, yrb {
                     }
                 } else {
                     this.J = 1;
-                    Float s2 = cr5.z().s(s);
+                    Float s2 = br5.z().s(s);
                     if (s2 != null) {
                         f = s2.floatValue();
                     }
@@ -371,12 +371,12 @@ public final class jw extends FrameLayout implements ks3, yrb {
             }
             imageReceiver.h(canvas, null);
             nw nwVar = this.c;
-            sm5 sm5Var = this.a;
+            rm5 rm5Var = this.a;
             int i = 0;
             if (nwVar != null) {
                 canvas.save();
                 canvas.translate(this.y, this.E);
-                o.s(sm5Var, canvas, this, 0);
+                o.s(rm5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -384,11 +384,11 @@ public final class jw extends FrameLayout implements ks3, yrb {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.y, this.E + this.F);
-                o.s(sm5Var, canvas, this, i);
+                o.s(rm5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
-            o.r(canvas, sm5Var, this.M, getMeasuredHeight());
+            o.r(canvas, rm5Var, this.M, getMeasuredHeight());
             super.onDraw(canvas);
             if (imageReceiver.R0) {
                 this.r.draw(canvas);
@@ -400,7 +400,7 @@ public final class jw extends FrameLayout implements ks3, yrb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131753918, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131753918, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());

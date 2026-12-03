@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class hj2 implements k4a {
+public final class hj2 implements j4a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -35,17 +35,17 @@ public final class hj2 implements k4a {
     }
 
     @Override
-    public final j4a e(long j) {
+    public final i4a e(long j) {
         long[] jArr = this.e;
-        int f = hic.f(jArr, j, true);
+        int f = gic.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        m4a m4aVar = new m4a(j2, jArr2[f]);
+        l4a l4aVar = new l4a(j2, jArr2[f]);
         if (j2 < j && f != this.a - 1) {
             int i = f + 1;
-            return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
+            return new i4a(l4aVar, new l4a(jArr[i], jArr2[i]));
         }
-        return new j4a(m4aVar, m4aVar);
+        return new i4a(l4aVar, l4aVar);
     }
 
     @Override

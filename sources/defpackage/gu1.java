@@ -4,8 +4,8 @@ import android.content.Context;
 public final class gu1 extends br0 {
     public final ku1 M;
 
-    public gu1(ku1 ku1Var, Context context, int i, stb stbVar) {
-        super(i, stbVar, context);
+    public gu1(ku1 ku1Var, Context context, int i, rtb rtbVar) {
+        super(i, rtbVar, context);
         this.M = ku1Var;
     }
 

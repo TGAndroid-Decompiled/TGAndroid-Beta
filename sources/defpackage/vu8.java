@@ -1,57 +1,271 @@
 package defpackage;
 
+import android.graphics.RectF;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class vu8 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ProfileActivity;
+public final class vu8 implements RequestDelegate {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final ProfileActivity b;
 
-    public vu8(xca xcaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
-        this.a = (byte) 19;
-        this.b = xcaVar;
-        this.d = tL_error;
-        this.e = tL_stickers_createStickerSet;
-        this.c = tLObject;
+    public vu8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu8.run():void");
-    }
-
-    public vu8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public vu8(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = tLObject;
-        this.e = obj2;
-        this.d = tL_error;
-    }
-
-    public vu8(TLObject tLObject, boolean[] zArr, wu0 wu0Var, TLRPC.UserFull userFull) {
-        this.a = (byte) 24;
-        this.c = tLObject;
-        this.b = zArr;
-        this.d = wu0Var;
-        this.e = userFull;
-    }
-
-    public vu8(e eVar, TLRPC.TL_error tL_error, TLObject tLObject, String str, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.d = tL_error;
-        this.c = tLObject;
-        this.e = str;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.Z6;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF2 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 1:
+                RectF rectF2 = ProfileActivity.Z6;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF3 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 2:
+                RectF rectF3 = ProfileActivity.Z6;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF4 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 3:
+                RectF rectF4 = ProfileActivity.Z6;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        ProfileActivity profileActivity2 = profileActivity;
+                        switch (b2) {
+                            case 0:
+                                RectF rectF22 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 1:
+                                RectF rectF32 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            case 2:
+                                RectF rectF42 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                RectF rectF5 = ProfileActivity.Z6;
+                                if (tL_error2 != null) {
+                                    b41.e0(tL_error2);
+                                    return;
+                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                                    ttb.x(null, 2131743520, b41.b0(profileActivity2), null);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                        }
+                    }
+                });
+                return;
+            case 4:
+                RectF rectF5 = ProfileActivity.Z6;
+                if (tLObject != null) {
+                    ol.d3(new ms8(profileActivity, tLObject, (byte) 13));
+                    return;
+                }
+                return;
+            default:
+                RectF rectF6 = ProfileActivity.Z6;
+                if (tLObject instanceof TL_account.TL_password) {
+                    profileActivity.I2 = (TL_account.TL_password) tLObject;
+                    return;
+                }
+                return;
+        }
     }
 }

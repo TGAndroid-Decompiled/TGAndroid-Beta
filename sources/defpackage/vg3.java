@@ -1,18 +1,18 @@
 package defpackage;
 public final class vg3 {
-    public static final vg3 c = new vg3(new xk7((byte) 18));
+    public static final vg3 c = new vg3(new wk7((byte) 18));
     public static final String d;
     public static final String e;
     public final int a = 0;
     public final int b = 0;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         d = "1";
         e = "2";
     }
 
-    public vg3(xk7 xk7Var) {
+    public vg3(wk7 wk7Var) {
     }
 
     public final boolean equals(Object obj) {

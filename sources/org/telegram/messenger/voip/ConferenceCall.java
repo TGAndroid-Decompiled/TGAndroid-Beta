@@ -49,7 +49,7 @@ public class ConferenceCall {
             StringBuilder sb = new StringBuilder("CallParticipant{user_id=");
             sb.append(this.user_id);
             sb.append(", public_key_id=");
-            return ny6.p(sb, this.public_key_id, "}");
+            return my6.p(sb, this.public_key_id, "}");
         }
     }
 
@@ -74,7 +74,7 @@ public class ConferenceCall {
         }
 
         public String toString() {
-            StringBuilder sb = new StringBuilder(dn9.l(new StringBuilder("CallState{height="), this.height, ", participants=["));
+            StringBuilder sb = new StringBuilder(cn9.l(new StringBuilder("CallState{height="), this.height, ", participants=["));
             for (int i = 0; i < this.participants.length; i++) {
                 if (i > 0) {
                     sb.append(", ");
@@ -114,7 +114,7 @@ public class ConferenceCall {
         String[] words;
 
         public String toString() {
-            StringBuilder sb = new StringBuilder(dn9.l(new StringBuilder("CallVerificationWords{height="), this.height, ", words=["));
+            StringBuilder sb = new StringBuilder(cn9.l(new StringBuilder("CallVerificationWords{height="), this.height, ", words=["));
             for (int i = 0; i < this.words.length; i++) {
                 if (i > 0) {
                     sb.append(", ");
@@ -222,7 +222,7 @@ public class ConferenceCall {
             try {
                 bArr = call_get_verification_state(j).emoji_hash;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 bArr = null;
             }
             if (bArr != null) {
@@ -265,7 +265,7 @@ public class ConferenceCall {
     public static native byte[] key_to_public_key(long j);
 
     public void lambda$checkEmojiHash$0() {
-        es7.f(this.currentAccount).k(es7.T3, new Object[0]);
+        ds7.f(this.currentAccount).k(ds7.T3, new Object[0]);
     }
 
     public void lambda$checkParticipants$1() {
@@ -280,7 +280,7 @@ public class ConferenceCall {
             sharedInstance.groupCall.m.clear();
             le2 le2Var3 = sharedInstance.groupCall;
             le2Var3.m.addAll(sharedInstance.conference.getShadyJoiningParticipants(le2Var3.e));
-            es7.f(this.currentAccount).k(es7.v2, 0L, Long.valueOf(this.groupCall.id), Boolean.FALSE);
+            ds7.f(this.currentAccount).k(ds7.v2, 0L, Long.valueOf(this.groupCall.id), Boolean.FALSE);
         }
     }
 
@@ -308,15 +308,15 @@ public class ConferenceCall {
     }
 
     public void lambda$poll$8(TL_phone.getGroupCallChainBlocks getgroupcallchainblocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger, TLObject tLObject, TLRPC.TL_error tL_error) {
-        ol.d3(new qt6(j, atomicBoolean, atomicInteger, this, tLObject, tL_error, getgroupcallchainblocks));
+        ol.d3(new pt6(j, atomicBoolean, atomicInteger, this, tLObject, tL_error, getgroupcallchainblocks));
     }
 
     public static String lambda$poll$9(CallParticipant callParticipant) {
-        return "[" + callParticipant.user_id + "]: " + uh3.k(ygc.t0, callParticipant.user_id);
+        return "[" + callParticipant.user_id + "]: " + uh3.k(xgc.t0, callParticipant.user_id);
     }
 
     public void lambda$processUpdates$4(TLObject tLObject) {
-        zg7.s1(this.currentAccount).X3((TLRPC.Updates) tLObject, false);
+        yg7.s1(this.currentAccount).X3((TLRPC.Updates) tLObject, false);
     }
 
     public void lambda$pull_outbound$5(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
@@ -335,7 +335,7 @@ public class ConferenceCall {
     }
 
     public void lambda$requestLastBlock$3(long j, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
-        ol.d3(new he7(this, j, tLObject, tL_error, runnable, (byte) 4));
+        ol.d3(new ge7(this, j, tLObject, tL_error, runnable, (byte) 4));
     }
 
     public void lambda$updateParticipants$10(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
@@ -348,9 +348,9 @@ public class ConferenceCall {
 
     public void poll() {
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.poll but destroyed!");
+            ue4.b("[tde2e] conference.poll but destroyed!");
         } else if (!this.joined) {
-            ve4.b("[tde2e] conference.poll but not joined!");
+            ue4.b("[tde2e] conference.poll but not joined!");
         } else {
             this.polling = true;
             AtomicInteger atomicInteger = new AtomicInteger(0);
@@ -362,7 +362,7 @@ public class ConferenceCall {
                 getgroupcallchainblocks.sub_chain_id = i;
                 getgroupcallchainblocks.offset = Math.max(0, this.last_offset[i]);
                 getgroupcallchainblocks.limit = 10;
-                ve4.b("[tde2e] requesting getGroupCallChainBlocks sub_chain_id=" + getgroupcallchainblocks.sub_chain_id + " offset=" + getgroupcallchainblocks.offset + " limit=10");
+                ue4.b("[tde2e] requesting getGroupCallChainBlocks sub_chain_id=" + getgroupcallchainblocks.sub_chain_id + " offset=" + getgroupcallchainblocks.offset + " limit=10");
                 ConferenceCall conferenceCall = this;
                 this.pollRequestId[i] = ConnectionsManager.getInstance(this.currentAccount).sendRequest(getgroupcallchainblocks, new mt2(conferenceCall, getgroupcallchainblocks, System.currentTimeMillis(), atomicBoolean, atomicInteger));
                 i++;
@@ -371,18 +371,18 @@ public class ConferenceCall {
             ConferenceCall conferenceCall2 = this;
             if (conferenceCall2.call_id >= 0) {
                 try {
-                    ve4.b("[tde2e] state = " + call_get_verification_state(conferenceCall2.call_id));
+                    ue4.b("[tde2e] state = " + call_get_verification_state(conferenceCall2.call_id));
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 try {
-                    ve4.b("[tde2e] call_describe(" + conferenceCall2.call_id + "): " + call_describe(conferenceCall2.call_id));
+                    ue4.b("[tde2e] call_describe(" + conferenceCall2.call_id + "): " + call_describe(conferenceCall2.call_id));
                     StringBuilder sb = new StringBuilder();
                     sb.append("[tde2e] call users:\n ");
                     sb.append(TextUtils.join("\n ", (Iterable) DesugarArrays.stream(call_get_state(conferenceCall2.call_id).participants).map(new w00((byte) 3)).collect(Collectors.toSet())));
-                    ve4.b(sb.toString());
+                    ue4.b(sb.toString());
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                 }
             }
             conferenceCall2.checkEmojiHash();
@@ -395,7 +395,7 @@ public class ConferenceCall {
             return false;
         }
         TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        ArrayList z0 = zg7.z0(updates, TL_update.TL_updateGroupCallChainBlocks.class);
+        ArrayList z0 = yg7.z0(updates, TL_update.TL_updateGroupCallChainBlocks.class);
         int size = z0.size();
         boolean z = false;
         int i = 0;
@@ -416,17 +416,17 @@ public class ConferenceCall {
 
     private void readQueue(int i) {
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.readQueue(" + i + ") but destroyed!");
+            ue4.b("[tde2e] conference.readQueue(" + i + ") but destroyed!");
         } else if (i != 0 && this.call_id < 0) {
-            ve4.b("[tde2e] conference.readQueue(" + i + ") but there is no call yet!");
+            ue4.b("[tde2e] conference.readQueue(" + i + ") but there is no call yet!");
         } else {
             int i2 = this.last_offset[i];
             if (i2 == -1) {
-                ve4.b("[tde2e] conference.readQueue(" + i + ") but last_offset == -1!");
+                ue4.b("[tde2e] conference.readQueue(" + i + ") but last_offset == -1!");
                 return;
             }
             int max = Math.max(0, i2);
-            ve4.b("[tde2e] {subchain: " + i + "} processing blocks queue from " + max);
+            ue4.b("[tde2e] {subchain: " + i + "} processing blocks queue from " + max);
             while (true) {
                 long j = max;
                 byte[] bArr = this.blocksQueue[i].get(j);
@@ -438,11 +438,11 @@ public class ConferenceCall {
                     return;
                 }
                 try {
-                    ve4.b("[tde2e] {subchain: " + i + "} processing #" + max + " block from queue");
+                    ue4.b("[tde2e] {subchain: " + i + "} processing #" + max + " block from queue");
                     this.blocksQueue[i].remove(j);
                     long j2 = this.call_id;
                     if (j2 < 0) {
-                        ve4.b("[tde2e] #" + max + " call_create block=" + call_describe_block(bArr));
+                        ue4.b("[tde2e] #" + max + " call_create block=" + call_describe_block(bArr));
                         long j3 = this.my_user_id;
                         long j4 = this.my_private_key_id;
                         this.last_block = bArr;
@@ -451,19 +451,19 @@ public class ConferenceCall {
                         gotCallId(call_create);
                     } else if (i == 0) {
                         if (max > call_get_height(j2)) {
-                            ve4.b("[tde2e] #" + max + " call_apply_block block=" + call_describe_block(bArr));
-                            ve4.b("[tde2e] #" + max + " call_apply_block(" + this.call_id + ", " + blockStr(bArr) + ") = " + call_apply_block(this.call_id, bArr));
+                            ue4.b("[tde2e] #" + max + " call_apply_block block=" + call_describe_block(bArr));
+                            ue4.b("[tde2e] #" + max + " call_apply_block(" + this.call_id + ", " + blockStr(bArr) + ") = " + call_apply_block(this.call_id, bArr));
                         } else {
-                            ve4.b("[tde2e] #" + max + " block from queue is under call's height!");
+                            ue4.b("[tde2e] #" + max + " block from queue is under call's height!");
                         }
                     } else if (i == 1) {
-                        ve4.b("[tde2e] #" + max + " call_receive_inbound_message message=" + call_describe_message(bArr));
-                        ve4.b("[tde2e] #" + max + " call_receive_inbound_message(" + this.call_id + ", " + blockStr(bArr) + ") = " + call_receive_inbound_message(this.call_id, bArr));
+                        ue4.b("[tde2e] #" + max + " call_receive_inbound_message message=" + call_describe_message(bArr));
+                        ue4.b("[tde2e] #" + max + " call_receive_inbound_message(" + this.call_id + ", " + blockStr(bArr) + ") = " + call_receive_inbound_message(this.call_id, bArr));
                     }
                     max++;
                     this.last_offset[i] = max;
                 } catch (Exception e) {
-                    ve4.e("[tde2e] {subchain: " + i + "} #" + max + " block got into error: ", e);
+                    ue4.e("[tde2e] {subchain: " + i + "} #" + max + " block got into error: ", e);
                     return;
                 }
             }
@@ -475,19 +475,19 @@ public class ConferenceCall {
         boolean z2;
         boolean z3;
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.applyUpdate but destroyed!");
+            ue4.b("[tde2e] conference.applyUpdate but destroyed!");
             return false;
         }
         if (tL_updateGroupCallChainBlocks != null) {
             TLRPC.GroupCall groupCall = this.groupCall;
             if (groupCall == null) {
-                ve4.b("[tde2e] received updateGroupCallChainBlocks but we dont have groupcall yet!");
+                ue4.b("[tde2e] received updateGroupCallChainBlocks but we dont have groupcall yet!");
                 return false;
             } else if (tL_updateGroupCallChainBlocks.call.id != groupCall.id) {
                 StringBuilder sb = new StringBuilder("[tde2e] received updateGroupCallChainBlocks for ");
                 sb.append(tL_updateGroupCallChainBlocks.call.id);
                 sb.append(" but we have ");
-                op8.q(this.groupCall.id, sb);
+                np8.q(this.groupCall.id, sb);
                 return false;
             } else {
                 StringBuilder sb2 = new StringBuilder("[tde2e] received update with ");
@@ -503,7 +503,7 @@ public class ConferenceCall {
                 } else {
                     str = "";
                 }
-                dn9.s(str, sb2);
+                cn9.s(str, sb2);
                 int i = tL_updateGroupCallChainBlocks.sub_chain_id;
                 int i2 = tL_updateGroupCallChainBlocks.next_offset;
                 if (i == 0 || i == 1) {
@@ -515,10 +515,10 @@ public class ConferenceCall {
                                 this.last_block = bArr;
                             }
                         } else if (size >= this.last_offset[i]) {
-                            ve4.b("[tde2e] {subchain: " + i + "} put #" + size + " into queue");
+                            ue4.b("[tde2e] {subchain: " + i + "} put #" + size + " into queue");
                             this.blocksQueue[i].put((long) size, bArr);
                         } else {
-                            ve4.b("[tde2e] {subchain: " + i + "} received #" + size + " that was already processed from queue");
+                            ue4.b("[tde2e] {subchain: " + i + "} received #" + size + " that was already processed from queue");
                         }
                     }
                     if (this.last_offset[i] == -1) {
@@ -526,10 +526,10 @@ public class ConferenceCall {
                             if (num.intValue() == 0) {
                                 this.last_offset[i] = i2 - tL_updateGroupCallChainBlocks.blocks.size();
                             } else if (num.intValue() == -1) {
-                                ve4.b("[tde2e] no offset, but we were asking for last block anyway");
+                                ue4.b("[tde2e] no offset, but we were asking for last block anyway");
                             }
                         }
-                        ve4.d("[tde2e] received update where we can't know what the start offset is of " + i + " sub chain (we requested " + num + ")");
+                        ue4.d("[tde2e] received update where we can't know what the start offset is of " + i + " sub chain (we requested " + num + ")");
                     }
                     if (this.last_offset[i] != -1) {
                         if (this.call_id >= 0) {
@@ -571,9 +571,9 @@ public class ConferenceCall {
 
     public void forcePoll() {
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.forcePoll but destroyed!");
+            ue4.b("[tde2e] conference.forcePoll but destroyed!");
         } else if (!this.joined) {
-            ve4.b("[tde2e] conference.forcePoll but not joined!");
+            ue4.b("[tde2e] conference.forcePoll but not joined!");
         } else if (this.polling) {
         } else {
             ol.r(this.pollRunnable);
@@ -596,19 +596,19 @@ public class ConferenceCall {
             byte[] call_create_zero_block = call_create_zero_block(this.my_private_key_id, callState);
             this.zero_block = call_create_zero_block;
             this.last_block = call_create_zero_block;
-            ve4.b("[tde2e] call_create_zero_block(" + this.my_private_key_id + ", " + this.state + ")");
+            ue4.b("[tde2e] call_create_zero_block(" + this.my_private_key_id + ", " + this.state + ")");
         } else {
             try {
                 byte[] call_create_self_add_block = call_create_self_add_block(this.my_private_key_id, bArr, callParticipant);
-                ve4.b("[tde2e] call_create_self_add_block(" + this.my_private_key_id + ", " + blockStr(this.last_block) + ", " + this.state + ") = " + blockStr(call_create_self_add_block));
+                ue4.b("[tde2e] call_create_self_add_block(" + this.my_private_key_id + ", " + blockStr(this.last_block) + ", " + this.state + ") = " + blockStr(call_create_self_add_block));
                 StringBuilder sb = new StringBuilder("[tde2e] call_create_self_add_block last_block=");
                 sb.append(call_describe_block(this.last_block));
                 sb.append(" new_block=");
                 sb.append(call_describe_block(call_create_self_add_block));
-                ve4.b(sb.toString());
+                ue4.b(sb.toString());
                 this.last_block = call_create_self_add_block;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         return this.last_block;
@@ -618,7 +618,7 @@ public class ConferenceCall {
         CallState callState;
         HashSet<Long> hashSet = new HashSet<>();
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.getBlockchainParticipants but destroyed!");
+            ue4.b("[tde2e] conference.getBlockchainParticipants but destroyed!");
             return hashSet;
         }
         long j = this.call_id;
@@ -626,7 +626,7 @@ public class ConferenceCall {
             try {
                 callState = call_get_state(j);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 callState = null;
             }
             if (callState != null) {
@@ -666,7 +666,7 @@ public class ConferenceCall {
         TLRPC.GroupCallParticipant groupCallParticipant;
         HashSet<Long> hashSet = new HashSet<>();
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.getShadyJoiningParticipants but destroyed!");
+            ue4.b("[tde2e] conference.getShadyJoiningParticipants but destroyed!");
             return hashSet;
         }
         long j = this.call_id;
@@ -674,7 +674,7 @@ public class ConferenceCall {
             try {
                 callState = call_get_state(j);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 callState = null;
             }
             if (callState != null) {
@@ -719,7 +719,7 @@ public class ConferenceCall {
         TLRPC.GroupCallParticipant groupCallParticipant;
         HashSet<Long> hashSet = new HashSet<>();
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.getShadyLeftParticipants but destroyed!");
+            ue4.b("[tde2e] conference.getShadyLeftParticipants but destroyed!");
             return hashSet;
         }
         long j = this.call_id;
@@ -727,7 +727,7 @@ public class ConferenceCall {
             try {
                 callState = call_get_state(j);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 callState = null;
             }
             if (callState != null) {
@@ -780,7 +780,7 @@ public class ConferenceCall {
 
     public void kick(long j) {
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.kick but destroyed!");
+            ue4.b("[tde2e] conference.kick but destroyed!");
         } else if (this.call_id < 0 || !getBlockchainParticipants().contains(Long.valueOf(j))) {
         } else {
             CallState call_get_state = call_get_state(this.call_id);
@@ -802,11 +802,11 @@ public class ConferenceCall {
                     i++;
                 } else {
                     callState.participants = (CallParticipant[]) arrayList.toArray(new CallParticipant[0]);
-                    ve4.b("[tde2e] kick: call_create_change_state_block from " + this.state + " to " + callState);
+                    ue4.b("[tde2e] kick: call_create_change_state_block from " + this.state + " to " + callState);
                     byte[] call_create_change_state_block = call_create_change_state_block(this.call_id, callState);
                     StringBuilder sb = new StringBuilder("[tde2e] kick: call_create_change_state_block returns ");
                     sb.append(call_describe_block(call_create_change_state_block));
-                    ve4.b(sb.toString());
+                    ue4.b(sb.toString());
                     this.state = callState;
                     TL_phone.deleteConferenceCallParticipants deleteconferencecallparticipants = new TL_phone.deleteConferenceCallParticipants();
                     deleteconferencecallparticipants.kick = true;
@@ -827,7 +827,7 @@ public class ConferenceCall {
         getgroupcallchainblocks.sub_chain_id = 0;
         getgroupcallchainblocks.offset = -1;
         getgroupcallchainblocks.limit = 1;
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(getgroupcallchainblocks, new sc7(this, currentTimeMillis, runnable, (byte) 2));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(getgroupcallchainblocks, new rc7(this, currentTimeMillis, runnable, (byte) 2));
     }
 
     public void reset() {
@@ -840,7 +840,7 @@ public class ConferenceCall {
                 }
             }
             call_destroy(this.call_id);
-            ve4.b("[tde2e] call_destroy(" + this.call_id + ")");
+            ue4.b("[tde2e] call_destroy(" + this.call_id + ")");
             this.call_id = -1L;
         }
         int[] iArr = this.last_offset;
@@ -853,7 +853,7 @@ public class ConferenceCall {
 
     public void updateParticipants(ArrayList<TLRPC.GroupCallParticipant> arrayList, boolean z) {
         if (this.destroyed) {
-            ve4.b("[tde2e] conference.updateParticipants but destroyed!");
+            ue4.b("[tde2e] conference.updateParticipants but destroyed!");
             return;
         }
         int size = arrayList.size();
@@ -887,12 +887,12 @@ public class ConferenceCall {
                     i2++;
                 }
                 callState.participants = (CallParticipant[]) arrayList2.toArray(new CallParticipant[0]);
-                ve4.b("[tde2e] call_create_change_state_block from " + this.state + " to " + callState);
+                ue4.b("[tde2e] call_create_change_state_block from " + this.state + " to " + callState);
                 byte[] call_create_change_state_block = call_create_change_state_block(this.call_id, callState);
                 StringBuilder sb = new StringBuilder();
                 sb.append("[tde2e] call_create_change_state_block returns ");
                 sb.append(call_describe_block(call_create_change_state_block));
-                ve4.b(sb.toString());
+                ue4.b(sb.toString());
                 this.state = callState;
                 TL_phone.deleteConferenceCallParticipants deleteconferencecallparticipants = new TL_phone.deleteConferenceCallParticipants();
                 deleteconferencecallparticipants.only_left = true;
@@ -901,7 +901,7 @@ public class ConferenceCall {
                 deleteconferencecallparticipants.ids.addAll(shadyLeftParticipants);
                 ConnectionsManager.getInstance(this.currentAccount).sendRequest(deleteconferencecallparticipants, new nt2(this, System.currentTimeMillis(), (byte) 0));
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         if (z) {

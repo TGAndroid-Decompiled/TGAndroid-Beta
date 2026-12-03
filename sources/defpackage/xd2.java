@@ -11,14 +11,14 @@ public final class xd2 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public xd2(cy5 cy5Var, int i, long j, long j2, bw1 bw1Var, stb stbVar) {
+    public xd2(by5 by5Var, int i, long j, long j2, bw1 bw1Var, rtb rtbVar) {
         this.a = (byte) 0;
-        this.e = cy5Var;
+        this.e = by5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
         this.f = bw1Var;
-        this.h = stbVar;
+        this.h = rtbVar;
     }
 
     @Override
@@ -36,9 +36,9 @@ public final class xd2 implements Runnable {
         this.h = obj3;
     }
 
-    public xd2(pd6 pd6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+    public xd2(od6 od6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
         this.a = (byte) 1;
-        this.e = pd6Var;
+        this.e = od6Var;
         this.b = i;
         this.f = tL_error;
         this.c = j;
@@ -46,19 +46,19 @@ public final class xd2 implements Runnable {
         this.h = tL_textWithEntities;
     }
 
-    public xd2(hw6 hw6Var, long j, long j2, TL_bots.BotInfo botInfo, fd7 fd7Var, int i) {
+    public xd2(gw6 gw6Var, long j, long j2, TL_bots.BotInfo botInfo, ed7 ed7Var, int i) {
         this.a = (byte) 2;
-        this.e = hw6Var;
+        this.e = gw6Var;
         this.c = j;
         this.d = j2;
         this.f = botInfo;
-        this.h = fd7Var;
+        this.h = ed7Var;
         this.b = i;
     }
 
-    public xd2(zg7 zg7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+    public xd2(yg7 yg7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
         this.a = (byte) 3;
-        this.e = zg7Var;
+        this.e = yg7Var;
         this.c = j;
         this.d = j2;
         this.f = inputPeer;
@@ -66,9 +66,9 @@ public final class xd2 implements Runnable {
         this.h = iArr;
     }
 
-    public xd2(pj7 pj7Var, int i, long j, String str, long j2, String str2) {
+    public xd2(oj7 oj7Var, int i, long j, String str, long j2, String str2) {
         this.a = (byte) 5;
-        this.e = pj7Var;
+        this.e = oj7Var;
         this.b = i;
         this.c = j;
         this.f = str;
@@ -76,13 +76,13 @@ public final class xd2 implements Runnable {
         this.h = str2;
     }
 
-    public xd2(pj7 pj7Var, long j, String str, long j2, int i, ky7 ky7Var) {
+    public xd2(oj7 oj7Var, long j, String str, long j2, int i, jy7 jy7Var) {
         this.a = (byte) 4;
-        this.e = pj7Var;
+        this.e = oj7Var;
         this.c = j;
         this.f = str;
         this.d = j2;
         this.b = i;
-        this.h = ky7Var;
+        this.h = jy7Var;
     }
 }

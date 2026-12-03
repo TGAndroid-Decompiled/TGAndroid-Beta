@@ -1,34 +1,34 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 public final class m98 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
     public final PeerConnection b;
     public final SdpObserver c;
-    public final MediaConstraints d;
+    public final SessionDescription d;
 
-    public m98(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public m98(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
         this.b = peerConnection;
         this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.d = sessionDescription;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
+        SessionDescription sessionDescription = this.d;
         SdpObserver sdpObserver = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 return;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 return;
         }
     }

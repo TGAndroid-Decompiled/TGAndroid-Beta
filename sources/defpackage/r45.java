@@ -1,32 +1,50 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class r45 extends c4 {
-    public static final Parcelable.Creator<r45> CREATOR = new egd((byte) 16);
-    public final boolean a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class r45 extends a61 {
+    public final RectF m0;
+    public boolean n0;
+    public float o0;
+    public final gf1 p0;
 
-    public r45(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof r45) || this.a != ((r45) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public r45(Context context, rtb rtbVar) {
+        super(rtbVar, context, true);
+        this.m0 = new RectF();
+        gf1 gf1Var = new gf1();
+        this.p0 = gf1Var;
+        gf1Var.n = 1.2f;
+        gf1Var.k = false;
+        gf1Var.m = 4.0f;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        w4f.s(parcel, r);
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.n0;
+        float f = this.o0;
+        if (z) {
+            float f2 = f + 0.016f;
+            this.o0 = f2;
+            if (f2 > 3.0f) {
+                this.n0 = false;
+            }
+        } else {
+            float f3 = f - 0.016f;
+            this.o0 = f3;
+            if (f3 < 1.0f) {
+                this.n0 = true;
+            }
+        }
+        RectF rectF = this.m0;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        gq8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), gq8.d().e());
+        int measuredWidth = getMeasuredWidth();
+        gf1 gf1Var = this.p0;
+        gf1Var.f = measuredWidth;
+        gf1Var.a(ol.M(8.0f), canvas, rectF, null);
+        super.onDraw(canvas);
+        invalidate();
     }
 }

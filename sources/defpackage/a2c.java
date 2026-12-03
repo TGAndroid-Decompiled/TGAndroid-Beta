@@ -1,35 +1,35 @@
 package defpackage;
-public enum a2c extends q2c {
+public enum a2c extends p2c {
     public a2c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        rzb rzbVar = a0cVar.m;
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        qzb qzbVar = zzbVar.m;
         char d = jl1Var.d();
         if (d != 0) {
-            if (d != '\"') {
-                l0c l0cVar = q2c.a;
+            if (d != '\'') {
+                k0c k0cVar = p2c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        rzbVar.f.append(d);
+                        qzbVar.f.append(d);
                         return;
                     }
-                    a0cVar.l(this);
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
+                    zzbVar.l(this);
+                    zzbVar.j();
+                    zzbVar.c = k0cVar;
                     return;
                 }
-                a0cVar.m(this);
-                a0cVar.j();
-                a0cVar.c = l0cVar;
+                zzbVar.m(this);
+                zzbVar.j();
+                zzbVar.c = k0cVar;
                 return;
             }
-            a0cVar.c = q2c.w0;
+            zzbVar.c = p2c.w0;
             return;
         }
-        a0cVar.m(this);
-        rzbVar.f.append((char) 65533);
+        zzbVar.m(this);
+        qzbVar.f.append((char) 65533);
     }
 }

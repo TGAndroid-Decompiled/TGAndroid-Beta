@@ -24,7 +24,7 @@ public final class zc3 extends f74 implements Runnable {
     }
 
     @Override
-    public final fr3 a(long j, lyb lybVar, jz2 jz2Var) {
+    public final fr3 a(long j, kyb kybVar, jz2 jz2Var) {
         long j2 = 0;
         if (j > 0) {
             if (j >= 9223372036854L) {
@@ -35,11 +35,11 @@ public final class zc3 extends f74 implements Runnable {
         }
         if (j2 < 4611686018427387903L) {
             long nanoTime = System.nanoTime();
-            c74 c74Var = new c74(j2 + nanoTime, lybVar);
+            c74 c74Var = new c74(j2 + nanoTime, kybVar);
             p(nanoTime, c74Var);
             return c74Var;
         }
-        return mr7.a;
+        return lr7.a;
     }
 
     @Override
@@ -99,7 +99,7 @@ public final class zc3 extends f74 implements Runnable {
         boolean z;
         boolean z2;
         boolean n;
-        axb.a.set(this);
+        zwb.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

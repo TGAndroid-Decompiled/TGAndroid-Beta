@@ -2,11 +2,11 @@ package defpackage;
 
 import android.os.SystemClock;
 public final class jt2 {
-    public final rmb a;
+    public final qmb a;
     public boolean b;
 
     public jt2() {
-        this(rmb.a);
+        this(qmb.a);
     }
 
     public final synchronized void a() {
@@ -72,7 +72,7 @@ public final class jt2 {
         return true;
     }
 
-    public jt2(rmb rmbVar) {
-        this.a = rmbVar;
+    public jt2(qmb qmbVar) {
+        this.a = qmbVar;
     }
 }

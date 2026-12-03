@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class cw9 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final pd b;
+import android.view.Surface;
+public final class cw9 implements zw9 {
+    public final nw9 a;
 
-    public cw9(pd pdVar, byte b) {
-        this.a = b;
-        this.b = pdVar;
+    public cw9(nw9 nw9Var) {
+        this.a = nw9Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        pd pdVar = this.b;
-        switch (b) {
-            case 0:
-                ol.u1(textView);
-                View c = pdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                pdVar.c(-1).callOnClick();
-                return true;
-        }
+    public final void a(int i, int i2) {
+        ol.d3(new ut(this, i / i2, (byte) 4));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

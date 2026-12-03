@@ -4,7 +4,7 @@ public interface r40 {
 
     void A0(long j, int i, long j2);
 
-    void K(kj5 kj5Var);
+    void K(jj5 jj5Var);
 
     void Y();
 
@@ -18,7 +18,7 @@ public interface r40 {
 
     void m(long j);
 
-    void s(kj5 kj5Var);
+    void s(jj5 jj5Var);
 
     void u0();
 

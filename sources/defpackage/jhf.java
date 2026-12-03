@@ -1,5 +1,16 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface jhf extends IInterface {
+import android.util.Log;
+public abstract class jhf {
+    public static void a(String str) {
+        boolean isLoggable;
+        if (Log.isLoggable("FirebaseAppIndex", 3)) {
+            isLoggable = true;
+        } else {
+            isLoggable = Log.isLoggable("FirebaseAppIndex", 3);
+        }
+        if (isLoggable) {
+            Log.d("FirebaseAppIndex", str);
+        }
+    }
 }

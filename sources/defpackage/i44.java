@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class i44 extends r8b {
+public final class i44 extends q8b {
     public final byte P;
 
-    public i44(Context context, boolean z, stb stbVar, byte b) {
-        super(stbVar, context, z);
+    public i44(Context context, boolean z, rtb rtbVar, byte b) {
+        super(rtbVar, context, z);
         this.P = b;
     }
 

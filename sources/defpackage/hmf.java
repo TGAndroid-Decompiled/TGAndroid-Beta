@@ -1,10 +1,5 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class hmf {
-    public static final int a = 0;
-
-    static {
-        Logger.getLogger(hmf.class.getName());
-    }
+import java.util.RandomAccess;
+public final class hmf extends m3 implements RandomAccess {
 }

@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class r32 extends k22 implements as7 {
+public final class r32 extends k22 implements zr7 {
     public final mx0 J;
     public boolean K;
     public long L;
@@ -26,7 +26,7 @@ public final class r32 extends k22 implements as7 {
     public boolean S;
     public final l32 T;
     public final lx0 U;
-    public final ira V;
+    public final hra V;
     public final a8 W;
     public final a8 a0;
     public int b0;
@@ -42,47 +42,47 @@ public final class r32 extends k22 implements as7 {
     public boolean l0;
     public int m0;
 
-    public r32(w22 w22Var, stb stbVar, Context context) {
-        super(w22Var, stbVar, context);
+    public r32(w22 w22Var, rtb rtbVar, Context context) {
+        super(w22Var, rtbVar, context);
         this.h0 = new h32(this, (byte) 2);
         this.k0 = new Paint();
         this.m0 = -1;
-        ira a = this.d.h2.E().a(0, 2131231250);
+        hra a = this.d.h2.E().a(0, 2131231250);
         this.V = a;
         a.setVisibility(8);
-        a.e(2131296502, 2131232080, pf6.M0(2131752885, null));
-        a8 e = a.e(2131296508, 2131232368, pf6.M0(2131752870, null));
+        a.e(2131296502, 2131232080, of6.M0(2131752885, null));
+        a8 e = a.e(2131296508, 2131232368, of6.M0(2131752870, null));
         this.W = e;
         e.setVisibility(8);
-        a.e(2131296506, 2131232350, pf6.M0(2131752884, null));
-        a8 e2 = a.e(2131296492, 2131232191, pf6.M0(2131754383, null));
+        a.e(2131296506, 2131232350, of6.M0(2131752884, null));
+        a8 e2 = a.e(2131296492, 2131232191, of6.M0(2131754383, null));
         this.a0 = e2;
         e2.setVisibility(8);
-        a.e(2131296512, 2131231842, pf6.M0(2131752867, null));
-        a.e(2131296507, 2131232341, pf6.M0(2131752883, null));
-        a.e(2131296497, 2131232116, pf6.M0(2131752888, null));
-        mx0 mx0Var = new mx0(this, context, stbVar, xtb.v0(xtb.h5, this.c), (byte) 1);
+        a.e(2131296512, 2131231842, of6.M0(2131752867, null));
+        a.e(2131296507, 2131232341, of6.M0(2131752883, null));
+        a.e(2131296497, 2131232116, of6.M0(2131752888, null));
+        mx0 mx0Var = new mx0(this, context, rtbVar, wtb.v0(wtb.h5, this.c), (byte) 1);
         this.J = mx0Var;
         lx0 lx0Var = new lx0((byte) 1, context, this);
         this.U = lx0Var;
-        lx0Var.addView(mx0Var, tye.c(-1.0f, -1));
+        lx0Var.addView(mx0Var, sye.c(-1.0f, -1));
         lx0Var.setScrollListener(new h32(this, (byte) 3));
         lx0Var.setScrollEndListener(new h32(this, (byte) 4));
         lx0Var.setDelegate(new i32(this));
         lx0Var.setIsKeyboardVisible(new i32(this));
-        addView(lx0Var, tye.c(-1.0f, -1));
-        l32 l32Var = new l32(context, stbVar);
+        addView(lx0Var, sye.c(-1.0f, -1));
+        l32 l32Var = new l32(context, rtbVar);
         this.T = l32Var;
-        addView(l32Var, tye.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
+        addView(l32Var, sye.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
         mx0Var.setWebViewProgressListener(new sw(this, (byte) 5));
-        es7.e().b(this, es7.q4);
+        ds7.e().b(this, ds7.q4);
     }
 
     private int getCaptureColor() {
         if (this.d0) {
             return this.e0;
         }
-        return xtb.v0(xtb.h5, this.c);
+        return wtb.v0(wtb.h5, this.c);
     }
 
     @Override
@@ -141,18 +141,18 @@ public final class r32 extends k22 implements as7 {
             l32Var.setLoadProgress(0.0f);
             l32Var.setAlpha(1.0f);
             l32Var.setVisibility(0);
-            mx0Var.setBotUser(zg7.s1(this.Q).X1(Long.valueOf(this.L)));
+            mx0Var.setBotUser(yg7.s1(this.Q).X1(Long.valueOf(this.L)));
             mx0Var.p(this.Q, this.L);
-            es7.f(mx0Var.N).d(new zu0(mx0Var, (byte) 1));
+            ds7.f(mx0Var.N).d(new zu0(mx0Var, (byte) 1));
         } else if (i == 2131296497) {
-            ArrayList<TLRPC.TL_attachMenuBot> arrayList = hw6.d0(this.Q).b.bots;
+            ArrayList<TLRPC.TL_attachMenuBot> arrayList = gw6.d0(this.Q).b.bots;
             int size = arrayList.size();
             while (i2 < size) {
                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i2);
                 i2++;
                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = tL_attachMenuBot;
                 if (tL_attachMenuBot2.bot_id == this.L) {
-                    w22Var.E0(tL_attachMenuBot2, zg7.s1(this.Q).X1(Long.valueOf(this.L)));
+                    w22Var.E0(tL_attachMenuBot2, yg7.s1(this.Q).X1(Long.valueOf(this.L)));
                     return;
                 }
             }
@@ -161,11 +161,11 @@ public final class r32 extends k22 implements as7 {
             mx0Var.Q = System.currentTimeMillis();
             mx0Var.v("settings_button_pressed", null);
         } else if (i == 2131296492) {
-            hw6.d0(this.Q).z0(this.L, hw6.f2 ? 1 : 0, null);
+            gw6.d0(this.Q).z0(this.L, gw6.f2 ? 1 : 0, null);
         } else if (i == 2131296512) {
-            k11.u(getContext(), pf6.M0(2131752866, null));
+            k11.u(getContext(), of6.M0(2131752866, null));
         } else if (i == 2131296507) {
-            yg9.z0(this.Q, getContext(), new b41(m21.a(getContext()), this.c), this.L);
+            xg9.z0(this.Q, getContext(), new b41(m21.a(getContext()), this.c), this.L);
         }
     }
 
@@ -194,7 +194,7 @@ public final class r32 extends k22 implements as7 {
 
     @Override
     public final void T(k22 k22Var) {
-        CharSequence r = mhc.r(zg7.s1(this.Q).X1(Long.valueOf(this.L)));
+        CharSequence r = lhc.r(yg7.s1(this.Q).X1(Long.valueOf(this.L)));
         int i = 0;
         try {
             TextPaint textPaint = new TextPaint();
@@ -248,7 +248,7 @@ public final class r32 extends k22 implements as7 {
     public final boolean c0() {
         String str;
         if (this.f0) {
-            TLRPC.User X1 = zg7.s1(this.Q).X1(Long.valueOf(this.L));
+            TLRPC.User X1 = yg7.s1(this.Q).X1(Long.valueOf(this.L));
             if (X1 != null) {
                 str = ix2.m(0, X1.first_name, X1.last_name);
             } else {
@@ -257,11 +257,11 @@ public final class r32 extends k22 implements as7 {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
             pd pdVar = alertDialog$Builder.a;
             pdVar.S = str;
-            pdVar.U = pf6.M0(2131752890, null);
-            alertDialog$Builder.j(pf6.M0(2131752889, null), new i32(this));
-            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+            pdVar.U = of6.M0(2131752890, null);
+            alertDialog$Builder.j(of6.M0(2131752889, null), new i32(this));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
             pdVar.show();
-            vub.X((TextView) pdVar.c(-1), xtb.q7, this.c);
+            uub.X((TextView) pdVar.c(-1), wtb.q7, this.c);
             return false;
         }
         this.d.dismiss();
@@ -289,7 +289,7 @@ public final class r32 extends k22 implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = es7.z1;
+        int i3 = ds7.z1;
         mx0 mx0Var = this.J;
         if (i == i3) {
             if (this.N == ((Long) objArr[0]).longValue()) {
@@ -297,8 +297,8 @@ public final class r32 extends k22 implements as7 {
                 this.S = true;
                 this.d.dismiss();
             }
-        } else if (i == es7.q4) {
-            mx0Var.n.b(xtb.v0(xtb.h5, this.c), 153);
+        } else if (i == ds7.q4) {
+            mx0Var.n.b(wtb.v0(wtb.h5, this.c), 153);
         }
     }
 
@@ -440,15 +440,15 @@ public final class r32 extends k22 implements as7 {
 
     @Override
     public final void v() {
-        es7.f(this.Q).n(this, es7.z1);
-        es7.e().n(this, es7.q4);
-        hra E = this.d.h2.E();
-        ira iraVar = this.V;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = iraVar.b;
+        ds7.f(this.Q).n(this, ds7.z1);
+        ds7.e().n(this, ds7.q4);
+        gra E = this.d.h2.E();
+        hra hraVar = this.V;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = hraVar.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
             actionBarPopupWindow$ActionBarPopupWindowLayout.d();
         }
-        E.removeView(iraVar);
+        E.removeView(hraVar);
         this.J.f();
         this.g0 = true;
         ol.r(this.h0);

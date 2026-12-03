@@ -1,45 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 import org.telegram.ui.PhotoViewer;
-public final class wg8 extends zja {
-    public final FrameLayout Q2;
-    public final boolean R2;
-    public final PhotoViewer S2;
+public final class wg8 extends ViewOutlineProvider {
+    public final byte a;
+    public final float b;
+    public final Object c;
 
-    public wg8(PhotoViewer photoViewer, Context context, bw1 bw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, bw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.S2 = photoViewer;
-        this.Q2 = frameLayout;
-        this.R2 = z;
+    public wg8(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void E() {
-        super.E();
-        if (this.R2) {
-            ol.e3(new v58(this, (byte) 17), 50L);
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                float f2 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * ol.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+                return;
+            default:
+                float f3 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * ol.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                return;
         }
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.S2;
-        photoViewer.e0.softInputMode = 272;
-        try {
-            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        ol.e3(new v76(this, this.Q2, am6Var, i, (byte) 20), 250L);
     }
 }

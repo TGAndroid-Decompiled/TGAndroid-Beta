@@ -1,3 +1,3 @@
 package defpackage;
-public final class r7f extends scf {
+public final class r7f extends mad {
 }

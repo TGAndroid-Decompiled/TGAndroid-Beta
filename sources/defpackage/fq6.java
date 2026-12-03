@@ -1,10 +1,10 @@
 package defpackage;
 public interface fq6 {
-    public static final rdf z = new rdf((byte) 21);
+    void c(tk8 tk8Var);
 
-    long a();
+    tk8 i();
 
-    long i();
+    long j();
 
-    boolean next();
+    boolean k();
 }

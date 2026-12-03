@@ -1,90 +1,53 @@
 package defpackage;
+public final class es6 implements Runnable {
+    public final byte a;
+    public final gs6 b;
+    public final int c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class es6 {
-    public ds6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public t87 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public ns6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public pkc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
-
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
-        }
-        pkc pkcVar = this.s;
-        if (pkcVar != null && (pkcVar.t || pkcVar.a > 0 || pkcVar.b > 0)) {
-            return true;
-        }
-        ds6 ds6Var = this.A;
-        if ((ds6Var == null || ds6Var.b()) && this.o == null && this.j == null && (((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null)) {
-            return false;
-        }
-        return true;
+    public es6(gs6 gs6Var, int i, byte b) {
+        this.a = b;
+        this.b = gs6Var;
+        this.c = i;
     }
 
-    public final boolean c() {
-        Boolean bool = this.z;
-        if (bool == null) {
-            return mka.c1;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        gs6 gs6Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    gs6Var.b.n(i);
+                    return;
+                } catch (Exception e) {
+                    ue4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    gs6Var.b.n(i);
+                    return;
+                } catch (Exception e2) {
+                    ue4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    gs6Var.b.n(i);
+                    return;
+                } catch (Exception e3) {
+                    ue4.g(e3, true);
+                    return;
+                }
+            default:
+                try {
+                    gs6Var.b.n(i);
+                    return;
+                } catch (Exception e4) {
+                    ue4.g(e4, true);
+                    return;
+                }
         }
-        return bool.booleanValue();
-    }
-
-    public boolean d() {
-        if ((this instanceof ls6) && ((ls6) this).d()) {
-            return true;
-        }
-        return false;
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
     }
 }

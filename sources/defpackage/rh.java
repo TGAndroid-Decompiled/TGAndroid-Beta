@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class rh implements md, r39, zi0 {
+public final class rh implements md, q39, zi0 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -42,16 +42,16 @@ public final class rh implements md, r39, zi0 {
         switch (b) {
             case 2:
                 TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj6;
-                cu8 a = ((gu8) list.get(0)).a();
+                bu8 a = ((fu8) list.get(0)).a();
                 tL_inputStorePaymentPremiumGiftCode.currency = a.c;
                 tL_inputStorePaymentPremiumGiftCode.amount = (long) (Math.pow(10.0d, aj0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a.b / 1000000.0d));
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
                 tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentPremiumGiftCode;
-                ((ConnectionsManager) obj4).sendRequest(tL_payments_canPurchaseStore, new jo0((qic) obj3, list, ej0Var, (qic) obj2, (e) obj, tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+                ((ConnectionsManager) obj4).sendRequest(tL_payments_canPurchaseStore, new jo0((pic) obj3, list, ej0Var, (pic) obj2, (e) obj, tL_inputStorePaymentPremiumGiftCode, (byte) 1));
                 return;
             default:
                 TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj6;
-                cu8 a2 = ((gu8) list.get(0)).a();
+                bu8 a2 = ((fu8) list.get(0)).a();
                 tL_inputStorePaymentPremiumGiveaway.currency = a2.c;
                 tL_inputStorePaymentPremiumGiveaway.amount = (long) (Math.pow(10.0d, aj0.h().g(((TLRPC.TL_premiumGiftCodeOption) obj5).currency)) * (a2.b / 1000000.0d));
                 TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore2 = new TLRPC.TL_payments_canPurchaseStore();
@@ -76,17 +76,17 @@ public final class rh implements md, r39, zi0 {
                 k5 k5Var = (k5) obj5;
                 bw1 bw1Var = (bw1) obj4;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                t87 t87Var = (t87) obj2;
+                s87 s87Var = (s87) obj2;
                 ii2[] ii2VarArr = (ii2[]) obj;
                 if (user != null) {
-                    pj7 a0 = pj7.a0(k5Var.a);
-                    a0.a.c(new gi7(a0, bw1Var.a(), user.id, (byte) 3));
+                    oj7 a0 = oj7.a0(k5Var.a);
+                    a0.a.c(new fi7(a0, bw1Var.a(), user.id, (byte) 3));
                 } else {
-                    pj7 a02 = pj7.a0(k5Var.a);
-                    a02.a.c(new gi7(a02, bw1Var.a(), -chat.id, (byte) 3));
+                    oj7 a02 = oj7.a0(k5Var.a);
+                    a02.a.c(new fi7(a02, bw1Var.a(), -chat.id, (byte) 3));
                 }
                 TLRPC.TL_contacts_blockFromReplies tL_contacts_blockFromReplies = new TLRPC.TL_contacts_blockFromReplies();
-                tL_contacts_blockFromReplies.msg_id = t87Var.e1();
+                tL_contacts_blockFromReplies.msg_id = s87Var.e1();
                 tL_contacts_blockFromReplies.delete_message = true;
                 tL_contacts_blockFromReplies.delete_history = true;
                 if (ii2VarArr[0].b()) {
@@ -102,13 +102,13 @@ public final class rh implements md, r39, zi0 {
                 ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_contacts_blockFromReplies, new ff(k5Var, (byte) 0));
                 return;
             default:
-                l58 l58Var = (l58) obj6;
-                b68 b68Var = l58Var.a;
-                b68Var.Z[0].setText((String) obj5);
-                b68Var.Z[1].setText((String) obj4);
-                b68Var.Z[2].setText((String) obj3);
-                b68Var.Q1(true, true);
-                l58Var.c((of7) obj2, (tp4) obj);
+                k58 k58Var = (k58) obj6;
+                a68 a68Var = k58Var.a;
+                a68Var.Z[0].setText((String) obj5);
+                a68Var.Z[1].setText((String) obj4);
+                a68Var.Z[2].setText((String) obj3);
+                a68Var.Q1(true, true);
+                k58Var.c((nf7) obj2, (sp4) obj);
                 return;
         }
     }
@@ -123,13 +123,13 @@ public final class rh implements md, r39, zi0 {
         this.h = obj6;
     }
 
-    public rh(TLRPC.User user, k5 k5Var, bw1 bw1Var, TLRPC.Chat chat, t87 t87Var, ii2[] ii2VarArr, stb stbVar) {
+    public rh(TLRPC.User user, k5 k5Var, bw1 bw1Var, TLRPC.Chat chat, s87 s87Var, ii2[] ii2VarArr, rtb rtbVar) {
         this.a = (byte) 0;
         this.c = user;
         this.b = k5Var;
         this.d = bw1Var;
         this.e = chat;
-        this.f = t87Var;
+        this.f = s87Var;
         this.h = ii2VarArr;
     }
 }

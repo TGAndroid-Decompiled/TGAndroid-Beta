@@ -1,34 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stars;
-public final class a82 implements qic {
+public final class a82 implements pic {
     public final byte a;
-    public final qic b;
+    public final pic b;
 
-    public a82(qic qicVar, byte b) {
+    public a82(pic picVar, byte b) {
         this.a = b;
-        this.b = qicVar;
+        this.b = picVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        qic qicVar = this.b;
+        pic picVar = this.b;
         switch (b) {
             case 0:
-                qicVar.a(new km8((String) obj));
+                picVar.a(new jm8((String) obj));
                 return;
             case 1:
-                m1d m1dVar = (m1d) obj;
-                if (m1dVar != null) {
-                    qicVar.a(m1dVar);
+                l1d l1dVar = (l1d) obj;
+                if (l1dVar != null) {
+                    picVar.a(l1dVar);
                     return;
                 }
                 return;
             case 2:
                 String str = (String) obj;
-                s85.m("disconnect session", str);
-                qicVar.a(str);
+                r85.m("disconnect session", str);
+                picVar.a(str);
                 return;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -36,13 +36,13 @@ public final class a82 implements qic {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                qicVar.a(Boolean.valueOf(z));
+                picVar.a(Boolean.valueOf(z));
                 return;
             case 4:
-                qicVar.a((TL_stars.StarGift) obj);
+                picVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                qicVar.a((Boolean) obj);
+                picVar.a((Boolean) obj);
                 return;
         }
     }

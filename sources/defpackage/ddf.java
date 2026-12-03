@@ -7,48 +7,41 @@ public abstract class ddf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                of6.i(dn9.k(i2, "negative size: "));
+                nf6.i(cn9.k(i2, "negative size: "));
                 return;
             }
-            a = gdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            a = ldf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         } else {
-            a = gdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            a = ldf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
         throw new IndexOutOfBoundsException(a);
     }
 
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        xt3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
+    public static void b(int i, int i2, int i3) {
+        String c;
         if (i >= 0 && i2 >= i && i2 <= i3) {
             return;
         }
         if (i >= 0 && i <= i3) {
             if (i2 >= 0 && i2 <= i3) {
-                d = gdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+                c = ldf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
-                d = d(i2, i3, "end index");
+                c = c(i2, i3, "end index");
             }
         } else {
-            d = d(i, i3, "start index");
+            c = c(i, i3, "start index");
         }
-        throw new IndexOutOfBoundsException(d);
+        throw new IndexOutOfBoundsException(c);
     }
 
-    public static String d(int i, int i2, String str) {
+    public static String c(int i, int i2, String str) {
         if (i < 0) {
-            return gdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+            return ldf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
-            return gdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+            return ldf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        of6.i(dn9.k(i2, "negative size: "));
+        nf6.i(cn9.k(i2, "negative size: "));
         return null;
     }
 }

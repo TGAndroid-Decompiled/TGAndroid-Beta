@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class vx5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final cy5 U;
+import android.view.ViewGroup;
+public final class vx5 extends m8 {
+    public final ViewGroup o;
+    public final by5 p;
 
-    public vx5(cy5 cy5Var, Context context, stb stbVar, int i) {
-        super(2131232587, i, stbVar, context);
-        this.U = cy5Var;
+    public vx5(by5 by5Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.p = by5Var;
+        this.o = viewGroup;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        cy5 cy5Var = this.U;
-        if (this == cy5Var.F && (i3 = cy5Var.i0) > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.o;
+        by5 by5Var = this.p;
+        by5Var.w(viewGroup);
+        Runnable runnable = by5Var.p;
+        if (runnable != null) {
+            runnable.run();
+            by5Var.p = null;
         }
-        super.onMeasure(i, i2);
     }
 }

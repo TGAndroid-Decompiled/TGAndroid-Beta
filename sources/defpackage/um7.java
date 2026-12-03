@@ -1,13 +1,6 @@
 package defpackage;
 
-import android.text.Layout;
-import android.view.View;
+import android.graphics.Canvas;
 public interface um7 {
-    Layout a();
-
-    boolean e();
-
-    View f();
-
-    String g();
+    void a(Canvas canvas);
 }

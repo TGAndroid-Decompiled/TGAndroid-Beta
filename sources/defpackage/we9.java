@@ -1,29 +1,23 @@
 package defpackage;
-public final class we9 extends vs5 {
-    public final transient ns5 d;
-    public final transient xe9 e;
 
-    public we9(ns5 ns5Var, xe9 xe9Var) {
-        this.d = ns5Var;
-        this.e = xe9Var;
+import j$.util.Objects;
+public final class we9 extends is5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public we9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final js5 h() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+    public final Object get(int i) {
+        v2f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
@@ -32,12 +26,7 @@ public final class we9 extends vs5 {
     }
 
     @Override
-    public final vfc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
     public final int size() {
-        return this.d.size();
+        return this.e;
     }
 }

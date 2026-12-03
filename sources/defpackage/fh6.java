@@ -1,41 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.location.Location;
+import java.io.Serializable;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
 public final class fh6 implements Runnable {
     public final byte a;
-    public final jh6 b;
-    public final ArrayList c;
+    public final byte b;
+    public final Object c;
+    public final Serializable d;
+    public final Object e;
+    public final Object f;
 
-    public fh6(jh6 jh6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = jh6Var;
-        this.c = arrayList;
+    public fh6(oj7 oj7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 2;
+        this.c = oj7Var;
+        this.d = str;
+        this.b = i;
+        this.e = objArr;
+        this.f = countDownLatch;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        jh6 jh6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList2 = jh6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    ih6 ih6Var = (ih6) arrayList2.get(i);
-                    jh6Var.a.k(ih6Var.a, ih6Var);
-                }
-                ol.d3(new fh6(jh6Var, arrayList, (byte) 1));
-                return;
-            default:
-                jh6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ih6 ih6Var2 = (ih6) arrayList.get(i2);
-                    jh6Var.K.k(ih6Var2.a, ih6Var2);
-                }
-                jh6.q();
-                es7.e().k(284, new Object[0]);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fh6.run():void");
+    }
+
+    public fh6(og0 og0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
+        this.a = b;
+        this.c = og0Var;
+        this.d = serializable;
+        this.e = obj;
+        this.b = i;
+        this.f = serializable2;
+    }
+
+    public fh6(Locale locale, Location location, int i, Locale locale2, vg6 vg6Var) {
+        this.a = (byte) 0;
+        this.c = locale;
+        this.e = location;
+        this.b = i;
+        this.d = locale2;
+        this.f = vg6Var;
     }
 }

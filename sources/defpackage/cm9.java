@@ -1,69 +1,141 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-public final class cm9 extends HorizontalScrollView {
-    public final no3 a;
-    public final tm b;
-    public final tm c;
-    public final hm9 d;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class cm9 extends ImageView implements otb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final rtb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public cm9(hm9 hm9Var, Context context) {
+    public cm9(int i, rtb rtbVar, Context context) {
         super(context);
-        this.d = hm9Var;
-        this.a = new no3((byte) 8);
-        j63 j63Var = j63.h;
-        this.b = new tm(300L, this, j63Var);
-        this.c = new tm(300L, this, j63Var);
+        this.e = (byte) 20;
+        this.f = wtb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = rtbVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        d5f.a(this);
+        updateColors();
+    }
+
+    public final void a() {
+        e(this.a);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(canScrollHorizontally(-1));
-        float d2 = this.c.d(canScrollHorizontally(1));
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i <= 0 && d2 <= 0.0f) {
-            canvas2 = canvas;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Fi));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        updateColors();
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        em9 em9Var = new em9(getContext(), this.b);
+        em9Var.d = this.f;
+        em9Var.a(this.d);
+        setImageDrawable(em9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (this.c) {
+            em9 em9Var = new em9(getContext(), i);
+            em9Var.d = this.f;
+            em9Var.a(this.d);
+            ol.N3(this, em9Var);
+            return;
+        }
+        ol.M3(this, i);
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
         } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
+            f = 0.5f;
         }
-        super.dispatchDraw(canvas2);
-        if (i <= 0 && d2 <= 0.0f) {
-            return;
+        animate.alpha(f).setDuration(320L).setInterpolator(j63.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof em9) {
+            ((em9) getDrawable()).a(z);
         }
-        canvas2.save();
-        no3 no3Var = this.a;
-        if (i > 0) {
-            RectF rectF = ol.P;
-            rectF.set(getScrollX(), 0.0f, ol.M(48.0f) + getScrollX(), getHeight());
-            no3Var.r(canvas2, rectF, 0, d);
-        }
-        if (d2 > 0.0f) {
-            RectF rectF2 = ol.P;
-            rectF2.set((getWidth() + getScrollX()) - ol.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
-            no3Var.r(canvas2, rectF2, 2, d2);
-        }
-        canvas2.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        if (mode == 1073741824) {
-            super.onMeasure(i, i2);
+    public void setSelected(boolean z) {
+        if (this.r == z) {
             return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.d.l0;
-        if (mode == Integer.MIN_VALUE) {
-            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        this.r = z;
+        updateColors();
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        rtb rtbVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = wtb.Fi;
+            } else {
+                i = wtb.G6;
+            }
+            int w0 = wtb.w0(null, i, false);
+            setBackground(wtb.Z(wtb.v(wtb.v0(this.f, rtbVar), wtb.p1(0.1f, w0)), wtb.p1(0.1f, w0), ol.M(this.e), ol.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            return;
         }
-        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+        setBackground(wtb.Z(wtb.v0(this.f, rtbVar), wtb.v0(wtb.i6, rtbVar), ol.M(this.e), ol.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.G6, rtbVar), PorterDuff.Mode.SRC_IN));
     }
 }

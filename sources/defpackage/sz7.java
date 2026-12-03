@@ -1,51 +1,51 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class sz7 extends lc9 {
-    public p57 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+import android.database.DataSetObservable;
+import android.database.DataSetObserver;
+import android.view.View;
+public abstract class sz7 {
+    public final DataSetObservable a = new DataSetObservable();
+    public DataSetObserver b;
 
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(pd9Var);
+    public void a(foc focVar, Object obj) {
+        focVar.removeView(((yv) obj).b);
     }
 
-    @Override
-    public final int b() {
-        p57 p57Var = this.c;
-        int K = p57Var.K();
-        p57Var.N0 = K;
-        return K + 1;
+    public abstract int b();
+
+    public int c(Object obj) {
+        return -1;
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
-        }
-        return this.c.d(i - 1);
+    public CharSequence d(int i) {
+        return null;
     }
 
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        if (i > 0) {
-            this.c.t(pd9Var, i - 1);
+    public abstract Object e(foc focVar, int i);
+
+    public boolean f(View view, Object obj) {
+        if (((yv) obj).b == view) {
+            return true;
+        }
+        return false;
+    }
+
+    public void g() {
+        synchronized (this) {
+            DataSetObserver dataSetObserver = this.b;
+            if (dataSetObserver != null) {
+                dataSetObserver.onChanged();
+            }
+        }
+        this.a.notifyChanged();
+    }
+
+    public final void i(DataSetObserver dataSetObserver) {
+        synchronized (this) {
+            this.b = dataSetObserver;
         }
     }
 
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            tb tbVar = new tb((byte) 23, viewGroup.getContext(), this);
-            this.e = tbVar;
-            return new pd9(tbVar);
-        }
-        return this.c.x(viewGroup, i);
+    public void h(int i) {
     }
 }

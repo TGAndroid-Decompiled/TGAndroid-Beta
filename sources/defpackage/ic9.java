@@ -1,6 +1,6 @@
 package defpackage;
-public final class ic9 {
-    public float a;
-    public float b;
-    public float c;
+
+import java.util.ArrayList;
+public abstract class ic9 {
+    public static final ArrayList a = new ArrayList();
 }

@@ -3,7 +3,7 @@ public final class lk extends d2 implements hz2 {
     private volatile Object _preHandler;
 
     public lk() {
-        super(kj5.b);
+        super(jj5.b);
         this._preHandler = this;
     }
 

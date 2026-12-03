@@ -1,58 +1,31 @@
 package defpackage;
+public final class wt9 implements Runnable {
+    public final byte a;
+    public final zt9 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class wt9 extends FrameLayout {
-    public final Paint a;
-    public final qv8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
-
-    public wt9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        qv8 qv8Var = new qv8(this, (byte) 1);
-        this.b = qv8Var;
-        this.c = new RectF();
-        this.d = (ol.M(3.0f) * 0.5f) + ol.M(5.0f);
-        a(paint, 0.2f);
-        a(qv8Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public wt9(zt9 zt9Var, byte b) {
+        this.a = b;
+        this.b = zt9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        zt9 zt9Var = this.b;
+        switch (b) {
+            case 0:
+                zt9Var.c();
+                return;
+            default:
+                zt9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(j63.h).setDuration(280L).start();
+                zt9Var.c = System.currentTimeMillis();
+                zt9Var.invalidate();
+                try {
+                    zt9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                ol.e3(zt9Var.h, 59500L);
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

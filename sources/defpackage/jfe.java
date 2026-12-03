@@ -1,12 +1,11 @@
 package defpackage;
-public final class jfe {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public jfe(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import java.io.Serializable;
+public final class jfe extends ofe implements Serializable {
+    public final byte[] b;
+
+    public jfe(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

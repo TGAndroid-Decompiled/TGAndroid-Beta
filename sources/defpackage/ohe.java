@@ -1,24 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class ohe extends xfd {
-    public final fh0 g;
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class ohe {
+    public static final ii6 i = new ii6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final nfa a;
+    public final ipd b;
+    public final zhd c;
+    public Long e;
+    public ebc g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
 
-    public ohe(fh0 fh0Var, int i, Bundle bundle) {
-        super(fh0Var, i, bundle);
-        this.g = fh0Var;
+    public ohe(Context context, id4 id4Var, nfa nfaVar, ipd ipdVar, zhd zhdVar) {
+        this.a = nfaVar;
+        this.b = ipdVar;
+        this.c = zhdVar;
     }
 
-    @Override
-    public final boolean a() {
-        this.g.o.a(ru2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(ru2 ru2Var) {
-        fh0 fh0Var = this.g;
-        fh0Var.o.a(ru2Var);
-        fh0Var.s(ru2Var);
+    public final void a(final gff gffVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.fae.run():void");
+            }
+        });
     }
 }

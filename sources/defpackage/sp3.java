@@ -45,7 +45,7 @@ public final class sp3 {
     public float y;
     public float z;
     public long a = 900;
-    public final f1b c = new f1b(2600);
+    public final e1b c = new e1b(2600);
     public float[] i = new float[0];
     public float[] j = new float[0];
     public final Paint o = new Paint(2);
@@ -89,7 +89,7 @@ public final class sp3 {
                 int[] iArr = this.A;
                 vy1Var.getLocationInWindow(iArr);
                 float totalPaddingTop = (vy1Var.getTotalPaddingTop() + iArr[1]) - this.w;
-                if (op8.A(vy1Var)) {
+                if (np8.A(vy1Var)) {
                     f3 = vy1Var.getOffsetY();
                 } else {
                     f3 = 0.0f;
@@ -103,11 +103,11 @@ public final class sp3 {
                     this.v = i;
                     paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
                 }
-                f1b f1bVar = this.c;
-                f1bVar.a();
-                f1bVar.e(z);
-                f1bVar.b = gp3.k(z);
-                f1bVar.R = ol.M(10.0f);
+                e1b e1bVar = this.c;
+                e1bVar.a();
+                e1bVar.e(z);
+                e1bVar.b = gp3.k(z);
+                e1bVar.R = ol.M(10.0f);
                 return true;
             } catch (Throwable unused) {
                 return false;
@@ -130,7 +130,7 @@ public final class sp3 {
     public final float d(float f) {
         float interpolation = J.getInterpolation(Math.max(0.0f, Math.min(1.0f, (f * 1000.0f) / (((float) this.a) - (this.F * 1000.0f)))));
         float f2 = this.f;
-        return jg4.A(this.g, f2, interpolation, f2);
+        return ig4.A(this.g, f2, interpolation, f2);
     }
 
     public final void e(LinearGradient linearGradient, float f, float f2) {
@@ -198,13 +198,13 @@ public final class sp3 {
                             }
                         }
                     }
-                    f1b f1bVar = this.c;
-                    if (f1bVar.d() <= f) {
+                    e1b e1bVar = this.c;
+                    if (e1bVar.d() <= f) {
                         int i11 = i8 + 1;
                         if (i11 * 3 <= fArr.length) {
                             float f2 = max;
-                            float d = ((f1bVar.d() - 0.5f) * f2) + i9;
-                            float d2 = ((f1bVar.d() - 0.5f) * f2) + i7;
+                            float d = ((e1bVar.d() - 0.5f) * f2) + i9;
+                            float d2 = ((e1bVar.d() - 0.5f) * f2) + i7;
                             int i12 = i8 * 3;
                             fArr[i12] = d;
                             fArr[i12 + 1] = d2;

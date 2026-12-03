@@ -64,7 +64,7 @@ public final class n61 {
             }
             return j;
         }
-        of6.i("Can not readByte more then 64 bit");
+        nf6.i("Can not readByte more then 64 bit");
         return 0L;
     }
 

@@ -1,13 +1,15 @@
 package defpackage;
 
 import android.content.ComponentName;
-import android.os.IBinder;
+import java.util.ArrayDeque;
 public final class gt7 {
     public final ComponentName a;
-    public final IBinder b;
+    public to5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public gt7(ComponentName componentName, IBinder iBinder) {
+    public gt7(ComponentName componentName) {
         this.a = componentName;
-        this.b = iBinder;
     }
 }

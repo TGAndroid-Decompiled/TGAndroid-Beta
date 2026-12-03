@@ -1,3 +1,4 @@
 package defpackage;
-public final class nmb extends RuntimeException {
+public interface nmb {
+    Object m();
 }

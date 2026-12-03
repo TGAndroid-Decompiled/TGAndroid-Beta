@@ -3,8 +3,8 @@ public final class yr1 extends pc2 {
     public Runnable W;
     public final bw1 X;
 
-    public yr1(bw1 bw1Var, bw1 bw1Var2, wr1 wr1Var, stb stbVar) {
-        super(bw1Var2, wr1Var, stbVar);
+    public yr1(bw1 bw1Var, bw1 bw1Var2, wr1 wr1Var, rtb rtbVar) {
+        super(bw1Var2, wr1Var, rtbVar);
         this.X = bw1Var;
     }
 
@@ -39,7 +39,7 @@ public final class yr1 extends pc2 {
             this.W = null;
         }
         if (d21.a) {
-            ve4.b("chatItemAnimator disable notifications");
+            ue4.b("chatItemAnimator disable notifications");
         }
         p1 p1Var = bw1Var.a0.getAdjustPanLayoutHelper().h;
         ol.r(p1Var);

@@ -28,7 +28,7 @@ public final class p90 {
         if (this.d == null) {
             sb.append(" device");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 }

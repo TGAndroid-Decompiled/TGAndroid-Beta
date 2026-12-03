@@ -4,7 +4,7 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
-public final class g24 extends goc {
+public final class g24 extends foc {
     public final r44 x0;
 
     public g24(r44 r44Var, Context context) {

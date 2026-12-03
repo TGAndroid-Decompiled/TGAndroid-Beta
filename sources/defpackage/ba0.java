@@ -26,7 +26,7 @@ public final class ba0 {
             if ((this.g & 16) == 0) {
                 sb.append(" diskUsed");
             }
-            knb.g(wt2.o("Missing required properties:", sb));
+            jnb.g(wt2.o("Missing required properties:", sb));
             return null;
         }
         return new ca0(this.a, this.b, this.c, this.d, this.e, this.f);

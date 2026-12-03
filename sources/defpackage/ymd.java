@@ -1,12 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-public final class ymd implements Callable {
-    public static final ymd a = new Object();
+import java.util.ArrayList;
+public interface ymd {
+    ArrayList a(cu5 cu5Var);
 
-    @Override
-    public final Object call() {
-        w23 w23Var = uk7.e;
-        return null;
-    }
+    void zzb();
+
+    void zzc();
 }

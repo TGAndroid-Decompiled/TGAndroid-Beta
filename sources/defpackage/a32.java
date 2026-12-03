@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class a32 implements t22, oic, pic {
+public final class a32 implements t22, nic, oic {
     public final g32 a;
 
     public a32(g32 g32Var) {
@@ -10,8 +10,8 @@ public final class a32 implements t22, oic, pic {
     }
 
     @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        this.a.d0(cecVar, view);
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
+        this.a.d0(becVar, view);
         return Boolean.TRUE;
     }
 
@@ -20,7 +20,7 @@ public final class a32 implements t22, oic, pic {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.d0((cec) obj, (View) obj2);
+        this.a.d0((bec) obj, (View) obj2);
     }
 
     @Override

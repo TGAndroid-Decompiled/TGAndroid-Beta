@@ -1,24 +1,8 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class twb implements View.OnTouchListener {
-    public final byte a;
-
+import android.content.DialogInterface;
+public final class twb implements DialogInterface.OnCancelListener {
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                break;
-            case 4:
-            default:
-                int i = UndoView.j0;
-                break;
-        }
-        return true;
+    public final void onCancel(DialogInterface dialogInterface) {
     }
 }

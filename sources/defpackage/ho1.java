@@ -15,7 +15,7 @@ public final class ho1 implements Runnable {
     @Override
     public final void run() {
         a8 a8Var;
-        fk5 fk5Var;
+        ek5 ek5Var;
         byte b = this.a;
         boolean z = true;
         bw1 bw1Var = this.b;
@@ -87,10 +87,10 @@ public final class ho1 implements Runnable {
                 return;
             case 14:
                 bw1Var.M5(false);
-                dq8 dq8Var = new dq8((e) bw1Var, 24, true);
-                dq8Var.n0 = false;
-                dq8Var.G0 = new lm1(bw1Var, (byte) 8);
-                dq8Var.show();
+                cq8 cq8Var = new cq8((e) bw1Var, 24, true);
+                cq8Var.n0 = false;
+                cq8Var.G0 = new lm1(bw1Var, (byte) 8);
+                cq8Var.show();
                 return;
             case 15:
                 bw1Var.y6(false, true, 0.0f);
@@ -145,8 +145,8 @@ public final class ho1 implements Runnable {
                 return;
             case 25:
                 qs1 qs1Var = bw1Var.g3;
-                if ((qs1Var == null || qs1Var.getVisibility() != 0) && (fk5Var = bw1Var.L1) != null) {
-                    fk5Var.w();
+                if ((qs1Var == null || qs1Var.getVisibility() != 0) && (ek5Var = bw1Var.L1) != null) {
+                    ek5Var.w();
                     return;
                 }
                 return;
@@ -166,14 +166,14 @@ public final class ho1 implements Runnable {
                     boolean T = ne2.T(bw1Var.e);
                     pd pdVar2 = alertDialog$Builder.a;
                     if (T && !bw1Var.e.megagroup) {
-                        pdVar2.U = pf6.M0(2131748831, null);
-                        pdVar2.S = pf6.M0(2131748830, null);
+                        pdVar2.U = of6.M0(2131748831, null);
+                        pdVar2.S = of6.M0(2131748830, null);
                     } else {
-                        pdVar2.U = pf6.M0(2131748829, null);
-                        pdVar2.S = pf6.M0(2131748828, null);
+                        pdVar2.U = of6.M0(2131748829, null);
+                        pdVar2.S = of6.M0(2131748828, null);
                     }
-                    alertDialog$Builder.j(pf6.M0(2131748827, null), new vp1(bw1Var, (byte) 3));
-                    alertDialog$Builder.g(pf6.M0(2131752562, null), new vp1(bw1Var, (byte) 4));
+                    alertDialog$Builder.j(of6.M0(2131748827, null), new vp1(bw1Var, (byte) 3));
+                    alertDialog$Builder.g(of6.M0(2131752562, null), new vp1(bw1Var, (byte) 4));
                     bw1Var.showDialog(pdVar2);
                     return;
                 }

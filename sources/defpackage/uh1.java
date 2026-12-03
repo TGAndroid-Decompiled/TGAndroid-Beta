@@ -17,7 +17,7 @@ import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 public final class uh1 extends FrameLayout {
     public int E;
     public final sh1 F;
-    public final mc9 G;
+    public final lc9 G;
     public boolean H;
     public final LinearLayout I;
     public final TLRPC.Chat J;
@@ -29,9 +29,9 @@ public final class uh1 extends FrameLayout {
     public int P;
     public final long a;
     public final int b;
-    public final p7b c;
+    public final o7b c;
     public TL_stories.TL_premium_boostsStatus d;
-    public final stb e;
+    public final rtb e;
     public ScrollSlidingTextTabStrip f;
     public final ArrayList h;
     public final ArrayList n;
@@ -41,9 +41,9 @@ public final class uh1 extends FrameLayout {
     public int x;
     public final ArrayList y;
 
-    public uh1(p7b p7bVar, long j, stb stbVar) {
-        super(p7bVar.getParentActivity());
-        int i = ygc.t0;
+    public uh1(o7b o7bVar, long j, rtb rtbVar) {
+        super(o7bVar.getParentActivity());
+        int i = xgc.t0;
         this.b = i;
         this.h = new ArrayList();
         this.n = new ArrayList();
@@ -55,25 +55,25 @@ public final class uh1 extends FrameLayout {
         this.L = "";
         this.M = (byte) 5;
         this.N = (byte) 5;
-        this.c = p7bVar;
-        Activity parentActivity = p7bVar.getParentActivity();
-        this.e = stbVar;
+        this.c = o7bVar;
+        Activity parentActivity = o7bVar.getParentActivity();
+        this.e = rtbVar;
         this.a = j;
-        this.J = zg7.s1(i).M0(Long.valueOf(-j));
-        mc9 mc9Var = new mc9(parentActivity, null);
-        this.G = mc9Var;
-        mc9Var.setSections(true);
-        mc9Var.setCaptureSectionsDecoratorAllowed(true);
-        mc9Var.setLayoutManager(new v86());
+        this.J = yg7.s1(i).M0(Long.valueOf(-j));
+        lc9 lc9Var = new lc9(parentActivity, null);
+        this.G = lc9Var;
+        lc9Var.setSections(true);
+        lc9Var.setCaptureSectionsDecoratorAllowed(true);
+        lc9Var.setLayoutManager(new u86());
         yd3 yd3Var = new yd3();
         yd3Var.m = false;
         yd3Var.C = false;
-        mc9Var.setItemAnimator(yd3Var);
-        mc9Var.setClipToPadding(false);
-        mc9Var.setOnItemClickListener(new qh1(this, parentActivity, j, stbVar, p7bVar));
-        addView(mc9Var);
-        zg7.s1(i).G0().a(j, new jg2(this, (byte) 14));
-        mc9Var.setAdapter(sh1Var);
+        lc9Var.setItemAnimator(yd3Var);
+        lc9Var.setClipToPadding(false);
+        lc9Var.setOnItemClickListener(new qh1(this, parentActivity, j, rtbVar, o7bVar));
+        addView(lc9Var);
+        yg7.s1(i).G0().a(j, new jg2(this, (byte) 14));
+        lc9Var.setAdapter(sh1Var);
         d(false);
         Context context = getContext();
         LinearLayout linearLayout = new LinearLayout(context);
@@ -86,25 +86,25 @@ public final class uh1 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(ol.o());
-        int i2 = xtb.Fj;
-        vub.X(textView, i2, null);
+        int i2 = wtb.Fj;
+        uub.X(textView, i2, null);
         textView.setTag(Integer.valueOf(i2));
-        textView.setText(pf6.M0(2131748520, null));
+        textView.setText(of6.M0(2131748520, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
-        int i3 = xtb.Gj;
-        vub.X(textView2, i3, null);
+        int i3 = wtb.Gj;
+        uub.X(textView2, i3, null);
         textView2.setTag(Integer.valueOf(i3));
-        textView2.setText(pf6.M0(2131748519, null));
+        textView2.setText(of6.M0(2131748519, null));
         textView2.setGravity(1);
-        this.I.addView((View) imageView, tye.t(120, 120, 1, 0, 0, 0, 20));
-        this.I.addView(textView, tye.t(-2, -2, 1, 0, 0, 0, 10));
-        this.I.addView(textView2, tye.r(-2, -2, 1));
-        addView(this.I, tye.d(240, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.addView((View) imageView, sye.t(120, 120, 1, 0, 0, 0, 20));
+        this.I.addView(textView, sye.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, sye.r(-2, -2, 1));
+        addView(this.I, sye.d(240, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
         this.I.setAlpha(0.0f);
         this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
-        c3b.v(i, false).s();
+        b3b.v(i, false).s();
     }
 
     public final void a(CountDownLatch countDownLatch, rh1 rh1Var) {
@@ -112,7 +112,7 @@ public final class uh1 extends FrameLayout {
         tL_premium_getBoostsList.limit = this.N;
         tL_premium_getBoostsList.offset = this.K;
         int i = this.b;
-        tL_premium_getBoostsList.peer = zg7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = yg7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new co0(this, countDownLatch, rh1Var, (byte) 13), 2);
     }
 
@@ -122,7 +122,7 @@ public final class uh1 extends FrameLayout {
         tL_premium_getBoostsList.gifts = true;
         tL_premium_getBoostsList.offset = this.L;
         int i = this.b;
-        tL_premium_getBoostsList.peer = zg7.s1(i).j1(this.a);
+        tL_premium_getBoostsList.peer = yg7.s1(i).j1(this.a);
         ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new co0(this, countDownLatch, rh1Var, (byte) 12), 2);
     }
 
@@ -150,11 +150,11 @@ public final class uh1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new ka(4, false));
-            this.y.add(new th1(1, pf6.M0(2131744538, null)));
+            this.y.add(new th1(1, of6.M0(2131744538, null)));
             this.y.add(new ka(0, false));
             this.y.add(new ka(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {
-                this.y.add(new th1(12, pf6.M0(2131753309, null)));
+                this.y.add(new th1(12, of6.M0(2131753309, null)));
                 for (int i3 = 0; i3 < this.d.prepaid_giveaways.size(); i3++) {
                     TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i3);
                     ArrayList arrayList2 = this.y;
@@ -168,9 +168,9 @@ public final class uh1 extends FrameLayout {
                     kaVar.f = z4;
                     arrayList2.add(kaVar);
                 }
-                this.y.add(new th1(6, pf6.M0(2131753271, null)));
+                this.y.add(new th1(6, of6.M0(2131753271, null)));
             }
-            this.y.add(new th1(13, pf6.M0(2131753591, null)));
+            this.y.add(new th1(13, of6.M0(2131753591, null)));
             int i4 = 2131753589;
             if (this.E == 0) {
                 if (this.h.isEmpty()) {
@@ -198,7 +198,7 @@ public final class uh1 extends FrameLayout {
                     if (ne2.V(this.J)) {
                         i4 = 2131753590;
                     }
-                    arrayList5.add(new th1(6, pf6.M0(i4, null)));
+                    arrayList5.add(new th1(6, of6.M0(i4, null)));
                 }
             } else if (this.n.isEmpty()) {
                 this.y.add(new ka(8, false));
@@ -225,18 +225,18 @@ public final class uh1 extends FrameLayout {
                 if (ne2.V(this.J)) {
                     i4 = 2131753590;
                 }
-                arrayList8.add(new th1(6, pf6.M0(i4, null)));
+                arrayList8.add(new th1(6, of6.M0(i4, null)));
             }
-            this.y.add(new th1(1, pf6.M0(2131748657, null)));
+            this.y.add(new th1(1, of6.M0(2131748657, null)));
             this.y.add(new th1(3, this.d.boost_url));
-            if (zg7.s1(this.b).l4.X1.f && ne2.N(this.J)) {
+            if (yg7.s1(this.b).l4.Y1.f && ne2.N(this.J)) {
                 ArrayList arrayList9 = this.y;
                 if (ne2.V(this.J)) {
                     i = 2131753254;
                 } else {
                     i = 2131753253;
                 }
-                arrayList9.add(new th1(6, pf6.M0(i, null)));
+                arrayList9.add(new th1(6, of6.M0(i, null)));
                 this.y.add(new ka(10, true));
                 ArrayList arrayList10 = this.y;
                 if (ne2.V(this.J)) {
@@ -244,7 +244,7 @@ public final class uh1 extends FrameLayout {
                 } else {
                     i2 = 2131753487;
                 }
-                arrayList10.add(new th1(6, pf6.M0(i2, null)));
+                arrayList10.add(new th1(6, of6.M0(i2, null)));
             }
         }
         sh1 sh1Var = this.F;

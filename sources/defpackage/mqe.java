@@ -1,29 +1,17 @@
 package defpackage;
+public final class mqe implements wv7 {
+    public static final mqe a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class mqe {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = du3.d;
-        int i2 = fu3.a;
-        return j2;
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = du3.d;
-        int i2 = fu3.a;
-        return j2;
-    }
-
-    public static final long c(int i, hu3 hu3Var) {
-        if (hu3Var.compareTo(hu3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, hu3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return d(i, hu3Var);
-    }
-
-    public static final long d(long r5, defpackage.hu3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mqe.d(long, hu3):long");
+        throw new ClassCastException();
     }
 }

@@ -1,92 +1,139 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import java.math.BigInteger;
-import java.util.Map;
-public final class nbf {
-    public static final ji6 d = new ji6("ApplicationAnalyticsUtils", null);
-    public static final String e = "21.4.0";
-    public final String a;
-    public final Map b;
-    public final Map c;
+import sun.misc.Unsafe;
+public final class nbf extends bgc {
+    public final byte b;
 
-    public nbf(String str, Bundle bundle) {
-        this.a = str;
-        this.b = taf.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_ERROR", bundle);
-        this.c = taf.a("com.google.android.gms.cast.DICTIONARY_CAST_STATUS_CODES_TO_APP_SESSION_CHANGE_REASON", bundle);
+    public nbf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public final defpackage.hff a(defpackage.v7f r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nbf.a(v7f, int):hff");
+    @Override
+    public final byte j(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (rbf.g) {
+                    return rbf.n(j, obj);
+                }
+                return rbf.o(j, obj);
+            default:
+                if (rbf.g) {
+                    return rbf.n(j, obj);
+                }
+                return rbf.o(j, obj);
+        }
     }
 
-    public final fff b(v7f v7fVar) {
-        long j;
-        fff m = hff.m();
-        long j2 = v7fVar.d;
-        m.c();
-        hff.t((hff) m.b, j2);
-        int i = v7fVar.e;
-        v7fVar.e = i + 1;
-        m.c();
-        hff.o((hff) m.b, i);
-        String str = v7fVar.c;
-        if (str != null) {
-            m.c();
-            hff.y((hff) m.b, str);
+    @Override
+    public final void l(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (rbf.g) {
+                    rbf.h(j, obj, b);
+                    return;
+                } else {
+                    rbf.j(obj, j, b);
+                    return;
+                }
+            default:
+                if (rbf.g) {
+                    rbf.h(j, obj, b);
+                    return;
+                } else {
+                    rbf.j(obj, j, b);
+                    return;
+                }
         }
-        String str2 = v7fVar.h;
-        if (str2 != null) {
-            m.c();
-            hff.u((hff) m.b, str2);
+    }
+
+    @Override
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
         }
-        pef l = sef.l();
-        l.c();
-        sef.n((sef) l.b, e);
-        l.c();
-        sef.m((sef) l.b, this.a);
-        m.c();
-        hff.r((hff) m.b, (sef) l.a());
-        uef l2 = vef.l();
-        if (v7fVar.b != null) {
-            ohf l3 = qhf.l();
-            String str3 = v7fVar.b;
-            l3.c();
-            qhf.m((qhf) l3.b, str3);
-            l2.c();
-            vef.o((vef) l2.b, (qhf) l3.a());
+    }
+
+    @Override
+    public final void n(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
         }
-        l2.c();
-        boolean z = false;
-        vef.p((vef) l2.b, false);
-        String str4 = v7fVar.f;
-        if (str4 != null) {
-            try {
-                String replace = str4.replace("-", "");
-                j = new BigInteger(replace.substring(0, Math.min(16, replace.length())), 16).longValue();
-            } catch (NumberFormatException e2) {
-                Object[] objArr = {str4};
-                ji6 ji6Var = d;
-                Log.w(ji6Var.a, ji6Var.d("receiverSessionId %s is not valid for hash", objArr), e2);
-                j = 0;
-            }
-            l2.c();
-            vef.q((vef) l2.b, j);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (rbf.g) {
+                    rbf.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    rbf.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (rbf.g) {
+                    rbf.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    rbf.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
         }
-        int i2 = v7fVar.g;
-        l2.c();
-        vef.t((vef) l2.b, i2);
-        if (v7fVar.a.c == 2) {
-            z = true;
+    }
+
+    @Override
+    public final boolean q(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (rbf.g) {
+                    if (rbf.n(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (rbf.o(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (rbf.g) {
+                    if (rbf.n(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (rbf.o(j, obj) == 0) {
+                    return false;
+                }
+                return true;
         }
-        l2.c();
-        vef.u((vef) l2.b, z);
-        boolean z2 = v7fVar.i;
-        l2.c();
-        vef.x((vef) l2.b, z2);
-        m.c();
-        hff.p((hff) m.b, (vef) l2.a());
-        return m;
+    }
+
+    @Override
+    public final float r(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final double t(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
     }
 }

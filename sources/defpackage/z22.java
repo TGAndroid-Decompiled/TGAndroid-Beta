@@ -3,16 +3,16 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class z22 implements jic {
+public final class z22 implements iic {
     public final byte a;
     public final g32 b;
-    public final zg7 c;
+    public final yg7 c;
     public final int d;
 
-    public z22(g32 g32Var, zg7 zg7Var, int i, byte b) {
+    public z22(g32 g32Var, yg7 yg7Var, int i, byte b) {
         this.a = b;
         this.b = g32Var;
-        this.c = zg7Var;
+        this.c = yg7Var;
         this.d = i;
     }
 
@@ -24,7 +24,7 @@ public final class z22 implements jic {
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        zg7 zg7Var = this.c;
+        yg7 yg7Var = this.c;
         g32 g32Var = this.b;
         switch (b) {
             case 0:
@@ -33,7 +33,7 @@ public final class z22 implements jic {
                 g32Var.p0 = -1;
                 g32Var.y0 = false;
                 if (messages_botresults != null) {
-                    zg7Var.i4(messages_botresults.users, false);
+                    yg7Var.i4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -53,7 +53,7 @@ public final class z22 implements jic {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = ygc.h(i).e();
+                                long e = xgc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,9 +64,9 @@ public final class z22 implements jic {
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
                                 ?? obj3 = new Object();
-                                t87 t87Var = new t87(i, tL_message, false, true);
-                                obj3.e = t87Var;
-                                TLRPC.Document F0 = t87Var.F0();
+                                s87 s87Var = new s87(i, tL_message, false, true);
+                                obj3.e = s87Var;
+                                TLRPC.Document F0 = s87Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -103,8 +103,8 @@ public final class z22 implements jic {
                 g32Var.j0 = -1;
                 g32Var.l0 = false;
                 if (messages_messages != null) {
-                    zg7Var.i4(messages_messages.users, false);
-                    zg7Var.b4(messages_messages.chats, false);
+                    yg7Var.i4(messages_messages.users, false);
+                    yg7Var.b4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
@@ -112,9 +112,9 @@ public final class z22 implements jic {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
                         ?? obj4 = new Object();
-                        t87 t87Var2 = new t87(i, message, false, true);
-                        obj4.e = t87Var2;
-                        TLRPC.Document F02 = t87Var2.F0();
+                        s87 s87Var2 = new s87(i, message, false, true);
+                        obj4.e = s87Var2;
+                        TLRPC.Document F02 = s87Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {

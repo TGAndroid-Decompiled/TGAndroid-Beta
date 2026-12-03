@@ -52,7 +52,7 @@ public final class ys implements Iterator {
             this.c = true;
             return f;
         }
-        v95.m();
+        u95.m();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class ys implements Iterator {
             this.c = false;
             return;
         }
-        knb.g("Call next() before removing an element.");
+        jnb.g("Call next() before removing an element.");
     }
 
     public ys(dt dtVar) {

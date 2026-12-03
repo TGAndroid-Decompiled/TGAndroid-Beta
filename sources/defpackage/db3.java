@@ -5,10 +5,10 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.Date;
 public final class db3 extends FrameLayout {
-    public final ura a;
+    public final tra a;
     public long b;
 
-    public db3(Context context, stb stbVar) {
+    public db3(Context context, rtb rtbVar) {
         super(context);
         int i;
         int i2;
@@ -17,29 +17,29 @@ public final class db3 extends FrameLayout {
         float f2;
         float f3;
         float f4;
-        ura uraVar = new ura(context);
-        uraVar.setTextSize(16);
-        vub.W(uraVar, xtb.j5, stbVar);
-        if (pf6.a0) {
+        tra traVar = new tra(context);
+        traVar.setTextSize(16);
+        uub.W(traVar, wtb.j5, rtbVar);
+        if (of6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        uraVar.setGravity(i);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.a = uraVar2;
-        uraVar2.setTextSize(16);
-        vub.W(uraVar2, xtb.L6, stbVar);
-        if (pf6.a0) {
+        traVar.setGravity(i);
+        addView(traVar);
+        tra traVar2 = new tra(context);
+        this.a = traVar2;
+        traVar2.setTextSize(16);
+        uub.W(traVar2, wtb.L6, rtbVar);
+        if (of6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
-        uraVar2.setGravity(i2);
-        addView(uraVar2);
-        uraVar.l(pf6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
-        boolean z = pf6.a0;
+        traVar2.setGravity(i2);
+        addView(traVar2);
+        traVar.l(of6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
+        boolean z = of6.a0;
         if (z) {
             i3 = 5;
         } else {
@@ -56,8 +56,8 @@ public final class db3 extends FrameLayout {
         } else {
             f2 = 0.0f;
         }
-        uraVar.setLayoutParams(tye.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = pf6.a0;
+        traVar.setLayoutParams(sye.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = of6.a0;
         int i5 = (z2 ? 3 : 5) | 16;
         if (z2) {
             f3 = 21.0f;
@@ -69,8 +69,8 @@ public final class db3 extends FrameLayout {
         } else {
             f4 = 21.0f;
         }
-        uraVar2.setLayoutParams(tye.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
-        vub.h(xtb.h5, stbVar, this);
+        traVar2.setLayoutParams(sye.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        uub.h(wtb.h5, rtbVar, this);
     }
 
     public long getSelectedTime() {
@@ -85,6 +85,6 @@ public final class db3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(pf6.a0("formatDateAtTime", null, 2131742327, pf6.D0().p0().format(date), pf6.D0().o0().format(date)), false);
+        this.a.l(of6.a0("formatDateAtTime", null, 2131742327, of6.D0().p0().format(date), of6.D0().o0().format(date)), false);
     }
 }

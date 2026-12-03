@@ -11,10 +11,10 @@ public final class fd extends ScrollView {
     public final byte a;
     public final Object b;
 
-    public fd(Context context, gc5 gc5Var) {
+    public fd(Context context, fc5 fc5Var) {
         super(context, null, 0, 2131755436);
         this.a = (byte) 2;
-        this.b = gc5Var;
+        this.b = fc5Var;
     }
 
     @Override
@@ -45,18 +45,18 @@ public final class fd extends ScrollView {
         switch (b) {
             case 2:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(((gc5) obj).getMeasuredWidth(), getMeasuredHeight());
+                setMeasuredDimension(((fc5) obj).getMeasuredWidth(), getMeasuredHeight());
                 return;
             case 3:
-                hx5 hx5Var = (hx5) obj;
+                gx5 gx5Var = (gx5) obj;
                 int size = View.MeasureSpec.getSize(i);
                 int size2 = View.MeasureSpec.getSize(i2);
                 if (!ol.P1() && size2 <= size) {
                     M = ol.M(56.0f);
-                    hx5Var.i2 = M;
+                    gx5Var.i2 = M;
                 } else {
                     M = ol.M(144.0f);
-                    hx5Var.i2 = M;
+                    gx5Var.i2 = M;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
                 return;
@@ -65,7 +65,7 @@ public final class fd extends ScrollView {
                 super.onMeasure(i, i2);
                 return;
             case 5:
-                ((b68) obj).t0 = View.MeasureSpec.getSize(i2) - ol.M(30.0f);
+                ((a68) obj).t0 = View.MeasureSpec.getSize(i2) - ol.M(30.0f);
                 super.onMeasure(i, i2);
                 return;
         }
@@ -100,13 +100,13 @@ public final class fd extends ScrollView {
         Object obj = this.b;
         switch (b) {
             case 4:
-                int i = ((sl6) obj).a;
+                int i = ((rl6) obj).a;
                 if (i == 1 || i == 2 || i == 4) {
                     rect.bottom = ol.M(40.0f) + rect.bottom;
                 }
                 return super.requestChildRectangleOnScreen(view, rect, z);
             case 5:
-                byte b2 = ((b68) obj).J1;
+                byte b2 = ((a68) obj).J1;
                 if (b2 == 1 || b2 == 2 || b2 == 4) {
                     rect.bottom = ol.M(40.0f) + rect.bottom;
                 }
@@ -118,8 +118,8 @@ public final class fd extends ScrollView {
                     return false;
                 }
                 rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                rect.top = dn9.w(20.0f, usersSelectActivity.S, rect.top);
-                rect.bottom = dn9.w(50.0f, usersSelectActivity.S, rect.bottom);
+                rect.top = cn9.w(20.0f, usersSelectActivity.S, rect.top);
+                rect.bottom = cn9.w(50.0f, usersSelectActivity.S, rect.bottom);
                 return super.requestChildRectangleOnScreen(view, rect, z);
             default:
                 return super.requestChildRectangleOnScreen(view, rect, z);
@@ -132,9 +132,9 @@ public final class fd extends ScrollView {
         this.b = ls0Var;
     }
 
-    public fd(as7 as7Var, Context context, byte b) {
+    public fd(zr7 zr7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.b = as7Var;
+        this.b = zr7Var;
     }
 }

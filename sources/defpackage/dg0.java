@@ -87,7 +87,7 @@ public final class dg0 implements Runnable {
             case 2:
                 int i2 = this.b;
                 eg2 eg2Var = (eg2) obj;
-                ad9 layoutManager = eg2Var.r1.getLayoutManager();
+                zc9 layoutManager = eg2Var.r1.getLayoutManager();
                 if (layoutManager != null) {
                     if (i2 > eg2Var.F1) {
                         max = Math.min(i2 + 1, eg2Var.m1.d.size() - 1);
@@ -102,52 +102,52 @@ public final class dg0 implements Runnable {
                 return;
             case 3:
                 int i3 = this.b;
-                z38 z38Var = (z38) obj;
-                if (((dg0) z38Var.f) == this) {
+                y38 y38Var = (y38) obj;
+                if (((dg0) y38Var.f) == this) {
                     ArrayList arrayList = new ArrayList();
-                    TextView textView = (TextView) ((ArrayList) z38Var.b).get(i3);
+                    TextView textView = (TextView) ((ArrayList) y38Var.b).get(i3);
                     Property property = View.SCALE_X;
                     arrayList.add(ObjectAnimator.ofFloat(textView, property, 0.0f));
                     Property property2 = View.SCALE_Y;
                     arrayList.add(ObjectAnimator.ofFloat(textView, property2, 0.0f));
                     Property property3 = View.ALPHA;
                     arrayList.add(ObjectAnimator.ofFloat(textView, property3, 0.0f));
-                    TextView textView2 = (TextView) ((ArrayList) z38Var.c).get(i3);
+                    TextView textView2 = (TextView) ((ArrayList) y38Var.c).get(i3);
                     arrayList.add(ObjectAnimator.ofFloat(textView2, property, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, property2, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, property3, 1.0f));
                     AnimatorSet animatorSet = new AnimatorSet();
-                    z38Var.e = animatorSet;
+                    y38Var.e = animatorSet;
                     animatorSet.setDuration(150L);
-                    ((AnimatorSet) z38Var.e).playTogether(arrayList);
-                    ((AnimatorSet) z38Var.e).addListener(new ae5(this, (byte) 27));
-                    ((AnimatorSet) z38Var.e).start();
+                    ((AnimatorSet) y38Var.e).playTogether(arrayList);
+                    ((AnimatorSet) y38Var.e).addListener(new zd5(this, (byte) 27));
+                    ((AnimatorSet) y38Var.e).start();
                     return;
                 }
                 return;
             case 4:
-                rka rkaVar = (rka) obj;
-                if (rkaVar.a && rkaVar.getParent() != null && this.b == rkaVar.c) {
-                    rkaVar.a = false;
+                qka qkaVar = (qka) obj;
+                if (qkaVar.a && qkaVar.getParent() != null && this.b == qkaVar.c) {
+                    qkaVar.a = false;
                     try {
-                        rkaVar.performHapticFeedback(0);
+                        qkaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i4 = rkaVar.h;
+                    int i4 = qkaVar.h;
                     if (i4 >= 0) {
-                        rkaVar.y.c(((CharSequence) rkaVar.F.get(i4)).toString(), true);
+                        qkaVar.y.c(((CharSequence) qkaVar.F.get(i4)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    rkaVar.onTouchEvent(obtain2);
+                    qkaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     return;
                 }
                 return;
             case 5:
-                ((ddd) obj).b(this.b);
+                ((cdd) obj).b(this.b);
                 return;
             default:
-                ((gsf) obj).H.b(this.b);
+                ((fsf) obj).H.b(this.b);
                 return;
         }
     }

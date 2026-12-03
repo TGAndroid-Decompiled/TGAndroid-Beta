@@ -3,13 +3,13 @@ package defpackage;
 import android.view.View;
 public final class q implements View.OnClickListener {
     public final byte a;
-    public final cy5 b;
+    public final by5 b;
     public final boolean c;
     public final Runnable d;
 
-    public q(cy5 cy5Var, boolean z, Runnable runnable, byte b) {
+    public q(by5 by5Var, boolean z, Runnable runnable, byte b) {
         this.a = b;
-        this.b = cy5Var;
+        this.b = by5Var;
         this.c = z;
         this.d = runnable;
     }
@@ -19,17 +19,17 @@ public final class q implements View.OnClickListener {
         byte b = this.a;
         Runnable runnable = this.d;
         boolean z = this.c;
-        cy5 cy5Var = this.b;
+        by5 by5Var = this.b;
         switch (b) {
             case 0:
-                cy5Var.v();
+                by5Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     return;
                 }
                 return;
             default:
-                cy5Var.v();
+                by5Var.v();
                 if (!z && runnable != null) {
                     runnable.run();
                     return;

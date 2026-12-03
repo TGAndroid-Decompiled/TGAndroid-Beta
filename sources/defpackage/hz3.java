@@ -7,7 +7,7 @@ public final class hz3 implements Runnable {
     public final byte b;
 
     public hz3(List list, int i, Throwable th) {
-        a3f.a(list, "initCallbacks cannot be null");
+        z2f.a(list, "initCallbacks cannot be null");
         this.a = new ArrayList(list);
         this.b = i;
     }

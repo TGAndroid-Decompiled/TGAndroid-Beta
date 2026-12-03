@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.List;
 import org.json.JSONObject;
-public final class jj1 extends ulb implements av4 {
+public final class jj1 extends tlb implements zu4 {
     public final byte a;
     public boolean b;
     public Object c;
@@ -29,7 +29,7 @@ public final class jj1 extends ulb implements av4 {
                 jj1Var2.c = obj;
                 return jj1Var2;
             case 2:
-                jj1 jj1Var3 = new jj1((z9a) obj2, wy2Var, (byte) 2);
+                jj1 jj1Var3 = new jj1((y9a) obj2, wy2Var, (byte) 2);
                 jj1Var3.c = obj;
                 return jj1Var3;
             case 3:
@@ -37,19 +37,19 @@ public final class jj1 extends ulb implements av4 {
                 jj1Var4.c = obj;
                 return jj1Var4;
             case 4:
-                return new jj1((av4) this.c, (j83) obj2, wy2Var, (byte) 4);
+                return new jj1((zu4) this.c, (j83) obj2, wy2Var, (byte) 4);
             case 5:
                 jj1 jj1Var5 = new jj1((na3) obj2, wy2Var, (byte) 5);
                 jj1Var5.c = obj;
                 return jj1Var5;
             case 6:
-                return new jj1((xy5) this.c, (mu4) obj2, wy2Var, (byte) 6);
+                return new jj1((wy5) this.c, (lu4) obj2, wy2Var, (byte) 6);
             case 7:
-                jj1 jj1Var6 = new jj1((kf9) obj2, wy2Var, (byte) 7);
+                jj1 jj1Var6 = new jj1((jf9) obj2, wy2Var, (byte) 7);
                 jj1Var6.c = obj;
                 return jj1Var6;
             default:
-                jj1 jj1Var7 = new jj1((gp4) obj2, wy2Var, (byte) 8);
+                jj1 jj1Var7 = new jj1((fp4) obj2, wy2Var, (byte) 8);
                 jj1Var7.c = obj;
                 return jj1Var7;
         }
@@ -58,26 +58,26 @@ public final class jj1 extends ulb implements av4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((jj1) create((bu8) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((au8) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 1:
-                return ((jj1) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 2:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 3:
-                return ((jj1) create((q93) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((q93) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 4:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 5:
-                return ((jj1) create((i77) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((h77) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 6:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 7:
-                return ((jj1) create((JSONObject) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((JSONObject) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((jj1) create(obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create(obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 

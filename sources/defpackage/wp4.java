@@ -1,7 +1,7 @@
 package defpackage;
 public final class wp4 extends xy2 {
-    public zd9 a;
-    public vp4 b;
+    public yd9 a;
+    public up4 b;
     public Object c;
     public int d;
 
@@ -9,6 +9,6 @@ public final class wp4 extends xy2 {
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.d |= Integer.MIN_VALUE;
-        return rte.a(null, this);
+        return qte.b(null, this);
     }
 }

@@ -37,7 +37,7 @@ public final class kf implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                ((qic) obj3).a(Integer.valueOf(((ii) obj).getValue() + (((gi) obj2).getValue() * 60)));
+                ((pic) obj3).a(Integer.valueOf(((ii) obj).getValue() + (((gi) obj2).getValue() * 60)));
                 return;
             case 2:
                 e eVar2 = (e) obj2;
@@ -81,26 +81,26 @@ public final class kf implements DialogInterface.OnDismissListener {
                 ((ChatActivityEnterView) obj3).M0 = null;
                 return;
             case 6:
-                rl6 rl6Var = (rl6) obj3;
+                ql6 ql6Var = (ql6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (rl6Var.d0 == ((pd) obj2)) {
-                    rl6Var.d0 = null;
+                if (ql6Var.d0 == ((pd) obj2)) {
+                    ql6Var.d0 = null;
                 }
-                if (!zArr2[0] && rl6Var.o()) {
-                    rl6Var.t(false);
+                if (!zArr2[0] && ql6Var.o()) {
+                    ql6Var.t(false);
                     return;
                 }
                 return;
             case 7:
-                ol.u1((zy8) obj2);
-                ol.W2((Activity) obj, ((oz8) obj3).a.getClassGuid());
+                ol.u1((yy8) obj2);
+                ol.W2((Activity) obj, ((nz8) obj3).a.getClassGuid());
                 return;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                qic qicVar = (qic) obj;
+                pic picVar = (pic) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    qicVar.a("USER_DECLINED");
+                    picVar.a("USER_DECLINED");
                     return;
                 }
                 return;

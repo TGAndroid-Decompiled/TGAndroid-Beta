@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class h49 extends mc9 {
-    public r03 f3;
-    public w49 g3;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class h49 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final z49 c;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.g3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
-        }
-        r03 r03Var = this.f3;
-        if (r03Var != null) {
-            r03Var.accept(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        w49 w49Var = this.g3;
-        if (w49Var != null) {
-            w49Var.accept(canvas2);
-            canvas2.restoreToCount(i);
-        }
+    public h49(z49 z49Var, Context context) {
+        super(context);
+        this.c = z49Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(z49Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(ol.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, sye.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(ol.o());
+        textView2.setGravity(17);
+        textView2.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
+        textView2.setText(of6.M0(2131743517, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(ol.M(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new ws8(this, (byte) 5));
+        addView(textView2, sye.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

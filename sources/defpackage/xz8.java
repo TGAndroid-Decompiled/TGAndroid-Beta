@@ -1,8 +1,9 @@
 package defpackage;
 
-import android.view.Choreographer;
+import android.os.Handler;
+import android.os.Looper;
 public abstract class xz8 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new bu4(runnable, (byte) 2));
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
     }
 }

@@ -12,7 +12,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class r12 extends mc9 {
+public final class r12 extends lc9 {
     public final cn0 f3;
     public final cn0 g3;
     public final Paint h3;
@@ -83,7 +83,7 @@ public final class r12 extends mc9 {
             canvas.saveLayer(M, getPaddingTop(), ol.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
             super.drawChild(canvas, view, j);
             canvas.save();
-            canvas.translate(ny6.B(1.0f, this.f3.e, ol.M(8.0f), M), 0.0f);
+            canvas.translate(my6.B(1.0f, this.f3.e, ol.M(8.0f), M), 0.0f);
             canvas.drawPaint(this.h3);
             canvas.restore();
             canvas.restore();
@@ -93,7 +93,7 @@ public final class r12 extends mc9 {
             canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - ol.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
             super.drawChild(canvas, view, j);
             canvas.save();
-            canvas.translate(jg4.A(1.0f, this.g3.e, ol.M(8.0f), measuredWidth), 0.0f);
+            canvas.translate(ig4.A(1.0f, this.g3.e, ol.M(8.0f), measuredWidth), 0.0f);
             canvas.drawPaint(this.i3);
             canvas.restore();
             canvas.restore();
@@ -119,7 +119,7 @@ public final class r12 extends mc9 {
                         m22Var = new m22(w22Var, p22Var.c);
                         p22Var.M = m22Var;
                     }
-                    e35 e35Var = m22Var.a;
+                    d35 d35Var = m22Var.a;
                     String str = "";
                     TLRPC.User user = null;
                     if (p22Var.d(i4) == 1) {
@@ -128,42 +128,42 @@ public final class r12 extends mc9 {
                             str = ((TLRPC.TL_attachMenuBot) p22Var.h.get(i4 - i7)).short_name;
                         } else {
                             int i8 = i4 - p22Var.K;
-                            ArrayList arrayList = hw6.d0(i5).k1;
+                            ArrayList arrayList = gw6.d0(i5).k1;
                             if (i8 >= 0 && i8 < arrayList.size()) {
-                                user = zg7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                                user = yg7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
                             }
                             if (user != null) {
                                 str = ix2.m(0, user.first_name, user.last_name);
                             }
                         }
                     } else if (i4 == p22Var.d) {
-                        str = pf6.M0(2131752195, null);
+                        str = of6.M0(2131752195, null);
                     } else if (i4 == p22Var.r) {
-                        str = pf6.M0(2131742831, null);
+                        str = of6.M0(2131742831, null);
                     } else if (i4 == p22Var.n) {
-                        str = pf6.M0(2131752197, null);
+                        str = of6.M0(2131752197, null);
                     } else if (i4 == p22Var.F) {
-                        str = pf6.M0(2131752177, null);
+                        str = of6.M0(2131752177, null);
                     } else if (i4 == p22Var.s) {
-                        str = pf6.M0(2131753937, null);
+                        str = of6.M0(2131753937, null);
                     } else if (i4 == p22Var.w) {
-                        str = pf6.M0(2131746899, null);
+                        str = of6.M0(2131746899, null);
                     } else if (i4 == p22Var.y) {
-                        str = pf6.M0(2131753964, null);
+                        str = of6.M0(2131753964, null);
                     } else if (i4 == p22Var.E) {
-                        str = pf6.M0(2131753927, null);
+                        str = of6.M0(2131753927, null);
                     } else if (i4 == p22Var.x) {
-                        str = pf6.M0(2131743748, null);
+                        str = of6.M0(2131743748, null);
                     } else if (i4 == p22Var.G) {
-                        str = pf6.M0(2131752166, null);
+                        str = of6.M0(2131752166, null);
                     } else if (i4 == p22Var.I) {
-                        str = pf6.M0(2131752183, null);
+                        str = of6.M0(2131752183, null);
                     } else if (i4 == p22Var.H) {
-                        str = pf6.M0(2131752196, null);
+                        str = of6.M0(2131752196, null);
                     } else if (i4 == p22Var.J) {
-                        str = pf6.M0(2131753968, null);
+                        str = of6.M0(2131753968, null);
                     }
-                    e35Var.setText(str);
+                    d35Var.setText(str);
                     i6 = (int) p22Var.M.a.d();
                     sparseIntArray.put(i4, i6);
                 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class sq2 implements jic {
+public final class sq2 implements iic {
     public final byte a;
     public final vq2 b;
 

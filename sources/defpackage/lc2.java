@@ -36,12 +36,12 @@ public final class lc2 implements ValueAnimator.AnimatorUpdateListener {
             default:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 bw1 bw1Var2 = pc2Var.F;
-                ghc ghcVar = (ghc) view;
-                float measuredHeight2 = ((((pc2Var.G.getMeasuredHeight() - bw1Var2.R9) - bw1Var2.ab) / 2.0f) - (ghcVar.getMeasuredHeight() / 2.0f)) + bw1Var2.R9;
-                if (ghcVar.getTop() > measuredHeight2) {
-                    f2 = measuredHeight2 - ghcVar.getTop();
+                fhc fhcVar = (fhc) view;
+                float measuredHeight2 = ((((pc2Var.G.getMeasuredHeight() - bw1Var2.R9) - bw1Var2.ab) / 2.0f) - (fhcVar.getMeasuredHeight() / 2.0f)) + bw1Var2.R9;
+                if (fhcVar.getTop() > measuredHeight2) {
+                    f2 = measuredHeight2 - fhcVar.getTop();
                 }
-                ghcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
+                fhcVar.setTranslationY((f2 * floatValue2) + ((1.0f - floatValue2) * f));
                 return;
         }
     }

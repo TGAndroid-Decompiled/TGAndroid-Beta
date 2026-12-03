@@ -12,15 +12,15 @@ public final class ro3 {
     public Object g;
     public Object h;
 
-    public ro3(Context context, wkc wkcVar) {
+    public ro3(Context context, vkc vkcVar) {
         this.d = context.getApplicationContext();
-        this.e = wkcVar;
+        this.e = vkcVar;
         this.c = 15000L;
-        this.h = new xkc();
-        this.g = rmb.a;
+        this.h = new wkc();
+        this.g = qmb.a;
     }
 
-    public static ro3 c(no3 no3Var, sc6 sc6Var) {
+    public static ro3 c(no3 no3Var, rc6 rc6Var) {
         int i;
         long nativeSessionNew;
         lo3 lo3Var = (lo3) no3Var.b;
@@ -28,7 +28,7 @@ public final class ro3 {
         if (h == 0) {
             return null;
         }
-        ro3 ro3Var = new ro3(no3Var, sc6Var);
+        ro3 ro3Var = new ro3(no3Var, rc6Var);
         String a = lo3Var.a((String) no3Var.c);
         String str = a.split(",")[0];
         if (DictationAsr.B()) {
@@ -61,11 +61,11 @@ public final class ro3 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ro3.b(java.lang.String):void");
     }
 
-    public ro3(no3 no3Var, sc6 sc6Var) {
+    public ro3(no3 no3Var, rc6 rc6Var) {
         this.g = new StringBuilder();
         this.h = "";
         this.d = no3Var;
         this.e = (lo3) no3Var.b;
-        this.f = sc6Var;
+        this.f = rc6Var;
     }
 }

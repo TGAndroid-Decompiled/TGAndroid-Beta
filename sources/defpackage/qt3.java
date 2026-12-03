@@ -2,17 +2,17 @@ package defpackage;
 
 import android.os.Looper;
 public interface qt3 {
-    public static final mpf u = new mpf((byte) 18);
+    public static final lpf u = new lpf((byte) 18);
 
     void a();
 
-    kt3 c(nt3 nt3Var, dr4 dr4Var);
+    kt3 c(nt3 nt3Var, cr4 cr4Var);
 
-    pt3 f(nt3 nt3Var, dr4 dr4Var);
+    pt3 f(nt3 nt3Var, cr4 cr4Var);
 
     void release();
 
-    void s(Looper looper, ol8 ol8Var);
+    void s(Looper looper, nl8 nl8Var);
 
-    int x(dr4 dr4Var);
+    int x(cr4 cr4Var);
 }

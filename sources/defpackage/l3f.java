@@ -1,16 +1,167 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class l3f extends eye {
-    public final byte[] c;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+public final class l3f {
+    public static final ii6 j = new ii6("ApplicationAnalytics", null);
+    public final ohe a;
+    public final zhd b;
+    public final mbf c;
+    public final SharedPreferences f;
+    public u7f g;
+    public me1 h;
+    public boolean i;
+    public final ke9 e = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final znd d = new znd(this, (byte) 3);
 
-    public l3f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+    public l3f(SharedPreferences sharedPreferences, ohe oheVar, zhd zhdVar, Bundle bundle, String str) {
+        this.f = sharedPreferences;
+        this.a = oheVar;
+        this.b = zhdVar;
+        this.c = new mbf(str, bundle);
     }
 
-    @Override
-    public final byte[] T() {
-        return this.c;
+    public static void a(l3f l3fVar, int i) {
+        j.b("log session ended with error = %d", Integer.valueOf(i));
+        l3fVar.c();
+        l3fVar.a.a(l3fVar.c.a(l3fVar.g, i), 228);
+        l3fVar.e.removeCallbacks(l3fVar.d);
+        if (!l3fVar.i) {
+            l3fVar.g = null;
+        }
+    }
+
+    public static void b(l3f l3fVar) {
+        u7f u7fVar = l3fVar.g;
+        SharedPreferences sharedPreferences = l3fVar.f;
+        u7fVar.getClass();
+        if (sharedPreferences == null) {
+            return;
+        }
+        u7f.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putString("application_id", u7fVar.b);
+        edit.putString("receiver_metrics_id", u7fVar.c);
+        edit.putLong("analytics_session_id", u7fVar.d);
+        edit.putInt("event_sequence_number", u7fVar.e);
+        edit.putString("receiver_session_id", u7fVar.f);
+        edit.putInt("device_capabilities", u7fVar.g);
+        edit.putString("device_model_name", u7fVar.h);
+        edit.putInt("analytics_session_start_type", u7fVar.j);
+        edit.putBoolean("is_output_switcher_enabled", u7fVar.i);
+        edit.apply();
+    }
+
+    public final void c() {
+        CastDevice castDevice;
+        u7f u7fVar;
+        if (f()) {
+            me1 me1Var = this.h;
+            if (me1Var != null) {
+                u2f.e("Must be called from the main thread.");
+                castDevice = me1Var.k;
+            } else {
+                castDevice = null;
+            }
+            if (castDevice != null) {
+                String str = castDevice.x;
+                if (!TextUtils.equals(this.g.c, str) && (u7fVar = this.g) != null) {
+                    u7fVar.c = str;
+                    u7fVar.g = castDevice.r;
+                    u7fVar.h = castDevice.e;
+                }
+            }
+            u2f.h(this.g);
+            return;
+        }
+        ii6 ii6Var = j;
+        Log.w(ii6Var.a, ii6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+        d();
+    }
+
+    public final void d() {
+        boolean z;
+        CastDevice castDevice;
+        u7f u7fVar;
+        int i = 0;
+        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
+        u7f u7fVar2 = new u7f(this.b);
+        u7f.l++;
+        this.g = u7fVar2;
+        me1 me1Var = this.h;
+        if (me1Var != null && me1Var.g.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u7fVar2.i = z;
+        ii6 ii6Var = ie1.l;
+        u2f.e("Must be called from the main thread.");
+        ie1 ie1Var = ie1.n;
+        u2f.h(ie1Var);
+        u2f.e("Must be called from the main thread.");
+        u7fVar2.b = ie1Var.e.a;
+        me1 me1Var2 = this.h;
+        if (me1Var2 == null) {
+            castDevice = null;
+        } else {
+            u2f.e("Must be called from the main thread.");
+            castDevice = me1Var2.k;
+        }
+        if (castDevice != null && (u7fVar = this.g) != null) {
+            u7fVar.c = castDevice.x;
+            u7fVar.g = castDevice.r;
+            u7fVar.h = castDevice.e;
+        }
+        u7f u7fVar3 = this.g;
+        u2f.h(u7fVar3);
+        me1 me1Var3 = this.h;
+        if (me1Var3 != null) {
+            i = me1Var3.e();
+        }
+        u7fVar3.j = i;
+        u2f.h(this.g);
+    }
+
+    public final void e() {
+        this.e.postDelayed(this.d, 300000L);
+    }
+
+    public final boolean f() {
+        String str;
+        ii6 ii6Var = j;
+        if (this.g == null) {
+            ii6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            return false;
+        }
+        ii6 ii6Var2 = ie1.l;
+        u2f.e("Must be called from the main thread.");
+        ie1 ie1Var = ie1.n;
+        u2f.h(ie1Var);
+        u2f.e("Must be called from the main thread.");
+        String str2 = ie1Var.e.a;
+        if (str2 != null && (str = this.g.b) != null && TextUtils.equals(str, str2)) {
+            u2f.h(this.g);
+            return true;
+        }
+        ii6Var.b("The analytics session doesn't match the application ID %s", str2);
+        return false;
+    }
+
+    public final boolean g(String str) {
+        String str2;
+        if (!f()) {
+            return false;
+        }
+        u2f.h(this.g);
+        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
+            return true;
+        }
+        j.b("The analytics session doesn't match the receiver session ID %s.", str);
+        return false;
     }
 }

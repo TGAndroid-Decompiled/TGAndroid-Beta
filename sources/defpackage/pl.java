@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class pl extends pnc {
+public abstract class pl extends onc {
 }

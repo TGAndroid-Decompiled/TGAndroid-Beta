@@ -2,16 +2,16 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Wallet.c;
-public final class lv0 implements jic {
+public final class lv0 implements iic {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public lv0(s0d s0dVar, c cVar, TLRPC.User user, String str) {
+    public lv0(r0d r0dVar, c cVar, TLRPC.User user, String str) {
         this.a = (byte) 18;
-        this.b = s0dVar;
+        this.b = r0dVar;
         this.c = cVar;
         this.e = user;
         this.d = str;

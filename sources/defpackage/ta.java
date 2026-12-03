@@ -56,7 +56,7 @@ public final class ta implements Comparator {
             case 6:
                 return ((be0) obj2).b - ((be0) obj).b;
             case 7:
-                return Integer.compare(((dr4) obj2).k, ((dr4) obj).k);
+                return Integer.compare(((cr4) obj2).k, ((cr4) obj).k);
             case 8:
                 uh0 uh0Var = (uh0) obj;
                 uh0 uh0Var2 = (uh0) obj2;
@@ -103,13 +103,13 @@ public final class ta implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((t87) obj).e1() - ((t87) obj2).e1();
+                return ((s87) obj).e1() - ((s87) obj2).e1();
             case 21:
-                return ((t87) obj2).e1() - ((t87) obj).e1();
+                return ((s87) obj2).e1() - ((s87) obj).e1();
             case 22:
-                return ((t87) obj2).e1() - ((t87) obj).e1();
+                return ((s87) obj2).e1() - ((s87) obj).e1();
             case 23:
-                return ((pd9) obj2).a.getTop() - ((pd9) obj).a.getTop();
+                return ((od9) obj2).a.getTop() - ((od9) obj).a.getTop();
             case 24:
                 kd2 kd2Var = (kd2) obj;
                 kd2 kd2Var2 = (kd2) obj2;
@@ -140,7 +140,7 @@ public final class ta implements Comparator {
                 if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
                     return 0;
                 }
-                return (int) (t87.B1(((TLRPC.ChannelParticipant) tLObject).peer) - t87.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                return (int) (s87.B1(((TLRPC.ChannelParticipant) tLObject).peer) - s87.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
             case 27:
                 int k03 = rh2.k0((TLObject) obj);
                 int k04 = rh2.k0((TLObject) obj2);

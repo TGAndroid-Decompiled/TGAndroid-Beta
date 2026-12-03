@@ -1,17 +1,28 @@
 package defpackage;
-public final class sbe implements xv7 {
-    public static final sbe a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+import java.lang.ref.WeakReference;
+public final class sbe extends WeakReference {
+    public final int a;
+
+    public sbe(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == sbe.class) {
+            if (this == obj) {
+                return true;
+            }
+            sbe sbeVar = (sbe) obj;
+            if (this.a == sbeVar.a && get() == sbeVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

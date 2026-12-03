@@ -11,7 +11,7 @@ import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 public class bm extends Drawable implements lm {
     public boolean E;
-    public q5b F;
+    public p5b F;
     public Integer G;
     public int H;
     public PorterDuffColorFilter I;
@@ -26,7 +26,7 @@ public class bm extends Drawable implements lm {
     public final tm e;
     public final Drawable[] f;
     public View h;
-    public y6a n;
+    public x6a n;
     public final boolean r;
     public final int s;
     public int w;
@@ -109,18 +109,18 @@ public class bm extends Drawable implements lm {
         int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
         c1 c1Var = this.M;
         if (i > 0) {
-            q5b q5bVar = this.F;
-            q5bVar.c.set(rect);
-            q5bVar.e();
+            p5b p5bVar = this.F;
+            p5bVar.c.set(rect);
+            p5bVar.e();
             this.F.d();
-            q5b q5bVar2 = this.F;
+            p5b p5bVar2 = this.F;
             Integer num = this.G;
             if (num == null) {
                 intValue = -1;
             } else {
                 intValue = num.intValue();
             }
-            q5bVar2.a(canvas, xtb.p1(d, intValue));
+            p5bVar2.a(canvas, wtb.p1(d, intValue));
             yi2.d().a(15, c1Var);
         } else {
             yi2.d().g(c1Var);
@@ -306,7 +306,7 @@ public class bm extends Drawable implements lm {
                 if (num != null) {
                     i3 = num.intValue();
                 } else {
-                    i3 = ygc.t0;
+                    i3 = xgc.t0;
                 }
                 dm l = dm.l(i3, i, document);
                 drawableArr[0] = l;
@@ -327,7 +327,7 @@ public class bm extends Drawable implements lm {
                 if (num2 != null) {
                     i2 = num2.intValue();
                 } else {
-                    i2 = ygc.t0;
+                    i2 = xgc.t0;
                 }
                 drawableArr[0] = dm.l(i2, i, document);
             } else {
@@ -358,9 +358,9 @@ public class bm extends Drawable implements lm {
                 this.h.invalidate();
             }
         }
-        y6a y6aVar = this.n;
-        if (y6aVar != null) {
-            y6aVar.invalidate();
+        x6a x6aVar = this.n;
+        if (x6aVar != null) {
+            x6aVar.invalidate();
         }
         invalidateSelf();
     }
@@ -389,7 +389,7 @@ public class bm extends Drawable implements lm {
             if (num != null) {
                 i2 = num.intValue();
             } else {
-                i2 = ygc.t0;
+                i2 = xgc.t0;
             }
             dm m = dm.m(i2, j, null, b);
             drawableArr[0] = m;
@@ -406,7 +406,7 @@ public class bm extends Drawable implements lm {
             if (num2 != null) {
                 i = num2.intValue();
             } else {
-                i = ygc.t0;
+                i = xgc.t0;
             }
             drawableArr[0] = dm.m(i, j, null, b);
             if (z2) {
@@ -458,19 +458,19 @@ public class bm extends Drawable implements lm {
         }
         if (z2) {
             if (this.F == null) {
-                this.F = new q5b(1, 8);
+                this.F = new p5b(1, 8);
             }
             this.E = z;
             invalidate();
             return;
         }
         this.E = z;
-        q5b q5bVar = this.F;
+        p5b p5bVar = this.F;
         if (z) {
-            if (q5bVar == null) {
-                this.F = new q5b(1, 8);
+            if (p5bVar == null) {
+                this.F = new p5b(1, 8);
             }
-        } else if (q5bVar != null) {
+        } else if (p5bVar != null) {
             this.F = null;
         }
         this.e.f(z, true);

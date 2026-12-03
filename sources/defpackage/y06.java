@@ -1,6 +1,23 @@
 package defpackage;
 
 import java.util.List;
-public interface y06 {
-    List getAnnotations();
+import java.util.Map;
+public interface y06 extends x06 {
+    Object call(Object... objArr);
+
+    Object callBy(Map map);
+
+    List getParameters();
+
+    d16 getReturnType();
+
+    List getTypeParameters();
+
+    e16 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

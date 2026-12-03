@@ -1,46 +1,19 @@
 package defpackage;
-public final class m85 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final o85 c;
-    public final vo7 d;
 
-    public m85(boolean[] zArr, o85 o85Var, vo7 vo7Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = o85Var;
-        this.d = vo7Var;
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class m85 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        vo7 vo7Var = this.d;
-        o85 o85Var = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    if (o85Var.m) {
-                        ol.e3(this, 1000L);
-                        return;
-                    } else {
-                        vo7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    if (o85Var.m) {
-                        ol.e3(this, 1000L);
-                        return;
-                    } else {
-                        vo7Var.dismiss();
-                        return;
-                    }
-                }
-                return;
-        }
+    public m85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

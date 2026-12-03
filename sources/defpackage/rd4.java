@@ -1,48 +1,36 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 public final class rd4 implements Runnable {
     public final byte a;
-    public final ae4 b;
-    public final be4 c;
+    public final zd4 b;
+    public final int c;
 
-    public rd4(ae4 ae4Var, be4 be4Var, byte b) {
+    public rd4(zd4 zd4Var, int i, byte b) {
         this.a = b;
-        this.b = ae4Var;
-        this.c = be4Var;
+        this.b = zd4Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        zd4 zd4Var = this.b;
+        switch (b) {
             case 0:
-                ae4 ae4Var = this.b;
-                be4 be4Var = this.c;
-                ArrayList arrayList = ae4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    ae4Var.m = arrayList;
+                ne4 ne4Var = zd4Var.g0;
+                if (ne4Var != null) {
+                    ne4Var.b(zd4Var, i);
                 }
-                if (be4Var != null && !arrayList.contains(be4Var)) {
-                    ae4Var.m.add(be4Var);
-                }
-                if (!ae4Var.m.isEmpty()) {
-                    Utilities.d.a(ae4Var.f1);
-                }
-                if (be4Var != null && ae4Var.Y != 1 && ae4Var.Y != 0) {
-                    be4Var.a();
-                    return;
-                }
+                zd4Var.g();
+                return;
+            case 1:
+                zd4Var.F0.add(Integer.valueOf(i));
+                return;
+            case 2:
+                zd4Var.F0.remove(Integer.valueOf(i));
                 return;
             default:
-                ae4 ae4Var2 = this.b;
-                be4 be4Var2 = this.c;
-                if (ae4Var2.m != null) {
-                    ve4.d("FileLoadOperation " + ae4Var2.r + " removing stream listener " + be4Var2);
-                    ae4Var2.m.remove(be4Var2);
-                    return;
-                }
+                zd4Var.F0.remove(Integer.valueOf(i));
                 return;
         }
     }

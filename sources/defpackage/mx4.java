@@ -1,34 +1,97 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class mx4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import java.nio.ShortBuffer;
+import org.telegram.messenger.video.AudioBufferConverter;
+import org.telegram.messenger.video.AudioConversions;
+import org.telegram.messenger.video.AudioDecoder;
+public final class mx4 extends f10 {
+    public final AudioDecoder b;
+    public final AudioBufferConverter c = new AudioBufferConverter();
+    public long d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public ShortBuffer i;
+    public boolean j;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = hic.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public mx4(String str) {
+        this.b = new AudioDecoder(str);
     }
 
-    public final void b(defpackage.ak7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mx4.b(ak7):void");
+    @Override
+    public final short a() {
+        short s;
+        if (this.j) {
+            int i = this.f;
+            if (i < this.e) {
+                this.f = i + 1;
+                return (short) 0;
+            }
+            f();
+            ShortBuffer shortBuffer = this.i;
+            if (shortBuffer != null && shortBuffer.remaining() > 0) {
+                s = this.i.get();
+            } else {
+                s = 0;
+            }
+            f();
+            ShortBuffer shortBuffer2 = this.i;
+            if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
+                return s;
+            }
+            this.j = false;
+            return s;
+        }
+        dl4.i("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.getSampleRate();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.j;
+    }
+
+    @Override
+    public final void d() {
+        this.i = null;
+        this.j = false;
+        AudioDecoder audioDecoder = this.b;
+        audioDecoder.stop();
+        audioDecoder.release();
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        this.g = i;
+        this.h = i2;
+        this.j = true;
+        this.b.start();
+        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
+        this.f = 0;
+    }
+
+    public final void f() {
+        ShortBuffer shortBuffer = this.i;
+        if (shortBuffer != null && shortBuffer.remaining() > 0) {
+            return;
+        }
+        AudioDecoder audioDecoder = this.b;
+        AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
+        if (decode.index >= 0) {
+            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
+            audioDecoder.releaseOutputBuffer(decode.index);
+            return;
+        }
+        this.i = null;
+    }
+
+    public mx4(String str, int i) {
+        this.b = new AudioDecoder(str, i);
     }
 }

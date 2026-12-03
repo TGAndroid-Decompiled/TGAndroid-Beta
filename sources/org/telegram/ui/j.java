@@ -9,9 +9,9 @@ import android.webkit.CookieManager;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class j extends FrameLayout implements yrb {
+public final class j extends FrameLayout implements xrb {
     public final i a;
-    public final z4d b;
+    public final y4d b;
     public nw c;
     public nw d;
     public int e;
@@ -30,9 +30,9 @@ public final class j extends FrameLayout implements yrb {
         this.x = pxVar;
         setWillNotDraw(false);
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            z4d z4dVar = new z4d(activity, false, new cv(this));
-            this.b = z4dVar;
-            addView(z4dVar);
+            y4d y4dVar = new y4d(activity, false, new cv(this));
+            this.b = y4dVar;
+            addView(y4dVar);
             oVar.O.add(this);
             i iVar = new i(this, activity);
             this.a = iVar;
@@ -62,13 +62,13 @@ public final class j extends FrameLayout implements yrb {
                     iVar.destroy();
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         this.w = null;
-        z4d z4dVar = this.b;
-        if (z4dVar != null) {
-            z4dVar.b();
+        y4d y4dVar = this.b;
+        if (y4dVar != null) {
+            y4dVar.b();
         }
     }
 
@@ -141,7 +141,7 @@ public final class j extends FrameLayout implements yrb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131754863, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131754863, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -160,10 +160,10 @@ public final class j extends FrameLayout implements yrb {
             int i5 = this.n;
             iVar.layout(i5, 0, iVar.getMeasuredWidth() + i5, iVar.getMeasuredHeight());
         }
-        z4d z4dVar = this.b;
-        if (z4dVar != null && z4dVar.getParent() == this) {
+        y4d y4dVar = this.b;
+        if (y4dVar != null && y4dVar.getParent() == this) {
             int i6 = this.n;
-            z4dVar.layout(i6, 0, z4dVar.getMeasuredWidth() + i6, z4dVar.getMeasuredHeight());
+            y4dVar.layout(i6, 0, y4dVar.getMeasuredWidth() + i6, y4dVar.getMeasuredHeight());
         }
     }
 

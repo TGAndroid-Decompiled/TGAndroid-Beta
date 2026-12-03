@@ -154,12 +154,12 @@ public final class ib1 extends ViewGroup {
             int i7 = measuredHeight - M;
             lb1Var.b.layout(ol.M(36.0f), i7, lb1Var.b.getMeasuredWidth() + ol.M(36.0f), lb1Var.b.getMeasuredHeight() + i7);
             if (b == 3) {
-                int w = dn9.w(8.0f, lb1Var.b.getMeasuredHeight(), i7);
+                int w = cn9.w(8.0f, lb1Var.b.getMeasuredHeight(), i7);
                 lb1Var.c.layout(ol.M(36.0f), w, lb1Var.c.getMeasuredWidth() + ol.M(36.0f), lb1Var.c.getMeasuredHeight() + w);
             }
             lb1Var.h.layout(0, getMeasuredHeight() - lb1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
             int measuredWidth2 = (i5 / 2) - (lb1Var.w.getMeasuredWidth() / 2);
-            int M2 = ol.M(80.0f) + op8.g(i6, min, 2, min);
+            int M2 = ol.M(80.0f) + np8.g(i6, min, 2, min);
             ImageView imageView = lb1Var.w;
             imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, lb1Var.w.getMeasuredHeight() + M2);
         } else {
@@ -202,10 +202,10 @@ public final class ib1 extends ViewGroup {
             lb1Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
             lb1Var.w.measure(View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), 1073741824));
         }
-        lb1Var.b.measure(op8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        lb1Var.b.measure(np8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         TextView textView = lb1Var.c;
         if (b == 3) {
-            textView.measure(op8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            textView.measure(np8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         } else {
             textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }

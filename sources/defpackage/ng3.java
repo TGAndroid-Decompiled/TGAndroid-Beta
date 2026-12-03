@@ -1,6 +1,6 @@
 package defpackage;
 public final class ng3 {
-    public final oqb a;
+    public final nqb a;
     public final char b;
     public final boolean c;
     public final boolean d;
@@ -9,8 +9,8 @@ public final class ng3 {
     public int g = 1;
     public int h = 1;
 
-    public ng3(oqb oqbVar, char c, boolean z, boolean z2, ng3 ng3Var) {
-        this.a = oqbVar;
+    public ng3(nqb nqbVar, char c, boolean z, boolean z2, ng3 ng3Var) {
+        this.a = nqbVar;
         this.b = c;
         this.c = z;
         this.d = z2;

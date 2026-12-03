@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public final class hf2 implements lo8 {
+public final class hf2 implements ko8 {
     public final byte a;
     public final ViewGroup b;
 
@@ -26,7 +26,7 @@ public final class hf2 implements lo8 {
                 if2Var.b();
                 return;
             default:
-                ((kra) viewGroup).invalidate();
+                ((jra) viewGroup).invalidate();
                 return;
         }
     }

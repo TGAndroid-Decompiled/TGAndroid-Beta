@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Canvas;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lx1 implements qic {
+public final class lx1 implements pic {
     public final byte a;
     public final ChatActivityEnterView b;
 

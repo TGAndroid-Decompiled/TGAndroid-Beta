@@ -3,106 +3,70 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class cpb extends FrameLayout {
-    public final epb a;
+import android.widget.TextView;
+public final class cpb extends TextView {
+    public final dpb a;
     public boolean b;
     public boolean c;
-    public boolean d;
 
-    public cpb(epb epbVar, View view, boolean z) {
-        super(epbVar.getContext());
-        this.a = epbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(ol.M(12.66f), ol.M(9.33f), ol.M(12.66f), ol.M(9.33f));
-        }
-        addView(view, tye.c(-1.0f, -1));
+    public cpb(dpb dpbVar, String str) {
+        super(dpbVar.getContext());
+        this.a = dpbVar;
+        rtb rtbVar = dpbVar.a;
+        setPadding(ol.M(12.66f), ol.M(9.33f), ol.M(12.66f), ol.M(9.33f));
+        uub.X(this, wtb.G6, rtbVar);
+        setTypeface(ol.o());
+        setTextSize(1, 14.0f);
+        setText(str);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
         float f;
-        float f2;
-        float f3;
-        Path path;
-        float f4;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        epb epbVar = this.a;
-        if (!z && !this.d) {
-            if (this.b) {
-                float f5 = epbVar.h;
-                float f6 = epbVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, epbVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = epbVar.h;
-            float f8 = epbVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, epbVar.e);
+        boolean z = this.b;
+        dpb dpbVar = this.a;
+        if (!z && !this.c) {
+            float f2 = dpbVar.h;
+            float f3 = dpbVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f2, f2, getWidth() + f3, getHeight() + f3, dpbVar.d);
+            float f4 = dpbVar.h;
+            canvas2.drawRect(f4, f4, getWidth() + f3, getHeight() + f3, dpbVar.e);
         } else {
             canvas2 = canvas;
             float M = ol.M(10.0f);
-            float[] fArr = epbVar.c;
-            float f9 = epbVar.h;
-            boolean z2 = this.c;
-            if (z2) {
+            float[] fArr = dpbVar.c;
+            float f5 = dpbVar.h;
+            if (this.b) {
                 f = M;
             } else {
                 f = 0.0f;
             }
+            int i = 1;
             fArr[1] = f;
             fArr[0] = f;
-            if (z2) {
-                f2 = M;
-            } else {
-                f2 = 0.0f;
-            }
-            fArr[3] = f2;
-            fArr[2] = f2;
-            boolean z3 = this.d;
-            if (z3) {
-                f3 = M;
-            } else {
-                f3 = 0.0f;
-            }
-            fArr[5] = f3;
-            fArr[4] = f3;
-            if (!z3) {
+            fArr[3] = 0.0f;
+            fArr[2] = 0.0f;
+            fArr[5] = 0.0f;
+            fArr[4] = 0.0f;
+            if (!this.c) {
                 M = 0.0f;
             }
             fArr[7] = M;
             fArr[6] = M;
-            path = epbVar.b;
-            path.rewind();
+            dpb.a(dpbVar).rewind();
             RectF rectF = ol.P;
-            float width = getWidth() - f9;
+            float width = getWidth() + f5;
             float height = getHeight();
-            if (this.d) {
-                f4 = -1.0f;
-            } else {
-                f4 = 1.0f;
+            if (this.c) {
+                i = -1;
             }
-            rectF.set(f9, f9, width, (f4 * f9) + height);
-            path2 = epbVar.b;
-            path2.addRoundRect(rectF, epbVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = epbVar.b;
-                canvas2.drawPath(path4, epbVar.d);
-            }
-            path3 = epbVar.b;
-            canvas2.drawPath(path3, epbVar.e);
+            rectF.set(f5, f5, width, (i * f5) + height);
+            dpb.a(dpbVar).addRoundRect(rectF, dpbVar.c, Path.Direction.CW);
+            canvas2.drawPath(dpb.a(dpbVar), dpbVar.d);
+            canvas2.drawPath(dpb.a(dpbVar), dpbVar.e);
         }
         super.onDraw(canvas2);
-    }
-
-    public void setFilled(boolean z) {
-        this.b = z;
     }
 }

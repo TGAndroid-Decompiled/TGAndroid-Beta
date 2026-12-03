@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class e30 extends lc9 {
+public final class e30 extends kc9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class e30 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (this.n.k2 && pd9Var.b() == 0) {
+    public final boolean D(od9 od9Var) {
+        if (this.n.k2 && od9Var.b() == 0) {
             return false;
         }
         return true;
@@ -140,11 +140,11 @@ public final class e30 extends lc9 {
         int size = f30Var.m2.size();
         i20 i20Var = f30Var.t1;
         if (size > 1) {
-            vub.h(xtb.Ij, f30Var.H0, i20Var);
+            uub.h(wtb.Ij, f30Var.H0, i20Var);
             view.setVisibility(0);
             n20Var.setPadding(0, n20Var.getPaddingTop(), 0, ol.M(231.0f));
         } else {
-            vub.h(xtb.Ij, f30Var.H0, i20Var);
+            uub.h(wtb.Ij, f30Var.H0, i20Var);
             view.setVisibility(0);
             n20Var.setPadding(0, n20Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class e30 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e30.t(pd9, int):void");
+    public final void t(defpackage.od9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e30.t(od9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final od9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
             h82 h82Var = new h82(activity, (byte) 3);
             h82Var.setTag(-33024);
-            return new pd9(h82Var);
+            return new od9(h82Var);
         }
         if (MediaController.y().D0 == null) {
             i2 = 0;
         }
-        return new pd9(new g30(i2, this.n.H0, activity));
+        return new od9(new g30(i2, this.n.H0, activity));
     }
 }

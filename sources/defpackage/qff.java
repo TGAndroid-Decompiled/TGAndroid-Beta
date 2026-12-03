@@ -1,60 +1,47 @@
 package defpackage;
-public final class qff extends dqf {
-    private static final qff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        ?? dqfVar = new dqf();
-        zzb = dqfVar;
-        dqf.e(qff.class, dqfVar);
-    }
-
-    public static off l() {
-        return (off) zzb.j();
-    }
-
-    public static void m(qff qffVar, int i) {
-        qffVar.zzd |= 2;
-        qffVar.zzf = i;
-    }
-
-    public static void n(qff qffVar, int i) {
-        qffVar.zzd |= 4;
-        qffVar.zzg = i;
-    }
-
-    public static void o(qff qffVar, boolean z) {
-        qffVar.zzd |= 8;
-        qffVar.zzh = z;
-    }
-
-    public static void p(qff qffVar, int i) {
-        qffVar.zze = i - 1;
-        qffVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cqf(zzb);
-                }
-                return new dqf();
-            }
-            return new asf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", gl2.x, "zzf", "zzg", "zzh"});
+public abstract class qff {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return (byte) 1;
+        if (i >= 0) {
+            if (i2 < 0) {
+                g7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+                return;
+            }
+            a = mhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = mhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = mhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return mhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return mhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        g7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return null;
     }
 }

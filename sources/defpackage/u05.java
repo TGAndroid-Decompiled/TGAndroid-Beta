@@ -1,17 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-public final class u05 extends laa {
-    public final h15 q2;
+import android.view.View;
+public final class u05 extends p0b {
+    public final byte u3 = 0;
+    public final lz0 v3;
 
-    public u05(h15 h15Var, Context context, int i, yz4 yz4Var, long j, n05 n05Var) {
-        super(context, i, null, yz4Var, j, n05Var, false, false);
-        this.q2 = h15Var;
+    public u05(g15 g15Var, Context context, int i, long j, rtb rtbVar) {
+        super(context, i, j, rtbVar, null);
+        this.v3 = g15Var;
     }
 
     @Override
-    public final b41 U0() {
-        h15 h15Var = this.q2;
-        return new b41(h15Var.c, h15Var.H0);
+    public final int K() {
+        switch (this.u3) {
+            case 1:
+                return ((p0b) this.v3).K();
+            default:
+                return super.K();
+        }
+    }
+
+    @Override
+    public final b41 j() {
+        switch (this.u3) {
+            case 0:
+                g15 g15Var = (g15) this.v3;
+                return new b41(g15Var.c, g15Var.H0);
+            default:
+                return super.j();
+        }
+    }
+
+    public u05(p0b p0bVar, Context context, int i, long j, rtb rtbVar, View view) {
+        super(context, i, j, rtbVar, view);
+        this.v3 = p0bVar;
     }
 }

@@ -1,26 +1,36 @@
 package defpackage;
-public final class mya implements Runnable {
-    public final byte a;
-    public final q0b b;
 
-    public mya(q0b q0bVar, byte b) {
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+public final class mya implements md {
+    public final byte a;
+    public final p0b b;
+    public final TL_stars.TL_starGiftUnique c;
+
+    public mya(p0b p0bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = q0bVar;
+        this.b = p0bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
-    public final void run() {
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        q0b q0bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                q0bVar.V1();
-                return;
-            case 1:
-                q0bVar.onBackPressed();
+                j11 g = pdVar.g(-1, true, true);
+                g.d();
+                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
+                updatestargiftprice.stargift = p0bVar.p1();
+                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
+                ConnectionsManager.getInstance(p0bVar.a).sendRequest(updatestargiftprice, new ss8(p0bVar, g, tL_starGiftUnique, (byte) 16));
                 return;
             default:
-                new rh5(q0bVar.getContext()).show();
+                Context context = p0bVar.getContext();
+                k11.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
                 return;
         }
     }

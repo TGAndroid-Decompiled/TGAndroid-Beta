@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-public final class gjc implements ric {
+import org.telegram.tgnet.OutputSerializedData;
+public final class gjc implements pic {
     public final byte a;
-    public final InputSerializedData b;
+    public final OutputSerializedData b;
 
-    public gjc(InputSerializedData inputSerializedData, byte b) {
+    public gjc(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = inputSerializedData;
+        this.b = outputSerializedData;
     }
 
     @Override
-    public final Object a(Object obj) {
+    public final void a(Object obj) {
         byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                return;
             case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                return;
             case 2:
-                return inputSerializedData.readString(booleanValue);
+                outputSerializedData.writeByteArray((byte[]) obj);
+                return;
             default:
-                return inputSerializedData.readByteArray(booleanValue);
+                outputSerializedData.writeString((String) obj);
+                return;
         }
     }
 }

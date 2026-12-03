@@ -1,6 +1,6 @@
 package defpackage;
 public interface dx3 {
-    void b(d38 d38Var);
+    void b(c38 c38Var);
 
     void d();
 
@@ -10,5 +10,5 @@ public interface dx3 {
 
     void g(int i, long j);
 
-    void h(ha4 ha4Var, jcc jccVar);
+    void h(ga4 ga4Var, icc iccVar);
 }

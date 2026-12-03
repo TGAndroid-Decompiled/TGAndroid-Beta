@@ -1,17 +1,15 @@
 package defpackage;
+public final class bdd implements me0 {
+    public final w35 a;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public abstract class bdd {
-    public static final ExecutorService a;
+    public bdd(w35 w35Var) {
+        this.a = w35Var;
+    }
 
-    static {
-        iv7 iv7Var = new iv7();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), iv7Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
+    @Override
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        ke9 ke9Var = this.a.y;
+        ke9Var.sendMessage(ke9Var.obtainMessage(1, valueOf));
     }
 }

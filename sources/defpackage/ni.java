@@ -73,23 +73,23 @@ public final class ni implements TextWatcher {
             case 2:
                 return;
             default:
-                uj6 uj6Var = (uj6) this.d;
-                l7 l7Var = uj6Var.c;
+                tj6 tj6Var = (tj6) this.d;
+                l7 l7Var = tj6Var.c;
                 if (!this.c) {
-                    uj6Var.p(true);
-                    ol.r(uj6Var.W);
-                    uj6Var.n(false);
+                    tj6Var.p(true);
+                    ol.r(tj6Var.W);
+                    tj6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        uj6Var.E = false;
+                        tj6Var.E = false;
                     }
-                    if (!uj6Var.o(editable.toString())) {
-                        uj6Var.r(true);
+                    if (!tj6Var.o(editable.toString())) {
+                        tj6Var.r(true);
                         this.c = true;
                         if (l7Var.getSelectionEnd() < l7Var.getText().length()) {
                             z = false;
                         }
-                        if (!uj6Var.E) {
-                            String str = uj6Var.L;
+                        if (!tj6Var.E) {
+                            String str = tj6Var.L;
                             l7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
                                 l7Var.setSelection(l7Var.getText().length());
@@ -149,8 +149,8 @@ public final class ni implements TextWatcher {
                 }
                 return;
             default:
-                if (!this.c && charSequence != null && ((uj6) this.d).L != null) {
-                    this.b = uj6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((tj6) this.d).L != null) {
+                    this.b = tj6.s(charSequence.toString()).length();
                     return;
                 }
                 return;
@@ -205,8 +205,8 @@ public final class ni implements TextWatcher {
         this.d = pjVar;
     }
 
-    public ni(uj6 uj6Var) {
-        this.d = uj6Var;
+    public ni(tj6 tj6Var) {
+        this.d = tj6Var;
     }
 
     private final void a(Editable editable) {

@@ -1,46 +1,48 @@
 package defpackage;
+public final class qge extends cfe {
+    public static final qge w = new qge(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qge extends c4 {
-    public static final Parcelable.Creator<qge> CREATOR = new z9e((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
-
-    public qge(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        String obj = valueOf.toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return z00.k(sb, obj, "]");
+    public qge(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.c(parcel, 4, this.c);
-        w4f.l(parcel, 5, this.d);
-        w4f.s(parcel, r);
+    public final Object get(int i) {
+        cdf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.r;
     }
 }

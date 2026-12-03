@@ -23,13 +23,13 @@ public final class o12 extends View {
             case 0:
                 super.draw(canvas);
                 w22 w22Var = this.b;
-                k25 k25Var = w22Var.c1;
-                if (k25Var != null) {
+                j25 j25Var = w22Var.c1;
+                if (j25Var != null) {
                     canvas.save();
                     canvas.translate(-getLeft(), -getTop());
                     w22Var.b4.a(canvas, w22Var.f3);
                     canvas.translate(getLeft(), getTop());
-                    k25Var.draw(canvas);
+                    j25Var.draw(canvas);
                     w22Var.d1.draw(canvas);
                     canvas.restore();
                     return;
@@ -61,19 +61,19 @@ public final class o12 extends View {
                 int ceil = (int) Math.ceil(textPaint.measureText(format));
                 int max = Math.max(ol.M(16.0f) + ceil, ol.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
-                int i = xtb.C5;
-                stb stbVar = w22Var.a;
-                int v0 = xtb.v0(i, stbVar);
+                int i = wtb.C5;
+                rtb rtbVar = w22Var.a;
+                int v0 = wtb.v0(i, rtbVar);
                 textPaint.setColor(lo2.o(v0, (int) (((w22Var.e2 * 0.42d) + 0.58d) * Color.alpha(v0))));
                 Paint paint = w22Var.U1;
-                paint.setColor(xtb.v0(xtb.h5, stbVar));
+                paint.setColor(wtb.v0(wtb.h5, rtbVar));
                 RectF rectF = w22Var.T1;
                 int i2 = max / 2;
                 int i3 = measuredWidth - i2;
                 int i4 = i2 + measuredWidth;
                 rectF.set(i3, 0.0f, i4, getMeasuredHeight());
                 canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), paint);
-                paint.setColor(xtb.v0(xtb.W9, stbVar));
+                paint.setColor(wtb.v0(wtb.W9, rtbVar));
                 rectF.set(ol.M(2.0f) + i3, ol.M(2.0f), i4 - ol.M(2.0f), getMeasuredHeight() - ol.M(2.0f));
                 canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), paint);
                 canvas.drawText(format, measuredWidth - (ceil / 2), ol.M(16.2f), textPaint);

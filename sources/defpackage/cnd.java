@@ -1,3 +1,4 @@
 package defpackage;
-public final class cnd extends nad implements vo5 {
+public abstract class cnd {
+    public static final hu5 a = new hu5("NULL");
 }

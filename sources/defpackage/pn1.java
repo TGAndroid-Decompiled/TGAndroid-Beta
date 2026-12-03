@@ -44,7 +44,7 @@ public final class pn1 implements Runnable {
                 return;
             case 8:
                 if (!zArr[0]) {
-                    SharedPreferences e1 = zg7.e1();
+                    SharedPreferences e1 = yg7.e1();
                     e1.edit().putInt("showchattagsinfo", e1.getInt("showchattagsinfo", 3) - 1).apply();
                     zArr[0] = true;
                     return;

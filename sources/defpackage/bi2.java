@@ -55,10 +55,10 @@ public final class bi2 extends e {
     public boolean S;
     public boolean T;
     public boolean U;
-    public era a;
+    public dra a;
     public ai2 b;
-    public qfc c;
-    public c1a d;
+    public pfc c;
+    public b1a d;
     public FrameLayout e;
     public EditTextBoldCursor f;
     public View h;
@@ -85,12 +85,12 @@ public final class bi2 extends e {
     public final void Z(int i, boolean z, final Runnable runnable) {
         if (!this.L && i == h0 && z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = pf6.M0(2131752760, null);
+            String M0 = of6.M0(2131752760, null);
             pd pdVar = alertDialog$Builder.a;
             pdVar.S = M0;
-            pdVar.U = ol.T2(pf6.a0(null, null, 2131752761, mhc.p(this.N)));
-            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
-            alertDialog$Builder.j(pf6.M0(2131754269, null), new md(this) {
+            pdVar.U = ol.T2(of6.a0(null, null, 2131752761, lhc.p(this.N)));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+            alertDialog$Builder.j(of6.M0(2131754269, null), new md(this) {
                 public final bi2 b;
 
                 {
@@ -118,12 +118,12 @@ public final class bi2 extends e {
             alertDialog$Builder.o();
         } else if (!this.M && z && (i == k0 || i == l0 || i == m0 || i == n0)) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M02 = pf6.M0(2131752760, null);
+            String M02 = of6.M0(2131752760, null);
             pd pdVar2 = alertDialog$Builder2.a;
             pdVar2.S = M02;
-            pdVar2.U = ol.T2(pf6.a0(null, null, 2131752774, mhc.p(this.N)));
-            alertDialog$Builder2.g(pf6.M0(2131752562, null), null);
-            alertDialog$Builder2.j(pf6.M0(2131754269, null), new md(this) {
+            pdVar2.U = ol.T2(of6.a0(null, null, 2131752774, lhc.p(this.N)));
+            alertDialog$Builder2.g(of6.M0(2131752562, null), null);
+            alertDialog$Builder2.j(of6.M0(2131754269, null), new md(this) {
                 public final bi2 b;
 
                 {
@@ -198,7 +198,7 @@ public final class bi2 extends e {
     }
 
     public final void c0(TLObject tLObject) {
-        zg7.s1(this.currentAccount).X3((TLRPC.Updates) tLObject, false);
+        yg7.s1(this.currentAccount).X3((TLRPC.Updates) tLObject, false);
     }
 
     @Override
@@ -208,26 +208,26 @@ public final class bi2 extends e {
         TL_account.TL_businessBotRecipients tL_businessBotRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(pf6.M0(2131752756, null));
+        this.simpleActionBar.setTitle(of6.M0(2131752756, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
-        this.a = this.simpleActionBar.B(1, pf6.M0(2131745661, null), null, null);
+        this.a = this.simpleActionBar.B(1, of6.M0(2131745661, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         new LinearLayout(getParentActivity()).setOrientation(0);
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
         this.f = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        vub.D(this.f, xtb.H6, null);
+        uub.D(this.f, wtb.H6, null);
         EditTextBoldCursor editTextBoldCursor2 = this.f;
-        int i3 = xtb.G6;
-        vub.X(editTextBoldCursor2, i3, null);
+        int i3 = wtb.G6;
+        uub.X(editTextBoldCursor2, i3, null);
         this.f.setBackgroundDrawable(null);
         this.f.setMaxLines(1);
         this.f.setLines(1);
         this.f.setPadding(0, 0, 0, 0);
         this.f.setSingleLine(true);
         EditTextBoldCursor editTextBoldCursor3 = this.f;
-        if (pf6.a0) {
+        if (of6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -235,25 +235,25 @@ public final class bi2 extends e {
         editTextBoldCursor3.setGravity(i | 48);
         this.f.setInputType(180224);
         this.f.setImeOptions(6);
-        this.f.setHint(pf6.M0(2131752789, null));
-        vub.v(this.f, i3, null);
+        this.f.setHint(of6.M0(2131752789, null));
+        uub.v(this.f, i3, null);
         this.f.setCursorSize(ol.M(19.0f));
         this.f.setCursorWidth(1.5f);
         this.f.setOnEditorActionListener(new j(this, (byte) 8));
         this.f.addTextChangedListener(new b7(this, (byte) 13));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e = frameLayout2;
-        frameLayout2.addView(this.f, tye.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        frameLayout2.addView(this.f, sye.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
         FrameLayout frameLayout3 = this.e;
-        int i4 = xtb.d6;
-        vub.h(i4, getResourceProvider(), frameLayout3);
+        int i4 = wtb.d6;
+        uub.h(i4, getResourceProvider(), frameLayout3);
         View view = new View(context);
         this.h = view;
-        vub.h(xtb.d7, getResourceProvider(), view);
+        uub.h(wtb.d7, getResourceProvider(), view);
         FrameLayout frameLayout4 = this.e;
         View view2 = this.h;
         float f = 1.0f / ol.p;
-        boolean z = pf6.a0;
+        boolean z = of6.a0;
         int i5 = 21;
         if (z) {
             i2 = 0;
@@ -264,29 +264,29 @@ public final class bi2 extends e {
         if (!z) {
             i5 = 0;
         }
-        frameLayout4.addView(view2, tye.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
+        frameLayout4.addView(view2, sye.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
         b6 b6Var = new b6(context, (byte) 6);
         this.n = b6Var;
-        vub.h(i4, getResourceProvider(), b6Var);
+        uub.h(i4, getResourceProvider(), b6Var);
         TextView textView = new TextView(context);
         this.r = textView;
-        textView.setText(pf6.M0(2131752784, null));
+        textView.setText(of6.M0(2131752784, null));
         this.r.setTextSize(1, 14.0f);
         TextView textView2 = this.r;
-        int i6 = xtb.z6;
-        vub.X(textView2, i6, getResourceProvider());
-        this.n.addView(this.r, tye.e(-2, -2, 17));
+        int i6 = wtb.z6;
+        uub.X(textView2, i6, getResourceProvider());
+        this.n.addView(this.r, sye.e(-2, -2, 17));
         this.s = new ImageView(context);
         ai2 ai2Var = new ai2(getThemedColor(i6));
         this.s.setScaleType(ImageView.ScaleType.CENTER);
         this.s.setImageDrawable(ai2Var);
         this.b = ai2Var;
-        this.n.addView(this.s, tye.e(-2, -2, 17));
+        this.n.addView(this.s, sye.e(-2, -2, 17));
         this.s.setAlpha(0.0f);
         this.s.setTranslationY(ol.M(8.0f));
-        c1a c1aVar = new c1a(true);
-        this.d = c1aVar;
-        c1aVar.a = new uu2(this);
+        b1a b1aVar = new b1a(true);
+        this.d = b1aVar;
+        b1aVar.a = new uu2(this);
         s51 s51Var = new s51(this, new vh2(this, (byte) 3));
         this.w = s51Var;
         TL_account.TL_connectedBot tL_connectedBot = this.I;
@@ -296,13 +296,13 @@ public final class bi2 extends e {
             tL_businessBotRecipients = tL_connectedBot.recipients;
         }
         s51Var.i(tL_businessBotRecipients);
-        qfc qfcVar = new qfc(this, new ba2(this, (byte) 5), new yh2(this, (byte) 3), null);
-        this.c = qfcVar;
-        qfcVar.y1();
+        pfc pfcVar = new pfc(this, new ba2(this, (byte) 5), new yh2(this, (byte) 3), null);
+        this.c = pfcVar;
+        pfcVar.y1();
         this.c.setSectionsDrawBackground(true);
-        qfc qfcVar2 = this.c;
-        qfcVar2.g3.r = false;
-        frameLayout.addView(qfcVar2, tye.c(-1.0f, -1));
+        pfc pfcVar2 = this.c;
+        pfcVar2.g3.r = false;
+        frameLayout.addView(pfcVar2, sye.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
@@ -314,7 +314,7 @@ public final class bi2 extends e {
             b41.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            utb.x(null, 2131743520, b41.b0(this), null);
+            ttb.x(null, 2131743520, b41.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.c(new xb2(this, tLObject, (byte) 17));
@@ -323,25 +323,25 @@ public final class bi2 extends e {
             iArr[0] = i;
             if (i == arrayList.size()) {
                 w41.a(this.currentAccount).b();
-                zg7 messagesController = getMessagesController();
+                yg7 messagesController = getMessagesController();
                 messagesController.i1.clear();
                 messagesController.p1.clear();
                 finishFragment();
                 if (z && user != null) {
                     e S2 = LaunchActivity.S();
                     if (S2 != null) {
-                        b41.b0(S2).Q(2131623990, 36, pf6.a0(null, null, 2131752790, mhc.r(user))).j();
+                        b41.b0(S2).Q(2131623990, 36, of6.a0(null, null, 2131752790, lhc.r(user))).j();
                     }
                 } else if (user != null && (S = LaunchActivity.S()) != null) {
-                    b41.b0(S).Q(2131623990, 36, pf6.a0(null, null, 2131752757, mhc.r(user))).j();
+                    b41.b0(S).Q(2131623990, 36, of6.a0(null, null, 2131752757, lhc.r(user))).j();
                 }
             }
         }
     }
 
-    public final void e0(cec cecVar, final View view) {
-        if (cecVar.g && !this.w.h(cecVar)) {
-            int i = cecVar.d;
+    public final void e0(bec becVar, final View view) {
+        if (becVar.g && !this.w.h(becVar)) {
+            int i = becVar.d;
             if (i == -1) {
                 s51 s51Var = this.w;
                 this.J = true;
@@ -358,16 +358,16 @@ public final class bi2 extends e {
                 this.N = null;
                 this.c.g3.O(true);
                 a0(true);
-            } else if (cecVar.a == 13) {
-                TLRPC.User user = (TLRPC.User) this.O.get(cecVar.y);
+            } else if (becVar.a == 13) {
+                TLRPC.User user = (TLRPC.User) this.O.get(becVar.y);
                 if (user != null) {
                     if (!user.bot_business) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                        String M0 = pf6.M0(2131752782, null);
+                        String M0 = of6.M0(2131752782, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = ol.T2(pf6.M0(2131752783, null));
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+                        pdVar.U = ol.T2(of6.M0(2131752783, null));
+                        alertDialog$Builder.j(of6.M0(2131747545, null), null);
                         showDialog(pdVar);
                         return;
                     }
@@ -379,7 +379,7 @@ public final class bi2 extends e {
             } else if (i == X) {
                 boolean z = !this.Q;
                 this.Q = z;
-                ((tqb) view).setChecked(z);
+                ((sqb) view).setChecked(z);
                 this.c.g3.O(true);
             } else if (i == Y) {
                 int i2 = -this.P;
@@ -416,7 +416,7 @@ public final class bi2 extends e {
             } else if (i == d0) {
                 boolean z6 = !this.R;
                 this.R = z6;
-                ((tqb) view).setChecked(z6);
+                ((sqb) view).setChecked(z6);
                 this.c.g3.O(true);
             } else if (i == e0) {
                 TL_account.TL_businessBotRights tL_businessBotRights5 = this.K;
@@ -508,7 +508,7 @@ public final class bi2 extends e {
             } else if (i == i0) {
                 boolean z10 = !this.S;
                 this.S = z10;
-                ((tqb) view).setChecked(z10);
+                ((sqb) view).setChecked(z10);
                 this.c.g3.O(true);
             } else if (i == j0) {
                 Z(i, !this.K.view_gifts, new Runnable(this) {
@@ -943,7 +943,7 @@ public final class bi2 extends e {
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.c;
     }
 
@@ -957,12 +957,12 @@ public final class bi2 extends e {
         if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = pf6.M0(2131743476, null);
+                String M0 = of6.M0(2131743476, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.M0(2131752759, null);
-                alertDialog$Builder.j(pf6.M0(2131754201, null), new yh2(this, (byte) 0));
-                alertDialog$Builder.g(pf6.M0(2131747294, null), new yh2(this, (byte) 1));
+                pdVar.U = of6.M0(2131752759, null);
+                alertDialog$Builder.j(of6.M0(2131754201, null), new yh2(this, (byte) 0));
+                alertDialog$Builder.g(of6.M0(2131747294, null), new yh2(this, (byte) 1));
                 showDialog(pdVar);
                 return false;
             }
@@ -971,12 +971,12 @@ public final class bi2 extends e {
         } else {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = pf6.M0(2131752785, null);
+                String M02 = of6.M0(2131752785, null);
                 pd pdVar2 = alertDialog$Builder2.a;
                 pdVar2.S = M02;
-                pdVar2.U = pf6.M0(2131752786, null);
-                alertDialog$Builder2.j(pf6.M0(2131752787, null), new yh2(this, (byte) 2));
-                alertDialog$Builder2.g(pf6.M0(2131752562, null), null);
+                pdVar2.U = of6.M0(2131752786, null);
+                alertDialog$Builder2.j(of6.M0(2131752787, null), new yh2(this, (byte) 2));
+                alertDialog$Builder2.g(of6.M0(2131752562, null), null);
                 showDialog(pdVar2);
             }
         }
@@ -997,19 +997,19 @@ public final class bi2 extends e {
         try {
             ai2 ai2Var = this.b;
             if (ai2Var != null) {
-                ai2Var.b(getThemedColor(xtb.z6));
+                ai2Var.b(getThemedColor(wtb.z6));
                 ImageView imageView = this.s;
                 if (imageView != null) {
                     imageView.invalidate();
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         try {
             super.onThemeColorsChanged();
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 

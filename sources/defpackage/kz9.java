@@ -1,41 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class kz9 extends mz9 {
-    public final TLRPC.User b;
+public final class kz9 extends lz9 {
+    public final TLRPC.Chat b;
 
-    public kz9(String str, TLRPC.User user) {
+    public kz9(String str, TLRPC.Chat chat) {
         super(str);
-        this.b = user;
+        this.b = chat;
+    }
+
+    @Override
+    public final String a() {
+        return of6.M0(2131754814, null);
     }
 
     @Override
     public final String b() {
-        return mhc.r(this.b);
+        return this.b.title;
     }
 
     @Override
     public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id == ygc.h(ygc.t0).e()) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", user.id);
-            bundle.putBoolean("my_profile", true);
-            eVar.presentFragment(new ProfileActivity(bundle, null));
-            return;
-        }
-        eVar.presentFragment(ProfileActivity.Q2(user.id));
+        eVar.presentFragment(bw1.ga(-this.b.id));
     }
 
     @Override
     public final void d(ImageReceiver imageReceiver) {
-        oc0 oc0Var = new oc0((stb) null);
-        TLRPC.User user = this.b;
-        oc0Var.q(user);
-        imageReceiver.U(user, oc0Var, null);
+        oc0 oc0Var = new oc0((rtb) null);
+        TLRPC.Chat chat = this.b;
+        oc0Var.p(chat);
+        imageReceiver.U(chat, oc0Var, null);
     }
 }

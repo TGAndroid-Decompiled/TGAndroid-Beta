@@ -39,7 +39,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_stories;
-public class mh3 extends gg0 implements ccb, ptb {
+public class mh3 extends gg0 implements bcb, otb {
     public boolean A0;
     public boolean A1;
     public StaticLayout A2;
@@ -78,7 +78,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public Paint G2;
     public float G3;
     public int G4;
-    public bka H;
+    public aka H;
     public hh3 H0;
     public final Paint H1;
     public boolean H2;
@@ -92,7 +92,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public int I4;
     public byte J;
     public String J0;
-    public nqb J1;
+    public mqb J1;
     public int J2;
     public int J3;
     public final jh3 J4;
@@ -101,7 +101,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public boolean K1;
     public int K2;
     public LayerDrawable K3;
-    public final stb K4;
+    public final rtb K4;
     public byte L;
     public long L0;
     public wl3 L1;
@@ -140,7 +140,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public int Q4;
     public boolean R;
     public boolean R0;
-    public l79 R1;
+    public k79 R1;
     public boolean R2;
     public int R3;
     public int R4;
@@ -155,7 +155,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public boolean T1;
     public boolean T2;
     public final cn0 T3;
-    public gq8 T4;
+    public fq8 T4;
     public Paint U;
     public boolean U0;
     public Paint U1;
@@ -191,7 +191,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public int[] Z4;
     public boolean a0;
     public boolean a1;
-    public ed8 a2;
+    public dd8 a2;
     public int a3;
     public StaticLayout a4;
     public Runnable a5;
@@ -218,11 +218,11 @@ public class mh3 extends gg0 implements ccb, ptb {
     public boolean f;
     public boolean f0;
     public boolean f1;
-    public q39 f2;
+    public p39 f2;
     public StaticLayout f3;
     public int f4;
     public boolean g0;
-    public t87 g1;
+    public s87 g1;
     public TLRPC.User g2;
     public StaticLayout g3;
     public int g4;
@@ -263,7 +263,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public final tm n2;
     public km n3;
     public final tb n4;
-    public pyb o0;
+    public oyb o0;
     public boolean o1;
     public boolean o2;
     public km o3;
@@ -284,7 +284,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public za r2;
     public int r3;
     public boolean r4;
-    public l79 s;
+    public k79 s;
     public boolean s0;
     public float s1;
     public final boolean s2;
@@ -295,7 +295,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public boolean t2;
     public StaticLayout t3;
     public zl3 t4;
-    public d5d u0;
+    public c5d u0;
     public float u1;
     public boolean u2;
     public boolean u3;
@@ -312,7 +312,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public int w3;
     public int w4;
     public boolean x;
-    public fva x0;
+    public eva x0;
     public float x1;
     public boolean x2;
     public boolean x3;
@@ -324,12 +324,12 @@ public class mh3 extends gg0 implements ccb, ptb {
     public float y3;
     public int y4;
     public boolean z0;
-    public l79 z1;
+    public k79 z1;
     public int z2;
     public boolean z3;
     public float z4;
 
-    public mh3(rl3 rl3Var, Context context, boolean z, int i, stb stbVar) {
+    public mh3(rl3 rl3Var, Context context, boolean z, int i, rtb rtbVar) {
         super(context);
         this.h = true;
         this.y = true;
@@ -358,7 +358,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         this.Y1 = new boolean[3];
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.Z1 = imageReceiver;
-        this.b2 = new oc0((stb) null);
+        this.b2 = new oc0((rtb) null);
         this.e2 = new gh3((byte) 0);
         j63 j63Var = j63.h;
         this.n2 = new tm(this, 0L, 350L, j63Var);
@@ -376,9 +376,9 @@ public class mh3 extends gg0 implements ccb, ptb {
         this.I4 = -1;
         this.J4 = new jh3(this);
         eh3Var.I = true;
-        this.K4 = stbVar;
+        this.K4 = rtbVar;
         this.E4 = rl3Var;
-        xtb.S(context);
+        wtb.S(context);
         this.E = false;
         this.F = false;
         imageReceiver.q0(ol.M(26.0f));
@@ -426,37 +426,37 @@ public class mh3 extends gg0 implements ccb, ptb {
         return spannableStringBuilder;
     }
 
-    private t87 getCaptionMessage() {
+    private s87 getCaptionMessage() {
         CharSequence charSequence;
         if (this.h1 == null) {
-            t87 t87Var = this.g1;
-            if (t87Var == null || t87Var.z == null) {
+            s87 s87Var = this.g1;
+            if (s87Var == null || s87Var.z == null) {
                 return null;
             }
-            return t87Var;
+            return s87Var;
         }
         int i = 0;
-        t87 t87Var2 = null;
+        s87 s87Var2 = null;
         for (int i2 = 0; i2 < this.h1.size(); i2++) {
-            t87 t87Var3 = (t87) this.h1.get(i2);
-            if (t87Var3 != null && (charSequence = t87Var3.z) != null) {
+            s87 s87Var3 = (s87) this.h1.get(i2);
+            if (s87Var3 != null && (charSequence = s87Var3.z) != null) {
                 if (!TextUtils.isEmpty(charSequence)) {
                     i++;
                 }
-                t87Var2 = t87Var3;
+                s87Var2 = s87Var3;
             }
         }
         if (i > 1) {
             return null;
         }
-        return t87Var2;
+        return s87Var2;
     }
 
     private int getCollapsedHeight() {
         byte b;
         byte b2;
         boolean z = this.s2;
-        if (!z && !mka.k1) {
+        if (!z && !lka.k1) {
             b = this.K;
         } else {
             b = this.L;
@@ -465,7 +465,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (this.R) {
             M += ol.M(20.0f);
         }
-        if (V() && ((!z && !mka.k1) || Z())) {
+        if (V() && ((!z && !lka.k1) || Z())) {
             if (Z()) {
                 b2 = this.N;
             } else {
@@ -477,7 +477,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     }
 
     private Paint getPaintReorderGradient() {
-        int v0 = xtb.v0(xtb.d6, this.K4);
+        int v0 = wtb.v0(wtb.d6, this.K4);
         if (this.R4 != v0 || this.S4 == null) {
             this.R4 = v0;
             if (this.S4 == null) {
@@ -491,11 +491,11 @@ public class mh3 extends gg0 implements ccb, ptb {
     private TextPaint getTimeTextPaint() {
         if (this.H3) {
             if (W()) {
-                return xtb.I0;
+                return wtb.I0;
             }
-            return xtb.J0;
+            return wtb.J0;
         }
-        return xtb.H0;
+        return wtb.H0;
     }
 
     public int getTopicId() {
@@ -527,7 +527,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public final void C() {
         float f;
         TLRPC.User X1;
-        if (this.g2 != null && (X1 = zg7.s1(this.G0).X1(Long.valueOf(this.g2.id))) != null) {
+        if (this.g2 != null && (X1 = yg7.s1(this.G0).X1(Long.valueOf(this.g2.id))) != null) {
             this.g2 = X1;
         }
         if (a0()) {
@@ -559,7 +559,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     public final int I() {
         float f;
         if (Z() && !this.k0 && !this.f) {
-            if (!this.s2 && !mka.k1) {
+            if (!this.s2 && !lka.k1) {
                 f = 91.0f;
             } else {
                 f = 86.0f;
@@ -599,65 +599,65 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (i != 0 || z4) {
             float f2 = (f * 0.5f) + 0.5f;
             if (z) {
-                gg0.s(this.W2, this.X2, xtb.W0);
+                gg0.s(this.W2, this.X2, wtb.W0);
                 int i2 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
                 if (i2 != 0) {
                     canvas.save();
-                    canvas.scale(f2, f2, xtb.W0.getBounds().centerX(), xtb.V0.getBounds().centerY());
-                    xtb.W0.setAlpha((int) (f * 255.0f));
+                    canvas.scale(f2, f2, wtb.W0.getBounds().centerX(), wtb.V0.getBounds().centerY());
+                    wtb.W0.setAlpha((int) (f * 255.0f));
                 }
-                xtb.W0.draw(canvas);
+                wtb.W0.draw(canvas);
                 if (i2 != 0) {
                     canvas.restore();
-                    xtb.W0.setAlpha(255);
+                    wtb.W0.setAlpha(255);
                 }
                 invalidate();
             } else if (z3) {
                 if (z2) {
-                    gg0.s(this.Y2, this.X2, xtb.V0);
+                    gg0.s(this.Y2, this.X2, wtb.V0);
                     if (z4) {
                         canvas.save();
-                        canvas.scale(f2, f2, xtb.V0.getBounds().centerX(), xtb.V0.getBounds().centerY());
-                        xtb.V0.setAlpha((int) (255.0f * f));
+                        canvas.scale(f2, f2, wtb.V0.getBounds().centerX(), wtb.V0.getBounds().centerY());
+                        wtb.V0.setAlpha((int) (255.0f * f));
                     } else if (i != 0) {
                         canvas.save();
-                        canvas.scale(f2, f2, xtb.V0.getBounds().centerX(), xtb.V0.getBounds().centerY());
+                        canvas.scale(f2, f2, wtb.V0.getBounds().centerX(), wtb.V0.getBounds().centerY());
                         int i3 = (int) (255.0f * f);
-                        xtb.V0.setAlpha(i3);
-                        xtb.U0.setAlpha(i3);
+                        wtb.V0.setAlpha(i3);
+                        wtb.U0.setAlpha(i3);
                     }
-                    xtb.V0.draw(canvas);
+                    wtb.V0.draw(canvas);
                     if (z4) {
                         canvas.restore();
                         canvas.save();
                         canvas.translate((1.0f - f) * ol.M(4.0f), 0.0f);
                     }
-                    gg0.s(this.U2, this.X2, xtb.U0);
-                    xtb.U0.draw(canvas);
+                    gg0.s(this.U2, this.X2, wtb.U0);
+                    wtb.U0.draw(canvas);
                     if (z4) {
                         canvas.restore();
-                        xtb.V0.setAlpha(255);
+                        wtb.V0.setAlpha(255);
                         return;
                     } else if (i != 0) {
                         canvas.restore();
-                        xtb.V0.setAlpha(255);
-                        xtb.U0.setAlpha(255);
+                        wtb.V0.setAlpha(255);
+                        wtb.U0.setAlpha(255);
                         return;
                     } else {
                         return;
                     }
                 }
-                gg0.s(this.V2, this.X2, xtb.S0);
+                gg0.s(this.V2, this.X2, wtb.S0);
                 int i4 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
                 if (i4 != 0) {
                     canvas.save();
-                    canvas.scale(f2, f2, xtb.S0.getBounds().centerX(), xtb.V0.getBounds().centerY());
-                    xtb.S0.setAlpha((int) (f * 255.0f));
+                    canvas.scale(f2, f2, wtb.S0.getBounds().centerX(), wtb.V0.getBounds().centerY());
+                    wtb.S0.setAlpha((int) (f * 255.0f));
                 }
-                xtb.S0.draw(canvas);
+                wtb.S0.draw(canvas);
                 if (i4 != 0) {
                     canvas.restore();
-                    xtb.S0.setAlpha(255);
+                    wtb.S0.setAlpha(255);
                 }
             }
         }
@@ -701,7 +701,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                     this.U.setStrokeCap(Paint.Cap.ROUND);
                 }
                 f3 = 1.0f;
-                this.U.setColor(lo2.f(Color.alpha(w0) / 255.0f, xtb.w0(null, xtb.d6, false), lo2.o(xtb.w0(null, xtb.s9, false), 255)));
+                this.U.setColor(lo2.f(Color.alpha(w0) / 255.0f, wtb.w0(null, wtb.d6, false), lo2.o(wtb.w0(null, wtb.s9, false), 255)));
             } else {
                 f3 = 1.0f;
             }
@@ -712,13 +712,13 @@ public class mh3 extends gg0 implements ccb, ptb {
                     this.T = paint;
                 }
                 if (z) {
-                    i6 = xtb.Vk;
+                    i6 = wtb.Vk;
                 } else {
-                    i6 = xtb.Uk;
+                    i6 = wtb.Uk;
                 }
-                int v0 = xtb.v0(i6, this.K4);
+                int v0 = wtb.v0(i6, this.K4);
                 paint.setColor(v0);
-                xtb.L0.setColor(v0);
+                wtb.L0.setColor(v0);
                 if (z) {
                     i7 = 30;
                 } else {
@@ -728,9 +728,9 @@ public class mh3 extends gg0 implements ccb, ptb {
                 z4 = true;
             } else {
                 if (!z && this.K0 == 0) {
-                    paint = xtb.v0;
+                    paint = wtb.v0;
                 } else {
-                    paint = xtb.x0;
+                    paint = wtb.x0;
                 }
                 z4 = false;
             }
@@ -738,7 +738,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             RectF rectF3 = this.s4;
             if (staticLayout != null && this.T0 != 0) {
                 paint.setAlpha((int) ((f3 - this.y3) * i8));
-                xtb.L0.setAlpha((int) ((f3 - this.y3) * 255.0f));
+                wtb.L0.setAlpha((int) ((f3 - this.y3) * 255.0f));
                 float f5 = f2 * 2.0f;
                 if (f5 > f3) {
                     f4 = f3;
@@ -771,7 +771,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                             path = new Path();
                             this.u4 = path;
                         }
-                        e1e.a(path, this.v4, ol.M(10.33f));
+                        d1e.a(path, this.v4, ol.M(10.33f));
                     }
                     canvas.drawPath(this.u4, paint);
                     if (z2) {
@@ -789,9 +789,9 @@ public class mh3 extends gg0 implements ccb, ptb {
                     this.a4.draw(canvas);
                     canvas.restore();
                 }
-                int alpha = xtb.L0.getAlpha();
+                int alpha = wtb.L0.getAlpha();
                 float f11 = alpha;
-                xtb.L0.setAlpha((int) (f11 * f4));
+                wtb.L0.setAlpha((int) (f11 * f4));
                 if (this.b4 != null) {
                     canvas.save();
                     float O = ol.O(6.333f) + f7;
@@ -816,7 +816,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                     canvas.restore();
                 }
                 if (this.Z3 != null) {
-                    xtb.L0.setAlpha((int) (f11 * f6));
+                    wtb.L0.setAlpha((int) (f11 * f6));
                     canvas.save();
                     float O3 = ol.O(6.333f) + f7;
                     if (this.S3) {
@@ -828,14 +828,14 @@ public class mh3 extends gg0 implements ccb, ptb {
                     this.Z3.draw(canvas);
                     canvas.restore();
                 }
-                xtb.L0.setAlpha(alpha);
+                wtb.L0.setAlpha(alpha);
                 canvas.restore();
             } else {
                 if (this.T0 != 0) {
                     staticLayout = this.Y3;
                 }
                 paint.setAlpha((int) ((f3 - this.y3) * i8));
-                xtb.L0.setAlpha((int) ((f3 - this.y3) * 255.0f));
+                wtb.L0.setAlpha((int) ((f3 - this.y3) * 255.0f));
                 float f12 = i;
                 rectF3.set(i2, f12, ol.M(12.666f) + this.P3 + i2, ol.M(20.666f) + i);
                 int save = canvas.save();
@@ -858,7 +858,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                             path2 = new Path();
                             this.u4 = path2;
                         }
-                        e1e.a(path2, this.v4, ol.M(10.33f));
+                        d1e.a(path2, this.v4, ol.M(10.33f));
                     }
                     canvas.drawPath(this.u4, paint);
                     if (z2) {
@@ -879,7 +879,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                 canvas.restoreToCount(save);
             }
             if (z4) {
-                xtb.L0.setColor(xtb.w0(null, xtb.W8, false));
+                wtb.L0.setColor(wtb.w0(null, wtb.W8, false));
             }
         }
     }
@@ -937,11 +937,11 @@ public class mh3 extends gg0 implements ccb, ptb {
         CharSequence charSequence4;
         String str2;
         SpannableStringBuilder valueOf;
-        t87 captionMessage = getCaptionMessage();
-        t87 t87Var = this.g1;
+        s87 captionMessage = getCaptionMessage();
+        s87 s87Var = this.g1;
         Paint.FontMetricsInt fontMetricsInt = null;
-        if (t87Var != null) {
-            charSequence2 = t87Var.v;
+        if (s87Var != null) {
+            charSequence2 = s87Var.v;
         } else {
             charSequence2 = null;
         }
@@ -949,21 +949,21 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (!TextUtils.isEmpty(str)) {
             return R(i, str, charSequence);
         }
-        t87 t87Var2 = this.g1;
-        TLRPC.Message message2 = t87Var2.k;
+        s87 s87Var2 = this.g1;
+        TLRPC.Message message2 = s87Var2.k;
         int i2 = 0;
         if (message2 instanceof TLRPC.TL_messageService) {
-            CharSequence charSequence5 = t87Var2.w;
+            CharSequence charSequence5 = s87Var2.w;
             if (charSequence5 == null || ((message2.action instanceof TLRPC.TL_messageActionTopicCreate) && this.Q)) {
-                charSequence5 = t87Var2.v;
+                charSequence5 = s87Var2.v;
             }
-            if (t87.D4(t87Var2)) {
+            if (s87.D4(s87Var2)) {
                 valueOf = R(i, charSequence5, charSequence);
-                if (this.g1.i2[0] instanceof hr4) {
+                if (this.g1.i2[0] instanceof gr4) {
                     int i3 = this.G0;
-                    TLRPC.TL_forumTopic f = zg7.s1(i3).h4.f(-t87.B0(this.g1.k), t87.b2(i3, this.g1.k, true, false));
+                    TLRPC.TL_forumTopic f = yg7.s1(i3).h4.f(-s87.B0(this.g1.k), s87.b2(i3, this.g1.k, true, false));
                     if (f != null) {
-                        ((hr4) this.g1.i2[0]).b(f.icon_color);
+                        ((gr4) this.g1.i2[0]).b(f.icon_color);
                     }
                 }
             } else {
@@ -978,13 +978,13 @@ public class mh3 extends gg0 implements ccb, ptb {
             String charSequence6 = charSequence4.toString();
             if (!this.W) {
                 str2 = "";
-            } else if (t87.K4(captionMessage.k)) {
+            } else if (s87.K4(captionMessage.k)) {
                 str2 = "📹 ";
-            } else if (t87.Q4(captionMessage.k)) {
+            } else if (s87.Q4(captionMessage.k)) {
                 str2 = "🎤 ";
             } else if (captionMessage.I3()) {
                 str2 = "🎧 ";
-            } else if (t87.R3(captionMessage.k)) {
+            } else if (s87.R3(captionMessage.k)) {
                 str2 = "🖼 ";
             } else {
                 str2 = "📎 ";
@@ -1010,7 +1010,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             }
             SpannableString spannableString = new SpannableString(charSequence8);
             captionMessage.U5();
-            hw6.h(captionMessage.k.entities, charSequence8, spannableString, 264);
+            gw6.h(captionMessage.k.entities, charSequence8, spannableString, 264);
             TLRPC.Message message3 = captionMessage.k;
             if (message3 != null) {
                 ArrayList<TLRPC.MessageEntity> arrayList = message3.entities;
@@ -1018,7 +1018,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                 if (textPaint != null) {
                     fontMetricsInt = textPaint.getFontMetricsInt();
                 }
-                hw6.a(fontMetricsInt, spannableString, arrayList);
+                gw6.a(fontMetricsInt, spannableString, arrayList);
             }
             CharSequence append = new SpannableStringBuilder(str2).append(ol.K2(spannableString));
             if (z) {
@@ -1027,40 +1027,40 @@ public class mh3 extends gg0 implements ccb, ptb {
             return R(i, append, charSequence);
         } else {
             TL_iv.RichMessage richMessage = message2.rich_message;
-            stb stbVar = this.K4;
+            rtb rtbVar = this.K4;
             if (richMessage != null) {
                 if (richMessage.blocks.size() == 1) {
-                    z2 = t87.O2(this.g1.k.rich_message.blocks.get(0));
+                    z2 = s87.O2(this.g1.k.rich_message.blocks.get(0));
                 } else {
                     z2 = false;
                 }
                 SpannableStringBuilder R = R(i, this.g1.v, charSequence);
                 if (z2 && !Z()) {
                     try {
-                        ar4 ar4Var = new ar4(xtb.p9, stbVar);
+                        zq4 zq4Var = new zq4(wtb.p9, rtbVar);
                         if (this.a0) {
                             i2 = charSequence.length() + 2;
                         }
-                        R.setSpan(ar4Var, i2, R.length(), 33);
+                        R.setSpan(zq4Var, i2, R.length(), 33);
                         return R;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                 }
                 return R;
-            } else if (message2.media != null && !t87Var2.F3()) {
-                this.b0 = xtb.G0[this.F0 ? 1 : 0];
-                int i4 = xtb.o9;
-                t87 t87Var3 = this.g1;
-                TLRPC.MessageMedia messageMedia = t87Var3.k.media;
+            } else if (message2.media != null && !s87Var2.F3()) {
+                this.b0 = wtb.G0[this.F0 ? 1 : 0];
+                int i4 = wtb.o9;
+                s87 s87Var3 = this.g1;
+                TLRPC.MessageMedia messageMedia = s87Var3.k.media;
                 if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
                     TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
                     TLRPC.TL_textWithEntities tL_textWithEntities = tL_messageMediaPoll.poll.question;
                     if (tL_textWithEntities != null && tL_textWithEntities.entities != null) {
                         SpannableString spannableString2 = new SpannableString(tL_messageMediaPoll.poll.question.text.replace('\n', ' '));
                         TLRPC.TL_textWithEntities tL_textWithEntities2 = tL_messageMediaPoll.poll.question;
-                        hw6.h(tL_textWithEntities2.entities, tL_textWithEntities2.text, spannableString2, -1);
-                        hw6.a(xtb.E0[this.F0 ? 1 : 0].getFontMetricsInt(), spannableString2, tL_messageMediaPoll.poll.question.entities);
+                        gw6.h(tL_textWithEntities2.entities, tL_textWithEntities2.text, spannableString2, -1);
+                        gw6.a(wtb.E0[this.F0 ? 1 : 0].getFontMetricsInt(), spannableString2, tL_messageMediaPoll.poll.question.entities);
                         charSequence3 = th3.a(2131231058, spannableString2, true);
                     } else {
                         charSequence3 = th3.a(2131231058, tL_textWithEntities.text, true);
@@ -1071,8 +1071,8 @@ public class mh3 extends gg0 implements ccb, ptb {
                     if (tL_textWithEntities3 != null && tL_textWithEntities3.entities != null) {
                         SpannableString spannableString3 = new SpannableString(tL_messageMediaToDo.todo.title.text.replace('\n', ' '));
                         TLRPC.TL_textWithEntities tL_textWithEntities4 = tL_messageMediaToDo.todo.title;
-                        hw6.h(tL_textWithEntities4.entities, tL_textWithEntities4.text, spannableString3, -1);
-                        hw6.a(xtb.E0[this.F0 ? 1 : 0].getFontMetricsInt(), spannableString3, tL_messageMediaToDo.todo.title.entities);
+                        gw6.h(tL_textWithEntities4.entities, tL_textWithEntities4.text, spannableString3, -1);
+                        gw6.a(wtb.E0[this.F0 ? 1 : 0].getFontMetricsInt(), spannableString3, tL_messageMediaToDo.todo.title.entities);
                         charSequence3 = th3.a(2131231052, spannableString3, true);
                     } else {
                         charSequence3 = th3.a(2131231052, tL_textWithEntities3.text, true);
@@ -1081,23 +1081,23 @@ public class mh3 extends gg0 implements ccb, ptb {
                     charSequence3 = th3.a(2131231053, messageMedia.game.title, true);
                 } else if (messageMedia instanceof TLRPC.TL_messageMediaInvoice) {
                     charSequence3 = messageMedia.title;
-                } else if (t87Var3.D == 14) {
-                    charSequence3 = z00.j("🎧 \u2068", t87Var3.w1(true), " - ", this.g1.y1(true), "\u2069");
+                } else if (s87Var3.D == 14) {
+                    charSequence3 = z00.j("🎧 \u2068", s87Var3.w1(true), " - ", this.g1.y1(true), "\u2069");
                 } else if (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) {
                     int size3 = ((TLRPC.TL_messageMediaPaidMedia) messageMedia).extended_media.size();
                     if (this.T1) {
                         if (size3 > 1) {
-                            M0 = pf6.G(size3, "Media", new Object[0]);
+                            M0 = of6.G(size3, "Media", new Object[0]);
                         } else {
-                            M0 = pf6.M0(2131753918, null);
+                            M0 = of6.M0(2131753918, null);
                         }
                     } else if (size3 > 1) {
-                        M0 = pf6.G(size3, "Photos", new Object[0]);
+                        M0 = of6.G(size3, "Photos", new Object[0]);
                     } else {
-                        M0 = pf6.M0(2131753933, null);
+                        M0 = of6.M0(2131753933, null);
                     }
-                    charSequence3 = f5b.T0(pf6.a0(null, null, 2131753934, M0));
-                    i4 = xtb.p9;
+                    charSequence3 = e5b.T0(of6.a0(null, null, 2131753934, M0));
+                    i4 = wtb.p9;
                 } else if (this.S1 > 1) {
                     boolean z3 = this.T1;
                     ArrayList arrayList2 = this.h1;
@@ -1107,20 +1107,20 @@ public class mh3 extends gg0 implements ccb, ptb {
                         } else {
                             size2 = arrayList2.size();
                         }
-                        G = pf6.G(size2, "Media", new Object[0]);
+                        G = of6.G(size2, "Media", new Object[0]);
                     } else {
                         if (arrayList2 == null) {
                             size = 0;
                         } else {
                             size = arrayList2.size();
                         }
-                        G = pf6.G(size, "Photos", new Object[0]);
+                        G = of6.G(size, "Photos", new Object[0]);
                     }
                     charSequence3 = G;
-                    i4 = xtb.p9;
+                    i4 = wtb.p9;
                 } else {
                     charSequence3 = charSequence2.toString();
-                    i4 = xtb.p9;
+                    i4 = wtb.p9;
                 }
                 if (charSequence3 instanceof String) {
                     charSequence3 = ((String) charSequence3).replace('\n', ' ');
@@ -1131,22 +1131,22 @@ public class mh3 extends gg0 implements ccb, ptb {
                 SpannableStringBuilder R2 = R(i, charSequence3, charSequence);
                 if (!Z()) {
                     try {
-                        ar4 ar4Var2 = new ar4(i4, stbVar);
+                        zq4 zq4Var2 = new zq4(i4, rtbVar);
                         if (this.a0) {
                             i2 = charSequence.length() + 2;
                         }
-                        R2.setSpan(ar4Var2, i2, R2.length(), 33);
+                        R2.setSpan(zq4Var2, i2, R2.length(), 33);
                         return R2;
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                     }
                 }
                 return R2;
             } else {
-                t87 t87Var4 = this.g1;
-                String str3 = t87Var4.k.message;
+                s87 s87Var4 = this.g1;
+                String str3 = s87Var4.k.message;
                 if (str3 != null) {
-                    if (t87Var4.r2()) {
+                    if (s87Var4.r2()) {
                         CharSequence charSequence9 = this.g1.c2;
                         K2 = str3;
                         if (charSequence9 != null) {
@@ -1171,21 +1171,21 @@ public class mh3 extends gg0 implements ccb, ptb {
                         K2 = ol.K2(charSequence10);
                     }
                     ?? spannableString4 = new SpannableString(K2);
-                    t87 t87Var5 = this.g1;
-                    if (t87Var5 != null) {
-                        t87Var5.U5();
+                    s87 s87Var5 = this.g1;
+                    if (s87Var5 != null) {
+                        s87Var5.U5();
                     }
-                    t87 t87Var6 = this.g1;
-                    Pattern pattern = hw6.U1;
-                    hw6.h(t87Var6.k.entities, t87Var6.v, spannableString4, 264);
-                    t87 t87Var7 = this.g1;
-                    if (t87Var7 != null && (message = t87Var7.k) != null) {
+                    s87 s87Var6 = this.g1;
+                    Pattern pattern = gw6.U1;
+                    gw6.h(s87Var6.k.entities, s87Var6.v, spannableString4, 264);
+                    s87 s87Var7 = this.g1;
+                    if (s87Var7 != null && (message = s87Var7.k) != null) {
                         ArrayList<TLRPC.MessageEntity> arrayList3 = message.entities;
                         TextPaint textPaint2 = this.b0;
                         if (textPaint2 != null) {
                             fontMetricsInt = textPaint2.getFontMetricsInt();
                         }
-                        hw6.a(fontMetricsInt, spannableString4, arrayList3);
+                        gw6.a(fontMetricsInt, spannableString4, arrayList3);
                     }
                     if (z) {
                         spannableString4 = x(spannableString4);
@@ -1198,8 +1198,8 @@ public class mh3 extends gg0 implements ccb, ptb {
     }
 
     public final boolean V() {
-        d5d d5dVar = this.u0;
-        if (d5dVar != null && !((ArrayList) d5dVar.d).isEmpty()) {
+        c5d c5dVar = this.u0;
+        if (c5dVar != null && !((ArrayList) c5dVar.d).isEmpty()) {
             return true;
         }
         return false;
@@ -1261,7 +1261,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (!Z() && !this.v0.w && (user = this.g2) != null && !user.self) {
             TLRPC.UserStatus userStatus = user.status;
             int i = this.G0;
-            if (userStatus == null || userStatus.expires > 0 || !zg7.s1(i).a0.containsKey(Long.valueOf(this.g2.id))) {
+            if (userStatus == null || userStatus.expires > 0 || !yg7.s1(i).a0.containsKey(Long.valueOf(this.g2.id))) {
                 TLRPC.UserStatus userStatus2 = this.g2.status;
                 if (userStatus2 != null && userStatus2.expires > ConnectionsManager.getInstance(i).getCurrentTime()) {
                     return true;
@@ -1275,41 +1275,41 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.Y8));
-        hashSet.add(Integer.valueOf(xtb.i9));
-        hashSet.add(Integer.valueOf(xtb.g9));
-        hashSet.add(Integer.valueOf(xtb.o9));
-        hashSet.add(Integer.valueOf(xtb.X8));
-        hashSet.add(Integer.valueOf(xtb.j9));
-        hashSet.add(Integer.valueOf(xtb.p9));
-        hashSet.add(Integer.valueOf(xtb.k9));
-        hashSet.add(Integer.valueOf(xtb.y6));
-        hashSet.add(Integer.valueOf(xtb.d6));
-        hashSet.add(Integer.valueOf(xtb.k7));
-        hashSet.add(Integer.valueOf(xtb.d9));
-        hashSet.add(Integer.valueOf(xtb.c9));
-        hashSet.add(Integer.valueOf(xtb.Y5));
-        hashSet.add(Integer.valueOf(xtb.s9));
-        hashSet.add(Integer.valueOf(xtb.Z8));
-        hashSet.add(Integer.valueOf(xtb.n9));
-        hashSet.add(Integer.valueOf(xtb.m9));
-        hashSet.add(Integer.valueOf(xtb.l9));
-        hashSet.add(Integer.valueOf(xtb.h9));
-        hashSet.add(Integer.valueOf(xtb.z9));
-        hashSet.add(Integer.valueOf(xtb.Fi));
-        hashSet.add(Integer.valueOf(xtb.Ji));
-        hashSet.add(Integer.valueOf(xtb.V8));
-        hashSet.add(Integer.valueOf(xtb.U8));
-        hashSet.add(Integer.valueOf(xtb.Ck));
-        hashSet.add(Integer.valueOf(xtb.Dk));
-        hashSet.add(Integer.valueOf(xtb.T8));
-        hashSet.add(Integer.valueOf(xtb.Vk));
-        hashSet.add(Integer.valueOf(xtb.Uk));
-        hashSet.add(Integer.valueOf(xtb.W8));
+        hashSet.add(Integer.valueOf(wtb.Y8));
+        hashSet.add(Integer.valueOf(wtb.i9));
+        hashSet.add(Integer.valueOf(wtb.g9));
+        hashSet.add(Integer.valueOf(wtb.o9));
+        hashSet.add(Integer.valueOf(wtb.X8));
+        hashSet.add(Integer.valueOf(wtb.j9));
+        hashSet.add(Integer.valueOf(wtb.p9));
+        hashSet.add(Integer.valueOf(wtb.k9));
+        hashSet.add(Integer.valueOf(wtb.y6));
+        hashSet.add(Integer.valueOf(wtb.d6));
+        hashSet.add(Integer.valueOf(wtb.k7));
+        hashSet.add(Integer.valueOf(wtb.d9));
+        hashSet.add(Integer.valueOf(wtb.c9));
+        hashSet.add(Integer.valueOf(wtb.Y5));
+        hashSet.add(Integer.valueOf(wtb.s9));
+        hashSet.add(Integer.valueOf(wtb.Z8));
+        hashSet.add(Integer.valueOf(wtb.n9));
+        hashSet.add(Integer.valueOf(wtb.m9));
+        hashSet.add(Integer.valueOf(wtb.l9));
+        hashSet.add(Integer.valueOf(wtb.h9));
+        hashSet.add(Integer.valueOf(wtb.z9));
+        hashSet.add(Integer.valueOf(wtb.Fi));
+        hashSet.add(Integer.valueOf(wtb.Ji));
+        hashSet.add(Integer.valueOf(wtb.V8));
+        hashSet.add(Integer.valueOf(wtb.U8));
+        hashSet.add(Integer.valueOf(wtb.Ck));
+        hashSet.add(Integer.valueOf(wtb.Dk));
+        hashSet.add(Integer.valueOf(wtb.T8));
+        hashSet.add(Integer.valueOf(wtb.Vk));
+        hashSet.add(Integer.valueOf(wtb.Uk));
+        hashSet.add(Integer.valueOf(wtb.W8));
     }
 
     public final boolean b0(float f) {
-        if (!pf6.a0) {
+        if (!of6.a0) {
             if (f >= 0.0f && f < ol.M(60.0f)) {
                 return true;
             }
@@ -1347,7 +1347,7 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     public final void d0() {
         float f;
-        boolean z = mka.l1;
+        boolean z = lka.l1;
         this.n1 = z;
         float f2 = 1.0f;
         if (z) {
@@ -1392,7 +1392,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             }
             za zaVar = new za(this, getContext(), this.K4, (byte) 1);
             this.r2 = zaVar;
-            zaVar.b(-1, xtb.d6, xtb.k7);
+            zaVar.b(-1, wtb.d6, wtb.k7);
             this.r2.setDrawUnchecked(false);
             this.r2.setDrawBackgroundAsArc(3);
             addView(this.r2);
@@ -1401,7 +1401,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         F();
     }
 
-    public final void f0(long j, t87 t87Var, int i, boolean z, boolean z2) {
+    public final void f0(long j, s87 s87Var, int i, boolean z, boolean z2) {
         int i2;
         boolean z3;
         if (this.I0 != j) {
@@ -1409,17 +1409,17 @@ public class mh3 extends gg0 implements ccb, ptb {
         }
         this.I0 = j;
         this.C4 = System.currentTimeMillis();
-        this.g1 = t87Var;
+        this.g1 = s87Var;
         this.v2 = z;
         this.O0 = false;
         this.S0 = i;
-        if (t87Var != null) {
-            int i3 = t87Var.k.edit_date;
+        if (s87Var != null) {
+            int i3 = s87Var.k.edit_date;
         }
         this.T0 = 0;
         this.U0 = false;
-        if (t87Var != null) {
-            i2 = t87Var.e1();
+        if (s87Var != null) {
+            i2 = s87Var.e1();
         } else {
             i2 = 0;
         }
@@ -1427,15 +1427,15 @@ public class mh3 extends gg0 implements ccb, ptb {
         this.V0 = 0;
         this.W0 = 0;
         this.X0 = 0;
-        if (t87Var != null && t87Var.E4()) {
+        if (s87Var != null && s87Var.E4()) {
             z3 = true;
         } else {
             z3 = false;
         }
         this.Y0 = z3;
-        t87 t87Var2 = this.g1;
-        if (t87Var2 != null) {
-            this.Z0 = t87Var2.k.send_state;
+        s87 s87Var2 = this.g1;
+        if (s87Var2 != null) {
+            this.Z0 = s87Var2.k.send_state;
         }
         k0(0, z2);
     }
@@ -1462,10 +1462,10 @@ public class mh3 extends gg0 implements ccb, ptb {
         }
         if (dialog instanceof TLRPC.TL_dialogFolder) {
             this.K0 = ((TLRPC.TL_dialogFolder) dialog).folder.id;
-            q39 q39Var = this.f2;
-            if (q39Var != null) {
-                q39Var.H = this;
-                q39Var.h();
+            p39 p39Var = this.f2;
+            if (p39Var != null) {
+                p39Var.H = this;
+                p39Var.h();
             }
         } else {
             this.K0 = 0;
@@ -1489,11 +1489,11 @@ public class mh3 extends gg0 implements ccb, ptb {
                     this.a5 = null;
                 }
             } else {
-                this.a5 = es7.f(this.G0).h(this, es7.j3, new m9d(this, (byte) 1));
+                this.a5 = ds7.f(this.G0).h(this, ds7.j3, new l9d(this, (byte) 1));
             }
         }
         if (this.u0 == null) {
-            this.u0 = new d5d(this);
+            this.u0 = new c5d(this);
         }
         this.l1 = i2;
         this.m1 = 0;
@@ -1536,7 +1536,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         return true;
     }
 
-    public t87 getMessage() {
+    public s87 getMessage() {
         return this.g1;
     }
 
@@ -1557,9 +1557,9 @@ public class mh3 extends gg0 implements ccb, ptb {
         return this.x1;
     }
 
-    public final void h0(TLRPC.TL_forumTopic tL_forumTopic, long j, t87 t87Var, boolean z, boolean z2) {
+    public final void h0(TLRPC.TL_forumTopic tL_forumTopic, long j, s87 s87Var, boolean z, boolean z2) {
         boolean z3;
-        q39 q39Var;
+        p39 p39Var;
         this.O = tL_forumTopic;
         if (tL_forumTopic != null) {
             z3 = true;
@@ -1570,22 +1570,22 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (this.I0 != j) {
             this.y4 = -1;
         }
-        Drawable drawable = t87Var.i2[0];
-        if (drawable instanceof hr4) {
-            ((hr4) drawable).b(tL_forumTopic.icon_color);
+        Drawable drawable = s87Var.i2[0];
+        if (drawable instanceof gr4) {
+            ((gr4) drawable).b(tL_forumTopic.icon_color);
         }
         this.I0 = j;
         this.C4 = System.currentTimeMillis();
-        this.g1 = t87Var;
+        this.g1 = s87Var;
         this.O0 = false;
         this.h0 = z;
-        this.S0 = t87Var.k.date;
+        this.S0 = s87Var.k.date;
         this.U0 = false;
-        this.m1 = t87Var.e1();
-        this.Y0 = t87Var.E4();
-        t87 t87Var2 = this.g1;
-        if (t87Var2 != null) {
-            this.Z0 = t87Var2.k.send_state;
+        this.m1 = s87Var.e1();
+        this.Y0 = s87Var.E4();
+        s87 s87Var2 = this.g1;
+        if (s87Var2 != null) {
+            this.Z0 = s87Var2.k.send_state;
         }
         if (!z2) {
             this.y4 = -1;
@@ -1594,24 +1594,24 @@ public class mh3 extends gg0 implements ccb, ptb {
             this.h1 = tL_forumTopic.groupedMessages;
         }
         TLRPC.TL_forumTopic tL_forumTopic2 = this.O;
-        if (tL_forumTopic2 != null && tL_forumTopic2.id == 1 && (q39Var = this.f2) != null) {
-            q39Var.H = this;
-            q39Var.h();
+        if (tL_forumTopic2 != null && tL_forumTopic2.id == 1 && (p39Var = this.f2) != null) {
+            p39Var.H = this;
+            p39Var.h();
         }
         k0(0, z2);
     }
 
-    public final void i0(int i, t87 t87Var) {
+    public final void i0(int i, s87 s87Var) {
         boolean z;
         boolean z2;
         int i2;
         String str;
         float f;
         TLRPC.MessageMedia messageMedia;
-        ArrayList<TLRPC.PhotoSize> arrayList = t87Var.p0;
-        TLObject tLObject = t87Var.n0;
-        if (t87Var.x4()) {
-            TL_stories.StoryItem storyItem = t87Var.k.media.storyItem;
+        ArrayList<TLRPC.PhotoSize> arrayList = s87Var.p0;
+        TLObject tLObject = s87Var.n0;
+        if (s87Var.x4()) {
+            TL_stories.StoryItem storyItem = s87Var.k.media.storyItem;
             if (storyItem != null && (messageMedia = storyItem.media) != null) {
                 TLRPC.Document document = messageMedia.document;
                 if (document != null) {
@@ -1628,20 +1628,20 @@ public class mh3 extends gg0 implements ccb, ptb {
                 return;
             }
         }
-        TLRPC.PhotoSize S = qe4.S(arrayList);
+        TLRPC.PhotoSize S = pe4.S(arrayList);
         TLRPC.PhotoSize photoSize = null;
         if (S == null) {
-            S = qe4.x(arrayList, 40, false, null, false);
+            S = pe4.x(arrayList, 40, false, null, false);
         }
-        TLRPC.PhotoSize x = qe4.x(arrayList, ol.Z0(false), false, null, true);
+        TLRPC.PhotoSize x = pe4.x(arrayList, ol.Z0(false), false, null, true);
         if (S != x) {
             photoSize = x;
         }
-        if (photoSize == null || !ms3.q(this.G0).d(t87Var)) {
+        if (photoSize == null || !ms3.q(this.G0).d(s87Var)) {
             photoSize = S;
         }
         if (S != null) {
-            if (!this.T1 && !t87.K4(t87Var.k) && !t87Var.g4()) {
+            if (!this.T1 && !s87.K4(s87Var.k) && !s87Var.g4()) {
                 z = false;
             } else {
                 z = true;
@@ -1650,27 +1650,27 @@ public class mh3 extends gg0 implements ccb, ptb {
             int i3 = this.S1;
             if (i3 < 3) {
                 this.S1 = i3 + 1;
-                if ((t87.K4(t87Var.k) || t87Var.g4()) && !t87Var.t2()) {
+                if ((s87.K4(s87Var.k) || s87Var.g4()) && !s87Var.t2()) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
                 this.X1[i] = z2;
-                this.Y1[i] = t87Var.t2();
-                if (t87Var.D == 1 && photoSize != null) {
+                this.Y1[i] = s87Var.t2();
+                if (s87Var.D == 1 && photoSize != null) {
                     i2 = photoSize.size;
                 } else {
                     i2 = 0;
                 }
-                if (t87Var.t2()) {
+                if (s87Var.t2()) {
                     str = "5_5_b";
                 } else {
                     str = "20_20";
                 }
                 ImageReceiver[] imageReceiverArr = this.W1;
-                imageReceiverArr[i].Z(dr5.f(photoSize, tLObject), str, dr5.f(S, tLObject), str, null, i2, null, t87Var, 0);
+                imageReceiverArr[i].Z(cr5.f(photoSize, tLObject), str, cr5.f(S, tLObject), str, null, i2, null, s87Var, 0);
                 ImageReceiver imageReceiver = imageReceiverArr[i];
-                if (t87Var.g4()) {
+                if (s87Var.g4()) {
                     f = 18.0f;
                 } else {
                     f = 2.0f;
@@ -1683,7 +1683,7 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     @Override
     public final void invalidate() {
-        if (hib.x1) {
+        if (gib.x1) {
             return;
         }
         super.invalidate();
@@ -1691,7 +1691,7 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     @Override
     public final void invalidateDrawable(Drawable drawable) {
-        if (drawable != this.z1 && drawable != xtb.u1) {
+        if (drawable != this.z1 && drawable != wtb.u1) {
             super.invalidateDrawable(drawable);
         } else {
             invalidate(drawable.getBounds());
@@ -1699,59 +1699,59 @@ public class mh3 extends gg0 implements ccb, ptb {
     }
 
     public final void j0() {
-        q39 q39Var = this.f2;
-        if (q39Var != null) {
+        p39 p39Var = this.f2;
+        if (p39Var != null) {
             if (this.Q) {
-                q39Var.K = ol.M(24.0f);
+                p39Var.K = ol.M(24.0f);
                 this.f2.L = ol.M(24.0f);
                 this.f2.M = 0.0f;
             } else {
                 eh3 eh3Var = this.v0;
                 RectF rectF = eh3Var.F;
                 RectF rectF2 = eh3Var.F;
-                q39Var.K = rectF.centerY();
+                p39Var.K = rectF.centerY();
                 this.f2.L = rectF2.centerX();
                 this.f2.M = rectF2.width() / 2.0f;
-                if (!zg7.s1(this.G0).O1().h.isEmpty()) {
+                if (!yg7.s1(this.G0).O1().h.isEmpty()) {
                     this.f2.M -= ol.O(3.5f);
                 }
-                q39 q39Var2 = this.f2;
+                p39 p39Var2 = this.f2;
                 this.Z1.q();
-                q39Var2.getClass();
+                p39Var2.getClass();
             }
-            q39 q39Var3 = this.f2;
-            if (!q39Var3.E && q39Var3.I != null) {
-                AnimatorSet animatorSet = q39Var3.B;
+            p39 p39Var3 = this.f2;
+            if (!p39Var3.E && p39Var3.I != null) {
+                AnimatorSet animatorSet = p39Var3.B;
                 if (animatorSet != null) {
                     animatorSet.removeAllListeners();
-                    q39Var3.B.cancel();
+                    p39Var3.B.cancel();
                 }
-                q39Var3.E = true;
-                q39Var3.F = true;
-                q39Var3.D = 0.0f;
-                q39Var3.I.getTranslationY();
+                p39Var3.E = true;
+                p39Var3.F = true;
+                p39Var3.D = 0.0f;
+                p39Var3.I.getTranslationY();
                 Typeface typeface = ol.a;
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new o39(q39Var3, (byte) 3));
+                ofFloat.addUpdateListener(new n39(p39Var3, (byte) 3));
                 ofFloat.setInterpolator(j63.h);
                 ofFloat.setDuration(250L);
                 ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat2.addUpdateListener(new o39(q39Var3, (byte) 4));
+                ofFloat2.addUpdateListener(new n39(p39Var3, (byte) 4));
                 j63 j63Var = j63.j;
                 ofFloat2.setInterpolator(j63Var);
                 ofFloat2.setDuration(150L);
                 ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-                ofFloat3.addUpdateListener(new o39(q39Var3, (byte) 5));
+                ofFloat3.addUpdateListener(new n39(p39Var3, (byte) 5));
                 ofFloat3.setInterpolator(j63Var);
                 ofFloat3.setDuration(135L);
                 AnimatorSet animatorSet2 = new AnimatorSet();
-                q39Var3.B = animatorSet2;
-                animatorSet2.addListener(new kb8(q39Var3, (byte) 26));
+                p39Var3.B = animatorSet2;
+                animatorSet2.addListener(new jb8(p39Var3, (byte) 26));
                 AnimatorSet animatorSet3 = new AnimatorSet();
                 animatorSet3.playSequentially(ofFloat2, ofFloat3);
                 animatorSet3.setStartDelay(180L);
-                q39Var3.B.playTogether(ofFloat, animatorSet3);
-                q39Var3.B.start();
+                p39Var3.B.playTogether(ofFloat, animatorSet3);
+                p39Var3.B.start();
             }
         }
     }
@@ -1768,7 +1768,7 @@ public class mh3 extends gg0 implements ccb, ptb {
         TL_account.RequirementToContact requirementToContact;
         boolean z2;
         if (this.a5 != null && this.g2 != null) {
-            requirementToContact = zg7.s1(this.G0).O2(this.g2.id);
+            requirementToContact = yg7.s1(this.G0).O2(this.g2.id);
         } else {
             requirementToContact = null;
         }
@@ -1830,7 +1830,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }
@@ -1888,10 +1888,10 @@ public class mh3 extends gg0 implements ccb, ptb {
             imageReceiverArr[i].K();
             i++;
         }
-        l79 l79Var = this.z1;
-        if (l79Var != null) {
-            l79Var.stop();
-            this.z1.O(true, 0.0f);
+        k79 k79Var = this.z1;
+        if (k79Var != null) {
+            k79Var.stop();
+            this.z1.P(true, 0.0f);
             this.z1.setCallback(null);
             this.z1 = null;
             this.A1 = false;
@@ -1923,15 +1923,15 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        q39 q39Var;
+        p39 p39Var;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (Y() && (q39Var = this.f2) != null && mka.l1 && q39Var.J == 0.0f) {
+        if (Y() && (p39Var = this.f2) != null && lka.l1 && p39Var.J == 0.0f) {
             accessibilityNodeInfo.setVisibleToUser(false);
         } else {
             accessibilityNodeInfo.addAction(16);
             accessibilityNodeInfo.addAction(32);
             if (!Y() && this.E4 != null) {
-                accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296262, pf6.M0(2131754936, null)));
+                accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296262, of6.M0(2131754936, null)));
             }
         }
         za zaVar = this.r2;
@@ -1964,7 +1964,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             if (this.r2 != null) {
                 byte b2 = this.J;
                 boolean z2 = this.s2;
-                if (!z2 && !mka.k1) {
+                if (!z2 && !lka.k1) {
                     b = 27;
                 } else {
                     b = 29;
@@ -1974,11 +1974,11 @@ public class mh3 extends gg0 implements ccb, ptb {
                     i6 = ol.M(8.0f);
                     M = (getMeasuredHeight() - this.r2.getMeasuredHeight()) >> 1;
                 } else {
-                    if (pf6.a0) {
+                    if (of6.a0) {
                         M2 = (i3 - i) - M2;
                     }
                     float f = this.V;
-                    if (!z2 && !mka.k1) {
+                    if (!z2 && !lka.k1) {
                         i5 = 0;
                     } else {
                         i5 = 6;
@@ -1999,7 +1999,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             try {
                 y();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }
@@ -2019,12 +2019,12 @@ public class mh3 extends gg0 implements ccb, ptb {
         if (this.Q) {
             int size = View.MeasureSpec.getSize(i);
             boolean z = this.s2;
-            if (!z && !mka.k1) {
+            if (!z && !lka.k1) {
                 b = this.K;
             } else {
                 b = this.L;
             }
-            if (V() && ((!z && !mka.k1) || Z())) {
+            if (V() && ((!z && !lka.k1) || Z())) {
                 if (Z()) {
                     b2 = this.N;
                 } else {
@@ -2051,7 +2051,7 @@ public class mh3 extends gg0 implements ccb, ptb {
     @Override
     public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         int length;
-        t87 captionMessage;
+        s87 captionMessage;
         TLRPC.User X1;
         super.onPopulateAccessibilityEvent(accessibilityEvent);
         StringBuilder sb = new StringBuilder();
@@ -2060,33 +2060,33 @@ public class mh3 extends gg0 implements ccb, ptb {
             sb.append(str);
             sb.append(". ");
         } else if (this.K0 == 1) {
-            sb.append(pf6.M0(2131754121, null));
+            sb.append(of6.M0(2131754121, null));
             sb.append(". ");
         } else {
             if (this.i2 != null) {
-                sb.append(pf6.M0(2131754772, null));
+                sb.append(of6.M0(2131754772, null));
                 sb.append(". ");
             }
             if (this.Q && this.O != null) {
-                sb.append(pf6.M0(2131754741, null));
+                sb.append(of6.M0(2131754741, null));
                 sb.append(". ");
                 sb.append(this.O.title);
                 sb.append(". ");
             } else {
                 TLRPC.User user = this.g2;
                 if (user != null) {
-                    if (mhc.B(user)) {
-                        sb.append(pf6.M0(2131745980, null));
-                    } else if (mhc.u(this.g2)) {
-                        sb.append(pf6.M0(2131754237, null));
+                    if (lhc.B(user)) {
+                        sb.append(of6.M0(2131745980, null));
+                    } else if (lhc.u(this.g2)) {
+                        sb.append(of6.M0(2131754237, null));
                     } else {
                         if (this.g2.bot) {
-                            sb.append(pf6.M0(2131753141, null));
+                            sb.append(of6.M0(2131753141, null));
                             sb.append(". ");
                         }
                         TLRPC.User user2 = this.g2;
                         if (user2.self) {
-                            sb.append(pf6.M0(2131745616, null));
+                            sb.append(of6.M0(2131745616, null));
                         } else {
                             sb.append(ix2.m(0, user2.first_name, user2.last_name));
                         }
@@ -2096,9 +2096,9 @@ public class mh3 extends gg0 implements ccb, ptb {
                     TLRPC.Chat chat = this.h2;
                     if (chat != null) {
                         if (chat.broadcast) {
-                            sb.append(pf6.M0(2131754900, null));
+                            sb.append(of6.M0(2131754900, null));
                         } else {
-                            sb.append(pf6.M0(2131754872, null));
+                            sb.append(of6.M0(2131754872, null));
                         }
                         sb.append(". ");
                         sb.append(this.h2.title);
@@ -2108,45 +2108,45 @@ public class mh3 extends gg0 implements ccb, ptb {
             }
         }
         if (this.k4) {
-            sb.append(pf6.M0(2131754734, null));
+            sb.append(of6.M0(2131754734, null));
             sb.append(". ");
         }
         if (this.a1) {
-            sb.append(pf6.M0(2131754824, null));
+            sb.append(of6.M0(2131754824, null));
             sb.append(". ");
         }
         if (a0()) {
-            sb.append(pf6.M0(2131754736, null));
+            sb.append(of6.M0(2131754736, null));
             sb.append(". ");
         }
         int i = this.T0;
         if (i > 0) {
-            sb.append(pf6.G(i, "NewMessages", new Object[0]));
+            sb.append(of6.G(i, "NewMessages", new Object[0]));
             sb.append(". ");
         }
         int i2 = this.V0;
         if (i2 > 0) {
-            sb.append(pf6.G(i2, "AccDescrMentionCount", new Object[0]));
+            sb.append(of6.G(i2, "AccDescrMentionCount", new Object[0]));
             sb.append(". ");
         }
         if (this.W0 > 0) {
-            sb.append(pf6.M0(2131754836, null));
+            sb.append(of6.M0(2131754836, null));
             sb.append(". ");
         }
-        t87 t87Var = this.g1;
-        if (t87Var != null && this.K0 == 0) {
+        s87 s87Var = this.g1;
+        if (s87Var != null && this.K0 == 0) {
             int i3 = this.S0;
             if (i3 == 0) {
-                i3 = t87Var.k.date;
+                i3 = s87Var.k.date;
             }
-            String s = pf6.s(i3, true);
+            String s = of6.s(i3, true);
             if (this.g1.N3()) {
-                sb.append(pf6.a0("AccDescrSentDate", null, 2131754760, s));
+                sb.append(of6.a0("AccDescrSentDate", null, 2131754760, s));
             } else {
-                sb.append(pf6.a0("AccDescrReceivedDate", null, 2131754784, s));
+                sb.append(of6.a0("AccDescrReceivedDate", null, 2131754784, s));
             }
             sb.append(". ");
-            if (this.h2 != null && !this.g1.N3() && this.g1.p3() && this.g1.k.action == null && (X1 = zg7.s1(this.G0).X1(Long.valueOf(this.g1.k.from_id.user_id))) != null) {
+            if (this.h2 != null && !this.g1.N3() && this.g1.p3() && this.g1.k.action == null && (X1 = yg7.s1(this.G0).X1(Long.valueOf(this.g1.k.from_id.user_id))) != null) {
                 sb.append(ix2.m(0, X1.first_name, X1.last_name));
                 sb.append(". ");
             }
@@ -2215,8 +2215,8 @@ public class mh3 extends gg0 implements ccb, ptb {
         super.requestLayout();
     }
 
-    public void setArchivedPullAnimation(q39 q39Var) {
-        this.f2 = q39Var;
+    public void setArchivedPullAnimation(p39 p39Var) {
+        this.f2 = p39Var;
     }
 
     public void setBottomClip(int i) {
@@ -2278,7 +2278,7 @@ public class mh3 extends gg0 implements ccb, ptb {
             return;
         }
         if (this.J1 == null) {
-            this.J1 = new nqb(pf6.M0(2131752996, null), 14.0f, ol.o());
+            this.J1 = new mqb(of6.M0(2131752996, null), 14.0f, ol.o());
         }
         this.F1 = z;
         this.G1.c(false);
@@ -2321,12 +2321,12 @@ public class mh3 extends gg0 implements ccb, ptb {
             return;
         }
         this.x1 = f;
-        l79 l79Var = this.z1;
+        k79 k79Var = this.z1;
         boolean z = true;
-        if (l79Var != null && f == 0.0f) {
-            l79Var.O(true, 0.0f);
+        if (k79Var != null && f == 0.0f) {
+            k79Var.P(true, 0.0f);
             this.A1 = false;
-            this.n1 = mka.l1;
+            this.n1 = lka.l1;
             this.C1 = 0.0f;
             this.y1 = false;
         }
@@ -2344,7 +2344,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                 z = false;
             }
             this.B1 = z;
-            if (z2 != z && this.n1 == mka.l1) {
+            if (z2 != z && this.n1 == lka.l1) {
                 try {
                     performHapticFeedback(3, 2);
                 } catch (Exception unused) {
@@ -2372,7 +2372,7 @@ public class mh3 extends gg0 implements ccb, ptb {
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -2392,27 +2392,27 @@ public class mh3 extends gg0 implements ccb, ptb {
 
     public final void z() {
         TLRPC.Message message;
-        t87 t87Var = this.g1;
-        if (t87Var != null && (message = t87Var.k) != null) {
+        s87 s87Var = this.g1;
+        if (s87Var != null && (message = s87Var.k) != null) {
             TLRPC.MessageAction messageAction = message.action;
             if ((messageAction instanceof TLRPC.TL_messageActionSetChatTheme) && this.Y0) {
                 qg2 e = qg2.e(this.G0);
                 long j = this.I0;
                 TLRPC.ChatTheme chatTheme = ((TLRPC.TL_messageActionSetChatTheme) messageAction).theme;
-                e.q(j, avb.c(chatTheme), chatTheme, false);
+                e.q(j, zub.c(chatTheme), chatTheme, false);
             }
         }
     }
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (hib.x1) {
+        if (gib.x1) {
             return;
         }
         super.invalidate(i, i2, i3, i4);
     }
 
     public mh3(Context context, boolean z) {
-        this(null, context, z, ygc.t0, null);
+        this(null, context, z, xgc.t0, null);
     }
 }

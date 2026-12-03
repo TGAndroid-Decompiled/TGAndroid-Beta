@@ -1,5 +1,5 @@
 package defpackage;
-public final class j83 extends a6b {
+public final class j83 extends z5b {
     public final Object b;
     public final int c;
 

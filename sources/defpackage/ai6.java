@@ -1,61 +1,18 @@
 package defpackage;
+public enum ai6 implements gv7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
+    
+    public final byte a;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class ai6 {
-    public final String a;
-    public final LocusId b;
-
-    public ai6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = ds.c(str);
-                return;
-            } else {
-                this.b = null;
-                return;
-            }
-        }
-        of6.i("id cannot be empty");
-        throw null;
+    ai6(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ai6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((ai6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

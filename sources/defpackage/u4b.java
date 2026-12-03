@@ -1,139 +1,102 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.SpannableString;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class u4b extends LinearLayout implements as7 {
-    public long a;
-    public final int b;
-    public final gi2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class u4b extends lz0 implements zr7 {
+    public final long O1;
+    public final as0 P1;
+    public final FrameLayout Q1;
+    public final lm4 R1;
+    public Runnable S1;
+    public final TLRPC.InputPeer T1;
+    public final boolean U1;
+    public kfc V1;
+    public boolean W1;
 
-    public u4b(int i, stb stbVar, Context context) {
-        super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = ygc.h(i).e();
-        setOrientation(1);
-        setGravity(21);
-        TextView textView = new TextView(context);
-        int i2 = xtb.G6;
-        vub.X(textView, i2, stbVar);
-        wt2.r(13.0f, 1, 2131744798, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(ol.o());
-        addView(textView, tye.r(-2, -2, 5));
-        gi2 gi2Var = new gi2(this, context, context.getResources().getDrawable(2131232779).mutate());
-        this.c = gi2Var;
-        gi2Var.n = true;
-        gi2Var.getDrawable().r(false, true);
-        gi2Var.setTypeface(ol.o());
-        vub.U(gi2Var, i2, stbVar);
-        gi2Var.setTextSize(ol.M(13.0f));
-        gi2Var.setGravity(5);
-        gi2Var.setPadding(ol.M(19.0f), 0, 0, 0);
-        addView(gi2Var, tye.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(ol.M(15.0f), ol.M(4.0f), ol.M(15.0f), ol.M(4.0f));
+    public u4b(android.content.Context r17, defpackage.rtb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u4b.<init>(android.content.Context, rtb, long, int, java.lang.String, java.lang.Runnable, long):void");
     }
 
-    public final void a(boolean z) {
-        boolean z2;
-        long j;
-        boolean z3;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        c3b v = c3b.v(i, false);
-        gi2 gi2Var = this.c;
-        gi2Var.a();
-        if (this.a == ygc.h(i).e()) {
-            z3 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = iu0.g(i).h(this.a, false);
-            if (h != null && h.status != null) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
-                j = tL_starsRevenueStatus.current_balance.amount;
-            } else {
-                j = 0;
-            }
-            z3 = z2;
+    @Override
+    public final kc9 B0(lc9 lc9Var) {
+        kfc kfcVar = new kfc(this.j1, getContext(), this.a, 0, true, new qn8(this, (byte) 27), this.H0);
+        this.V1 = kfcVar;
+        return kfcVar;
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        ds7.f(this.a).n(this, ds7.w3);
+        ds7.f(this.a).n(this, ds7.z3);
+    }
+
+    @Override
+    public final CharSequence E0() {
+        as0 as0Var = this.P1;
+        if (as0Var == null) {
+            return null;
         }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new dja(this, (byte) 11));
-            this.f.addListener(new rb9(this, (byte) 21));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (z3) {
-            if (this.d == null) {
-                SpannableString spannableString = new SpannableString("x");
-                this.d = spannableString;
-                spannableString.setSpan(new ye6(ol.M(48.0f), gi2Var), 0, this.d.length(), 33);
-            }
-            gi2Var.c(this.d, z, true);
-            this.e = -1L;
-            return;
-        }
-        gi2Var.setText(pf6.E(j, ' '));
-        this.e = j;
+        return ((TextView) as0Var.b).getText();
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.z3) {
-            a(true);
-        } else if (i == es7.D3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
+        Runnable runnable;
+        if (i == ds7.w3 || i == ds7.z3) {
+            kfc kfcVar = this.V1;
+            if (kfcVar != null) {
+                kfcVar.O(true);
+            }
+            long j = b3b.v(this.a, false).m().amount;
+            long j2 = this.O1;
+            ((TextView) this.P1.b).setText(of6.H(',', "StarsNeededTitle", (int) (j2 - j)));
+            hz0 hz0Var = this.k1;
+            if (hz0Var != null) {
+                hz0Var.setTitle(E0());
+            }
+            if (j >= j2 && (runnable = this.S1) != null) {
+                runnable.run();
+                this.S1 = null;
+                dismiss();
+            }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        es7.f(i).b(this, es7.z3);
-        es7.f(i).b(this, es7.D3);
+    public final void dismiss() {
+        super.dismiss();
+        as0 as0Var = this.P1;
+        if (as0Var != null) {
+            ((zv4) as0Var.c).setPaused(true);
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        es7.f(i).n(this, es7.z3);
-        es7.f(i).n(this, es7.D3);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
+    public final void show() {
+        ns1 ns1Var;
+        if (!this.U1) {
+            wt2.v(null, 2131747111, new b41(m21.a(getContext()), this.H0), 2131624223, 36);
+        } else if (b3b.v(this.a, false).m().amount >= this.O1) {
+            Runnable runnable = this.S1;
+            if (runnable != null) {
+                runnable.run();
+                this.S1 = null;
+            }
+        } else {
+            e Q = LaunchActivity.Q();
+            if (Q instanceof bw1) {
+                bw1 bw1Var = (bw1) Q;
+                if (bw1Var.X7() && (ns1Var = bw1Var.a0) != null) {
+                    ns1Var.V();
+                }
+            }
+            super.show();
+            ds7.f(this.a).b(this, ds7.w3);
+            ds7.f(this.a).b(this, ds7.z3);
         }
     }
 }

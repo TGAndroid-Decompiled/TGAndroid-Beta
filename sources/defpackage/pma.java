@@ -1,31 +1,17 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class pma implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ona b;
-    public final uoa c;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class pma extends ScrollSlidingTextTabStrip {
+    public final toa q0;
 
-    public pma(uoa uoaVar, ona onaVar, byte b) {
-        this.a = b;
-        this.c = uoaVar;
-        this.b = onaVar;
+    public pma(toa toaVar, Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        this.q0 = toaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ona onaVar = this.b;
-        uoa uoaVar = this.c;
-        switch (b) {
-            case 0:
-                uoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                onaVar.h.invalidate();
-                return;
-            default:
-                uoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                onaVar.h.invalidate();
-                return;
-        }
+    public final int e(int i) {
+        return this.q0.c1(i);
     }
 }

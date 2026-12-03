@@ -1,58 +1,31 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class kv8 extends v86 {
-    public final ProfileActivity I;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kv8 implements RequestDelegate {
+    public final byte a;
+    public final mv8 b;
 
-    public kv8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+    public kv8(mv8 mv8Var, byte b) {
+        this.a = b;
+        this.b = mv8Var;
     }
 
     @Override
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.d2();
-            boolean z = true;
-            if (!profileActivity.p2) {
-                if (top > i) {
-                    if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !ol.B1() && ((!profileActivity.o2 && !ol.P1()) || profileActivity.J0)) {
-                        if (profileActivity.K2 != null) {
-                            z = false;
-                        }
-                        profileActivity.p2 = z;
-                    }
-                    i = top;
-                }
-            } else if (i >= top) {
-                profileActivity.p2 = false;
-                i = top;
-            } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                i /= 2;
-            }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        mv8 mv8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                mv8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new kv8(mv8Var, (byte) 1));
+                return;
+            default:
+                mv8Var.c.getMessagesController().Z2(true);
+                return;
         }
-        if (profileActivity.O1 && !profileActivity.a.Q0) {
-            return 0;
-        }
-        return super.n0(i, dj2Var, md9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        if (this.I.r0 != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void y0(md9 md9Var, int[] iArr) {
-        super.y0(md9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.Z6;
-        iArr[0] = Math.max(i, this.I.c2());
     }
 }

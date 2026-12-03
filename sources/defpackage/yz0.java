@@ -10,10 +10,10 @@ public final class yz0 {
     public final Object f;
     public final Object g;
 
-    public yz0(oqb oqbVar, int i, yz0 yz0Var, ng3 ng3Var, boolean z) {
+    public yz0(nqb nqbVar, int i, yz0 yz0Var, ng3 ng3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = oqbVar;
+        this.e = nqbVar;
         this.b = i;
         this.a = z;
         this.f = yz0Var;

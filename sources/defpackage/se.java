@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class se implements qic {
+public final class se implements pic {
     public final byte a = 0;
     public final long b;
     public final int c;
@@ -20,13 +20,13 @@ public final class se implements qic {
     public final Object g;
     public final Serializable h;
 
-    public se(int i, long j, stb stbVar, qic qicVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public se(int i, long j, rtb rtbVar, pic picVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.c = i;
         this.d = arrayList;
         this.b = j;
         this.e = activity;
-        this.f = stbVar;
-        this.g = qicVar;
+        this.f = rtbVar;
+        this.g = picVar;
         this.h = hashMap;
     }
 
@@ -43,13 +43,13 @@ public final class se implements qic {
             case 0:
                 ArrayList arrayList = (ArrayList) obj5;
                 Activity activity = (Activity) obj4;
-                stb stbVar = (stb) obj3;
-                qic qicVar = (qic) obj2;
+                rtb rtbVar = (rtb) obj3;
+                pic picVar = (pic) obj2;
                 HashMap hashMap = (HashMap) serializable;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 int i = this.c;
                 if (booleanValue) {
-                    SharedPreferences.Editor edit = zg7.s1(i).Y3.edit();
+                    SharedPreferences.Editor edit = yg7.s1(i).Y3.edit();
                     int size = arrayList.size();
                     int i2 = 0;
                     while (i2 < size) {
@@ -57,18 +57,18 @@ public final class se implements qic {
                         i2++;
                         Long l = (Long) obj6;
                         long longValue = l.longValue();
-                        long M1 = zg7.s1(i).M1(longValue);
+                        long M1 = yg7.s1(i).M1(longValue);
                         if (M1 <= 0 && longValue > 0) {
-                            M1 = uh3.j(zg7.s1(i).O2(longValue));
+                            M1 = uh3.j(yg7.s1(i).O2(longValue));
                         }
-                        edit.putLong(op8.n(longValue, "ask_paid_message_", "_price"), M1);
-                        c3b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                        edit.putLong(np8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        b3b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
                     }
                     edit.apply();
                 }
-                xe xeVar = new xe(i, this.b, stbVar, qicVar, activity, arrayList, hashMap);
-                if (!c3b.v(i, false).e) {
-                    c3b v = c3b.v(i, false);
+                xe xeVar = new xe(i, this.b, rtbVar, picVar, activity, arrayList, hashMap);
+                if (!b3b.v(i, false).e) {
+                    b3b v = b3b.v(i, false);
                     v.e = false;
                     v.n(xeVar, false, true);
                     v.e = true;
@@ -99,7 +99,7 @@ public final class se implements qic {
                 String str2 = LaunchActivity.C1;
                 TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
                 int i3 = this.c;
-                tL_messages_toggleBotInAttachMenu.bot = zg7.s1(i3).o1(this.b);
+                tL_messages_toggleBotInAttachMenu.bot = yg7.s1(i3).o1(this.b);
                 tL_messages_toggleBotInAttachMenu.enabled = true;
                 tL_messages_toggleBotInAttachMenu.write_allowed = true;
                 ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new cu((LaunchActivity) obj5, i3, (rl3) obj4, (e) obj3, (TLRPC.User) obj2, (String) serializable), 66);

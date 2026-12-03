@@ -15,33 +15,33 @@ import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ze3 extends LinearLayout implements ptb {
+public final class ze3 extends LinearLayout implements otb {
     public int E;
-    public final nub a;
-    public v86 b;
+    public final mub a;
+    public u86 b;
     public final cg2 c;
-    public final l79 d;
-    public final qqb e;
-    public final qqb f;
+    public final k79 d;
+    public final pqb e;
+    public final pqb f;
     public int h;
     public final byte n;
     public byte r;
     public Boolean s;
-    public wtb w;
+    public vtb w;
     public boolean x;
     public eg0 y;
 
     public ze3(Context context, e eVar, int i) {
         super(context);
         int i2;
-        v86 v86Var;
+        u86 u86Var;
         this.b = null;
         this.h = -1;
         this.s = null;
         this.n = i;
         setOrientation(1);
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, tye.c(-2.0f, -1));
+        addView(frameLayout, sye.c(-2.0f, -1));
         int currentAccount = eVar.getCurrentAccount();
         if (i != 0 && i != -1) {
             i2 = 1;
@@ -50,81 +50,81 @@ public final class ze3 extends LinearLayout implements ptb {
         }
         cg2 cg2Var = new cg2(currentAccount, 0L, null, i2);
         this.c = cg2Var;
-        nub nubVar = new nub(getContext(), null, (byte) 5);
-        this.a = nubVar;
-        nubVar.setAdapter(cg2Var);
-        nubVar.setSelectorDrawableColor(0);
-        nubVar.setClipChildren(false);
-        nubVar.setClipToPadding(false);
-        nubVar.setHasFixedSize(true);
-        nubVar.setItemAnimator(null);
-        nubVar.setNestedScrollingEnabled(false);
+        mub mubVar = new mub(getContext(), null, (byte) 5);
+        this.a = mubVar;
+        mubVar.setAdapter(cg2Var);
+        mubVar.setSelectorDrawableColor(0);
+        mubVar.setClipChildren(false);
+        mubVar.setClipToPadding(false);
+        mubVar.setHasFixedSize(true);
+        mubVar.setItemAnimator(null);
+        mubVar.setNestedScrollingEnabled(false);
         b();
-        nubVar.setFocusable(false);
-        nubVar.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        nubVar.setOnItemClickListener(new l0(this, eVar, (byte) 11));
-        ln4 ln4Var = new ln4(getContext(), null);
-        ln4Var.setViewType(14);
-        ln4Var.setVisibility(0);
+        mubVar.setFocusable(false);
+        mubVar.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
+        mubVar.setOnItemClickListener(new l0(this, eVar, (byte) 11));
+        kn4 kn4Var = new kn4(getContext(), null);
+        kn4Var.setViewType(14);
+        kn4Var.setVisibility(0);
         if (i != 0 && i != -1) {
-            frameLayout.addView(ln4Var, tye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(nubVar, tye.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(kn4Var, sye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(mubVar, sye.d(-1, -2.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         } else {
-            frameLayout.addView(ln4Var, tye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
-            frameLayout.addView(nubVar, tye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(kn4Var, sye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
+            frameLayout.addView(mubVar, sye.d(-1, 104.0f, 8388611, 0.0f, 8.0f, 0.0f, 8.0f));
         }
-        nubVar.setEmptyView(ln4Var);
-        nubVar.X1 = true;
-        nubVar.Y1 = false;
+        mubVar.setEmptyView(kn4Var);
+        mubVar.X1 = true;
+        mubVar.Y1 = false;
         if (i == 0) {
-            l79 l79Var = new l79(2131624237, ol.M(28.0f), ol.M(28.0f), true, null);
-            this.d = l79Var;
-            l79Var.h = true;
-            l79Var.a0 = true;
-            l79Var.j();
-            qqb qqbVar = new qqb(context);
-            this.e = qqbVar;
-            int i3 = xtb.i6;
-            eg0 f0 = xtb.f0(xtb.w0(null, i3, false), 2, -1);
-            rub M = vub.M(i3);
-            qqbVar.setBackground(f0);
-            vub.j(qqbVar, f0, null, M, null);
-            addView(qqbVar, tye.c(-2.0f, -1));
-            qqb qqbVar2 = new qqb(context);
-            this.f = qqbVar2;
-            qqbVar2.o(2131232105, pf6.M0(2131745206, null), false);
-            addView(qqbVar2, tye.c(-2.0f, -1));
-            qqbVar.setOnClickListener(new xe3(this, eVar, (byte) 0));
-            l79Var.h = true;
-            qqbVar2.setOnClickListener(new r91(eVar, (byte) 27));
-            if (!xtb.i1()) {
-                l79Var.H(l79Var.e[0] - 1);
-                qqbVar.p(pf6.M0(2131745182, null), l79Var, true);
-                qqbVar.x += 2;
+            k79 k79Var = new k79(2131624237, ol.M(28.0f), ol.M(28.0f), true, null);
+            this.d = k79Var;
+            k79Var.h = true;
+            k79Var.a0 = true;
+            k79Var.j();
+            pqb pqbVar = new pqb(context);
+            this.e = pqbVar;
+            int i3 = wtb.i6;
+            eg0 f0 = wtb.f0(wtb.w0(null, i3, false), 2, -1);
+            qub M = uub.M(i3);
+            pqbVar.setBackground(f0);
+            uub.j(pqbVar, f0, null, M, null);
+            addView(pqbVar, sye.c(-2.0f, -1));
+            pqb pqbVar2 = new pqb(context);
+            this.f = pqbVar2;
+            pqbVar2.o(2131232105, of6.M0(2131745206, null), false);
+            addView(pqbVar2, sye.c(-2.0f, -1));
+            pqbVar.setOnClickListener(new xe3(this, eVar, (byte) 0));
+            k79Var.h = true;
+            pqbVar2.setOnClickListener(new r91(eVar, (byte) 27));
+            if (!wtb.i1()) {
+                k79Var.I(k79Var.e[0] - 1);
+                pqbVar.p(of6.M0(2131745182, null), k79Var, true);
+                pqbVar.x += 2;
             } else {
-                qqbVar.p(pf6.M0(2131745181, null), l79Var, true);
-                qqbVar.x += 2;
+                pqbVar.p(of6.M0(2131745181, null), k79Var, true);
+                pqbVar.x += 2;
             }
         }
-        if (!hw6.d0(eVar.getCurrentAccount()).B0.isEmpty()) {
-            ArrayList arrayList = new ArrayList(hw6.d0(eVar.getCurrentAccount()).B0);
+        if (!gw6.d0(eVar.getCurrentAccount()).B0.isEmpty()) {
+            ArrayList arrayList = new ArrayList(gw6.d0(eVar.getCurrentAccount()).B0);
             if (i == 0) {
                 h14 h14Var = new h14(eVar.getCurrentAccount());
                 h14Var.e = "🎨";
-                h14Var.c = avb.d("🎨");
+                h14Var.c = zub.d("🎨");
                 h14Var.d = TLRPC.ChatTheme.ofEmoticon(h14Var.e);
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                 String string = sharedPreferences.getString("lastDayCustomTheme", null);
                 int i4 = sharedPreferences.getInt("lastDayCustomThemeAccentId", -1);
                 int i5 = 99;
                 String str = "Blue";
-                if (string != null && xtb.O0(string) != null) {
+                if (string != null && wtb.O0(string) != null) {
                     if (i4 == -1) {
-                        i4 = xtb.O0(string).g0;
+                        i4 = wtb.O0(string).g0;
                     }
                 } else {
                     string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    wtb O0 = xtb.O0(string);
+                    vtb O0 = wtb.O0(string);
                     if (O0 == null) {
                         i4 = 99;
                         string = "Blue";
@@ -140,13 +140,13 @@ public final class ze3 extends LinearLayout implements ptb {
                 String string2 = sharedPreferences.getString("lastDarkCustomTheme", null);
                 int i6 = sharedPreferences.getInt("lastDarkCustomThemeAccentId", -1);
                 String str2 = "Dark Blue";
-                if (string2 != null && xtb.O0(string2) != null) {
+                if (string2 != null && wtb.O0(string2) != null) {
                     if (i6 == -1) {
-                        i6 = xtb.O0(str).g0;
+                        i6 = wtb.O0(str).g0;
                     }
                 } else {
                     string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    wtb O02 = xtb.O0(string2);
+                    vtb O02 = wtb.O0(string2);
                     if (O02 == null) {
                         i6 = 0;
                         string2 = "Dark Blue";
@@ -161,18 +161,18 @@ public final class ze3 extends LinearLayout implements ptb {
                     str2 = string2;
                 }
                 g14 g14Var = new g14();
-                g14Var.a = xtb.O0(str);
+                g14Var.a = wtb.O0(str);
                 g14Var.e = i5;
                 h14Var.f.add(g14Var);
                 h14Var.f.add(null);
                 g14 g14Var2 = new g14();
-                g14Var2.a = xtb.O0(str2);
+                g14Var2.a = wtb.O0(str2);
                 g14Var2.e = i6;
                 h14Var.f.add(g14Var2);
                 h14Var.f.add(null);
                 h14Var.m(eVar.getCurrentAccount());
                 dg2 dg2Var = new dg2(h14Var);
-                dg2Var.c = xtb.i1() ? 0 : 2;
+                dg2Var.c = wtb.i1() ? 0 : 2;
                 arrayList.add(dg2Var);
             }
             cg2Var.d = arrayList;
@@ -182,8 +182,8 @@ public final class ze3 extends LinearLayout implements ptb {
         c();
         updateColors();
         int i7 = this.h;
-        if (i7 >= 0 && (v86Var = this.b) != null) {
-            v86Var.g1(i7, ol.M(16.0f));
+        if (i7 >= 0 && (u86Var = this.b) != null) {
+            u86Var.g1(i7, ol.M(16.0f));
         }
     }
 
@@ -191,29 +191,29 @@ public final class ze3 extends LinearLayout implements ptb {
         ArrayList arrayList;
         byte b;
         byte b2;
-        this.w = xtb.I;
-        this.x = xtb.i1();
+        this.w = wtb.I;
+        this.x = wtb.i1();
         byte b3 = 2;
         byte b4 = this.n;
         if (b4 != 0 && b4 != -1) {
-            if (xtb.I.k().equals("Blue")) {
+            if (wtb.I.k().equals("Blue")) {
                 this.r = (byte) 0;
-            } else if (xtb.I.k().equals("Day")) {
+            } else if (wtb.I.k().equals("Day")) {
                 this.r = (byte) 1;
-            } else if (xtb.I.k().equals("Night")) {
+            } else if (wtb.I.k().equals("Night")) {
                 this.r = (byte) 2;
-            } else if (xtb.I.k().equals("Dark Blue")) {
+            } else if (wtb.I.k().equals("Dark Blue")) {
                 this.r = (byte) 3;
             } else {
-                if (xtb.i1() && ((b2 = this.r) == 2 || b2 == 3)) {
+                if (wtb.i1() && ((b2 = this.r) == 2 || b2 == 3)) {
                     this.r = (byte) 0;
                 }
-                if (!xtb.i1() && ((b = this.r) == 0 || b == 1)) {
+                if (!wtb.i1() && ((b = this.r) == 0 || b == 1)) {
                     this.r = (byte) 2;
                 }
             }
         } else {
-            if (xtb.i1()) {
+            if (wtb.i1()) {
                 b3 = 0;
             }
             this.r = b3;
@@ -248,7 +248,7 @@ public final class ze3 extends LinearLayout implements ptb {
         if (bool != null && bool.booleanValue() == z) {
             return;
         }
-        nub nubVar = this.a;
+        mub mubVar = this.a;
         byte b = this.n;
         if (b != 0 && b != -1) {
             if (z) {
@@ -256,22 +256,22 @@ public final class ze3 extends LinearLayout implements ptb {
             } else {
                 i = 9;
             }
-            v86 v86Var = this.b;
-            if (v86Var instanceof m95) {
-                ((m95) v86Var).x1(i);
+            u86 u86Var = this.b;
+            if (u86Var instanceof l95) {
+                ((l95) u86Var).x1(i);
             } else {
-                nubVar.setHasFixedSize(false);
+                mubVar.setHasFixedSize(false);
                 getContext();
-                m95 m95Var = new m95(i);
-                m95Var.O = new ye3((byte) 0);
-                this.b = m95Var;
-                nubVar.setLayoutManager(m95Var);
+                l95 l95Var = new l95(i);
+                l95Var.O = new ye3((byte) 0);
+                this.b = l95Var;
+                mubVar.setLayoutManager(l95Var);
             }
         } else if (this.b == null) {
             getContext();
-            v86 v86Var2 = new v86(0, false);
-            this.b = v86Var2;
-            nubVar.setLayoutManager(v86Var2);
+            u86 u86Var2 = new u86(0, false);
+            this.b = u86Var2;
+            mubVar.setLayoutManager(u86Var2);
         }
         this.s = Boolean.valueOf(z);
     }
@@ -289,16 +289,16 @@ public final class ze3 extends LinearLayout implements ptb {
                 break;
             }
             TLRPC.TL_theme tL_theme = ((g14) ((dg2) cg2Var.d.get(i)).a.f.get(this.r)).b;
-            wtb i2 = ((dg2) cg2Var.d.get(i)).a.i(this.r);
+            vtb i2 = ((dg2) cg2Var.d.get(i)).a.i(this.r);
             if (tL_theme != null) {
-                if (xtb.I.a.equals(xtb.q0(tL_theme.settings.get(((g14) ((dg2) cg2Var.d.get(i)).a.f.get(this.r)).d)))) {
-                    LongSparseArray longSparseArray = xtb.I.d0;
+                if (wtb.I.a.equals(wtb.q0(tL_theme.settings.get(((g14) ((dg2) cg2Var.d.get(i)).a.f.get(this.r)).d)))) {
+                    LongSparseArray longSparseArray = wtb.I.d0;
                     if (longSparseArray == null) {
                         this.h = i;
                         break;
                     }
-                    vtb vtbVar = (vtb) longSparseArray.get(tL_theme.id);
-                    if (vtbVar != null && vtbVar.a == xtb.I.Z) {
+                    utb utbVar = (utb) longSparseArray.get(tL_theme.id);
+                    if (utbVar != null && utbVar.a == wtb.I.Z) {
                         this.h = i;
                         break;
                     }
@@ -308,8 +308,8 @@ public final class ze3 extends LinearLayout implements ptb {
                 i++;
             } else {
                 if (i2 != null) {
-                    if (xtb.I.a.equals(i2.k())) {
-                        if (((g14) ((dg2) cg2Var.d.get(i)).a.f.get(this.r)).e == xtb.I.Z) {
+                    if (wtb.I.a.equals(i2.k())) {
+                        if (((g14) ((dg2) cg2Var.d.get(i)).a.f.get(this.r)).e == wtb.I.Z) {
                             this.h = i;
                             break;
                         }
@@ -351,63 +351,63 @@ public final class ze3 extends LinearLayout implements ptb {
 
     @Override
     public final void updateColors() {
-        wtb wtbVar;
-        l79 l79Var;
+        vtb vtbVar;
+        k79 k79Var;
         int i;
         int i2;
-        if (this.c != null && (wtbVar = this.w) != null && (wtbVar != xtb.I || this.x != xtb.i1())) {
+        if (this.c != null && (vtbVar = this.w) != null && (vtbVar != wtb.I || this.x != wtb.i1())) {
             a();
-            if (this.e != null && (l79Var = this.d) != null) {
-                if (!l79Var.l0) {
-                    l79 l79Var2 = this.d;
-                    if (xtb.i1()) {
+            if (this.e != null && (k79Var = this.d) != null) {
+                if (!k79Var.l0) {
+                    k79 k79Var2 = this.d;
+                    if (wtb.i1()) {
                         i2 = 0;
                     } else {
                         i2 = this.d.e[0] - 1;
                     }
-                    l79Var2.H(i2);
+                    k79Var2.I(i2);
                 }
-                qqb qqbVar = this.e;
-                if (xtb.i1()) {
+                pqb pqbVar = this.e;
+                if (wtb.i1()) {
                     i = 2131745181;
                 } else {
                     i = 2131745182;
                 }
-                qqbVar.p(pf6.M0(i, null), this.d, true);
+                pqbVar.p(of6.M0(i, null), this.d, true);
                 this.e.x += 2;
             }
         }
         byte b = this.n;
         if (b == 0 || b == -1) {
-            l79 l79Var3 = this.d;
-            if (l79Var3 != null) {
-                l79Var3.setColorFilter(new PorterDuffColorFilter(xtb.w0(null, xtb.q6, false), PorterDuff.Mode.SRC_IN));
+            k79 k79Var3 = this.d;
+            if (k79Var3 != null) {
+                k79Var3.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.q6, false), PorterDuff.Mode.SRC_IN));
             }
-            qqb qqbVar2 = this.e;
-            if (qqbVar2 != null) {
-                xtb.F1(qqbVar2.getBackground(), xtb.w0(null, xtb.i6, false), true);
-                this.e.g(-1, xtb.q6);
+            pqb pqbVar2 = this.e;
+            if (pqbVar2 != null) {
+                wtb.F1(pqbVar2.getBackground(), wtb.w0(null, wtb.i6, false), true);
+                this.e.g(-1, wtb.q6);
             }
             if (this.f != null) {
-                int w0 = xtb.w0(null, xtb.d6, false);
-                int w02 = xtb.w0(null, xtb.i6, false);
+                int w0 = wtb.w0(null, wtb.d6, false);
+                int w02 = wtb.w0(null, wtb.i6, false);
                 eg0 eg0Var = this.y;
-                if (op8.A(eg0Var) && this.f.getBackground() == eg0Var && eg0Var.getNumberOfLayers() > 0 && (eg0Var.getDrawable(0) instanceof ColorDrawable)) {
+                if (np8.A(eg0Var) && this.f.getBackground() == eg0Var && eg0Var.getNumberOfLayers() > 0 && (eg0Var.getDrawable(0) instanceof ColorDrawable)) {
                     ((ColorDrawable) eg0Var.getDrawable(0)).setColor(w0);
                     if (w02 != this.E) {
                         this.E = w02;
                         eg0Var.setColor(ColorStateList.valueOf(w02));
                     }
                 } else {
-                    qqb qqbVar3 = this.f;
-                    eg0 g0 = xtb.g0(w0, w02);
+                    pqb pqbVar3 = this.f;
+                    eg0 g0 = wtb.g0(w0, w02);
                     this.y = g0;
-                    qqbVar3.setBackground(g0);
+                    pqbVar3.setBackground(g0);
                     this.E = w02;
                 }
-                qqb qqbVar4 = this.f;
-                int i3 = xtb.q6;
-                qqbVar4.g(i3, i3);
+                pqb pqbVar4 = this.f;
+                int i3 = wtb.q6;
+                pqbVar4.g(i3, i3);
             }
         }
     }

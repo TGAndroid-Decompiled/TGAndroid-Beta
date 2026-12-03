@@ -1,50 +1,40 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class lg6 extends wg6 {
-    public boolean e0;
-    public final vg6 f0;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class lg6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public lg6(vg6 vg6Var, Context context, int i, long j, stb stbVar, boolean z, boolean z2) {
-        super(context, i, j, false, stbVar, false, z, z2);
-        this.f0 = vg6Var;
-        this.e0 = true;
+    public lg6(tg6 tg6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(2131231658).mutate();
+        oc0 oc0Var = new oc0((rtb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        oc0Var.q(tg6Var.getUserConfig().f());
+        imageReceiver.U(tg6Var.getUserConfig().f(), oc0Var, null);
     }
 
     @Override
-    public final void J() {
-        this.f0.B0(null);
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ol.M(62.0f);
+        int M2 = ol.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = ol.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(ol.M(6.0f), ol.M(6.0f), ol.M(50.0f), ol.M(50.0f));
+        imageReceiver.h(canvas, null);
     }
 
     @Override
-    public final void N(ArrayList arrayList) {
-        int i;
-        vg6 vg6Var = this.f0;
-        t87 t87Var = vg6Var.J0;
-        if (t87Var != null && t87Var.C3()) {
-            int i2 = 0;
-            if (arrayList != null) {
-                i = 0;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    qg6 qg6Var = (qg6) arrayList.get(i3);
-                    if (qg6Var != null && !mhc.D(qg6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                vg6Var.q0 = ((qg6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            ira iraVar = vg6Var.W;
-            if (i != 1) {
-                i2 = 8;
-            }
-            iraVar.setVisibility(i2);
-        }
-        super.N(arrayList);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(85.0f), 1073741824));
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class hte {
-    public static final java.lang.Object a(defpackage.gp4 r8, defpackage.bu8 r9, boolean r10, defpackage.xy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hte.a(gp4, bu8, boolean, xy2):java.lang.Object");
+public final class hte implements wv7 {
+    public static final hte a = new Object();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

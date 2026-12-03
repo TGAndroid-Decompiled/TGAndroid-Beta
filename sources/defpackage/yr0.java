@@ -17,15 +17,15 @@ public final class yr0 extends cs0 {
         if (ds0Var.r.getVisibility() == 0) {
             ds0Var.x.f();
         }
-        t8b t8bVar = ds0Var.E;
-        if (t8bVar != null) {
-            kbb kbbVar = this.e;
-            if (kbbVar != null && kbbVar.C) {
+        s8b s8bVar = ds0Var.E;
+        if (s8bVar != null) {
+            jbb jbbVar = this.e;
+            if (jbbVar != null && jbbVar.C) {
                 z = true;
             } else {
                 z = false;
             }
-            t8bVar.e(z, true);
+            s8bVar.e(z, true);
         }
     }
 }

@@ -1,153 +1,151 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.LayoutTransition;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.Layout;
+import android.graphics.RenderNode;
+import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-public final class vc6 extends ViewGroup {
-    public int E;
-    public boolean F;
-    public final wc6 G;
-    public final long a;
-    public boolean b;
-    public long c;
-    public final ImageReceiver d;
-    public final TextView e;
-    public final iq3 f;
-    public final Paint h;
-    public final tm n;
-    public final tm r;
-    public final RectF s;
-    private final Path w;
-    public int x;
-    public int y;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class vc6 extends LinearLayout {
+    public final ArrayList a;
+    public RenderNode b;
+    public float c;
+    public jc5 d;
+    public Runnable e;
+    public int f;
+    public final pc6 h;
 
-    public vc6(wc6 wc6Var, Context context, long j) {
-        super(context);
-        this.G = wc6Var;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        Paint paint = new Paint(1);
-        this.h = paint;
+    public vc6(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new ArrayList();
+        this.h = new pc6(this, (byte) 1);
+        setOrientation(1);
+        setGravity(80);
+        setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
+        setClipToPadding(false);
+        LayoutTransition layoutTransition = new LayoutTransition();
+        layoutTransition.enableTransitionType(4);
+        layoutTransition.setDuration(320L);
         j63 j63Var = j63.h;
-        this.n = new tm(this, 0L, 320L, j63Var);
-        this.r = new tm(this, 0L, 320L, j63Var);
-        this.s = new RectF();
-        this.w = new Path();
-        this.a = j;
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setIncludeFontPadding(false);
-        addView(textView);
-        iq3 iq3Var = new iq3(textView);
-        this.f = iq3Var;
-        iq3Var.c(-9717249, -1, true);
-        imageReceiver.q0(ol.M(11.0f));
-        paint.setColor(-13946053);
-        setWillNotDraw(false);
+        layoutTransition.setInterpolator(4, j63Var);
+        layoutTransition.setInterpolator(0, j63Var);
+        layoutTransition.setInterpolator(1, j63Var);
+        Property property = View.ALPHA;
+        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
+        layoutTransition.setInterpolator(2, j63Var);
+        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
+        layoutTransition.setStartDelay(2, 0L);
+        layoutTransition.setStartDelay(0, 0L);
+        layoutTransition.setStartDelay(3, 0L);
+        layoutTransition.setStartDelay(1, 0L);
+        setLayoutTransition(layoutTransition);
+    }
+
+    public final void a(int i, long j, long j2, String str, boolean z) {
+        uc6 uc6Var;
+        String str2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                uc6Var = (uc6) obj;
+                if (uc6Var.a == j2) {
+                    break;
+                }
+            } else {
+                uc6Var = null;
+                break;
+            }
+        }
+        if (uc6Var == null) {
+            if (!str.trim().isEmpty()) {
+                uc6Var = new uc6(this, getContext(), j2);
+                TLObject b2 = yg7.s1(i).b2(j);
+                if (b2 instanceof TLRPC.User) {
+                    str2 = lhc.k((TLRPC.User) b2, true);
+                } else if (b2 instanceof TLRPC.Chat) {
+                    str2 = ((TLRPC.Chat) b2).title;
+                } else {
+                    str2 = "";
+                }
+                oc0 oc0Var = new oc0((rtb) null);
+                oc0Var.o(b2);
+                uc6Var.d.U(b2, oc0Var, null);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
+                spannableStringBuilder.setSpan(new ydc(ol.o()), 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "  ");
+                uc6Var.x = spannableStringBuilder.length();
+                uc6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
+                arrayList.add(uc6Var);
+                addView(uc6Var, sye.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+                while (arrayList.size() > 3) {
+                    View view = (uc6) arrayList.get(0);
+                    arrayList.remove(view);
+                    removeView(view);
+                }
+            } else {
+                return;
+            }
+        }
+        uc6Var.f.e(uc6Var.x, -1, str.trim());
+        uc6Var.b = z;
+        uc6Var.c = SystemClock.uptimeMillis();
+        Runnable runnable = this.h;
+        removeCallbacks(runnable);
+        if (!arrayList.isEmpty()) {
+            postDelayed(runnable, 500L);
+        }
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        boolean z = false;
-        float e = this.n.e(false, this.y);
-        float e2 = this.r.e(false, this.E);
-        RectF rectF = this.s;
-        float f = 0.0f;
-        rectF.set(0.0f, 0.0f, e, e2);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, ol.M(14.0f), ol.M(14.0f), Path.Direction.CW);
-        canvas.drawPath(this.w, this.h);
-        if (Build.VERSION.SDK_INT >= 29) {
-            wc6 wc6Var = this.G;
-            if (wc6Var.b != null && canvas.isHardwareAccelerated()) {
-                View view = this;
-                float f2 = 0.0f;
-                while (true) {
-                    if (view != wc6Var.d) {
-                        f += view.getX();
-                        f2 += view.getY();
-                        ViewParent parent = view.getParent();
-                        if (!(parent instanceof View)) {
-                            break;
-                        }
-                        view = (View) parent;
-                    } else {
-                        z = true;
-                        break;
-                    }
-                }
-                if (z) {
-                    canvas.save();
-                    canvas.clipPath(this.w);
-                    canvas.translate(-f, -f2);
-                    float f3 = wc6Var.c;
-                    canvas.scale(f3, f3);
-                    canvas.drawRenderNode(wc6Var.b);
-                    canvas.restore();
-                }
+        super.dispatchDraw(canvas);
+        float height = getHeight();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                height = Math.min(height, childAt.getY() - ol.M(6.0f));
             }
         }
-        canvas.save();
-        canvas.clipPath(this.w);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        this.d.h(canvas, null);
+        int max = Math.max(0, Math.round(getHeight() - height));
+        if (max != this.f) {
+            this.f = max;
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                post(runnable);
+            }
+        }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public int getContentHeight() {
+        return this.f;
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.d.K();
+        removeCallbacks(this.h);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.e;
-        Layout layout = textView.getLayout();
-        int M = ol.M(19.0f);
-        int i5 = 0;
-        if (layout != null && layout.getLineCount() > 0) {
-            i5 = layout.getLineBaseline(0);
-        }
-        int i6 = M - i5;
-        textView.layout(ol.M(32.0f), i6, textView.getMeasuredWidth() + ol.M(32.0f), textView.getMeasuredHeight() + i6);
-        this.d.i0(ol.M(4.0f), ol.M(3.0f), ol.M(22.0f), ol.M(22.0f));
-        setPivotX(0.0f);
-        setPivotY(i4 - i2);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - ol.M(44.0f)), Integer.MIN_VALUE);
-        TextView textView = this.e;
-        textView.measure(makeMeasureSpec, 0);
-        this.y = ol.M(44.0f) + textView.getMeasuredWidth();
-        int e = ny6.e(8.0f, textView.getMeasuredHeight(), ol.M(28.0f));
-        this.E = e;
-        setMeasuredDimension(size, e);
-        if (!this.F) {
-            this.F = true;
-            this.n.e(true, this.y);
-            this.r.e(true, this.E);
-        }
-        invalidate();
+    public void setOnContentHeightChanged(Runnable runnable) {
+        this.e = runnable;
     }
 }

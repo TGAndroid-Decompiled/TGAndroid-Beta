@@ -1,34 +1,12 @@
 package defpackage;
+public interface hv5 {
+    Object a(ma3 ma3Var);
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hv5 implements Parcelable {
-    public static final Parcelable.Creator<hv5> CREATOR = new e41((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
-    public final int c;
-    public final int d;
+    Object b(wy2 wy2Var);
 
-    public hv5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
-    }
+    Object c(lu4 lu4Var, wy2 wy2Var);
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
+    ep4 d();
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
-    }
+    Object e(zu4 zu4Var, wy2 wy2Var);
 }

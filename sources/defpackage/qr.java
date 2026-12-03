@@ -17,9 +17,9 @@ public final class qr implements IntSupplier {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((sr) obj).u3.f() << 1;
+                return ((sr) obj).v3.f() << 1;
             case 1:
-                return ((sr) obj).w3.f() << 1;
+                return ((sr) obj).x3.f() << 1;
             case 2:
                 if (!ConnectionsManager.getInstance(((sr) obj).b).isTestBackend()) {
                     return 20;
@@ -41,7 +41,7 @@ public final class qr implements IntSupplier {
                 }
                 return 30;
             default:
-                return lo2.f(((ow9) obj).U, -1290001879, 1375731712);
+                return lo2.f(((nw9) obj).U, -1290001879, 1375731712);
         }
     }
 }

@@ -1,75 +1,124 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import java.util.ArrayList;
-public final class jb6 extends BaseAdapter {
-    public int a = -1;
-    public final kb6 b;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
+public final class jb6 implements w67, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public c67 c;
+    public ExpandedMenuView d;
+    public v67 e;
+    public ib6 f;
 
-    public jb6(kb6 kb6Var) {
-        this.b = kb6Var;
-        a();
+    public jb6(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
     }
 
-    public final void a() {
-        d67 d67Var = this.b.c;
-        h67 h67Var = d67Var.v;
-        if (h67Var != null) {
-            d67Var.i();
-            ArrayList arrayList = d67Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((h67) arrayList.get(i)) == h67Var) {
-                    this.a = i;
-                    return;
-                }
+    @Override
+    public final boolean b(vjb vjbVar) {
+        boolean hasVisibleItems = vjbVar.hasVisibleItems();
+        Context context = vjbVar.a;
+        if (!hasVisibleItems) {
+            return false;
+        }
+        ?? obj = new Object();
+        obj.a = vjbVar;
+        ld ldVar = new ld(context, (byte) 0);
+        xc xcVar = (xc) ldVar.c;
+        jb6 jb6Var = new jb6(xcVar.a);
+        obj.c = jb6Var;
+        jb6Var.e = obj;
+        vjbVar.b(jb6Var, context);
+        jb6 jb6Var2 = obj.c;
+        ib6 ib6Var = jb6Var2.f;
+        if (ib6Var == null) {
+            ib6Var = new ib6(jb6Var2);
+            jb6Var2.f = ib6Var;
+        }
+        xcVar.i = ib6Var;
+        xcVar.j = obj;
+        View view = vjbVar.o;
+        if (view != null) {
+            xcVar.e = view;
+        } else {
+            xcVar.c = vjbVar.n;
+            xcVar.d = vjbVar.m;
+        }
+        xcVar.h = obj;
+        qd b0 = ldVar.b0();
+        obj.b = b0;
+        b0.setOnDismissListener(obj);
+        WindowManager.LayoutParams attributes = obj.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        obj.b.show();
+        v67 v67Var = this.e;
+        if (v67Var != null) {
+            v67Var.C(vjbVar);
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final boolean d(g67 g67Var) {
+        return false;
+    }
+
+    @Override
+    public final void f(c67 c67Var, boolean z) {
+        v67 v67Var = this.e;
+        if (v67Var != null) {
+            v67Var.f(c67Var, z);
+        }
+    }
+
+    @Override
+    public final void g(v67 v67Var) {
+        throw null;
+    }
+
+    @Override
+    public final boolean i(g67 g67Var) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+        ib6 ib6Var = this.f;
+        if (ib6Var != null) {
+            ib6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override
+    public final void k(Context context, c67 c67Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
             }
         }
-        this.a = -1;
-    }
-
-    @Override
-    public final h67 getItem(int i) {
-        d67 d67Var = this.b.c;
-        d67Var.i();
-        ArrayList arrayList = d67Var.j;
-        int i2 = this.a;
-        if (i2 >= 0 && i >= i2) {
-            i++;
+        this.c = c67Var;
+        ib6 ib6Var = this.f;
+        if (ib6Var != null) {
+            ib6Var.notifyDataSetChanged();
         }
-        return (h67) arrayList.get(i);
     }
 
     @Override
-    public final int getCount() {
-        d67 d67Var = this.b.c;
-        d67Var.i();
-        int size = d67Var.j.size();
-        if (this.a < 0) {
-            return size;
-        }
-        return size - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        if (view == null) {
-            view = this.b.b.inflate(2131492880, viewGroup, false);
-        }
-        ((z67) view).a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

@@ -1,61 +1,57 @@
 package defpackage;
-
-import java.util.Arrays;
 public final class c8c {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final r7c b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+    public static final c8c b;
+    public static final String c;
+    public final is5 a;
 
     static {
-        String str = hic.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+        gs5 gs5Var = is5.b;
+        b = new c8c(se9.e);
+        String str = gic.a;
+        c = "0";
     }
 
-    public c8c(r7c r7cVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = r7cVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public c8c(se9 se9Var) {
+        this.a = is5.q(se9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            is5 is5Var = this.a;
+            if (i2 >= is5Var.size()) {
+                return false;
+            }
+            b8c b8cVar = (b8c) is5Var.get(i2);
+            boolean[] zArr = b8cVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                } else if (zArr[i3]) {
+                    if (b8cVar.b.c == i) {
+                        return true;
+                    }
+                } else {
+                    i3++;
+                }
+            }
+            i2++;
         }
-        w2f.f(z2);
-        this.b = r7cVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && c8c.class == obj.getClass()) {
-                c8c c8cVar = (c8c) obj;
-                if (this.c == c8cVar.c && this.b.equals(c8cVar.b) && Arrays.equals(this.d, c8cVar.d) && Arrays.equals(this.e, c8cVar.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (this == obj) {
+            return true;
         }
-        return true;
+        if (obj != null && c8c.class == obj.getClass()) {
+            return this.a.equals(((c8c) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+        return this.a.hashCode();
     }
 }

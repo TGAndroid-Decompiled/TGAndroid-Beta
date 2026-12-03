@@ -1,19 +1,26 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
 public abstract class t5f {
-    public final ak7 a(ck7 ck7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = ck7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        w2f.f(z);
-        return b(ck7Var, byteBuffer);
+    public static int a(int i, int i2, int i3) {
+        return (sue.m(i) * i2) + i3;
     }
 
-    public abstract ak7 b(ck7 ck7Var, ByteBuffer byteBuffer);
+    public static int b(int i, int i2, int i3, int i4) {
+        return sue.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return opf.o(i) + i2 + i3;
+    }
 }

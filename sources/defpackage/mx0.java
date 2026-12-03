@@ -7,8 +7,8 @@ public final class mx0 extends ow0 {
     public final byte U0;
     public final Object V0;
 
-    public mx0(Object obj, Context context, stb stbVar, int i, byte b) {
-        super(i, stbVar, context, true);
+    public mx0(Object obj, Context context, rtb rtbVar, int i, byte b) {
+        super(i, rtbVar, context, true);
         this.U0 = b;
         this.V0 = obj;
     }
@@ -27,7 +27,7 @@ public final class mx0 extends ow0 {
                     if (ux0Var.o()) {
                         r = ux0Var.x0.e;
                     } else {
-                        r = mhc.r(zg7.s1(ux0Var.I).X1(Long.valueOf(ux0Var.J)));
+                        r = lhc.r(yg7.s1(ux0Var.I).X1(Long.valueOf(ux0Var.J)));
                     }
                     owVar.a(r, str);
                     ow owVar2 = ux0Var.Z0;

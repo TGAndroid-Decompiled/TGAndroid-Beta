@@ -1,30 +1,42 @@
 package defpackage;
+public final class ece {
+    public final byte a;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class ece extends hdf {
-    public final jpb a = new jpb((byte) 14);
-
-    @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        jpb jpbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jpbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) jpbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
-        }
-        List<Throwable> list = (List) concurrentHashMap.get(new tbe(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = cbe.a(j, bArr);
+                    byte a2 = cbe.a(j + 1, bArr);
+                    ece eceVar = tbe.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    u95.g();
+                    return 0;
+                }
+            } else {
+                byte a3 = cbe.a(j, bArr);
+                ece eceVar2 = tbe.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
             }
+            return i ^ i3;
         }
+        ece eceVar3 = tbe.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ece.b(byte[], int, int):boolean");
     }
 }

@@ -1,22 +1,37 @@
 package defpackage;
 
 import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.ArrayList;
-public final class aqa implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final dj9 c;
-    public final ShortcutInfoCompatSaverImpl d;
+import java.util.concurrent.Callable;
+public final class aqa implements Callable {
+    public final byte a = 0;
+    public final Object b;
+    public final Object c;
 
-    public aqa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, dj9 dj9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = dj9Var;
+    public aqa(tk7 tk7Var, cu5 cu5Var) {
+        this.b = tk7Var;
+        this.c = cu5Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aqa.run():void");
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (dqa) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = raf.a;
+                qdf.O3();
+                int i2 = mdf.a;
+                qdf.O3();
+                int i3 = raf.a;
+                return ((tk7) obj2).b.h((cu5) obj);
+        }
+    }
+
+    public aqa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

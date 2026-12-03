@@ -1,22 +1,43 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
-public final class obd extends c4 {
-    public static final Parcelable.Creator<obd> CREATOR = new j17((byte) 24);
-    public final ArrayList a;
-
-    public obd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
-    }
-
+public abstract class obd extends bbd {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = w4f.r(parcel, 20293);
-        w4f.p(parcel, 1, this.a);
-        w4f.s(parcel, r);
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    if (i != 5) {
+                        return false;
+                    }
+                    Parcelable.Creator creator = Bundle.CREATOR;
+                    gbd.b(parcel);
+                    b((Bundle) gbd.a(parcel));
+                    return true;
+                }
+                Parcelable.Creator creator2 = Bundle.CREATOR;
+                gbd.b(parcel);
+                d((Bundle) gbd.a(parcel));
+                return true;
+            }
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            gbd.b(parcel);
+            c((Bundle) gbd.a(parcel));
+            return true;
+        }
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        gbd.b(parcel);
+        e((Bundle) gbd.a(parcel));
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
+
+    public abstract void c(Bundle bundle);
+
+    public abstract void d(Bundle bundle);
+
+    public abstract void e(Bundle bundle);
 }

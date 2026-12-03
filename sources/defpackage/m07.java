@@ -1,8 +1,20 @@
 package defpackage;
 
 import android.media.MediaRouter;
-public interface m07 {
-    void a(MediaRouter.RouteInfo routeInfo, int i);
+public final class m07 extends MediaRouter.VolumeCallback {
+    public final l07 a;
 
-    void b(MediaRouter.RouteInfo routeInfo, int i);
+    public m07(l07 l07Var) {
+        this.a = l07Var;
+    }
+
+    @Override
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
+    }
 }

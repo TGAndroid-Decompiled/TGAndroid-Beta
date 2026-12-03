@@ -44,12 +44,12 @@ public final class pv3 implements View.OnFocusChangeListener {
                 return;
             default:
                 if (z) {
-                    c7a c7aVar = (c7a) callback;
-                    c7aVar.Z1 = true;
-                    x86 x86Var = new x86(c7aVar.getContext(), 2);
-                    x86Var.a = 1;
-                    x86Var.p = (a.getCurrentActionBarHeight() + ol.m) - ol.M(1.0f);
-                    ((v86) c7aVar.j1.getLayoutManager()).v0(x86Var);
+                    b7a b7aVar = (b7a) callback;
+                    b7aVar.Z1 = true;
+                    w86 w86Var = new w86(b7aVar.getContext(), 2);
+                    w86Var.a = 1;
+                    w86Var.p = (a.getCurrentActionBarHeight() + ol.m) - ol.M(1.0f);
+                    ((u86) b7aVar.j1.getLayoutManager()).v0(w86Var);
                     return;
                 }
                 return;

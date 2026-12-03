@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yf2 implements fwb {
+public final class yf2 implements ewb {
     public final eg2 a;
 
     public yf2(eg2 eg2Var) {

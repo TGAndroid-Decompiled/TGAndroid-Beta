@@ -47,7 +47,7 @@ public final class oo2 implements jz2, Serializable {
                 if (i2 == i) {
                     while (true) {
                         hz2 hz2Var = this.b;
-                        if (!pv5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
+                        if (!ov5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
                             z = false;
                             break;
                         }
@@ -57,7 +57,7 @@ public final class oo2 implements jz2, Serializable {
                         } else {
                             jz2Var3.getClass();
                             hz2 hz2Var2 = (hz2) jz2Var3;
-                            z = pv5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
+                            z = ov5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
                             break;
                         }
                     }
@@ -72,8 +72,8 @@ public final class oo2 implements jz2, Serializable {
     }
 
     @Override
-    public final Object fold(Object obj, av4 av4Var) {
-        return av4Var.invoke(this.a.fold(obj, av4Var), this.b);
+    public final Object fold(Object obj, zu4 zu4Var) {
+        return zu4Var.invoke(this.a.fold(obj, zu4Var), this.b);
     }
 
     @Override

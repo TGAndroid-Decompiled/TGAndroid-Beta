@@ -20,16 +20,16 @@ public final class mb0 {
                         this.f = aj2Var;
                         return;
                     }
-                    h7d.j("Null installUuid");
+                    g7d.j("Null installUuid");
                     throw null;
                 }
-                h7d.j("Null versionName");
+                g7d.j("Null versionName");
                 throw null;
             }
-            h7d.j("Null versionCode");
+            g7d.j("Null versionCode");
             throw null;
         }
-        h7d.j("Null appIdentifier");
+        g7d.j("Null appIdentifier");
         throw null;
     }
 

@@ -1,51 +1,48 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class vvb extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final nwb e;
+import android.graphics.Point;
+public final class vvb extends jzd {
+    public final byte a;
+    public final zr7 b;
 
-    public vvb(nwb nwbVar, boolean z, int i, int i2, boolean z2) {
-        this.e = nwbVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public vvb(zr7 zr7Var, byte b) {
+        this.a = b;
+        this.b = zr7Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        nwb nwbVar = this.e;
-        nwbVar.t1 = null;
-        FrameLayout[] frameLayoutArr = nwbVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (this.a) {
-            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-                frameLayoutArr[z ? 1 : 0].setVisibility(4);
-            }
-        } else {
-            frameLayoutArr[i].setVisibility(4);
-        }
-        byte b = nwbVar.b;
-        char c = 2;
-        if (b != 1 && b != 2) {
-            if (i == 1) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((pqc) this.b).w.invalidate();
                 return;
-            }
-            return;
+            default:
+                return;
         }
-        r1d[] r1dVarArr = nwbVar.L0;
-        if (this.d) {
-            c = 0;
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = ol.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((mwb) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        r1dVarArr[c].setVisibility(4);
     }
 }

@@ -9,8 +9,8 @@ import org.telegram.ui.ActionBar.e;
 public final class w12 extends nw3 {
     public final w22 d0;
 
-    public w12(w22 w22Var, Context context, f22 f22Var, stb stbVar) {
-        super(context, f22Var, null, 1, true, stbVar);
+    public w12(w22 w22Var, Context context, f22 f22Var, rtb rtbVar) {
+        super(context, f22Var, null, 1, true, rtbVar);
         this.d0 = w22Var;
     }
 

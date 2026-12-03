@@ -26,7 +26,7 @@ public final class jp3 implements Runnable {
         switch (b) {
             case 0:
                 ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = zg7.e1();
+                SharedPreferences e1 = yg7.e1();
                 boolean z = true;
                 long[] jArr = {0};
                 try {
@@ -39,10 +39,10 @@ public final class jp3 implements Runnable {
                     }
                     TLRPC.TL_transcriptionModel f = qp3.f(qp3.a(), "tinylid");
                     if (f == null && !file.exists()) {
-                        ve4.b("Dictation: tinylid: not on the server");
+                        ue4.b("Dictation: tinylid: not on the server");
                     }
                     if (qp3.i(f, file)) {
-                        ve4.b("Dictation: tinylid: a newer model on the server, updating");
+                        ue4.b("Dictation: tinylid: a newer model on the server, updating");
                     }
                     c = qp3.c(f, file, true, new dv2(jArr, (byte) 27));
                     if (c >= 0) {
@@ -60,7 +60,7 @@ public final class jp3 implements Runnable {
                     } catch (Throwable th2) {
                         th = th2;
                         try {
-                            ve4.e("Dictation: tinylid: download failed", th);
+                            ue4.e("Dictation: tinylid: download failed", th);
                             break;
                         } finally {
                             if (!z) {

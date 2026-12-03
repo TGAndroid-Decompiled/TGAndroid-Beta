@@ -4,12 +4,12 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.View;
 import org.telegram.ui.PrivacyControlActivity;
-public final class wv2 extends qqb {
+public final class wv2 extends pqb {
     public final byte a0 = 1;
     public final Object b0;
 
-    public wv2(yv2 yv2Var, Context context, stb stbVar) {
-        super(context, stbVar);
+    public wv2(yv2 yv2Var, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.b0 = yv2Var;
     }
 
@@ -30,7 +30,7 @@ public final class wv2 extends qqb {
                 super.onLayout(z, i, i2, i3, i4);
                 int M2 = ol.M(21.0f);
                 int measuredHeight2 = getMeasuredHeight();
-                PrivacyControlActivity privacyControlActivity = ((us8) obj).d;
+                PrivacyControlActivity privacyControlActivity = ((ts8) obj).d;
                 int measuredHeight3 = (measuredHeight2 - privacyControlActivity.x0.getMeasuredHeight()) / 2;
                 af0 af0Var2 = privacyControlActivity.x0;
                 af0Var2.layout(M2, measuredHeight3, af0Var2.getMeasuredWidth() + M2, privacyControlActivity.x0.getMeasuredHeight() + measuredHeight3);
@@ -51,15 +51,15 @@ public final class wv2 extends qqb {
                 return;
             default:
                 super.onMeasure(i, i2);
-                PrivacyControlActivity privacyControlActivity = ((us8) obj).d;
+                PrivacyControlActivity privacyControlActivity = ((ts8) obj).d;
                 privacyControlActivity.x0.measure(View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), 1073741824));
                 privacyControlActivity.x0.setRoundRadius(ol.M(30.0f));
                 return;
         }
     }
 
-    public wv2(us8 us8Var, Activity activity) {
+    public wv2(ts8 ts8Var, Activity activity) {
         super(activity);
-        this.b0 = us8Var;
+        this.b0 = ts8Var;
     }
 }

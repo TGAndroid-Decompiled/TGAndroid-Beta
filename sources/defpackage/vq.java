@@ -12,9 +12,9 @@ public final class vq implements Runnable {
     public final Object c;
     public final Object d;
 
-    public vq(hw6 hw6Var, ArrayList arrayList, int i) {
+    public vq(gw6 gw6Var, ArrayList arrayList, int i) {
         this.a = (byte) 3;
-        this.d = hw6Var;
+        this.d = gw6Var;
         this.c = arrayList;
         this.b = i;
     }
@@ -55,31 +55,31 @@ public final class vq implements Runnable {
                     ((dg2) arrayList.get(i)).a.m(this.b);
                     i++;
                 }
-                ol.d3(new mr6(this, arrayList, (byte) 10));
+                ol.d3(new lr6(this, arrayList, (byte) 10));
                 return;
             case 4:
                 ArrayList arrayList2 = (ArrayList) this.c;
                 while (i < arrayList2.size()) {
-                    if (!((String) this.d).equals(((t87) arrayList2.get(i)).S0())) {
+                    if (!((String) this.d).equals(((s87) arrayList2.get(i)).S0())) {
                         arrayList2.remove(i);
                         i--;
                     }
                     i++;
                 }
                 if (arrayList2.size() > 0) {
-                    qe4.H(this.b).m(arrayList2);
+                    pe4.H(this.b).m(arrayList2);
                     return;
                 }
                 return;
             case 5:
-                DynamiteClearcutLogger.zza((DynamiteClearcutLogger) this.d).zza(this.b, (gde) this.c);
+                DynamiteClearcutLogger.zza((DynamiteClearcutLogger) this.d).zza(this.b, (fde) this.c);
                 return;
             default:
-                bod bodVar = (bod) this.c;
-                a07 a07Var = (a07) this.d;
+                aod aodVar = (aod) this.c;
+                zz6 zz6Var = (zz6) this.d;
                 int i3 = this.b;
-                synchronized (bodVar.d) {
-                    bodVar.U(a07Var, i3);
+                synchronized (aodVar.d) {
+                    aodVar.U(zz6Var, i3);
                 }
                 return;
         }

@@ -1,71 +1,87 @@
 package defpackage;
-public final class cvd extends lcf {
-    @Override
-    public final wud a(c0e c0eVar) {
-        wud wudVar;
-        wud wudVar2 = wud.d;
-        synchronized (c0eVar) {
-            wudVar = c0eVar.b;
-            if (wudVar != wudVar2) {
-                c0eVar.b = wudVar2;
+
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+public final class cvd extends kcf {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
             }
-        }
-        return wudVar;
-    }
-
-    @Override
-    public final evd b(c0e c0eVar) {
-        evd evdVar;
-        evd evdVar2 = evd.c;
-        synchronized (c0eVar) {
-            evdVar = c0eVar.c;
-            if (evdVar != evdVar2) {
-                c0eVar.c = evdVar2;
+            try {
+                c = unsafe.objectFieldOffset(jvd.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(jvd.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(jvd.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(dvd.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(dvd.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                jnb.h(e2);
             }
-        }
-        return evdVar;
-    }
-
-    @Override
-    public final void c(evd evdVar, evd evdVar2) {
-        evdVar.b = evdVar2;
-    }
-
-    @Override
-    public final void d(evd evdVar, Thread thread) {
-        evdVar.a = thread;
-    }
-
-    @Override
-    public final boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
-        synchronized (c0eVar) {
-            if (c0eVar.b == wudVar) {
-                c0eVar.b = wudVar2;
-                return true;
-            }
-            return false;
+        } catch (PrivilegedActionException e3) {
+            qkc.f("Could not initialize intrinsics", e3.getCause());
         }
     }
 
     @Override
-    public final boolean f(kvd kvdVar, Object obj, Object obj2) {
-        synchronized (kvdVar) {
-            if (kvdVar.a == obj) {
-                kvdVar.a = obj2;
-                return true;
+    public final vud a(b0e b0eVar) {
+        vud vudVar;
+        vud vudVar2 = vud.d;
+        do {
+            vudVar = b0eVar.b;
+            if (vudVar2 == vudVar) {
+                break;
             }
-            return false;
-        }
+        } while (!e(b0eVar, vudVar, vudVar2));
+        return vudVar;
     }
 
     @Override
-    public final boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
-        synchronized (kvdVar) {
-            if (kvdVar.c == evdVar) {
-                kvdVar.c = evdVar2;
-                return true;
+    public final dvd b(b0e b0eVar) {
+        dvd dvdVar;
+        dvd dvdVar2 = dvd.c;
+        do {
+            dvdVar = b0eVar.c;
+            if (dvdVar2 == dvdVar) {
+                break;
             }
-            return false;
-        }
+        } while (!g(b0eVar, dvdVar, dvdVar2));
+        return dvdVar;
+    }
+
+    @Override
+    public final void c(dvd dvdVar, dvd dvdVar2) {
+        a.putObject(dvdVar, f, dvdVar2);
+    }
+
+    @Override
+    public final void d(dvd dvdVar, Thread thread) {
+        a.putObject(dvdVar, e, thread);
+    }
+
+    @Override
+    public final boolean e(b0e b0eVar, vud vudVar, vud vudVar2) {
+        return ocf.a(a, b0eVar, b, vudVar, vudVar2);
+    }
+
+    @Override
+    public final boolean f(jvd jvdVar, Object obj, Object obj2) {
+        return ocf.a(a, jvdVar, d, obj, obj2);
+    }
+
+    @Override
+    public final boolean g(jvd jvdVar, dvd dvdVar, dvd dvdVar2) {
+        return ocf.a(a, jvdVar, c, dvdVar, dvdVar2);
     }
 }

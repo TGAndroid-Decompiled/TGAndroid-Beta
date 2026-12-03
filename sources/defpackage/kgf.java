@@ -1,67 +1,380 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Arrays;
-public final class kgf extends c4 {
-    public static final Parcelable.Creator<kgf> CREATOR = new lbf((byte) 14);
-    public final String a;
-    public final String b;
-    public final hxe c;
-    public final String d;
-    public final String e;
-    public final Float f;
-    public final fof h;
+public final class kgf {
+    public static final ii6 u = new ii6("MediaNotificationProxy", null);
+    public final Context a;
+    public final NotificationManager b;
+    public final jt7 c;
+    public final ComponentName d;
+    public final ComponentName e;
+    public ArrayList f = new ArrayList();
+    public int[] g;
+    public final long h;
+    public final rn2 i;
+    public final Resources j;
+    public yz0 k;
+    public ipb l;
+    public fs7 m;
+    public fs7 n;
+    public fs7 o;
+    public fs7 p;
+    public fs7 q;
+    public fs7 r;
+    public fs7 s;
+    public fs7 t;
 
-    public kgf(String str, String str2, hxe hxeVar, String str3, String str4, Float f, fof fofVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = hxeVar;
-        this.d = str3;
-        this.e = str4;
-        this.f = f;
-        this.h = fofVar;
+    public kgf(Context context) {
+        this.a = context;
+        NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
+        this.b = notificationManager;
+        ii6 ii6Var = ie1.l;
+        u2f.e("Must be called from the main thread.");
+        ie1 ie1Var = ie1.n;
+        u2f.h(ie1Var);
+        u2f.e("Must be called from the main thread.");
+        le1 le1Var = ie1Var.e;
+        u2f.h(le1Var);
+        je1 je1Var = le1Var.f;
+        u2f.h(je1Var);
+        jt7 jt7Var = je1Var.d;
+        u2f.h(jt7Var);
+        this.c = jt7Var;
+        je1Var.b();
+        Resources resources = context.getResources();
+        this.j = resources;
+        this.d = new ComponentName(context.getApplicationContext(), je1Var.a);
+        String str = jt7Var.d;
+        if (!TextUtils.isEmpty(str)) {
+            this.e = new ComponentName(context.getApplicationContext(), str);
+        } else {
+            this.e = null;
+        }
+        this.h = jt7Var.c;
+        int dimensionPixelSize = resources.getDimensionPixelSize(jt7Var.I);
+        this.i = new rn2(context.getApplicationContext(), new aq5(1, dimensionPixelSize, dimensionPixelSize));
+        if (n2f.a() && notificationManager != null) {
+            NotificationChannel notificationChannel = new NotificationChannel("cast_media_notification", context.getResources().getString(2131689633), 2);
+            notificationChannel.setShowBadge(false);
+            notificationManager.createNotificationChannel(notificationChannel);
+        }
+        qgf.a(scf.CAF_MEDIA_NOTIFICATION_PROXY);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final fs7 a(String str) {
+        int i;
+        int i2;
+        int hashCode = str.hashCode();
+        long j = this.h;
+        PendingIntent pendingIntent = null;
+        Resources resources = this.j;
+        Context context = this.a;
+        ComponentName componentName = this.d;
+        jt7 jt7Var = this.c;
+        switch (hashCode) {
+            case -1699820260:
+                if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
+                    fs7 fs7Var = this.r;
+                    if (fs7Var == null) {
+                        Intent intent = new Intent("com.google.android.gms.cast.framework.action.REWIND");
+                        intent.setComponent(componentName);
+                        intent.putExtra("googlecast-extra_skip_step_ms", j);
+                        PendingIntent broadcast = PendingIntent.getBroadcast(context, 0, intent, 201326592);
+                        ii6 ii6Var = esf.a;
+                        int i3 = (j > 10000L ? 1 : (j == 10000L ? 0 : -1));
+                        int i4 = jt7Var.E;
+                        if (i3 == 0) {
+                            i4 = jt7Var.F;
+                        } else if (j == 30000) {
+                            i4 = jt7Var.G;
+                        }
+                        int i5 = jt7Var.S;
+                        if (i3 == 0) {
+                            i5 = jt7Var.T;
+                        } else if (j == 30000) {
+                            i5 = jt7Var.U;
+                        }
+                        fs7 b = new es7(i4, broadcast, resources.getString(i5)).b();
+                        this.r = b;
+                        return b;
+                    }
+                    return fs7Var;
+                }
+                break;
+            case -945151566:
+                if (str.equals("com.google.android.gms.cast.framework.action.SKIP_NEXT")) {
+                    boolean z = this.k.c;
+                    fs7 fs7Var2 = this.o;
+                    if (fs7Var2 == null) {
+                        if (z) {
+                            Intent intent2 = new Intent("com.google.android.gms.cast.framework.action.SKIP_NEXT");
+                            intent2.setComponent(componentName);
+                            pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, 67108864);
+                        }
+                        fs7 b2 = new es7(jt7Var.r, pendingIntent, resources.getString(jt7Var.N)).b();
+                        this.o = b2;
+                        return b2;
+                    }
+                    return fs7Var2;
+                }
+                break;
+            case -945080078:
+                if (str.equals("com.google.android.gms.cast.framework.action.SKIP_PREV")) {
+                    boolean z2 = this.k.d;
+                    fs7 fs7Var3 = this.p;
+                    if (fs7Var3 == null) {
+                        if (z2) {
+                            Intent intent3 = new Intent("com.google.android.gms.cast.framework.action.SKIP_PREV");
+                            intent3.setComponent(componentName);
+                            pendingIntent = PendingIntent.getBroadcast(context, 0, intent3, 67108864);
+                        }
+                        fs7 b3 = new es7(jt7Var.s, pendingIntent, resources.getString(jt7Var.O)).b();
+                        this.p = b3;
+                        return b3;
+                    }
+                    return fs7Var3;
+                }
+                break;
+            case -668151673:
+                if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
+                    fs7 fs7Var4 = this.t;
+                    if (fs7Var4 == null) {
+                        Intent intent4 = new Intent("com.google.android.gms.cast.framework.action.STOP_CASTING");
+                        intent4.setComponent(componentName);
+                        fs7 b4 = new es7(jt7Var.H, PendingIntent.getBroadcast(context, 0, intent4, 67108864), resources.getString(jt7Var.V)).b();
+                        this.t = b4;
+                        return b4;
+                    }
+                    return fs7Var4;
+                }
+                break;
+            case -124479363:
+                if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
+                    fs7 fs7Var5 = this.s;
+                    if (fs7Var5 == null) {
+                        Intent intent5 = new Intent("com.google.android.gms.cast.framework.action.DISCONNECT");
+                        intent5.setComponent(componentName);
+                        fs7 b5 = new es7(jt7Var.H, PendingIntent.getBroadcast(context, 0, intent5, 67108864), resources.getString(jt7Var.V, "")).b();
+                        this.s = b5;
+                        return b5;
+                    }
+                    return fs7Var5;
+                }
+                break;
+            case 235550565:
+                if (str.equals("com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK")) {
+                    yz0 yz0Var = this.k;
+                    int i6 = yz0Var.b;
+                    if (yz0Var.a) {
+                        fs7 fs7Var6 = this.n;
+                        if (fs7Var6 == null) {
+                            if (i6 == 2) {
+                                i = jt7Var.f;
+                                i2 = jt7Var.K;
+                            } else {
+                                i = jt7Var.h;
+                                i2 = jt7Var.L;
+                            }
+                            Intent intent6 = new Intent("com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK");
+                            intent6.setComponent(componentName);
+                            fs7 b6 = new es7(i, PendingIntent.getBroadcast(context, 0, intent6, 67108864), resources.getString(i2)).b();
+                            this.n = b6;
+                            return b6;
+                        }
+                        return fs7Var6;
+                    }
+                    fs7 fs7Var7 = this.m;
+                    if (fs7Var7 == null) {
+                        Intent intent7 = new Intent("com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK");
+                        intent7.setComponent(componentName);
+                        fs7 b7 = new es7(jt7Var.n, PendingIntent.getBroadcast(context, 0, intent7, 67108864), resources.getString(jt7Var.M)).b();
+                        this.m = b7;
+                        return b7;
+                    }
+                    return fs7Var7;
+                }
+                break;
+            case 1362116196:
+                if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
+                    fs7 fs7Var8 = this.q;
+                    if (fs7Var8 == null) {
+                        Intent intent8 = new Intent("com.google.android.gms.cast.framework.action.FORWARD");
+                        intent8.setComponent(componentName);
+                        intent8.putExtra("googlecast-extra_skip_step_ms", j);
+                        PendingIntent broadcast2 = PendingIntent.getBroadcast(context, 0, intent8, 201326592);
+                        ii6 ii6Var2 = esf.a;
+                        int i7 = (j > 10000L ? 1 : (j == 10000L ? 0 : -1));
+                        int i8 = jt7Var.w;
+                        if (i7 == 0) {
+                            i8 = jt7Var.x;
+                        } else if (j == 30000) {
+                            i8 = jt7Var.y;
+                        }
+                        int i9 = jt7Var.P;
+                        if (i7 == 0) {
+                            i9 = jt7Var.Q;
+                        } else if (j == 30000) {
+                            i9 = jt7Var.R;
+                        }
+                        fs7 b8 = new es7(i8, broadcast2, resources.getString(i9)).b();
+                        this.q = b8;
+                        return b8;
+                    }
+                    return fs7Var8;
+                }
+                break;
         }
-        if (obj != null && kgf.class == obj.getClass()) {
-            kgf kgfVar = (kgf) obj;
-            if (nff.a(this.a, kgfVar.a) && nff.a(this.b, kgfVar.b) && nff.a(this.c, kgfVar.c) && nff.a(this.d, kgfVar.d) && nff.a(this.e, kgfVar.e) && nff.a(this.f, kgfVar.f) && nff.a(this.h, kgfVar.h)) {
-                return true;
+        ii6 ii6Var3 = u;
+        Log.e(ii6Var3.a, ii6Var3.d("Action: %s is not a pre-defined action.", str));
+        return null;
+    }
+
+    public final void b() {
+        Bitmap bitmap;
+        PendingIntent activities;
+        int[] iArr;
+        fs7 a;
+        NotificationManager notificationManager = this.b;
+        if (notificationManager != null && this.k != null) {
+            ipb ipbVar = this.l;
+            if (ipbVar == null) {
+                bitmap = null;
+            } else {
+                bitmap = (Bitmap) ipbVar.c;
             }
+            Context context = this.a;
+            qs7 qs7Var = new qs7(context, "cast_media_notification");
+            qs7Var.g(bitmap);
+            jt7 jt7Var = this.c;
+            qs7Var.F.icon = jt7Var.e;
+            qs7Var.e = qs7.c((String) this.k.f);
+            int i = 0;
+            qs7Var.f = qs7.c(this.j.getString(jt7Var.J, (String) this.k.g));
+            qs7Var.f(2, true);
+            qs7Var.k = false;
+            qs7Var.x = 1;
+            ComponentName componentName = this.e;
+            if (componentName == null) {
+                activities = null;
+            } else {
+                Intent intent = new Intent();
+                intent.putExtra("targetActivity", componentName);
+                intent.setAction(componentName.flattenToString());
+                intent.setComponent(componentName);
+                ArrayList arrayList = new ArrayList();
+                ComponentName component = intent.getComponent();
+                if (component == null) {
+                    component = intent.resolveActivity(context.getPackageManager());
+                }
+                if (component != null) {
+                    int size = arrayList.size();
+                    try {
+                        for (Intent a2 = e1f.a(context, component); a2 != null; a2 = e1f.a(context, a2.getComponent())) {
+                            arrayList.add(size, a2);
+                        }
+                    } catch (PackageManager.NameNotFoundException e) {
+                        Log.e("TaskStackBuilder", "Bad ComponentName while traversing activity parent metadata");
+                        throw new IllegalArgumentException(e);
+                    }
+                }
+                arrayList.add(intent);
+                if (!arrayList.isEmpty()) {
+                    Intent[] intentArr = (Intent[]) arrayList.toArray(new Intent[0]);
+                    intentArr[0] = new Intent(intentArr[0]).addFlags(268484608);
+                    activities = PendingIntent.getActivities(context, 1, intentArr, 201326592, null);
+                } else {
+                    jnb.g("No intents added to TaskStackBuilder; cannot getPendingIntent");
+                    return;
+                }
+            }
+            if (activities != null) {
+                qs7Var.g = activities;
+            }
+            m4e m4eVar = jt7Var.W;
+            ii6 ii6Var = u;
+            if (m4eVar != null) {
+                ii6Var.b("actionsProvider != null", new Object[0]);
+                int[] b = esf.b(m4eVar);
+                if (b == null) {
+                    iArr = null;
+                } else {
+                    iArr = (int[]) b.clone();
+                }
+                this.g = iArr;
+                ArrayList a3 = esf.a(m4eVar);
+                this.f = new ArrayList();
+                if (a3 != null) {
+                    int size2 = a3.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj = a3.get(i2);
+                        i2++;
+                        pr7 pr7Var = (pr7) obj;
+                        String str = pr7Var.a;
+                        if (!str.equals("com.google.android.gms.cast.framework.action.TOGGLE_PLAYBACK") && !str.equals("com.google.android.gms.cast.framework.action.SKIP_NEXT") && !str.equals("com.google.android.gms.cast.framework.action.SKIP_PREV") && !str.equals("com.google.android.gms.cast.framework.action.FORWARD") && !str.equals("com.google.android.gms.cast.framework.action.REWIND") && !str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING") && !str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
+                            Intent intent2 = new Intent(str);
+                            intent2.setComponent(this.d);
+                            a = new es7(pr7Var.b, PendingIntent.getBroadcast(context, 0, intent2, 67108864), pr7Var.c).b();
+                        } else {
+                            a = a(str);
+                        }
+                        if (a != null) {
+                            this.f.add(a);
+                        }
+                    }
+                }
+            } else {
+                ii6Var.b("actionsProvider == null", new Object[0]);
+                this.f = new ArrayList();
+                ArrayList arrayList2 = jt7Var.a;
+                int size3 = arrayList2.size();
+                int i3 = 0;
+                while (i3 < size3) {
+                    Object obj2 = arrayList2.get(i3);
+                    i3++;
+                    fs7 a4 = a((String) obj2);
+                    if (a4 != null) {
+                        this.f.add(a4);
+                    }
+                }
+                int[] iArr2 = jt7Var.b;
+                this.g = (int[]) Arrays.copyOf(iArr2, iArr2.length).clone();
+            }
+            ArrayList arrayList3 = this.f;
+            int size4 = arrayList3.size();
+            while (i < size4) {
+                Object obj3 = arrayList3.get(i);
+                i++;
+                fs7 fs7Var = (fs7) obj3;
+                if (fs7Var != null) {
+                    qs7Var.b.add(fs7Var);
+                }
+            }
+            ?? zs7Var = new zs7();
+            zs7Var.e = null;
+            int[] iArr3 = this.g;
+            if (iArr3 != null) {
+                zs7Var.e = iArr3;
+            }
+            MediaSessionCompat$Token mediaSessionCompat$Token = (MediaSessionCompat$Token) this.k.e;
+            if (mediaSessionCompat$Token != null) {
+                zs7Var.f = mediaSessionCompat$Token;
+            }
+            qs7Var.i(zs7Var);
+            notificationManager.notify("castMediaNotification", 1, qs7Var.b());
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.h);
-        String valueOf2 = String.valueOf(this.c);
-        StringBuilder l = utb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
-        l.append(this.e);
-        l.append("', starRating=");
-        l.append(this.f);
-        l.append(", wearDetails=");
-        ny6.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
-        return z00.k(l, valueOf2, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.k(parcel, 3, this.c, i);
-        w4f.l(parcel, 4, this.d);
-        w4f.l(parcel, 5, this.e);
-        w4f.e(parcel, 6, this.f);
-        w4f.k(parcel, 7, this.h, i);
-        w4f.s(parcel, r);
     }
 }

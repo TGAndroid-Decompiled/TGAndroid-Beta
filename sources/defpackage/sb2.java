@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class sb2 implements wub {
+public final class sb2 implements vub {
     public final byte a;
 
     public sb2(e eVar, byte b) {

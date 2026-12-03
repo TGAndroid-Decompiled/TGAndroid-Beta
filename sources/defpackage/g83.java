@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class g83 implements h38 {
+public final class g83 implements g38 {
     public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
     @Override
@@ -43,9 +43,9 @@ public final class g83 implements h38 {
                 }
                 return Long.valueOf(time);
             }
-            throw g38.b("Couldn't parse timestamp: " + readLine, null);
+            throw f38.b("Couldn't parse timestamp: " + readLine, null);
         } catch (ParseException e) {
-            throw g38.b(null, e);
+            throw f38.b(null, e);
         }
     }
 }

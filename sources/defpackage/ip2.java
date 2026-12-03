@@ -17,8 +17,8 @@ public final class ip2 implements Runnable {
                 np2Var.b0();
                 return;
             default:
-                es7 notificationCenter = np2Var.getNotificationCenter();
-                int i = zg7.s5;
+                ds7 notificationCenter = np2Var.getNotificationCenter();
+                int i = yg7.s5;
                 notificationCenter.k(2, 8192);
                 return;
         }

@@ -1,23 +1,20 @@
 package defpackage;
+public final class pp4 extends xy2 {
+    public qp4 a;
+    public Object b;
+    public Object c;
+    public final qp4 d;
+    public int e;
 
-import java.io.Serializable;
-public final class pp4 implements gp4 {
-    public final byte a = 0;
-    public final gp4 b;
-    public final Serializable c;
-
-    public pp4(gp4 gp4Var, zd9 zd9Var) {
-        this.b = gp4Var;
-        this.c = zd9Var;
+    public pp4(qp4 qp4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = qp4Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r10, defpackage.wy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp4.c(java.lang.Object, wy2):java.lang.Object");
-    }
-
-    public pp4(u93 u93Var, gp4 gp4Var) {
-        this.c = u93Var;
-        this.b = gp4Var;
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.c(null, this);
     }
 }

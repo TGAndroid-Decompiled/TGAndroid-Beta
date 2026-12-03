@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.widget.PopupWindow;
+import android.content.res.Configuration;
 public abstract class s67 {
-    public static void a(PopupWindow popupWindow, boolean z) {
-        popupWindow.setTouchModal(z);
+    public static int a(Configuration configuration) {
+        return configuration.getLayoutDirection();
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class wb9 extends pd9 {
+public interface wb9 {
+    int run();
 }

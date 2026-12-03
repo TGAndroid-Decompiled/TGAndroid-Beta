@@ -1,6 +1,18 @@
 package defpackage;
-public interface zs5 {
-    void a(int i);
+public final class zs5 implements at5 {
+    public final kr7 a;
 
-    void b(float f);
+    public zs5(kr7 kr7Var) {
+        this.a = kr7Var;
+    }
+
+    @Override
+    public final kr7 b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isActive() {
+        return false;
+    }
 }

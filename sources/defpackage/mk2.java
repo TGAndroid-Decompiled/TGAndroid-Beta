@@ -1,5 +1,5 @@
 package defpackage;
-public final class mk2 implements rsa {
+public final class mk2 implements qsa {
     public final kk2 a;
     public final ok2 b;
 

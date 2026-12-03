@@ -11,7 +11,7 @@ public final class gr2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final dg6 a;
+    public final cg6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -25,8 +25,8 @@ public final class gr2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public gr2(dg6 dg6Var) {
-        this.a = dg6Var;
+    public gr2(cg6 cg6Var) {
+        this.a = cg6Var;
     }
 
     public final void a(Location location) {
@@ -36,7 +36,7 @@ public final class gr2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

@@ -1,64 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class u7b implements g93 {
-    public final g93 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class u7b {
+    public final bm a;
+    public po2 b;
 
-    public u7b(g93 g93Var) {
-        g93Var.getClass();
-        this.a = g93Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public u7b(int i, View view) {
+        this.a = new bm(ol.M(i), view);
     }
 
-    @Override
-    public final void addTransferListener(t8c t8cVar) {
-        t8cVar.getClass();
-        this.a.addTransferListener(t8cVar);
+    public final bm a(TLObject tLObject, int i, boolean z) {
+        if (tLObject instanceof TLRPC.User) {
+            return b((TLRPC.User) tLObject, null, i, z);
+        }
+        if (tLObject instanceof TLRPC.Chat) {
+            return b(null, (TLRPC.Chat) tLObject, i, z);
+        }
+        return b(null, null, i, z);
     }
 
-    @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(m93 m93Var) {
-        g93 g93Var = this.a;
-        this.c = m93Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return g93Var.open(m93Var);
-        } finally {
-            Uri uri = g93Var.getUri();
-            if (uri != null) {
-                this.c = uri;
+    public final bm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        bm bmVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                po2 po2Var = this.b;
+                if (po2Var == null) {
+                    po2Var = new po2(wtb.e1, wtb.i1);
+                }
+                this.b = po2Var;
+                bmVar.g(po2Var, z);
+                bmVar.k(null);
+                return bmVar;
+            } else if (uh3.f(chat.emoji_status) != 0) {
+                bmVar.j(uh3.f(chat.emoji_status), z);
+                bmVar.k(Integer.valueOf(i));
+                return bmVar;
             }
-            this.d = g93Var.getResponseHeaders();
         }
+        if (user != null) {
+            if (user.verified) {
+                po2 po2Var2 = this.b;
+                if (po2Var2 == null) {
+                    po2Var2 = new po2(wtb.e1, wtb.i1);
+                }
+                this.b = po2Var2;
+                bmVar.g(po2Var2, z);
+                bmVar.k(null);
+                return bmVar;
+            } else if (uh3.f(user.emoji_status) != 0) {
+                bmVar.j(uh3.f(user.emoji_status), z);
+                bmVar.k(Integer.valueOf(i));
+                return bmVar;
+            } else if (user.premium) {
+                bmVar.g(gq8.d().e, z);
+                bmVar.k(Integer.valueOf(i));
+                return bmVar;
+            }
+        }
+        bmVar.g(null, z);
+        bmVar.k(null);
+        return bmVar;
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+    public u7b(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

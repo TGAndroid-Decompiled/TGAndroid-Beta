@@ -1,68 +1,241 @@
 package defpackage;
 
+import j$.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
-public final class is5 extends js5 {
-    public final transient int c;
-    public final transient int d;
-    public final js5 e;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class is5 extends cs5 implements List, RandomAccess, j$.util.List {
+    public static final gs5 b = new gs5(se9.e, 0);
 
-    public is5(js5 js5Var, int i, int i2) {
-        this.e = js5Var;
-        this.c = i;
-        this.d = i2;
+    public static se9 o(int i, Object[] objArr) {
+        if (i == 0) {
+            return se9.e;
+        }
+        return new se9(i, objArr);
+    }
+
+    public static fs5 p() {
+        return new as5(4);
+    }
+
+    public static is5 q(Collection collection) {
+        if (collection instanceof cs5) {
+            is5 h = ((cs5) collection).h();
+            if (h.m()) {
+                Object[] array = h.toArray(cs5.a);
+                return o(array.length, array);
+            }
+            return h;
+        }
+        Object[] array2 = collection.toArray();
+        l1f.a(array2.length, array2);
+        return o(array2.length, array2);
+    }
+
+    public static se9 r(Object[] objArr) {
+        if (objArr.length == 0) {
+            return se9.e;
+        }
+        Object[] objArr2 = (Object[]) objArr.clone();
+        l1f.a(objArr2.length, objArr2);
+        return o(objArr2.length, objArr2);
+    }
+
+    public static se9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
+        Object[] objArr = {l, l2, l3, l4, l5};
+        l1f.a(5, objArr);
+        return o(5, objArr);
+    }
+
+    public static se9 u(Object obj) {
+        Object[] objArr = {obj};
+        l1f.a(1, objArr);
+        return o(1, objArr);
+    }
+
+    public static se9 v(Object obj, Object obj2) {
+        Object[] objArr = {obj, obj2};
+        l1f.a(2, objArr);
+        return o(2, objArr);
+    }
+
+    public static se9 w(Comparator comparator, List list) {
+        List list2;
+        comparator.getClass();
+        if (list instanceof Collection) {
+            list2 = list;
+        } else {
+            Iterator it = list.iterator();
+            ArrayList arrayList = new ArrayList();
+            it.getClass();
+            while (it.hasNext()) {
+                arrayList.add(it.next());
+            }
+            list2 = arrayList;
+        }
+        Object[] array = list2.toArray();
+        l1f.a(array.length, array);
+        Arrays.sort(array, comparator);
+        return o(array.length, array);
     }
 
     @Override
-    public final Object get(int i) {
-        w2f.j(i, this.d);
-        return this.e.get(i + this.c);
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator(0);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Object[] j() {
-        return this.e.j();
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final boolean m() {
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (n1f.a(get(i), list.get(i))) {
+                            }
+                        }
+                    } else {
+                        Iterator it = list.iterator();
+                        for (Object obj2 : this) {
+                            if (it.hasNext()) {
+                                if (!n1f.a(obj2, it.next())) {
+                                }
+                            }
+                        }
+                        return !it.hasNext();
+                    }
+                }
+            }
+            return false;
+        }
         return true;
     }
 
     @Override
-    public final int size() {
-        return this.d;
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = ~(~(get(i2).hashCode() + (i * 31)));
+        }
+        return i;
     }
 
     @Override
-    public final js5 subList(int i, int i2) {
-        w2f.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
+    public int i(int i, Object[] objArr) {
+        int size = size();
+        for (int i2 = 0; i2 < size; i2++) {
+            objArr[i + i2] = get(i2);
+        }
+        return i + size;
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return listIterator(i);
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    public ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final ufc n() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final gs5 listIterator(int i) {
+        v2f.m(i, size());
+        if (isEmpty()) {
+            return b;
+        }
+        return new gs5(this, i);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public is5 subList(int i, int i2) {
+        v2f.n(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return se9.e;
+        }
+        return new hs5(this, i, i3);
+    }
+
+    @Override
+    public final is5 h() {
+        return this;
     }
 }

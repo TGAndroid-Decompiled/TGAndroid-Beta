@@ -10,7 +10,7 @@ public final class jl0 {
     public int d;
     public boolean e;
     public boolean f;
-    public n47 g;
+    public m47 g;
     public ArrayList h;
     public boolean i;
     public final ArrayList j;

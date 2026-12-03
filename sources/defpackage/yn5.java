@@ -1,3 +1,3 @@
 package defpackage;
-public final class yn5 extends zn5 {
+public abstract class yn5 {
 }

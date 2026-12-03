@@ -1,36 +1,68 @@
 package defpackage;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class gi9 extends LinearLayout {
-    public final TextView a;
+public final class gi9 extends TextView {
+    public final mo2 a;
+    public final int b;
+    public final boolean c;
 
-    public gi9(Context context, stb stbVar) {
+    public gi9(rtb rtbVar, Context context, boolean z) {
         super(context);
-        setOrientation(1);
-        af0 af0Var = new af0(context);
-        af0Var.setImageDrawable(new l79(2131624317, ol.M(130.0f), ol.M(130.0f)));
-        addView(af0Var, tye.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vub.X(textView, xtb.A6, stbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, tye.t(-1, -2, 7, 12, 12, 12, 24));
+        this.c = z;
+        if (z) {
+            uub.X(this, wtb.G6, rtbVar);
+            setPadding(ol.M(14.0f), 0, ol.M(14.0f), 0);
+            setTextSize(1, 15.0f);
+            this.b = ol.M(40.0f);
+        } else {
+            int i = wtb.y8;
+            int v0 = wtb.v0(i, rtbVar);
+            uub.X(this, i, rtbVar);
+            eg0 Z = wtb.Z(wtb.p1(0.08f, v0), wtb.p1(0.15f, v0), ol.M(13.0f), ol.M(13.0f));
+            qub K = uub.K(0.08f, i);
+            qub K2 = uub.K(0.15f, i);
+            setBackground(Z);
+            uub.j(this, Z, K, K2, rtbVar);
+            setPadding(ol.M(11.0f), 0, ol.M(11.0f), 0);
+            this.b = ol.M(26.0f);
+        }
+        setGravity(17);
+        setTypeface(ol.o());
+        if (!z) {
+            d5f.a(this);
+        }
+        mo2 mo2Var = new mo2(2131230876, 0);
+        this.a = mo2Var;
+        mo2Var.H = 0.8f;
+        mo2Var.r = 0.0f;
+        mo2Var.s = ol.M(1.0f);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = ol.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b, 1073741824));
     }
 
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.c && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    public void setSorting(defpackage.ni9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gi9.setSorting(ni9):void");
+    }
+
+    public void setValue(CharSequence charSequence) {
+        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
+        int length = append.length();
+        append.setSpan(this.a, append.length() - 1, length, 33);
+        setText(append);
     }
 }

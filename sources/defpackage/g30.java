@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.RadialProgress2;
-public final class g30 extends FrameLayout implements ks3, ptb {
+public final class g30 extends FrameLayout implements ks3, otb {
     public final int E;
     public final int F;
     public byte G;
@@ -23,7 +23,7 @@ public final class g30 extends FrameLayout implements ks3, ptb {
     public final RadialProgress2 I;
     public final int J;
     public final SpannableStringBuilder K;
-    public final stb L;
+    public final rtb L;
     public boolean a;
     public byte b;
     public int c;
@@ -35,39 +35,39 @@ public final class g30 extends FrameLayout implements ks3, ptb {
     public km r;
     public StaticLayout s;
     public final ImageView w;
-    public t87 x;
+    public s87 x;
     public boolean y;
 
-    public g30(int i, stb stbVar, Activity activity) {
+    public g30(int i, rtb rtbVar, Activity activity) {
         super(activity);
         int i2;
         this.e = ol.M(9.0f);
         this.n = ol.M(29.0f);
-        int i3 = ygc.t0;
+        int i3 = xgc.t0;
         this.E = i3;
         setWillNotDraw(false);
-        this.L = stbVar;
+        this.L = rtbVar;
         this.J = i;
         ImageView imageView = new ImageView(activity);
         this.w = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231250);
-        vub.s(imageView, xtb.m6, stbVar, PorterDuff.Mode.SRC_IN);
-        int i4 = xtb.i6;
-        eg0 f0 = xtb.f0(xtb.v0(i4, stbVar), 1, -1);
-        rub M = vub.M(i4);
+        uub.s(imageView, wtb.m6, rtbVar, PorterDuff.Mode.SRC_IN);
+        int i4 = wtb.i6;
+        eg0 f0 = wtb.f0(wtb.v0(i4, rtbVar), 1, -1);
+        qub M = uub.M(i4);
         imageView.setBackground(f0);
-        vub.j(imageView, f0, null, M, stbVar);
-        if (pf6.a0) {
+        uub.j(imageView, f0, null, M, rtbVar);
+        if (of6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
-        addView(imageView, tye.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        addView(imageView, sye.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
         imageView.setOnClickListener(new v10((byte) 1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, stbVar);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, rtbVar);
         this.I = radialProgress2;
-        radialProgress2.g(xtb.Ze, xtb.af, xtb.ld, xtb.md);
+        radialProgress2.g(wtb.Ze, wtb.af, wtb.ld, wtb.md);
         this.F = ms3.q(i3).k();
         setFocusable(true);
         if (i == 1) {
@@ -120,13 +120,13 @@ public final class g30 extends FrameLayout implements ks3, ptb {
         RadialProgress2 radialProgress2 = this.I;
         if (b == 0) {
             if (this.H == 0) {
-                qe4.H(i).Z(this.x.F0(), this.x, 1, 0);
+                pe4.H(i).Z(this.x.F0(), this.x, 1, 0);
             }
             MediaController y = MediaController.y();
-            t87 t87Var = this.x;
-            int indexOf = y.S0.indexOf(t87Var);
+            s87 s87Var = this.x;
+            int indexOf = y.S0.indexOf(s87Var);
             if (indexOf == -1) {
-                z = y.U(t87Var);
+                z = y.U(s87Var);
             } else {
                 y.V(indexOf);
                 z = true;
@@ -149,12 +149,12 @@ public final class g30 extends FrameLayout implements ks3, ptb {
             }
         } else if (b == 2) {
             radialProgress2.o(false, 0.0f);
-            qe4.H(i).Z(this.x.F0(), this.x, 1, 0);
+            pe4.H(i).Z(this.x.F0(), this.x, 1, 0);
             this.G = (byte) 4;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
         } else if (b == 4) {
-            qe4.H(i).g(this.x.F0());
+            pe4.H(i).g(this.x.F0());
             this.G = (byte) 2;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
@@ -165,7 +165,7 @@ public final class g30 extends FrameLayout implements ks3, ptb {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.g30.b(boolean, boolean):void");
     }
 
-    public t87 getMessageObject() {
+    public s87 getMessageObject() {
         return this.x;
     }
 
@@ -214,13 +214,13 @@ public final class g30 extends FrameLayout implements ks3, ptb {
         float f2 = 16.0f;
         if (staticLayout != null) {
             canvas.save();
-            if (pf6.a0) {
+            if (of6.a0) {
                 f = 16.0f;
             } else {
                 f = ol.C;
             }
             int M = ol.M(f);
-            if (pf6.a0 && imageView.getVisibility() == 0) {
+            if (of6.a0 && imageView.getVisibility() == 0) {
                 i = ol.M(32.0f);
             } else {
                 i = 0;
@@ -231,15 +231,15 @@ public final class g30 extends FrameLayout implements ks3, ptb {
             canvas.restore();
         }
         StaticLayout staticLayout2 = this.s;
-        stb stbVar = this.L;
+        rtb rtbVar = this.L;
         if (staticLayout2 != null) {
-            xtb.g3.setColor(xtb.v0(xtb.z6, stbVar));
+            wtb.g3.setColor(wtb.v0(wtb.z6, rtbVar));
             canvas.save();
-            if (!pf6.a0) {
+            if (!of6.a0) {
                 f2 = ol.C;
             }
             int M2 = ol.M(f2);
-            if (pf6.a0 && imageView.getVisibility() == 0) {
+            if (of6.a0 && imageView.getVisibility() == 0) {
                 i2 = ol.M(32.0f);
             }
             canvas.translate(M2 + i2, this.n);
@@ -247,13 +247,13 @@ public final class g30 extends FrameLayout implements ks3, ptb {
             om.drawAnimatedEmojis(canvas, this.s, this.r, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
             canvas.restore();
         }
-        int v0 = xtb.v0(xtb.Zd, stbVar);
+        int v0 = wtb.v0(wtb.Zd, rtbVar);
         RadialProgress2 radialProgress2 = this.I;
         radialProgress2.d = v0;
         radialProgress2.draw(canvas);
         super.onDraw(canvas);
-        if (this.y && (U0 = xtb.U0("paintDivider", stbVar)) != null) {
-            if (pf6.a0) {
+        if (this.y && (U0 = wtb.U0("paintDivider", rtbVar)) != null) {
+            if (of6.a0) {
                 canvas.drawRect(0.0f, getHeight() - 1, getWidth() - ol.M(ol.C), getHeight(), U0);
             } else {
                 canvas.drawRect(ol.M(ol.C), getHeight() - 1, getWidth(), getHeight(), U0);
@@ -265,7 +265,7 @@ public final class g30 extends FrameLayout implements ks3, ptb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.x.I3()) {
-            accessibilityNodeInfo.setText(pf6.a0("AccDescrMusicInfo", null, 2131754827, this.x.w1(true), this.x.y1(true)));
+            accessibilityNodeInfo.setText(of6.a0("AccDescrMusicInfo", null, 2131754827, this.x.w1(true), this.x.y1(true)));
             return;
         }
         accessibilityNodeInfo.setText(((Object) this.h.getText()) + ", " + ((Object) this.s.getText()));
@@ -276,47 +276,47 @@ public final class g30 extends FrameLayout implements ks3, ptb {
         int M;
         CharSequence charSequence;
         CharSequence charSequence2;
-        stb stbVar = this.L;
+        rtb rtbVar = this.L;
         this.s = null;
         this.h = null;
         int size = (View.MeasureSpec.getSize(i) - ol.M(ol.C)) - ol.M(48.0f);
         try {
             String y1 = this.x.y1(true);
-            CharSequence ellipsize = TextUtils.ellipsize(y1.replace('\n', ' '), xtb.f3, Math.min((int) Math.ceil(xtb.f3.measureText(y1)), size), TextUtils.TruncateAt.END);
-            CharSequence w1 = ol.w1(ellipsize, this.x.a2, stbVar);
+            CharSequence ellipsize = TextUtils.ellipsize(y1.replace('\n', ' '), wtb.f3, Math.min((int) Math.ceil(wtb.f3.measureText(y1)), size), TextUtils.TruncateAt.END);
+            CharSequence w1 = ol.w1(ellipsize, this.x.a2, rtbVar);
             if (w1 == null) {
                 charSequence2 = ellipsize;
             } else {
                 charSequence2 = w1;
             }
-            StaticLayout staticLayout = new StaticLayout(charSequence2, xtb.f3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout = new StaticLayout(charSequence2, wtb.f3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.h = staticLayout;
             this.f = om.update(0, this, this.f, staticLayout);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         try {
             CharSequence replace = this.x.w1(true).replace('\n', ' ');
             if (this.J == 1) {
-                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.K).append(' ').append(uj4.c(this.x, true, 2, null));
+                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.K).append(' ').append(tj4.c(this.x, true, 2, null));
             }
-            CharSequence ellipsize2 = TextUtils.ellipsize(replace, xtb.g3, size, TextUtils.TruncateAt.END);
-            CharSequence w12 = ol.w1(ellipsize2, this.x.a2, stbVar);
+            CharSequence ellipsize2 = TextUtils.ellipsize(replace, wtb.g3, size, TextUtils.TruncateAt.END);
+            CharSequence w12 = ol.w1(ellipsize2, this.x.a2, rtbVar);
             if (w12 == null) {
                 charSequence = ellipsize2;
             } else {
                 charSequence = w12;
             }
-            StaticLayout staticLayout2 = new StaticLayout(charSequence, xtb.g3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout2 = new StaticLayout(charSequence, wtb.g3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.s = staticLayout2;
             this.r = om.update(0, this, this.r, staticLayout2);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
         int M2 = ol.M(52.0f);
-        if (pf6.a0) {
-            M = ny6.x(8.0f, View.MeasureSpec.getSize(i), M2);
+        if (of6.a0) {
+            M = my6.x(8.0f, View.MeasureSpec.getSize(i), M2);
         } else {
             M = ol.M(8.0f);
         }
@@ -334,21 +334,21 @@ public final class g30 extends FrameLayout implements ks3, ptb {
 
     @Override
     public final void updateColors() {
-        t87 t87Var;
+        s87 s87Var;
         int i;
         try {
             RadialProgress2 radialProgress2 = this.I;
-            if (radialProgress2 != null && (t87Var = this.x) != null && this.b != 0) {
-                if (t87Var.O3()) {
-                    i = xtb.Ec;
+            if (radialProgress2 != null && (s87Var = this.x) != null && this.b != 0) {
+                if (s87Var.O3()) {
+                    i = wtb.Ec;
                 } else {
-                    i = xtb.Ze;
+                    i = wtb.Ze;
                 }
-                radialProgress2.l(xtb.v0(i, this.L));
+                radialProgress2.l(wtb.v0(i, this.L));
                 invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

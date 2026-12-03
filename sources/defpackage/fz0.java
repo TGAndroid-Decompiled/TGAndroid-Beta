@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.view.View;
-public final class fz0 extends gp7 {
+public final class fz0 extends fp7 {
     public final boolean w0;
     public final lz0 x0;
 

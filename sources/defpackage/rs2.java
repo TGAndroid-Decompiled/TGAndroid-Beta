@@ -17,22 +17,22 @@ public final class rs2 extends ps2 {
     }
 
     @Override
-    public final void F(Canvas canvas, t1d t1dVar) {
+    public final void F(Canvas canvas, s1d s1dVar) {
         switch (this.f) {
             case 0:
-                h(canvas, t1dVar, t1dVar.b(), -16777216);
+                h(canvas, s1dVar, s1dVar.b(), -16777216);
                 return;
             default:
-                h(canvas, t1dVar, t1dVar.e(), t1dVar.j);
+                h(canvas, s1dVar, s1dVar.e(), s1dVar.j);
                 return;
         }
     }
 
-    public final void h(Canvas canvas, t1d t1dVar, int i, int i2) {
-        f(t1dVar.k, t1dVar);
+    public final void h(Canvas canvas, s1d s1dVar, int i, int i2) {
+        f(s1dVar.k, s1dVar);
         Paint paint = (Paint) this.a;
         Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((dia) this.b).d;
+        BitmapShader bitmapShader = ((cia) this.b).d;
         if (shader != bitmapShader) {
             paint.setShader(bitmapShader);
         }
@@ -42,6 +42,6 @@ public final class rs2 extends ps2 {
             paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
         }
         paint.setColor(i);
-        c(canvas, t1dVar);
+        c(canvas, s1dVar);
     }
 }

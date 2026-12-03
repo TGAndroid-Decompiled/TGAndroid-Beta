@@ -14,7 +14,7 @@ public abstract class mc {
 
     public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
         if (inputAiComposeTone != null) {
-            ArrayList arrayList = zg7.s1(i).Q1().b;
+            ArrayList arrayList = yg7.s1(i).Q1().b;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -47,7 +47,7 @@ public abstract class mc {
         }
         int i2 = 0;
         if (!uh3.B(j)) {
-            hw6 d0 = hw6.d0(i);
+            gw6 d0 = gw6.d0(i);
             d0.k();
             TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
             if (inputaicomposestyle != null) {
@@ -73,14 +73,14 @@ public abstract class mc {
                 }
                 String str4 = obj.c;
                 if (str4 != null) {
-                    String z0 = p9c.z0(p9c.E0(str4, null, null));
+                    String z0 = o9c.z0(o9c.E0(str4, null, null));
                     if (str3 != null) {
-                        z0 = jg4.y(str3, " ", z0);
+                        z0 = ig4.y(str3, " ", z0);
                     }
                     obj.e = z0;
                 } else {
                     if (str3 == null) {
-                        str3 = pf6.M0(2131754960, null);
+                        str3 = of6.M0(2131754960, null);
                     }
                     obj.e = str3;
                 }
@@ -209,7 +209,7 @@ public abstract class mc {
                 }
             }
             if (!uh3.B(j)) {
-                hw6 d0 = hw6.d0(i);
+                gw6 d0 = gw6.d0(i);
                 if (lcVar != null && !z) {
                     inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
                     inputaicomposestyle.tone = d(lcVar.d);
@@ -227,12 +227,12 @@ public abstract class mc {
                     TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
                     d0.k();
                     TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-                    if (hw6.A0(inputaicomposestyle)) {
+                    if (gw6.A0(inputaicomposestyle)) {
                         inputaicomposestyle2 = null;
                     } else {
                         inputaicomposestyle2 = inputaicomposestyle;
                     }
-                    if (!hw6.j(inputaicomposestyle3, inputaicomposestyle2)) {
+                    if (!gw6.j(inputaicomposestyle3, inputaicomposestyle2)) {
                         d0.G1(j, inputaicomposestyle2);
                         TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
                         setchatstyle.peer = j1;

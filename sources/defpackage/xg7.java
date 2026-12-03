@@ -1,5 +1,5 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class xg7 extends TLRPC.Updates {
+public abstract class xg7 extends TLRPC.Updates {
 }

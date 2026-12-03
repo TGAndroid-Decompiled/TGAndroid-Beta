@@ -1,4 +1,10 @@
 package defpackage;
-public final class i45 implements rn5 {
-    public ko6 a;
+public final class i45 {
+    public final rn2 a;
+    public final lv2 b;
+
+    public i45(rn2 rn2Var, lv2 lv2Var) {
+        this.a = rn2Var;
+        this.b = lv2Var;
+    }
 }

@@ -17,25 +17,25 @@ public final class o64 extends n64 {
             int i4 = i;
             ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
             ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            t87 t87Var = new t87(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = t87.B0(b);
+            s87 s87Var = new s87(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = s87.B0(b);
             if (i2 != 0) {
                 b.edit_date = i2;
                 b.flags |= 32768;
             }
-            am6 am6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) am6Var.f(B0);
+            zl6 zl6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) zl6Var.f(B0);
             if (tL_messages_messages == null) {
                 tL_messages_messages = new TLRPC.TL_messages_messages();
-                am6Var.k(B0, tL_messages_messages);
+                zl6Var.k(B0, tL_messages_messages);
             }
             tL_messages_messages.messages.add(b);
-            am6 am6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) am6Var2.f(B0);
+            zl6 zl6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) zl6Var2.f(B0);
             if (arrayList2 == null) {
-                arrayList2 = jg4.s(am6Var2, B0);
+                arrayList2 = ig4.s(zl6Var2, B0);
             }
-            arrayList2.add(t87Var);
+            arrayList2.add(s87Var);
             i = i4;
             concurrentHashMap = concurrentHashMap3;
             concurrentHashMap2 = concurrentHashMap4;

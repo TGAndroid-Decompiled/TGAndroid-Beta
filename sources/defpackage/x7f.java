@@ -1,28 +1,12 @@
 package defpackage;
 public final class x7f {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final sqf e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+    public final s2f a;
+    public final s8f b;
+    public final a2f c;
 
-    public x7f(x3f x3fVar) {
-        this.a = x3fVar.a;
-        this.b = x3fVar.b;
-        this.c = x3fVar.c;
-        this.d = x3fVar.d;
-        this.e = (sqf) x3fVar.k;
-        this.f = x3fVar.e;
-        this.g = x3fVar.f;
-        this.h = x3fVar.g;
-        this.i = x3fVar.h;
-        this.j = x3fVar.i;
-        this.k = x3fVar.j;
+    public x7f(myd mydVar) {
+        this.a = (s2f) mydVar.b;
+        this.b = (s8f) mydVar.c;
+        this.c = (a2f) mydVar.d;
     }
 }

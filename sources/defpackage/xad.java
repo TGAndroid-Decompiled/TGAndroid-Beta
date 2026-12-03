@@ -1,26 +1,84 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xad extends wad {
-    public static final xad s = new xad(new Object[0]);
+import java.util.Iterator;
+import java.util.Set;
+public final class xad extends sad implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final xad x;
+    public transient wad n;
     public final transient Object[] r;
+    public final transient Object[] s;
 
-    public xad(Object[] objArr) {
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new xad(objArr, objArr);
+    }
+
+    public xad(Object[] objArr, Object[] objArr2) {
         super((byte) 0);
         this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final Object get(int i) {
-        haf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
     public final int h(Object[] objArr) {
         System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        wad wadVar = this.n;
+        if (wadVar == null) {
+            tad tadVar = vad.n;
+            wadVar = wad.s;
+            this.n = wadVar;
+        }
+        return wadVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
         return 0;
     }
 

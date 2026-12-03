@@ -1,49 +1,124 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
 import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class nae extends AbstractList implements yxd, RandomAccess {
-    public final nxd a;
+public final class nae implements ListIterator {
+    public final byte a;
+    public ListIterator b;
 
-    public nae(nxd nxdVar) {
-        this.a = nxdVar;
+    public nae(lsf lsfVar, int i) {
+        this.a = (byte) 2;
+        this.b = lsfVar.a.listIterator(i);
     }
 
     @Override
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    public final void add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
+        }
     }
 
     @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
+        }
     }
 
     @Override
-    public final Iterator iterator() {
-        pnd pndVar = new pnd((byte) 2);
-        pndVar.b = this.a.iterator();
-        return pndVar;
+    public final boolean hasPrevious() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasPrevious();
+            case 1:
+                return this.b.hasPrevious();
+            default:
+                return this.b.hasPrevious();
+        }
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        oae oaeVar = new oae((byte) 0);
-        oaeVar.b = this.a.listIterator(i);
-        return oaeVar;
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.next();
+            case 1:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
     }
 
     @Override
-    public final int size() {
-        return this.a.size();
+    public final int nextIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.nextIndex();
+            case 1:
+                return this.b.nextIndex();
+            default:
+                return this.b.nextIndex();
+        }
     }
 
     @Override
-    public final yxd g() {
-        return this;
+    public final Object previous() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.previous();
+            case 1:
+                return (String) this.b.previous();
+            default:
+                return (String) this.b.previous();
+        }
+    }
+
+    @Override
+    public final int previousIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.previousIndex();
+            case 1:
+                return this.b.previousIndex();
+            default:
+                return this.b.previousIndex();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final void set(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
+        }
     }
 }

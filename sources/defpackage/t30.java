@@ -17,7 +17,7 @@ public final class t30 implements Runnable {
 
     @Override
     public final void run() {
-        lfc lfcVar;
+        kfc kfcVar;
         switch (this.a) {
             case 0:
                 e40 e40Var = (e40) this.d;
@@ -79,39 +79,39 @@ public final class t30 implements Runnable {
                 ((cp3) this.d).l(j7, Math.max(120L, this.c - j7));
                 return;
             case 4:
-                zg7 zg7Var = (zg7) this.d;
+                yg7 yg7Var = (yg7) this.d;
                 long j8 = this.b;
                 long j9 = this.c;
-                am6 am6Var = zg7Var.J1;
-                HashMap hashMap = zg7Var.L1;
+                zl6 zl6Var = yg7Var.J1;
+                HashMap hashMap = yg7Var.L1;
                 if (j8 != 0) {
                     String str = j9 + "_" + j8;
-                    sg7 sg7Var = (sg7) hashMap.get(str);
-                    if (sg7Var != null) {
-                        zg7Var.P(sg7Var);
-                        zg7Var.K1.remove(sg7Var);
+                    rg7 rg7Var = (rg7) hashMap.get(str);
+                    if (rg7Var != null) {
+                        yg7Var.P(rg7Var);
+                        yg7Var.K1.remove(rg7Var);
                         hashMap.remove(str);
                         return;
                     }
                     return;
                 }
-                sg7 sg7Var2 = (sg7) am6Var.f(j9);
-                if (sg7Var2 != null) {
-                    zg7Var.P(sg7Var2);
-                    zg7Var.I1.remove(sg7Var2);
-                    am6Var.l(j9);
+                rg7 rg7Var2 = (rg7) zl6Var.f(j9);
+                if (rg7Var2 != null) {
+                    yg7Var.P(rg7Var2);
+                    yg7Var.I1.remove(rg7Var2);
+                    zl6Var.l(j9);
                     return;
                 }
                 return;
             default:
-                a4d a4dVar = (a4d) this.d;
+                z3d z3dVar = (z3d) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
-                a4dVar.h = j10;
-                a4dVar.n = j11;
-                wa waVar = a4dVar.a;
-                if (waVar != null && (lfcVar = waVar.g3) != null && waVar.H) {
-                    lfcVar.O(true);
+                z3dVar.h = j10;
+                z3dVar.n = j11;
+                wa waVar = z3dVar.a;
+                if (waVar != null && (kfcVar = waVar.g3) != null && waVar.H) {
+                    kfcVar.O(true);
                     return;
                 }
                 return;

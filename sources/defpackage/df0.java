@@ -23,15 +23,15 @@ public final class df0 {
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (goe.a == null) {
-            synchronized (sge.a) {
-                if (goe.a == null) {
-                    goe.a = new goe[0];
+        if (foe.a == null) {
+            synchronized (rge.a) {
+                if (foe.a == null) {
+                    foe.a = new foe[0];
                 }
             }
         }
-        obj.d = goe.a;
-        byte[] bArr2 = ysd.b;
+        obj.d = foe.a;
+        byte[] bArr2 = xsd.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,11 +40,11 @@ public final class df0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = ysd.a;
+        obj.y = xsd.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = rgd.a(qk2Var.a);
+        obj.E = qgd.a(qk2Var.a);
         qk2Var.h.getClass();
         obj.a = System.currentTimeMillis();
         qk2Var.h.getClass();

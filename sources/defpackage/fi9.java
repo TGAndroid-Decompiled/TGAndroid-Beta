@@ -2,24 +2,35 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class fi9 extends bec {
-    static {
-        bec.h(new bec());
-    }
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class fi9 extends LinearLayout {
+    public final TextView a;
 
-    public static cec i(String str) {
-        cec L = cec.L(fi9.class);
-        L.m = str;
-        return L;
+    public fi9(Context context, rtb rtbVar) {
+        super(context);
+        setOrientation(1);
+        af0 af0Var = new af0(context);
+        af0Var.setImageDrawable(new k79(2131624317, ol.M(130.0f), ol.M(130.0f)));
+        addView(af0Var, sye.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        uub.X(textView, wtb.A6, rtbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, sye.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((gi9) view).set(cecVar.m);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ol.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new gi9(context, stbVar);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

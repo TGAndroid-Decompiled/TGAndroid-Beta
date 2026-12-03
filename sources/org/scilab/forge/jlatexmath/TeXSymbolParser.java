@@ -64,7 +64,7 @@ public class TeXSymbolParser {
             if (num != null) {
                 hashMap.put(attrValueAndCheckIfNotNull, new SymbolAtom(attrValueAndCheckIfNotNull, num.intValue(), z));
             } else {
-                cc3.c("TeXSymbols.xml", "Symbol", "type", jg4.y("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
+                cc3.c("TeXSymbols.xml", "Symbol", "type", ig4.y("has an unknown value '", attrValueAndCheckIfNotNull2, "'!"));
                 return null;
             }
         }

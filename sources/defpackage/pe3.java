@@ -4,10 +4,10 @@ public final class pe3 extends p74 {
     public qz2 c;
 
     static {
-        int i = wpb.c;
-        int i2 = wpb.d;
-        long j = wpb.e;
-        String str = wpb.a;
+        int i = vpb.c;
+        int i2 = vpb.d;
+        long j = vpb.e;
+        String str = vpb.a;
         ?? mz2Var = new mz2();
         mz2Var.c = new qz2(i, j, str, i2);
         d = mz2Var;

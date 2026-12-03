@@ -25,7 +25,7 @@ public final class kq2 extends yd3 {
     }
 
     @Override
-    public final void P(pd9 pd9Var) {
+    public final void P(od9 od9Var) {
         lq2 lq2Var = this.F;
         nq2 nq2Var = lq2Var.f;
         int i = nq2.L1;
@@ -44,7 +44,7 @@ public final class kq2 extends yd3 {
     }
 
     @Override
-    public final boolean t(pd9 pd9Var) {
+    public final boolean t(od9 od9Var) {
         return true;
     }
 }

@@ -8,15 +8,15 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class ru1 implements ei8 {
+public final class ru1 implements di8 {
     public final TL_iv.RichMessage a;
     public final ArrayList b;
-    public final t87 c;
+    public final s87 c;
 
-    public ru1(TL_iv.RichMessage richMessage, ArrayList arrayList, t87 t87Var) {
+    public ru1(TL_iv.RichMessage richMessage, ArrayList arrayList, s87 s87Var) {
         this.a = richMessage;
         this.b = arrayList;
-        this.c = t87Var;
+        this.c = s87Var;
     }
 
     @Override
@@ -28,7 +28,7 @@ public final class ru1 implements ei8 {
                 if (pageBlock instanceof TL_iv.pageBlockVideo) {
                     TLRPC.Document b = ox.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
                     if (b != null) {
-                        return t87.J4(b);
+                        return s87.J4(b);
                     }
                     return false;
                 }
@@ -51,7 +51,7 @@ public final class ru1 implements ei8 {
                 TL_iv.RichMessage richMessage = this.a;
                 if (z) {
                     TLRPC.Photo f = ox.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (f != null && (x = qe4.x(f.sizes, ol.Z0(false), false, null, false)) != null) {
+                    if (f != null && (x = pe4.x(f.sizes, ol.Z0(false), false, null, false)) != null) {
                         return ox.c(x);
                     }
                 } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = ox.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -66,9 +66,9 @@ public final class ru1 implements ei8 {
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = qe4.x(((TLRPC.Photo) d).sizes, ol.Z0(false), false, null, false);
+            d = pe4.x(((TLRPC.Photo) d).sizes, ol.Z0(false), false, null, false);
         }
-        return qe4.s(null, d);
+        return pe4.s(null, d);
     }
 
     @Override
@@ -100,7 +100,7 @@ public final class ru1 implements ei8 {
     @Override
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x = qe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false);
+            TLRPC.PhotoSize x = pe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false);
             if (x != null) {
                 int i = x.size;
                 iArr[0] = i;
@@ -114,9 +114,9 @@ public final class ru1 implements ei8 {
         }
         if (tLObject instanceof TLRPC.Document) {
             TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize x2 = qe4.x(document.thumbs, 320, false, null, true);
+            TLRPC.PhotoSize x2 = pe4.x(document.thumbs, 320, false, null, true);
             if (x2 == null) {
-                x2 = qe4.x(document.thumbs, 90, false, null, false);
+                x2 = pe4.x(document.thumbs, 90, false, null, false);
             }
             if (x2 != null) {
                 int i2 = x2.size;
@@ -148,29 +148,29 @@ public final class ru1 implements ei8 {
 
     @Override
     public final void h(TL_iv.PageBlock pageBlock) {
-        rq9 rq9Var = this.c.y2;
-        if (rq9Var != null) {
-            ArrayList arrayList = rq9Var.g;
+        qq9 qq9Var = this.c.y2;
+        if (qq9Var != null) {
+            ArrayList arrayList = qq9Var.g;
             if (pageBlock != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
-                    np9 np9Var = (np9) arrayList.get(i);
-                    if (np9Var instanceof eq9) {
-                        eq9 eq9Var = (eq9) np9Var;
-                        ArrayList arrayList2 = eq9Var.a0;
+                    mp9 mp9Var = (mp9) arrayList.get(i);
+                    if (mp9Var instanceof dq9) {
+                        dq9 dq9Var = (dq9) mp9Var;
+                        ArrayList arrayList2 = dq9Var.a0;
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((hp9) arrayList2.get(i2)).b == pageBlock) {
+                            if (((gp9) arrayList2.get(i2)).b == pageBlock) {
                                 int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = eq9Var.n0;
+                                ValueAnimator valueAnimator = dq9Var.n0;
                                 if (valueAnimator != null) {
                                     valueAnimator.cancel();
-                                    eq9Var.n0 = null;
+                                    dq9Var.n0 = null;
                                 }
-                                if (eq9Var.d0 != max || eq9Var.e0 != 0.0f) {
-                                    eq9Var.d0 = max;
-                                    eq9Var.e0 = 0.0f;
-                                    eq9Var.f0 = false;
-                                    eq9Var.g0 = false;
-                                    View view = eq9Var.Y;
+                                if (dq9Var.d0 != max || dq9Var.e0 != 0.0f) {
+                                    dq9Var.d0 = max;
+                                    dq9Var.e0 = 0.0f;
+                                    dq9Var.f0 = false;
+                                    dq9Var.g0 = false;
+                                    View view = dq9Var.Y;
                                     if (view != null) {
                                         view.invalidate();
                                         return;

@@ -1,25 +1,37 @@
 package defpackage;
-public final class wr8 {
-    public static final wr8 a;
-    public static final wr8 b;
-    public static final wr8 c;
-    public static final wr8[] d;
+
+import android.util.SparseArray;
+import java.util.HashMap;
+public abstract class wr8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        ?? r1 = new Enum("VERY_LOW", 1);
-        b = r1;
-        ?? r3 = new Enum("HIGHEST", 2);
-        c = r3;
-        d = new wr8[]{r0, r1, r3};
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(vr8.a, 0);
+        hashMap.put(vr8.b, 1);
+        hashMap.put(vr8.c, 2);
+        for (vr8 vr8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(vr8Var)).intValue(), vr8Var);
+        }
     }
 
-    public static wr8 valueOf(String str) {
-        return (wr8) Enum.valueOf(wr8.class, str);
+    public static int a(vr8 vr8Var) {
+        Integer num = (Integer) b.get(vr8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        dl4.h(vr8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    public static wr8[] values() {
-        return (wr8[]) d.clone();
+    public static vr8 b(int i) {
+        vr8 vr8Var = (vr8) a.get(i);
+        if (vr8Var != null) {
+            return vr8Var;
+        }
+        nf6.i(cn9.k(i, "Unknown Priority for value "));
+        return null;
     }
 }

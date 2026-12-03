@@ -13,7 +13,7 @@ import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
-public final class w91 extends psa {
+public final class w91 extends osa {
     public final byte q0;
     public Object r0;
 
@@ -68,16 +68,16 @@ public final class w91 extends psa {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        e25 e25Var;
+        d25 d25Var;
         switch (this.q0) {
             case 8:
-                gha ghaVar = (gha) this.r0;
-                ghaVar.p0();
+                fha fhaVar = (fha) this.r0;
+                fhaVar.p0();
                 super.dispatchDraw(canvas);
-                e25Var = ((e) ghaVar).glassEngine;
-                e25Var.g();
-                if (!ghaVar.O) {
-                    ol.P(canvas, this, ghaVar.getThemedColor(xtb.d6), ghaVar.d0, 1.0f);
+                d25Var = ((e) fhaVar).glassEngine;
+                d25Var.g();
+                if (!fhaVar.O) {
+                    ol.P(canvas, this, fhaVar.getThemedColor(wtb.d6), fhaVar.d0, 1.0f);
                     return;
                 }
                 return;
@@ -91,7 +91,7 @@ public final class w91 extends psa {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.q0) {
             case 6:
-                if (motionEvent.getY() < ((p97) this.r0).U) {
+                if (motionEvent.getY() < ((o97) this.r0).U) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -104,8 +104,8 @@ public final class w91 extends psa {
     public final Drawable getNewDrawable() {
         switch (this.q0) {
             case 3:
-                if (mka.C0) {
-                    int w0 = xtb.w0(null, xtb.ua, false);
+                if (lka.C0) {
+                    int w0 = wtb.w0(null, wtb.ua, false);
                     ColorDrawable colorDrawable = (ColorDrawable) this.r0;
                     if (colorDrawable == null || colorDrawable.getColor() != w0) {
                         this.r0 = new ColorDrawable(w0);
@@ -114,7 +114,7 @@ public final class w91 extends psa {
                 }
                 return super.getNewDrawable();
             case 6:
-                Drawable l = ((zv1) ((p97) this.r0).d0.G).l();
+                Drawable l = ((zv1) ((o97) this.r0).d0.G).l();
                 if (l == null) {
                     return super.getNewDrawable();
                 }
@@ -128,7 +128,7 @@ public final class w91 extends psa {
     public final boolean getNewDrawableMotion() {
         switch (this.q0) {
             case 3:
-                if (!mka.C0 && super.getNewDrawableMotion()) {
+                if (!lka.C0 && super.getNewDrawableMotion()) {
                     return true;
                 }
                 return false;
@@ -138,10 +138,10 @@ public final class w91 extends psa {
     }
 
     @Override
-    public final stb getResourceProvider() {
+    public final rtb getResourceProvider() {
         switch (this.q0) {
             case 9:
-                return ((ppb) this.r0).c;
+                return ((opb) this.r0).c;
             default:
                 return super.getResourceProvider();
         }
@@ -176,29 +176,29 @@ public final class w91 extends psa {
                 super.onMeasure(i, i2);
                 return;
             case 4:
-                t96 t96Var = (t96) this.r0;
+                s96 s96Var = (s96) this.r0;
                 super.onMeasure(i, i2);
                 R();
                 int i6 = this.f;
                 if (i6 != 0 && i6 < ol.M(20.0f)) {
-                    t96Var.G.clearFocus();
-                    t96Var.L.clearFocus();
+                    s96Var.G.clearFocus();
+                    s96Var.L.clearFocus();
                 }
-                FrameLayout frameLayout = t96Var.I;
+                FrameLayout frameLayout = s96Var.I;
                 if (this.f <= ol.M(20.0f)) {
                     i4 = 0;
                 }
                 frameLayout.setVisibility(i4);
                 return;
             case 5:
-                sl6 sl6Var = (sl6) this.r0;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) sl6Var.O.getLayoutParams();
-                if (sl6Var.s1()) {
+                rl6 rl6Var = (rl6) this.r0;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) rl6Var.O.getLayoutParams();
+                if (rl6Var.s1()) {
                     i3 = ol.M(226.0f);
                 } else {
                     i3 = 0;
                 }
-                if (sl6Var.s1() && R() > ol.M(20.0f)) {
+                if (rl6Var.s1() && R() > ol.M(20.0f)) {
                     i3 -= R();
                 }
                 t31 t31Var = t31.x;
@@ -211,22 +211,22 @@ public final class w91 extends psa {
                 if (!ol.P1()) {
                     i5 = ol.m;
                 }
-                ((ViewGroup.MarginLayoutParams) sl6Var.V.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) sl6Var.X.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
-                ((ViewGroup.MarginLayoutParams) sl6Var.W.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
-                TextView textView = sl6Var.g0;
+                ((ViewGroup.MarginLayoutParams) rl6Var.V.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) rl6Var.X.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
+                ((ViewGroup.MarginLayoutParams) rl6Var.W.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
+                TextView textView = rl6Var.g0;
                 if (textView != null) {
                     ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = ol.M(16.0f) + i5;
                 }
-                if (sl6Var.n0.getMinimumHeight() != i5) {
-                    sl6Var.n0.setMinimumHeight(i5);
+                if (rl6Var.n0.getMinimumHeight() != i5) {
+                    rl6Var.n0.setMinimumHeight(i5);
                 }
-                if (R() > ol.M(20.0f) && sl6Var.c.getVisibility() != 8 && !ol.B1() && !sl6Var.b0) {
-                    ValueAnimator valueAnimator = sl6Var.d;
+                if (R() > ol.M(20.0f) && rl6Var.c.getVisibility() != 8 && !ol.B1() && !rl6Var.b0) {
+                    ValueAnimator valueAnimator = rl6Var.d;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    sl6Var.c.setVisibility(8);
+                    rl6Var.c.setVisibility(8);
                 }
                 super.onMeasure(i, i2);
                 return;
@@ -257,7 +257,7 @@ public final class w91 extends psa {
                 return;
             case 9:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((ppb) this.r0).d.getMeasuredHeight() + ol.M(24.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((opb) this.r0).d.getMeasuredHeight() + ol.M(24.0f));
                 return;
         }
     }
@@ -267,10 +267,10 @@ public final class w91 extends psa {
         switch (this.q0) {
             case 8:
                 try {
-                    ((gha) this.r0).q0();
+                    ((fha) this.r0).q0();
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:
@@ -278,8 +278,8 @@ public final class w91 extends psa {
         }
     }
 
-    public w91(Context context, ro5 ro5Var) {
-        super(context, ro5Var);
+    public w91(Context context, qo5 qo5Var) {
+        super(context, qo5Var);
         this.q0 = (byte) 3;
     }
 }

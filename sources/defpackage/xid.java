@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface xid extends IInterface {
+public final class xid extends mad {
 }

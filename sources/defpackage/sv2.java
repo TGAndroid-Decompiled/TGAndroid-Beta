@@ -36,7 +36,7 @@ public final class sv2 implements Runnable {
                 ((yv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 return;
             default:
-                hw6 hw6Var = (hw6) obj5;
+                gw6 gw6Var = (gw6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -44,7 +44,7 @@ public final class sv2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        hw6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        gw6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     return;
                 }
@@ -52,8 +52,8 @@ public final class sv2 implements Runnable {
         }
     }
 
-    public sv2(hw6 hw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = hw6Var;
+    public sv2(gw6 gw6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = gw6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

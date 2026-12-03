@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import androidx.recyclerview.widget.RecyclerView;
-public interface ed9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+public abstract class ed9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
-
-    void c(boolean z);
+    public void b(RecyclerView recyclerView, int i, int i2) {
+    }
 }

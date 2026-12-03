@@ -1,6 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.fonts.Font;
 public final class q08 {
-    public ArrayList a;
+    public Font a;
+    public String b;
+    public String c;
 }

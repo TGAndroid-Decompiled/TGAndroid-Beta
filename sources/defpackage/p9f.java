@@ -1,50 +1,59 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
 public abstract class p9f {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
-        }
-        return i2;
-    }
-
-    public static gw8 b(d38 d38Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, d38Var, false);
-        }
-        d38Var.y((int) d38Var.r(), StandardCharsets.UTF_8);
-        long r = d38Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = d38Var.y((int) d38Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (d38Var.A() & 1) == 0) {
-            throw g38.a("framing bit expected to be set", null);
-        }
-        return new gw8(strArr, (byte) 22);
-    }
-
-    public static boolean c(int i, d38 d38Var, boolean z) {
-        if (d38Var.a() < 7) {
-            if (!z) {
-                throw g38.a("too short header: " + d38Var.a(), null);
-            }
-            return false;
-        } else if (d38Var.A() != i) {
-            if (!z) {
-                throw g38.a("expected header type " + Integer.toHexString(i), null);
-            }
-            return false;
-        } else if (d38Var.A() == 118 && d38Var.A() == 111 && d38Var.A() == 114 && d38Var.A() == 98 && d38Var.A() == 105 && d38Var.A() == 115) {
+    public static boolean a(int i, byte[] bArr) {
+        if (((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0) {
             return true;
-        } else {
-            if (z) {
-                return false;
-            }
-            throw g38.a("expected characters 'vorbis'", null);
         }
+        return false;
+    }
+
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
+            }
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (!a(i5, bArr)) {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                } else {
+                    i5 = i6;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
+        }
+        return -1;
+    }
+
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
+    }
+
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
+        }
+        return j;
     }
 }

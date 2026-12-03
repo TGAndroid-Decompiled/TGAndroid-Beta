@@ -1,7 +1,7 @@
 package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
-public final class a24 extends m95 {
+public final class a24 extends l95 {
     public final r44 Q;
 
     public a24(r44 r44Var) {
@@ -10,8 +10,8 @@ public final class a24 extends m95 {
     }
 
     @Override
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
-        int n0 = super.n0(i, dj2Var, md9Var);
+    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
+        int n0 = super.n0(i, dj2Var, ld9Var);
         r44 r44Var = this.Q;
         if (n0 != 0 && r44Var.E0.getScrollState() == 1) {
             r44Var.Y1 = false;
@@ -27,13 +27,13 @@ public final class a24 extends m95 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         try {
-            x86 x86Var = new x86(recyclerView.getContext(), 2);
-            x86Var.a = i;
-            v0(x86Var);
+            w86 w86Var = new w86(recyclerView.getContext(), 2);
+            w86Var.a = i;
+            v0(w86Var);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

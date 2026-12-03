@@ -20,9 +20,9 @@ public final class vh3 implements ll3, iw2 {
     }
 
     @Override
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
         if (!arrayList.isEmpty()) {
-            long j = ((oj7) arrayList.get(0)).a;
+            long j = ((nj7) arrayList.get(0)).a;
             if (uh3.D(j)) {
                 zh3 zh3Var = this.a;
                 zh3Var.q0(zh3Var.getMessagesController().X1(Long.valueOf(j)));

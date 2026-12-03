@@ -1,10 +1,10 @@
 package defpackage;
 public final class r73 {
-    public final t59 a;
+    public final s59 a;
     public final boolean b;
 
-    public r73(t59 t59Var, boolean z) {
-        this.a = t59Var;
+    public r73(s59 s59Var, boolean z) {
+        this.a = s59Var;
         this.b = z;
     }
 

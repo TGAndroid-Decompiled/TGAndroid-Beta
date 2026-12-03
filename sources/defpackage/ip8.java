@@ -1,3 +1,4 @@
 package defpackage;
-public final class ip8 extends qx4 {
+public abstract class ip8 {
+    public static final eo6 a = new eo6(s9d.c, s9d.e, op8.n());
 }

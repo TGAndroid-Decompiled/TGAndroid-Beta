@@ -1,17 +1,17 @@
 package defpackage;
-public final class g5f implements xv7 {
-    public static final g5f a = new Object();
-
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+public abstract class g5f {
+    public static final r4a a(Object obj) {
+        if (obj != tf3.a) {
+            return (r4a) obj;
+        }
+        jnb.g("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static final boolean b(Object obj) {
+        if (obj == tf3.a) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

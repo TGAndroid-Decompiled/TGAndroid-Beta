@@ -1,81 +1,128 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
-public final class k86 extends mz2 implements vf3 {
-    public static final AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(k86.class, "runningWorkers$volatile");
-    public static final long r = qx.a.objectFieldOffset(k86.class.getDeclaredField("runningWorkers$volatile"));
-    public final vf3 c;
-    public final mz2 d;
-    public final int e;
-    public final xh6 f;
-    public final Object h;
-    private volatile int runningWorkers$volatile;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+public final class k86 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public gf1 s;
 
-    public k86(mz2 mz2Var, int i) {
-        vf3 vf3Var;
-        if (mz2Var instanceof vf3) {
-            vf3Var = (vf3) mz2Var;
+    public k86(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(ol.M(2.0f));
+        }
+    }
+
+    public final void a(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
         } else {
-            vf3Var = null;
+            this.c = this.e;
         }
-        this.c = vf3Var == null ? ad3.a : vf3Var;
-        this.d = mz2Var;
-        this.e = i;
-        this.f = new xh6();
-        this.h = new Object();
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
     }
 
     @Override
-    public final fr3 a(long j, lyb lybVar, jz2 jz2Var) {
-        return this.c.a(j, lybVar, jz2Var);
-    }
-
-    @Override
-    public final void b(long j, vb1 vb1Var) {
-        this.c.b(j, vb1Var);
-    }
-
-    @Override
-    public final void c(jz2 jz2Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = qx.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable f = f();
-                if (f != null) {
-                    this.d.c(this, new dxd((Object) this, (Object) f, false, (byte) 6));
-                }
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            gf1 gf1Var = this.s;
+            if (gf1Var == null) {
+                gf1Var = new gf1(160, 0);
+                this.s = gf1Var;
+                gf1Var.k = false;
+                gf1Var.n = 0.8f;
+                gf1Var.m = 1.2f;
             }
+            gf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
         }
-    }
-
-    public final Runnable f() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable == null) {
-                synchronized (this.h) {
-                    AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                    atomicIntegerFieldUpdater.decrementAndGet(this);
-                    if (this.f.c() == 0) {
-                        return null;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
                     }
-                    atomicIntegerFieldUpdater.incrementAndGet(this);
                 }
-            } else {
-                return runnable;
+                invalidate();
+            }
+        }
+        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+        if (i2 >= 0 && i2 == 0) {
+            float f5 = this.f;
+            if (f5 != 0.0f) {
+                float f6 = f5 - (((float) j) / 200.0f);
+                this.f = f6;
+                if (f6 <= 0.0f) {
+                    this.f = 0.0f;
+                }
+                invalidate();
             }
         }
     }
 
-    @Override
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

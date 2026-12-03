@@ -1,89 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Bundle;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class az4 extends lc9 {
-    public final stb c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public by0 n;
+public final class az4 extends zy4 {
+    public final bz4 r;
 
-    public az4(stb stbVar) {
-        this.c = stbVar;
+    public az4(bz4 bz4Var, rtb rtbVar) {
+        super(rtbVar);
+        this.r = bz4Var;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        return false;
-    }
-
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.pd9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.az4.t(pd9, int):void");
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View i96Var;
-        Context context = viewGroup.getContext();
-        stb stbVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            i96Var = new fj5(context, stbVar);
-                        } else {
-                            i96Var = new View(context);
-                        }
-                    } else {
-                        i96Var = new n8(context, stbVar);
-                        i96Var.setPadding(0, 0, 0, ol.M(14.0f));
-                    }
-                } else {
-                    i96Var = new frb(context, stbVar);
-                }
-            } else {
-                i96Var = new eob(context, stbVar);
-            }
+    public final void E() {
+        String M0;
+        bz4 bz4Var = this.r;
+        String str = bz4Var.R1;
+        if ((str == null || str.isEmpty()) && bz4Var.O1.to_id == -1) {
+            M0 = of6.M0(2131753319, null);
         } else {
-            i96Var = new i96(context, stbVar);
+            M0 = of6.M0(2131753318, null);
         }
-        return ny6.h(i96Var, i96Var, -1, -2);
+        new b41(bz4Var.c, bz4Var.H0).Q(2131623982, 36, M0).k(true);
+    }
+
+    @Override
+    public final void F(TLObject tLObject) {
+        bz4 bz4Var = this.r;
+        TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = bz4Var.O1;
+        e eVar = bz4Var.n1;
+        bz4Var.dismiss();
+        if (tLObject instanceof TLRPC.Chat) {
+            eVar.presentFragment(bw1.ga(-((TLRPC.Chat) tLObject).id));
+        } else if (tLObject instanceof TLRPC.User) {
+            eVar.presentFragment(bw1.ga(((TLRPC.User) tLObject).id));
+        } else {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -uh3.n(tL_payments_checkedGiftCode.from_id));
+            bundle.putInt("message_id", tL_payments_checkedGiftCode.giveaway_msg_id);
+            eVar.presentFragment(new bw1(bundle));
+        }
     }
 }

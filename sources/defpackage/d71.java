@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.ActionBar.e;
-public final class d71 implements md, h16, jqa, bc9, ta4 {
+public final class d71 implements md, g16, iqa, ac9, sa4 {
     public final byte a;
     public final x71 b;
 
@@ -17,7 +17,7 @@ public final class d71 implements md, h16, jqa, bc9, ta4 {
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         byte b = this.a;
         x71 x71Var = this.b;
         switch (b) {
@@ -108,61 +108,61 @@ public final class d71 implements md, h16, jqa, bc9, ta4 {
                 }
                 x71Var.y0();
             } else if (t71Var.c >= 0) {
-                k16 k16Var = new k16(x71Var, view.getContext());
-                m8 N = qj.N(x71Var, k16Var, view, f, f2);
+                j16 j16Var = new j16(x71Var, view.getContext());
+                m8 N = qj.N(x71Var, j16Var, view, f, f2);
                 int i7 = ((t71) arrayList.get(i)).c;
-                k16Var.d0 = i7;
-                FrameLayout frameLayout = k16Var.i0;
-                a8 a8Var = k16Var.W;
-                na6 na6Var = k16Var.U;
-                j16 j16Var = k16Var.c0;
-                a8 a8Var2 = k16Var.a0;
+                j16Var.d0 = i7;
+                FrameLayout frameLayout = j16Var.i0;
+                a8 a8Var = j16Var.W;
+                ma6 ma6Var = j16Var.U;
+                i16 i16Var = j16Var.c0;
+                a8 a8Var2 = j16Var.a0;
                 if (i7 == 3) {
                     a8Var2.setVisibility(0);
                     a8Var.setVisibility(8);
                     frameLayout.setVisibility(8);
-                    j16Var.setVisibility(8);
-                    na6Var.setVisibility(8);
+                    i16Var.setVisibility(8);
+                    ma6Var.setVisibility(8);
                 } else {
                     a8Var2.setVisibility(8);
                     a8Var.setVisibility(0);
                     frameLayout.setVisibility(0);
-                    j16Var.setVisibility(0);
-                    na6Var.setVisibility(0);
+                    i16Var.setVisibility(0);
+                    ma6Var.setVisibility(0);
                 }
-                ArrayList d = k16Var.e0.d(i7);
-                k16Var.g0 = d;
+                ArrayList d = j16Var.e0.d(i7);
+                j16Var.g0 = d;
                 boolean isEmpty = d.isEmpty();
-                e eVar = k16Var.h0;
+                e eVar = j16Var.h0;
                 if (isEmpty) {
-                    ura uraVar = j16Var.a;
-                    gd0 gd0Var2 = j16Var.b;
-                    uraVar.l(pf6.M0(2131754468, null), false);
-                    j16Var.a.setRightPadding(ol.M(8.0f));
+                    tra traVar = i16Var.a;
+                    gd0 gd0Var2 = i16Var.b;
+                    traVar.l(of6.M0(2131754468, null), false);
+                    i16Var.a.setRightPadding(ol.M(8.0f));
                     gd0Var2.b(0, eVar.getCurrentAccount(), null);
                     gd0Var2.b(1, eVar.getCurrentAccount(), null);
                     gd0Var2.b(2, eVar.getCurrentAccount(), null);
                     gd0Var2.a(false);
                 } else {
-                    int min = Math.min(3, k16Var.g0.size());
-                    j16Var.a.setRightPadding(ol.M((Math.max(0, min - 1) * 12) + 64));
-                    j16Var.a.l(pf6.G(k16Var.g0.size(), "ExceptionShort", Integer.valueOf(k16Var.g0.size())), false);
+                    int min = Math.min(3, j16Var.g0.size());
+                    i16Var.a.setRightPadding(ol.M((Math.max(0, min - 1) * 12) + 64));
+                    i16Var.a.l(of6.G(j16Var.g0.size(), "ExceptionShort", Integer.valueOf(j16Var.g0.size())), false);
                     int i8 = 0;
                     while (true) {
-                        gd0Var = j16Var.b;
+                        gd0Var = i16Var.b;
                         if (i8 >= min) {
                             break;
                         }
-                        gd0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().b2(((s61) k16Var.g0.get(i8)).a));
+                        gd0Var.b(i8, eVar.getCurrentAccount(), eVar.getMessagesController().b2(((s61) j16Var.g0.get(i8)).a));
                         i8++;
                     }
                     gd0Var.a(false);
                 }
-                k16Var.V.setVisibility(8);
-                na6Var.setVisibility(8);
-                k16Var.g();
-                k16Var.setParentWindow(N);
-                k16Var.setCallback(new d71(x71Var, (byte) 1));
+                j16Var.V.setVisibility(8);
+                ma6Var.setVisibility(8);
+                j16Var.g();
+                j16Var.setParentWindow(N);
+                j16Var.setCallback(new d71(x71Var, (byte) 1));
             }
         }
     }

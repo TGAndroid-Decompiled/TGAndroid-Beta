@@ -1,33 +1,17 @@
 package defpackage;
-public enum v0c extends q2c {
+public enum v0c extends p2c {
     public v0c() {
-        super("ScriptDataDoubleEscaped", 28);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        char i = jl1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        a0cVar.h(jl1Var.g('-', '<', 0));
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.c = q2c.a;
-                    return;
-                }
-                a0cVar.f(i);
-                a0cVar.a(q2c.V);
-                return;
-            }
-            a0cVar.f(i);
-            a0cVar.a(q2c.T);
-            return;
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        int[] c = zzbVar.c(null, false);
+        if (c == null) {
+            zzbVar.f('&');
+        } else {
+            zzbVar.h(new String(c, 0, c.length));
         }
-        a0cVar.m(this);
-        jl1Var.a();
-        a0cVar.f((char) 65533);
+        zzbVar.c = p2c.a;
     }
 }

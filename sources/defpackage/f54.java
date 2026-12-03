@@ -12,7 +12,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class f54 implements ov4 {
+public final class f54 implements nv4 {
     public static HashMap E;
     public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
     public static final String[] f = {"goldfish"};
@@ -28,11 +28,11 @@ public final class f54 implements ov4 {
     public Object c;
     public Object d;
 
-    public f54(Window window, cn4 cn4Var) {
+    public f54(Window window, bn4 bn4Var) {
         this.a = false;
         this.b = false;
         this.c = window;
-        this.d = cn4Var;
+        this.d = bn4Var;
     }
 
     public static boolean d() {
@@ -57,7 +57,7 @@ public final class f54 implements ov4 {
             }
             return f54Var;
         }
-        of6.i("Context must not be null.");
+        nf6.i("Context must not be null.");
         return null;
     }
 
@@ -76,14 +76,14 @@ public final class f54 implements ov4 {
         ArrayList arrayList = bw1Var.M6;
         int i2 = i - bw1Var.D0.K;
         if (i2 >= 0 && i2 < arrayList.size()) {
-            t87 t87Var = (t87) arrayList.get(i2);
-            if (t87Var.U == 0) {
+            s87 s87Var = (s87) arrayList.get(i2);
+            if (s87Var.U == 0) {
                 if (!z) {
-                    if (sparseArray.get(t87Var.e1(), null) == null) {
+                    if (sparseArray.get(s87Var.e1(), null) == null) {
                         return true;
                     }
                     return false;
-                } else if (sparseArray.get(t87Var.e1(), null) != null) {
+                } else if (sparseArray.get(s87Var.e1(), null) != null) {
                     return true;
                 } else {
                     return false;
@@ -192,13 +192,13 @@ public final class f54 implements ov4 {
     public final void f() {
         if (!this.a) {
             this.a = true;
-            vl4 vl4Var = (vl4) this.c;
-            if (vl4Var != null) {
-                vl4Var.run();
+            ul4 ul4Var = (ul4) this.c;
+            if (ul4Var != null) {
+                ul4Var.run();
             }
-            q55 q55Var = (q55) this.d;
-            if (q55Var != null && !this.b) {
-                q55Var.run();
+            p55 p55Var = (p55) this.d;
+            if (p55Var != null && !this.b) {
+                p55Var.run();
             }
         }
     }
@@ -247,7 +247,7 @@ public final class f54 implements ov4 {
                 z2 = z;
             }
             if (!z2) {
-                boolean a = ekd.a();
+                boolean a = dkd.a();
                 this.b = a;
                 return a;
             }
@@ -261,7 +261,7 @@ public final class f54 implements ov4 {
         boolean z;
         int intValue;
         int i = 1;
-        if (this.a && ((cn4) this.d).run()) {
+        if (this.a && ((bn4) this.d).run()) {
             z = true;
         } else {
             z = false;
@@ -309,16 +309,16 @@ public final class f54 implements ov4 {
 
     @Override
     public final void onSuccess(Object obj) {
-        v07 v07Var = (v07) obj;
-        v17 v17Var = ((n27) this.d).j;
-        j27 j27Var = new j27(this, v07Var, this.a, this.b, (u07) this.c, (byte) 0);
-        v17Var.getClass();
-        j27Var.run();
+        u07 u07Var = (u07) obj;
+        u17 u17Var = ((m27) this.d).j;
+        i27 i27Var = new i27(this, u07Var, this.a, this.b, (t07) this.c, (byte) 0);
+        u17Var.getClass();
+        i27Var.run();
     }
 
-    public f54(vl4 vl4Var, q55 q55Var) {
-        this.c = vl4Var;
-        this.d = q55Var;
+    public f54(ul4 ul4Var, p55 p55Var) {
+        this.c = ul4Var;
+        this.d = p55Var;
     }
 
     @Override

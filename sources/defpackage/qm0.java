@@ -19,7 +19,7 @@ public final class qm0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public bhb j;
+    public ahb j;
     public Object k;
     public Object l;
     public vm0 m;
@@ -117,8 +117,8 @@ public final class qm0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(bhb bhbVar, Object obj) {
-        this.j = bhbVar;
+    public final void g(ahb ahbVar, Object obj) {
+        this.j = ahbVar;
         this.k = obj;
         this.i = -14737633;
         if (obj != null && Build.VERSION.SDK_INT >= 31) {

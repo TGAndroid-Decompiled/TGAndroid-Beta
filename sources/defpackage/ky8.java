@@ -1,10 +1,6 @@
 package defpackage;
-public interface ky8 {
-    void a();
-
-    void b(boolean z);
-
-    void c();
-
-    void d();
+public final class ky8 {
+    public boolean a;
+    public ly8 b;
+    public iy8 c;
 }

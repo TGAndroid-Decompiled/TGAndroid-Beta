@@ -10,7 +10,7 @@ import android.view.ViewParent;
 import java.util.ArrayList;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.PhotoViewer;
-public final class ru extends mc9 {
+public final class ru extends lc9 {
     public final byte f3;
     public final Object g3;
 
@@ -20,7 +20,7 @@ public final class ru extends mc9 {
         this.g3 = r44Var;
         setNestedScrollingEnabled(true);
         setSelectorRadius(ol.M(4.0f));
-        vub.l(this, 20, xtb.i6, this.o2);
+        uub.l(this, 20, wtb.i6, this.o2);
         setTag(9);
         setItemAnimator(null);
         setLayoutAnimation(null);
@@ -34,7 +34,7 @@ public final class ru extends mc9 {
     public final boolean B1(View view) {
         switch (this.f3) {
             case 21:
-                if ((view instanceof zj4) && ((zj4) view).getDraggingProgress() > 0.0f) {
+                if ((view instanceof yj4) && ((yj4) view).getDraggingProgress() > 0.0f) {
                     return false;
                 }
                 return true;
@@ -90,8 +90,8 @@ public final class ru extends mc9 {
                 }
                 return true;
             case 18:
-                aj4 aj4Var = (aj4) obj;
-                if (!aj4Var.isEnabled() || !aj4Var.K.b()) {
+                zi4 zi4Var = (zi4) obj;
+                if (!zi4Var.isEnabled() || !zi4Var.K.b()) {
                     return false;
                 }
                 return true;
@@ -108,9 +108,9 @@ public final class ru extends mc9 {
             case 2:
                 return ((lz0) obj).z0(view, f, f2);
             case 18:
-                if (((aj4) obj).n) {
+                if (((zi4) obj).n) {
                     int M = ol.M(6.0f);
-                    RectF rectF = ((yi4) view).f;
+                    RectF rectF = ((xi4) view).f;
                     float f3 = M;
                     if (rectF.left - f3 < f && rectF.right + f3 > f) {
                         return false;
@@ -124,27 +124,27 @@ public final class ru extends mc9 {
 
     @Override
     public final Integer a1(int i) {
-        xh4 xh4Var;
+        wh4 wh4Var;
         byte b = this.f3;
         Object obj = this.g3;
-        stb stbVar = this.o2;
+        rtb rtbVar = this.o2;
         switch (b) {
             case 14:
                 if (i == DataSettingsActivity.b0((DataSettingsActivity) obj)) {
-                    return Integer.valueOf(xtb.p1(0.1f, xtb.v0(xtb.p7, stbVar)));
+                    return Integer.valueOf(wtb.p1(0.1f, wtb.v0(wtb.p7, rtbVar)));
                 }
-                return Integer.valueOf(xtb.v0(xtb.i6, stbVar));
+                return Integer.valueOf(wtb.v0(wtb.i6, rtbVar));
             case 17:
-                ArrayList arrayList = ((hi4) obj).Q;
+                ArrayList arrayList = ((gi4) obj).Q;
                 if (i >= 0 && i < arrayList.size()) {
-                    xh4Var = (xh4) arrayList.get(i);
+                    wh4Var = (wh4) arrayList.get(i);
                 } else {
-                    xh4Var = null;
+                    wh4Var = null;
                 }
-                if (xh4Var != null && xh4Var.l) {
-                    return Integer.valueOf(xtb.p1(0.12f, xtb.v0(xtb.p7, stbVar)));
+                if (wh4Var != null && wh4Var.l) {
+                    return Integer.valueOf(wtb.p1(0.12f, wtb.v0(wtb.p7, rtbVar)));
                 }
-                return Integer.valueOf(xtb.v0(xtb.i6, stbVar));
+                return Integer.valueOf(wtb.v0(wtb.i6, rtbVar));
             case 24:
                 return 0;
             default:
@@ -160,7 +160,7 @@ public final class ru extends mc9 {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         gd gdVar;
-        pd9 L;
+        od9 L;
         byte b = this.f3;
         Object obj = this.g3;
         switch (b) {
@@ -173,35 +173,35 @@ public final class ru extends mc9 {
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 22:
-                if (((sw4) obj).L) {
+                if (((rw4) obj).L) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 24:
-                if (((ba8) obj).g0) {
+                if (((aa8) obj).g0) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 25:
-                if (motionEvent.getActionMasked() == 0 && motionEvent.getY() < ((vg6) obj).b0) {
+                if (motionEvent.getActionMasked() == 0 && motionEvent.getY() < ((ug6) obj).b0) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
             case 28:
-                r99 r99Var = (r99) obj;
+                q99 q99Var = (q99) obj;
                 if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    if (motionEvent.getAction() == 1 && r99Var.getPullingLeftProgress() > 0.95f) {
-                        r99Var.o();
-                    } else if (r99Var.C0 != 0.0f) {
-                        ValueAnimator valueAnimator = r99Var.z0;
+                    if (motionEvent.getAction() == 1 && q99Var.getPullingLeftProgress() > 0.95f) {
+                        q99Var.o();
+                    } else if (q99Var.C0 != 0.0f) {
+                        ValueAnimator valueAnimator = q99Var.z0;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                         }
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(r99Var.C0, 0.0f);
-                        r99Var.z0 = ofFloat;
-                        ofFloat.addUpdateListener(new p89(r99Var, (byte) 1));
-                        r99Var.z0.setDuration(150L);
-                        r99Var.z0.start();
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(q99Var.C0, 0.0f);
+                        q99Var.z0 = ofFloat;
+                        ofFloat.addUpdateListener(new o89(q99Var, (byte) 1));
+                        q99Var.z0.setDuration(150L);
+                        q99Var.z0.start();
                     }
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -230,13 +230,13 @@ public final class ru extends mc9 {
                 return;
             case 24:
                 super.invalidate();
-                ((ba8) obj).invalidate();
+                ((aa8) obj).invalidate();
                 return;
             case 27:
                 super.invalidate();
-                p88 p88Var = ((g98) obj).G;
-                if (p88Var != null) {
-                    p88Var.run();
+                o88 o88Var = ((f98) obj).G;
+                if (o88Var != null) {
+                    o88Var.run();
                     return;
                 }
                 return;
@@ -251,7 +251,7 @@ public final class ru extends mc9 {
         switch (this.f3) {
             case 26:
                 if (i == 0) {
-                    ((p97) this.g3).e.U();
+                    ((o97) this.g3).e.U();
                     return;
                 }
                 return;
@@ -303,7 +303,7 @@ public final class ru extends mc9 {
             case 11:
                 return;
             case 26:
-                ((p97) obj).e.F();
+                ((o97) obj).e.F();
                 return;
             default:
                 return;
@@ -315,9 +315,9 @@ public final class ru extends mc9 {
         switch (this.f3) {
             case 6:
                 super.onAttachedToWindow();
-                dh7 dh7Var = ((bw1) this.g3).b4;
-                if (dh7Var != null) {
-                    es7.f(dh7Var.r).b(dh7Var, 330);
+                ch7 ch7Var = ((bw1) this.g3).b4;
+                if (ch7Var != null) {
+                    ds7.f(ch7Var.r).b(ch7Var, 330);
                     return;
                 }
                 return;
@@ -332,10 +332,10 @@ public final class ru extends mc9 {
         switch (this.f3) {
             case 6:
                 super.onDetachedFromWindow();
-                dh7 dh7Var = ((bw1) this.g3).b4;
-                if (dh7Var != null) {
-                    ol.r(dh7Var.F);
-                    es7.f(dh7Var.r).n(dh7Var, 330);
+                ch7 ch7Var = ((bw1) this.g3).b4;
+                if (ch7Var != null) {
+                    ol.r(ch7Var.F);
+                    ds7.f(ch7Var.r).n(ch7Var, 330);
                     return;
                 }
                 return;
@@ -384,7 +384,7 @@ public final class ru extends mc9 {
                 }
                 return super.onInterceptTouchEvent(motionEvent);
             case 22:
-                if (((sw4) obj).L) {
+                if (((rw4) obj).L) {
                     return false;
                 }
                 return super.onInterceptTouchEvent(motionEvent);
@@ -396,7 +396,7 @@ public final class ru extends mc9 {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        t87 t87Var;
+        s87 s87Var;
         byte b = this.f3;
         int i6 = 0;
         Object obj = this.g3;
@@ -414,11 +414,11 @@ public final class ru extends mc9 {
                             if (i6 < ug1Var.d) {
                                 if (i6 >= ug1Var.f && i6 < ug1Var.h) {
                                     ArrayList arrayList = ug1Var.n.q0;
-                                    t87Var = (t87) arrayList.get((arrayList.size() - (i6 - ug1Var.f)) - 1);
+                                    s87Var = (s87) arrayList.get((arrayList.size() - (i6 - ug1Var.f)) - 1);
                                 } else {
-                                    t87Var = null;
+                                    s87Var = null;
                                 }
-                                if (t87Var != null && t87Var.T == xg1Var.N0) {
+                                if (s87Var != null && s87Var.T == xg1Var.N0) {
                                     i5 = i6;
                                 } else {
                                     i6++;
@@ -443,34 +443,34 @@ public final class ru extends mc9 {
                 c62Var.w0();
                 return;
             case 26:
-                p97 p97Var = (p97) obj;
-                int i7 = p97Var.a;
-                if (p97Var.L) {
+                o97 o97Var = (o97) obj;
+                int i7 = o97Var.a;
+                if (o97Var.L) {
                     if (i7 != 0) {
                         z0(0);
                     }
-                    p97Var.L = false;
+                    o97Var.L = false;
                 }
                 super.onLayout(z, i, i2, i3, i4);
-                p97Var.j();
-                ru ruVar = p97Var.f;
-                if (p97Var.V) {
+                o97Var.j();
+                ru ruVar = o97Var.f;
+                if (o97Var.V) {
                     if (ruVar.computeVerticalScrollRange() > ruVar.computeVerticalScrollExtent()) {
-                        p97Var.postDelayed(new g97(p97Var, (byte) 0), 0L);
+                        o97Var.postDelayed(new f97(o97Var, (byte) 0), 0L);
                     }
-                    p97Var.V = false;
+                    o97Var.V = false;
                 }
-                if (p97Var.O && i7 == 0) {
-                    int i8 = p97Var.M;
-                    int i9 = p97Var.N;
-                    p97Var.O = false;
+                if (o97Var.O && i7 == 0) {
+                    int i8 = o97Var.M;
+                    int i9 = o97Var.N;
+                    o97Var.O = false;
                     post(new nt(this, i8, i9, (byte) 12));
                     return;
                 }
                 return;
             case 29:
                 super.onLayout(z, i, i2, i3, i4);
-                ((l1a) obj).a();
+                ((k1a) obj).a();
                 return;
             default:
                 super.onLayout(z, i, i2, i3, i4);
@@ -544,7 +544,7 @@ public final class ru extends mc9 {
                 }
                 return;
             case 20:
-                if (!((wj4) obj).o1) {
+                if (!((vj4) obj).o1) {
                     super.requestLayout();
                     return;
                 }
@@ -560,7 +560,7 @@ public final class ru extends mc9 {
         switch (this.f3) {
             case 18:
                 super.setAlpha(f);
-                ((aj4) this.g3).invalidate();
+                ((zi4) this.g3).invalidate();
                 return;
             default:
                 super.setAlpha(f);
@@ -571,8 +571,8 @@ public final class ru extends mc9 {
     private final void G1(int i) {
     }
 
-    public ru(Object obj, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public ru(Object obj, Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.f3 = b;
         this.g3 = obj;
     }

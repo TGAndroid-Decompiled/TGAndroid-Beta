@@ -1,10 +1,24 @@
 package defpackage;
-public abstract class l1e {
-    public static final d16 a(d16 d16Var) {
-        d16Var.getClass();
-        if (d16Var.d().c()) {
-            return d16Var;
-        }
-        return new zu7(d16Var);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class l1e extends c4 {
+    public static final Parcelable.Creator<l1e> CREATOR = new z0e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public l1e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        v4f.s(parcel, r);
     }
 }

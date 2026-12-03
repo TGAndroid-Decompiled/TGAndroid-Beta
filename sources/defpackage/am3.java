@@ -48,17 +48,17 @@ public final class am3 extends ka {
             if (i5 != 7 && i5 != 8) {
                 this.g = dialog.pinned;
             } else {
-                fg7[] fg7VarArr = zg7.s1(i6).N;
+                eg7[] eg7VarArr = yg7.s1(i6).N;
                 if (cm3Var.h == 8) {
                     c = 1;
                 } else {
                     c = 0;
                 }
-                fg7 fg7Var = fg7VarArr[c];
-                this.g = (fg7Var == null || fg7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
+                eg7 eg7Var = eg7VarArr[c];
+                this.g = (eg7Var == null || eg7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
             }
             this.h = dialog.isFolder;
-            this.f = zg7.s1(i6).u2(dialog.id);
+            this.f = yg7.s1(i6).u2(dialog.id);
         }
     }
 

@@ -1,17 +1,6 @@
 package defpackage;
-public final class s49 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public interface s49 {
+    void A(t49 t49Var);
 
-    public s49(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s49.run():void");
-    }
+    void w(String str);
 }

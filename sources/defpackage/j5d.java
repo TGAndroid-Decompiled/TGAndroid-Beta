@@ -1,14 +1,32 @@
 package defpackage;
-public class j5d extends Exception {
-    public final int a;
 
-    public j5d(int i, String str) {
-        super(str);
-        this.a = i;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class j5d {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public j5d(String str) {
+        if (c7f.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
+            return;
+        }
+        nf6.i("'name' is not a valid token.");
+        throw null;
     }
 
-    public j5d(int i, String str, Throwable th) {
-        super(str, th);
-        this.a = i;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
+        }
+        return sb.toString();
     }
 }

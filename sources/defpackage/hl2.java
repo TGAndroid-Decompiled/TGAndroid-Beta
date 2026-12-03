@@ -26,7 +26,7 @@ public abstract class hl2 extends Drawable {
     }
 
     public int a() {
-        return xtb.w0(null, xtb.fg, false);
+        return wtb.w0(null, wtb.fg, false);
     }
 
     @Override

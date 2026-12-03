@@ -23,9 +23,9 @@ public final class nb implements g93 {
     }
 
     @Override
-    public final void addTransferListener(t8c t8cVar) {
-        t8cVar.getClass();
-        this.a.addTransferListener(t8cVar);
+    public final void addTransferListener(s8c s8cVar) {
+        s8cVar.getClass();
+        this.a.addTransferListener(s8cVar);
     }
 
     @Override
@@ -61,11 +61,11 @@ public final class nb implements g93 {
                 }
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                knb.h(e);
+                jnb.h(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            knb.h(e2);
+            jnb.h(e2);
             return 0L;
         }
     }

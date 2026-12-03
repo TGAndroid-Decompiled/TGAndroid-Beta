@@ -27,9 +27,9 @@ public abstract class pc1 extends FrameLayout {
     public final RectF A0;
     public final RectF B0;
     public boolean C0;
-    public nqb D0;
+    public mqb D0;
     public final Paint E;
-    public nqb E0;
+    public mqb E0;
     public final LinearGradient F;
     private Path F0;
     public final Matrix G;
@@ -42,9 +42,9 @@ public abstract class pc1 extends FrameLayout {
     private final Path J0;
     public final FrameLayout K;
     public boolean K0;
-    public final psa L;
+    public final osa L;
     public int L0;
-    public final n16 M;
+    public final m16 M;
     public final tm M0;
     public lc1 N;
     public Paint N0;
@@ -61,13 +61,13 @@ public abstract class pc1 extends FrameLayout {
     public um0 U;
     public int V;
     public boolean W;
-    public stb a;
+    public rtb a;
     public boolean a0;
     public final FrameLayout b;
     public int b0;
-    public final pjb c;
+    public final ojb c;
     public int c0;
-    public final pjb d;
+    public final ojb d;
     public final hc1 d0;
     public final Paint e;
     public boolean e0;
@@ -77,8 +77,8 @@ public abstract class pc1 extends FrameLayout {
     public final Drawable h;
     public im0 h0;
     public gm0 i0;
-    public qic j0;
-    public qic k0;
+    public pic j0;
+    public pic k0;
     public ObjectAnimator l0;
     public boolean m0;
     public final po2 n;
@@ -101,7 +101,7 @@ public abstract class pc1 extends FrameLayout {
     public boolean y0;
     public final RectF z0;
 
-    public pc1(Context context, FrameLayout frameLayout, psa psaVar, FrameLayout frameLayout2, stb stbVar, qm0 qm0Var) {
+    public pc1(Context context, FrameLayout frameLayout, osa osaVar, FrameLayout frameLayout2, rtb rtbVar, qm0 qm0Var) {
         super(context);
         int i;
         float f;
@@ -111,10 +111,10 @@ public abstract class pc1 extends FrameLayout {
         int i5;
         int i6;
         int i7;
-        pjb pjbVar = new pjb();
-        this.c = pjbVar;
-        pjb pjbVar2 = new pjb();
-        this.d = pjbVar2;
+        ojb ojbVar = new ojb();
+        this.c = ojbVar;
+        ojb ojbVar2 = new ojb();
+        this.d = ojbVar2;
         Paint paint = new Paint(1);
         this.e = paint;
         Paint paint2 = new Paint(1);
@@ -126,7 +126,7 @@ public abstract class pc1 extends FrameLayout {
         Paint paint3 = new Paint(3);
         this.J = paint3;
         this.O = -4;
-        this.V = ygc.t0;
+        this.V = xgc.t0;
         this.d0 = new hc1(this, (byte) 0);
         this.f0 = new t51(this, 1.0f, 3.0f);
         this.n0 = new hc1(this, (byte) 1);
@@ -138,28 +138,28 @@ public abstract class pc1 extends FrameLayout {
         this.B0 = new RectF();
         this.J0 = new Path();
         this.M0 = new tm(500L, this, j63Var);
-        this.a = stbVar;
+        this.a = rtbVar;
         this.K = frameLayout;
-        this.L = psaVar;
+        this.L = osaVar;
         this.b = frameLayout2;
         this.P = qm0Var;
         this.S = new um0(qm0Var, this, 0, !g());
         this.T = new um0(qm0Var, this, 8, false);
         this.R = new um0(qm0Var, this, 9, false);
-        pjbVar.l = true;
-        int i8 = xtb.d6;
-        pjbVar.a = new ic1(stbVar, i8, 0.0f, (byte) 0);
-        pjbVar.a();
-        pjbVar.g.setColor(0);
-        pjbVar.invalidateSelf();
-        pjbVar2.l = true;
-        pjbVar2.a = new ic1(stbVar, i8, 0.0f, (byte) 1);
-        pjbVar2.a();
-        pjbVar2.g.setColor(0);
-        pjbVar2.invalidateSelf();
+        ojbVar.l = true;
+        int i8 = wtb.d6;
+        ojbVar.a = new ic1(rtbVar, i8, 0.0f, (byte) 0);
+        ojbVar.a();
+        ojbVar.g.setColor(0);
+        ojbVar.invalidateSelf();
+        ojbVar2.l = true;
+        ojbVar2.a = new ic1(rtbVar, i8, 0.0f, (byte) 1);
+        ojbVar2.a();
+        ojbVar2.g.setColor(0);
+        ojbVar2.invalidateSelf();
         paint.setColor(Integer.MIN_VALUE);
-        this.M = new n16(frameLayout, false, new jg2(this, (byte) 11));
-        jc1 jc1Var = new jc1(this, context, psaVar, getEditTextStyle(), new w73(), stbVar, qm0Var);
+        this.M = new m16(frameLayout, false, new jg2(this, (byte) 11));
+        jc1 jc1Var = new jc1(this, context, osaVar, getEditTextStyle(), new w73(), rtbVar, qm0Var);
         this.f = jc1Var;
         jc1Var.a0 = true;
         jc1Var.getEditText().addTextChangedListener(new ni());
@@ -176,10 +176,10 @@ public abstract class pc1 extends FrameLayout {
         }
         this.Q = new um0(qm0Var, editText, i, false);
         jc1Var.getEditText().setHintColor(-1);
-        jc1Var.getEditText().s(pf6.M0(2131754447, null), false);
+        jc1Var.getEditText().s(of6.M0(2131754447, null), false);
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         jc1Var.getEditText().setTranslationX(ol.M(-26.0f));
-        boolean z = this instanceof sg8;
+        boolean z = this instanceof rg8;
         if (z) {
             jc1Var.getEditText().setGravity(48);
         }
@@ -199,14 +199,14 @@ public abstract class pc1 extends FrameLayout {
         } else {
             i2 = 80;
         }
-        addView(jc1Var, tye.d(-1, -2.0f, i2 | 7, 12.0f, 8.0f, b() + 12, 8.0f));
+        addView(jc1Var, sye.d(-1, -2.0f, i2 | 7, 12.0f, 8.0f, b() + 12, 8.0f));
         mc1 mc1Var = new mc1(context);
         this.r = mc1Var;
-        e5f.b(mc1Var, 0.05f, 1.25f);
+        d5f.b(mc1Var, 0.05f, 1.25f);
         Drawable mutate = context.getResources().getDrawable(2131231508).mutate();
         this.h = mutate;
-        vub.x(this, mutate, xtb.U5, null, PorterDuff.Mode.SRC_IN);
-        po2 po2Var = new po2(xtb.K(ol.M(18.0f), xtb.v0(xtb.qg, stbVar)), mutate, 0, ol.M(1.0f));
+        uub.x(this, mutate, wtb.U5, null, PorterDuff.Mode.SRC_IN);
+        po2 po2Var = new po2(wtb.K(ol.M(18.0f), wtb.v0(wtb.qg, rtbVar)), mutate, 0, ol.M(1.0f));
         this.n = po2Var;
         int M = ol.M(36.0f);
         int M2 = ol.M(36.0f);
@@ -214,7 +214,7 @@ public abstract class pc1 extends FrameLayout {
         po2Var.n = M2;
         mc1Var.setImageDrawable(po2Var);
         mc1Var.setScaleType(ImageView.ScaleType.CENTER);
-        mc1Var.setContentDescription(pf6.M0(2131751311, null));
+        mc1Var.setContentDescription(of6.M0(2131751311, null));
         mc1Var.setAlpha(0.0f);
         mc1Var.setVisibility(8);
         mc1Var.setOnClickListener(new r91(this, (byte) 3));
@@ -223,7 +223,7 @@ public abstract class pc1 extends FrameLayout {
         } else {
             i3 = 80;
         }
-        addView(mc1Var, tye.d(44, 44.0f, i3 | 5, 8.0f, 8.0f, 8.0f, 8.0f));
+        addView(mc1Var, sye.d(44, 44.0f, i3 | 5, 8.0f, 8.0f, 8.0f, 8.0f));
         un unVar = new un(context, false, true, true);
         this.w = unVar;
         unVar.setGravity(17);
@@ -239,7 +239,7 @@ public abstract class pc1 extends FrameLayout {
         } else {
             i4 = 80;
         }
-        frameLayout3.addView(unVar, tye.e(52, 16, i4 | 5));
+        frameLayout3.addView(unVar, sye.e(52, 16, i4 | 5));
         if (z) {
             i5 = 48;
         } else {
@@ -257,7 +257,7 @@ public abstract class pc1 extends FrameLayout {
         } else {
             i7 = 50;
         }
-        addView(frameLayout3, tye.d(52, 16.0f, i9, 0.0f, f2, 0.0f, i7));
+        addView(frameLayout3, sye.d(52, 16.0f, i9, 0.0f, f2, 0.0f, i7));
         paint2.setShader(linearGradient);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
@@ -320,7 +320,7 @@ public abstract class pc1 extends FrameLayout {
                             gw3Var.requestFocus();
                             mw3 mw3Var = jc1Var.Q;
                             if (mw3Var != null) {
-                                ((w22) ((sfd) mw3Var).a).v(gw3Var);
+                                ((w22) ((rfd) mw3Var).a).v(gw3Var);
                             } else {
                                 ol.F3(gw3Var);
                             }
@@ -346,7 +346,7 @@ public abstract class pc1 extends FrameLayout {
         float max;
         RectF rectF = this.A0;
         if (view == this.f) {
-            if (this instanceof sg8) {
+            if (this instanceof rg8) {
                 max = 0.0f;
             } else {
                 max = (1.0f - this.o0) * Math.max(0, (jc1Var.getHeight() - ol.M(82.0f)) - jc1Var.getScrollY());
@@ -405,7 +405,7 @@ public abstract class pc1 extends FrameLayout {
     }
 
     public int getCaptionLimit() {
-        if (ygc.h(this.V).p()) {
+        if (xgc.h(this.V).p()) {
             return getCaptionPremiumLimit();
         }
         return getCaptionDefaultLimit();
@@ -445,7 +445,7 @@ public abstract class pc1 extends FrameLayout {
             try {
                 return jc1Var.getEditText().getSelectionEnd() - jc1Var.getEditText().getSelectionStart();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         return 0;
@@ -496,7 +496,7 @@ public abstract class pc1 extends FrameLayout {
             TextPaint textPaint = this.I;
             textPaint.setColor(-16777216);
             textPaint.setTextSize(ol.M(16.0f));
-            String M0 = pf6.M0(2131754447, null);
+            String M0 = of6.M0(2131754447, null);
             this.H = Bitmap.createBitmap((int) Math.ceil(textPaint.measureText(M0)), (int) Math.ceil(textPaint.getFontMetrics().descent - textPaint.getFontMetrics().ascent), Bitmap.Config.ARGB_8888);
             new Canvas(this.H).drawText(M0, 0.0f, -((int) textPaint.getFontMetrics().ascent), textPaint);
         }
@@ -521,9 +521,9 @@ public abstract class pc1 extends FrameLayout {
     public final boolean p() {
         jc1 jc1Var = this.f;
         boolean z = jc1Var.y;
-        n16 n16Var = this.M;
+        m16 m16Var = this.M;
         if (z && jc1Var.getEmojiView() != null) {
-            if (n16Var.c()) {
+            if (m16Var.c()) {
                 jc1Var.getEmojiView().y();
                 return true;
             }
@@ -536,7 +536,7 @@ public abstract class pc1 extends FrameLayout {
         } else if (jc1Var.e) {
             jc1Var.m(true);
             return true;
-        } else if ((!jc1Var.w && !n16Var.c()) || n16Var.d) {
+        } else if ((!jc1Var.w && !m16Var.c()) || m16Var.d) {
             return false;
         } else {
             jc1Var.l();
@@ -561,12 +561,12 @@ public abstract class pc1 extends FrameLayout {
         }
     }
 
-    public void setOnHeightUpdate(qic qicVar) {
-        this.j0 = qicVar;
+    public void setOnHeightUpdate(pic picVar) {
+        this.j0 = picVar;
     }
 
-    public void setOnKeyboardOpen(qic qicVar) {
-        this.k0 = qicVar;
+    public void setOnKeyboardOpen(pic picVar) {
+        this.k0 = picVar;
     }
 
     @Override
@@ -598,11 +598,11 @@ public abstract class pc1 extends FrameLayout {
         if (spannableStringBuilder == null) {
             spannableStringBuilder = "";
         }
-        this.D0 = new nqb(spannableStringBuilder, 14.0f, ol.o());
+        this.D0 = new mqb(spannableStringBuilder, 14.0f, ol.o());
         if (charSequence == null) {
             charSequence = "";
         }
-        this.E0 = new nqb(charSequence, 14.0f, null);
+        this.E0 = new mqb(charSequence, 14.0f, null);
     }
 
     public void w() {
@@ -614,9 +614,9 @@ public abstract class pc1 extends FrameLayout {
 
     public void x(int i) {
         int bottomPadding;
-        psa psaVar = this.L;
-        if (psaVar != null) {
-            psaVar.S();
+        osa osaVar = this.L;
+        if (osaVar != null) {
+            osaVar.S();
         }
         jc1 jc1Var = this.f;
         boolean z = false;
@@ -625,15 +625,15 @@ public abstract class pc1 extends FrameLayout {
         } else if (jc1Var.N) {
             i = Math.max(0, jc1Var.getKeyboardHeight() + a());
         }
-        if (psaVar == null) {
+        if (osaVar == null) {
             bottomPadding = 0;
         } else {
-            bottomPadding = psaVar.getBottomPadding();
+            bottomPadding = osaVar.getBottomPadding();
         }
         int max = Math.max(0, i - bottomPadding);
         View view = (View) getParent();
         view.clearAnimation();
-        if (!(this instanceof sg8)) {
+        if (!(this instanceof rg8)) {
             ObjectAnimator objectAnimator = this.l0;
             if (objectAnimator != null) {
                 objectAnimator.removeAllListeners();
@@ -684,7 +684,7 @@ public abstract class pc1 extends FrameLayout {
     public void r(int i) {
     }
 
-    public void setUiBlurBitmap(sic sicVar) {
+    public void setUiBlurBitmap(ric ricVar) {
     }
 
     public void t() {

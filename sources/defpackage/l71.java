@@ -10,13 +10,13 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class l71 extends FrameLayout implements ptb {
+public final class l71 extends FrameLayout implements otb {
     public float[] E;
     public final x71 F;
     public final un a;
     public final TextView[] b;
     public final RectF c;
-    public final ve6 d;
+    public final ue6 d;
     public Float e;
     public Float f;
     public final tm h;
@@ -33,7 +33,7 @@ public final class l71 extends FrameLayout implements ptb {
         this.F = x71Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new ve6();
+        this.d = new ue6();
         j63 j63Var = j63.h;
         this.h = new tm(450L, this, j63Var);
         this.n = new tm(450L, this, j63Var);
@@ -46,36 +46,36 @@ public final class l71 extends FrameLayout implements ptb {
         unVar.b(0.35f, 350L, j63Var);
         unVar.setTypeface(ol.o());
         unVar.setTextSize(ol.M(20.0f));
-        unVar.setText(pf6.M0(2131744459, null));
+        unVar.setText(of6.M0(2131744459, null));
         unVar.setGravity(17);
-        vub.U(unVar, xtb.G6, null);
-        addView(unVar, tye.e(-2, 26, 49));
+        uub.U(unVar, wtb.G6, null);
+        addView(unVar, sye.e(-2, 26, 49));
         for (int i = 0; i < 3; i++) {
             this.b[i] = new TextView(context);
             this.b[i].setTextSize(1, 13.0f);
             this.b[i].setGravity(17);
             this.b[i].setPadding(ol.M(24.0f), 0, ol.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(pf6.M0(2131744458, null));
+                this.b[i].setText(of6.M0(2131744458, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(pf6.M0(2131744456, null));
+                this.b[i].setText(of6.M0(2131744456, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(pf6.M0(2131744464, null));
+                this.b[i].setText(of6.M0(2131744464, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            vub.X(this.b[i], xtb.B6, null);
+            uub.X(this.b[i], wtb.B6, null);
             View view = this.b[i];
             if (i == 2) {
                 f = 12.0f;
             } else {
                 f = -6.0f;
             }
-            addView(view, tye.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
+            addView(view, sye.d(-2, -2.0f, 17, 0.0f, f, 0.0f, 0.0f));
         }
-        this.d.f(xtb.w0(null, xtb.z8, false), xtb.p1(0.2f, xtb.w0(null, xtb.B6, false)));
+        this.d.f(wtb.w0(null, wtb.z8, false), wtb.p1(0.2f, wtb.w0(null, wtb.B6, false)));
         this.d.j(4.0f);
         this.d.setCallback(this);
     }
@@ -106,24 +106,24 @@ public final class l71 extends FrameLayout implements ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.z8));
+        hashSet.add(Integer.valueOf(wtb.z8));
     }
 
     public final void b(float f, float f2, boolean z) {
         String M0;
         if (z) {
-            M0 = pf6.M0(2131744459, null);
+            M0 = of6.M0(2131744459, null);
         } else {
-            M0 = pf6.M0(2131744465, null);
+            M0 = of6.M0(2131744465, null);
         }
         this.a.setText(M0);
         if (z) {
             int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
             TextView[] textViewArr = this.b;
             if (i < 0) {
-                textViewArr[1].setText(pf6.a0(null, null, 2131744455, x71.l0(f)));
+                textViewArr[1].setText(of6.a0(null, null, 2131744455, x71.l0(f)));
             } else {
-                textViewArr[1].setText(pf6.a0(null, null, 2131744456, x71.l0(f)));
+                textViewArr[1].setText(of6.a0(null, null, 2131744456, x71.l0(f)));
             }
             c(1);
         } else {
@@ -224,7 +224,7 @@ public final class l71 extends FrameLayout implements ptb {
                 }
             }).start();
         } else {
-            textView.animate().alpha(0.0f).translationY(ol.M(8.0f)).setListener(new ai4(textView)).setInterpolator(j63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            textView.animate().alpha(0.0f).translationY(ol.M(8.0f)).setListener(new zh4(textView)).setInterpolator(j63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                 public final l71 b;
 
                 {
@@ -279,8 +279,8 @@ public final class l71 extends FrameLayout implements ptb {
             floatValue2 = f5.floatValue();
         }
         float e3 = this.n.e(false, floatValue2);
-        int i2 = xtb.z8;
-        int w0 = xtb.w0(null, i2, false);
+        int i2 = wtb.z8;
+        int w0 = wtb.w0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(w0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -294,12 +294,12 @@ public final class l71 extends FrameLayout implements ptb {
         } else {
             rectF = rectF3;
         }
-        ve6 ve6Var = this.d;
-        ve6Var.e(rectF);
-        ve6Var.setAlpha((int) (255.0f * alpha * e));
-        ve6Var.draw(canvas);
-        int i3 = xtb.h7;
-        int f7 = lo2.f(0.75f, xtb.w0(null, i3, false), xtb.w0(null, i2, false));
+        ue6 ue6Var = this.d;
+        ue6Var.e(rectF);
+        ue6Var.setAlpha((int) (255.0f * alpha * e));
+        ue6Var.draw(canvas);
+        int i3 = wtb.h7;
+        int f7 = lo2.f(0.75f, wtb.w0(null, i3, false), wtb.w0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f7);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -317,7 +317,7 @@ public final class l71 extends FrameLayout implements ptb {
         } else {
             i = i3;
         }
-        int w02 = xtb.w0(null, i, false);
+        int w02 = wtb.w0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(w02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -368,13 +368,13 @@ public final class l71 extends FrameLayout implements ptb {
     @Override
     public final void updateColors() {
         try {
-            ve6 ve6Var = this.d;
-            if (ve6Var != null) {
-                ve6Var.f(xtb.w0(null, xtb.z8, false), xtb.p1(0.2f, xtb.w0(null, xtb.B6, false)));
+            ue6 ue6Var = this.d;
+            if (ue6Var != null) {
+                ue6Var.f(wtb.w0(null, wtb.z8, false), wtb.p1(0.2f, wtb.w0(null, wtb.B6, false)));
                 invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

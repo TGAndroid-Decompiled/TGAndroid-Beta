@@ -1,126 +1,69 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.io.EOFException;
-import java.util.Arrays;
-public final class ol5 implements v7c {
-    public static final dr4 f;
-    public static final dr4 g;
-    public final v7c a;
-    public final dr4 b;
-    public dr4 c;
-    public byte[] d;
-    public int e;
+import java.util.Map;
+public final class ol5 extends hy9 {
+    public final Map K;
+    public it3 L;
 
-    static {
-        cr4 cr4Var = new cr4();
-        cr4Var.s = jk7.n("application/id3");
-        f = new dr4(cr4Var);
-        cr4 cr4Var2 = new cr4();
-        cr4Var2.s = jk7.n("application/x-emsg");
-        g = new dr4(cr4Var2);
-    }
-
-    public ol5(v7c v7cVar, int i) {
-        this.a = v7cVar;
-        if (i != 1) {
-            if (i == 3) {
-                this.b = g;
-            } else {
-                of6.i(dn9.k(i, "Unknown metadataType: "));
-                throw null;
-            }
-        } else {
-            this.b = f;
-        }
-        this.d = new byte[0];
-        this.e = 0;
+    public ol5(n17 n17Var, qt3 qt3Var, nt3 nt3Var, Map map) {
+        super(n17Var, qt3Var, nt3Var);
+        this.K = map;
     }
 
     @Override
-    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
-        this.c.getClass();
-        int i4 = this.e - i3;
-        d38 d38Var = new d38(Arrays.copyOfRange(this.d, i4 - i2, i4));
-        byte[] bArr = this.d;
-        System.arraycopy(bArr, i4, bArr, 0, i3);
-        this.e = i3;
-        String str = this.c.t;
-        dr4 dr4Var = this.b;
-        String str2 = dr4Var.t;
-        String str3 = dr4Var.t;
-        if (!Objects.equals(str, str2)) {
-            if ("application/x-emsg".equals(this.c.t)) {
-                g74 c = cs.c(d38Var);
-                dr4 a = c.a();
-                if (a != null && Objects.equals(str3, a.t)) {
-                    byte[] c2 = c.c();
-                    c2.getClass();
-                    d38Var = new d38(c2);
+    public final cr4 q(cr4 cr4Var) {
+        it3 it3Var;
+        it3 it3Var2 = this.L;
+        if (it3Var2 == null) {
+            it3Var2 = cr4Var.x;
+        }
+        if (it3Var2 != null && (it3Var = (it3) this.K.get(it3Var2.c)) != null) {
+            it3Var2 = it3Var;
+        }
+        zj7 zj7Var = cr4Var.m;
+        zj7 zj7Var2 = null;
+        if (zj7Var != null) {
+            xj7[] xj7VarArr = zj7Var.a;
+            int length = xj7VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    xj7 xj7Var = xj7VarArr[i];
+                    if ((xj7Var instanceof es8) && "com.apple.streaming.transportStreamTimestamp".equals(((es8) xj7Var).b)) {
+                        break;
+                    }
+                    i++;
                 } else {
-                    dr4 a2 = c.a();
-                    bmd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + a2);
-                    return;
+                    i = -1;
+                    break;
                 }
-            } else {
-                bmd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
-                return;
             }
-        }
-        int a3 = d38Var.a();
-        v7c v7cVar = this.a;
-        v7cVar.e(a3, d38Var);
-        v7cVar.a(j, i, a3, 0, u7cVar);
-    }
-
-    @Override
-    public final void b(d38 d38Var, int i, int i2) {
-        int i3 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i3) {
-            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
-            this.d = bArr;
-        }
-        d38Var.k(this.e, i, bArr);
-        this.e += i;
-    }
-
-    @Override
-    public final int c(y83 y83Var, int i, boolean z) {
-        int i2 = this.e + i;
-        byte[] bArr = this.d;
-        if (bArr.length < i2) {
-            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
-            this.d = bArr;
-        }
-        int read = y83Var.read(bArr, this.e, i);
-        if (read == -1) {
-            if (z) {
-                return -1;
+            if (i != -1) {
+                if (length != 1) {
+                    xj7[] xj7VarArr2 = new xj7[length - 1];
+                    for (int i2 = 0; i2 < length; i2++) {
+                        if (i2 != i) {
+                            xj7VarArr2[i2 < i ? i2 : i2 - 1] = xj7VarArr[i2];
+                        }
+                    }
+                    zj7Var2 = new zj7(xj7VarArr2);
+                }
             }
-            throw new EOFException();
+            if (it3Var2 == cr4Var.x || zj7Var != cr4Var.m) {
+                br4 a = cr4Var.a();
+                a.w = it3Var2;
+                a.l = zj7Var;
+                cr4Var = new cr4(a);
+            }
+            return super.q(cr4Var);
         }
-        this.e += read;
-        return read;
-    }
-
-    @Override
-    public final void e(int i, d38 d38Var) {
-        utb.b(this, d38Var, i);
-    }
-
-    @Override
-    public final int f(y83 y83Var, int i, boolean z) {
-        return c(y83Var, i, z);
-    }
-
-    @Override
-    public final void g(dr4 dr4Var) {
-        this.c = dr4Var;
-        this.a.g(this.b);
-    }
-
-    @Override
-    public final void d(long j) {
+        zj7Var = zj7Var2;
+        if (it3Var2 == cr4Var.x) {
+        }
+        br4 a2 = cr4Var.a();
+        a2.w = it3Var2;
+        a2.l = zj7Var;
+        cr4Var = new cr4(a2);
+        return super.q(cr4Var);
     }
 }

@@ -1,14 +1,16 @@
 package defpackage;
 
+import android.os.IBinder;
 import android.os.IInterface;
-public interface k4e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+public final class k4e implements IInterface {
+    public final IBinder a;
 
-    int getIntFlagValue(String str, int i, int i2);
+    public k4e(IBinder iBinder) {
+        this.a = iBinder;
+    }
 
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(vo5 vo5Var);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

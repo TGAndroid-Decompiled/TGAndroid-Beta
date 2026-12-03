@@ -4,8 +4,8 @@ import android.content.Context;
 public final class rs1 extends hw1 {
     public final bw1 N;
 
-    public rs1(bw1 bw1Var, Context context, stb stbVar, lr1 lr1Var, im0 im0Var) {
-        super(context, stbVar, lr1Var, im0Var);
+    public rs1(bw1 bw1Var, Context context, rtb rtbVar, lr1 lr1Var, im0 im0Var) {
+        super(context, rtbVar, lr1Var, im0Var);
         this.N = bw1Var;
     }
 
@@ -13,7 +13,7 @@ public final class rs1 extends hw1 {
     public final void setVisibility(int i) {
         boolean z;
         super.setVisibility(i);
-        qrf qrfVar = this.N.Bd;
+        prf prfVar = this.N.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -23,6 +23,6 @@ public final class rs1 extends hw1 {
         if (getMeasuredWidth() > 0) {
             z2 = true;
         }
-        qrfVar.s(3, z, z2);
+        prfVar.s(3, z, z2);
     }
 }

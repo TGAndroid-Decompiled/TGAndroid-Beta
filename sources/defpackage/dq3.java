@@ -138,11 +138,11 @@ public final class dq3 {
         } else {
             m = this.g.m();
         }
-        StringBuilder p = op8.p("Dictation: finish error=", str, " sessions=");
+        StringBuilder p = np8.p("Dictation: finish error=", str, " sessions=");
         p.append(this.j);
         p.append(" chars=");
         p.append(m.length());
-        ve4.b(p.toString());
+        ue4.b(p.toString());
         this.d.a(m, str);
     }
 
@@ -169,17 +169,17 @@ public final class dq3 {
         if (!this.i) {
             jq3 jq3Var = this.g;
             boolean g = jq3Var.g(i);
-            StringBuilder m = dn9.m(i, "Dictation: session ", " final ");
+            StringBuilder m = cn9.m(i, "Dictation: session ", " final ");
             m.append(jq3.b(str));
             if (g) {
                 str2 = "";
             } else {
                 str2 = " (stale)";
             }
-            dn9.s(str2, m);
+            cn9.s(str2, m);
             if (g) {
                 if (!jq3Var.g(i)) {
-                    StringBuilder m2 = dn9.m(i, "session ", " STALE final ignored (current ");
+                    StringBuilder m2 = cn9.m(i, "session ", " STALE final ignored (current ");
                     m2.append(jq3Var.e);
                     m2.append(", open ");
                     m2.append(jq3Var.f);
@@ -218,7 +218,7 @@ public final class dq3 {
             jq3 jq3Var = this.g;
             boolean z = false;
             if (!jq3Var.g(i)) {
-                StringBuilder m = dn9.m(i, "session ", " STALE partial ignored (current ");
+                StringBuilder m = cn9.m(i, "session ", " STALE partial ignored (current ");
                 m.append(jq3Var.e);
                 m.append(", open ");
                 m.append(jq3Var.f);
@@ -279,7 +279,7 @@ public final class dq3 {
                     state = audioRecord2.getState();
                     audioRecord = so3Var2.e;
                 } catch (Exception e) {
-                    ve4.e("Dictation: audio capture", e);
+                    ue4.e("Dictation: audio capture", e);
                     AudioRecord audioRecord3 = so3Var2.e;
                     if (audioRecord3 != null) {
                         audioRecord3.release();
@@ -289,7 +289,7 @@ public final class dq3 {
                 if (state != 1) {
                     audioRecord.release();
                     so3Var2.e = null;
-                    ve4.b("Dictation: own audio capture unavailable");
+                    ue4.b("Dictation: own audio capture unavailable");
                     this.l = null;
                     return;
                 }
@@ -342,12 +342,12 @@ public final class dq3 {
                     dq3Var.p = str3;
                     dq3Var.o = new qo3(dq3Var.l, no3Var2, po3Var, new jf(dq3Var, i3, no3Var2, (byte) 4));
                     if (po3Var != null) {
-                        StringBuilder p = op8.p("Dictation: tinyasr: restored ", str3, " (");
+                        StringBuilder p = np8.p("Dictation: tinyasr: restored ", str3, " (");
                         p.append(po3Var.a.length());
                         p.append(" chars) from ");
                         p.append(po3Var.c / 32);
                         p.append(" ms");
-                        ve4.b(p.toString());
+                        ue4.b(p.toString());
                     }
                     qo3 qo3Var = dq3Var.o;
                     if (po3Var != null) {
@@ -412,7 +412,7 @@ public final class dq3 {
         } else {
             str2 = "";
         }
-        dn9.s(str2, sb);
+        cn9.s(str2, sb);
         final byte b4 = 0;
         Handler handler = this.f;
         final byte b5 = 1;
@@ -460,7 +460,7 @@ public final class dq3 {
                                 jq3Var.c = "";
                                 jq3Var.d = false;
                                 jq3Var.i("session " + i4 + " begin");
-                                ve4.b("Dictation: session " + i4 + " start (simulated)");
+                                ue4.b("Dictation: session " + i4 + " start (simulated)");
                                 return;
                             default:
                                 jq3 jq3Var2 = dq3Var.g;
@@ -468,11 +468,11 @@ public final class dq3 {
                                     if (!jq3Var2.g(i4) && i4 != dq3Var.j) {
                                         z3 = false;
                                     }
-                                    StringBuilder m = dn9.m(i4, "Dictation: session ", " no match");
+                                    StringBuilder m = cn9.m(i4, "Dictation: session ", " no match");
                                     if (!z3) {
                                         str6 = " (stale, ignored)";
                                     }
-                                    dn9.s(str6, m);
+                                    cn9.s(str6, m);
                                     if (z3) {
                                         jq3Var2.f(i4, "no match");
                                         dq3Var.d.f(jq3Var2.m());
@@ -520,7 +520,7 @@ public final class dq3 {
                                     jq3Var.c = "";
                                     jq3Var.d = false;
                                     jq3Var.i("session " + i42 + " begin");
-                                    ve4.b("Dictation: session " + i42 + " start (simulated)");
+                                    ue4.b("Dictation: session " + i42 + " start (simulated)");
                                     return;
                                 default:
                                     jq3 jq3Var2 = dq3Var.g;
@@ -528,11 +528,11 @@ public final class dq3 {
                                         if (!jq3Var2.g(i42) && i42 != dq3Var.j) {
                                             z3 = false;
                                         }
-                                        StringBuilder m = dn9.m(i42, "Dictation: session ", " no match");
+                                        StringBuilder m = cn9.m(i42, "Dictation: session ", " no match");
                                         if (!z3) {
                                             str6 = " (stale, ignored)";
                                         }
-                                        dn9.s(str6, m);
+                                        cn9.s(str6, m);
                                         if (z3) {
                                             jq3Var2.f(i42, "no match");
                                             dq3Var.d.f(jq3Var2.m());
@@ -795,7 +795,7 @@ public final class dq3 {
                     }
                 }
                 if (DictationAsr.B()) {
-                    String string = zg7.e1().getString("tinylid_lang", null);
+                    String string = yg7.e1().getString("tinylid_lang", null);
                     if (string != null) {
                         no3Var = DictationAsr.e0(string, this.m);
                     } else {
@@ -819,7 +819,7 @@ public final class dq3 {
                     }
                     if (no3Var2 == null) {
                         ExecutorService executorService3 = DictationLid.a;
-                        String string2 = zg7.e1().getString("tinylid_lang", null);
+                        String string2 = yg7.e1().getString("tinylid_lang", null);
                         if (string2 != null) {
                             no3Var2 = DictationAsr.e0(string2, this.m);
                         }
@@ -840,11 +840,11 @@ public final class dq3 {
             sb4.append(this.k);
             sb4.append(", last sure ");
             ExecutorService executorService4 = DictationLid.a;
-            sb4.append(zg7.e1().getString("tinylid_lang", null));
+            sb4.append(yg7.e1().getString("tinylid_lang", null));
             sb4.append(")");
-            ve4.b(sb4.toString());
+            ue4.b(sb4.toString());
             if (this.t && !DictationAsr.D((lo3) this.m.b) && !DictationAsr.z((lo3) this.m.b)) {
-                dn9.s(((lo3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
+                cn9.s(((lo3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
             } else {
                 j(this.m);
             }
@@ -859,7 +859,7 @@ public final class dq3 {
             return;
         }
         this.h = true;
-        ve4.b("Dictation: stop requested (session " + this.j + ")");
+        ue4.b("Dictation: stop requested (session " + this.j + ")");
         if (this.e) {
             Handler handler = this.f;
             handler.removeCallbacksAndMessages(null);
@@ -881,7 +881,7 @@ public final class dq3 {
                 }
                 final int i3 = i;
                 if (this.G != null) {
-                    DictationLid.a.execute(new ui3(b, new qic() {
+                    DictationLid.a.execute(new ui3(b, new pic() {
                         @Override
                         public final void a(Object obj) {
                             Integer num = (Integer) obj;

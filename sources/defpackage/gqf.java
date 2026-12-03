@@ -1,3 +1,3 @@
 package defpackage;
-public interface gqf extends lqf {
+public interface gqf {
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class p24 extends w86 {
+public final class p24 extends v86 {
     public final int r;
 
     public p24(Context context, int i) {

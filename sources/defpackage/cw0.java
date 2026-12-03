@@ -1,5 +1,5 @@
 package defpackage;
-public final class cw0 implements qic {
+public final class cw0 implements pic {
     public final byte a;
     public final zv3 b;
 

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class vr0 extends koa {
+public final class vr0 extends joa {
     public final ds0 v3;
 
     public vr0(ds0 ds0Var, Context context) {
@@ -30,10 +30,10 @@ public final class vr0 extends koa {
         ds0 ds0Var = this.v3;
         as0 as0Var = ds0Var.K;
         if (ds0Var.b) {
-            nna nnaVar = ds0Var.r;
+            mna mnaVar = ds0Var.r;
             int i4 = 0;
-            for (int i5 = 0; i5 < nnaVar.getChildCount(); i5++) {
-                int bottom2 = nnaVar.getChildAt(i5).getBottom() - nnaVar.getPaddingTop();
+            for (int i5 = 0; i5 < mnaVar.getChildCount(); i5++) {
+                int bottom2 = mnaVar.getChildAt(i5).getBottom() - mnaVar.getPaddingTop();
                 if (bottom2 > i4) {
                     i4 = bottom2;
                 }
@@ -63,7 +63,7 @@ public final class vr0 extends koa {
     }
 
     @Override
-    public final ub9 getMovingAdapter() {
+    public final tb9 getMovingAdapter() {
         ds0 ds0Var = this.v3;
         if (ds0Var.H.E == 0 && !ds0Var.a0.H.F1) {
             return ds0Var.w;
@@ -72,12 +72,12 @@ public final class vr0 extends koa {
     }
 
     @Override
-    public final ub9 getSupportingAdapter() {
+    public final tb9 getSupportingAdapter() {
         return this.v3.x;
     }
 
     @Override
-    public final nna getSupportingListView() {
+    public final mna getSupportingListView() {
         return this.v3.r;
     }
 }

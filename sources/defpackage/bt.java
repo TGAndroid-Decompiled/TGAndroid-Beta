@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
-public final class bt extends lra implements Map, j$.util.Map {
+public final class bt extends kra implements Map, j$.util.Map {
     public xs d;
     public zs e;
     public vs f;

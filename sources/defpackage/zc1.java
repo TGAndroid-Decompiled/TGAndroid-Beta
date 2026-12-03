@@ -12,8 +12,8 @@ public final class zc1 {
     public final tm e;
     public final RectF f;
     public String g;
-    public nqb h;
-    public nqb i;
+    public mqb h;
+    public mqb i;
     public float j;
     public boolean k;
     public final ad1 l;
@@ -48,20 +48,20 @@ public final class zc1 {
     }
 
     public final void b(String str) {
-        nqb nqbVar;
+        mqb mqbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         ad1 ad1Var = this.l;
         if (str == null) {
-            nqbVar = null;
+            mqbVar = null;
         } else {
-            nqb nqbVar2 = new nqb(str, 14.0f, ol.o());
-            nqbVar2.p = z00.d(110.0f, ad1Var.getWidth(), ol.M(40.0f));
-            nqbVar = nqbVar2;
+            mqb mqbVar2 = new mqb(str, 14.0f, ol.o());
+            mqbVar2.p = z00.d(110.0f, ad1Var.getWidth(), ol.M(40.0f));
+            mqbVar = mqbVar2;
         }
-        this.h = nqbVar;
+        this.h = mqbVar;
         ad1Var.invalidate();
     }
 }

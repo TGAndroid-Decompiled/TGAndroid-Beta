@@ -16,6 +16,6 @@ public final class uc3 implements pt3 {
     public final void release() {
         Handler handler = this.d.K;
         handler.getClass();
-        hic.X(handler, new be2(this, (byte) 28));
+        gic.X(handler, new be2(this, (byte) 28));
     }
 }

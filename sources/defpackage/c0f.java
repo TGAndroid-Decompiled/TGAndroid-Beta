@@ -1,3 +1,4 @@
 package defpackage;
-public interface c0f {
+public abstract class c0f {
+    public static Boolean a;
 }

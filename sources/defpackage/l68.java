@@ -1,9 +1,7 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class l68 {
-    public float a;
+    public ArrayList a;
     public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
 }

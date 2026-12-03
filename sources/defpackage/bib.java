@@ -3,5 +3,5 @@ package defpackage;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 public interface bib {
-    void h(float f, Canvas canvas, RectF rectF, boolean z);
+    void l(Canvas canvas, RectF rectF, float f);
 }

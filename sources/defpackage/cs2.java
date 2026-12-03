@@ -1,4 +1,4 @@
 package defpackage;
 public final class cs2 {
-    public tnc a;
+    public snc a;
 }

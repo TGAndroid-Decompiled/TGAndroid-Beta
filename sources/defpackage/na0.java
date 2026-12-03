@@ -6,22 +6,22 @@ public final class na0 {
     public Object b;
     public Object c;
     public Object d;
-    public Object e = new uxb();
+    public Object e = new txb();
     public Object f;
     public Object g;
     public Object h;
     public Object i;
     public Object j;
 
-    public na0(t84 t84Var, o84 o84Var, rmb rmbVar, int i, int i2, int i3, int i4) {
+    public na0(t84 t84Var, o84 o84Var, qmb qmbVar, int i, int i2, int i3, int i4) {
         this.a = t84Var;
         this.c = o84Var;
-        this.d = rmbVar;
-        this.f = rmbVar.a(t84Var.t, new rq3(this, (byte) 2));
-        this.g = new rjb(this, i);
-        this.h = new sjb(this, i2);
-        this.i = new tjb(this, i3);
-        this.j = new ujb(this, i4);
+        this.d = qmbVar;
+        this.f = qmbVar.a(t84Var.t, new rq3(this, (byte) 2));
+        this.g = new qjb(this, i);
+        this.h = new rjb(this, i2);
+        this.i = new sjb(this, i3);
+        this.j = new tjb(this, i4);
         y30 y30Var = new y30(this, (byte) 3);
         this.b = y30Var;
         t84Var.m.a(y30Var);
@@ -32,7 +32,7 @@ public final class na0 {
         if (hashMap != null) {
             hashMap.put(str, str2);
         } else {
-            knb.g("Property \"autoMetadata\" has not been set");
+            jnb.g("Property \"autoMetadata\" has not been set");
         }
     }
 
@@ -58,7 +58,7 @@ public final class na0 {
         if (str.isEmpty()) {
             return new oa0((String) this.a, (Integer) this.c, (m54) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
         }
-        knb.g("Missing required properties:".concat(str));
+        jnb.g("Missing required properties:".concat(str));
         return null;
     }
 }

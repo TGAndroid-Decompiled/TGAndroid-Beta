@@ -1,170 +1,202 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-public final class a87 extends n95 {
-    public final byte S;
-    public final KeyEvent.Callback T;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class a87 implements rtb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final s18 f;
 
-    public a87(KeyEvent.Callback callback, byte b) {
-        super(true);
-        this.S = b;
-        this.T = callback;
+    public a87(s18 s18Var) {
+        this.f = s18Var;
+        TextPaint textPaint = new TextPaint();
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.b = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.c = textPaint3;
+        new Paint(3);
+        this.d = new Paint(3);
+        Paint paint = new Paint(3);
+        this.e = paint;
+        textPaint.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
+        textPaint2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
+        textPaint3.setTextSize(ol.M(15.0f));
+        textPaint3.setTypeface(ol.o());
+        paint.setColor(352321536);
     }
 
     @Override
-    public final boolean A1(View view) {
-        switch (this.S) {
+    public final boolean b() {
+        return this.f.D0;
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        wtb.q(f, f2, i, i2);
+    }
+
+    @Override
+    public final ColorFilter d() {
+        return wtb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1790254137:
+                if (str.equals("paintChatActionBackgroundDarken")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 4;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
             case 0:
-                if (!(view instanceof ld2)) {
-                    return false;
-                }
-                return !((ld2) view).getMessageObject().O3();
+                return this.b;
             case 1:
-                return false;
-            default:
-                if (!(view instanceof ld2)) {
-                    return false;
-                }
-                return !((ld2) view).getMessageObject().O3();
-        }
-    }
-
-    @Override
-    public final void a0(dj2 dj2Var, md9 md9Var) {
-        switch (this.S) {
-            case 1:
-                boolean z = d21.a;
-                try {
-                    super.a0(dj2Var, md9Var);
-                    return;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    ol.d3(new qc6(this, (byte) 27));
-                    return;
-                }
-            default:
-                super.a0(dj2Var, md9Var);
-                return;
-        }
-    }
-
-    @Override
-    public final int j(md9 md9Var) {
-        switch (this.S) {
+                return this.c;
             case 2:
-                return A0(md9Var);
+                return this.e;
+            case 3:
+                return this.d;
+            case 4:
+                return this.a;
             default:
-                return super.j(md9Var);
+                return wtb.T0(str);
         }
     }
 
     @Override
-    public final int k(md9 md9Var) {
-        switch (this.S) {
-            case 2:
-                return B0(md9Var);
-            default:
-                return super.k(md9Var);
+    public final boolean f() {
+        return lka.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        s18 s18Var = this.f;
+        a87 a87Var = s18Var.F0;
+        if (str.equals("drawableMsgIn")) {
+            r77 r77Var = s18Var.G0;
+            if (r77Var == null) {
+                r77 r77Var2 = new r77(0, false, false, a87Var);
+                s18Var.G0 = r77Var2;
+                return r77Var2;
+            }
+            return r77Var;
+        } else if (str.equals("drawableMsgInSelected")) {
+            r77 r77Var3 = s18Var.H0;
+            if (r77Var3 == null) {
+                r77 r77Var4 = new r77(0, false, true, a87Var);
+                s18Var.H0 = r77Var4;
+                return r77Var4;
+            }
+            return r77Var3;
+        } else if (str.equals("drawableMsgOut")) {
+            r77 r77Var5 = s18Var.I0;
+            if (r77Var5 == null) {
+                r77 r77Var6 = new r77(0, true, false, a87Var);
+                s18Var.I0 = r77Var6;
+                return r77Var6;
+            }
+            return r77Var5;
+        } else if (str.equals("drawableMsgOutSelected")) {
+            r77 r77Var7 = s18Var.J0;
+            if (r77Var7 == null) {
+                r77 r77Var8 = new r77(0, true, true, a87Var);
+                s18Var.J0 = r77Var8;
+                return r77Var8;
+            }
+            return r77Var7;
+        } else if (str.equals("drawableMsgInMedia")) {
+            r77 r77Var9 = s18Var.K0;
+            if (r77Var9 == null) {
+                r77Var9 = new r77(1, false, false, a87Var);
+                s18Var.K0 = r77Var9;
+            }
+            r77Var9.invalidateSelf();
+            return s18Var.K0;
+        } else if (str.equals("drawableMsgInMediaSelected")) {
+            r77 r77Var10 = s18Var.L0;
+            if (r77Var10 == null) {
+                r77 r77Var11 = new r77(1, false, true, a87Var);
+                s18Var.L0 = r77Var11;
+                return r77Var11;
+            }
+            return r77Var10;
+        } else if (str.equals("drawableMsgOutMedia")) {
+            r77 r77Var12 = s18Var.M0;
+            if (r77Var12 == null) {
+                r77 r77Var13 = new r77(1, true, false, a87Var);
+                s18Var.M0 = r77Var13;
+                return r77Var13;
+            }
+            return r77Var12;
+        } else if (str.equals("drawableMsgOutMediaSelected")) {
+            r77 r77Var14 = s18Var.N0;
+            if (r77Var14 == null) {
+                r77 r77Var15 = new r77(1, true, true, a87Var);
+                s18Var.N0 = r77Var15;
+                return r77Var15;
+            }
+            return r77Var14;
+        } else {
+            return wtb.P0(str);
         }
     }
 
     @Override
-    public final int l(md9 md9Var) {
-        switch (this.S) {
-            case 2:
-                return C0(md9Var);
-            default:
-                return super.l(md9Var);
-        }
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final boolean x0() {
-        switch (this.S) {
-            case 0:
-                return false;
-            case 1:
-            default:
-                return super.x0();
-            case 2:
-                return true;
-        }
+    public final int i(int i) {
+        return this.f.E0.get(i, wtb.w0(null, i, false));
     }
 
     @Override
-    public final boolean z1(int i) {
-        l87 d;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = this.S;
-        KeyEvent.Callback callback = this.T;
-        switch (b4) {
-            case 0:
-                t18 t18Var = (t18) callback;
-                ArrayList arrayList = t18Var.u0;
-                int size = (arrayList.size() - 1) - i;
-                o87 o87Var = t18Var.v0;
-                if (o87Var != null && size >= 0 && size < arrayList.size() && (d = o87Var.d((t87) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
-                    int size2 = o87Var.e.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        l87 l87Var = (l87) o87Var.e.get(i2);
-                        if (l87Var != d) {
-                            byte b5 = l87Var.c;
-                            byte b6 = d.c;
-                            if (b5 <= b6 && l87Var.d >= b6) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            case 1:
-                p97 p97Var = (p97) callback;
-                t87 t87Var = (t87) p97Var.r.f.get(i);
-                o87 c = p97Var.c(t87Var);
-                if (c != null) {
-                    ArrayList arrayList2 = c.e;
-                    l87 d2 = c.d(t87Var);
-                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
-                        int size3 = arrayList2.size();
-                        for (int i3 = 0; i3 < size3; i3++) {
-                            l87 l87Var2 = (l87) arrayList2.get(i3);
-                            if (l87Var2 != d2) {
-                                byte b7 = l87Var2.c;
-                                byte b8 = d2.c;
-                                if (b7 <= b8 && l87Var2.d >= b8) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-            default:
-                ta7 ta7Var = (ta7) callback;
-                t87 t87Var2 = (t87) ta7Var.N.get((A() - 1) - i);
-                o87 j = ta7Var.j(t87Var2);
-                if (j != null) {
-                    ArrayList arrayList3 = j.e;
-                    l87 d3 = j.d(t87Var2);
-                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
-                        int size4 = arrayList3.size();
-                        for (int i4 = 0; i4 < size4; i4++) {
-                            l87 l87Var3 = (l87) arrayList3.get(i4);
-                            if (l87Var3 != d3) {
-                                byte b9 = l87Var3.c;
-                                byte b10 = d3.c;
-                                if (b9 <= b10 && l87Var3.d >= b10) {
-                                    return true;
-                                }
-                            }
-                        }
-                    }
-                }
-                return false;
-        }
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

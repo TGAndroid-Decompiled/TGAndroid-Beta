@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements ptb {
+public class RadialProgressView extends View implements otb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements ptb {
     public boolean I;
     public float J;
     public boolean K;
-    public final stb L;
+    public final rtb L;
     public int M;
     public int N;
     public long a;
@@ -34,15 +34,15 @@ public class RadialProgressView extends View implements ptb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, stb stbVar) {
+    public RadialProgressView(Context context, rtb rtbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = xtb.h6;
+        int i = wtb.h6;
         this.M = i;
-        this.L = stbVar;
+        this.L = rtbVar;
         this.y = ol.M(40.0f);
-        this.r = xtb.v0(i, stbVar);
+        this.r = wtb.v0(i, rtbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements ptb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(xtb.v0(i, this.L));
+        setProgressColor(wtb.v0(i, this.L));
         this.N = this.r;
     }
 
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements ptb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int v0 = xtb.v0(this.M, this.L);
+                    int v0 = wtb.v0(this.M, this.L);
                     this.N = v0;
                     if (v0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements ptb {
                     }
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }

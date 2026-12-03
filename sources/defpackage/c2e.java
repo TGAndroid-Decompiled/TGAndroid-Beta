@@ -1,12 +1,17 @@
 package defpackage;
+public final class c2e implements wv7 {
+    public static final c2e a = new Object();
 
-import java.util.List;
-public abstract class c2e {
-    public static String a(String str) {
-        if (str != null) {
-            return jpb.f(new jpb(str, (List) null));
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        of6.i("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

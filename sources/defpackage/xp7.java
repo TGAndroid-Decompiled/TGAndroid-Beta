@@ -1,39 +1,28 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class xp7 extends qt5 {
-    public static final Pattern e = Pattern.compile(" *$");
+import android.view.View;
+public final class xp7 implements ob9, kw7 {
+    public final wq7 a;
 
-    @Override
-    public final ym6 b() {
-        int i;
-        this.d++;
-        ym6 ym6Var = (ym6) this.b.d;
-        if (ym6Var instanceof oqb) {
-            oqb oqbVar = (oqb) ym6Var;
-            if (oqbVar.g.endsWith(" ")) {
-                String str = oqbVar.g;
-                Matcher matcher = e.matcher(str);
-                if (matcher.find()) {
-                    i = matcher.end() - matcher.start();
-                } else {
-                    i = 0;
-                }
-                if (i > 0) {
-                    oqbVar.g = wt2.n(i, 0, str);
-                }
-                if (i >= 2) {
-                    return new s44((byte) 1);
-                }
-                return new s44((byte) 2);
-            }
-        }
-        return new s44((byte) 2);
+    public xp7(wq7 wq7Var) {
+        this.a = wq7Var;
     }
 
     @Override
-    public final char c() {
-        return '\n';
+    public final void e() {
+        this.a.x1();
+    }
+
+    @Override
+    public final d9d p0(View view, d9d d9dVar) {
+        eu5 I0 = ol.I0(d9dVar, false);
+        int i = I0.d;
+        wq7 wq7Var = this.a;
+        wq7Var.H = i;
+        wq7Var.Q = d9dVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        wq7Var.s1(false);
+        view.post(new zp7(wq7Var, (byte) 2));
+        return d9d.b;
     }
 }

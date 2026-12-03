@@ -1,195 +1,209 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.UsersSelectActivity;
-public final class cic extends ub9 {
-    public final Context c;
-    public final c1a f;
-    public Runnable h;
-    public boolean n;
-    public final int s;
-    public final UsersSelectActivity w;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public final ArrayList r = new ArrayList();
+public final class cic extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public tg5 d;
+    public tg5 e;
+    public final UsersSelectActivity f;
 
     public cic(UsersSelectActivity usersSelectActivity, Context context) {
-        boolean z;
-        boolean z2;
-        this.w = usersSelectActivity;
-        this.c = context;
-        if (usersSelectActivity.G) {
-            this.s = 0;
-        } else {
-            byte b = usersSelectActivity.y;
-            if (b == 2) {
-                this.s = (!usersSelectActivity.J ? 1 : 0) + 5;
-            } else if (b == 0) {
-                if (usersSelectActivity.K) {
-                    this.s = 7;
-                } else {
-                    this.s = 5;
-                }
-            } else {
-                this.s = 0;
+        super(context);
+        this.f = usersSelectActivity;
+        this.c = new ArrayList();
+    }
+
+    public final void a(tg5 tg5Var, boolean z) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.Q.add(tg5Var);
+        long uid = tg5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x++;
+        }
+        usersSelectActivity.P.k(uid, tg5Var);
+        l7 l7Var = usersSelectActivity.c;
+        l7Var.u(false, TextUtils.isEmpty(l7Var.getText()));
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        if (z) {
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.a = animatorSet2;
+            animatorSet2.addListener(new jfb(this, (byte) 16));
+            this.a.setDuration(150L);
+            this.d = tg5Var;
+            ArrayList arrayList = this.c;
+            arrayList.clear();
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_X, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.SCALE_Y, 0.01f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(this.d, View.ALPHA, 0.0f, 1.0f));
+        }
+        addView(tg5Var);
+    }
+
+    public final void b(tg5 tg5Var) {
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.w = true;
+        long uid = tg5Var.getUid();
+        if (uid > -9223372036854775801L) {
+            usersSelectActivity.x--;
+        }
+        usersSelectActivity.P.l(uid);
+        usersSelectActivity.Q.remove(tg5Var);
+        tg5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null) {
+            animatorSet.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new zi8((Object) this, (Object) tg5Var, (byte) 20));
+        this.a.setDuration(150L);
+        this.e = tg5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_X, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.SCALE_Y, 1.0f, 0.01f));
+        arrayList.add(ObjectAnimator.ofFloat(this.e, View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        Property property;
+        Property property2;
+        ArrayList arrayList;
+        int D;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = size - ol.M(26.0f);
+        int M2 = ol.M(10.0f);
+        int M3 = ol.M(10.0f);
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            property = View.TRANSLATION_Y;
+            property2 = View.TRANSLATION_X;
+            arrayList = this.c;
+            if (i4 >= childCount) {
+                break;
             }
-        }
-        byte b2 = usersSelectActivity.y;
-        if (b2 == 2 && !usersSelectActivity.I) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (b2 != 2) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        ArrayList arrayList = usersSelectActivity.getMessagesController().y;
-        int size = arrayList.size();
-        int i = 0;
-        boolean z3 = false;
-        while (i < size) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
-            if (!uh3.B(dialog.id)) {
-                if (uh3.D(dialog.id)) {
-                    TLRPC.User X1 = usersSelectActivity.getMessagesController().X1(Long.valueOf(dialog.id));
-                    if (X1 != null && ((usersSelectActivity.H || !mhc.D(X1)) && (!X1.bot || z))) {
-                        this.r.add(X1);
-                        if (mhc.D(X1)) {
-                            z3 = true;
+            View childAt = getChildAt(i4);
+            if (childAt instanceof tg5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
+                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
+                    M2 = cn9.w(8.0f, childAt.getMeasuredHeight(), M2);
+                    i5 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i6 > M) {
+                    M3 = cn9.w(8.0f, childAt.getMeasuredHeight(), M3);
+                    i6 = 0;
+                }
+                int M4 = ol.M(13.0f) + i5;
+                if (!this.b) {
+                    tg5 tg5Var = this.e;
+                    if (childAt == tg5Var) {
+                        childAt.setTranslationX(ol.M(13.0f) + i6);
+                        childAt.setTranslationY(M3);
+                    } else if (tg5Var != null) {
+                        float f = M4;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property2, f));
+                        } else {
+                            i3 = 1;
                         }
-                    }
-                } else {
-                    TLRPC.Chat M0 = usersSelectActivity.getMessagesController().M0(Long.valueOf(-dialog.id));
-                    if (z2 && M0 != null) {
-                        this.r.add(M0);
+                        float f2 = M2;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, property, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(M4);
+                        childAt.setTranslationY(M2);
                     }
                 }
+                if (childAt != this.e) {
+                    i5 = cn9.w(9.0f, childAt.getMeasuredWidth(), i5);
+                }
+                i6 = cn9.w(9.0f, childAt.getMeasuredWidth(), i6);
             }
-            i++;
-            z3 = z3;
+            i4++;
         }
-        if (!z3 && usersSelectActivity.H) {
-            this.r.add(0, usersSelectActivity.getMessagesController().X1(Long.valueOf(usersSelectActivity.getUserConfig().n)));
-        }
-        c1a c1aVar = new c1a(false);
-        this.f = c1aVar;
-        c1aVar.p = false;
-        c1aVar.a = new ezb(this, (byte) 7);
-    }
-
-    @Override
-    public final void A(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof vg5) {
-            ((vg5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(mc9 mc9Var, float f, int[] iArr) {
-        iArr[0] = (int) (b() * f);
-        iArr[1] = 0;
-    }
-
-    public final void L(String str) {
-        boolean z;
-        boolean z2;
-        if (this.h != null) {
-            Utilities.g.a(this.h);
-            this.h = null;
-        }
-        UsersSelectActivity usersSelectActivity = this.w;
-        byte b = usersSelectActivity.y;
-        if (b == 2 && !usersSelectActivity.I) {
-            z = false;
+        if (ol.P1()) {
+            D = ol.M(372.0f) / 3;
         } else {
-            z = true;
+            Point point = ol.q;
+            D = np8.D(158.0f, Math.min(point.x, point.y), 3);
         }
-        if (b != 2) {
-            z2 = true;
-        } else {
-            z2 = false;
+        if (M - i5 < D) {
+            M2 += ol.M(40.0f);
+            i5 = 0;
         }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            this.f.f(null, null);
-            this.f.g(null, true, false, false, false, 0L, false, 0, 0);
-            f();
-            return;
+        if (M - i6 < D) {
+            M3 += ol.M(40.0f);
         }
-        uq3 uq3Var = Utilities.g;
-        bic bicVar = new bic(this, str, z2, z, (byte) 0);
-        this.h = bicVar;
-        uq3Var.d(bicVar, 300L);
-    }
-
-    @Override
-    public final int b() {
-        if (this.n) {
-            int size = this.d.size();
-            c1a c1aVar = this.f;
-            return c1aVar.e.size() + c1aVar.d.size() + size;
-        }
-        UsersSelectActivity usersSelectActivity = this.w;
-        int i = 0;
-        if (!usersSelectActivity.G) {
-            byte b = usersSelectActivity.y;
-            if (b == 2) {
-                i = (!usersSelectActivity.J ? 1 : 0) + 3;
-            } else if (b == 0) {
-                i = usersSelectActivity.K ? 7 : 5;
+        UsersSelectActivity usersSelectActivity = this.f;
+        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
+        if (!this.b) {
+            int M5 = ol.M(42.0f) + M3;
+            int M6 = ol.M(16.0f) + i5;
+            usersSelectActivity.S = M2;
+            if (this.a != null) {
+                int M7 = ol.M(42.0f) + M2;
+                if (usersSelectActivity.E != M7) {
+                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
+                }
+                float f3 = M6;
+                if (usersSelectActivity.c.getTranslationX() != f3) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property2, f3));
+                }
+                float translationY = usersSelectActivity.c.getTranslationY();
+                float f4 = usersSelectActivity.S;
+                if (translationY != f4) {
+                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, property, f4));
+                }
+                usersSelectActivity.c.setAllowDrawCursor(false);
+                this.a.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                usersSelectActivity.E = M5;
+                usersSelectActivity.c.setTranslationX(M6);
+                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
             }
+        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
+            l7 l7Var = usersSelectActivity.c;
+            l7Var.bringPointIntoView(l7Var.getSelectionStart());
         }
-        return this.r.size() + i;
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b;
-        if (!this.n) {
-            UsersSelectActivity usersSelectActivity = this.w;
-            if (!usersSelectActivity.G ? !((b = usersSelectActivity.y) != 2 ? b != 0 || (!usersSelectActivity.K ? !(i == 0 || i == 4) : !(i == 0 || i == 6)) : i != 0 && i != (!usersSelectActivity.J ? 1 : 0) + 4) : i == 0) {
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.pd9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cic.t(pd9, int):void");
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View vg5Var;
-        Context context = this.c;
-        if (i != 1) {
-            vg5Var = new h95(context, null);
-        } else {
-            vg5Var = new vg5(context, 1, 0, true);
-        }
-        return new pd9(vg5Var);
+        setMeasuredDimension(size, usersSelectActivity.E);
     }
 }

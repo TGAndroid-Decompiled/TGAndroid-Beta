@@ -1,4 +1,5 @@
 package defpackage;
-public interface msa {
-    void d(Runnable runnable);
+
+import android.graphics.Canvas;
+public abstract class msa extends Canvas {
 }

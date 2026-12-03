@@ -11,16 +11,16 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public final class tq0 extends og0 {
     public static volatile tq0[] f = new tq0[4];
-    public final ls9 a;
-    public final ls9 b;
+    public final ks9 a;
+    public final ks9 b;
     public final Set c;
     public final LongSparseArray d;
     public final SharedPreferences e;
 
     public tq0(int i) {
         super(i);
-        this.a = new ls9((byte) 10);
-        this.b = new ls9((byte) 10);
+        this.a = new ks9((byte) 10);
+        this.b = new ks9((byte) 10);
         this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
         this.d = new LongSparseArray();
         Context context = a.b;
@@ -72,27 +72,27 @@ public final class tq0 extends og0 {
         if (oq0Var == null) {
             return;
         }
-        getNotificationCenter().k(es7.O5, new pq0(j, oq0Var.b, j3));
+        getNotificationCenter().k(ds7.O5, new pq0(j, oq0Var.b, j3));
     }
 
     public final void f(int i, long j) {
         LongSparseArray longSparseArray = this.d;
-        List<ij7> list = (List) longSparseArray.get(j);
+        List<hj7> list = (List) longSparseArray.get(j);
         if (list != null) {
             longSparseArray.remove(j);
-            for (ij7 ij7Var : list) {
-                ij7Var.a(i);
+            for (hj7 hj7Var : list) {
+                hj7Var.a(i);
             }
         }
     }
 
     public final void g(int i, long j) {
         long j2;
-        ls9 ls9Var;
+        ks9 ks9Var;
         long j3 = i;
-        ls9 ls9Var2 = this.a;
+        ks9 ks9Var2 = this.a;
         long j4 = j;
-        LongSparseArray q = ls9Var2.q(j4, j3);
+        LongSparseArray q = ks9Var2.q(j4, j3);
         if (q != null) {
             int size = q.size();
             int i2 = 0;
@@ -100,19 +100,19 @@ public final class tq0 extends og0 {
                 oq0 oq0Var = (oq0) q.valueAt(i2);
                 if (oq0Var.e) {
                     long j5 = j3;
-                    getNotificationCenter().k(es7.O5, new pq0(j4, oq0Var.b, j5));
-                    ls9Var = ls9Var2;
-                    ls9Var.I(j, j5, oq0Var.a);
+                    getNotificationCenter().k(ds7.O5, new pq0(j4, oq0Var.b, j5));
+                    ks9Var = ks9Var2;
+                    ks9Var.I(j, j5, oq0Var.a);
                     j2 = j5;
                     i2--;
                     size--;
                 } else {
                     j2 = j3;
-                    ls9Var = ls9Var2;
+                    ks9Var = ks9Var2;
                 }
                 i2++;
                 j4 = j;
-                ls9Var2 = ls9Var;
+                ks9Var2 = ks9Var;
                 j3 = j2;
             }
         }

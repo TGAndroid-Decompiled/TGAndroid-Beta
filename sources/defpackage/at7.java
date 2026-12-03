@@ -1,29 +1,18 @@
 package defpackage;
 
+import android.app.Notification;
+import android.app.RemoteInput;
 import android.os.Bundle;
 public abstract class at7 {
-    public rs7 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
-
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
     }
 
-    public abstract void b(o41 o41Var);
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
 
-    public String c() {
-        return null;
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

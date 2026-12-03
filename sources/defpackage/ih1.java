@@ -24,7 +24,7 @@ public final class ih1 extends ClickableSpan {
         switch (b) {
             case 0:
                 final gu0 gu0Var = (gu0) this.c;
-                cy5 K = cy5.K((oh1) obj, view);
+                by5 K = by5.K((oh1) obj, view);
                 boolean z3 = true;
                 int i = this.b;
                 if (i == 3) {
@@ -79,7 +79,7 @@ public final class ih1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, pf6.M0(2131752445, null), z);
+                }, of6.M0(2131752445, null), z);
                 if (i == 2) {
                     z2 = true;
                 } else {
@@ -132,7 +132,7 @@ public final class ih1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, pf6.M0(2131752443, null), z2);
+                }, of6.M0(2131752443, null), z2);
                 if (i != 1) {
                     z3 = false;
                 }
@@ -183,7 +183,7 @@ public final class ih1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, pf6.M0(2131752444, null), z3);
+                }, of6.M0(2131752444, null), z3);
                 K.Y(5);
                 K.t = false;
                 K.s = (short) 0;
@@ -210,14 +210,14 @@ public final class ih1 extends ClickableSpan {
             default:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(xtb.v0(this.b, (stb) this.c));
+                textPaint.setColor(wtb.v0(this.b, (rtb) this.c));
                 return;
         }
     }
 
-    public ih1(int i, stb stbVar, Runnable runnable) {
+    public ih1(int i, rtb rtbVar, Runnable runnable) {
         this.b = i;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.d = runnable;
     }
 }

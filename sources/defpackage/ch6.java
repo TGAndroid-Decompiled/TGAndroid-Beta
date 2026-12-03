@@ -1,40 +1,29 @@
 package defpackage;
-
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-public final class ch6 implements lv2 {
+public final class ch6 implements Runnable {
     public final byte a;
-    public final jh6 b;
+    public final ih6 b;
+    public final Integer c;
 
-    public ch6(jh6 jh6Var, byte b) {
+    public ch6(ih6 ih6Var, Integer num, byte b) {
         this.a = b;
-        this.b = jh6Var;
+        this.b = ih6Var;
+        this.c = num;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void run() {
         byte b = this.a;
-        jh6 jh6Var = this.b;
+        Integer num = this.c;
+        ih6 ih6Var = this.b;
         switch (b) {
             case 0:
-                jh6Var.m((Location) obj);
-                return;
-            default:
-                Integer num = (Integer) obj;
-                jh6Var.getClass();
-                int intValue = num.intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue == 2) {
-                            Utilities.d.c(new ah6(jh6Var, (byte) 3));
-                            return;
-                        }
-                        return;
-                    }
-                    Utilities.d.c(new dh6(jh6Var, num, (byte) 0));
+                if (!ih6Var.b.isEmpty()) {
+                    ol.d3(new ch6(ih6Var, num, (byte) 1));
                     return;
                 }
-                Utilities.d.c(new xgc((byte) 25, jh6Var, true));
+                return;
+            default:
+                ih6Var.getNotificationCenter().k(77, num);
                 return;
         }
     }

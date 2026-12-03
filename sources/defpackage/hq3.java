@@ -30,45 +30,45 @@ public final class hq3 extends CharacterStyle implements UpdateAppearance {
                 }
                 return;
             case 1:
-                mtc mtcVar = (mtc) obj;
-                float f = ((float) (otc.P3 - mtcVar.c)) / 360.0f;
+                ltc ltcVar = (ltc) obj;
+                float f = ((float) (ntc.P3 - ltcVar.c)) / 360.0f;
                 if (f <= 0.0f) {
-                    A = mtcVar.d;
+                    A = ltcVar.d;
                 } else if (f >= 1.0f) {
                     A = 1.0f;
                 } else {
-                    float f2 = mtcVar.d;
-                    A = jg4.A(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
+                    float f2 = ltcVar.d;
+                    A = ig4.A(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
                 }
-                float max = Math.max(0.0f, Math.min(1.0f, ((((float) (otc.P3 - mtcVar.c)) / 1500.0f) - 0.2f) / 0.8f));
-                float B = utb.B(max, 2.0f, 3.0f, max * max);
+                float max = Math.max(0.0f, Math.min(1.0f, ((((float) (ntc.P3 - ltcVar.c)) / 1500.0f) - 0.2f) / 0.8f));
+                float B = ttb.B(max, 2.0f, 3.0f, max * max);
                 int alpha = textPaint.getAlpha();
-                textPaint.setColor(lo2.f(B, otc.Q3, otc.R3));
+                textPaint.setColor(lo2.f(B, ntc.Q3, ntc.R3));
                 textPaint.setAlpha((int) (alpha * A));
-                float f3 = otc.S3;
+                float f3 = ntc.S3;
                 if (f3 > 0.0f && B < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, xtb.p1((1.0f - B) * 0.55f * A, otc.Q3));
+                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, wtb.p1((1.0f - B) * 0.55f * A, ntc.Q3));
                     return;
                 }
                 return;
             default:
-                ytc ytcVar = (ytc) obj;
-                float f4 = ((float) (ztc.e2 - ytcVar.c)) / 360.0f;
+                xtc xtcVar = (xtc) obj;
+                float f4 = ((float) (ytc.e2 - xtcVar.c)) / 360.0f;
                 if (f4 <= 0.0f) {
-                    A2 = ytcVar.d;
+                    A2 = xtcVar.d;
                 } else if (f4 >= 1.0f) {
                     A2 = 1.0f;
                 } else {
-                    float f5 = ytcVar.d;
-                    A2 = jg4.A(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
+                    float f5 = xtcVar.d;
+                    A2 = ig4.A(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
                 }
-                float b2 = ztc.b(((((float) (ztc.e2 - ytcVar.c)) / 1900.0f) - 0.2f) / 0.8f);
-                float B2 = utb.B(b2, 2.0f, 3.0f, b2 * b2);
+                float b2 = ytc.b(((((float) (ytc.e2 - xtcVar.c)) / 1900.0f) - 0.2f) / 0.8f);
+                float B2 = ttb.B(b2, 2.0f, 3.0f, b2 * b2);
                 int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(lo2.f(B2, ztc.a2, ztc.b2));
+                textPaint.setColor(lo2.f(B2, ytc.a2, ytc.b2));
                 textPaint.setAlpha((int) (alpha2 * A2));
                 if (B2 < 1.0f) {
-                    textPaint.setShadowLayer(ztc.c2, 0.0f, 0.0f, xtb.p1((1.0f - B2) * 0.55f * A2, ztc.a2));
+                    textPaint.setShadowLayer(ytc.c2, 0.0f, 0.0f, wtb.p1((1.0f - B2) * 0.55f * A2, ytc.a2));
                     return;
                 }
                 return;

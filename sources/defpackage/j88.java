@@ -1,39 +1,396 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class j88 extends l88 {
-    public int H;
-    public final h98 I;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class j88 extends View implements otb {
+    public boolean E;
+    public int F;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final rtb d;
+    public final Drawable e;
+    public final mqb f;
+    public final oc h;
+    public final Paint n;
+    public mqb r;
+    public int s;
+    public boolean w;
+    public a98 x;
+    public a98 y;
 
-    public j88(h98 h98Var, Context context, stb stbVar) {
-        super(context, stbVar);
-        this.I = h98Var;
-        this.H = 0;
+    public j88(int i, long j, rtb rtbVar, Context context) {
+        super(context);
+        boolean z;
+        boolean z2;
+        int i2;
+        int i3;
+        this.n = new Paint(1);
+        this.s = -1;
+        yg7 s1 = yg7.s1(i);
+        sr srVar = s1.l4;
+        TLRPC.Chat M0 = s1.M0(Long.valueOf(-j));
+        this.a = i;
+        if (j < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        if (z && !ne2.V(M0)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        this.d = rtbVar;
+        Drawable e = z00.e(context, 2131231797);
+        this.e = e;
+        uub.x(this, e, wtb.q6, rtbVar, PorterDuff.Mode.SRC_IN);
+        if (z) {
+            if (z2) {
+                i2 = 2131752519;
+            } else {
+                i2 = 2131752524;
+            }
+        } else {
+            i2 = 2131752503;
+        }
+        String M02 = of6.M0(i2, null);
+        if (z && !z2 && yg7.s1(i).Y3.getInt("boostingappearance", 0) < 3) {
+            pg7 pg7Var = s1.F3;
+            int i4 = Integer.MAX_VALUE;
+            if (pg7Var != null) {
+                int min = Math.min(Integer.MAX_VALUE, pg7Var.e(false));
+                int max = Math.max(0, s1.F3.e(false));
+                int min2 = Math.min(min, s1.F3.f());
+                int max2 = Math.max(max, s1.F3.f());
+                i4 = min2;
+                i3 = max2;
+            } else {
+                i3 = 0;
+            }
+            yt2 yt2Var = srVar.f2;
+            yt2 yt2Var2 = srVar.q2;
+            yt2 yt2Var3 = srVar.p2;
+            yt2 yt2Var4 = srVar.h2;
+            yt2 yt2Var5 = srVar.g2;
+            int min3 = Math.min(i4, yt2Var.f());
+            int min4 = Math.min(i3, srVar.f2.f());
+            pg7 pg7Var2 = s1.G3;
+            if (pg7Var2 != null) {
+                int min5 = Math.min(min3, pg7Var2.e(false));
+                int max3 = Math.max(min4, s1.G3.e(false));
+                min3 = Math.min(min5, s1.G3.f());
+                min4 = Math.max(max3, s1.G3.f());
+            }
+            int min6 = Math.min(min3, yt2Var5.f());
+            int max4 = Math.max(min4, yt2Var5.f());
+            int min7 = Math.min(min6, yt2Var4.f());
+            int max5 = Math.max(max4, yt2Var4.f());
+            int min8 = Math.min(min7, yt2Var3.f());
+            int max6 = Math.max(max5, yt2Var3.f());
+            int min9 = Math.min(min8, yt2Var2.f());
+            int max7 = Math.max(max6, yt2Var2.f());
+            int i5 = M0 != null ? M0.level : 0;
+            if (i5 < max7) {
+                this.h = new oc(Math.max(i5, min9), rtbVar, context, true);
+            }
+        }
+        setContentDescription(M02);
+        this.f = new mqb(M02, 16.0f, null);
+        updateColors();
     }
 
     @Override
-    public final void a() {
-        h98 h98Var = this.I;
-        if (h98Var.getParentActivity() != null) {
-            ol.l3(h98Var.getParentActivity(), h98Var.isLightStatusBar());
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        float M;
+        int M2;
+        int x;
+        int measuredWidth;
+        int x2;
+        int measuredWidth2;
+        Paint paint;
+        float M3;
+        int measuredWidth3;
+        int M4 = ol.M(64.0f) / 2;
+        if (of6.a0) {
+            M4 = getMeasuredWidth() - M4;
         }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = h98Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+        Drawable drawable = this.e;
+        ct3.d(drawable, M4, getMeasuredHeight() / 2.0f, 17);
+        drawable.draw(canvas);
+        int measuredWidth4 = getMeasuredWidth() - ol.M(171.0f);
+        int i2 = 0;
+        oc ocVar = this.h;
+        if (ocVar != null) {
+            i = ol.M(8.0f) + ocVar.getIntrinsicWidth();
+        } else {
+            i = 0;
+        }
+        mqb mqbVar = this.f;
+        mqbVar.p = measuredWidth4 - i;
+        if (of6.a0) {
+            M = (getMeasuredWidth() - mqbVar.j()) - ol.M(71.0f);
+        } else {
+            M = ol.M(71.0f);
+        }
+        mqbVar.e(canvas, M, getMeasuredHeight() / 2.0f);
+        if (ocVar != null) {
+            int j = (int) (mqbVar.j() + M + ol.M(6.0f));
+            ocVar.setBounds(j, 0, j, getHeight());
+            ocVar.draw(canvas);
+        }
+        rtb rtbVar = this.d;
+        boolean z = this.c;
+        if (z && this.y != null) {
+            if (of6.a0) {
+                measuredWidth3 = ol.M(58.0f);
+            } else {
+                measuredWidth3 = getMeasuredWidth() - ol.M(24.0f);
             }
-            ImageView imageView2 = h98Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            this.y.setBounds(measuredWidth3 - ol.M(11.0f), np8.D(11.0f, getMeasuredHeight(), 2), measuredWidth3, (ol.M(11.0f) + getMeasuredHeight()) / 2);
+            this.y.f(ol.O(3.0f), wtb.v0(wtb.d6, rtbVar));
+            this.y.draw(canvas);
+        } else if (this.x != null && this.y != null) {
+            if (of6.a0) {
+                measuredWidth2 = ol.M(58.0f);
+            } else {
+                measuredWidth2 = getMeasuredWidth() - ol.M(24.0f);
+            }
+            this.y.setBounds(measuredWidth2 - ol.M(11.0f), np8.D(11.0f, getMeasuredHeight(), 2), measuredWidth2, (ol.M(11.0f) + getMeasuredHeight()) / 2);
+            a98 a98Var = this.y;
+            float O = ol.O(3.0f);
+            int i3 = wtb.d6;
+            a98Var.f(O, wtb.v0(i3, rtbVar));
+            this.y.draw(canvas);
+            int M5 = measuredWidth2 - ol.M(18.0f);
+            this.x.setBounds(M5 - ol.M(11.0f), np8.D(11.0f, getMeasuredHeight(), 2), M5, (ol.M(11.0f) + getMeasuredHeight()) / 2);
+            this.x.f(ol.O(3.0f), wtb.v0(i3, rtbVar));
+            this.x.draw(canvas);
+        } else if (this.r != null && !z) {
+            float measuredWidth5 = getMeasuredWidth() - ol.M(116.0f);
+            float j2 = mqbVar.j();
+            if (ocVar == null) {
+                M2 = 0;
+            } else {
+                M2 = ol.M(12.0f) + ocVar.getIntrinsicWidth();
+            }
+            float min = (int) (measuredWidth5 - Math.min(j2 + M2, getMeasuredWidth() - ol.M(164.0f)));
+            int min2 = (int) Math.min(this.r.j(), min);
+            RectF rectF = ol.P;
+            if (of6.a0) {
+                x = ol.M(15.0f);
+            } else {
+                x = my6.x(33.0f, getMeasuredWidth(), min2);
+            }
+            float f = x;
+            float measuredHeight = (getMeasuredHeight() - ol.M(22.0f)) / 2.0f;
+            if (of6.a0) {
+                measuredWidth = ol.M(33.0f) + min2;
+            } else {
+                measuredWidth = getMeasuredWidth() - ol.M(15.0f);
+            }
+            rectF.set(f, measuredHeight, measuredWidth, (ol.M(22.0f) + getMeasuredHeight()) / 2.0f);
+            canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), this.n);
+            mqb mqbVar2 = this.r;
+            mqbVar2.p = min;
+            if (of6.a0) {
+                x2 = ol.M(24.0f);
+            } else {
+                x2 = my6.x(24.0f, getMeasuredWidth(), min2);
+            }
+            mqbVar2.e(canvas, x2, getMeasuredHeight() / 2.0f);
+        }
+        if (this.w) {
+            if (rtbVar != null) {
+                paint = rtbVar.e("paintDivider");
+            } else {
+                paint = null;
+            }
+            if (paint == null) {
+                paint = wtb.j0;
+            }
+            Paint paint2 = paint;
+            if (of6.a0) {
+                M3 = 0.0f;
+            } else {
+                M3 = ol.M(71.0f);
+            }
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            int measuredWidth6 = getMeasuredWidth();
+            if (of6.a0) {
+                i2 = ol.M(71.0f);
+            }
+            canvas.drawLine(M3, measuredHeight2, measuredWidth6 - i2, getMeasuredHeight() - 1, paint2);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.w ? 1 : 0), 1073741824));
+    }
+
+    public void set(TLRPC.User user) {
+        String trim;
+        a98 a98Var;
+        int v0;
+        boolean o;
+        int i;
+        ArrayList<Integer> arrayList;
+        int i2;
+        int i3;
+        if (user == null) {
+            return;
+        }
+        String str = user.first_name;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
+        }
+        int indexOf = trim.indexOf(" ");
+        if (indexOf > 0) {
+            trim = trim.substring(0, indexOf);
+        }
+        og7 og7Var = null;
+        this.r = new mqb(sx3.m(trim, wtb.o2.getFontMetricsInt(), false, null, 0), 13.0f, ol.o());
+        a98 a98Var2 = this.x;
+        if (a98Var2 != null) {
+            a98Var2.e(null);
+        }
+        TLRPC.EmojiStatus emojiStatus = user.emoji_status;
+        boolean z = emojiStatus instanceof TLRPC.TL_emojiStatusCollectible;
+        int i4 = this.a;
+        if (z) {
+            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+            int i5 = a98.j;
+            int i6 = tL_emojiStatusCollectible.center_color | (-16777216);
+            a98Var = new a98(i6, i6, i6, tL_emojiStatusCollectible.document_id);
+            this.x = a98Var;
+        } else {
+            if (lhc.n(user) >= 0) {
+                a98 c = a98.c(i4, lhc.n(user));
+                c.a = ol.M(11.0f);
+                c.d();
+                a98Var = c;
+            } else {
+                a98Var = null;
+            }
+            this.x = a98Var;
+        }
+        if (a98Var != null) {
+            a98Var.e(this);
+        }
+        TLRPC.PeerColor peerColor = user.color;
+        boolean z2 = peerColor instanceof TLRPC.TL_peerColorCollectible;
+        Paint paint = this.n;
+        rtb rtbVar = this.d;
+        if (z2) {
+            TLRPC.TL_peerColorCollectible tL_peerColorCollectible = (TLRPC.TL_peerColorCollectible) peerColor;
+            if (rtbVar != null) {
+                o = rtbVar.b();
+            } else {
+                o = wtb.I.o();
+            }
+            if (o && (tL_peerColorCollectible.flags & 1) != 0) {
+                i = tL_peerColorCollectible.dark_accent_color;
+            } else {
+                i = tL_peerColorCollectible.accent_color;
+            }
+            if (!o || (arrayList = tL_peerColorCollectible.dark_colors) == null) {
+                arrayList = tL_peerColorCollectible.colors;
+            }
+            int intValue = arrayList.get(0).intValue() | (-16777216);
+            if (arrayList.size() >= 2) {
+                i2 = arrayList.get(1).intValue() | (-16777216);
+            } else {
+                i2 = intValue;
+            }
+            if (arrayList.size() >= 3) {
+                i3 = arrayList.get(2).intValue() | (-16777216);
+            } else {
+                i3 = intValue;
+            }
+            this.r.m(i);
+            paint.setColor(wtb.p1(0.1f, i));
+            a98 a98Var3 = new a98(intValue, i2, i3, tL_peerColorCollectible.gift_emoji_id);
+            a98Var3.a = ol.M(11.0f);
+            a98Var3.d();
+            this.y = a98Var3;
+            a98Var3.e(this);
+            return;
+        }
+        int f = lhc.f(user);
+        if (f < 7) {
+            int i7 = wtb.r8[f];
+            this.s = i7;
+            v0 = wtb.v0(i7, rtbVar);
+        } else {
+            pg7 pg7Var = yg7.s1(xgc.t0).F3;
+            if (pg7Var != null) {
+                og7Var = pg7Var.d(f);
+            }
+            if (og7Var != null) {
+                this.s = -1;
+                v0 = og7Var.f();
+            } else {
+                int i8 = wtb.r8[0];
+                this.s = i8;
+                v0 = wtb.v0(i8, rtbVar);
             }
         }
-        h98Var.K0();
-        h98Var.D0();
+        this.r.m(v0);
+        paint.setColor(wtb.p1(0.1f, v0));
+        a98 a = a98.a(i4, f);
+        a.a = ol.M(11.0f);
+        a.d();
+        this.y = a;
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        int i2;
+        Paint paint;
+        int i3;
+        boolean z = this.b;
+        if (z) {
+            i = wtb.m6;
+        } else {
+            i = wtb.q6;
+        }
+        rtb rtbVar = this.d;
+        int v0 = wtb.v0(i, rtbVar);
+        if (!this.E || this.F != v0) {
+            this.E = true;
+            this.F = v0;
+            this.e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+        }
+        if (z) {
+            i2 = wtb.G6;
+        } else {
+            i2 = wtb.q6;
+        }
+        this.f.m(wtb.v0(i2, rtbVar));
+        if (this.r != null && (paint = this.n) != null && (i3 = this.s) != -1) {
+            int v02 = wtb.v0(i3, rtbVar);
+            this.r.m(v02);
+            paint.setColor(wtb.p1(0.1f, v02));
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

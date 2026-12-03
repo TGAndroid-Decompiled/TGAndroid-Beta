@@ -151,6 +151,6 @@ public final class s90 extends o13 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return dn9.l(sb, this.g, "}");
+        return cn9.l(sb, this.g, "}");
     }
 }

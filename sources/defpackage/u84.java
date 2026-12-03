@@ -34,38 +34,38 @@ public final class u84 implements Runnable {
                 dc3Var.V(U, 1033, new dw2(U, i2, b2, z));
                 return;
             case 1:
-                b41 b0 = b41.b0((hi4) obj);
+                b41 b0 = b41.b0((gi4) obj);
                 if (z) {
-                    G = pf6.G(i2, "FolderLinkAddedChats", new Object[0]);
+                    G = of6.G(i2, "FolderLinkAddedChats", new Object[0]);
                     i = 2131624026;
                 } else {
-                    G = pf6.G(i2, "FolderLinkRemovedChats", new Object[0]);
+                    G = of6.G(i2, "FolderLinkRemovedChats", new Object[0]);
                     i = 2131624027;
                 }
-                t31 I = b0.I(i, G, pf6.M0(2131750620, null));
+                t31 I = b0.I(i, G, of6.M0(2131750620, null));
                 I.j = 5000;
                 I.j();
                 return;
             case 2:
-                zg7 zg7Var = (zg7) obj;
+                yg7 yg7Var = (yg7) obj;
                 int i3 = 0;
-                while (i3 < zg7Var.G0.size()) {
-                    if (((fg7) zg7Var.G0.get(i3)).a == i2) {
-                        zg7Var.G0.remove(i3);
+                while (i3 < yg7Var.G0.size()) {
+                    if (((eg7) yg7Var.G0.get(i3)).a == i2) {
+                        yg7Var.G0.remove(i3);
                         i3--;
                     }
                     i3++;
                 }
-                zg7Var.H0 = null;
-                zg7Var.I0.clear();
-                zg7Var.getNotificationCenter().k(184, new Object[0]);
+                yg7Var.H0 = null;
+                yg7Var.I0.clear();
+                yg7Var.getNotificationCenter().k(184, new Object[0]);
                 if (z) {
-                    zg7Var.getNotificationCenter().k(3, new Object[0]);
+                    yg7Var.getNotificationCenter().k(3, new Object[0]);
                     return;
                 }
                 return;
             case 3:
-                HashMap hashMap = ((dda) obj).I;
+                HashMap hashMap = ((cda) obj).I;
                 Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
                 if (bool != null && bool.booleanValue() == z) {
                     hashMap.remove(Integer.valueOf(i2));
@@ -73,40 +73,40 @@ public final class u84 implements Runnable {
                 }
                 return;
             case 4:
-                uoa uoaVar = ((sma) obj).a;
-                e eVar = uoaVar.y1;
+                toa toaVar = ((rma) obj).a;
+                e eVar = toaVar.y1;
                 if (eVar != null) {
                     if (z) {
                         TLRPC.TL_channels_setMainProfileTab tL_channels_setMainProfileTab = new TLRPC.TL_channels_setMainProfileTab();
-                        tL_channels_setMainProfileTab.tab = uoa.Y(i2, true);
-                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(uoaVar.g1.id);
-                        TLRPC.ChatFull chatFull = uoaVar.g1;
+                        tL_channels_setMainProfileTab.tab = toa.Y(i2, true);
+                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(toaVar.g1.id);
+                        TLRPC.ChatFull chatFull = toaVar.g1;
                         chatFull.flags2 |= 4194304;
                         chatFull.main_tab = tL_channels_setMainProfileTab.tab;
                         tL_account_setMainProfileTab = tL_channels_setMainProfileTab;
                     } else {
                         TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab2 = new TLRPC.TL_account_setMainProfileTab();
-                        TLRPC.ProfileTab Y = uoa.Y(i2, true);
+                        TLRPC.ProfileTab Y = toa.Y(i2, true);
                         tL_account_setMainProfileTab2.tab = Y;
-                        TLRPC.UserFull userFull = uoaVar.h1;
+                        TLRPC.UserFull userFull = toaVar.h1;
                         tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
                         if (userFull != null) {
                             userFull.flags2 |= 1048576;
                             userFull.main_tab = Y;
-                            eVar.getMessagesStorage().l2(uoaVar.h1, true);
+                            eVar.getMessagesStorage().l2(toaVar.h1, true);
                             tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
                         }
                     }
                     eVar.getConnectionsManager().sendRequest(tL_account_setMainProfileTab, null);
-                    uoaVar.N1(true);
+                    toaVar.N1(true);
                     return;
                 }
                 return;
             default:
-                c3b c3bVar = (c3b) obj;
+                b3b b3bVar = (b3b) obj;
                 if (z) {
-                    c3bVar.Q.remove(Integer.valueOf(i2));
-                    Runnable runnable = (Runnable) c3bVar.R.remove(Integer.valueOf(i2));
+                    b3bVar.Q.remove(Integer.valueOf(i2));
+                    Runnable runnable = (Runnable) b3bVar.R.remove(Integer.valueOf(i2));
                     if (runnable != null) {
                         runnable.run();
                         return;

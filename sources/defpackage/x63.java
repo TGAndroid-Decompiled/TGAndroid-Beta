@@ -27,9 +27,9 @@ public final class x63 implements Runnable {
                         } catch (Exception unused) {
                         }
                     }
-                    rj8 rj8Var = d73Var.q;
-                    if (rj8Var != null) {
-                        rj8Var.run();
+                    qj8 qj8Var = d73Var.q;
+                    if (qj8Var != null) {
+                        qj8Var.run();
                         return;
                     }
                     return;

@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class ws0 implements View.OnClickListener {
-    public final byte a = 1;
+    public final byte a = 0;
     public final long b;
     public final int c;
     public final KeyEvent.Callback d;
@@ -92,7 +92,7 @@ public final class ws0 implements View.OnClickListener {
                         }
 
                         @Override
-                        public final boolean r(rl3 rl3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, r5c r5cVar) {
+                        public final boolean r(rl3 rl3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, q5c q5cVar) {
                             String str;
                             TLRPC.TL_forumTopic f;
                             TLRPC.Message message;
@@ -103,31 +103,31 @@ public final class ws0 implements View.OnClickListener {
                                 str = null;
                                 r5 = null;
                                 r5 = null;
-                                t87 t87Var = null;
+                                s87 s87Var = null;
                                 if (i6 >= size2) {
                                     break;
                                 }
                                 Object obj4 = arrayList2.get(i6);
                                 i6++;
-                                oj7 oj7Var = (oj7) obj4;
-                                long j2 = oj7Var.a;
-                                long j3 = oj7Var.b;
+                                nj7 nj7Var = (nj7) obj4;
+                                long j2 = nj7Var.a;
+                                long j3 = nj7Var.b;
                                 if (!uh3.B(j2)) {
                                     int i7 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
                                     int i8 = i3;
-                                    if (i7 != 0 && (f = zg7.s1(i8).h4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
-                                        t87Var = new t87(i8, message, false, false);
-                                        t87Var.p = true;
+                                    if (i7 != 0 && (f = yg7.s1(i8).h4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
+                                        s87Var = new s87(i8, message, false, false);
+                                        s87Var.p = true;
                                     }
-                                    t87 t87Var2 = t87Var;
+                                    s87 s87Var2 = s87Var;
                                     HashMap hashMap = new HashMap();
                                     TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage2 = tL_messages_preparedInlineMessage;
                                     hashMap.put("query_id", String.valueOf(tL_messages_preparedInlineMessage2.query_id));
                                     hashMap.put("id", String.valueOf(tL_messages_preparedInlineMessage2.result.id));
                                     hashMap.put("bot", String.valueOf(j));
-                                    dda.R(i4, j2, 0L, 0L, k5.a(i8), null, t87Var2, t87Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
+                                    cda.R(i4, j2, 0L, 0L, k5.a(i8), null, s87Var2, s87Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
                                     if (charSequence != null) {
-                                        dda.B(i8).q0(bda.b(charSequence.toString(), j2, t87Var2, t87Var2, null, true, null, null, null, true, 0, 0, null, false));
+                                        cda.B(i8).q0(ada.b(charSequence.toString(), j2, s87Var2, s87Var2, null, true, null, null, null, true, 0, 0, null, false));
                                     }
                                     arrayList3.add(Long.valueOf(j2));
                                 }
@@ -140,8 +140,8 @@ public final class ws0 implements View.OnClickListener {
                                 }
                                 pVar.a(str, arrayList3);
                             }
-                            if (r5cVar != null) {
-                                r5cVar.finishFragment();
+                            if (q5cVar != null) {
+                                q5cVar.finishFragment();
                                 rl3Var.removeSelfFromStack();
                                 return true;
                             }
@@ -161,11 +161,11 @@ public final class ws0 implements View.OnClickListener {
                 }
                 return;
             default:
-                al6 al6Var = (al6) callback;
+                zk6 zk6Var = (zk6) callback;
                 String str = (String) obj3;
                 String str2 = (String) obj2;
                 String str3 = (String) obj;
-                a61 a61Var = al6Var.b;
+                a61 a61Var = zk6Var.b;
                 if (!a61Var.R) {
                     a61Var.setLoading(true);
                     TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
@@ -188,15 +188,15 @@ public final class ws0 implements View.OnClickListener {
                         tL_dataJSON.data = u.toString();
                         tL_payments_getPaymentForm.flags |= 1;
                     }
-                    al6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new fa5(al6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
+                    zk6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new ea5(zk6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
                     return;
                 }
                 return;
         }
     }
 
-    public ws0(al6 al6Var, String str, long j, String str2, String str3, int i) {
-        this.d = al6Var;
+    public ws0(zk6 zk6Var, String str, long j, String str2, String str3, int i) {
+        this.d = zk6Var;
         this.e = str;
         this.b = j;
         this.f = str2;

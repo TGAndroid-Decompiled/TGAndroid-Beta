@@ -6,7 +6,7 @@ public interface kb1 {
 
     void onDismiss();
 
-    void v0(hm7 hm7Var);
+    void v0(gm7 gm7Var);
 
     void w(String str);
 }

@@ -1,83 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.LaunchActivity;
-public final class mc5 extends mc9 {
-    public final LongSparseIntArray f3;
-    public final ed5 g3;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class mc5 extends ed9 {
+    public final dd5 a;
 
-    public mc5(ed5 ed5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.g3 = ed5Var;
-        this.f3 = new LongSparseIntArray();
+    public mc5(dd5 dd5Var) {
+        this.a = dd5Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc5.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.g3.I4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        uc5 uc5Var = this.g3.M1;
-        HashSet hashSet = uc5Var.I;
-        ed5 ed5Var = uc5Var.L;
-        HashSet hashSet2 = uc5Var.H;
-        if (uc5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(uc5Var.q);
-            hashSet.clear();
-            hashSet.addAll(uc5Var.p);
-            uc5Var.J = 0.0f;
-            uc5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+    public final void a(RecyclerView recyclerView, int i) {
+        vb9 vb9Var;
+        dd5 dd5Var = this.a;
+        lc5 lc5Var = dd5Var.F1;
+        if (i == 0) {
+            int M = ol.M(74.0f);
+            lc5Var.getChildAt(0);
+            if ((dd5Var.o2 - M) + dd5Var.r0 < a.getCurrentActionBarHeight() && lc5Var.canScrollVertically(1) && (vb9Var = (vb9) lc5Var.L(0)) != null) {
+                View view = vb9Var.a;
+                if (view.getTop() > 0) {
+                    lc5Var.A0(0, view.getTop(), null);
+                    return;
+                }
                 return;
             }
-            mc5 mc5Var = ed5Var.F1;
-            int childCount = mc5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = mc5Var.getChildAt(i6);
-                pd9 H = mc5Var.H(childAt);
-                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
-                    uc5Var.J = Math.max(uc5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    uc5Var.K = Math.min(uc5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            uc5Var.F = 0.0f;
-            mc5Var.invalidate();
+            return;
+        }
+        fk5 fk5Var = dd5Var.b2;
+        if (fk5Var != null) {
+            fk5Var.a();
+        }
+        fk5 fk5Var2 = dd5Var.c2;
+        if (fk5Var2 != null) {
+            fk5Var2.a();
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof ld5) {
-                    ld5 ld5Var = (ld5) childAt;
-                    if (childAt.isAttachedToWindow() && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    this.g3.z0(ld5Var, z);
-                }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        le2 le2Var;
+        dd5 dd5Var = this.a;
+        if (dd5Var.F1.getChildCount() > 0 && (le2Var = dd5Var.P2) != null) {
+            if (!le2Var.u && !le2Var.t && dd5Var.N1.M0() > dd5Var.E1.G - 5) {
+                dd5Var.P2.l(false);
             }
+            dd5Var.A1();
+            dd5Var.b.invalidate();
         }
-        super.setVisibility(i);
     }
 }

@@ -1,29 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class o96 extends EditText {
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class o96 implements TextWatcher {
     public final byte a;
+    public final s96 b;
 
-    public o96(Context context, byte b) {
-        super(context);
+    public o96(s96 s96Var, byte b) {
         this.a = b;
+        this.b = s96Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        s96 s96Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
+                if (!s96Var.O) {
+                    if (editable.toString().equals("0")) {
+                        s96Var.G.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            s96Var.c0();
+                            return;
+                        } else {
+                            s96Var.b0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        s96Var.c0();
+                        return;
+                    }
                 }
-                return super.onTouchEvent(motionEvent);
+                return;
             default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+                sx3.l(editable, s96Var.L.getPaint().getFontMetricsInt(), false);
+                return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

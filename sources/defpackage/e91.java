@@ -73,9 +73,9 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
             bundle.putBoolean("need_remove_previous_same_chat_activity", false);
             bw1 bw1Var = new bw1(bundle);
             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, 0, j91Var.getResourceProvider(), j91Var.getParentActivity());
-            vub.h(xtb.G8, j91Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
+            uub.h(wtb.G8, j91Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
             a8 a8Var = new a8(j91Var.getParentActivity(), true, false);
-            a8Var.j(pf6.M0(2131748811, null), 2131232232, null);
+            a8Var.j(of6.M0(2131748811, null), 2131232232, null);
             a8Var.setMinimumWidth(160);
             a8Var.setOnClickListener(new View.OnClickListener(this) {
                 public final e91 b;
@@ -86,24 +86,24 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
 
                 @Override
                 public final void onClick(View view) {
-                    ro5 ro5Var;
-                    ro5 ro5Var2;
-                    ro5 ro5Var3;
-                    ro5 ro5Var4;
+                    qo5 qo5Var;
+                    qo5 qo5Var2;
+                    qo5 qo5Var3;
+                    qo5 qo5Var4;
                     byte b = r3;
                     h91 h91Var = a;
                     e91 e91Var = this.b;
                     switch (b) {
                         case 0:
                             j91 j91Var2 = e91Var.b.y;
-                            ro5Var = ((e) j91Var2).parentLayout;
-                            if (ro5Var != null) {
-                                ro5Var2 = ((e) j91Var2).parentLayout;
-                                if (ro5Var2.getFragmentStack().size() >= 3) {
-                                    ro5Var3 = ((e) j91Var2).parentLayout;
-                                    List fragmentStack = ro5Var3.getFragmentStack();
-                                    ro5Var4 = ((e) j91Var2).parentLayout;
-                                    e eVar = (e) fragmentStack.get(ro5Var4.getFragmentStack().size() - 3);
+                            qo5Var = ((e) j91Var2).parentLayout;
+                            if (qo5Var != null) {
+                                qo5Var2 = ((e) j91Var2).parentLayout;
+                                if (qo5Var2.getFragmentStack().size() >= 3) {
+                                    qo5Var3 = ((e) j91Var2).parentLayout;
+                                    List fragmentStack = qo5Var3.getFragmentStack();
+                                    qo5Var4 = ((e) j91Var2).parentLayout;
+                                    e eVar = (e) fragmentStack.get(qo5Var4.getFragmentStack().size() - 3);
                                     if (eVar instanceof bw1) {
                                         ol.e3(new rv0(e91Var, (bw1) eVar, h91Var, (byte) 12), 300L);
                                     }
@@ -127,7 +127,7 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
             actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
             if (j91Var.e0) {
                 a8 a8Var2 = new a8(j91Var.getParentActivity(), false, false);
-                a8Var2.j(pf6.M0(2131745365, null), 2131232365, null);
+                a8Var2.j(of6.M0(2131745365, null), 2131232365, null);
                 a8Var2.setMinimumWidth(160);
                 a8Var2.setOnClickListener(new View.OnClickListener(this) {
                     public final e91 b;
@@ -138,24 +138,24 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
 
                     @Override
                     public final void onClick(View view) {
-                        ro5 ro5Var;
-                        ro5 ro5Var2;
-                        ro5 ro5Var3;
-                        ro5 ro5Var4;
+                        qo5 qo5Var;
+                        qo5 qo5Var2;
+                        qo5 qo5Var3;
+                        qo5 qo5Var4;
                         byte b = r3;
                         h91 h91Var = a;
                         e91 e91Var = this.b;
                         switch (b) {
                             case 0:
                                 j91 j91Var2 = e91Var.b.y;
-                                ro5Var = ((e) j91Var2).parentLayout;
-                                if (ro5Var != null) {
-                                    ro5Var2 = ((e) j91Var2).parentLayout;
-                                    if (ro5Var2.getFragmentStack().size() >= 3) {
-                                        ro5Var3 = ((e) j91Var2).parentLayout;
-                                        List fragmentStack = ro5Var3.getFragmentStack();
-                                        ro5Var4 = ((e) j91Var2).parentLayout;
-                                        e eVar = (e) fragmentStack.get(ro5Var4.getFragmentStack().size() - 3);
+                                qo5Var = ((e) j91Var2).parentLayout;
+                                if (qo5Var != null) {
+                                    qo5Var2 = ((e) j91Var2).parentLayout;
+                                    if (qo5Var2.getFragmentStack().size() >= 3) {
+                                        qo5Var3 = ((e) j91Var2).parentLayout;
+                                        List fragmentStack = qo5Var3.getFragmentStack();
+                                        qo5Var4 = ((e) j91Var2).parentLayout;
+                                        e eVar = (e) fragmentStack.get(qo5Var4.getFragmentStack().size() - 3);
                                         if (eVar instanceof bw1) {
                                             ol.e3(new rv0(e91Var, (bw1) eVar, h91Var, (byte) 12), 300L);
                                         }
@@ -178,7 +178,7 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
                 });
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
                 a8 a8Var3 = new a8(j91Var.getParentActivity(), false, true);
-                a8Var3.j(pf6.M0(2131752046, null), 2131232116, null);
+                a8Var3.j(of6.M0(2131752046, null), 2131232116, null);
                 a8Var3.setMinimumWidth(160);
                 a8Var3.setOnClickListener(new View.OnClickListener(this) {
                     public final e91 b;
@@ -189,20 +189,20 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
 
                     @Override
                     public final void onClick(View view) {
-                        ro5 ro5Var;
-                        ro5 ro5Var2;
-                        ro5 ro5Var3;
+                        qo5 qo5Var;
+                        qo5 qo5Var2;
+                        qo5 qo5Var3;
                         byte b = r2;
                         e91 e91Var = this.b;
                         switch (b) {
                             case 0:
                                 j91 j91Var2 = e91Var.b.y;
-                                ro5Var = ((e) j91Var2).parentLayout;
-                                if (ro5Var.getFragmentStack().size() >= 3) {
-                                    ro5Var2 = ((e) j91Var2).parentLayout;
-                                    List fragmentStack = ro5Var2.getFragmentStack();
-                                    ro5Var3 = ((e) j91Var2).parentLayout;
-                                    e eVar = (e) fragmentStack.get(ro5Var3.getFragmentStack().size() - 3);
+                                qo5Var = ((e) j91Var2).parentLayout;
+                                if (qo5Var.getFragmentStack().size() >= 3) {
+                                    qo5Var2 = ((e) j91Var2).parentLayout;
+                                    List fragmentStack = qo5Var2.getFragmentStack();
+                                    qo5Var3 = ((e) j91Var2).parentLayout;
+                                    e eVar = (e) fragmentStack.get(qo5Var3.getFragmentStack().size() - 3);
                                     if (eVar instanceof bw1) {
                                         qj.q(j91Var2, 1, j91Var2.getMessagesController().X1(Long.valueOf(j91Var2.y)), null, false, new aj2(e91Var, (bw1) eVar, false, (byte) 13), null);
                                     }
@@ -228,20 +228,20 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
 
                 @Override
                 public final void onClick(View view) {
-                    ro5 ro5Var;
-                    ro5 ro5Var2;
-                    ro5 ro5Var3;
+                    qo5 qo5Var;
+                    qo5 qo5Var2;
+                    qo5 qo5Var3;
                     byte b = r2;
                     e91 e91Var = this.b;
                     switch (b) {
                         case 0:
                             j91 j91Var2 = e91Var.b.y;
-                            ro5Var = ((e) j91Var2).parentLayout;
-                            if (ro5Var.getFragmentStack().size() >= 3) {
-                                ro5Var2 = ((e) j91Var2).parentLayout;
-                                List fragmentStack = ro5Var2.getFragmentStack();
-                                ro5Var3 = ((e) j91Var2).parentLayout;
-                                e eVar = (e) fragmentStack.get(ro5Var3.getFragmentStack().size() - 3);
+                            qo5Var = ((e) j91Var2).parentLayout;
+                            if (qo5Var.getFragmentStack().size() >= 3) {
+                                qo5Var2 = ((e) j91Var2).parentLayout;
+                                List fragmentStack = qo5Var2.getFragmentStack();
+                                qo5Var3 = ((e) j91Var2).parentLayout;
+                                e eVar = (e) fragmentStack.get(qo5Var3.getFragmentStack().size() - 3);
                                 if (eVar instanceof bw1) {
                                     qj.q(j91Var2, 1, j91Var2.getMessagesController().X1(Long.valueOf(j91Var2.y)), null, false, new aj2(e91Var, (bw1) eVar, false, (byte) 13), null);
                                 }
@@ -256,7 +256,7 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
             });
             j91Var.w.setVisibility(8);
             j91Var.w.setFitsSystemWindows(true);
-            j91.q0(j91Var).getOverlayContainerView().addView(j91Var.w, tye.c(-1.0f, -1));
+            j91.q0(j91Var).getOverlayContainerView().addView(j91Var.w, sye.c(-1.0f, -1));
             j91Var.y0();
             j91Var.presentFragmentAsPreviewWithMenu(bw1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
         }
@@ -265,41 +265,41 @@ public final class e91 extends GestureDetector.SimpleOnGestureListener {
     @Override
     public final boolean onSingleTapUp(MotionEvent motionEvent) {
         h91 a;
-        t87 t87Var;
-        v59 v59Var;
+        s87 s87Var;
+        u59 u59Var;
         g91 g91Var = this.b;
         j91 j91Var = g91Var.y;
         if (j91.l0(j91Var) != null) {
-            if (((j91Var.f0 == 1 && g91Var.n != null) || j91Var.g0 != null) && (a = a(motionEvent.getX(), motionEvent.getY())) != null && (t87Var = a.a) != null && (v59Var = j91Var.N) != null) {
+            if (((j91Var.f0 == 1 && g91Var.n != null) || j91Var.g0 != null) && (a = a(motionEvent.getX(), motionEvent.getY())) != null && (s87Var = a.a) != null && (u59Var = j91Var.N) != null) {
                 if (j91Var.g0 != null) {
-                    hib orCreateStoryViewer = j91Var.getOrCreateStoryViewer();
+                    gib orCreateStoryViewer = j91Var.getOrCreateStoryViewer();
                     Context context = g91Var.getContext();
-                    t87 t87Var2 = a.a;
-                    TL_stories.StoryItem storyItem = t87Var2.l;
-                    int e1 = t87Var2.e1();
-                    qbb qbbVar = j91Var.g0;
-                    sfd sfdVar = j91Var.h0;
-                    orCreateStoryViewer.h = ygc.t0;
+                    s87 s87Var2 = a.a;
+                    TL_stories.StoryItem storyItem = s87Var2.l;
+                    int e1 = s87Var2.e1();
+                    pbb pbbVar = j91Var.g0;
+                    rfd rfdVar = j91Var.h0;
+                    orCreateStoryViewer.h = xgc.t0;
                     ArrayList arrayList = new ArrayList();
-                    arrayList.add(Long.valueOf(qbbVar.d));
+                    arrayList.add(Long.valueOf(pbbVar.d));
                     orCreateStoryViewer.P0 = e1;
-                    orCreateStoryViewer.K(context, storyItem, arrayList, 0, qbbVar, null, sfdVar, true);
+                    orCreateStoryViewer.K(context, storyItem, arrayList, 0, pbbVar, null, rfdVar, true);
                 } else {
-                    int e12 = t87Var.e1();
+                    int e12 = s87Var.e1();
                     int i = a.c;
-                    uoa uoaVar = (uoa) v59Var.b;
-                    joa[] joaVarArr = uoaVar.w1;
+                    toa toaVar = (toa) u59Var.b;
+                    ioa[] ioaVarArr = toaVar.w1;
                     int i2 = -1;
-                    for (int i3 = 0; i3 < joaVarArr[0].a.size(); i3++) {
-                        if (((t87) joaVarArr[0].a.get(i3)).e1() == e12) {
+                    for (int i3 = 0; i3 < ioaVarArr[0].a.size(); i3++) {
+                        if (((s87) ioaVarArr[0].a.get(i3)).e1() == e12) {
                             i2 = i3;
                         }
                     }
-                    ona P = uoaVar.P(0);
+                    nna P = toaVar.P(0);
                     if (i2 >= 0 && P != null) {
                         P.x.g1(i2, 0);
                     } else {
-                        uoaVar.v0(0, e12, i, true);
+                        toaVar.v0(0, e12, i, true);
                     }
                     if (P != null) {
                         P.J = e12;

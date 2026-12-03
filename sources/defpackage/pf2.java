@@ -25,16 +25,16 @@ public final class pf2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
                 un unVar = eg2Var.P1;
                 if (k22Var == chatAttachAlertPhotoLayout) {
-                    unVar.setText(pf6.M0(2131752095, null));
+                    unVar.setText(of6.M0(2131752095, null));
                     w22 w22Var2 = eg2Var.N1;
                     if (w22Var2.x1 == null) {
                         k22[] k22VarArr = w22Var2.F1;
                         Context context = w22Var2.getContext();
-                        stb stbVar = w22Var2.a;
-                        ?? k22Var2 = new k22(w22Var2, stbVar, context);
+                        rtb rtbVar = w22Var2.a;
+                        ?? k22Var2 = new k22(w22Var2, rtbVar, context);
                         k22Var2.K = ol.M(80.0f);
                         k22Var2.N = (byte) 3;
-                        ru ruVar = new ru(k22Var2, context, stbVar, (byte) 7);
+                        ru ruVar = new ru(k22Var2, context, rtbVar, (byte) 7);
                         k22Var2.J = ruVar;
                         jz0 jz0Var = new jz0(k22Var2, context);
                         k22Var2.M = jz0Var;
@@ -43,8 +43,8 @@ public final class pf2 implements View.OnClickListener {
                         ruVar.setItemAnimator(null);
                         ruVar.setLayoutAnimation(null);
                         ruVar.setVerticalScrollBarEnabled(false);
-                        vub.l(ruVar, 21, xtb.A5, stbVar);
-                        k22Var2.addView(ruVar, tye.c(-1.0f, -1));
+                        uub.l(ruVar, 21, wtb.A5, rtbVar);
+                        k22Var2.addView(ruVar, sye.c(-1.0f, -1));
                         k22Var2.a(ruVar);
                         ruVar.setOnScrollListener(new y(k22Var2, (byte) 18));
                         xr0 xr0Var = new xr0(k22Var2, k22Var2.K, (byte) 1);
@@ -64,7 +64,7 @@ public final class pf2 implements View.OnClickListener {
                     jz0Var2.f();
                     return;
                 }
-                unVar.setText(pf6.M0(2131745252, null));
+                unVar.setText(of6.M0(2131745252, null));
                 w22 w22Var3 = eg2Var.N1;
                 w22Var3.d1(w22Var3.p1);
                 return;

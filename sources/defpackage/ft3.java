@@ -35,7 +35,7 @@ public final class ft3 implements Runnable {
                     gt3Var.c.restore();
                     gt3Var.b.prepareToDraw();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     gt3Var.F = true;
                 }
                 ol.d3(gt3Var.I);

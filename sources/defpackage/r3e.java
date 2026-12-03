@@ -1,32 +1,24 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class r3e {
-    public final vgf a;
-    public final Boolean b;
-    public final wnf c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class r3e extends c4 {
+    public static final Parcelable.Creator<r3e> CREATOR = new z0e((byte) 10);
+    public final int a;
+    public final boolean b;
 
-    public r3e(nyd nydVar) {
-        this.a = (vgf) nydVar.b;
-        this.b = (Boolean) nydVar.c;
-        this.c = (wnf) nydVar.d;
+    public r3e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof r3e)) {
-            return false;
-        }
-        r3e r3eVar = (r3e) obj;
-        if (q1f.a(this.a, r3eVar.a) && q1f.a(this.b, r3eVar.b) && q1f.a(null, null) && q1f.a(this.c, r3eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

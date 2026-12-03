@@ -1,16 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class rxc extends yxc {
-    public final txc E;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rxc extends AnimatorListenerAdapter {
+    public final w22 a;
+    public final eyc b;
+    public final sxc c;
 
-    public rxc(txc txcVar, Context context, pxc pxcVar) {
-        super(context, pxcVar, 2);
-        this.E = txcVar;
+    public rxc(sxc sxcVar, w22 w22Var, eyc eycVar) {
+        this.c = sxcVar;
+        this.a = w22Var;
+        this.b = eycVar;
     }
 
     @Override
-    public final void a() {
-        this.E.s = true;
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            ol.u1(this.b);
+        }
     }
 }

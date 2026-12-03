@@ -1,156 +1,180 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class ufb extends View {
-    public static final int a = 0;
+public final class ufb extends Drawable {
+    public int a;
+    public final View b;
+    public final Paint c;
+    public final Paint d;
+    public final tm g;
+    public boolean h;
+    public Paint i;
+    public int e = 255;
+    public final float[] f = new float[15];
+    Path j = new Path();
 
-    public static void a(int i, wdb wdbVar) {
-        qfb qfbVar;
-        if (wdbVar != null) {
-            try {
-                String string = zg7.s1(i).Y3.getString("story_privacy2", null);
-                if (string == null) {
-                    qfbVar = new qfb();
-                } else {
-                    SerializedData serializedData = new SerializedData(Utilities.v(string));
-                    qfbVar = b(serializedData);
-                    serializedData.cleanup();
-                    if (qfbVar.f.isEmpty() && qfbVar.b.isEmpty()) {
-                        qfbVar = new qfb();
-                    } else {
-                        HashSet hashSet = new HashSet();
-                        hashSet.addAll(qfbVar.c);
-                        for (ArrayList arrayList : qfbVar.d.values()) {
-                            hashSet.addAll(arrayList);
-                        }
-                        if (!hashSet.isEmpty()) {
-                            pj7 a0 = pj7.a0(i);
-                            a0.a.c(new q49(a0, hashSet, i, (byte) 21));
-                        }
-                    }
-                }
-            } catch (Exception e) {
-                ve4.g(e, true);
-                qfbVar = new qfb();
-            }
-            wdbVar.E0 = qfbVar;
-            wdbVar.F0.clear();
-            wdbVar.F0.addAll(wdbVar.E0.b);
-            if (ygc.h(i).p()) {
-                wdbVar.I0 = zg7.s1(i).Y3.getInt("story_period", 86400);
+    public ufb(View view) {
+        this.b = view;
+        this.g = new tm(350L, view, j63.h);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setShadowLayer(ol.M(4.0f), 0.0f, 0.0f, 1593835520);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setColor(-1);
+    }
+
+    public final void a() {
+        int i = this.a + 1;
+        this.a = i;
+        if (i >= 2) {
+            this.a = 0;
+        }
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        this.h = z;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
             } else {
-                wdbVar.I0 = 86400;
+                f = 0.0f;
             }
+            this.g.e(true, f);
+            return;
         }
+        this.b.invalidate();
     }
 
-    public static qfb b(SerializedData serializedData) {
-        boolean z = true;
-        int readInt32 = serializedData.readInt32(true);
-        if (serializedData.readInt32(true) == 481674261) {
-            int readInt322 = serializedData.readInt32(true);
-            ArrayList arrayList = new ArrayList(readInt322);
-            for (int i = 0; i < readInt322; i++) {
-                arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+    public final void c(float f) {
+        this.c.setShadowLayer(ol.M(2.0f) / f, 0.0f, ol.O(0.7f) / f, lo2.o(-16777216, 45));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        int i;
+        Paint paint;
+        int i2;
+        int i3;
+        float[] fArr = this.f;
+        int i4 = 0;
+        fArr[0] = getBounds().centerX();
+        int i5 = 1;
+        fArr[1] = getBounds().centerY();
+        int i6 = 2;
+        fArr[2] = getBounds().height() / 2.0f;
+        int i7 = 3;
+        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
+        int i8 = 4;
+        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
+        fArr[5] = getBounds().height() * 0.055f;
+        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
+        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
+        fArr[8] = getBounds().height() * 0.132f;
+        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
+        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
+        fArr[11] = getBounds().height() * 0.055f;
+        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
+        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
+        fArr[14] = getBounds().height() * 0.132f;
+        if (this.h) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = this.g.e(false, f);
+        int i9 = this.a;
+        Paint paint2 = this.d;
+        if (i9 == 0) {
+            paint2.setColor(-1);
+        } else if (i9 == 1) {
+            if (this.i == null) {
+                Paint paint3 = new Paint(1);
+                this.i = paint3;
+                paint3.setColor(-16777216);
+                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                this.i.setStrokeWidth(ol.M(3.0f));
             }
-            if (serializedData.readInt32(true) == 481674261) {
-                int readInt323 = serializedData.readInt32(true);
-                ArrayList arrayList2 = new ArrayList(readInt323);
-                for (int i2 = 0; i2 < readInt323; i2++) {
-                    arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+            paint2.setColor(lo2.o(-16777216, 127));
+        }
+        if (this.e == 255 && this.a != 1) {
+            canvas.save();
+        } else {
+            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
+        }
+        this.j.rewind();
+        int i10 = 0;
+        while (i10 < i6) {
+            if (this.a == i5 && i10 == 0) {
+                i2 = i6;
+            } else {
+                if (i10 == 0) {
+                    paint = this.c;
+                    i = i5;
+                } else {
+                    i = i4;
+                    paint = paint2;
                 }
-                if (serializedData.readInt32(true) == 481674261) {
-                    int readInt324 = serializedData.readInt32(true);
-                    HashMap hashMap = new HashMap();
-                    int i3 = 0;
-                    while (i3 < readInt324) {
-                        long readInt64 = serializedData.readInt64(z);
-                        if (serializedData.readInt32(z) == 481674261) {
-                            int readInt325 = serializedData.readInt32(z);
-                            ArrayList arrayList3 = new ArrayList(readInt325);
-                            int i4 = 0;
-                            while (i4 < readInt325) {
-                                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
-                                i4++;
-                                z = true;
-                            }
-                            hashMap.put(Long.valueOf(readInt64), arrayList3);
-                            i3++;
-                            z = true;
+                int i11 = i4;
+                while (i11 < 5) {
+                    if (i11 != i5 && i11 != i6) {
+                        if (i11 != i7 && i11 != i8) {
+                            int i12 = i11 * 3;
+                            i3 = i6;
+                            this.j.addCircle(fArr[i12], fArr[i12 + 1], fArr[i12 + 2] - i, Path.Direction.CW);
                         } else {
-                            el4.i("wrong Vector magic in TL_StoryPrivacy (4)");
-                            return null;
+                            i3 = i6;
+                            if (e != 0.0f) {
+                                int i13 = i11 * 3;
+                                this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * e) - i, Path.Direction.CW);
+                            }
+                        }
+                    } else {
+                        i3 = i6;
+                        if (e != 1.0f) {
+                            int i14 = i11 * 3;
+                            this.j.addCircle(fArr[i14], fArr[i14 + 1], ((1.0f - e) * fArr[i14 + 2]) - i, Path.Direction.CW);
                         }
                     }
-                    HashSet hashSet = new HashSet();
-                    hashSet.addAll(arrayList2);
-                    for (ArrayList arrayList4 : hashMap.values()) {
-                        hashSet.addAll(arrayList4);
-                    }
-                    qfb qfbVar = new qfb(readInt32, arrayList, 0);
-                    ArrayList arrayList5 = qfbVar.c;
-                    arrayList5.clear();
-                    arrayList5.addAll(arrayList2);
-                    HashMap hashMap2 = qfbVar.d;
-                    hashMap2.clear();
-                    hashMap2.putAll(hashMap);
-                    return qfbVar;
+                    i11++;
+                    i6 = i3;
+                    i7 = 3;
+                    i5 = 1;
+                    i8 = 4;
                 }
-                el4.i("wrong Vector magic in TL_StoryPrivacy (3)");
-                return null;
+                i2 = i6;
+                canvas.drawPath(this.j, paint);
             }
-            el4.i("wrong Vector magic in TL_StoryPrivacy (2)");
-            return null;
+            i10++;
+            i6 = i2;
+            i7 = 3;
+            i4 = 0;
+            i5 = 1;
+            i8 = 4;
         }
-        el4.i("wrong Vector magic in TL_StoryPrivacy");
-        return null;
+        canvas.restore();
     }
 
-    public static void c(SerializedData serializedData, qfb qfbVar) {
-        int i = qfbVar.a;
-        HashMap hashMap = qfbVar.d;
-        ArrayList arrayList = qfbVar.c;
-        serializedData.writeInt32(i);
-        serializedData.writeInt32(481674261);
-        ArrayList arrayList2 = qfbVar.e;
-        serializedData.writeInt32(arrayList2.size());
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
-        }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(arrayList.size());
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            serializedData.writeInt64(((Long) obj2).longValue());
-        }
-        serializedData.writeInt32(481674261);
-        serializedData.writeInt32(hashMap.size());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            serializedData.writeInt64(((Long) entry.getKey()).longValue());
-            serializedData.writeInt32(481674261);
-            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
-            ArrayList arrayList3 = (ArrayList) entry.getValue();
-            int size3 = arrayList3.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList3.get(i4);
-                i4++;
-                serializedData.writeInt64(((Long) obj3).longValue());
-            }
-        }
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.e = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,18 +1,28 @@
 package defpackage;
-public final class kx5 extends fz5 {
-    public final mu4 e;
 
-    public kx5(mu4 mu4Var) {
-        this.e = mu4Var;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class kx5 extends c4 {
+    public static final Parcelable.Creator<kx5> CREATOR = new kbf((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.h(parcel, 2, this.a);
+        v4f.l(parcel, 4, this.b);
+        v4f.l(parcel, 5, this.c);
+        v4f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        v4f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        v4f.l(parcel, 8, this.f);
+        v4f.s(parcel, r);
     }
 }

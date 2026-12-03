@@ -1,9 +1,5 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wg7 {
-    public ArrayList a;
-    public Integer b;
-    public long c;
-    public boolean d;
+import org.telegram.tgnet.TLRPC;
+public final class wg7 extends TLRPC.Updates {
 }

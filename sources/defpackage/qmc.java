@@ -1,67 +1,121 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-public final class qmc extends AsyncTask {
-    public int a = 0;
-    public final tmc b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public final class qmc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    public qmc(tmc tmcVar) {
-        this.b = tmcVar;
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        tmc tmcVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = tmcVar.r.getFrameAtTime(tmcVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(tmcVar.E, tmcVar.F, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(tmcVar.E / frameAtTime.getWidth(), tmcVar.F / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((tmcVar.E - width) / 2, (tmcVar.F - height) / 2, width, height), (Paint) null);
-                        frameAtTime.recycle();
-                        return createBitmap;
-                    }
-                    return frameAtTime;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                ve4.g(e, true);
-                return bitmap;
-            }
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(wtb.w0(null, wtb.gg, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = wtb.hg;
+            wtb.A1(wtb.w0(null, i, false), shapeDrawable);
+        } else {
+            int M = ol.M(5.0f);
+            i = wtb.hg;
+            this.a = wtb.b0(M, wtb.w0(null, i, false));
         }
-        return null;
+        int w0 = wtb.w0(null, i, false);
+        if (w0 == this.r && drawable.getColorFilter() != null) {
+            return;
+        }
+        this.r = w0;
+        drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            tmc tmcVar = this.b;
-            tmcVar.w.add(bitmap);
-            tmcVar.invalidate();
-            int i = this.a;
-            if (i < tmcVar.G) {
-                tmcVar.b(i + 1);
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f2 = this.h;
+            if (z) {
+                if (f2 != 1.0f) {
+                    float f3 = f2 + 0.12f;
+                    this.h = f3;
+                    if (f3 > 1.0f) {
+                        this.h = 1.0f;
+                    }
+                    invalidate();
+                }
             } else {
-                tmcVar.P = true;
+                if (f2 != 0.0f) {
+                    float f4 = f2 - 0.12f;
+                    this.h = f4;
+                    if (f4 < 0.0f) {
+                        this.h = 0.0f;
+                    }
+                    invalidate();
+                }
+                if (this.h == 0.0f) {
+                    return;
+                }
             }
+            float f5 = this.h;
+            if (f5 > 0.5f) {
+                f = 1.0f;
+            } else {
+                f = f5 / 0.5f;
+            }
+            int i = (int) (f * 255.0f);
+            canvas.save();
+            float f6 = this.h;
+            canvas.scale(f6, f6, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-ol.M(8.0f), 0, ol.M(8.0f) + this.c.getWidth(), (int) (ol.O(4.0f) + this.c.getHeight()));
+            drawable.setBounds(cq1.A(2, this.c.getWidth() / 2, drawable), (int) (ol.O(4.0f) + this.c.getHeight()), cq1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (ol.O(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, ol.O(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + ol.M(4.0f) + this.c.getHeight(), 1073741824));
+    }
+
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
+    }
+
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String h0 = ol.h0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
     }
 }

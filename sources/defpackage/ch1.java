@@ -3,21 +3,21 @@ package defpackage;
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class ch1 implements qic {
+public final class ch1 implements pic {
     public final byte a;
     public final Object b;
     public final Context c;
     public final int d;
     public final long e;
-    public final stb f;
+    public final rtb f;
 
-    public ch1(Object obj, Context context, int i, long j, stb stbVar, byte b) {
+    public ch1(Object obj, Context context, int i, long j, rtb rtbVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = stbVar;
+        this.f = rtbVar;
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class ch1 implements qic {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final stb stbVar = this.f;
+                final rtb rtbVar = this.f;
                 ol.d3(new Runnable() {
                     @Override
                     public final void run() {
@@ -42,14 +42,14 @@ public final class ch1 implements qic {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     ky0Var2.dismiss();
-                                    oh1.J0(context, i, userFull2.starref_program, j, stbVar, true);
+                                    oh1.J0(context, i, userFull2.starref_program, j, rtbVar, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     ky0Var2.dismiss();
-                                    oh1.J0(context, i, userFull2.starref_program, j, stbVar, true);
+                                    oh1.J0(context, i, userFull2.starref_program, j, rtbVar, true);
                                     return;
                                 }
                                 return;
@@ -63,7 +63,7 @@ public final class ch1 implements qic {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final stb stbVar2 = this.f;
+                final rtb rtbVar2 = this.f;
                 ol.d3(new Runnable() {
                     @Override
                     public final void run() {
@@ -74,14 +74,14 @@ public final class ch1 implements qic {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     ky0Var22.dismiss();
-                                    oh1.J0(context2, i2, userFull22.starref_program, j2, stbVar2, true);
+                                    oh1.J0(context2, i2, userFull22.starref_program, j2, rtbVar2, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     ky0Var22.dismiss();
-                                    oh1.J0(context2, i2, userFull22.starref_program, j2, stbVar2, true);
+                                    oh1.J0(context2, i2, userFull22.starref_program, j2, rtbVar2, true);
                                     return;
                                 }
                                 return;

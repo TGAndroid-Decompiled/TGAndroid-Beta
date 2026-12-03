@@ -17,7 +17,7 @@ public final class h74 {
         if (this != obj) {
             if (obj instanceof h74) {
                 h74 h74Var = (h74) obj;
-                if (!this.a.equals(h74Var.a) || this.b != h74Var.b || !pv5.a(this.c, h74Var.c)) {
+                if (!this.a.equals(h74Var.a) || this.b != h74Var.b || !ov5.a(this.c, h74Var.c)) {
                     return false;
                 }
                 return true;

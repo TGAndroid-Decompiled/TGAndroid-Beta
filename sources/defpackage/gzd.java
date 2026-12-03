@@ -1,47 +1,25 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class gzd extends dyd {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class gzd extends cyd {
+    @Override
+    public final void a(long j, Object obj) {
+        ((old) ((vvd) cbe.l(j, obj))).a = false;
+    }
 
     @Override
-    public final void b(fud fudVar, fud fudVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) dbe.l(j, fudVar2);
-        int size = list.size();
-        List list2 = (List) dbe.l(j, fudVar);
-        if (list2.isEmpty()) {
-            if (list2 instanceof yxd) {
-                list2 = new nxd(size);
-            } else {
-                list2 = new ArrayList(size);
+    public final void b(eud eudVar, eud eudVar2, long j) {
+        vvd vvdVar = (vvd) cbe.l(j, eudVar);
+        vvd vvdVar2 = (vvd) cbe.l(j, eudVar2);
+        int size = vvdVar.size();
+        int size2 = vvdVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((old) vvdVar).a) {
+                vvdVar = vvdVar.f(size2 + size);
             }
-            dbe.d(j, fudVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof nae) {
-                nae naeVar = (nae) list2;
-                List nxdVar = new nxd(naeVar.a.size() + size);
-                nxdVar.addAll(naeVar);
-                arrayList = nxdVar;
-            }
-            dbe.d(j, fudVar, arrayList);
-            list2 = arrayList;
+            vvdVar.addAll(vvdVar2);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        if (size > 0) {
+            vvdVar2 = vvdVar;
         }
-        if (size2 > 0) {
-            list = list2;
-        }
-        dbe.d(j, fudVar, list);
+        cbe.d(j, eudVar, vvdVar2);
     }
 }

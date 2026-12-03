@@ -1,25 +1,38 @@
 package defpackage;
-
-import java.util.Map;
 public abstract class uze {
-    public static int a(int i) {
-        if (i < 3) {
-            f3e.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
+    public static int a(qk0 qk0Var, boolean z) {
+        byte b;
+        int i = qk0Var.b;
+        int i2 = qk0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-    }
-
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
+        byte[][] bArr = (byte[][]) qk0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
         }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+        return i3;
     }
 }

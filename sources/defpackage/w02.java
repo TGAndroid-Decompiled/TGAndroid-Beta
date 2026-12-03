@@ -8,36 +8,36 @@ import android.view.ViewGroup;
 import android.view.animation.Interpolator;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class w02 extends FrameLayout implements ta4 {
+public final class w02 extends FrameLayout implements sa4 {
     public static final int[] s = {2131232194, 2131232528, 2131231767, 2131232692, 2131231855, 2131232528, 2131232528};
     public final String[] a;
-    public final stb b;
+    public final rtb b;
     public final zl0 c;
     public final im0 d;
-    public final o17[] e;
+    public final n17[] e;
     public final v02[] f;
     public u51 h;
     public v51 n;
     public int r;
 
-    public w02(Context context, stb stbVar, zl0 zl0Var, im0 im0Var) {
+    public w02(Context context, rtb rtbVar, zl0 zl0Var, im0 im0Var) {
         super(context);
-        this.a = new String[]{pf6.M0(2131753938, null), pf6.M0(2131754810, null), pf6.M0(2131754837, null), pf6.M0(2131754785, null), pf6.M0(2131754799, null), pf6.M0(2131754773, null), pf6.M0(2131754774, null)};
-        this.e = new o17[7];
+        this.a = new String[]{of6.M0(2131753938, null), of6.M0(2131754810, null), of6.M0(2131754837, null), of6.M0(2131754785, null), of6.M0(2131754799, null), of6.M0(2131754773, null), of6.M0(2131754774, null)};
+        this.e = new n17[7];
         this.f = new v02[7];
         this.r = 83;
         this.d = im0Var;
         this.c = zl0Var;
-        this.b = stbVar;
+        this.b = rtbVar;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         int i2 = i >> 16;
         int i3 = i & 65535;
         if (i2 >= 0) {
-            o17[] o17VarArr = this.e;
-            if (i2 < o17VarArr.length && o17VarArr[i2] != null) {
+            n17[] n17VarArr = this.e;
+            if (i2 < n17VarArr.length && n17VarArr[i2] != null) {
                 if (i3 == 1 || i3 == 2) {
                     a();
                 }
@@ -50,13 +50,13 @@ public final class w02 extends FrameLayout implements ta4 {
         float f = 0.0f;
         int i2 = 0;
         while (true) {
-            o17[] o17VarArr = this.e;
-            if (i2 < o17VarArr.length) {
-                o17 o17Var = o17VarArr[i2];
-                if (o17Var != null) {
-                    ew1 ew1Var = (ew1) o17Var.b;
-                    float f2 = ((cn0) o17Var.c).e;
-                    float f3 = ((cn0) o17Var.d).e;
+            n17[] n17VarArr = this.e;
+            if (i2 < n17VarArr.length) {
+                n17 n17Var = n17VarArr[i2];
+                if (n17Var != null) {
+                    ew1 ew1Var = (ew1) n17Var.b;
+                    float f2 = ((cn0) n17Var.c).e;
+                    float f3 = ((cn0) n17Var.d).e;
                     if (f2 > 0.0f) {
                         i = 0;
                     } else {
@@ -93,10 +93,10 @@ public final class w02 extends FrameLayout implements ta4 {
     public final void c(int i, int i2, boolean z) {
         boolean z2;
         b(i).a = i2;
-        o17 o17Var = this.e[i];
-        if (o17Var != null) {
-            ((ew1) o17Var.b).a(i2, z);
-            cn0 cn0Var = (cn0) o17Var.d;
+        n17 n17Var = this.e[i];
+        if (n17Var != null) {
+            ((ew1) n17Var.b).a(i2, z);
+            cn0 cn0Var = (cn0) n17Var.d;
             if (i2 > 0) {
                 z2 = true;
             } else {
@@ -108,9 +108,9 @@ public final class w02 extends FrameLayout implements ta4 {
 
     public final void d(boolean z) {
         b(1).b = z;
-        o17 o17Var = this.e[1];
-        if (o17Var != null) {
-            ((ew1) o17Var.b).c(z, true);
+        n17 n17Var = this.e[1];
+        if (n17Var != null) {
+            ((ew1) n17Var.b).c(z, true);
         }
     }
 
@@ -121,12 +121,12 @@ public final class w02 extends FrameLayout implements ta4 {
         long j2;
         int i2;
         int i3;
-        o17[] o17VarArr = this.e;
-        o17 o17Var = o17VarArr[i];
-        if (o17Var == null && !z) {
+        n17[] n17VarArr = this.e;
+        n17 n17Var = n17VarArr[i];
+        if (n17Var == null && !z) {
             return;
         }
-        if (o17Var == null) {
+        if (n17Var == null) {
             int i4 = i << 16;
             int i5 = i4 | 1;
             if (i == 0) {
@@ -156,13 +156,13 @@ public final class w02 extends FrameLayout implements ta4 {
             int i7 = i3;
             Context context = getContext();
             int i8 = s[i];
-            stb stbVar = this.b;
-            ew1 ew1Var = new ew1(context, stbVar);
-            dw1 d = dw1.d(context, this.d, this.c, stbVar, i8, i7);
+            rtb rtbVar = this.b;
+            ew1 ew1Var = new ew1(context, rtbVar);
+            dw1 d = dw1.d(context, this.d, this.c, rtbVar, i8, i7);
             ew1Var.b = d;
-            ew1Var.addView(d, tye.e(i2, i2, 80));
+            ew1Var.addView(d, sye.e(i2, i2, 80));
             d.setIconPadding(ol.M(2.0f));
-            e5f.b(ew1Var, 0.13f, 2.0f);
+            d5f.b(ew1Var, 0.13f, 2.0f);
             float f = i2 / 2.0f;
             ew1Var.setPivotX(ol.M(f));
             ew1Var.setPivotY(ol.M(f + 8.0f));
@@ -190,19 +190,19 @@ public final class w02 extends FrameLayout implements ta4 {
                             z3 = true;
                         }
                         Activity parentActivity = bw1Var.getParentActivity();
-                        ro5 parentLayout = bw1Var.getParentLayout();
+                        qo5 parentLayout = bw1Var.getParentLayout();
                         pu1 pu1Var = bw1Var.m1;
-                        stb resourceProvider = bw1Var.getResourceProvider();
+                        rtb resourceProvider = bw1Var.getResourceProvider();
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(parentActivity, null);
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(ol.M(200.0f));
                         a8 a8Var = new a8(0, resourceProvider, parentActivity, true, true);
                         a8Var.setMinimumWidth(ol.M(200.0f));
                         if (!z3) {
-                            M0 = pf6.M0(2131746086, null);
+                            M0 = of6.M0(2131746086, null);
                         } else if (z3) {
-                            M0 = pf6.M0(2131746088, null);
+                            M0 = of6.M0(2131746088, null);
                         } else {
-                            M0 = pf6.M0(2131746087, null);
+                            M0 = of6.M0(2131746087, null);
                         }
                         a8Var.j(M0, 2131232364, null);
                         a8Var.setOnClickListener(new bn3(in1Var, (byte) 6));
@@ -219,7 +219,7 @@ public final class w02 extends FrameLayout implements ta4 {
                         m8Var.setSoftInputMode(0);
                         m8Var.getContentView().setFocusableInTouchMode(true);
                         PointF pointF = new PointF();
-                        zoc.b(view, pu1Var, pointF);
+                        yoc.b(view, pu1Var, pointF);
                         float width = ((pointF.x + view.getWidth()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + ol.M(8.0f);
                         float measuredHeight = pointF.y - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
                         if (ol.P1()) {
@@ -253,8 +253,8 @@ public final class w02 extends FrameLayout implements ta4 {
                     b03Var.setReverse(true);
                 }
             }
-            addView(ew1Var, tye.e(i2, i2 + 8, this.r));
-            o17VarArr[i] = new o17(ew1Var, cn0Var, cn0Var2, false, (byte) 18);
+            addView(ew1Var, sye.e(i2, i2 + 8, this.r));
+            n17VarArr[i] = new n17(ew1Var, cn0Var, cn0Var2, false, (byte) 18);
             v02 v02Var = this.f[i];
             if (v02Var != null) {
                 ew1Var.a(v02Var.a, false);
@@ -268,7 +268,7 @@ public final class w02 extends FrameLayout implements ta4 {
             }
             a();
         }
-        ((cn0) o17VarArr[i].c).a(z, z2);
+        ((cn0) n17VarArr[i].c).a(z, z2);
     }
 
     @Override

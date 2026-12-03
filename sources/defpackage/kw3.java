@@ -56,9 +56,9 @@ public final class kw3 implements s34 {
             }
             nw3Var.y = z;
             nw3Var.C();
-            psa psaVar = nw3Var.f;
-            if (psaVar != null) {
-                psaVar.S();
+            osa osaVar = nw3Var.f;
+            if (osaVar != null) {
+                osaVar.S();
             }
         }
     }
@@ -91,7 +91,7 @@ public final class kw3 implements s34 {
             int length = selectionEnd + m.length();
             gw3Var.setSelection(length, length);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -99,12 +99,12 @@ public final class kw3 implements s34 {
     public final void n() {
         nw3 nw3Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nw3Var.M, nw3Var.getContext());
-        String M0 = pf6.M0(2131752025, null);
+        String M0 = of6.M0(2131752025, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.M0(2131752026, null);
-        alertDialog$Builder.j(pf6.M0(2131752056, null), new iw3(this, (byte) 0));
-        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        pdVar.U = of6.M0(2131752026, null);
+        alertDialog$Builder.j(of6.M0(2131752056, null), new iw3(this, (byte) 0));
+        alertDialog$Builder.g(of6.M0(2131752562, null), null);
         e eVar = nw3Var.h;
         if (eVar != null) {
             eVar.showDialog(pdVar);
@@ -122,9 +122,9 @@ public final class kw3 implements s34 {
     public final void p() {
         e eVar = this.a.h;
         if (eVar == null) {
-            new dq8((e) new ov0(this, (byte) 2), 11, false).show();
+            new cq8((e) new ov0(this, (byte) 2), 11, false).show();
         } else {
-            eVar.showDialog(new dq8(eVar, 11, false));
+            eVar.showDialog(new cq8(eVar, 11, false));
         }
     }
 
@@ -150,7 +150,7 @@ public final class kw3 implements s34 {
             int length = selectionEnd + spannableString.length();
             gw3Var.setSelection(length, length);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -160,7 +160,7 @@ public final class kw3 implements s34 {
     }
 
     @Override
-    public final void g(bcc bccVar) {
+    public final void g(acc accVar) {
     }
 
     @Override
@@ -204,6 +204,6 @@ public final class kw3 implements s34 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, int i) {
     }
 }

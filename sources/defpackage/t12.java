@@ -15,8 +15,8 @@ public final class t12 extends nw3 {
     public ValueAnimator g0;
     public final w22 h0;
 
-    public t12(w22 w22Var, Context context, f22 f22Var, stb stbVar) {
-        super(context, f22Var, null, 1, true, stbVar);
+    public t12(w22 w22Var, Context context, f22 f22Var, rtb rtbVar) {
+        super(context, f22Var, null, 1, true, rtbVar);
         this.h0 = w22Var;
     }
 

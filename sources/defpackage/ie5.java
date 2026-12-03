@@ -1,37 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ie5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final me5 b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class ie5 implements Runnable {
+    public final je5 a;
 
-    public ie5(me5 me5Var, byte b) {
-        this.a = b;
-        this.b = me5Var;
+    public ie5(je5 je5Var) {
+        this.a = je5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        me5 me5Var = this.b;
-        switch (b) {
-            case 0:
-                me5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                me5Var.i();
-                ke5 ke5Var = me5Var.a;
-                if (ke5Var.getParent() != null) {
-                    me5Var.n.updateViewLayout(ke5Var, me5Var.s);
-                    return;
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.isMicMute()) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ne2.w(14, sharedInstance.getChat())) {
+                je5 je5Var = this.a;
+                ol.e3(je5Var.f, 90L);
+                try {
+                    je5Var.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
-                return;
-            default:
-                me5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ke5 ke5Var2 = me5Var.a;
-                if (ke5Var2.getParent() != null) {
-                    me5Var.n.updateViewLayout(ke5Var2, me5Var.s);
-                    return;
-                }
-                return;
+                je5Var.c = true;
+            }
         }
     }
 }

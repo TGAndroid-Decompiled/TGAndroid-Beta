@@ -1,226 +1,154 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.PowerManager;
+import android.graphics.Bitmap;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.os.SystemClock;
-import android.os.WorkSource;
 import android.util.Log;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class tuc {
-    public static volatile ScheduledExecutorService n;
-    public static final Object o = new Object();
-    public final Object a;
-    public final PowerManager.WakeLock b;
-    public int c;
-    public ScheduledFuture d;
-    public long e;
-    public final HashSet f;
-    public boolean g;
-    public smd h;
-    public final lhe i;
-    public final String j;
-    public final HashMap k;
-    public final AtomicInteger l;
-    public final ScheduledExecutorService m;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class tuc implements ymd {
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
 
-    public tuc(Context context) {
-        String packageName = context.getPackageName();
-        this.a = new Object();
-        this.c = 0;
-        this.f = new HashSet();
-        this.g = true;
-        this.i = lhe.a;
-        this.k = new HashMap();
-        this.l = new AtomicInteger(0);
-        v2f.g("wake:com.google.firebase.iid.WakeLockHolder", "WakeLock: wakeLockName must not be empty");
-        context.getApplicationContext();
-        WorkSource workSource = null;
-        this.h = null;
-        if (!"com.google.android.gms".equals(context.getPackageName())) {
-            this.j = "*gcore*:wake:com.google.firebase.iid.WakeLockHolder";
-        } else {
-            this.j = "wake:com.google.firebase.iid.WakeLockHolder";
+    public tuc(Context context, Looper looper, qmb qmbVar) {
+        this.c = new ipb(context.getApplicationContext(), (byte) 3);
+        this.d = qmbVar.a(looper, null);
+        this.e = qmbVar.a(Looper.getMainLooper(), null);
+    }
+
+    @Override
+    public final ArrayList a(cu5 cu5Var) {
+        if (((bhf) this.e) == null) {
+            zzb();
         }
-        PowerManager powerManager = (PowerManager) context.getSystemService("power");
-        if (powerManager != null) {
-            this.b = powerManager.newWakeLock(1, "wake:com.google.firebase.iid.WakeLockHolder");
-            if (z9d.b(context)) {
-                int i = zib.a;
-                packageName = (packageName == null || packageName.trim().isEmpty()) ? context.getPackageName() : packageName;
-                if (context.getPackageManager() != null && packageName != null) {
-                    try {
-                        ApplicationInfo applicationInfo = aad.a(context).a.getPackageManager().getApplicationInfo(packageName, 0);
-                        if (applicationInfo == null) {
-                            Log.e("WorkSourceUtil", "Could not get applicationInfo from package: ".concat(packageName));
-                        } else {
-                            int i2 = applicationInfo.uid;
-                            workSource = new WorkSource();
-                            z9d.a(workSource, i2, packageName);
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                        Log.e("WorkSourceUtil", "Could not find package: ".concat(packageName));
-                    }
-                }
-                if (workSource != null) {
-                    try {
-                        this.b.setWorkSource(workSource);
-                    } catch (ArrayIndexOutOfBoundsException | IllegalArgumentException e) {
-                        Log.wtf("WakeLock", e.toString());
-                    }
-                }
+        bhf bhfVar = (bhf) this.e;
+        u2f.h(bhfVar);
+        if (!this.a) {
+            try {
+                bhfVar.V(bhfVar.R(), 1);
+                this.a = true;
+            } catch (RemoteException e) {
+                throw new pk7("Failed to init thin image labeler.", e);
             }
-            ScheduledExecutorService scheduledExecutorService = n;
-            if (scheduledExecutorService == null) {
-                synchronized (o) {
-                    scheduledExecutorService = n;
-                    if (scheduledExecutorService == null) {
-                        scheduledExecutorService = Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1));
-                        n = scheduledExecutorService;
-                    }
-                }
+        }
+        int i = cu5Var.b;
+        int i2 = cu5Var.c;
+        int a = p3e.a(cu5Var.d);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        Bitmap bitmap = cu5Var.a;
+        u2f.h(bitmap);
+        yv7 yv7Var = new yv7(bitmap);
+        try {
+            Parcel R = bhfVar.R();
+            int i3 = esd.a;
+            R.writeStrongBinder(yv7Var);
+            R.writeInt(1);
+            int r = v4f.r(R, 20293);
+            v4f.q(R, 1, 4);
+            R.writeInt(-1);
+            v4f.q(R, 2, 4);
+            R.writeInt(i);
+            v4f.q(R, 3, 4);
+            R.writeInt(i2);
+            v4f.q(R, 4, 4);
+            R.writeInt(a);
+            v4f.q(R, 5, 8);
+            R.writeLong(elapsedRealtime);
+            v4f.s(R, r);
+            Parcel T = bhfVar.T(R, 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(lhf.CREATOR);
+            T.recycle();
+            ArrayList arrayList = new ArrayList();
+            int size = createTypedArrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = createTypedArrayList.get(i4);
+                i4++;
+                lhf lhfVar = (lhf) obj;
+                arrayList.add(new bq5(lhfVar.b, lhfVar.d, lhfVar.a, lhfVar.c));
             }
-            this.m = scheduledExecutorService;
+            return arrayList;
+        } catch (RemoteException e2) {
+            throw new pk7("Failed to run thin image labeler.", e2);
+        }
+    }
+
+    public final void b(boolean z, boolean z2) {
+        smb smbVar = (smb) this.d;
+        if (z && z2) {
+            smbVar.e(new p14(this, z, z2, (byte) 5));
             return;
         }
-        StringBuilder sb = new StringBuilder(29);
-        sb.append((CharSequence) "expected a non-null reference", 0, 29);
-        throw new RuntimeException(sb.toString());
+        AtomicBoolean atomicBoolean = new AtomicBoolean(true);
+        ((smb) this.e).a.postDelayed(new imc(this, atomicBoolean, (byte) 14), 1000L);
+        smbVar.e(new bb1(this, atomicBoolean, z, z2, (byte) 6));
     }
 
-    public final void a() {
-        this.l.incrementAndGet();
-        synchronized (this.a) {
-            if (!b()) {
-                this.h = smd.a;
-                this.b.acquire();
-                this.i.getClass();
-                SystemClock.elapsedRealtime();
-            }
-            this.c++;
-            nsd nsdVar = (nsd) this.k.get(null);
-            nsd nsdVar2 = nsdVar;
-            if (nsdVar == null) {
-                Object obj = new Object();
-                this.k.put(null, obj);
-                nsdVar2 = obj;
-            }
-            nsdVar2.a++;
-            this.i.getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = Long.MAX_VALUE;
-            if (Long.MAX_VALUE - elapsedRealtime > 60000) {
-                j = elapsedRealtime + 60000;
-            }
-            if (j > this.e) {
-                this.e = j;
-                ScheduledFuture scheduledFuture = this.d;
-                if (scheduledFuture != null) {
-                    scheduledFuture.cancel(false);
-                }
-                this.d = this.m.schedule(new ppa(this, (byte) 27), 60000L, TimeUnit.MILLISECONDS);
+    public final void c(boolean z) {
+        if (this.b != z) {
+            this.b = z;
+            if (this.a) {
+                b(true, z);
             }
         }
     }
 
-    public final boolean b() {
-        boolean z;
-        synchronized (this.a) {
-            if (this.c > 0) {
-                z = true;
+    @Override
+    public final void zzb() {
+        IInterface madVar;
+        Context context = (Context) this.c;
+        if (((bhf) this.e) != null) {
+            return;
+        }
+        try {
+            IBinder b = xu3.c(context, xu3.b, "com.google.android.gms.vision.ica").b("com.google.android.gms.vision.label.mlkit.ImageLabelerCreator");
+            int i = ghf.b;
+            if (b == null) {
+                madVar = null;
             } else {
-                z = false;
-            }
-        }
-        return z;
-    }
-
-    public final void c() {
-        if (this.l.decrementAndGet() < 0) {
-            Log.e("WakeLock", String.valueOf(this.j).concat(" release without a matched acquire!"));
-        }
-        synchronized (this.a) {
-            if (this.k.containsKey(null)) {
-                nsd nsdVar = (nsd) this.k.get(null);
-                if (nsdVar != null) {
-                    int i = nsdVar.a - 1;
-                    nsdVar.a = i;
-                    if (i == 0) {
-                        this.k.remove(null);
-                    }
+                IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabelerCreator");
+                if (queryLocalInterface instanceof ihf) {
+                    madVar = (ihf) queryLocalInterface;
+                } else {
+                    madVar = new mad(b, "com.google.mlkit.vision.label.aidls.IImageLabelerCreator", (byte) 7);
                 }
-            } else {
-                Log.w("WakeLock", String.valueOf(this.j).concat(" counter does not exist"));
             }
-            e();
+            this.e = ((dhf) madVar).Z(new yv7(context), new qhf(((eq5) this.d).a, -1));
+        } catch (RemoteException e) {
+            throw new pk7("Failed to create thin image labeler.", e);
+        } catch (uu3 unused) {
+            if (!this.b) {
+                wy7.a(context);
+                this.b = true;
+            }
+            throw new pk7("Waiting for the label optional module to be downloaded. Please wait.", 14);
         }
     }
 
-    public final void d() {
-        HashSet hashSet = this.f;
-        if (!hashSet.isEmpty()) {
-            ArrayList arrayList = new ArrayList(hashSet);
-            hashSet.clear();
-            if (arrayList.size() <= 0) {
-                return;
+    @Override
+    public final void zzc() {
+        bhf bhfVar = (bhf) this.e;
+        if (bhfVar != null) {
+            try {
+                bhfVar.V(bhfVar.R(), 2);
+            } catch (RemoteException unused) {
+                Log.e("DecoupledImageLabeler", "Failed to release thin image labeler.");
             }
-            arrayList.get(0).getClass();
-            rkc.c();
+            this.e = null;
+            this.a = false;
         }
     }
 
-    public final void e() {
-        synchronized (this.a) {
-            if (!b()) {
-                return;
-            }
-            if (this.g) {
-                int i = this.c - 1;
-                this.c = i;
-                if (i > 0) {
-                    return;
-                }
-            } else {
-                this.c = 0;
-            }
-            d();
-            for (nsd nsdVar : this.k.values()) {
-                nsdVar.a = 0;
-            }
-            this.k.clear();
-            ScheduledFuture scheduledFuture = this.d;
-            if (scheduledFuture != null) {
-                scheduledFuture.cancel(false);
-                this.d = null;
-                this.e = 0L;
-            }
-            if (this.b.isHeld()) {
-                try {
-                    this.b.release();
-                    if (this.h != null) {
-                        this.h = null;
-                    }
-                } catch (RuntimeException e) {
-                    if (e.getClass().equals(RuntimeException.class)) {
-                        Log.e("WakeLock", String.valueOf(this.j).concat(" failed to release!"), e);
-                        if (this.h != null) {
-                            this.h = null;
-                        }
-                    } else {
-                        throw e;
-                    }
-                }
-            } else {
-                Log.e("WakeLock", String.valueOf(this.j).concat(" should be held!"));
-            }
-        }
+    public tuc(Context context, eq5 eq5Var) {
+        this.c = context;
+        this.d = eq5Var;
     }
 }

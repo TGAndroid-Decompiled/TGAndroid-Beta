@@ -1,5 +1,5 @@
 package defpackage;
-public final class k84 implements zb6 {
+public final class k84 implements yb6 {
     public final byte a;
     public final t84 b;
 
@@ -12,13 +12,13 @@ public final class k84 implements zb6 {
     public final void invoke(Object obj) {
         byte b = this.a;
         t84 t84Var = this.b;
-        hl8 hl8Var = (hl8) obj;
+        gl8 gl8Var = (gl8) obj;
         switch (b) {
             case 2:
-                hl8Var.K(t84Var.P);
+                gl8Var.K(t84Var.P);
                 return;
             default:
-                hl8Var.C(t84Var.R);
+                gl8Var.C(t84Var.R);
                 return;
         }
     }

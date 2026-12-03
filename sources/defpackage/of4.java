@@ -1,9 +1,10 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class of4 {
-    public TLRPC.InputFileLocation a;
-    public Object[] b;
-    public String c;
-    public boolean d;
+    public final String a;
+    public final String b;
+
+    public of4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

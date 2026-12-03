@@ -1,12 +1,22 @@
 package defpackage;
 public final class lu9 {
-    public final mu9 a;
-    public final int b;
-    public final float c;
+    public static final lu9 a;
+    public static final lu9 b;
+    public static final lu9[] c;
 
-    public lu9(mu9 mu9Var, mu9 mu9Var2, int i, float f) {
-        this.a = mu9Var;
-        this.b = i;
-        this.c = f;
+    static {
+        ?? r0 = new Enum("FRONT", 0);
+        a = r0;
+        ?? r1 = new Enum("BACK", 1);
+        b = r1;
+        c = new lu9[]{r0, r1};
+    }
+
+    public static lu9 valueOf(String str) {
+        return (lu9) Enum.valueOf(lu9.class, str);
+    }
+
+    public static lu9[] values() {
+        return (lu9[]) c.clone();
     }
 }

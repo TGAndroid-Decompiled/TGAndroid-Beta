@@ -10,8 +10,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class pl3 extends fy5 {
-    public pd9 e;
+public final class pl3 extends ey5 {
+    public od9 e;
     public boolean f;
     public boolean g;
     public final ql3 h;
@@ -45,8 +45,8 @@ public final class pl3 extends fy5 {
     }
 
     @Override
-    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.pd9 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl3.f(androidx.recyclerview.widget.RecyclerView, pd9):int");
+    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.od9 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl3.f(androidx.recyclerview.widget.RecyclerView, od9):int");
     }
 
     @Override
@@ -65,18 +65,18 @@ public final class pl3 extends fy5 {
     }
 
     @Override
-    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
+    public final boolean o(RecyclerView recyclerView, od9 od9Var, od9 od9Var2) {
         char c;
         rl3 rl3Var = this.i;
         ArrayList arrayList = rl3Var.c1;
-        View view = pd9Var2.a;
+        View view = od9Var2.a;
         char c2 = 0;
         if (view instanceof mh3) {
             long dialogId = ((mh3) view).getDialogId();
             TLRPC.Dialog dialog = (TLRPC.Dialog) rl3Var.getMessagesController().R.f(dialogId);
             if (dialog != null && rl3Var.H3(dialog) && !uh3.C(dialogId)) {
-                int b = pd9Var.b();
-                int b2 = pd9Var2.b();
+                int b = od9Var.b();
+                int b2 = od9Var2.b();
                 ql3 ql3Var = this.h;
                 if (ql3Var.a.getItemAnimator() == null) {
                     ql3Var.a.setItemAnimator(ql3Var.y);
@@ -95,13 +95,13 @@ public final class pl3 extends fy5 {
                     dialog2.pinnedNum = dialog3.pinnedNum;
                     dialog3.pinnedNum = i3;
                 } else {
-                    fg7[] fg7VarArr = zg7.s1(i).N;
+                    eg7[] eg7VarArr = yg7.s1(i).N;
                     if (wj3Var.h == 8) {
                         c = 1;
                     } else {
                         c = 0;
                     }
-                    LongSparseIntArray longSparseIntArray = fg7VarArr[c].j;
+                    LongSparseIntArray longSparseIntArray = eg7VarArr[c].j;
                     int i4 = longSparseIntArray.get(dialog2.id);
                     longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
                     longSparseIntArray.put(dialog3.id, i4);
@@ -113,13 +113,13 @@ public final class pl3 extends fy5 {
                     rl3Var.b1 = true;
                     return true;
                 }
-                fg7[] fg7VarArr2 = rl3Var.getMessagesController().N;
+                eg7[] eg7VarArr2 = rl3Var.getMessagesController().N;
                 if (rl3Var.f0[0].s == 8) {
                     c2 = 1;
                 }
-                fg7 fg7Var = fg7VarArr2[c2];
-                if (!arrayList.contains(fg7Var)) {
-                    arrayList.add(fg7Var);
+                eg7 eg7Var = eg7VarArr2[c2];
+                if (!arrayList.contains(eg7Var)) {
+                    arrayList.add(eg7Var);
                     return true;
                 }
                 return true;
@@ -129,13 +129,13 @@ public final class pl3 extends fy5 {
     }
 
     @Override
-    public final void q(pd9 pd9Var, int i) {
-        if (pd9Var != null) {
+    public final void q(od9 od9Var, int i) {
+        if (od9Var != null) {
             this.h.a.i1(false);
         }
-        this.e = pd9Var;
-        if (pd9Var != null) {
-            View view = pd9Var.a;
+        this.e = od9Var;
+        if (od9Var != null) {
+            View view = od9Var.a;
             if (view instanceof mh3) {
                 ((mh3) view).x = false;
             }
@@ -143,11 +143,11 @@ public final class pl3 extends fy5 {
     }
 
     @Override
-    public final void r(pd9 pd9Var) {
+    public final void r(od9 od9Var) {
         int i;
         rl3 rl3Var = this.i;
-        if (pd9Var != null) {
-            mh3 mh3Var = (mh3) pd9Var.a;
+        if (od9Var != null) {
+            mh3 mh3Var = (mh3) od9Var.a;
             long dialogId = mh3Var.getDialogId();
             boolean C = uh3.C(dialogId);
             int i2 = 0;
@@ -164,7 +164,7 @@ public final class pl3 extends fy5 {
             }
             if (!rl3Var.getMessagesController().F2(dialogId, false) && rl3Var.Y2 == 0) {
                 i = ((e) rl3Var).currentAccount;
-                if (mka.m(i) == 1) {
+                if (lka.m(i) == 1) {
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(Long.valueOf(dialogId));
                     if (dialog.unread_count > 0 || dialog.unread_mark) {
@@ -182,12 +182,12 @@ public final class pl3 extends fy5 {
                 return;
             }
             rl3Var.Y0 = mh3Var;
-            br1 br1Var = new br1(this, dialog, ql3Var.d.b(), pd9Var.b(), (byte) 4);
+            br1 br1Var = new br1(this, dialog, ql3Var.d.b(), od9Var.b(), (byte) 4);
             rl3Var.U4(true, true);
             if (Utilities.b.nextInt(1000) == 1) {
-                qz7 qz7Var = rl3Var.X0;
-                qz7 qz7Var2 = qz7Var;
-                if (qz7Var == null) {
+                pz7 pz7Var = rl3Var.X0;
+                pz7 pz7Var2 = pz7Var;
+                if (pz7Var == null) {
                     nl3 nl3Var2 = ql3Var.a;
                     ?? obj = new Object();
                     obj.a = new Paint(1);
@@ -199,13 +199,13 @@ public final class pl3 extends fy5 {
                     paint.setStrokeWidth(ol.M(2.0f));
                     obj.c = nl3Var2;
                     rl3Var.X0 = obj;
-                    qz7Var2 = obj;
+                    pz7Var2 = obj;
                 }
-                qz7Var2.d = br1Var;
-                qz7Var2.h = 0.0f;
-                qz7Var2.g = 0.0f;
-                qz7Var2.e = System.currentTimeMillis();
-                qz7Var2.c.invalidate();
+                pz7Var2.d = br1Var;
+                pz7Var2.h = 0.0f;
+                pz7Var2.g = 0.0f;
+                pz7Var2.e = System.currentTimeMillis();
+                pz7Var2.c.invalidate();
                 return;
             }
             br1Var.run();

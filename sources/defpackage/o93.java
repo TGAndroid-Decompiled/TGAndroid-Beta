@@ -1,13 +1,13 @@
 package defpackage;
 public final class o93 extends xy2 {
-    public hea a;
+    public gea a;
     public Object b;
-    public final hea c;
+    public final gea c;
     public int d;
 
-    public o93(hea heaVar, xy2 xy2Var) {
+    public o93(gea geaVar, xy2 xy2Var) {
         super(xy2Var);
-        this.c = heaVar;
+        this.c = geaVar;
     }
 
     @Override

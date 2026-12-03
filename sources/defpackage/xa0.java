@@ -8,7 +8,7 @@ public final class xa0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            h7d.j("Null version");
+            g7d.j("Null version");
             throw null;
         }
     }

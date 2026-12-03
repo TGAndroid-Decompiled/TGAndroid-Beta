@@ -4,33 +4,33 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 public final class u50 extends c4 {
-    public static final Parcelable.Creator<u50> CREATOR = new srd((byte) 26);
-    public final kd4 a;
-    public final gof b;
-    public final uhc c;
-    public final etf d;
-    public final ygd e;
-    public final khd f;
-    public final pqf h;
-    public final did n;
-    public final r45 r;
-    public final hjd s;
-    public final tld w;
-    public final oid x;
+    public static final Parcelable.Creator<u50> CREATOR = new rrd((byte) 26);
+    public final jd4 a;
+    public final fof b;
+    public final thc c;
+    public final dtf d;
+    public final xgd e;
+    public final jhd f;
+    public final oqf h;
+    public final cid n;
+    public final q45 r;
+    public final gjd s;
+    public final sld w;
+    public final nid x;
 
-    public u50(kd4 kd4Var, gof gofVar, uhc uhcVar, etf etfVar, ygd ygdVar, khd khdVar, pqf pqfVar, did didVar, r45 r45Var, hjd hjdVar, tld tldVar, oid oidVar) {
-        this.a = kd4Var;
-        this.c = uhcVar;
-        this.b = gofVar;
-        this.d = etfVar;
-        this.e = ygdVar;
-        this.f = khdVar;
-        this.h = pqfVar;
-        this.n = didVar;
-        this.r = r45Var;
-        this.s = hjdVar;
-        this.w = tldVar;
-        this.x = oidVar;
+    public u50(jd4 jd4Var, fof fofVar, thc thcVar, dtf dtfVar, xgd xgdVar, jhd jhdVar, oqf oqfVar, cid cidVar, q45 q45Var, gjd gjdVar, sld sldVar, nid nidVar) {
+        this.a = jd4Var;
+        this.c = thcVar;
+        this.b = fofVar;
+        this.d = dtfVar;
+        this.e = xgdVar;
+        this.f = jhdVar;
+        this.h = oqfVar;
+        this.n = cidVar;
+        this.r = q45Var;
+        this.s = gjdVar;
+        this.w = sldVar;
+        this.x = nidVar;
     }
 
     public final boolean equals(Object obj) {
@@ -38,7 +38,7 @@ public final class u50 extends c4 {
             return false;
         }
         u50 u50Var = (u50) obj;
-        if (!q1f.a(this.a, u50Var.a) || !q1f.a(this.b, u50Var.b) || !q1f.a(this.c, u50Var.c) || !q1f.a(this.d, u50Var.d) || !q1f.a(this.e, u50Var.e) || !q1f.a(this.f, u50Var.f) || !q1f.a(this.h, u50Var.h) || !q1f.a(this.n, u50Var.n) || !q1f.a(this.r, u50Var.r) || !q1f.a(this.s, u50Var.s) || !q1f.a(this.w, u50Var.w) || !q1f.a(this.x, u50Var.x)) {
+        if (!p1f.a(this.a, u50Var.a) || !p1f.a(this.b, u50Var.b) || !p1f.a(this.c, u50Var.c) || !p1f.a(this.d, u50Var.d) || !p1f.a(this.e, u50Var.e) || !p1f.a(this.f, u50Var.f) || !p1f.a(this.h, u50Var.h) || !p1f.a(this.n, u50Var.n) || !p1f.a(this.r, u50Var.r) || !p1f.a(this.s, u50Var.s) || !p1f.a(this.w, u50Var.w) || !p1f.a(this.x, u50Var.x)) {
             return false;
         }
         return true;
@@ -60,29 +60,29 @@ public final class u50 extends c4 {
         String valueOf9 = String.valueOf(this.r);
         String valueOf10 = String.valueOf(this.s);
         String valueOf11 = String.valueOf(this.w);
-        StringBuilder l = utb.l("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
-        ny6.u(l, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
-        ny6.u(l, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
-        ny6.u(l, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
-        ny6.u(l, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
+        StringBuilder l = ttb.l("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
+        my6.u(l, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
+        my6.u(l, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
+        my6.u(l, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
+        my6.u(l, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
         return z00.k(l, valueOf11, "}");
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 2, this.a, i);
-        w4f.k(parcel, 3, this.b, i);
-        w4f.k(parcel, 4, this.c, i);
-        w4f.k(parcel, 5, this.d, i);
-        w4f.k(parcel, 6, this.e, i);
-        w4f.k(parcel, 7, this.f, i);
-        w4f.k(parcel, 8, this.h, i);
-        w4f.k(parcel, 9, this.n, i);
-        w4f.k(parcel, 10, this.r, i);
-        w4f.k(parcel, 11, this.s, i);
-        w4f.k(parcel, 12, this.w, i);
-        w4f.k(parcel, 13, this.x, i);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        v4f.k(parcel, 3, this.b, i);
+        v4f.k(parcel, 4, this.c, i);
+        v4f.k(parcel, 5, this.d, i);
+        v4f.k(parcel, 6, this.e, i);
+        v4f.k(parcel, 7, this.f, i);
+        v4f.k(parcel, 8, this.h, i);
+        v4f.k(parcel, 9, this.n, i);
+        v4f.k(parcel, 10, this.r, i);
+        v4f.k(parcel, 11, this.s, i);
+        v4f.k(parcel, 12, this.w, i);
+        v4f.k(parcel, 13, this.x, i);
+        v4f.s(parcel, r);
     }
 }

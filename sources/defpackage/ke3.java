@@ -1,9 +1,9 @@
 package defpackage;
-public final class ke3 implements jw7 {
-    public final iw7 a;
+public final class ke3 implements iw7 {
+    public final hw7 a;
     public final long b;
     public final long c;
-    public final rib d;
+    public final qib d;
     public byte e;
     public long f;
     public long h;
@@ -13,15 +13,15 @@ public final class ke3 implements jw7 {
     public long w;
     public long x;
 
-    public ke3(rib ribVar, long j, long j2, long j3, long j4, boolean z) {
+    public ke3(qib qibVar, long j, long j2, long j3, long j4, boolean z) {
         boolean z2;
         if (j >= 0 && j2 > j) {
             z2 = true;
         } else {
             z2 = false;
         }
-        w2f.f(z2);
-        this.d = ribVar;
+        v2f.f(z2);
+        this.d = qibVar;
         this.b = j;
         this.c = j2;
         if (j3 != j2 - j && !z) {
@@ -30,11 +30,11 @@ public final class ke3 implements jw7 {
             this.f = j4;
             this.e = (byte) 4;
         }
-        this.a = new iw7();
+        this.a = new hw7();
     }
 
     @Override
-    public final k4a D() {
+    public final j4a D() {
         if (this.f != 0) {
             return new je3(this);
         }
@@ -48,7 +48,7 @@ public final class ke3 implements jw7 {
 
     @Override
     public final void p0(long j) {
-        this.n = hic.j(j, 0L, this.f - 1);
+        this.n = gic.j(j, 0L, this.f - 1);
         this.e = (byte) 2;
         this.r = this.b;
         this.s = this.c;

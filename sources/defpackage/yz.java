@@ -12,10 +12,10 @@ public final class yz implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public yz(Context context, stb stbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
+    public yz(Context context, rtb rtbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
         this.a = (byte) 2;
         this.c = context;
-        this.d = stbVar;
+        this.d = rtbVar;
         this.b = j;
         this.f = starGift;
         this.e = arrayList;

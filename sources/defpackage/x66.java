@@ -1,6 +1,11 @@
 package defpackage;
-public abstract class x66 {
-    public abstract void a(e76 e76Var);
 
-    public abstract void b(e76 e76Var);
+import android.app.Activity;
+public final class x66 {
+    public final Activity a;
+
+    public x66(Activity activity) {
+        u2f.i(activity, "Activity must not be null");
+        this.a = activity;
+    }
 }

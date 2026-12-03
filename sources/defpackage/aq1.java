@@ -17,7 +17,7 @@ public final class aq1 implements Runnable {
     public final void run() {
         ns1 ns1Var;
         ld2 ld2Var;
-        t87 primaryMessageObject;
+        s87 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         bw1 bw1Var = this.b;
@@ -53,7 +53,7 @@ public final class aq1 implements Runnable {
                 bw1Var.F5();
                 return;
             case 3:
-                w3c f0 = w3c.f0(-bw1Var.l6, 0L);
+                v3c f0 = v3c.f0(-bw1Var.l6, 0L);
                 f0.E = bw1Var;
                 bw1Var.presentFragment(f0);
                 return;
@@ -84,7 +84,7 @@ public final class aq1 implements Runnable {
                 return;
             default:
                 if (bw1Var.getParentLayout() != null) {
-                    r5c.M0(bw1Var);
+                    q5c.M0(bw1Var);
                     return;
                 }
                 return;

@@ -1,25 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class lya implements DialogInterface.OnDismissListener {
+public final class lya implements Runnable {
     public final byte a;
-    public final q0b b;
+    public final p0b b;
 
-    public lya(q0b q0bVar, byte b) {
+    public lya(p0b p0bVar, byte b) {
         this.a = b;
-        this.b = q0bVar;
+        this.b = p0bVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        q0b q0bVar = this.b;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                q0bVar.b2.setLoading(false);
+                p0bVar.V1();
+                return;
+            case 1:
+                p0bVar.onBackPressed();
                 return;
             default:
-                q0bVar.b2.setLoading(false);
+                new qh5(p0bVar.getContext()).show();
                 return;
         }
     }

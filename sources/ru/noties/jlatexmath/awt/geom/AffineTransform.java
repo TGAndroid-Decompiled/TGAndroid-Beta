@@ -49,7 +49,7 @@ public class AffineTransform implements Cloneable {
         if (affineTransform != null) {
             return affineTransform;
         }
-        knb.g("Cannot restore root transform instance");
+        jnb.g("Cannot restore root transform instance");
         return null;
     }
 

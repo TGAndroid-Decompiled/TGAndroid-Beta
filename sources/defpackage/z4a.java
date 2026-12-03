@@ -1,102 +1,60 @@
 package defpackage;
 
-import java.util.List;
-public final class z4a {
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class z4a implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final List b;
-    public final v7c[] c;
-    public final jx4 d;
+    public final x6a b;
 
-    public z4a(List list, byte b) {
+    public z4a(x6a x6aVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = list;
-                this.c = new v7c[list.size()];
-                jx4 jx4Var = new jx4(new ezb(this, (byte) 6));
-                this.d = jx4Var;
-                jx4Var.o(3);
-                return;
-            default:
-                this.b = list;
-                this.c = new v7c[list.size()];
-                this.d = new jx4(new jk9(this, (byte) 23));
-                return;
-        }
+        this.b = x6aVar;
     }
 
-    public final void a(long j, d38 d38Var) {
-        if (d38Var.a() >= 9) {
-            int m = d38Var.m();
-            int m2 = d38Var.m();
-            int A = d38Var.A();
-            if (m == 434 && m2 == 1195456820 && A == 3) {
-                this.d.a(j, d38Var);
-            }
-        }
-    }
-
-    public final void b(ha4 ha4Var, jcc jccVar) {
-        boolean z;
-        boolean z2;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        List list = this.b;
-        v7c[] v7cVarArr = this.c;
+        x6a x6aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < v7cVarArr.length; i++) {
-                    jccVar.a();
-                    jccVar.b();
-                    v7c e0 = ha4Var.e0(jccVar.d, 3);
-                    dr4 dr4Var = (dr4) list.get(i);
-                    String str = dr4Var.t;
-                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    w2f.h(z, "Invalid closed caption MIME type provided: %s", str);
-                    String str2 = dr4Var.a;
-                    if (str2 == null) {
-                        jccVar.b();
-                        str2 = jccVar.e;
-                    }
-                    cr4 cr4Var = new cr4();
-                    cr4Var.a = str2;
-                    cr4Var.r = jk7.n("video/mp2t");
-                    cr4Var.s = jk7.n(str);
-                    cr4Var.e = dr4Var.e;
-                    cr4Var.d = dr4Var.d;
-                    cr4Var.S = dr4Var.T;
-                    cr4Var.v = dr4Var.w;
-                    utb.v(cr4Var, e0);
-                    v7cVarArr[i] = e0;
+                x6aVar.getClass();
+                x6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                r5a r5aVar = x6aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x6aVar.setTranslationY((1.0f - floatValue) * ol.M(8.0f));
+                View view = x6aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
+                h82 h82Var = x6aVar.o0;
+                if (h82Var != null) {
+                    h82Var.setAlpha(floatValue * floatValue);
+                }
+                r5aVar.setAlpha(floatValue);
+                r5aVar.invalidate();
+                x6aVar.invalidate();
+                return;
+            case 2:
+                x6aVar.l();
                 return;
             default:
-                for (int i2 = 0; i2 < v7cVarArr.length; i2++) {
-                    jccVar.a();
-                    jccVar.b();
-                    v7c e02 = ha4Var.e0(jccVar.d, 3);
-                    dr4 dr4Var2 = (dr4) list.get(i2);
-                    String str3 = dr4Var2.t;
-                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    w2f.h(z2, "Invalid closed caption MIME type provided: %s", str3);
-                    cr4 cr4Var2 = new cr4();
-                    jccVar.b();
-                    cr4Var2.a = jccVar.e;
-                    cr4Var2.r = jk7.n("video/mp2t");
-                    cr4Var2.s = jk7.n(str3);
-                    cr4Var2.e = dr4Var2.e;
-                    cr4Var2.d = dr4Var2.d;
-                    cr4Var2.S = dr4Var2.T;
-                    cr4Var2.v = dr4Var2.w;
-                    utb.v(cr4Var2, e02);
-                    v7cVarArr[i2] = e02;
+                View view2 = x6aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = wtb.v(wtb.v0(wtb.G8, x6aVar.a1), lo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = x6aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                h82 h82Var2 = x6aVar.o0;
+                if (h82Var2 != null) {
+                    h82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    return;
                 }
                 return;
         }

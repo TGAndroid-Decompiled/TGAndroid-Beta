@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class wye {
-    public static e66 a(ku4 ku4Var) {
-        kj5 kj5Var = kj5.d;
-        ?? obj = new Object();
-        obj.a = ku4Var;
-        obj.b = kj5Var;
-        return obj;
+public final class wye implements wv7 {
+    public static final wye a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
     }
 
-    public static pmb b(ku4 ku4Var) {
-        ku4Var.getClass();
-        return new pmb(ku4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

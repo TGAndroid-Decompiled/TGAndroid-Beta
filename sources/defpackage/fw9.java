@@ -1,55 +1,12 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
-public final class fw9 implements TextureView.SurfaceTextureListener {
-    public final ow9 a;
-
-    public fw9(ow9 ow9Var) {
-        this.a = ow9Var;
-    }
-
+import android.view.View;
+public final class fw9 extends im0 {
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        ow9 ow9Var = this.a;
-        ow9Var.r0 = surface;
-        ow9Var.v();
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ow9 ow9Var = this.a;
-        Surface surface = ow9Var.r0;
-        ow9Var.r0 = null;
-        ce6 ce6Var = new ce6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (ow9Var.s0 && sharedInstance != null) {
-            ow9Var.s0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, ce6Var);
-        } else {
-            ow9Var.s0 = false;
-            ce6Var.run();
-        }
-        return false;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        ow9 ow9Var = this.a;
-        if (!ow9Var.u0) {
-            ow9Var.u0 = true;
-            ol.r(ow9Var.M0);
-            ow9Var.w.setVisibility(8);
-            ow9Var.x.setVisibility(8);
-            ow9Var.p();
-            ow9Var.j();
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public final gm0 c(View view, yl0 yl0Var, boolean z) {
+        gm0 c = super.c(view, yl0Var, z);
+        c.P = new q25(ol.O(1.1f), (Math.round(68.85f) << 24) | 16777215, ol.O(1.05f), (Math.round(58.65f) << 24) | 16777215, ol.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

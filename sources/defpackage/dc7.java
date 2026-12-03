@@ -1,29 +1,19 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class dc7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+public final class dc7 implements RequestDelegate {
     public final byte a;
-    public final zg7 b;
-    public final TLRPC.Updates c;
-    public final boolean d;
+    public final yg7 b;
+    public final int c;
 
-    public dc7(zg7 zg7Var, TLRPC.Updates updates, boolean z, byte b) {
+    public dc7(yg7 yg7Var, int i, byte b) {
         this.a = b;
-        this.b = zg7Var;
-        this.c = updates;
-        this.d = z;
+        this.b = yg7Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.X3(this.c, this.d);
-                return;
-            default:
-                Utilities.d.c(new dc7(this.b, this.c, this.d, (byte) 0));
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r22, org.telegram.tgnet.TLRPC.TL_error r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc7.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

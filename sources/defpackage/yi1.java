@@ -31,7 +31,7 @@ public final class yi1 implements Runnable {
                 hj1Var.j0(false, true);
                 hj1Var.f.n(null, null, hj1Var.w, null);
                 hj1Var.n.setAnimation(hj1Var.L);
-                hj1Var.L.H(0);
+                hj1Var.L.I(0);
                 return;
             default:
                 hj1Var.l0 = true;

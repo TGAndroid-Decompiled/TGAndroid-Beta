@@ -1,39 +1,17 @@
 package defpackage;
+public final class sxd implements wv7 {
+    public static final sxd a = new Object();
 
-import java.io.Serializable;
-public final class sxd extends uwd implements Serializable {
-    public final uwd a;
-
-    public sxd(uwd uwdVar) {
-        this.a = uwdVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
     }
 
     @Override
-    public final uwd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        if (obj instanceof sxd) {
-            return this.a.equals(((sxd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

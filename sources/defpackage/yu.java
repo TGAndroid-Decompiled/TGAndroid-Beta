@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class yu extends FrameLayout implements yrb {
+public final class yu extends FrameLayout implements xrb {
     public final ru a;
     public final vu b;
     public nw c;
@@ -40,7 +40,7 @@ public final class yu extends FrameLayout implements yrb {
         vu vuVar = new vu(this);
         this.b = vuVar;
         ruVar.setAdapter(vuVar);
-        addView(ruVar, tye.c(-2.0f, -1));
+        addView(ruVar, sye.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -110,7 +110,7 @@ public final class yu extends FrameLayout implements yrb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -146,7 +146,7 @@ public final class yu extends FrameLayout implements yrb {
                 int M2 = ol.M(18.0f) + ol.M(i5 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = op8.B(18.0f, M2, size);
+                i3 = np8.B(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -171,7 +171,7 @@ public final class yu extends FrameLayout implements yrb {
             if (n != null) {
                 int height = yuVar.c.d.getHeight() + ol.M(4.0f);
                 yuVar.n = height;
-                measuredHeight = dn9.w(4.0f, height, measuredHeight);
+                measuredHeight = cn9.w(4.0f, height, measuredHeight);
                 nw nwVar = yuVar.c;
                 nwVar.s = yuVar.f;
                 nwVar.w = yuVar.h;
@@ -181,7 +181,7 @@ public final class yu extends FrameLayout implements yrb {
             TL_iv.pageBlockCollage pageblockcollage3 = yuVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (yuVar.x.H) {
-                alignment = g6b.a();
+                alignment = f6b.a();
             }
             nw n2 = o.n(oVar, yuVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, yuVar.x);
             yuVar.d = n2;

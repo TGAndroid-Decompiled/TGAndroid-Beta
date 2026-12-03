@@ -3,7 +3,7 @@ package defpackage;
 import android.net.Uri;
 import android.os.SystemClock;
 import java.util.HashMap;
-public final class id3 implements jl5 {
+public final class id3 implements il5 {
     public final ld3 a;
 
     public id3(ld3 ld3Var) {
@@ -22,8 +22,8 @@ public final class id3 implements jl5 {
         ld3 ld3Var = this.a;
         HashMap hashMap = ld3Var.d;
         if (ld3Var.J == null) {
-            pk5 pk5Var = ld3Var.y;
-            if (pk5Var != null && pk5Var.k) {
+            ok5 ok5Var = ld3Var.y;
+            if (ok5Var != null && ok5Var.k) {
                 z2 = true;
             } else {
                 z2 = false;
@@ -31,9 +31,9 @@ public final class id3 implements jl5 {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             kd3 kd3Var = (kd3) hashMap.get(uri);
             kd3Var.getClass();
-            ll5 ll5Var = kd3Var.a;
-            int size = ll5Var.b.size();
-            vfc n = vs5.q(ll5Var.b.values()).n();
+            kl5 kl5Var = kd3Var.a;
+            int size = kl5Var.b.size();
+            ufc n = us5.q(kl5Var.b.values()).n();
             int i = 0;
             while (n.hasNext()) {
                 if (ld3Var.e(elapsedRealtime, (Uri) n.next())) {
@@ -41,28 +41,28 @@ public final class id3 implements jl5 {
                 }
             }
             int size2 = ld3Var.E.size();
-            hs5 listIterator = ld3Var.E.listIterator(0);
+            gs5 listIterator = ld3Var.E.listIterator(0);
             int i2 = 0;
             while (listIterator.hasNext()) {
-                ll5 ll5Var2 = (ll5) listIterator.next();
+                kl5 kl5Var2 = (kl5) listIterator.next();
                 if (z2) {
-                    f = ld3Var.e(elapsedRealtime, ll5Var2.b());
+                    f = ld3Var.e(elapsedRealtime, kl5Var2.b());
                 } else {
-                    f = ld3Var.f(ll5Var2, elapsedRealtime);
+                    f = ld3Var.f(kl5Var2, elapsedRealtime);
                 }
                 if (f) {
                     i2++;
                 }
             }
-            ge6 ge6Var = new ge6(z2, size, i, size2, i2);
+            fe6 fe6Var = new fe6(z2, size, i, size2, i2);
             ld3Var.c.getClass();
-            he6 u3 = rdf.u3(ge6Var, ldVar);
+            ge6 u3 = qdf.u3(fe6Var, ldVar);
             if (u3 != null) {
                 long j = u3.b;
                 if (z2 && u3.a == 1) {
-                    pk5 pk5Var2 = ld3Var.y;
-                    pk5Var2.getClass();
-                    return pk5Var2.a(j);
+                    ok5 ok5Var2 = ld3Var.y;
+                    ok5Var2.getClass();
+                    return ok5Var2.a(j);
                 }
                 kd3 kd3Var2 = (kd3) hashMap.get(uri);
                 if (kd3Var2 != null) {

@@ -1,43 +1,17 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class pbd extends cbd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    hbd.b(parcel);
-                    b((Bundle) hbd.a(parcel));
-                    return true;
-                }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                hbd.b(parcel);
-                d((Bundle) hbd.a(parcel));
-                return true;
-            }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            hbd.b(parcel);
-            c((Bundle) hbd.a(parcel));
-            return true;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        hbd.b(parcel);
-        e((Bundle) hbd.a(parcel));
-        return true;
+import android.content.Context;
+public final class pbd implements rl4 {
+    public static final ji0 b = new ji0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final kad a;
+
+    public pbd(Context context, kad kadVar, f43 f43Var, ibd ibdVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = kadVar;
+        cz5 cz5Var = new cz5();
+        pe3 pe3Var = cr3.a;
+        jke.c(cz5Var, ym6.a);
     }
-
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
 }

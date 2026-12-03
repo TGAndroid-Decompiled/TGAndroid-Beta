@@ -2,36 +2,25 @@ package defpackage;
 
 import org.telegram.messenger.voip.VideoCapturerDevice;
 public final class hkc implements Runnable {
-    public final byte a = 0;
+    public final byte a;
     public final VideoCapturerDevice b;
-    public final long c;
-    public final int d;
 
-    public hkc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+    public hkc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
         this.b = videoCapturerDevice;
-        this.d = i;
-        this.c = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        long j = this.c;
         VideoCapturerDevice videoCapturerDevice = this.b;
         switch (b) {
             case 0:
-                VideoCapturerDevice.j(videoCapturerDevice, i, j);
+                videoCapturerDevice.lambda$onDestroy$8();
                 return;
             default:
-                VideoCapturerDevice.i(videoCapturerDevice, i, j);
+                videoCapturerDevice.lambda$onDestroy$9();
                 return;
         }
-    }
-
-    public hkc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
-        this.b = videoCapturerDevice;
-        this.c = j;
-        this.d = i;
     }
 }

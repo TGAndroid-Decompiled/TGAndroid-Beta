@@ -1,33 +1,7 @@
 package defpackage;
 
-import android.os.IBinder;
+import android.os.Binder;
 import android.os.IInterface;
-import android.os.Parcel;
-public final class yo5 implements ap5, IInterface {
-    public final IBinder a;
-
-    public yo5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final Parcel a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.a.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+public abstract class yo5 extends Binder implements zo5, IInterface {
+    public static final int a = 0;
 }

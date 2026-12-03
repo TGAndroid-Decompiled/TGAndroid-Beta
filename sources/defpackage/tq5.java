@@ -1,59 +1,36 @@
 package defpackage;
+public final class tq5 implements Runnable {
+    public final byte a;
+    public final wq5 b;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-public final class tq5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final cr5 i;
-
-    public tq5(cr5 cr5Var, String str, File file, String str2, int i) {
-        this.i = cr5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public tq5(wq5 wq5Var, byte b) {
+        this.a = b;
+        this.b = wq5Var;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wq5 wq5Var = this.b;
+        switch (b) {
+            case 0:
+                br5 br5Var = wq5Var.h;
+                ThreadLocal threadLocal = br5.I;
+                br5Var.R(true);
                 return;
-            }
+            case 1:
+                wq5Var.h.u.remove(wq5Var.a.e);
+                ol.d3(new tq5(wq5Var, (byte) 3));
+                return;
+            case 2:
+                br5 br5Var2 = wq5Var.h;
+                ThreadLocal threadLocal2 = br5.I;
+                br5Var2.R(true);
+                return;
+            default:
+                pq5 pq5Var = wq5Var.a;
+                ds7.f(pq5Var.o).k(144, pq5Var.e, 1);
+                return;
         }
-        this.g = elapsedRealtime;
-        Utilities.d.c(new sq5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tq5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        ol.d3(new le4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        ol.d3(new le4(this.i, this, i, (byte) 4));
     }
 }

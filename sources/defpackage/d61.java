@@ -13,7 +13,7 @@ public final class d61 extends pg0 {
         super(false);
         c61 c61Var = new c61(bArr);
         this.a = c61Var;
-        w2f.f(bArr.length > 0);
+        v2f.f(bArr.length > 0);
     }
 
     @Override

@@ -19,15 +19,15 @@ public final class y42 extends AnimatorListenerAdapter {
                 ((b52) z42Var.d).V.e();
                 return;
             default:
-                ln4 ln4Var = z42Var.b;
-                ln4Var.setAlpha(1.0f);
-                ad9.w0(ln4Var);
-                ((b52) z42Var.d).Y.K.removeView(ln4Var);
+                kn4 kn4Var = z42Var.b;
+                kn4Var.setAlpha(1.0f);
+                zc9.w0(kn4Var);
+                ((b52) z42Var.d).Y.K.removeView(kn4Var);
                 return;
         }
     }
 
-    public y42(z42 z42Var, ad9 ad9Var) {
+    public y42(z42 z42Var, zc9 zc9Var) {
         this.b = z42Var;
     }
 }

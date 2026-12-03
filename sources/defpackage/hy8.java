@@ -3,18 +3,18 @@ package defpackage;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class hy8 implements eoc {
-    public final oy8 a;
+public final class hy8 implements doc {
+    public final rv8 a;
 
-    public hy8(oy8 oy8Var) {
-        this.a = oy8Var;
+    public hy8(rv8 rv8Var) {
+        this.a = rv8Var;
     }
 
     @Override
     public final void a(int i) {
         boolean z;
-        oy8 oy8Var = this.a;
-        int i2 = oy8Var.p1;
+        rv8 rv8Var = this.a;
+        int i2 = rv8Var.p1;
         int i3 = 0;
         if (i >= i2) {
             z = true;
@@ -22,58 +22,52 @@ public final class hy8 implements eoc {
             z = false;
         }
         if (i != i2) {
-            oy8Var.p1 = i;
+            rv8Var.p1 = i;
         }
-        ig7 ig7Var = oy8Var.T0;
-        if (ig7Var != null) {
-            ny8 ny8Var = oy8Var.E0;
-            if (ny8Var != null) {
-                i3 = ny8Var.j();
+        hg7 hg7Var = rv8Var.T0;
+        if (hg7Var != null) {
+            my8 my8Var = rv8Var.E0;
+            if (my8Var != null) {
+                i3 = my8Var.j();
             }
-            ig7Var.b(i - i3, z);
+            hg7Var.b(i - i3, z);
         }
     }
 
     @Override
     public final void b(float f, int i, int i2) {
-        dr5 dr5Var;
-        oy8 oy8Var = this.a;
-        oy8Var.B(f, i);
+        cr5 cr5Var;
+        rv8 rv8Var = this.a;
+        rv8Var.B(f, i);
         if (i2 == 0) {
-            int k = oy8Var.E0.k(i);
-            if (oy8Var.j1) {
-                k--;
-            }
-            oy8Var.getCurrentItemView();
-            int childCount = oy8Var.getChildCount();
+            int k = rv8Var.E0.k(i);
+            rv8Var.getCurrentItemView();
+            int childCount = rv8Var.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = oy8Var.getChildAt(i3);
+                View childAt = rv8Var.getChildAt(i3);
                 if (childAt instanceof af0) {
-                    ny8 ny8Var = oy8Var.E0;
-                    int k2 = ny8Var.k(ny8Var.d.indexOf(childAt));
-                    if (oy8Var.j1) {
-                        k2--;
-                    }
+                    my8 my8Var = rv8Var.E0;
+                    int k2 = my8Var.k(my8Var.d.indexOf(childAt));
                     ImageReceiver imageReceiver = ((af0) childAt).getImageReceiver();
                     boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < oy8Var.X0.size()) {
+                    if (k2 >= 0 && k2 < rv8Var.X0.size()) {
                         if (k2 == k) {
                             if (!z) {
                                 imageReceiver.u0 = true;
                                 imageReceiver.w0(false);
                             }
-                            dr5 dr5Var2 = (dr5) oy8Var.X0.get(k2);
-                            if (dr5Var2 != null) {
-                                qe4 H = qe4.H(oy8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = dr5Var2.f;
+                            cr5 cr5Var2 = (cr5) rv8Var.X0.get(k2);
+                            if (cr5Var2 != null) {
+                                pe4 H = pe4.H(rv8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = cr5Var2.f;
                                 if (tL_fileLocationToBeDeprecated != null) {
-                                    qe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
+                                    pe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
                                 }
                             }
                         } else if (z) {
                             sm m = imageReceiver.m();
-                            if (m != null && (dr5Var = (dr5) oy8Var.X0.get(k2)) != null) {
-                                m.y(dr5Var.j, false, true);
+                            if (m != null && (cr5Var = (cr5) rv8Var.X0.get(k2)) != null) {
+                                m.y(cr5Var.j, false, true);
                             }
                             imageReceiver.u0 = false;
                             imageReceiver.x0();

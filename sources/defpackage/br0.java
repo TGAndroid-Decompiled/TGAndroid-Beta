@@ -25,27 +25,27 @@ public abstract class br0 extends View {
     public int f;
     public int h;
     public int n;
-    public oa6 r;
-    public final ka6 s;
+    public na6 r;
+    public final ja6 s;
     public zq0 w;
     public final int x;
-    public final stb y;
+    public final rtb y;
 
-    public br0(int i, stb stbVar, Context context) {
+    public br0(int i, rtb rtbVar, Context context) {
         super(context);
-        this.s = new ka6(this);
+        this.s = new ja6(this);
         this.I = ol.M(4.0f);
         this.x = i;
-        this.y = stbVar;
+        this.y = rtbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int v0 = xtb.v0(xtb.i6, stbVar);
-        int i2 = mka.T0;
+        int v0 = wtb.v0(wtb.i6, rtbVar);
+        int i2 = lka.T0;
         this.L = i2;
-        eg0 Y = xtb.Y(v0, i2, i2);
+        eg0 Y = wtb.Y(v0, i2, i2);
         this.K = Y;
         Y.setCallback(this);
     }
@@ -94,7 +94,7 @@ public abstract class br0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = ol.M(2.0f) + this.E;
-        Drawable k = xtb.q3.k();
+        Drawable k = wtb.q3.k();
         if (k != null) {
             k.setBounds(width, M, this.e + width, this.f + M);
             k.draw(canvas);
@@ -107,26 +107,26 @@ public abstract class br0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        stb stbVar = this.y;
-        if (stbVar != null) {
-            drawable = stbVar.getDrawable("drawableMsgInMedia");
+        rtb rtbVar = this.y;
+        if (rtbVar != null) {
+            drawable = rtbVar.getDrawable("drawableMsgInMedia");
         } else {
             drawable = null;
         }
         if (drawable == null) {
-            drawable = xtb.P0("drawableMsgInMedia");
+            drawable = wtb.P0("drawableMsgInMedia");
         }
-        s77 s77Var = (s77) drawable;
-        s77Var.o((int) getY(), i, i2);
-        s77Var.setBounds(width, 0, this.e + width, this.f);
-        s77Var.draw(canvas);
+        r77 r77Var = (r77) drawable;
+        r77Var.o((int) getY(), i, i2);
+        r77Var.setBounds(width, 0, this.e + width, this.f);
+        r77Var.draw(canvas);
         eg0 eg0Var = this.K;
         if (eg0Var != null) {
             int i3 = this.L;
-            int i4 = mka.T0;
+            int i4 = lka.T0;
             if (i3 != i4) {
                 this.L = i4;
-                xtb.E1(eg0Var, i4, i4);
+                wtb.E1(eg0Var, i4, i4);
             }
             eg0Var.setBounds(ol.M(2.0f) + width, ol.M(2.0f), (this.e + width) - ol.M(2.0f), this.f - ol.M(2.0f));
             eg0Var.draw(canvas);
@@ -136,8 +136,8 @@ public abstract class br0 extends View {
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(width + i5, i5, this.e - (i5 << 1), f2);
         imageReceiver.h(canvas, null);
-        xtb.o2.setColor(xtb.v0(xtb.Vc, stbVar));
-        xtb.o2.linkColor = xtb.v0(xtb.Xc, stbVar);
+        wtb.o2.setColor(wtb.v0(wtb.Vc, rtbVar));
+        wtb.o2.linkColor = wtb.v0(wtb.Xc, rtbVar);
         canvas.save();
         if (this.G) {
             f = 14.0f;

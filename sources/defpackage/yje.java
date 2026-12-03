@@ -1,17 +1,19 @@
 package defpackage;
-public final class yje implements xv7 {
-    public static final yje a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class yje {
+    public static final Comparator a;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(yje.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = tje.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

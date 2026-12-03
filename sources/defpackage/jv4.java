@@ -1,4 +1,4 @@
 package defpackage;
-public interface jv4 {
-    t31 a(b41 b41Var);
+public interface jv4 extends av4 {
+    int getArity();
 }

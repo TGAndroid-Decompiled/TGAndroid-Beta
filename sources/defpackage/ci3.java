@@ -19,9 +19,9 @@ public final class ci3 implements Runnable {
                 ni3Var.p(true, false);
                 return;
             case 1:
-                fk5 fk5Var = ni3Var.K;
-                if (fk5Var != null) {
-                    fk5Var.f(true);
+                ek5 ek5Var = ni3Var.K;
+                if (ek5Var != null) {
+                    ek5Var.f(true);
                 }
                 ni3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 return;

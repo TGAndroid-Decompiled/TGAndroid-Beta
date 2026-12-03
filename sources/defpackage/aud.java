@@ -1,28 +1,36 @@
 package defpackage;
-public final class aud extends qid {
-    public static final aud n = new aud(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
 
-    public aud(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class aud extends c4 {
+    public static final Parcelable.Creator<aud> CREATOR = new rrd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public static defpackage.aud c(int r19, java.lang.Object[] r20, defpackage.wp r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aud.c(int, java.lang.Object[], wp):aud");
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aud.get(java.lang.Object):java.lang.Object");
+    public aud(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final int size() {
-        return this.h;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

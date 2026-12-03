@@ -1,17 +1,28 @@
 package defpackage;
-public final class dge implements xv7 {
-    public static final dge a = new Object();
+public final class dge extends ufc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+    public dge(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        u95.m();
+        return null;
     }
 }

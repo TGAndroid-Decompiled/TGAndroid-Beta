@@ -1,18 +1,31 @@
 package defpackage;
-public final class dp8 implements n93 {
-    public final n93 a;
 
-    public dp8(n93 n93Var) {
-        this.a = n93Var;
+import android.content.Context;
+import android.content.SharedPreferences;
+public final class dp8 extends w26 implements ju4 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
+
+    public dp8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
     @Override
-    public final Object a(av4 av4Var, xy2 xy2Var) {
-        return this.a.a(new cp8(av4Var, null, (byte) 0), xy2Var);
-    }
-
-    @Override
-    public final fp4 getData() {
-        return this.a.getData();
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return hoe.a(context, ((String) ((f66) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
+        }
     }
 }

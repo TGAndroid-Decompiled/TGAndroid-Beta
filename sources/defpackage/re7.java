@@ -1,29 +1,32 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class re7 implements Runnable {
-    public final byte a;
-    public final lg7 b;
-    public final TLRPC.TL_error c;
+    public final yg7 a;
+    public final TLRPC.TL_messages_dialogs b;
+    public final ArrayList c;
+    public final TLRPC.TL_messages_dialogs d;
+    public final byte e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final Runnable r;
 
-    public re7(lg7 lg7Var, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = lg7Var;
-        this.c = tL_error;
+    public re7(yg7 yg7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
+        this.a = yg7Var;
+        this.b = tL_messages_dialogs;
+        this.c = arrayList;
+        this.d = tL_messages_dialogs2;
+        this.e = i;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = arrayList4;
+        this.r = runnable;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        lg7 lg7Var = this.b;
-        switch (b) {
-            case 0:
-                lg7Var.b(tL_error);
-                return;
-            default:
-                lg7Var.b(tL_error);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.re7.run():void");
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
+public final class lc8 extends d6 {
+    public final qc8 a;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class lc8 extends a {
-    public final rc8 I1;
-
-    public lc8(rc8 rc8Var, Activity activity) {
-        super(activity, null);
-        this.I1 = rc8Var;
+    public lc8(qc8 qc8Var) {
+        this.a = qc8Var;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.I1.b.invalidate();
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.dismiss();
+        }
     }
 }

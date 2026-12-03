@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-public final class os extends e implements as7 {
-    public mc9 a;
+public final class os extends e implements zr7 {
+    public lc9 a;
     public ns b;
     public boolean c;
     public TLRPC.GlobalPrivacySettings d;
@@ -31,17 +31,17 @@ public final class os extends e implements as7 {
         ArrayList arrayList2 = this.h;
         arrayList.addAll(arrayList2);
         arrayList2.clear();
-        arrayList2.add(new ms(0, 0, pf6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new ms(1, 1, pf6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new ms(2, 2, pf6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        arrayList2.add(new ms(0, 0, of6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new ms(1, 1, of6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new ms(2, 2, of6.N0("ArchiveSettingUnmutedFoldersInfo")));
         if (getMessagesController().T0().size() > 1) {
-            arrayList2.add(new ms(0, 3, pf6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new ms(1, 4, pf6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new ms(2, 5, pf6.N0("ArchiveSettingUnmutedChatsInfo")));
+            arrayList2.add(new ms(0, 3, of6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new ms(1, 4, of6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new ms(2, 5, of6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        arrayList2.add(new ms(0, 6, pf6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new ms(1, 7, pf6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new ms(2, 8, pf6.N0("ArchiveAndMuteInfo")));
+        arrayList2.add(new ms(0, 6, of6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new ms(1, 7, of6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new ms(2, 8, of6.N0("ArchiveAndMuteInfo")));
         ns nsVar = this.b;
         if (nsVar == null) {
             return;
@@ -57,28 +57,28 @@ public final class os extends e implements as7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(pf6.M0(2131754128, null));
+        this.simpleActionBar.setTitle(of6.M0(2131754128, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        mc9 mc9Var = new mc9(context, null);
-        this.a = mc9Var;
-        mc9Var.y1();
+        lc9 lc9Var = new lc9(context, null);
+        this.a = lc9Var;
+        lc9Var.y1();
         this.a.setLayoutManager(new ls((byte) 0, 1, false));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        mc9 mc9Var2 = this.a;
+        lc9 lc9Var2 = this.a;
         ns nsVar = new ns(this);
         this.b = nsVar;
-        mc9Var2.setAdapter(nsVar);
+        lc9Var2.setAdapter(nsVar);
         yd3 yd3Var = new yd3();
         yd3Var.n(350L);
         yd3Var.o(j63.h);
         yd3Var.C = false;
         yd3Var.m = false;
         this.a.setItemAnimator(yd3Var);
-        frameLayout.addView(this.a, tye.c(-1.0f, -1));
+        frameLayout.addView(this.a, sye.c(-1.0f, -1));
         this.a.setOnItemClickListener(new u(this, (byte) 3));
         getContactsController().B();
         TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
@@ -92,7 +92,7 @@ public final class os extends e implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.k0) {
+        if (i == ds7.k0) {
             TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
             this.d = globalPrivacySettings;
             if (globalPrivacySettings == null) {
@@ -108,24 +108,24 @@ public final class os extends e implements as7 {
                         if (S < arrayList.size()) {
                             byte b = ((ms) arrayList.get(S)).d;
                             if (b == 1) {
-                                ((uqb) childAt).setChecked(this.d.keep_archived_unmuted);
+                                ((tqb) childAt).setChecked(this.d.keep_archived_unmuted);
                             } else if (b == 4) {
-                                ((uqb) childAt).setChecked(this.d.keep_archived_folders);
+                                ((tqb) childAt).setChecked(this.d.keep_archived_folders);
                             } else if (b == 7) {
-                                ((uqb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                                ((tqb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                             }
                         }
                     }
                 }
             }
             this.c = false;
-        } else if (i == es7.N2) {
+        } else if (i == ds7.N2) {
             Z(true);
         }
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -136,13 +136,13 @@ public final class os extends e implements as7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, es7.k0);
+        getNotificationCenter().b(this, ds7.k0);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.k0);
+        getNotificationCenter().n(this, ds7.k0);
         super.onFragmentDestroy();
         if (this.c) {
             TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();

@@ -1,7 +1,15 @@
 package defpackage;
-public final class ozb extends pzb {
+public class ozb extends ey5 {
+    public String e;
+
     @Override
-    public final String toString() {
-        return z00.k(new StringBuilder("<![CDATA["), this.e, "]]>");
+    public final ey5 s() {
+        this.e = null;
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return this.e;
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
+public final class rxe implements wv7 {
+    public static final rxe a = new Object();
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class rxe {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
 
-    public static boolean a(defpackage.l16 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rxe.a(l16, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

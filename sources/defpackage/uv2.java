@@ -50,9 +50,9 @@ public final class uv2 extends d6 {
             }
             contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new xl(contactsController, X1, (byte) 27), 6);
             i2 = ((e) yv2Var).currentAccount;
-            zg7.s1(i2).X3.edit().putInt("dialog_bar_vis3" + yv2Var.I, 3).commit();
+            yg7.s1(i2).X3.edit().putInt("dialog_bar_vis3" + yv2Var.I, 3).commit();
             yv2Var.getNotificationCenter().k(2, 1);
-            yv2Var.getNotificationCenter().k(es7.Q0, Long.valueOf(yv2Var.I));
+            yv2Var.getNotificationCenter().k(ds7.Q0, Long.valueOf(yv2Var.I));
             if (Y1 != null) {
                 if (textWithEntities != null && textWithEntities.text.length() > 0) {
                     Y1.flags2 |= 4194304;
@@ -62,8 +62,8 @@ public final class uv2 extends d6 {
                     Y1.note = null;
                 }
                 i3 = ((e) yv2Var).currentAccount;
-                pj7.a0(i3).l2(Y1, true);
-                yv2Var.getNotificationCenter().k(es7.E0, Long.valueOf(Y1.id), Y1);
+                oj7.a0(i3).l2(Y1, true);
+                yv2Var.getNotificationCenter().k(ds7.E0, Long.valueOf(Y1.id), Y1);
             }
             yv2Var.finishFragment();
             xv2 xv2Var = yv2Var.P;

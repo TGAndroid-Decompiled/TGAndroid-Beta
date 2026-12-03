@@ -1,10 +1,10 @@
 package defpackage;
 public interface ck {
-    void h(gx6 gx6Var);
+    void h(fx6 fx6Var);
 
     void j(ob3 ob3Var);
 
-    void k(t84 t84Var, n17 n17Var);
+    void k(t84 t84Var, m17 m17Var);
 
     void n(bk bkVar, int i, long j);
 
@@ -12,11 +12,11 @@ public interface ck {
 
     void onSeekStarted(bk bkVar);
 
-    void s(imc imcVar);
+    void s(hmc hmcVar);
 
     void u(f84 f84Var);
 
-    void w(bk bkVar, gx6 gx6Var);
+    void w(bk bkVar, fx6 fx6Var);
 
     void y(bk bkVar, int i);
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class cy implements ilb {
+public final class cy implements hlb {
     public final byte a;
     public final int b;
 

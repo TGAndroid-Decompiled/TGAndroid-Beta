@@ -1,187 +1,49 @@
 package defpackage;
-
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 public abstract class oke {
-    public static final char[] a;
-
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public static final jz2 a(jz2 jz2Var, jz2 jz2Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) jz2Var.fold(bool, new no2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) jz2Var2.fold(bool, new no2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return jz2Var.plus(jz2Var2);
+        }
+        no2 no2Var = new no2((byte) 3);
+        x44 x44Var = x44.a;
+        jz2 jz2Var3 = (jz2) jz2Var.fold(x44Var, no2Var);
+        jz2 jz2Var4 = jz2Var2;
+        if (booleanValue2) {
+            jz2Var4 = jz2Var2.fold(x44Var, new no2((byte) 4));
+        }
+        return jz2Var3.plus(jz2Var4);
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                i6e i6eVar = i6e.c;
-                sb.append(udf.a(new i6e(((String) obj).getBytes(qee.a))));
-                sb.append('\"');
-            } else if (obj instanceof i6e) {
-                sb.append(": \"");
-                sb.append(udf.a((i6e) obj));
-                sb.append('\"');
-            } else if (obj instanceof lde) {
-                sb.append(" {");
-                c((lde) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+    public static final jz2 b(rz2 rz2Var, jz2 jz2Var) {
+        jz2 a = a(rz2Var.c(), jz2Var, true);
+        pe3 pe3Var = cr3.a;
+        if (a != pe3Var && a.get(gl2.b) == null) {
+            return a.plus(pe3Var);
         }
+        return a;
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(lde ldeVar, StringBuilder sb, int i) {
-        int i2;
-        int i3;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = ldeVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i4 = 0;
-        while (true) {
-            i2 = 3;
-            if (i4 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i4];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
+    public static final xec c(wy2 wy2Var, jz2 jz2Var, Object obj) {
+        xec xecVar = null;
+        if ((wy2Var instanceof tz2) && jz2Var.get(yec.a) != null) {
+            tz2 tz2Var = (tz2) wy2Var;
+            while (true) {
+                if (!(tz2Var instanceof ar3) && (tz2Var = tz2Var.getCallerFrame()) != null) {
+                    if (tz2Var instanceof xec) {
+                        xecVar = (xec) tz2Var;
+                        break;
                     }
+                } else {
+                    break;
                 }
             }
-            i4++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null) {
-                i3 = i2;
-                if (method2.getReturnType().equals(List.class)) {
-                    a(sb, i, substring.substring(0, substring.length() - 4), lde.i(method2, ldeVar, new Object[0]));
-                    i2 = i3;
-                }
-            } else {
-                i3 = i2;
-            }
-            if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), lde.i(method, ldeVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object i5 = lde.i(method4, ldeVar, new Object[0]);
-                    if (method5 == null) {
-                        if (i5 instanceof Boolean) {
-                            if (!((Boolean) i5).booleanValue()) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Integer) {
-                            if (((Integer) i5).intValue() == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else {
-                            if (i5 instanceof String) {
-                                equals = i5.equals("");
-                            } else if (i5 instanceof i6e) {
-                                equals = i5.equals(i6e.c);
-                            } else if (i5 instanceof b3e) {
-                                if (i5 == ((lde) ((lde) ((b3e) i5)).d(6))) {
-                                }
-                                a(sb, i, substring, i5);
-                            } else {
-                                if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, i5);
-                            }
-                            if (equals) {
-                            }
-                            a(sb, i, substring, i5);
-                        }
-                    } else {
-                        if (!((Boolean) lde.i(method5, ldeVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
-                    }
-                }
-            }
-            i2 = i3;
-        }
-        qpe qpeVar = ldeVar.zzc;
-        if (qpeVar != null) {
-            for (int i6 = 0; i6 < qpeVar.a; i6++) {
-                a(sb, i, String.valueOf(qpeVar.b[i6] >>> 3), qpeVar.c[i6]);
+            if (xecVar != null) {
+                xecVar.T(jz2Var, obj);
             }
         }
+        return xecVar;
     }
 }

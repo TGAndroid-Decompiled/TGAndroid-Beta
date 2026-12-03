@@ -14,7 +14,7 @@ public final class w94 {
 
     public static w94 a() {
         w94 w94Var;
-        y19 y19Var = y19.c;
+        x19 x19Var = x19.c;
         w94 w94Var2 = a;
         if (w94Var2 == null) {
             synchronized (w94.class) {

@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class aa extends c4 {
-    public static final Parcelable.Creator<aa> CREATOR = new vkd((byte) 19);
+    public static final Parcelable.Creator<aa> CREATOR = new ukd((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -71,19 +71,19 @@ public final class aa extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 8);
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.q(parcel, 4, 8);
+        v4f.l(parcel, 3, this.b);
+        v4f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        w4f.q(parcel, 5, 4);
+        v4f.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        w4f.m(parcel, 6, this.e);
-        w4f.q(parcel, 7, 4);
+        v4f.m(parcel, 6, this.e);
+        v4f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        w4f.q(parcel, 8, 4);
+        v4f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

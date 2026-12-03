@@ -8,21 +8,21 @@ import android.widget.LinearLayout;
 public final class ri extends LinearLayout {
     public final byte a = 0;
     public boolean b;
-    public final fv7 c;
+    public final ev7 c;
     public final Object d;
-    public final fv7 e;
-    public final fv7 f;
+    public final ev7 e;
+    public final ev7 f;
 
-    public ri(Context context, nj njVar, fv7 fv7Var, tn0 tn0Var, un0 un0Var) {
+    public ri(Context context, nj njVar, ev7 ev7Var, tn0 tn0Var, un0 un0Var) {
         super(context);
-        this.c = fv7Var;
+        this.c = ev7Var;
         this.e = tn0Var;
         this.f = un0Var;
         this.b = false;
         TextPaint textPaint = new TextPaint(1);
         this.d = textPaint;
         setWillNotDraw(false);
-        dn9.p(textPaint, ol.M(20.0f));
+        cn9.p(textPaint, ol.M(20.0f));
         textPaint.setColor(njVar.a);
     }
 
@@ -43,40 +43,40 @@ public final class ri extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         byte b = this.a;
         int i3 = 5;
-        fv7 fv7Var = this.c;
-        fv7 fv7Var2 = this.e;
-        fv7 fv7Var3 = this.f;
+        ev7 ev7Var = this.c;
+        ev7 ev7Var2 = this.e;
+        ev7 ev7Var3 = this.f;
         switch (b) {
             case 0:
-                fv7 fv7Var4 = (fv7) this.d;
+                ev7 ev7Var4 = (ev7) this.d;
                 this.b = true;
                 Point point = ol.q;
                 if (point.x > point.y) {
                     i3 = 3;
                 }
-                fv7Var.setItemCount(i3);
-                fv7Var4.setItemCount(i3);
-                fv7Var2.setItemCount(i3);
-                fv7Var3.setItemCount(i3);
-                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var4.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var.setItemCount(i3);
+                ev7Var4.setItemCount(i3);
+                ev7Var2.setItemCount(i3);
+                ev7Var3.setItemCount(i3);
+                ev7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var4.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 return;
             default:
-                un0 un0Var = (un0) fv7Var3;
-                tn0 tn0Var = (tn0) fv7Var2;
+                un0 un0Var = (un0) ev7Var3;
+                tn0 tn0Var = (tn0) ev7Var2;
                 this.b = true;
                 Point point2 = ol.q;
                 if (point2.x > point2.y) {
                     i3 = 3;
                 }
-                fv7Var.setItemCount(i3);
+                ev7Var.setItemCount(i3);
                 tn0Var.setItemCount(i3);
                 un0Var.setItemCount(i3);
-                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 tn0Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 un0Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 this.b = false;
@@ -103,12 +103,12 @@ public final class ri extends LinearLayout {
         }
     }
 
-    public ri(Context context, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, fv7 fv7Var4) {
+    public ri(Context context, ev7 ev7Var, ev7 ev7Var2, ev7 ev7Var3, ev7 ev7Var4) {
         super(context);
-        this.c = fv7Var;
-        this.d = fv7Var2;
-        this.e = fv7Var3;
-        this.f = fv7Var4;
+        this.c = ev7Var;
+        this.d = ev7Var2;
+        this.e = ev7Var3;
+        this.f = ev7Var4;
         this.b = false;
     }
 }

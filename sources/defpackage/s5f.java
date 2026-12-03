@@ -1,17 +1,19 @@
 package defpackage;
-public final class s5f implements xv7 {
-    public static final s5f a = new Object();
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class s5f {
+    public final zj7 a(bk7 bk7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = bk7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        v2f.f(z);
+        return b(bk7Var, byteBuffer);
     }
+
+    public abstract zj7 b(bk7 bk7Var, ByteBuffer byteBuffer);
 }

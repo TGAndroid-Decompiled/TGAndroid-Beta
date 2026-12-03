@@ -1,127 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class j7b extends LinearLayout implements ptb {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
+public final class j7b {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    public j7b(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout j = dn9.j(context, 0);
-            for (int i4 = 0; i4 < 2; i4++) {
-                LinearLayout j2 = dn9.j(context, 1);
-                LinearLayout j3 = dn9.j(context, 0);
-                int i5 = (i3 << 1) + i4;
-                this.a[i5] = new TextView(context);
-                this.b[i5] = new TextView(context);
-                this.c[i5] = new TextView(context);
-                this.a[i5].setTypeface(ol.o());
-                this.a[i5].setTextSize(1, 17.0f);
-                this.c[i5].setTextSize(1, 13.0f);
-                this.c[i5].setGravity(3);
-                this.b[i5].setTextSize(1, 13.0f);
-                this.b[i5].setPadding(ol.M(4.0f), 0, 0, 0);
-                j3.addView(this.a[i5]);
-                j3.addView(this.b[i5]);
-                j2.addView(j3);
-                j2.addView(this.c[i5]);
-                j.addView(j2, tye.l(1.0f, -1, -2));
-            }
-            addView(j, tye.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
-        }
-    }
-
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(l7b l7bVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(l7bVar.b);
-        textViewArr[1].setText(l7bVar.f);
-        textViewArr[2].setText(l7bVar.j);
-        textViewArr[3].setText(l7bVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(l7bVar.c);
-        TextView textView = textViewArr2[0];
-        if (l7bVar.d) {
-            i = xtb.x6;
+    public static c5d a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        float abs;
+        boolean z;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        if (d2 == 0.0d) {
+            abs = 0.0f;
         } else {
-            i = xtb.p7;
+            abs = Math.abs((i / ((float) d2)) * 100.0f);
         }
-        textView.setTag(Integer.valueOf(i));
-        textViewArr2[1].setText(l7bVar.g);
-        TextView textView2 = textViewArr2[1];
-        if (l7bVar.h) {
-            i2 = xtb.x6;
-        } else {
-            i2 = xtb.p7;
-        }
-        textView2.setTag(Integer.valueOf(i2));
-        textViewArr2[2].setText(l7bVar.k);
-        TextView textView3 = textViewArr2[2];
-        if (l7bVar.l) {
-            i3 = xtb.x6;
-        } else {
-            i3 = xtb.p7;
-        }
-        textView3.setTag(Integer.valueOf(i3));
-        textViewArr2[3].setText(l7bVar.o);
-        TextView textView4 = textViewArr2[3];
-        if (l7bVar.p) {
-            i4 = xtb.x6;
-        } else {
-            i4 = xtb.p7;
-        }
-        textView4.setTag(Integer.valueOf(i4));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(l7bVar.a);
-        textViewArr3[1].setText(l7bVar.e);
-        textViewArr3[2].setText(l7bVar.i);
-        textViewArr3[3].setText(l7bVar.m);
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
-            for (int i = 0; i < textViewArr3.length; i++) {
-                TextView textView = textViewArr3[i];
-                int i2 = xtb.G6;
-                textView.setTextColor(xtb.w0(null, i2, false));
-                textViewArr2[i].setTextColor(xtb.w0(null, xtb.z6, false));
-                Integer num = (Integer) textViewArr[i].getTag();
-                if (num != null) {
-                    textViewArr[i].setTextColor(xtb.w0(null, num.intValue(), false));
-                } else {
-                    textViewArr[i].setTextColor(xtb.w0(null, i2, false));
+        String p0 = ol.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z2 = true;
+        String str = "";
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
                 }
+                str = (str + ol.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                Locale locale2 = Locale.ENGLISH;
+                if (i > 0) {
+                    str = "+";
+                }
+                str = String.format(locale2, "%s (%.1f%s)", str + ol.p0(i, 0), Float.valueOf(abs), "%");
             }
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z2 = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z);
+        Boolean valueOf2 = Boolean.valueOf(z2);
+        c5d c5dVar = new c5d((byte) 15, false);
+        c5dVar.b = p0;
+        c5dVar.c = str;
+        c5dVar.d = valueOf;
+        c5dVar.e = valueOf2;
+        return c5dVar;
     }
 }

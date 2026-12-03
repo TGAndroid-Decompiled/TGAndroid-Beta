@@ -1,12 +1,12 @@
 package defpackage;
 public final class yka implements Runnable {
     public final byte a;
-    public final ona b;
+    public final toa b;
     public final int c;
 
-    public yka(ona onaVar, int i, byte b) {
+    public yka(toa toaVar, int i, byte b) {
         this.a = b;
-        this.b = onaVar;
+        this.b = toaVar;
         this.c = i;
     }
 
@@ -14,16 +14,22 @@ public final class yka implements Runnable {
     public final void run() {
         byte b = this.a;
         int i = this.c;
-        ona onaVar = this.b;
+        toa toaVar = this.b;
         switch (b) {
             case 0:
-                onaVar.h.scrollBy(0, i);
+                toaVar.U0(i, toaVar.m1, toaVar.y1);
                 return;
             case 1:
-                onaVar.h.scrollBy(0, i);
+                toaVar.n1(i, false);
+                return;
+            case 2:
+                toaVar.o1(i);
+                return;
+            case 3:
+                toaVar.V0(i, toaVar.m1, toaVar.y1);
                 return;
             default:
-                onaVar.h.scrollBy(0, i);
+                toaVar.o1(i);
                 return;
         }
     }

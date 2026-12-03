@@ -1,6 +1,7 @@
 package defpackage;
 
-import org.json.JSONObject;
-public interface lha {
-    uga t0(raf rafVar, JSONObject jSONObject);
+import android.content.SharedPreferences;
+import org.telegram.messenger.a;
+public abstract class lha {
+    public static final SharedPreferences a = a.b.getSharedPreferences("mainconfig", 0);
 }

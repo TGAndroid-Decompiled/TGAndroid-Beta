@@ -1,9 +1,17 @@
 package defpackage;
-public final class p0f {
-    public Long a;
-    public Long b;
-    public Long c;
-    public Long d;
-    public Long e;
-    public Long f;
+public final class p0f implements wv7 {
+    public static final p0f a = new Object();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

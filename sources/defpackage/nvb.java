@@ -1,116 +1,321 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.p;
-public final class nvb implements View.OnClickListener {
-    public final byte a;
-    public int b = 0;
-    public final nwb c;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
+public final class nvb implements rtb {
+    public rtb a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final Paint c = new Paint(3);
+    public final Paint d = new Paint(3);
+    public final Paint e;
+    public final TextPaint f;
+    public final TextPaint g;
+    public final TextPaint h;
+    public Bitmap i;
+    public BitmapShader j;
+    public Matrix k;
+    public final mwb l;
+    public final mwb m;
 
-    public nvb(nwb nwbVar, byte b) {
-        this.a = b;
-        this.c = nwbVar;
+    public nvb(mwb mwbVar) {
+        this.m = mwbVar;
+        this.l = mwbVar;
+        Paint paint = new Paint(3);
+        this.e = paint;
+        TextPaint textPaint = new TextPaint();
+        this.f = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.g = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.h = textPaint3;
+        textPaint.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
+        textPaint2.setTextSize(ol.M(Math.max(16, lka.R0) - 2));
+        textPaint3.setTextSize(ol.M(15.0f));
+        textPaint3.setTypeface(ol.o());
+        paint.setColor(352321536);
+    }
+
+    public final void a(Drawable drawable, Drawable drawable2, Float f) {
+        Bitmap bitmap;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int i = wtb.cd;
+        int i2 = i(i);
+        int i3 = i(wtb.dd);
+        if (drawable == null) {
+            drawable = drawable2;
+        }
+        boolean z = drawable instanceof ml7;
+        TextPaint textPaint = this.g;
+        TextPaint textPaint2 = this.f;
+        if ((z || (drawable instanceof BitmapDrawable)) && lka.o() != 0 && fc6.e(32)) {
+            if (z) {
+                bitmap = ((ml7) drawable).h;
+            } else if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+            } else {
+                bitmap = null;
+            }
+            if (this.i != bitmap) {
+                this.i = bitmap;
+                Bitmap bitmap2 = this.i;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
+                if (this.k == null) {
+                    this.k = new Matrix();
+                }
+            }
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.h.setColor(-1);
+        } else {
+            this.i = null;
+            this.j = null;
+            int i4 = wtb.Zc;
+            textPaint2.setColor(i(i4));
+            textPaint.setColor(i(i4));
+            textPaint2.linkColor = i(wtb.ad);
+        }
+        Paint paint = this.c;
+        paint.setColor(i2);
+        Paint paint2 = this.d;
+        paint2.setColor(i3);
+        if (this.j != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            if (z) {
+                float f6 = -0.06f;
+                if (((ml7) drawable).o >= 0.0f) {
+                    colorMatrix.setSaturation(1.6f);
+                    if (b()) {
+                        f5 = 0.97f;
+                    } else {
+                        f5 = 0.92f;
+                    }
+                    ol.m2(colorMatrix, f5);
+                    if (b()) {
+                        f6 = 0.12f;
+                    }
+                    ol.h(colorMatrix, f6);
+                } else {
+                    colorMatrix.setSaturation(1.1f);
+                    if (b()) {
+                        f4 = 0.4f;
+                    } else {
+                        f4 = 0.8f;
+                    }
+                    ol.m2(colorMatrix, f4);
+                    if (b()) {
+                        f6 = 0.08f;
+                    }
+                    ol.h(colorMatrix, f6);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                if (b()) {
+                    f2 = 0.9f;
+                } else {
+                    f2 = 0.84f;
+                }
+                ol.m2(colorMatrix, f2);
+                if (b()) {
+                    f3 = -0.04f;
+                } else {
+                    f3 = 0.06f;
+                }
+                ol.h(colorMatrix, f3);
+            }
+            if (z) {
+                float f7 = ((ml7) drawable).o;
+                if (f != null) {
+                    f7 = f.floatValue();
+                }
+                if (f7 >= 0.0f) {
+                    colorMatrix.setSaturation(1.8f);
+                    ol.m2(colorMatrix, 0.97f);
+                    ol.h(colorMatrix, 0.03f);
+                } else {
+                    colorMatrix.setSaturation(0.5f);
+                    ol.m2(colorMatrix, 0.35f);
+                    ol.h(colorMatrix, 0.03f);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                ol.m2(colorMatrix, 0.97f);
+                ol.h(colorMatrix, 0.06f);
+            }
+            paint.setShader(this.j);
+            paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+            paint.setAlpha(255);
+            paint2.setShader(this.j);
+            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+            ol.m2(colorMatrix2, 0.85f);
+            paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
+            paint2.setAlpha(255);
+            return;
+        }
+        paint.setColorFilter(null);
+        paint.setShader(null);
+        paint2.setColorFilter(null);
+        paint2.setShader(null);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        nwb nwbVar = this.c;
-        switch (b) {
-            case 0:
-                nwbVar.H0.setRotation(this.b);
-                this.b -= 45;
-                nwbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
-                dwb[] dwbVarArr = nwbVar.y0;
-                dwb dwbVar = dwbVarArr[0];
-                if (dwbVar != null) {
-                    Drawable background = dwbVar.getBackground();
-                    if (background instanceof nl7) {
-                        ((nl7) background).x(false);
-                    } else {
-                        vtb vtbVar = nwbVar.w;
-                        if (nwbVar.b == 2) {
-                            nwbVar.j1 += 45;
-                            while (true) {
-                                int i = nwbVar.j1;
-                                if (i >= 360) {
-                                    nwbVar.j1 = i - 360;
-                                } else {
-                                    nwbVar.f1(nwbVar.b1, 0, true);
-                                }
-                            }
-                        } else if (vtbVar != null) {
-                            vtbVar.n += 45;
-                            while (true) {
-                                int i2 = vtbVar.n;
-                                if (i2 >= 360) {
-                                    vtbVar.n = i2 - 360;
-                                } else {
-                                    xtb.r1(false, false);
-                                }
-                            }
-                        }
-                    }
-                }
-                dwb dwbVar2 = dwbVarArr[1];
-                if (dwbVar2 != null) {
-                    Drawable background2 = dwbVar2.getBackground();
-                    if (background2 instanceof nl7) {
-                        ((nl7) background2).x(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ktb ktbVar = nwbVar.T;
-                nwbVar.I0.setRotation(this.b);
-                this.b -= 45;
-                nwbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
-                vtb vtbVar2 = nwbVar.w;
-                if (vtbVar2.i) {
-                    if (ktbVar.j() != null) {
-                        ktbVar.j().x(false);
-                        return;
-                    }
-                    return;
-                }
-                int i3 = vtbVar2.h;
-                int i4 = vtbVar2.e;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        i4 = vtbVar2.c;
-                    }
-                    vtbVar2.e = vtbVar2.f;
-                    vtbVar2.f = vtbVar2.g;
-                    vtbVar2.g = i3;
-                    vtbVar2.h = i4;
-                    i3 = i4;
-                } else {
-                    if (i4 == 0) {
-                        i4 = vtbVar2.c;
-                    }
-                    vtbVar2.e = vtbVar2.f;
-                    vtbVar2.f = vtbVar2.g;
-                    vtbVar2.g = i4;
-                }
-                nwbVar.X.e(i3, 3);
-                nwbVar.X.e(vtbVar2.g, 2);
-                nwbVar.X.e(vtbVar2.f, 1);
-                p pVar = nwbVar.X;
-                int i5 = vtbVar2.e;
-                if (i5 == 0) {
-                    i5 = vtbVar2.c;
-                }
-                pVar.e(i5, 0);
-                nwbVar.M0[1].b(0, vtbVar2.e);
-                nwbVar.M0[1].b(1, vtbVar2.f);
-                nwbVar.M0[1].b(2, vtbVar2.g);
-                nwbVar.M0[1].b(3, vtbVar2.h);
-                xtb.r1(true, true);
-                nwbVar.w0.m1();
-                return;
+    public final boolean b() {
+        ewb ewbVar = this.m.r1;
+        if (ewbVar != null) {
+            return ewbVar.b();
         }
+        ewb ewbVar2 = this.l.r1;
+        if (ewbVar2 != null) {
+            return ewbVar2.b();
+        }
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            return rtbVar.b();
+        }
+        return wtb.I.o();
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.i;
+        if (bitmap != null && (bitmapShader = this.j) != null) {
+            wtb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
+        } else {
+            wtb.q(f, f2, i, i2);
+        }
+    }
+
+    @Override
+    public final ColorFilter d() {
+        return wtb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case 561929466:
+                if (str.equals("paintChatActionBackground")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1790254137:
+                if (str.equals("paintChatActionBackgroundDarken")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 5;
+                    break;
+                }
+                break;
+        }
+        switch (c) {
+            case 0:
+                return this.g;
+            case 1:
+                return this.c;
+            case 2:
+                return this.h;
+            case 3:
+                return this.e;
+            case 4:
+                return this.d;
+            case 5:
+                return this.f;
+            default:
+                rtb rtbVar = this.a;
+                if (rtbVar != null) {
+                    return rtbVar.e(str);
+                }
+                return wtb.T0(str);
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        return lka.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            return rtbVar.getDrawable(str);
+        }
+        return wtb.P0(str);
+    }
+
+    @Override
+    public final boolean h() {
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            return rtbVar.h();
+        }
+        return wtb.b1();
+    }
+
+    @Override
+    public final int i(int i) {
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            return rtbVar.i(i);
+        }
+        return wtb.w0(null, i, false);
+    }
+
+    @Override
+    public final int k(int i) {
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            return rtbVar.k(i);
+        }
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

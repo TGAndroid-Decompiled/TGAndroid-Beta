@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class v14 extends zc9 {
+public final class v14 extends yc9 {
     public final r44 a;
 
     public v14(r44 r44Var) {
@@ -11,10 +11,10 @@ public final class v14 extends zc9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ld9 ld9Var) {
         int S = RecyclerView.S(view);
         r44 r44Var = this.a;
-        sc9 adapter = r44Var.i0.getAdapter();
+        rc9 adapter = r44Var.i0.getAdapter();
         w34 w34Var = r44Var.o0;
         int i = 0;
         if (adapter == w34Var && S == w34Var.J) {

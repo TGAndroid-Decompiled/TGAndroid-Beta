@@ -58,18 +58,18 @@ public final class mf1 implements Runnable {
                         tL_username.active = z2;
                         wf1Var.n0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wf1Var.getResourceProvider(), wf1Var.getParentActivity());
-                        String M0 = pf6.M0(2131743313, null);
+                        String M0 = of6.M0(2131743313, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131743314, null);
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), new ih(nf1Var, tL_username, z3, (byte) 4));
+                        pdVar.U = of6.M0(2131743314, null);
+                        alertDialog$Builder.j(of6.M0(2131747545, null), new ih(nf1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     } else {
                         wf1Var.o0(tL_username, z3, true);
                     }
                 }
                 i = ((e) wf1Var).currentAccount;
-                TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(wf1Var.f0()));
+                TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(wf1Var.f0()));
                 wf1Var.getMessagesController().G5(X1, tL_username.username, tL_username.active);
                 if (wf1Var.y != 0 && arrayList2 != null) {
                     int size = arrayList2.size();
@@ -102,17 +102,17 @@ public final class mf1 implements Runnable {
                 }
                 return;
             default:
-                dda ddaVar = (dda) obj3;
-                pj7 messagesStorage = ddaVar.getMessagesStorage();
+                cda cdaVar = (cda) obj3;
+                oj7 messagesStorage = cdaVar.getMessagesStorage();
                 boolean z4 = this.b;
                 messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                ol.d3(new fu9(ddaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                ol.d3(new eu9(cdaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
                 return;
         }
     }
 
-    public mf1(dda ddaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = ddaVar;
+    public mf1(cda cdaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = cdaVar;
         this.f = arrayList;
         this.b = z;
         this.c = z2;

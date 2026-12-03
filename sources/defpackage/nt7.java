@@ -1,139 +1,217 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import java.util.HashSet;
-public final class nt7 extends View implements ptb {
-    public final Paint a;
-    public final Paint b;
-    public final tm c;
-    public final tn d;
-    public int e;
-    public float f;
-    public ValueAnimator h;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class nt7 extends ky0 implements zr7 {
+    public final mt7 h1;
+    public final n79 i1;
+    public pic j1;
 
-    public nt7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        j63 j63Var = j63.h;
-        this.c = new tm(this, 0L, 320L, j63Var);
-        tn tnVar = new tn(false, true, true);
-        this.d = tnVar;
-        this.f = 1.0f;
-        paint.setColor(xtb.w0(null, xtb.Fi, false));
-        paint2.setColor(xtb.w0(null, xtb.h5, false));
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeWidth(ol.M(4.0f));
-        tnVar.setCallback(this);
-        tnVar.n(0.35f, 200L, j63Var);
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = tnVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(ol.M(0.24f));
-        textPaint.setStrokeJoin(Paint.Join.ROUND);
-        tnVar.w(ol.M(13.3f));
-        tnVar.u(xtb.w0(null, xtb.Ji, false));
-        tnVar.N = ol.M(64.0f);
-        tnVar.b = 1;
-    }
+    public nt7(Context context, boolean z, pic picVar) {
+        super(context, false);
+        int i;
+        this.j1 = picVar;
+        LinearLayout j = cn9.j(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ?? imageView = new ImageView(context);
+        this.i1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.f(2131624191, 46, 46, null);
+        imageView.d();
+        int M = ol.M(72.0f);
+        int i2 = wtb.Fi;
+        ShapeDrawable K = wtb.K(M, wtb.w0(null, i2, false));
+        qub M2 = uub.M(i2);
+        imageView.setBackground(K);
+        uub.j(imageView, K, M2, null, null);
+        frameLayout.addView((View) imageView, sye.e(72, 72, 17));
+        mt7 mt7Var = new mt7(context);
+        this.h1 = mt7Var;
+        frameLayout.addView(mt7Var, sye.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        mt7Var.a(0);
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final nt7 b;
 
-    public final boolean a(int i) {
-        boolean z;
-        String str;
-        int i2 = this.e;
-        if (i2 == i) {
-            return false;
-        }
-        if (i2 < i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = i;
-        if (i > 0) {
-            str = String.valueOf(i);
-        } else {
-            str = "";
-        }
-        this.d.t(str, true, true);
-        if (z) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
+            {
+                this.b = this;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new mt7(this, (byte) 0));
-            this.h.addListener(new ae5(this, (byte) 20));
-            z00.o(2.0f, this.h);
-            this.h.setDuration(200L);
-            this.h.start();
-        }
-        return z;
-    }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.e > 0) {
-            f = 1.0f;
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                nt7 nt7Var = this.b;
+                switch (b) {
+                    case 0:
+                        n79 n79Var = nt7Var.i1;
+                        if (!n79Var.b()) {
+                            n79Var.setProgress(0.0f);
+                            n79Var.d();
+                            return;
+                        }
+                        return;
+                    default:
+                        pic picVar2 = nt7Var.j1;
+                        if (picVar2 != null) {
+                            picVar2.a(Boolean.TRUE);
+                            nt7Var.j1 = null;
+                        }
+                        nt7Var.dismiss();
+                        return;
+                }
+            }
+        });
+        j.addView(frameLayout, sye.o(-1, 110));
+        TextView textView = new TextView(context);
+        int i3 = wtb.j5;
+        uub.X(textView, i3, null);
+        textView.setTypeface(ol.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(of6.M0(2131747600, null));
+        textView.setPadding(ol.M(30.0f), 0, ol.M(30.0f), 0);
+        j.addView(textView, sye.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        uub.X(textView2, i3, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(of6.M0(2131747601, null));
+        textView2.setPadding(ol.M(30.0f), ol.M(10.0f), ol.M(30.0f), ol.M(21.0f));
+        j.addView(textView2, sye.o(-1, -2));
+        j.addView(new b6(2131232233, context, of6.M0(2131747604, null)), sye.o(-1, -2));
+        j.addView(new b6(2131232229, context, of6.M0(2131747603, null)), sye.o(-1, -2));
+        j.addView(new b6(2131232115, context, of6.M0(2131747602, null)), sye.o(-1, -2));
+        this.N = j;
+        I(wtb.h5);
+        TextView textView3 = new TextView(context);
+        if (z) {
+            i = 2131747598;
         } else {
-            f = 0.0f;
+            i = 2131747599;
         }
-        float e = this.c.e(false, f);
-        canvas.save();
-        float f2 = this.f;
-        canvas.scale(f2 * e, f2 * e, getWidth() / 2.0f, getHeight() / 2.0f);
-        tn tnVar = this.d;
-        float O = ol.O(12.66f) + tnVar.c();
-        float O2 = ol.O(20.3f);
-        RectF rectF = ol.P;
-        rectF.set((getWidth() - O) / 2.0f, (getHeight() - O2) / 2.0f, (getWidth() + O) / 2.0f, (getHeight() + O2) / 2.0f);
-        int i = (int) (e * 255.0f);
-        Paint paint = this.b;
-        paint.setAlpha(i);
-        canvas.drawRoundRect(rectF, ol.M(30.0f), ol.M(30.0f), paint);
-        Paint paint2 = this.a;
-        paint2.setAlpha(i);
-        canvas.drawRoundRect(rectF, ol.M(30.0f), ol.M(30.0f), paint2);
-        canvas.save();
-        canvas.translate(0.0f, -ol.M(1.0f));
-        tnVar.setBounds(0, 0, getWidth(), getHeight());
-        tnVar.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        textView3.setText(of6.M0(i, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(ol.o());
+        textView3.setTextSize(1, 14.0f);
+        uub.X(textView3, wtb.Ji, null);
+        eg0 e = ntb.e(wtb.w0(null, i2, false), 24.0f);
+        qub M3 = uub.M(i2);
+        qub e2 = uub.e(i2);
+        textView3.setBackground(e);
+        uub.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) {
+            public final nt7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                nt7 nt7Var = this.b;
+                switch (b) {
+                    case 0:
+                        n79 n79Var = nt7Var.i1;
+                        if (!n79Var.b()) {
+                            n79Var.setProgress(0.0f);
+                            n79Var.d();
+                            return;
+                        }
+                        return;
+                    default:
+                        pic picVar2 = nt7Var.j1;
+                        if (picVar2 != null) {
+                            picVar2.a(Boolean.TRUE);
+                            nt7Var.j1 = null;
+                        }
+                        nt7Var.dismiss();
+                        return;
+                }
+            }
+        });
+        j.addView(textView3, sye.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i4 = 0; i4 < 4; i4++) {
+            try {
+                ds7.f(i4).b(this, 2);
+            } catch (Exception unused) {
+            }
+        }
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(xtb.w0(null, xtb.Fi, false));
-            this.b.setColor(xtb.w0(null, xtb.h5, false));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+    public static void y0() {
+        long j = yg7.e1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
+            }
         }
+        yg7.e1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.d && !super.verifyDrawable(drawable)) {
+    public static boolean z0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0) {
+            long j = yg7.e1().getLong("askNotificationsAfter", -1L);
+            if (j != -2) {
+                if (j < 0 || System.currentTimeMillis() >= j) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = yg7.s5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += oj7.a0(i5).L;
+                }
+                if (this.h1.a(i4)) {
+                    n79 n79Var = this.i1;
+                    if (!n79Var.b()) {
+                        n79Var.setProgress(0.0f);
+                        n79Var.d();
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        pic picVar = this.j1;
+        if (picVar != null) {
+            picVar.a(Boolean.FALSE);
+            this.j1 = null;
+            y0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                ds7.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

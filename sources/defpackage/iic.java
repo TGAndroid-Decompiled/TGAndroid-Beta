@@ -1,4 +1,4 @@
 package defpackage;
 public interface iic {
-    Object run();
+    void a(Object obj, Object obj2);
 }

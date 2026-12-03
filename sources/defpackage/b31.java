@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
-public final class b31 extends r99 {
+public final class b31 extends q99 {
     public final byte n1 = 0;
     public final Object o1;
 
-    public b31(oy2 oy2Var, Context context, int i, stb stbVar) {
-        super(4, i, stbVar, context, null);
+    public b31(oy2 oy2Var, Context context, int i, rtb rtbVar) {
+        super(4, i, rtbVar, context, null);
         this.o1 = oy2Var;
     }
 
@@ -56,7 +56,7 @@ public final class b31 extends r99 {
                     ((WindowManager) oy2Var.w.getSystemService("window")).updateViewLayout(oy2Var.y, oy2Var.x);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:
@@ -80,8 +80,8 @@ public final class b31 extends r99 {
         }
     }
 
-    public b31(e31 e31Var, e eVar, Context context, int i, stb stbVar) {
-        super(3, i, stbVar, context, eVar);
+    public b31(e31 e31Var, e eVar, Context context, int i, rtb rtbVar) {
+        super(3, i, rtbVar, context, eVar);
         this.o1 = e31Var;
     }
 }

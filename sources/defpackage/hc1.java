@@ -40,9 +40,9 @@ public final class hc1 implements Runnable {
                         valueAnimator.cancel();
                         pc1Var.q0 = null;
                     }
-                    qic qicVar = pc1Var.k0;
-                    if (qicVar != null) {
-                        qicVar.a(Boolean.valueOf(z));
+                    pic picVar = pc1Var.k0;
+                    if (picVar != null) {
+                        picVar.a(Boolean.valueOf(z));
                     }
                     pc1Var.d(z);
                     if (z) {
@@ -72,7 +72,7 @@ public final class hc1 implements Runnable {
                         valueAnimator2.setInterpolator(hb.w);
                         pc1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new ya4((byte) 1));
+                        valueAnimator2.setInterpolator(new xa4((byte) 1));
                         pc1Var.q0.setDuration(420L);
                     }
                     pc1Var.q0.start();
@@ -107,7 +107,7 @@ public final class hc1 implements Runnable {
                     if (!z) {
                         jc1Var.getEditText().j(false, true);
                         return;
-                    } else if (mka.o() >= 1 && !gc6.f()) {
+                    } else if (lka.o() >= 1 && !fc6.f()) {
                         Bitmap bitmap = pc1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

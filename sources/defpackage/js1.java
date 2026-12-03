@@ -6,8 +6,8 @@ public final class js1 extends jw1 {
     public final byte f;
     public boolean h;
 
-    public js1(Context context, ro5 ro5Var, Bundle bundle, byte b) {
-        super(context, ro5Var, bundle);
+    public js1(Context context, qo5 qo5Var, Bundle bundle, byte b) {
+        super(context, qo5Var, bundle);
         this.f = b;
     }
 

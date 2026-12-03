@@ -1,3 +1,3 @@
 package defpackage;
-public enum q9d extends t9d {
+public enum q9d extends s9d {
 }

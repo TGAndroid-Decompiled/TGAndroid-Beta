@@ -18,7 +18,7 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.Components.p;
 import org.telegram.ui.DataAutoDownloadActivity;
 import org.telegram.ui.ProfileActivity;
-public final class u implements ac9 {
+public final class u implements zb9 {
     public final byte a;
     public final Object b;
 
@@ -36,16 +36,16 @@ public final class u implements ac9 {
         TLRPC.Chat chat;
         String M0;
         String a0;
-        ocb ocbVar;
+        ncb ncbVar;
         g03 g03Var;
         boolean[] zArr;
         a aVar;
         TLRPC.Document document;
         long longValue;
         dm dmVar;
-        stb resourceProvider;
+        rtb resourceProvider;
         TLRPC.StickerSet stickerSet2;
-        xh4 xh4Var;
+        wh4 wh4Var;
         b41 b0;
         int i3;
         byte b = this.a;
@@ -78,20 +78,20 @@ public final class u implements ac9 {
                         TLRPC.GlobalPrivacySettings globalPrivacySettings = osVar.d;
                         boolean z = !globalPrivacySettings.keep_archived_unmuted;
                         globalPrivacySettings.keep_archived_unmuted = z;
-                        ((uqb) view).setChecked(z);
+                        ((tqb) view).setChecked(z);
                         osVar.c = true;
                         return;
                     } else if (b2 == 4) {
                         TLRPC.GlobalPrivacySettings globalPrivacySettings2 = osVar.d;
                         boolean z2 = !globalPrivacySettings2.keep_archived_folders;
                         globalPrivacySettings2.keep_archived_folders = z2;
-                        ((uqb) view).setChecked(z2);
+                        ((tqb) view).setChecked(z2);
                         osVar.c = true;
                         return;
                     } else if (b2 == 7) {
-                        if (!osVar.getUserConfig().p() && !osVar.getMessagesController().l4.U0.f && !osVar.d.archive_and_mute_new_noncontact_peers) {
+                        if (!osVar.getUserConfig().p() && !osVar.getMessagesController().l4.V0.f && !osVar.d.archive_and_mute_new_noncontact_peers) {
                             l31 l31Var = new l31(osVar.getParentActivity(), osVar.getResourceProvider());
-                            l31Var.b.setText(ol.O2(pf6.M0(2131743507, null), xtb.xj, 0, new c1(osVar, (byte) 18), null));
+                            l31Var.b.setText(ol.O2(of6.M0(2131743507, null), wtb.xj, 0, new c1(osVar, (byte) 18), null));
                             l31Var.b.setSingleLine(false);
                             l31Var.b.setPadding(0, ol.M(4.0f), 0, ol.M(4.0f));
                             l31Var.a.setImageResource(2131232370);
@@ -105,7 +105,7 @@ public final class u implements ac9 {
                         TLRPC.GlobalPrivacySettings globalPrivacySettings3 = osVar.d;
                         boolean z3 = !globalPrivacySettings3.archive_and_mute_new_noncontact_peers;
                         globalPrivacySettings3.archive_and_mute_new_noncontact_peers = z3;
-                        ((uqb) view).setChecked(z3);
+                        ((tqb) view).setChecked(z3);
                         osVar.c = true;
                         return;
                     } else {
@@ -128,14 +128,14 @@ public final class u implements ac9 {
                     }
                     TLRPC.InputStickerSet inputStickerSet = tL_inputStickerSetShortName;
                     inputStickerSet.access_hash = stickerSet.access_hash;
-                    nab nabVar = new nab(tsVar.getParentActivity(), tsVar, inputStickerSet, null, null, null);
-                    nabVar.S1 = new rs(tsVar, view, stickerSetCovered);
-                    tsVar.showDialog(nabVar);
+                    mab mabVar = new mab(tsVar.getParentActivity(), tsVar, inputStickerSet, null, null, null);
+                    mabVar.S1 = new rs(tsVar, view, stickerSetCovered);
+                    tsVar.showDialog(mabVar);
                     return;
                 }
                 return;
             case 5:
-                ((uu9) obj2).c0(i);
+                ((tu9) obj2).c0(i);
                 return;
             case 6:
                 hc0 hc0Var = (hc0) obj2;
@@ -221,14 +221,14 @@ public final class u implements ac9 {
                     linearLayout.setPadding(0, ol.M(8.0f), 0, 0);
                     linearLayout.addView(pVar);
                     FrameLayout frameLayout = new FrameLayout(lc0Var.getParentActivity());
-                    frameLayout.setBackground(otb.f(xtb.Fi, 8.0f));
+                    frameLayout.setBackground(ntb.f(wtb.Fi, 8.0f));
                     TextView textView = new TextView(lc0Var.getParentActivity());
                     wt2.r(14.0f, 1, 2131745253, textView, null);
                     textView.setGravity(17);
                     textView.setTypeface(ol.o());
-                    vub.X(textView, xtb.Ji, null);
-                    frameLayout.addView(textView, tye.e(-2, -2, 17));
-                    linearLayout.addView(frameLayout, tye.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
+                    uub.X(textView, wtb.Ji, null);
+                    frameLayout.addView(textView, sye.e(-2, -2, 17));
+                    linearLayout.addView(frameLayout, sye.d(-1, 48.0f, 0, 16.0f, -8.0f, 16.0f, 16.0f));
                     frameLayout.setOnClickListener(new t(lc0Var, zArr2, (byte) 22));
                     xb0 xb0Var2 = lc0Var.T;
                     xb0Var2.N = linearLayout;
@@ -242,47 +242,47 @@ public final class u implements ac9 {
                 }
             case 7:
                 ds0 ds0Var = (ds0) obj2;
-                qla qlaVar = ds0Var.a0;
-                e eVar = qlaVar.a;
-                if (view instanceof yoa) {
-                    t87 messageObject = ((yoa) view).getMessageObject();
-                    if (qlaVar.H.F1) {
-                        if (qlaVar.c(messageObject)) {
-                            qlaVar.g(messageObject);
+                pla plaVar = ds0Var.a0;
+                e eVar = plaVar.a;
+                if (view instanceof xoa) {
+                    s87 messageObject = ((xoa) view).getMessageObject();
+                    if (plaVar.H.F1) {
+                        if (plaVar.c(messageObject)) {
+                            plaVar.g(messageObject);
                             return;
                         } else {
-                            qlaVar.e(messageObject);
+                            plaVar.e(messageObject);
                             return;
                         }
                     }
-                    hib orCreateStoryViewer = eVar.getOrCreateStoryViewer();
+                    gib orCreateStoryViewer = eVar.getOrCreateStoryViewer();
                     Context context = ds0Var.getContext();
                     int e1 = messageObject.e1();
-                    kbb kbbVar = ds0Var.a;
-                    fcb a = fcb.a(ds0Var.f);
+                    jbb jbbVar = ds0Var.a;
+                    ecb a = ecb.a(ds0Var.f);
                     if ((eVar instanceof ProfileActivity) && ((ProfileActivity) eVar).s1) {
                         i6 = ol.M(68.0f);
                     }
                     a.s += i6;
-                    orCreateStoryViewer.G(context, e1, kbbVar, a);
+                    orCreateStoryViewer.G(context, e1, jbbVar, a);
                     return;
                 }
                 return;
             case 8:
                 vi1 vi1Var = (vi1) obj2;
                 ArrayList arrayList = vi1Var.c;
-                nub nubVar = vi1Var.d;
+                mub mubVar = vi1Var.d;
                 if (i >= 0 && i < arrayList.size()) {
                     dg2 dg2Var = (dg2) arrayList.get(i);
                     vi1Var.a(dg2Var.a(), true);
-                    if (view.getLeft() < ol.M(24.0f) + nubVar.getPaddingLeft()) {
-                        nubVar.A0(-((ol.M(48.0f) + nubVar.getPaddingLeft()) - view.getLeft()), 0, null);
-                    } else if (view.getWidth() + view.getLeft() > (nubVar.getMeasuredWidth() - nubVar.getPaddingRight()) - ol.M(24.0f)) {
-                        nubVar.A0(dn9.f(48.0f, nubVar.getMeasuredWidth() - nubVar.getPaddingRight(), view.getWidth() + view.getLeft()), 0, null);
+                    if (view.getLeft() < ol.M(24.0f) + mubVar.getPaddingLeft()) {
+                        mubVar.A0(-((ol.M(48.0f) + mubVar.getPaddingLeft()) - view.getLeft()), 0, null);
+                    } else if (view.getWidth() + view.getLeft() > (mubVar.getMeasuredWidth() - mubVar.getPaddingRight()) - ol.M(24.0f)) {
+                        mubVar.A0(cn9.f(48.0f, mubVar.getMeasuredWidth() - mubVar.getPaddingRight(), view.getWidth() + view.getLeft()), 0, null);
                     }
-                    qic qicVar = vi1Var.r;
-                    if (qicVar != null) {
-                        qicVar.a(dg2Var.a());
+                    pic picVar = vi1Var.r;
+                    if (picVar != null) {
+                        picVar.a(dg2Var.a());
                         return;
                     }
                     return;
@@ -292,7 +292,7 @@ public final class u implements ac9 {
                 t82 t82Var = (t82) obj2;
                 q82 q82Var = t82Var.O;
                 w22 w22Var = t82Var.d;
-                sc9 adapter = t82Var.L.getAdapter();
+                rc9 adapter = t82Var.L.getAdapter();
                 r82 r82Var = t82Var.P;
                 if (adapter == r82Var) {
                     ArrayList arrayList2 = r82Var.d;
@@ -309,16 +309,16 @@ public final class u implements ac9 {
                         return;
                     }
                 }
-                if (obj instanceof k69) {
-                    if (!ygc.h(w22Var.N2).p()) {
+                if (obj instanceof j69) {
+                    if (!xgc.h(w22Var.N2).p()) {
                         if (w22Var.k1 != null) {
-                            new dq8(w22Var.k1, t82Var.getContext(), w22Var.N2, true, 31, false, null).show();
+                            new cq8(w22Var.k1, t82Var.getContext(), w22Var.N2, true, 31, false, null).show();
                             return;
                         }
                         return;
                     }
-                    k69 k69Var = (k69) obj;
-                    qj.X(w22Var.N2, w22Var.k0(), k69Var.a(), new ty1(t82Var, k69Var, (byte) 5));
+                    j69 j69Var = (j69) obj;
+                    qj.X(w22Var.N2, w22Var.k0(), j69Var.a(), new ty1(t82Var, j69Var, (byte) 5));
                     return;
                 }
                 return;
@@ -326,7 +326,7 @@ public final class u implements ac9 {
                 cc2 cc2Var = (cc2) obj2;
                 boolean z4 = cc2Var.s;
                 if (cc2Var.getParentActivity() != null) {
-                    sc9 adapter2 = cc2Var.b.getAdapter();
+                    rc9 adapter2 = cc2Var.b.getAdapter();
                     bc2 bc2Var = cc2Var.e;
                     if (adapter2 == bc2Var) {
                         chat = (TLRPC.Chat) bc2Var.d.get(i);
@@ -354,31 +354,31 @@ public final class u implements ac9 {
                             bundle2.putInt("chatType", 4);
                             TLRPC.Chat chat2 = cc2Var.f;
                             if (chat2 != null) {
-                                bundle2.putString("title", pf6.a0("GroupCreateDiscussionDefaultName", null, 2131749200, chat2.title));
+                                bundle2.putString("title", of6.a0("GroupCreateDiscussionDefaultName", null, 2131749200, chat2.title));
                             }
-                            sg5 sg5Var = new sg5(bundle2);
-                            sg5Var.Z = new tb2(cc2Var);
-                            cc2Var.presentFragment(sg5Var);
+                            rg5 rg5Var = new rg5(bundle2);
+                            rg5Var.Z = new tb2(cc2Var);
+                            cc2Var.presentFragment(rg5Var);
                             return;
                         } else if (!cc2Var.w.isEmpty()) {
                             TLRPC.Chat chat3 = (TLRPC.Chat) cc2Var.w.get(0);
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cc2Var.getParentActivity());
                             if (z4) {
-                                M0 = pf6.M0(2131751328, null);
-                                a0 = pf6.a0("DiscussionUnlinkChannelAlert", null, 2131751329, chat3.title);
+                                M0 = of6.M0(2131751328, null);
+                                a0 = of6.a0("DiscussionUnlinkChannelAlert", null, 2131751329, chat3.title);
                             } else {
-                                M0 = pf6.M0(2131751330, null);
-                                a0 = pf6.a0("DiscussionUnlinkGroupAlert", null, 2131751327, chat3.title);
+                                M0 = of6.M0(2131751330, null);
+                                a0 = of6.a0("DiscussionUnlinkGroupAlert", null, 2131751327, chat3.title);
                             }
                             alertDialog$Builder.a.S = M0;
                             alertDialog$Builder.a.U = ol.T2(a0);
-                            alertDialog$Builder.j(pf6.M0(2131751331, null), new re1(cc2Var, (byte) 23));
-                            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(of6.M0(2131751331, null), new re1(cc2Var, (byte) 23));
+                            alertDialog$Builder.g(of6.M0(2131752562, null), null);
                             pd pdVar = alertDialog$Builder.a;
                             cc2Var.showDialog(pdVar);
                             TextView textView2 = (TextView) pdVar.c(-1);
                             if (textView2 != null) {
-                                vub.X(textView2, xtb.q7, null);
+                                uub.X(textView2, wtb.q7, null);
                                 return;
                             }
                             return;
@@ -426,23 +426,23 @@ public final class u implements ac9 {
                 return;
             case 12:
                 eg2 eg2Var = (eg2) obj2;
-                mc9 mc9Var = eg2Var.r1;
+                lc9 lc9Var = eg2Var.r1;
                 cg2 cg2Var = eg2Var.m1;
                 if (cg2Var.d.get(i) != eg2Var.B1 && eg2Var.G1 == null) {
                     eg2Var.B1 = (dg2) cg2Var.d.get(i);
                     eg2Var.H0();
                     cg2Var.E(i);
                     eg2Var.b.postDelayed(new dg0(eg2Var, i, (byte) 2), 100L);
-                    while (i6 < mc9Var.getChildCount()) {
-                        xwb xwbVar = (xwb) mc9Var.getChildAt(i6);
-                        if (xwbVar != view && (ocbVar = xwbVar.K) != null) {
-                            ol.r(ocbVar);
-                            xwbVar.K.run();
+                    while (i6 < lc9Var.getChildCount()) {
+                        wwb wwbVar = (wwb) lc9Var.getChildAt(i6);
+                        if (wwbVar != view && (ncbVar = wwbVar.K) != null) {
+                            ol.r(ncbVar);
+                            wwbVar.K.run();
                         }
                         i6++;
                     }
                     if (!((dg2) cg2Var.d.get(i)).a.a) {
-                        ((xwb) view).e();
+                        ((wwb) view).e();
                     }
                     eg2Var.P0(true);
                     return;
@@ -450,7 +450,7 @@ public final class u implements ac9 {
                 return;
             case 13:
                 th2 th2Var = (th2) obj2;
-                cec G = th2Var.V1.G(i - 1);
+                bec G = th2Var.V1.G(i - 1);
                 if (G != null) {
                     s51 s51Var = th2Var.Q1;
                     if (!s51Var.h(G)) {
@@ -476,9 +476,9 @@ public final class u implements ac9 {
                 }
                 return;
             case 14:
-                qic qicVar2 = ((vm2) obj2).c;
-                if (qicVar2 != null) {
-                    qicVar2.a((rm2) rm2.a().get(i));
+                pic picVar2 = ((vm2) obj2).c;
+                if (picVar2 != null) {
+                    picVar2.a((rm2) rm2.a().get(i));
                     return;
                 }
                 return;
@@ -503,7 +503,7 @@ public final class u implements ac9 {
                     reactionsWindow.d();
                 }
                 if (stickerSetCovered2 instanceof TLRPC.TL_stickerSetNoCovered) {
-                    sab.c(null, oy2Var.c0, oy2Var.z.getContext(), new ba2(ky2Var, (byte) 12));
+                    rab.c(null, oy2Var.c0, oy2Var.z.getContext(), new ba2(ky2Var, (byte) 12));
                     return;
                 }
                 my2 my2Var = oy2Var.l;
@@ -540,16 +540,16 @@ public final class u implements ac9 {
                 return;
             case 18:
                 e33 e33Var = (e33) obj2;
-                mc9 mc9Var2 = e33Var.j1;
+                lc9 lc9Var2 = e33Var.j1;
                 if (i > 3) {
                     e33Var.U1 = (TLRPC.Peer) e33Var.P1.get(i - 4);
-                    if (view instanceof vg5) {
-                        ((vg5) view).c(true, true);
+                    if (view instanceof ug5) {
+                        ((ug5) view).c(true, true);
                     }
-                    for (int i17 = 0; i17 < mc9Var2.getChildCount(); i17++) {
-                        View childAt = mc9Var2.getChildAt(i17);
-                        if (childAt != view && (childAt instanceof vg5)) {
-                            ((vg5) childAt).c(false, true);
+                    for (int i17 = 0; i17 < lc9Var2.getChildCount(); i17++) {
+                        View childAt = lc9Var2.getChildAt(i17);
+                        if (childAt != view && (childAt instanceof ug5)) {
+                            ((ug5) childAt).c(false, true);
                         }
                     }
                     return;
@@ -575,17 +575,17 @@ public final class u implements ac9 {
                         }
                     }
                     return;
-                } else if (view instanceof qqb) {
+                } else if (view instanceof pqb) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(za3Var.getParentActivity());
-                    alertDialog$Builder2.a.S = pf6.M0(2131745803, null);
-                    alertDialog$Builder2.a.U = pf6.M0(2131745804, null);
-                    alertDialog$Builder2.j(pf6.M0(2131745832, null), new sa3(wa3Var));
-                    alertDialog$Builder2.g(pf6.M0(2131752562, null), null);
+                    alertDialog$Builder2.a.S = of6.M0(2131745803, null);
+                    alertDialog$Builder2.a.U = of6.M0(2131745804, null);
+                    alertDialog$Builder2.j(of6.M0(2131745832, null), new sa3(wa3Var));
+                    alertDialog$Builder2.g(of6.M0(2131752562, null), null);
                     pd pdVar2 = alertDialog$Builder2.a;
                     za3Var.showDialog(pdVar2);
                     TextView textView3 = (TextView) pdVar2.c(-1);
                     if (textView3 != null) {
-                        vub.X(textView3, xtb.q7, null);
+                        uub.X(textView3, wtb.q7, null);
                         return;
                     }
                     return;
@@ -597,12 +597,12 @@ public final class u implements ac9 {
                 return;
             case 21:
                 qn3 qn3Var = (qn3) obj2;
-                if (view instanceof zj5) {
-                    zj5 zj5Var = (zj5) view;
-                    if (zj5Var.F) {
+                if (view instanceof yj5) {
+                    yj5 yj5Var = (yj5) view;
+                    if (yj5Var.F) {
                         al3 al3Var = qn3Var.V;
                         if (al3Var != null) {
-                            al3Var.a.i5(zj5Var.getDialogId(), view);
+                            al3Var.a.i5(yj5Var.getDialogId(), view);
                             return;
                         }
                         return;
@@ -643,7 +643,7 @@ public final class u implements ac9 {
                                 wj3Var.s = longValue2;
                                 i19++;
                             } else {
-                                int i20 = zg7.s5;
+                                int i20 = yg7.s5;
                                 rl3Var.G5(512, true);
                             }
                         }
@@ -675,9 +675,9 @@ public final class u implements ac9 {
                 } else {
                     return;
                 }
-                mic micVar = cz3Var.u1;
-                if (micVar != null) {
-                    micVar.g(botInlineResult, document, Boolean.TRUE);
+                lic licVar = cz3Var.u1;
+                if (licVar != null) {
+                    licVar.g(botInlineResult, document, Boolean.TRUE);
                 }
                 cz3Var.dismiss();
                 return;
@@ -713,9 +713,9 @@ public final class u implements ac9 {
                             document2 = dm.e(cz3Var2.a, longValue);
                         }
                         if (document2 != null) {
-                            mic micVar2 = cz3Var2.u1;
-                            if (micVar2 != null) {
-                                micVar2.g(qy3Var.f.get(Long.valueOf(document2.id)), document2, Boolean.FALSE);
+                            lic licVar2 = cz3Var2.u1;
+                            if (licVar2 != null) {
+                                licVar2.g(qy3Var.f.get(Long.valueOf(document2.id)), document2, Boolean.FALSE);
                             }
                             cz3Var2.dismiss();
                             return;
@@ -732,7 +732,7 @@ public final class u implements ac9 {
                     TLRPC.StickerSetCovered stickerSetCovered3 = (TLRPC.StickerSetCovered) view.getTag();
                     ArrayList arrayList9 = new ArrayList();
                     e eVar2 = r44Var.Z1;
-                    ArrayList arrayList10 = hw6.d0(i21).t0[1];
+                    ArrayList arrayList10 = gw6.d0(i21).t0[1];
                     while (i6 < arrayList10.size()) {
                         TLRPC.StickerSetCovered stickerSetCovered4 = (TLRPC.StickerSetCovered) arrayList10.get(i6);
                         if (stickerSetCovered4 != null && stickerSetCovered4.set != null) {
@@ -747,7 +747,7 @@ public final class u implements ac9 {
                         }
                         i6++;
                     }
-                    hw6.d0(i21).f1(true, true);
+                    gw6.d0(i21).f1(true, true);
                     Context context2 = r44Var.getContext();
                     if (eVar2 == null) {
                         resourceProvider = r44Var.a2;
@@ -769,97 +769,97 @@ public final class u implements ac9 {
                 return;
             case 25:
                 r44 r44Var2 = ((j44) obj2).w;
-                r44Var2.u1.g(new bcc(r44Var2.getContext(), new m24(r44Var2), r44Var2.y1, r44Var2.z1, r44Var2.A1, (TLRPC.StickerSetCovered) view.getTag(), r44Var2.a2));
+                r44Var2.u1.g(new acc(r44Var2.getContext(), new m24(r44Var2), r44Var2.y1, r44Var2.z1, r44Var2.A1, (TLRPC.StickerSetCovered) view.getTag(), r44Var2.a2));
                 return;
             case 26:
-                ((dh4) obj2).f0(i, view);
+                ((ch4) obj2).f0(i, view);
                 return;
             case 27:
-                hi4 hi4Var = (hi4) obj2;
-                if (hi4Var.getParentActivity() != null && (xh4Var = (xh4) hi4Var.Q.get(i)) != null) {
-                    View.OnClickListener onClickListener = xh4Var.c;
+                gi4 gi4Var = (gi4) obj2;
+                if (gi4Var.getParentActivity() != null && (wh4Var = (wh4) gi4Var.Q.get(i)) != null) {
+                    View.OnClickListener onClickListener = wh4Var.c;
                     if (onClickListener != null) {
                         onClickListener.onClick(view);
                         return;
                     }
-                    int i22 = xh4Var.a;
+                    int i22 = wh4Var.a;
                     if (i22 == 1) {
-                        vgc vgcVar = (vgc) view;
-                        hi4Var.B0(xh4Var, vgcVar.getName(), vgcVar.getCurrentObject(), xh4Var.g);
+                        ugc ugcVar = (ugc) view;
+                        gi4Var.B0(wh4Var, ugcVar.getName(), ugcVar.getCurrentObject(), wh4Var.g);
                         return;
                     } else if (i22 == 7) {
-                        c24 c24Var = new c24(hi4Var, xh4Var, (byte) 25);
-                        if (hi4Var.c.x.f) {
-                            hi4Var.y0(c24Var, false);
+                        c24 c24Var = new c24(gi4Var, wh4Var, (byte) 25);
+                        if (gi4Var.c.x.f) {
+                            gi4Var.y0(c24Var, false);
                             return;
                         } else {
                             c24Var.run();
                             return;
                         }
-                    } else if (i22 == 8 || (i22 == 4 && xh4Var.k == 2131232038)) {
-                        fg7 fg7Var = hi4Var.r;
+                    } else if (i22 == 8 || (i22 == 4 && wh4Var.k == 2131232038)) {
+                        eg7 eg7Var = gi4Var.r;
                         vx0 vx0Var = vx0.APP_ERROR;
-                        if (hi4Var.s && hi4Var.c.x.f) {
-                            float f = -hi4Var.R;
-                            hi4Var.R = f;
+                        if (gi4Var.s && gi4Var.c.x.f) {
+                            float f = -gi4Var.R;
+                            gi4Var.R = f;
                             ol.B3(f, view, null);
                             vx0Var.a();
-                            hi4Var.w = true;
-                            fk5 fk5Var = hi4Var.S;
-                            if ((fk5Var == null || !fk5Var.W) && (hi4Var.fragmentView instanceof FrameLayout)) {
-                                fk5 fk5Var2 = new fk5(hi4Var.getParentActivity(), 1);
-                                fk5Var2.q(true);
-                                fk5Var2.d = 2300L;
-                                fk5Var2.U = true;
-                                fk5Var2.e = true;
-                                fk5Var2.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                fk5Var2.v0 = -ol.M(10.0f);
-                                hi4Var.S = fk5Var2;
-                                fk5Var2.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
-                                fk5Var2.l(hi4Var.getBaseSimpleGlass().c);
-                                fk5Var2.u(pf6.M0(2131750732, null));
-                                fk5Var2.r0 = new bh(fk5Var2, (byte) 2);
-                                ((FrameLayout) hi4Var.fragmentView).addView(fk5Var2, tye.e(-1, 150, 55));
-                                fk5Var2.y(hi4Var.c, true);
+                            gi4Var.w = true;
+                            ek5 ek5Var = gi4Var.S;
+                            if ((ek5Var == null || !ek5Var.W) && (gi4Var.fragmentView instanceof FrameLayout)) {
+                                ek5 ek5Var2 = new ek5(gi4Var.getParentActivity(), 1);
+                                ek5Var2.q(true);
+                                ek5Var2.d = 2300L;
+                                ek5Var2.U = true;
+                                ek5Var2.e = true;
+                                ek5Var2.n(11.0f, 6.0f, 11.0f, 7.0f);
+                                ek5Var2.v0 = -ol.M(10.0f);
+                                gi4Var.S = ek5Var2;
+                                ek5Var2.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
+                                ek5Var2.l(gi4Var.getBaseSimpleGlass().c);
+                                ek5Var2.u(of6.M0(2131750732, null));
+                                ek5Var2.r0 = new bh(ek5Var2, (byte) 2);
+                                ((FrameLayout) gi4Var.fragmentView).addView(ek5Var2, sye.e(-1, 150, 55));
+                                ek5Var2.y(gi4Var.c, true);
                                 return;
                             }
                             return;
                         }
-                        if (!TextUtils.isEmpty(hi4Var.x) || !TextUtils.isEmpty(fg7Var.b)) {
-                            int i23 = hi4Var.E;
-                            int i24 = zg7.s5;
-                            if ((i23 & (-1537)) == 0 && hi4Var.H.isEmpty() && !hi4Var.G.isEmpty()) {
-                                hi4Var.y0(new ih4(hi4Var, (byte) 1), false);
+                        if (!TextUtils.isEmpty(gi4Var.x) || !TextUtils.isEmpty(eg7Var.b)) {
+                            int i23 = gi4Var.E;
+                            int i24 = yg7.s5;
+                            if ((i23 & (-1537)) == 0 && gi4Var.H.isEmpty() && !gi4Var.G.isEmpty()) {
+                                gi4Var.y0(new hh4(gi4Var, (byte) 1), false);
                                 return;
                             }
                         }
-                        float f2 = -hi4Var.R;
-                        hi4Var.R = f2;
+                        float f2 = -gi4Var.R;
+                        gi4Var.R = f2;
                         ol.B3(f2, view, null);
                         vx0Var.a();
-                        if (TextUtils.isEmpty(hi4Var.x) && TextUtils.isEmpty(fg7Var.b)) {
-                            b0 = b41.b0(hi4Var);
+                        if (TextUtils.isEmpty(gi4Var.x) && TextUtils.isEmpty(eg7Var.b)) {
+                            b0 = b41.b0(gi4Var);
                             i3 = 2131750719;
                         } else {
-                            int i25 = hi4Var.E;
-                            int i26 = zg7.s5;
+                            int i25 = gi4Var.E;
+                            int i26 = yg7.s5;
                             if ((i25 & (-1537)) != 0) {
-                                if (!hi4Var.H.isEmpty()) {
-                                    b0 = b41.b0(hi4Var);
+                                if (!gi4Var.H.isEmpty()) {
+                                    b0 = b41.b0(gi4Var);
                                     i3 = 2131750716;
                                 } else {
-                                    b0 = b41.b0(hi4Var);
+                                    b0 = b41.b0(gi4Var);
                                     i3 = 2131750717;
                                 }
-                            } else if (hi4Var.G.isEmpty()) {
-                                b0 = b41.b0(hi4Var);
+                            } else if (gi4Var.G.isEmpty()) {
+                                b0 = b41.b0(gi4Var);
                                 i3 = 2131750720;
                             } else {
-                                b0 = b41.b0(hi4Var);
+                                b0 = b41.b0(gi4Var);
                                 i3 = 2131750718;
                             }
                         }
-                        utb.x(null, i3, b0, null);
+                        ttb.x(null, i3, b0, null);
                         return;
                     } else {
                         return;
@@ -867,18 +867,18 @@ public final class u implements ac9 {
                 }
                 return;
             default:
-                th4 th4Var = (th4) obj2;
-                ArrayList arrayList11 = th4Var.V1;
+                sh4 sh4Var = (sh4) obj2;
+                ArrayList arrayList11 = sh4Var.V1;
                 int i27 = i - 1;
                 if (i27 >= 0 && i27 < arrayList11.size()) {
-                    xh4 xh4Var2 = (xh4) arrayList11.get(i27);
-                    int i28 = xh4Var2.a;
+                    wh4 wh4Var2 = (wh4) arrayList11.get(i27);
+                    int i28 = wh4Var2.a;
                     if (i28 == 7) {
-                        th4Var.dismiss();
-                        th4Var.n1.presentFragment(new dh4(th4Var.P1, xh4Var2.m));
+                        sh4Var.dismiss();
+                        sh4Var.n1.presentFragment(new ch4(sh4Var.P1, wh4Var2.m));
                         return;
                     } else if (i28 == 8) {
-                        th4Var.T0();
+                        sh4Var.T0();
                         return;
                     } else {
                         return;

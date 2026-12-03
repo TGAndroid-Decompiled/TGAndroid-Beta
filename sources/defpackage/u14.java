@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class u14 extends mc9 {
+public final class u14 extends lc9 {
     public boolean f3;
     public boolean g3;
     public final r44 h3;

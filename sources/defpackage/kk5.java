@@ -1,26 +1,37 @@
 package defpackage;
 
+import android.os.SystemClock;
 import java.util.List;
-public final class kk5 extends oh0 {
-    public final List d;
-    public final long e;
+public final class kk5 extends th0 {
+    public int h;
 
-    public kk5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
+    @Override
+    public final void b(long j, long j2, long j3, List list, eq6[] eq6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
+        }
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
+        }
+        jnb.c();
     }
 
     @Override
-    public final long a() {
-        b();
-        return this.e + ((yk5) this.d.get((int) this.c)).e;
+    public final int d() {
+        return this.h;
     }
 
     @Override
-    public final long i() {
-        b();
-        yk5 yk5Var = (yk5) this.d.get((int) this.c);
-        return this.e + yk5Var.e + yk5Var.c;
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

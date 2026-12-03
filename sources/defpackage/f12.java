@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class f12 implements nic {
+public final class f12 implements mic {
     public final byte a;
     public final KeyEvent.Callback b;
 

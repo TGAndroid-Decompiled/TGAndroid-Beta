@@ -35,7 +35,7 @@ public final class l50 {
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!gc6.e(32)) {
+        if (!fc6.e(32)) {
             return;
         }
         Paint paint = this.h;
@@ -48,7 +48,7 @@ public final class l50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (gc6.e(32)) {
+        if (fc6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -142,24 +142,24 @@ public final class l50 {
             nj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = jg4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = ig4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
             nj2VarArr[c2].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, stb stbVar) {
-        if (!gc6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, rtb rtbVar) {
+        if (!fc6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(xtb.v0(xtb.Ec, stbVar));
+            paint.setColor(wtb.v0(wtb.Ec, rtbVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(xtb.v0(xtb.Ze, stbVar));
+            paint.setColor(wtb.v0(wtb.Ze, rtbVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -172,7 +172,7 @@ public final class l50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (!gc6.e(32)) {
+        if (!fc6.e(32)) {
             return;
         }
         float f3 = 0.0f;
@@ -218,7 +218,7 @@ public final class l50 {
             }
             float f6 = f5 / 6.0f;
             if (f6 > 0.52f) {
-                f2 = ny6.B(f6, 0.4f, f4, f2);
+                f2 = my6.B(f6, 0.4f, f4, f2);
             }
         }
         while (true) {

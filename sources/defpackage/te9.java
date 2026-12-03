@@ -1,54 +1,35 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class te9 extends js5 {
-    public static final te9 e = new te9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+import java.util.AbstractMap;
+public final class te9 extends is5 {
+    public final ue9 c;
 
-    public te9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public te9(ue9 ue9Var) {
+        this.c = ue9Var;
     }
 
     @Override
     public final Object get(int i) {
-        w2f.j(i, this.d);
-        Object obj = this.c[i];
+        ue9 ue9Var = this.c;
+        v2f.j(i, ue9Var.h);
+        Object[] objArr = ue9Var.e;
+        int i2 = i << 1;
+        boolean z = ue9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
         Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
     public final boolean m() {
-        return false;
+        return true;
     }
 
     @Override
     public final int size() {
-        return this.d;
+        return this.c.h;
     }
 }

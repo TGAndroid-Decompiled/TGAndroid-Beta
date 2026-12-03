@@ -24,7 +24,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final ij8 J1() {
+    public final hj8 J1() {
         return null;
     }
 
@@ -64,7 +64,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final boolean R1(t87 t87Var) {
+    public final boolean R1(s87 s87Var) {
         return true;
     }
 
@@ -119,12 +119,12 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final boolean j1(t87 t87Var) {
-        return cq1.a(t87Var);
+    public final boolean j1(s87 s87Var) {
+        return cq1.a(s87Var);
     }
 
     @Override
-    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+    public final boolean j2(ld2 ld2Var, s87 s87Var) {
         return false;
     }
 
@@ -139,7 +139,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final asb l2() {
+    public final zrb l2() {
         return null;
     }
 
@@ -251,7 +251,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final void T(t87 t87Var) {
+    public final void T(s87 s87Var) {
     }
 
     @Override
@@ -271,7 +271,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final void d0(t87 t87Var) {
+    public final void d0(s87 s87Var) {
     }
 
     @Override
@@ -299,7 +299,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final void n1(q87 q87Var) {
+    public final void n1(p87 p87Var) {
     }
 
     @Override
@@ -319,7 +319,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final void M1(ld2 ld2Var, r88 r88Var) {
+    public final void M1(ld2 ld2Var, q88 q88Var) {
     }
 
     @Override
@@ -427,6 +427,6 @@ public final class ft0 implements fd2 {
     }
 
     @Override
-    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

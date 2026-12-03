@@ -1,6 +1,8 @@
 package defpackage;
-public interface bt5 {
-    lr7 b();
+public final class bt5 {
+    public final at5 a;
 
-    boolean isActive();
+    public bt5(at5 at5Var) {
+        this.a = at5Var;
+    }
 }

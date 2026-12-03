@@ -1,4 +1,6 @@
 package defpackage;
-public final class ure {
-    public final Float a;
+public abstract class ure {
+    public static float a(float f) {
+        return 1.0f - yze.a(f, 0.0f, 1.0f);
+    }
 }

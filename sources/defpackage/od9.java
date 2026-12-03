@@ -1,249 +1,268 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import android.widget.OverScroller;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.WeakHashMap;
-public final class od9 implements Runnable {
-    public int a;
-    public int b;
-    public OverScroller c;
-    public Interpolator d;
-    public boolean e;
-    public boolean f;
-    public final RecyclerView h;
+public abstract class od9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public od9 j = null;
+    public od9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public dj2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    public od9(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        gh3 gh3Var = RecyclerView.S0;
-        this.d = gh3Var;
-        this.e = false;
-        this.f = false;
-        this.c = new OverScroller(recyclerView.getContext(), gh3Var);
+    public od9(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            nf6.i("itemView may not be null");
+            throw null;
+        }
     }
 
-    public final void a() {
-        if (this.e) {
-            this.f = true;
-            return;
-        }
-        RecyclerView recyclerView = this.h;
-        recyclerView.removeCallbacks(this);
-        WeakHashMap weakHashMap = knc.a;
-        recyclerView.postOnAnimation(this);
+    public final void a(int i) {
+        this.l |= i;
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        boolean z;
-        int height;
-        RecyclerView recyclerView = this.h;
-        if (i3 == Integer.MIN_VALUE) {
-            int abs = Math.abs(i);
-            int abs2 = Math.abs(i2);
-            if (abs > abs2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                height = recyclerView.getWidth();
-            } else {
-                height = recyclerView.getHeight();
-            }
-            float f = height;
-            if (!z) {
-                abs = abs2;
-            }
-            i3 = Math.min((int) (((abs / f) + 1.0f) * 300.0f), 2000);
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
         }
-        int i4 = i3;
-        if (interpolator == null) {
-            interpolator = RecyclerView.S0;
-        }
-        if (this.d != interpolator) {
-            this.d = interpolator;
-            this.c = new OverScroller(recyclerView.getContext(), interpolator);
-        }
-        this.b = 0;
-        this.a = 0;
-        recyclerView.setScrollState(2);
-        this.c.startScroll(0, 0, i, i2, i4);
-        a();
+        return recyclerView.O(this);
     }
 
-    @Override
-    public final void run() {
+    public final int c() {
+        int i = this.g;
+        if (i == -1) {
+            return this.c;
+        }
+        return i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        if ((this.l & 1024) == 0 && (arrayList = this.m) != null && arrayList.size() != 0) {
+            return this.n;
+        }
+        return u;
+    }
+
+    public final boolean e(int i) {
+        if ((this.l & i) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        if (view.getParent() != null && view.getParent() != this.t) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean g() {
+        if ((this.l & 1) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if ((this.l & 4) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) == 0) {
+            WeakHashMap weakHashMap = jnc.a;
+            if (!this.a.hasTransientState()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final boolean j() {
+        if ((this.l & 8) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean k() {
+        if (this.p != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean l() {
+        if ((this.l & 256) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean m() {
+        if ((this.l & 2) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((ad9) view.getLayoutParams()).c = true;
+        }
+    }
+
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.n(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
         int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean awakenScrollBars;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i5;
-        RecyclerView recyclerView = this.h;
-        int[] iArr = recyclerView.K0;
-        if (recyclerView.y == null) {
-            recyclerView.P0 = true;
-            recyclerView.removeCallbacks(this);
-            this.c.abortAnimation();
-            return;
+        int i2 = this.o;
+        if (z) {
+            i = i2 - 1;
+        } else {
+            i = i2 + 1;
         }
-        this.f = false;
-        this.e = true;
-        recyclerView.q();
-        OverScroller overScroller = this.c;
-        recyclerView.Q0 = true;
-        if (overScroller.computeScrollOffset()) {
-            int currX = overScroller.getCurrX();
-            int currY = overScroller.getCurrY();
-            int i6 = currX - this.a;
-            int i7 = currY - this.b;
-            this.a = currX;
-            this.b = currY;
-            int[] iArr2 = recyclerView.K0;
-            iArr2[0] = 0;
-            iArr2[1] = 0;
-            if (recyclerView.w(i6, i7, 1, iArr2, null)) {
-                i = i6 - iArr[0];
-                i2 = i7 - iArr[1];
-            } else {
-                i = i6;
-                i2 = i7;
-            }
-            if (recyclerView.getOverScrollMode() != 2) {
-                recyclerView.p(i, i2);
-            }
-            if (recyclerView.x != null) {
-                iArr[0] = 0;
-                iArr[1] = 0;
-                recyclerView.y0(i, i2, iArr);
-                i3 = iArr[0];
-                i4 = iArr[1];
-                i -= i3;
-                i2 -= i4;
-                ld9 ld9Var = recyclerView.y.e;
-                if (ld9Var != null && !ld9Var.d && ld9Var.e) {
-                    int b = recyclerView.v0.b();
-                    if (b == 0) {
-                        ld9Var.h();
-                    } else if (ld9Var.a >= b) {
-                        ld9Var.a = b - 1;
-                        ld9Var.c(i3, i4);
-                    } else {
-                        ld9Var.c(i3, i4);
-                    }
+        this.o = i;
+        if (i >= 0) {
+            if (!z) {
+                if (i == 1) {
+                    this.l |= 16;
+                    return;
                 }
+                return;
+            } else if (i == 0) {
+                this.l &= -17;
+                return;
             } else {
-                i3 = 0;
-                i4 = 0;
-            }
-            if (!recyclerView.E.isEmpty()) {
-                recyclerView.invalidate();
-            }
-            int[] iArr3 = recyclerView.K0;
-            iArr3[0] = 0;
-            iArr3[1] = 0;
-            recyclerView.x(i3, i4, i, i2, null, 1, iArr3);
-            int i8 = i - iArr[0];
-            int i9 = i2 - iArr[1];
-            if (i3 != 0 || i4 != 0) {
-                recyclerView.y(i3, i4);
-            }
-            awakenScrollBars = recyclerView.awakenScrollBars();
-            if (!awakenScrollBars) {
-                recyclerView.invalidate();
-            }
-            if (overScroller.getCurrX() == overScroller.getFinalX()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (overScroller.getCurrY() == overScroller.getFinalY()) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (!overScroller.isFinished() && ((!z && i8 == 0) || (!z2 && i9 == 0))) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            ld9 ld9Var2 = recyclerView.y.e;
-            if ((ld9Var2 == null || !ld9Var2.d) && z3) {
-                if (recyclerView.getOverScrollMode() != 2) {
-                    int currVelocity = (int) overScroller.getCurrVelocity();
-                    if (i8 < 0) {
-                        i5 = -currVelocity;
-                    } else if (i8 > 0) {
-                        i5 = currVelocity;
-                    } else {
-                        i5 = 0;
-                    }
-                    if (i9 < 0) {
-                        currVelocity = -currVelocity;
-                    } else if (i9 <= 0) {
-                        currVelocity = 0;
-                    }
-                    Integer num = recyclerView.J0;
-                    if (num == null || num.intValue() != 0) {
-                        if (i5 < 0) {
-                            recyclerView.A();
-                            if (recyclerView.W.isFinished()) {
-                                recyclerView.W.onAbsorb(-i5);
-                            }
-                        } else if (i5 > 0) {
-                            recyclerView.B();
-                            if (recyclerView.b0.isFinished()) {
-                                recyclerView.b0.onAbsorb(i5);
-                            }
-                        }
-                        if (currVelocity < 0) {
-                            recyclerView.C();
-                            if (recyclerView.a0.isFinished()) {
-                                recyclerView.a0.onAbsorb(-currVelocity);
-                            }
-                        } else if (currVelocity > 0) {
-                            recyclerView.z();
-                            if (recyclerView.c0.isFinished()) {
-                                recyclerView.c0.onAbsorb(currVelocity);
-                            }
-                        }
-                        if (i5 != 0 || currVelocity != 0) {
-                            WeakHashMap weakHashMap = knc.a;
-                            recyclerView.postInvalidateOnAnimation();
-                        }
-                    }
-                }
-                bo boVar = recyclerView.u0;
-                int[] iArr4 = boVar.b;
-                if (iArr4 != null) {
-                    Arrays.fill(iArr4, -1);
-                }
-                boVar.e = 0;
-            } else {
-                a();
-                lx4 lx4Var = recyclerView.t0;
-                if (lx4Var != null) {
-                    lx4Var.a(recyclerView, i3, i4);
-                }
+                return;
             }
         }
-        recyclerView.Q0 = false;
-        ld9 ld9Var3 = recyclerView.y.e;
-        if (ld9Var3 != null && ld9Var3.d) {
-            ld9Var3.c(0, 0);
+        this.o = 0;
+        boolean z2 = d21.a;
+        jnb.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+    }
+
+    public final boolean r() {
+        if ((this.l & 128) != 0) {
+            return true;
         }
-        this.e = false;
-        if (this.f) {
-            recyclerView.removeCallbacks(this);
-            WeakHashMap weakHashMap2 = knc.a;
-            recyclerView.postOnAnimation(this);
-            return;
+        return false;
+    }
+
+    public final boolean s() {
+        if ((this.l & 32) != 0) {
+            return true;
         }
-        recyclerView.setScrollState(0);
-        recyclerView.F0(1);
+        return false;
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            if (this.q) {
+                str = "[changeScrap]";
+            } else {
+                str = "[attachedScrap]";
+            }
+            sb.append(str);
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

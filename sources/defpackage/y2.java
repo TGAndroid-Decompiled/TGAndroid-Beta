@@ -10,7 +10,7 @@ public final class y2 extends z2 implements RandomAccess {
     public y2(z2 z2Var, int i, int i2) {
         this.a = z2Var;
         this.b = i;
-        swd.a(i, i2, z2Var.h());
+        rwd.a(i, i2, z2Var.h());
         this.c = i2 - i;
     }
 
@@ -31,7 +31,7 @@ public final class y2 extends z2 implements RandomAccess {
 
     @Override
     public final List subList(int i, int i2) {
-        swd.a(i, i2, this.c);
+        rwd.a(i, i2, this.c);
         int i3 = this.b;
         return new y2(this.a, i + i3, i3 + i2);
     }

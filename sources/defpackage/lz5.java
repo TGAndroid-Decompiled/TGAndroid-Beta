@@ -1,30 +1,22 @@
 package defpackage;
-public final class lz5 extends qj9 implements av4 {
-    public lr7 b;
-    public ni2 c;
-    public byte d;
-    public Object e;
-    public final pz5 f;
-
-    public lz5(wy2 wy2Var, pz5 pz5Var) {
-        super(2, wy2Var);
-        this.f = pz5Var;
-    }
+public final class lz5 extends lv4 implements bv4 {
+    public static final lz5 a = new lv4(3, oz5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        lz5 lz5Var = new lz5(wy2Var, this.f);
-        lz5Var.e = obj;
-        return lz5Var;
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((lz5) create((tda) obj, (wy2) obj2)).invokeSuspend(gfc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz5.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        oz5 oz5Var = (oz5) obj;
+        if (obj2 == null) {
+            int i = oz5.c;
+            do {
+                v = oz5Var.v();
+                if (!(v instanceof at5)) {
+                    throw null;
+                }
+            } while (oz5Var.K(v) < 0);
+            cxe.c(oz5Var, true, new iz5(oz5Var));
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

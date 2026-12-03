@@ -35,17 +35,17 @@ public final class sn1 implements Runnable {
                 ((ld2) obj).invalidate();
                 return;
             default:
-                cxc cxcVar = (cxc) obj;
-                ol.d3(new uyb((fxc) obj3, new bxc(((Context) obj2).getApplicationContext(), i, b2, cxcVar), cxcVar, (byte) 28));
+                bxc bxcVar = (bxc) obj;
+                ol.d3(new tyb((exc) obj3, new axc(((Context) obj2).getApplicationContext(), i, b2, bxcVar), bxcVar, (byte) 28));
                 return;
         }
     }
 
-    public sn1(fxc fxcVar, Context context, int i, int i2, cxc cxcVar) {
-        this.d = fxcVar;
+    public sn1(exc excVar, Context context, int i, int i2, bxc bxcVar) {
+        this.d = excVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = cxcVar;
+        this.f = bxcVar;
     }
 }

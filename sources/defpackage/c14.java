@@ -2,7 +2,7 @@ package defpackage;
 
 import android.text.InputFilter;
 import android.widget.TextView;
-public final class c14 extends xqe {
+public final class c14 extends wqe {
     public final b14 a;
 
     public c14(TextView textView) {

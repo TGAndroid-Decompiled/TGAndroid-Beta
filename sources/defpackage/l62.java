@@ -15,8 +15,8 @@ public final class l62 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public l62(mq5 mq5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = mq5Var;
+    public l62(lq5 lq5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = lq5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -29,10 +29,10 @@ public final class l62 implements Runnable {
         byte b;
         bw1 bw1Var;
         boolean z;
-        af4 F;
+        ze4 F;
         int i;
         byte b2 = this.a;
-        t87 t87Var = null;
+        s87 s87Var = null;
         Object obj = this.h;
         Object obj2 = this.f;
         Object obj3 = this.e;
@@ -93,30 +93,30 @@ public final class l62 implements Runnable {
                 }
                 return;
             default:
-                mq5 mq5Var = (mq5) obj4;
+                lq5 lq5Var = (lq5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                mq5Var.getClass();
+                lq5Var.getClass();
                 int i2 = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = qe4.F(obj)) != null)) {
-                    if (obj instanceof t87) {
-                        t87Var = (t87) obj;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = pe4.F(obj)) != null)) {
+                    if (obj instanceof s87) {
+                        s87Var = (s87) obj;
                     }
                     long j = F.a;
                     if (j >= 0) {
                         i = 1;
-                    } else if (ne2.V(zg7.s1(i2).M0(Long.valueOf(-j)))) {
+                    } else if (ne2.V(yg7.s1(i2).M0(Long.valueOf(-j)))) {
                         i = 4;
                     } else {
                         i = 2;
                     }
-                    if (a5f.d(i, F, t87Var, i2)) {
+                    if (z4f.d(i, F, s87Var, i2)) {
                         ol.e(file.toString());
                     }
                 }
-                es7.f(i2).k(143, str, file);
-                cr5 cr5Var = mq5Var.b;
-                cr5Var.s.c(new xw2(cr5Var, str, this.c, file, (byte) 1));
+                ds7.f(i2).k(143, str, file);
+                br5 br5Var = lq5Var.b;
+                br5Var.s.c(new xw2(br5Var, str, this.c, file, (byte) 1));
                 return;
         }
     }

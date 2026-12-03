@@ -41,7 +41,7 @@ public final class ah2 implements df2 {
                 }
                 TLObject tLObject = (TLObject) arrayList.get(i3);
                 if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (t87.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    if (s87.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                         if (i == 1) {
                             tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
                         } else {

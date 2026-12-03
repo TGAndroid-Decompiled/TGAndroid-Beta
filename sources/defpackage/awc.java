@@ -1,51 +1,9 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class awc extends mp7 {
-    public final ViewGroup S1;
-    public final View[] T1;
-    public final Context U1;
-
-    public awc(Context context, ViewGroup viewGroup, stb stbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, stbVar);
-        this.S1 = viewGroup2;
-        this.T1 = viewArr;
-        this.U1 = context2;
-    }
-
+import android.widget.TextView;
+public final class awc extends TextView {
     @Override
-    public final void J0(float f) {
-        super.J0(f);
-        if (this.S1 instanceof woc) {
-            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
-        }
-    }
-
-    @Override
-    public final boolean P0() {
-        return !(this.S1 instanceof woc);
-    }
-
-    @Override
-    public final int T0() {
-        return xtb.v0(xtb.d6, this.H0);
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        if (this.S1 instanceof woc) {
-            View[] viewArr = this.T1;
-            if (viewArr[0] == null) {
-                y9a y9aVar = new y9a(this, this.U1);
-                viewArr[0] = y9aVar;
-                this.b.addView(y9aVar, 0, tye.e(-1, 50, 80));
-            }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.j1.setPadding(0, 0, 0, 0);
-        }
+    public final boolean canScrollHorizontally(int i) {
+        return false;
     }
 }

@@ -1,22 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-public final class rnf extends AbstractOwnableSynchronizer implements Runnable {
-    public final fcc a;
-
-    public rnf(fcc fccVar) {
-        this.a = fccVar;
+public final class rnf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof rnf)) {
+            return true;
+        }
+        return false;
     }
 
-    public static void a(rnf rnfVar, Thread thread) {
-        rnfVar.setExclusiveOwnerThread(thread);
+    public final int hashCode() {
+        return -228219804;
     }
 
     public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final void run() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class y32 extends mg4 {
+public final class y32 extends lg4 {
     public final byte U;
     public final k22 V;
 
@@ -31,7 +31,7 @@ public final class y32 extends mg4 {
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         switch (this.U) {
             case 0:
                 x32 x32Var = new x32(this, recyclerView.getContext());
@@ -62,20 +62,20 @@ public final class y32 extends mg4 {
     }
 
     @Override
-    public final void y0(md9 md9Var, int[] iArr) {
+    public final void y0(ld9 ld9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(md9Var, iArr);
+                super.y0(ld9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((c62) this.V).g0.getHeight());
                 return;
             default:
-                super.y0(md9Var, iArr);
+                super.y0(ld9Var, iArr);
                 return;
         }
     }
 
-    public y32(k22 k22Var, int i, mc9 mc9Var, byte b) {
-        super(i, 0, mc9Var);
+    public y32(k22 k22Var, int i, lc9 lc9Var, byte b) {
+        super(i, 0, lc9Var);
         this.U = b;
         this.V = k22Var;
     }

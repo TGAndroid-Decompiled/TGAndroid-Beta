@@ -36,6 +36,6 @@ public final class z32 {
     }
 
     public final int hashCode() {
-        return Objects.hash(op8.b(this.a), Long.valueOf(this.b));
+        return Objects.hash(np8.b(this.a), Long.valueOf(this.b));
     }
 }

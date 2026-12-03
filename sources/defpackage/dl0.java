@@ -56,7 +56,7 @@ public class dl0 {
     public final void a(float f, float f2, Canvas canvas, Paint paint) {
         int i;
         int i2 = this.r;
-        if (i2 >= 0 && !gc6.e(i2)) {
+        if (i2 >= 0 && !fc6.e(i2)) {
             return;
         }
         this.c.reset();
@@ -138,7 +138,7 @@ public class dl0 {
     public final void d(boolean z, float f) {
         this.s = f;
         int i = this.r;
-        if (i >= 0 && !gc6.e(i)) {
+        if (i >= 0 && !fc6.e(i)) {
             return;
         }
         float f2 = this.s;
@@ -165,7 +165,7 @@ public class dl0 {
 
     public final void e(float f, float f2) {
         int i = this.r;
-        if (i < 0 || gc6.e(i)) {
+        if (i < 0 || fc6.e(i)) {
             for (int i2 = 0; i2 < this.n; i2++) {
                 float[] fArr = this.i;
                 float f3 = fArr[i2];

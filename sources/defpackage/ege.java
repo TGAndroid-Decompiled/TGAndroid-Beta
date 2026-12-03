@@ -1,28 +1,17 @@
 package defpackage;
-public final class ege extends vfc {
-    public boolean b;
-    public final Object c;
+public final class ege implements wv7 {
+    public static final ege a = new Object();
 
-    public ege(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        v95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

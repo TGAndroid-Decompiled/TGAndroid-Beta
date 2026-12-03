@@ -1,41 +1,99 @@
 package defpackage;
+public final class b29 implements zic {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public kd4 d;
+    public final xv7 e;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class b29 implements p54 {
-    public final HashMap a;
-    public final HashMap b;
-
-    public b29() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public b29(xv7 xv7Var, byte b) {
+        this.a = b;
+        this.e = xv7Var;
     }
 
     @Override
-    public final p54 a(Class cls, xv7 xv7Var) {
-        this.a.put(cls, xv7Var);
-        this.b.remove(cls);
-        return this;
+    public final zic b(String str) {
+        byte b = this.a;
+        xv7 xv7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((z19) xv7Var).i(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((ijd) xv7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((yjd) xv7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((ytd) xv7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((cwd) xv7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+        }
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        a29 a29Var = new a29(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
+    @Override
+    public final zic c(boolean z) {
+        byte b = this.a;
+        xv7 xv7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((z19) xv7Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((ijd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((yjd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((ytd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((cwd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
-        xv7 xv7Var = (xv7) hashMap2.get(obj.getClass());
-        if (xv7Var != null) {
-            xv7Var.a(obj, a29Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
-    }
-
-    public b29(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
     }
 }

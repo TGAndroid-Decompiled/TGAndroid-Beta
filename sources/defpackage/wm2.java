@@ -1,3 +1,3 @@
 package defpackage;
-public final class wm2 extends mzb {
+public final class wm2 extends lzb {
 }

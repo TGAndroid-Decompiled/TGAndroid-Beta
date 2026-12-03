@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-public final class n43 implements ku4 {
+public final class n43 implements ju4 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -19,25 +19,25 @@ public final class n43 implements ku4 {
         String[] names;
         String str;
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((mu4) obj3).invoke(((zd9) obj2).a);
-                return gfcVar;
+                ((lu4) obj3).invoke(((yd9) obj2).a);
+                return ffcVar;
             case 1:
-                ((mu4) obj3).invoke(((zd9) obj2).a);
-                return gfcVar;
+                ((lu4) obj3).invoke(((yd9) obj2).a);
+                return ffcVar;
             default:
-                bea beaVar = (bea) obj3;
+                aea aeaVar = (aea) obj3;
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
-                xld.a((m06) obj2, beaVar);
-                int f = beaVar.f();
+                wld.a((l06) obj2, aeaVar);
+                int f = aeaVar.f();
                 for (int i = 0; i < f; i++) {
                     ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : beaVar.h(i)) {
-                        if (obj4 instanceof v06) {
+                    for (Object obj4 : aeaVar.h(i)) {
+                        if (obj4 instanceof u06) {
                             arrayList.add(obj4);
                         }
                     }
@@ -46,10 +46,10 @@ public final class n43 implements ku4 {
                     } else {
                         obj = null;
                     }
-                    v06 v06Var = (v06) obj;
-                    if (v06Var != null && (names = v06Var.names()) != null) {
+                    u06 u06Var = (u06) obj;
+                    if (u06Var != null && (names = u06Var.names()) != null) {
                         for (String str2 : names) {
-                            if (pv5.a(beaVar.e(), dea.c)) {
+                            if (ov5.a(aeaVar.e(), cea.c)) {
                                 str = "enum value";
                             } else {
                                 str = "property";
@@ -57,7 +57,7 @@ public final class n43 implements ku4 {
                             if (!linkedHashMap.containsKey(str2)) {
                                 linkedHashMap.put(str2, Integer.valueOf(i));
                             } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + beaVar.g(i) + " is already one of the names for " + str + ' ' + beaVar.g(((Number) uo6.a(linkedHashMap, str2)).intValue()) + " in " + beaVar);
+                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + aeaVar.g(i) + " is already one of the names for " + str + ' ' + aeaVar.g(((Number) to6.a(linkedHashMap, str2)).intValue()) + " in " + aeaVar);
                             }
                         }
                         continue;

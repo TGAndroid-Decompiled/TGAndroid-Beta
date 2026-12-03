@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class vp1 implements gj8, lw7, md {
+public final class vp1 implements fj8, kw7, md {
     public final byte a;
     public final bw1 b;
 
@@ -32,7 +32,7 @@ public final class vp1 implements gj8, lw7, md {
                     bw1Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 3:
@@ -46,16 +46,16 @@ public final class vp1 implements gj8, lw7, md {
                 bw1Var.finishFragment();
                 return;
             default:
-                bw1Var.presentFragment(new pdc(6, null));
+                bw1Var.presentFragment(new odc(6, null));
                 return;
         }
     }
 
     @Override
-    public final e9d p0(View view, e9d e9dVar) {
+    public final d9d p0(View view, d9d d9dVar) {
         bw1 bw1Var = this.b;
-        e9d Q6 = bw1Var.Q6(e9dVar);
-        fu5 I0 = ol.I0(Q6, false);
+        d9d Q6 = bw1Var.Q6(d9dVar);
+        eu5 I0 = ol.I0(Q6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (bw1Var.Gb != i || bw1Var.Hb != i2) {
@@ -78,8 +78,8 @@ public final class vp1 implements gj8, lw7, md {
         }
         is1 is1Var = bw1Var.F1;
         if (is1Var != null) {
-            knc.b(is1Var, Q6);
+            jnc.b(is1Var, Q6);
         }
-        return e9d.b;
+        return d9d.b;
     }
 }

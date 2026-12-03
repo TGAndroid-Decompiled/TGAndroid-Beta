@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.RectF;
-public final class lf2 extends r99 {
+public final class lf2 extends q99 {
     public float n1;
     public long o1;
 
@@ -30,7 +30,7 @@ public final class lf2 extends r99 {
         if (isEnabled()) {
             float f2 = this.n1;
             if (f2 != 1.0f) {
-                this.n1 = ny6.z((float) min, 150.0f, f2, 1.0f);
+                this.n1 = my6.z((float) min, 150.0f, f2, 1.0f);
                 invalidate();
             }
         }

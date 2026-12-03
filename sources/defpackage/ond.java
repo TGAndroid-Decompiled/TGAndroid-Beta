@@ -1,83 +1,77 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class ond extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final znd d;
+import java.util.Iterator;
+import java.util.Map;
+public final class ond implements Iterator {
+    public final byte a;
+    public Iterator b;
 
-    public ond(znd zndVar, int i) {
-        super((byte) 8);
-        int size = zndVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = zndVar;
-            return;
+    public ond(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                return;
+            default:
+                it.getClass();
+                this.b = it;
+                return;
         }
-        xt3.g(agf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
     }
 
     @Override
     public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            case 2:
+                return this.b.hasNext();
+            case 3:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
     }
 
     @Override
     public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+        switch (this.a) {
+            case 0:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 1:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 2:
+                return (String) this.b.next();
+            case 3:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
         }
-        v95.m();
-        return null;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        v95.m();
-        return null;
     }
 
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public ond(lsf lsfVar) {
+        this.a = (byte) 4;
+        this.b = lsfVar.a.iterator();
     }
 }

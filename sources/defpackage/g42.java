@@ -15,7 +15,7 @@ public final class g42 implements Runnable {
         switch (b) {
             case 0:
                 if (i42Var.f != null) {
-                    i42Var.w = utb.k(new StringBuilder("+"), i42Var.f.phone, fc8.g());
+                    i42Var.w = ttb.k(new StringBuilder("+"), i42Var.f.phone, ec8.g());
                     i42Var.s = i42Var.f;
                     ol.d3(new g42(i42Var, (byte) 1));
                     return;

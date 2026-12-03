@@ -1,5 +1,5 @@
 package defpackage;
-public final class ge3 implements ilb {
+public final class ge3 implements hlb {
     public final byte a;
     public final Object b;
 
@@ -15,9 +15,9 @@ public final class ge3 implements ilb {
         switch (b) {
             case 0:
                 try {
-                    return (r37) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (q37) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    cqa.k(e);
+                    bqa.k(e);
                     return null;
                 }
             case 1:
@@ -27,7 +27,7 @@ public final class ge3 implements ilb {
             case 3:
                 return (ne3) obj;
             default:
-                return (yw9) obj;
+                return (xw9) obj;
         }
     }
 }

@@ -43,9 +43,9 @@ public final class v12 implements sv0 {
     @Override
     public final boolean h() {
         int i = this.e.N2;
-        hw6 d0 = hw6.d0(i);
+        gw6 d0 = gw6.d0(i);
         long j = this.d;
-        if (!d0.l(j) && !zg7.s1(i).T3.contains(Long.valueOf(j))) {
+        if (!d0.l(j) && !yg7.s1(i).T3.contains(Long.valueOf(j))) {
             return false;
         }
         return true;
@@ -94,13 +94,13 @@ public final class v12 implements sv0 {
         if (z) {
             pd pdVar = new pd(3, null, w22Var.getContext());
             pdVar.q(150L);
-            c3b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new bd(pdVar, (byte) 4), new ty1(r32Var, str, (byte) 3));
+            b3b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new bd(pdVar, (byte) 4), new ty1(r32Var, str, (byte) 3));
             ol.u1(r32Var);
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            zg7.s1(i).i4(paymentForm.users, false);
+            yg7.s1(i).i4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, eVar);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
@@ -108,11 +108,11 @@ public final class v12 implements sv0 {
         if (pVar != null) {
             r32Var.V();
             ol.u1(r32Var);
-            jz7 jz7Var = new jz7(eVar.getParentActivity());
-            jz7Var.show();
-            pVar.a1 = new pe(jz7Var, r32Var, str, (byte) 21);
+            iz7 iz7Var = new iz7(eVar.getParentActivity());
+            iz7Var.show();
+            pVar.a1 = new pe(iz7Var, r32Var, str, (byte) 21);
             pVar.Z0 = w22Var.a;
-            jz7Var.c(pVar);
+            iz7Var.c(pVar);
         }
     }
 
@@ -147,7 +147,7 @@ public final class v12 implements sv0 {
                 } else {
                     i3 = 385875967;
                 }
-                unVar.setBackground(xtb.g0(i, i3));
+                unVar.setBackground(wtb.g0(i, i3));
                 float f4 = 0.0f;
                 float f5 = 1.0f;
                 if (w22Var.H2 != z) {
@@ -223,7 +223,7 @@ public final class v12 implements sv0 {
     public final void u(int i, int i2, boolean z) {
         int i3;
         w22 w22Var = this.e;
-        stb stbVar = w22Var.a;
+        rtb rtbVar = w22Var.a;
         if (z) {
             i = -1;
         }
@@ -242,12 +242,12 @@ public final class v12 implements sv0 {
         } else {
             i3 = 0;
         }
-        pw0Var.c(pw0Var.a, i3, stbVar);
+        pw0Var.c(pw0Var.a, i3, rtbVar);
         w22Var.b1 = z;
         if (z) {
             i5 = i2;
         }
-        pw0Var.c(pw0Var.b, i5, stbVar);
+        pw0Var.c(pw0Var.b, i5, rtbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
         duration.setInterpolator(j63.f);
         duration.addUpdateListener(new k12(this, i4, i2, r32Var, z, pw0Var));
@@ -262,7 +262,7 @@ public final class v12 implements sv0 {
             e eVar = w22Var.k1;
             if (eVar instanceof bw1) {
                 ns1 ns1Var = ((bw1) eVar).a0;
-                ns1Var.setFieldText("@" + mhc.p(user) + " " + str);
+                ns1Var.setFieldText("@" + lhc.p(user) + " " + str);
             }
             w22Var.W(true);
             return;
@@ -277,10 +277,10 @@ public final class v12 implements sv0 {
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
         rl3 rl3Var = new rl3(bundle);
-        jz7 jz7Var = new jz7(w22Var.getContext());
-        rl3Var.E2 = new au((Object) this, (Object) user, (Object) jz7Var, str, (byte) 5);
-        jz7Var.show();
-        jz7Var.c(rl3Var);
+        iz7 iz7Var = new iz7(w22Var.getContext());
+        rl3Var.E2 = new au((Object) this, (Object) user, (Object) iz7Var, str, (byte) 5);
+        iz7Var.show();
+        iz7Var.c(rl3Var);
     }
 
     @Override

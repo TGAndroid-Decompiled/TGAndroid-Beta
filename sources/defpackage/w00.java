@@ -36,7 +36,7 @@ public final class w00 implements Function {
             case 1:
                 return Long.valueOf(uh3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((t87) obj).Z0());
+                return Long.valueOf(((s87) obj).Z0());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -78,7 +78,7 @@ public final class w00 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((t87) obj).e1());
+                return Integer.valueOf(((s87) obj).e1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -106,11 +106,11 @@ public final class w00 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return zg7.U2((int[]) obj);
+                return yg7.U2((int[]) obj);
             case 15:
                 return ((d03) obj).a;
             default:
-                return ((sac) obj).b;
+                return ((rac) obj).b;
         }
     }
 

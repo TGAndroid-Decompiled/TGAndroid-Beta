@@ -71,7 +71,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                     if (hbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float A = (int) jg4.A(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
+                    float A = (int) ig4.A(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
                     if (!(hbVar instanceof da2)) {
                         hbVar.a.setTranslationY(A);
                     }

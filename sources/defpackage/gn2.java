@@ -15,8 +15,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class gn2 extends FrameLayout implements ptb {
-    public final stb a;
+public final class gn2 extends FrameLayout implements otb {
+    public final rtb a;
     public final af0 b;
     public final TextView c;
     public final TextView d;
@@ -26,18 +26,18 @@ public final class gn2 extends FrameLayout implements ptb {
     public ShapeDrawable n;
     public int r;
 
-    public gn2(Context context, stb stbVar) {
+    public gn2(Context context, rtb rtbVar) {
         super(context);
-        this.a = stbVar;
+        this.a = rtbVar;
         setWillNotDraw(false);
         af0 af0Var = new af0(context);
         this.b = af0Var;
         af0Var.setRoundRadius(ol.M(8.0f));
-        addView(af0Var, tye.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(af0Var, sye.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
-        addView(linearLayout, tye.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, sye.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine(true);
@@ -47,7 +47,7 @@ public final class gn2 extends FrameLayout implements ptb {
         textView.setGravity(16);
         textView.setTextSize(1, 16.0f);
         textView.setTypeface(ol.o1("fonts/rmedium.ttf"));
-        linearLayout.addView(textView, tye.o(-1, 20));
+        linearLayout.addView(textView, sye.o(-1, 20));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setSingleLine(true);
@@ -55,7 +55,7 @@ public final class gn2 extends FrameLayout implements ptb {
         textView2.setIncludeFontPadding(false);
         textView2.setGravity(16);
         textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, tye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        linearLayout.addView(textView2, sye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
         updateColors();
     }
 
@@ -74,7 +74,7 @@ public final class gn2 extends FrameLayout implements ptb {
         return null;
     }
 
-    public static dr5 c(TL_wallet.nftItem nftitem, boolean z) {
+    public static cr5 c(TL_wallet.nftItem nftitem, boolean z) {
         TLRPC.WebDocument webDocument;
         if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
             webDocument = nftitem.image_small;
@@ -82,7 +82,7 @@ public final class gn2 extends FrameLayout implements ptb {
         if (webDocument == null) {
             return null;
         }
-        return dr5.p(b4d.c(webDocument));
+        return cr5.p(a4d.c(webDocument));
     }
 
     public void setGrid(boolean z) {
@@ -94,9 +94,9 @@ public final class gn2 extends FrameLayout implements ptb {
         }
         this.f = z;
         if (z) {
-            d = tye.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+            d = sye.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
         } else {
-            d = tye.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+            d = sye.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
         }
         af0 af0Var = this.b;
         af0Var.setLayoutParams(d);
@@ -117,8 +117,8 @@ public final class gn2 extends FrameLayout implements ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.z6));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.z6));
     }
 
     @Override
@@ -127,17 +127,17 @@ public final class gn2 extends FrameLayout implements ptb {
         int i;
         int v0;
         super.onDraw(canvas);
-        if (this.h != null && this.n != null && (v0 = xtb.v0(xtb.y6, this.a)) != this.r) {
+        if (this.h != null && this.n != null && (v0 = wtb.v0(wtb.y6, this.a)) != this.r) {
             this.r = v0;
             this.h.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            xtb.A1(xtb.p1(0.1f, v0), this.n);
+            wtb.A1(wtb.p1(0.1f, v0), this.n);
             af0 af0Var = this.b;
             if (af0Var != null) {
                 af0Var.invalidate();
             }
         }
         if (this.e) {
-            if (pf6.a0) {
+            if (of6.a0) {
                 M = 0.0f;
             } else {
                 M = ol.M(71.0f);
@@ -145,12 +145,12 @@ public final class gn2 extends FrameLayout implements ptb {
             float f = M;
             float height = getHeight() - 1;
             int width = getWidth();
-            if (pf6.a0) {
+            if (of6.a0) {
                 i = ol.M(71.0f);
             } else {
                 i = 0;
             }
-            canvas.drawRect(f, height, width - i, getHeight(), xtb.j0);
+            canvas.drawRect(f, height, width - i, getHeight(), wtb.j0);
         }
     }
 
@@ -169,9 +169,9 @@ public final class gn2 extends FrameLayout implements ptb {
     @Override
     public final void updateColors() {
         setBackgroundColor(0);
-        int i = xtb.G6;
-        stb stbVar = this.a;
-        this.c.setTextColor(xtb.v0(i, stbVar));
-        this.d.setTextColor(xtb.v0(xtb.z6, stbVar));
+        int i = wtb.G6;
+        rtb rtbVar = this.a;
+        this.c.setTextColor(wtb.v0(i, rtbVar));
+        this.d.setTextColor(wtb.v0(wtb.z6, rtbVar));
     }
 }

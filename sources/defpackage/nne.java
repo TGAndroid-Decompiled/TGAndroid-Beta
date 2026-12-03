@@ -1,10 +1,14 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class nne {
-    public static final int a = 0;
+import java.util.concurrent.Executor;
+public final class nne {
+    public static final nne d = new nne(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public nne c;
 
-    static {
-        Logger.getLogger(nne.class.getName());
+    public nne(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

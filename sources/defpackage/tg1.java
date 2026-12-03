@@ -40,7 +40,7 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i2 + measuredHeight;
                 }
-                View view2 = ((pd9) obj).a;
+                View view2 = ((od9) obj).a;
                 if (view2 instanceof ld2) {
                     ((ld2) view).E3(i2, measuredHeight2 - i2, (xg1Var.Y.getHeightWithKeyboard() - ol.M(48.0f)) - xg1Var.w.getTop(), 0.0f, (view.getY() + xg1.w0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getMeasuredWidth(), xg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
                 } else if ((view2 instanceof em1) && xg1.x0(xg1Var) != null && xg1Var.Y != null) {
@@ -61,7 +61,7 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                     }
                     int currentItemTop = k22Var.getCurrentItemTop();
                     if (currentItemTop != Integer.MAX_VALUE) {
-                        if (dn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
+                        if (cn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
                             z = true;
                         }
                     } else {
@@ -73,10 +73,10 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                     } else {
                         f = 0.0f;
                     }
-                    nva nvaVar = new nva(new pn4(0.0f));
-                    nvaVar.b(new su3() {
+                    mva mvaVar = new mva(new on4(0.0f));
+                    mvaVar.b(new su3() {
                         @Override
-                        public final void a(nva nvaVar2, float f3, float f4) {
+                        public final void a(mva mvaVar2, float f3, float f4) {
                             float f5 = f3 / 500.0f;
                             w22 w22Var2 = w22.this;
                             c22 c22Var = w22Var2.j1;
@@ -88,13 +88,13 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                             w22Var2.q1(w22Var2.I1, 0);
                         }
                     });
-                    nvaVar.a(new v21(w22Var, sr0Var, (byte) 1));
-                    ova ovaVar = new ova(500.0f);
-                    nvaVar.m = ovaVar;
-                    ovaVar.a(1.0f);
-                    nvaVar.m.b(1000.0f);
-                    nvaVar.h();
-                    w22Var.z2 = nvaVar;
+                    mvaVar.a(new v21(w22Var, sr0Var, (byte) 1));
+                    nva nvaVar = new nva(500.0f);
+                    mvaVar.m = nvaVar;
+                    nvaVar.a(1.0f);
+                    mvaVar.m.b(1000.0f);
+                    mvaVar.h();
+                    w22Var.z2 = mvaVar;
                 }
                 return true;
         }

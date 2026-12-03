@@ -1,44 +1,57 @@
 package defpackage;
 
-import android.view.DisplayCutout;
 import android.view.WindowInsets;
-import j$.util.Objects;
 public class x8d extends w8d {
-    public x8d(e9d e9dVar, WindowInsets windowInsets) {
-        super(e9dVar, windowInsets);
+    public eu5 o;
+    public eu5 p;
+    public eu5 q;
+
+    public x8d(d9d d9dVar, WindowInsets windowInsets) {
+        super(d9dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
     @Override
-    public e9d a() {
-        return e9d.h(null, this.c.consumeDisplayCutout());
+    public eu5 h() {
+        eu5 eu5Var = this.p;
+        if (eu5Var == null) {
+            eu5 c = eu5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
+        }
+        return eu5Var;
     }
 
     @Override
-    public dr3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    public eu5 j() {
+        eu5 eu5Var = this.o;
+        if (eu5Var == null) {
+            eu5 c = eu5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
         }
-        return new dr3(displayCutout);
+        return eu5Var;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public eu5 l() {
+        eu5 eu5Var = this.q;
+        if (eu5Var == null) {
+            eu5 c = eu5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
         }
-        if (!(obj instanceof x8d)) {
-            return false;
-        }
-        x8d x8dVar = (x8d) obj;
-        if (Objects.equals(this.c, x8dVar.c) && Objects.equals(this.g, x8dVar.g) && v8d.B(this.h, x8dVar.h)) {
-            return true;
-        }
-        return false;
+        return eu5Var;
     }
 
     @Override
-    public int hashCode() {
-        return this.c.hashCode();
+    public d9d m(int i, int i2, int i3, int i4) {
+        return d9d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(eu5 eu5Var) {
     }
 }

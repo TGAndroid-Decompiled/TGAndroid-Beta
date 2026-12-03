@@ -1,17 +1,34 @@
 package defpackage;
-public final class cze implements xv7 {
-    public static final cze a = new Object();
+public final class cze extends kde {
+    private static final cze zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+        cze czeVar = new cze();
+        zzb = czeVar;
+        kde.k(cze.class, czeVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new mbe(zzb);
+                }
+                return new cze();
+            }
+            return new cme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", g2e.h, "zzf"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

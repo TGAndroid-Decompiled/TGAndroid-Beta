@@ -1,24 +1,27 @@
 package defpackage;
-public final class oha {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final tp5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
 
-    public oha(String str, String str2, String str3, String str4, tp5 tp5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = tp5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+import android.content.Context;
+import android.view.View;
+public final class oha extends aec {
+    public static final int b = 0;
+
+    static {
+        aec.h(new aec());
+    }
+
+    @Override
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        Object obj = becVar.H;
+        if (obj instanceof nx8) {
+            nx8 nx8Var = (nx8) obj;
+            ((qha) view).b(becVar.m, nx8Var.d, nx8Var.e, z);
+        } else if (obj instanceof lg7) {
+            ((qha) view).a(becVar.m, ((lg7) obj).b, true, z);
+        }
+    }
+
+    @Override
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new qha(context);
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class k44 implements qic {
+public final class k44 implements pic {
     public final byte a;
     public final l44 b;
 

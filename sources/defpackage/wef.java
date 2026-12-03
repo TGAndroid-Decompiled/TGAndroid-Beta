@@ -1,24 +1,26 @@
 package defpackage;
-public enum wef implements dtd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    wef(int i) {
-        this.a = i;
+import android.content.Context;
+import java.util.ArrayList;
+public final class wef implements fff {
+    public final ArrayList a;
+
+    public wef(Context context, pef pefVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        pefVar.getClass();
+        arrayList.add(new yff(context, pefVar));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(dy dyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((fff) obj).a(dyVar);
+        }
     }
 }

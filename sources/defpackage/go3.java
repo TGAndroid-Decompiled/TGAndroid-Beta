@@ -14,7 +14,7 @@ public final class go3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.go3.run():void");
     }
 
-    public go3(View view, oa6 oa6Var, ClickableSpan clickableSpan, byte b) {
+    public go3(View view, na6 na6Var, ClickableSpan clickableSpan, byte b) {
         this.a = b;
     }
 

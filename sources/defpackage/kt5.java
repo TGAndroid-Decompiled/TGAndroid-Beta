@@ -1,23 +1,51 @@
 package defpackage;
+public final class kt5 extends gj2 {
+    public final m41 s;
+    public aj2 w;
+    public long x;
+    public volatile boolean y;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kt5 extends c4 {
-    public static final Parcelable.Creator<kt5> CREATOR = new z9e((byte) 7);
-
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof kt5)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 0;
+    public kt5(g93 g93Var, m93 m93Var, cr4 cr4Var, int i, Object obj, m41 m41Var) {
+        super(g93Var, m93Var, 2, cr4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = m41Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        w4f.s(parcel, w4f.r(parcel, 20293));
+    public final void a() {
+        boolean z;
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+        }
+        try {
+            m93 b = this.b.b(this.x);
+            t7b t7bVar = this.r;
+            bd3 bd3Var = new bd3(t7bVar, b.e, t7bVar.open(b));
+            while (!this.y) {
+                int b2 = this.s.a.b(bd3Var, m41.s);
+                boolean z2 = false;
+                if (b2 != 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                v2f.p(z);
+                if (b2 == 0) {
+                    z2 = true;
+                    continue;
+                }
+                if (!z2) {
+                    break;
+                }
+            }
+            this.x = bd3Var.d - this.b.e;
+            this.s.a();
+        } finally {
+            boe.a(this.r);
+        }
+    }
+
+    @Override
+    public final void e() {
+        this.y = true;
     }
 }

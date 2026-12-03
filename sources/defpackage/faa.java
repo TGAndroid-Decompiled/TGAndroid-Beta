@@ -2,65 +2,65 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class faa extends psa {
-    public int q0;
-    public final laa r0;
+import android.text.Editable;
+import org.telegram.tgnet.TLRPC;
+public final class faa extends qv3 {
+    public final gm0 F;
+    public final int G;
+    public final kaa H;
 
-    public faa(laa laaVar, Context context) {
-        super(context, null);
-        this.r0 = laaVar;
-        this.q0 = -1;
+    public faa(kaa kaaVar, Context context, osa osaVar, String str, int i, rtb rtbVar, gm0 gm0Var, int i2) {
+        super(context, osaVar, str, true, i, rtbVar);
+        this.H = kaaVar;
+        this.F = gm0Var;
+        this.G = i2;
     }
 
     @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override
-    public final void T() {
-        this.r0.j1.invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
+    public final void b(Editable editable) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        kaa kaaVar = this.H;
+        s87 s87Var = kaaVar.d2;
+        TLRPC.MessageAction messageAction = kaaVar.c2;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            ((TLRPC.TL_messageActionStarGift) messageAction).message = tL_textWithEntities;
+        } else if (messageAction instanceof TLRPC.TL_messageActionGiftCode) {
+            TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode = (TLRPC.TL_messageActionGiftCode) messageAction;
+            tL_messageActionGiftCode.flags |= 16;
+            tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            tL_messageActionGiftCode.message = tL_textWithEntities;
+        } else if (messageAction instanceof TLRPC.TL_messageActionGiftPremium) {
+            TLRPC.TL_messageActionGiftPremium tL_messageActionGiftPremium = (TLRPC.TL_messageActionGiftPremium) messageAction;
+            tL_messageActionGiftPremium.flags |= 16;
+            tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            tL_messageActionGiftPremium.message = tL_textWithEntities;
+        } else {
+            return;
         }
-        return super.drawChild(canvas, view, j);
+        CharSequence[] charSequenceArr = {kaaVar.k2.getText()};
+        tL_textWithEntities.entities = gw6.d0(this.G).Y(charSequenceArr, true, true);
+        tL_textWithEntities.text = charSequenceArr[0].toString();
+        s87Var.L5();
+        kaaVar.b2.j0(s87Var, true);
+        kaaVar.l2.O(true);
+        kaaVar.W0(true);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        laa laaVar = this.r0;
-        LinearLayout linearLayout = laaVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        em1 em1Var = laaVar.b2;
-        em1Var.k0(em1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ol.M(10.0f);
+        int measuredWidth = getMeasuredWidth() - ol.M(10.0f);
+        int measuredHeight = getMeasuredHeight();
+        gm0 gm0Var = this.F;
+        gm0Var.setBounds(M, 0, measuredWidth, measuredHeight);
+        gm0Var.draw(canvas);
+        super.dispatchDraw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (this.q0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.q0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
-            }
-        }
+        setPadding(ol.M(16.0f), 0, ol.M(12.0f), 0);
         super.onMeasure(i, i2);
-        int i4 = this.q0;
-        if (i4 == -1) {
-            this.q0 = Math.max(i4, getMeasuredHeight());
-        }
     }
 }

@@ -1,62 +1,39 @@
 package defpackage;
-public final class hhb extends jhb {
-    public final byte g;
-    public final Object h;
 
-    public hhb(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+import android.graphics.Canvas;
+import org.telegram.ui.LaunchActivity;
+public final class hhb extends ihb {
+    public final mi3 g;
+    public final float h;
+
+    public hhb(mi3 mi3Var, float f) {
+        this.g = mi3Var;
+        this.h = f;
+    }
+
+    @Override
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        mi3 mi3Var = this.g;
+        float f2 = this.h;
+        mi3Var.c(canvas, f2, f2, pow);
     }
 
     @Override
     public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                rv8 rv8Var = (rv8) obj;
-                rv8Var.R = false;
-                rv8Var.invalidate();
-                return;
-            case 1:
-                ob8 x = ((hib) obj).x();
-                if (x != null) {
-                    x.e0(true);
-                    return;
-                }
-                return;
-            default:
-                af0 af0Var = (af0) obj;
-                af0Var.post(new ocb(af0Var, (byte) 10));
-                return;
-        }
+        mi3 mi3Var = this.g;
+        mi3Var.post(new li3(mi3Var, (byte) 1));
     }
 
     @Override
     public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                rv8 rv8Var = (rv8) obj;
-                rv8Var.R = true;
-                rv8Var.invalidate();
-                return;
-            case 1:
-                ob8 x = ((hib) obj).x();
-                if (x != null) {
-                    x.e0(false);
-                }
-                ta8 ta8Var = this.f;
-                if (ta8Var != null) {
-                    ta8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                ((af0) obj).setVisibility(0);
-                return;
+        mi3 mi3Var = this.g;
+        mi3Var.x = true;
+        mi3Var.invalidate();
+        if (z) {
+            int[] iArr = new int[2];
+            mi3Var.getLocationInWindow(iArr);
+            LaunchActivity.a0((mi3Var.getWidth() / 2.0f) + iArr[0], (mi3Var.getHeight() / 2.0f) + iArr[1], 1.0f);
         }
     }
 }

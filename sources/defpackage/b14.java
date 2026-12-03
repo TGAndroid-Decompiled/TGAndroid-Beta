@@ -5,7 +5,7 @@ import android.text.method.PasswordTransformationMethod;
 import android.text.method.TransformationMethod;
 import android.util.SparseArray;
 import android.widget.TextView;
-public final class b14 extends xqe {
+public final class b14 extends wqe {
     public final TextView a;
     public final rz3 b;
     public boolean c = true;

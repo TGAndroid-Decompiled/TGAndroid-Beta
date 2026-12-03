@@ -42,19 +42,19 @@ public final class j5 {
         this.b = null;
     }
 
-    public final u59 a() {
+    public final t59 a() {
         if (!"first_party".equals(this.b)) {
             if (this.a != null) {
                 if (this.b != null) {
-                    return new u59(this);
+                    return new t59(this);
                 }
-                of6.i("Product type must be provided.");
+                nf6.i("Product type must be provided.");
                 return null;
             }
-            of6.i("Product id must be provided.");
+            nf6.i("Product id must be provided.");
             return null;
         }
-        of6.i("Serialized doc id must be provided for first party products.");
+        nf6.i("Serialized doc id must be provided for first party products.");
         return null;
     }
 

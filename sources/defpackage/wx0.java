@@ -11,18 +11,18 @@ public final class wx0 extends View {
     public int c;
     public int d;
     public final RectF e;
-    public final goc f;
+    public final foc f;
     public final int h;
     public int n;
     public int r;
 
-    public wx0(Context context, goc gocVar, int i) {
+    public wx0(Context context, foc focVar, int i) {
         super(context);
         this.a = new Paint(1);
         this.e = new RectF();
         this.n = -1;
         this.r = -1;
-        this.f = gocVar;
+        this.f = focVar;
         this.h = i;
     }
 
@@ -35,9 +35,9 @@ public final class wx0 extends View {
         int i2 = this.n;
         Paint paint = this.a;
         if (i2 >= 0) {
-            paint.setColor((xtb.w0(null, i2, false) & 16777215) | (-1275068416));
+            paint.setColor((wtb.w0(null, i2, false) & 16777215) | (-1275068416));
         } else {
-            if (xtb.B0().o()) {
+            if (wtb.B0().o()) {
                 i = -11184811;
             } else {
                 i = -4473925;
@@ -60,7 +60,7 @@ public final class wx0 extends View {
         }
         int i5 = this.r;
         if (i5 >= 0) {
-            paint.setColor(xtb.w0(null, i5, false));
+            paint.setColor(wtb.w0(null, i5, false));
         } else {
             paint.setColor(-14509328);
         }
@@ -69,7 +69,7 @@ public final class wx0 extends View {
             if (this.c >= this.d) {
                 rectF.set(M2, 0.0f, (ol.M(11.0f) * this.b) + ol.M(5.0f) + M2, ol.M(5.0f));
             } else {
-                rectF.set(ny6.B(1.0f, this.b, ol.M(11.0f), M2), 0.0f, ol.M(5.0f) + M2, ol.M(5.0f));
+                rectF.set(my6.B(1.0f, this.b, ol.M(11.0f), M2), 0.0f, ol.M(5.0f) + M2, ol.M(5.0f));
             }
         } else {
             rectF.set(M2, 0.0f, ol.M(5.0f) + M2, ol.M(5.0f));

@@ -24,8 +24,8 @@ public final class ao2 extends ScrollView {
         int M = ol.M(36.0f);
         RectF rectF = ol.P;
         rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, ol.M(4.0f) + y);
-        xtb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), xtb.s0);
+        wtb.s0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), wtb.s0);
     }
 
     @Override

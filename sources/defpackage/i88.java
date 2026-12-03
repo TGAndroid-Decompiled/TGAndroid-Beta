@@ -1,48 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class i88 implements lw7, md {
-    public final byte a;
-    public final h98 b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class i88 extends k88 {
+    public int H;
+    public final g98 I;
 
-    public i88(h98 h98Var, byte b) {
-        this.a = b;
-        this.b = h98Var;
+    public i88(g98 g98Var, Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        this.I = g98Var;
+        this.H = 0;
     }
 
     @Override
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        h98 h98Var = this.b;
-        switch (b) {
-            case 1:
-                h98Var.finishFragment();
-                return;
-            default:
-                h98Var.B0();
-                return;
+    public final void a() {
+        g98 g98Var = this.I;
+        if (g98Var.getParentActivity() != null) {
+            ol.l3(g98Var.getParentActivity(), g98Var.isLightStatusBar());
         }
-    }
-
-    @Override
-    public final e9d p0(View view, e9d e9dVar) {
-        fu5 I0 = ol.I0(e9dVar, false);
-        h98 h98Var = this.b;
-        h98Var.c0 = I0;
-        q88 q88Var = h98Var.h.b;
-        int i = I0.a;
-        int paddingTop = q88Var.getPaddingTop();
-        fu5 fu5Var = h98Var.c0;
-        q88Var.setPadding(i, paddingTop, fu5Var.c, ol.M(72.0f) + fu5Var.d);
-        q88 q88Var2 = h98Var.n.b;
-        int i2 = h98Var.c0.a;
-        int paddingTop2 = q88Var2.getPaddingTop();
-        fu5 fu5Var2 = h98Var.c0;
-        q88Var2.setPadding(i2, paddingTop2, fu5Var2.c, ol.M(72.0f) + fu5Var2.d);
-        FrameLayout frameLayout = h98Var.Q;
-        fu5 fu5Var3 = h98Var.c0;
-        frameLayout.setPadding(fu5Var3.a, 0, fu5Var3.c, fu5Var3.d);
-        return e9d.b;
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = g98Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = g98Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        g98Var.K0();
+        g98Var.D0();
     }
 }

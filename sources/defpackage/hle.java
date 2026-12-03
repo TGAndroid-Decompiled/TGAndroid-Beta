@@ -1,44 +1,14 @@
 package defpackage;
-public final class hle extends yle {
-    public final int d;
-    public final int e;
-
-    public hle(byte[] bArr, int i, int i2) {
-        super(bArr);
-        yle.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(dn9.k(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(z00.h(i, i2, "Index > length: ", ", "));
+public abstract class hle {
+    public static final uy2 a(jz2 jz2Var) {
+        if (jz2Var.get(jj5.c) == null) {
+            jz2Var = jz2Var.plus(new cz5());
         }
-        return this.b[this.d + i];
+        return new uy2(jz2Var);
     }
 
-    @Override
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+    public static final Object b(zu4 zu4Var, wy2 wy2Var) {
+        sz9 sz9Var = new sz9(wy2Var, wy2Var.getContext());
+        return v8f.a(sz9Var, sz9Var, zu4Var);
     }
 }

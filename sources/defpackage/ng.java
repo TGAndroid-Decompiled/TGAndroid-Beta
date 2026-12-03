@@ -35,7 +35,7 @@ public final class ng implements RequestDelegate {
                 return;
             case 2:
                 vd2 vd2Var = (vd2) obj2;
-                t87 t87Var = (t87) obj;
+                s87 s87Var = (s87) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     if (tL_stories_stories.stories.size() > 0) {
@@ -49,50 +49,50 @@ public final class ng implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    ol.d3(new fe7(vd2Var, t87Var, this.c, storyItem2, (byte) 6));
+                    ol.d3(new ee7(vd2Var, s87Var, this.c, storyItem2, (byte) 6));
                     return;
                 }
                 return;
             case 3:
-                ol.d3(new uz((hw6) obj2, tLObject, this.b, (qic) obj, this.c, (byte) 5));
+                ol.d3(new uz((gw6) obj2, tLObject, this.b, (pic) obj, this.c, (byte) 5));
                 return;
             case 4:
-                ol.d3(new oe((da7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                ol.d3(new oe((ca7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 return;
             case 5:
-                zg7 zg7Var = (zg7) obj2;
+                yg7 yg7Var = (yg7) obj2;
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
-                if (i == zg7Var.p2) {
-                    zg7Var.o2 = 0;
+                if (i == yg7Var.p2) {
+                    yg7Var.o2 = 0;
                     TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
                     if (tL_messages_peerDialogs != null && !tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        zg7Var.getMessagesStorage().n1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        yg7Var.getMessagesStorage().n1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
                         tL_messages_dialogs.users = tL_messages_peerDialogs.users;
                         tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
                         tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
-                        zg7Var.getMessagesStorage().e1(tL_messages_dialogs, 2);
-                        ol.d3(new fe7(zg7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
+                        yg7Var.getMessagesStorage().e1(tL_messages_dialogs, 2);
+                        ol.d3(new ee7(yg7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
                     } else {
-                        ol.d3(new oc7(zg7Var, (byte) 29));
+                        ol.d3(new nc7(yg7Var, (byte) 29));
                     }
-                    zg7Var.n2 = false;
+                    yg7Var.n2 = false;
                     return;
                 }
                 return;
             case 6:
-                ol.d3(new ub7((a61) obj2, (ky0[]) obj, this.b, this.c, (byte) 18));
+                ol.d3(new tb7((a61) obj2, (ky0[]) obj, this.b, this.c, (byte) 18));
                 return;
             default:
-                ol.d3(new uz((xbb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
+                ol.d3(new uz((wbb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
                 return;
         }
     }
 
-    public ng(da7 da7Var, long j, int i, TLRPC.Chat chat) {
+    public ng(ca7 ca7Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = da7Var;
+        this.d = ca7Var;
         this.c = j;
         this.b = i;
         this.e = chat;

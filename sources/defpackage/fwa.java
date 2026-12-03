@@ -13,7 +13,7 @@ public final class fwa implements og3 {
     }
 
     @Override
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+    public final void a(nqb nqbVar, nqb nqbVar2, int i) {
         og3 og3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
@@ -28,7 +28,7 @@ public final class fwa implements og3 {
                 break;
             }
         }
-        og3Var.a(oqbVar, oqbVar2, i);
+        og3Var.a(nqbVar, nqbVar2, i);
     }
 
     @Override

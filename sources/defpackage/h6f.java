@@ -1,68 +1,18 @@
 package defpackage;
+
+import java.util.concurrent.Executor;
 public abstract class h6f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
-    }
-
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+    public static uyd a(zjb zjbVar) {
+        psd psdVar = (psd) ok7.c().a(psd.class);
+        zpf b = hqf.b();
+        ?? tk7Var = new tk7((cye) psdVar.a.c(zjbVar), (Executor) psdVar.b.a.get());
+        ?? obj = new Object();
+        obj.c = dgf.TYPE_THIN;
+        ipb ipbVar = new ipb((byte) 18, false);
+        ipbVar.c = zjbVar.a();
+        ipbVar.b = ugf.NO_ERROR;
+        obj.d = new fmf(ipbVar);
+        ttb.c(1, new de1(b, new dy((yf4) obj, 1), xgf.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
+        return tk7Var;
     }
 }

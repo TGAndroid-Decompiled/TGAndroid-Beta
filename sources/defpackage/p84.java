@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.media.MediaFormat;
-public final class p84 implements ukc, rl8 {
-    public ukc a;
+public final class p84 implements tkc, ql8 {
+    public tkc a;
     public p84 b;
 
     public final void a() {
@@ -13,10 +13,10 @@ public final class p84 implements ukc, rl8 {
     }
 
     @Override
-    public final void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat) {
-        ukc ukcVar = this.a;
-        if (ukcVar != null) {
-            ukcVar.b(j, j2, dr4Var, mediaFormat);
+    public final void b(long j, long j2, cr4 cr4Var, MediaFormat mediaFormat) {
+        tkc tkcVar = this.a;
+        if (tkcVar != null) {
+            tkcVar.b(j, j2, cr4Var, mediaFormat);
         }
     }
 
@@ -34,12 +34,12 @@ public final class p84 implements ukc, rl8 {
                 if (i != 10000 || obj == null) {
                     return;
                 }
-                rkc.c();
+                qkc.c();
                 return;
             }
             this.b = (p84) obj;
             return;
         }
-        this.a = (ukc) obj;
+        this.a = (tkc) obj;
     }
 }

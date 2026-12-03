@@ -1,30 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class noc extends AnimatorListenerAdapter {
-    public boolean a;
-    public final View b;
-    public final float c;
-    public final woc d;
-
-    public noc(woc wocVar, View view, float f) {
-        this.d = wocVar;
-        this.b = view;
-        this.c = f;
+import java.util.ArrayList;
+public abstract class noc {
+    public void b(View view, int i, int i2) {
+        o97 o97Var = (o97) view;
+        o97Var.i();
+        o97Var.l(false);
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        super.onAnimationCancel(animator);
-        this.a = true;
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        if (!this.a) {
-            this.d.E(this.b, this.c);
-        }
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

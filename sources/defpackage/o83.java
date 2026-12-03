@@ -5,7 +5,7 @@ import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
 public final class o83 {
     public final SharedPreferences a;
-    public final cl4 b;
+    public final bl4 b;
     public final Object c;
     public TaskCompletionSource d;
     public boolean e;
@@ -13,8 +13,8 @@ public final class o83 {
     public Boolean g;
     public final TaskCompletionSource h;
 
-    public o83(defpackage.cl4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o83.<init>(cl4):void");
+    public o83(defpackage.bl4 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o83.<init>(bl4):void");
     }
 
     public final synchronized boolean a() {

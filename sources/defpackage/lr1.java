@@ -5,8 +5,8 @@ public final class lr1 extends zl0 {
     public final byte s;
     public final bw1 w;
 
-    public lr1(bw1 bw1Var, stb stbVar, int i, byte b) {
-        super(i, stbVar);
+    public lr1(bw1 bw1Var, rtb rtbVar, int i, byte b) {
+        super(i, rtbVar);
         this.s = b;
         this.w = bw1Var;
     }
@@ -20,8 +20,8 @@ public final class lr1 extends zl0 {
         switch (b) {
             case 0:
                 i = ((e) bw1Var).currentAccount;
-                if (!i0e.d(i, bw1Var.Da)) {
-                    return lo2.o(bw1Var.getThemedColor(xtb.Je), 255);
+                if (!h0e.d(i, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(wtb.Je), 255);
                 }
                 zv1 zv1Var = bw1Var.Da;
                 if (zv1Var != null && !zv1Var.b()) {
@@ -34,8 +34,8 @@ public final class lr1 extends zl0 {
                 return bw1Var.x.Q1();
             default:
                 i2 = ((e) bw1Var).currentAccount;
-                if (!i0e.d(i2, bw1Var.Da)) {
-                    return lo2.o(bw1Var.getThemedColor(xtb.d6), 255);
+                if (!h0e.d(i2, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(wtb.d6), 255);
                 }
                 zv1 zv1Var2 = bw1Var.Da;
                 if (zv1Var2 != null && !zv1Var2.b()) {

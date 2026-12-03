@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class xa3 extends View implements ptb {
+public final class xa3 extends View implements otb {
     Path a;
     public Paint b;
     public boolean c;
@@ -49,10 +49,10 @@ public final class xa3 extends View implements ptb {
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(xtb.w0(null, xtb.d6, false));
+            this.b.setColor(wtb.w0(null, wtb.d6, false));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

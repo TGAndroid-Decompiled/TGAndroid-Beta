@@ -19,7 +19,7 @@ public final class r23 extends s23 {
         if (str.length() > 0) {
             return;
         }
-        of6.i("type must not be empty");
+        nf6.i("type must not be empty");
         throw null;
     }
 }

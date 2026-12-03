@@ -28,22 +28,22 @@ public final class o30 implements DialogInterface.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                uu9 uu9Var = (uu9) obj;
-                uu9Var.getClass();
-                m64 m64Var = lod.c;
+                tu9 tu9Var = (tu9) obj;
+                tu9Var.getClass();
+                m64 m64Var = kod.c;
                 if (i == 0) {
                     b40Var = b40.a;
                 } else {
                     b40Var = b40.b;
                 }
                 m64Var.b(b40Var);
-                ((p30) uu9Var.c).g(2);
+                ((p30) tu9Var.c).g(2);
                 return;
             case 1:
                 rl3 rl3Var = (rl3) obj;
                 if (i == 0) {
-                    pj7 messagesStorage = rl3Var.getMessagesStorage();
-                    messagesStorage.a.c(new eh7(messagesStorage, 1, (byte) 3));
+                    oj7 messagesStorage = rl3Var.getMessagesStorage();
+                    messagesStorage.a.c(new dh7(messagesStorage, 1, (byte) 3));
                     return;
                 } else if (i != 1 || rl3Var.f0 == null) {
                     return;
@@ -66,11 +66,11 @@ public final class o30 implements DialogInterface.OnClickListener {
                 }
                 break;
             case 2:
-                rl6 rl6Var = (rl6) obj;
+                ql6 ql6Var = (ql6) obj;
                 if (i == 0) {
                     d21.a = !d21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", d21.a).commit();
-                    b41 b0 = b41.b0(rl6Var.h0);
+                    b41 b0 = b41.b0(ql6Var.h0);
                     if (d21.a) {
                         str = "Logs enabled.";
                     } else {
@@ -78,28 +78,28 @@ public final class o30 implements DialogInterface.OnClickListener {
                     }
                     b0.Q(2131623982, 36, str).j();
                     if (d21.a) {
-                        op8.q(a.s, new StringBuilder("app start time = "));
+                        np8.q(a.s, new StringBuilder("app start time = "));
                         try {
-                            ve4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            ue4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             return;
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                             return;
                         }
                     }
                     return;
                 }
-                ProfileActivity.m3(rl6Var.h0.getParentActivity(), false);
+                ProfileActivity.m3(ql6Var.h0.getParentActivity(), false);
                 return;
             case 3:
-                b68 b68Var = (b68) obj;
+                a68 a68Var = (a68) obj;
                 if (i == 0) {
-                    b68Var.x = "male";
-                    b68Var.Z[4].setText(pf6.M0(2131747222, null));
+                    a68Var.x = "male";
+                    a68Var.Z[4].setText(of6.M0(2131747222, null));
                     return;
                 } else if (i == 1) {
-                    b68Var.x = "female";
-                    b68Var.Z[4].setText(pf6.M0(2131747283, null));
+                    a68Var.x = "female";
+                    a68Var.Z[4].setText(of6.M0(2131747283, null));
                     return;
                 } else {
                     return;
@@ -109,7 +109,7 @@ public final class o30 implements DialogInterface.OnClickListener {
                 return;
             default:
                 rn2 rn2Var = (rn2) obj;
-                g2d g2dVar = (g2d) rn2Var.e;
+                f2d f2dVar = (f2d) rn2Var.e;
                 Activity activity = (Activity) rn2Var.c;
                 try {
                     if (i == 0) {
@@ -130,23 +130,23 @@ public final class o30 implements DialogInterface.OnClickListener {
                             activity.startActivityForResult(intent, 10);
                             return;
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                             return;
                         }
                     } else if (i == 1) {
                         rn2Var.B();
                         return;
                     } else if (i == 2) {
-                        g2dVar.a();
+                        f2dVar.a();
                         return;
                     } else if (i == 3) {
-                        g2dVar.b(null, null, false);
+                        f2dVar.b(null, null, false);
                         return;
                     } else {
                         return;
                     }
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ue4.g(e3, true);
                     return;
                 }
         }

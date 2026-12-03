@@ -28,76 +28,76 @@ public final class dj2 {
         this.b = 2;
     }
 
-    public final void a(pd9 pd9Var, boolean z) {
-        RecyclerView.n(pd9Var);
-        if (pd9Var.e(16384)) {
-            pd9Var.p(0, 16384);
-            knc.l(pd9Var.a, null);
+    public final void a(od9 od9Var, boolean z) {
+        RecyclerView.n(od9Var);
+        if (od9Var.e(16384)) {
+            od9Var.p(0, 16384);
+            jnc.l(od9Var.a, null);
         }
         if (z) {
             RecyclerView recyclerView = (RecyclerView) this.h;
-            sc9 sc9Var = recyclerView.x;
-            if (sc9Var != null) {
-                sc9Var.A(pd9Var);
+            rc9 rc9Var = recyclerView.x;
+            if (rc9Var != null) {
+                rc9Var.A(od9Var);
             }
             if (recyclerView.v0 != null) {
-                recyclerView.f.r(pd9Var);
+                recyclerView.f.r(od9Var);
             }
         }
-        pd9Var.t = null;
-        hd9 hd9Var = (hd9) this.g;
-        if (hd9Var == null) {
-            hd9Var = new hd9();
-            this.g = hd9Var;
+        od9Var.t = null;
+        gd9 gd9Var = (gd9) this.g;
+        if (gd9Var == null) {
+            gd9Var = new gd9();
+            this.g = gd9Var;
         }
-        int i = pd9Var.f;
-        ArrayList arrayList = hd9Var.b(i).a;
-        if (((gd9) hd9Var.a.get(i)).b <= arrayList.size()) {
+        int i = od9Var.f;
+        ArrayList arrayList = gd9Var.b(i).a;
+        if (((fd9) gd9Var.a.get(i)).b <= arrayList.size()) {
             return;
         }
-        pd9Var.o();
-        arrayList.add(pd9Var);
+        od9Var.o();
+        arrayList.add(od9Var);
     }
 
     public final int b(int i) {
         RecyclerView recyclerView = (RecyclerView) this.h;
-        md9 md9Var = recyclerView.v0;
-        if (i >= 0 && i < md9Var.b()) {
-            if (!md9Var.g) {
+        ld9 ld9Var = recyclerView.v0;
+        if (i >= 0 && i < ld9Var.b()) {
+            if (!ld9Var.g) {
                 return i;
             }
             return recyclerView.d.f(i, 0);
         }
-        StringBuilder m = dn9.m(i, "invalid position ", ". State item count is ");
-        m.append(md9Var.b());
+        StringBuilder m = cn9.m(i, "invalid position ", ". State item count is ");
+        m.append(ld9Var.b());
         m.append(recyclerView.D());
         throw new IndexOutOfBoundsException(m.toString());
     }
 
     public final dj2 c(p10 p10Var) {
-        return new dj2((dr4) this.c, (dr4) this.d, this.a, this.b, p10Var, (h30) this.f, (xxb) this.g, this.h);
+        return new dj2((cr4) this.c, (cr4) this.d, this.a, this.b, p10Var, (h30) this.f, (wxb) this.g, this.h);
     }
 
     public final boolean d() {
-        return Objects.equals(((dr4) this.c).t, "audio/raw");
+        return Objects.equals(((cr4) this.c).t, "audio/raw");
     }
 
-    public final void e(sc9 sc9Var, sc9 sc9Var2) {
+    public final void e(rc9 rc9Var, rc9 rc9Var2) {
         ((ArrayList) this.c).clear();
         f();
-        hd9 hd9Var = (hd9) this.g;
-        if (hd9Var == null) {
-            hd9Var = new hd9();
-            this.g = hd9Var;
+        gd9 gd9Var = (gd9) this.g;
+        if (gd9Var == null) {
+            gd9Var = new gd9();
+            this.g = gd9Var;
         }
-        if (sc9Var != null) {
-            hd9Var.b--;
+        if (rc9Var != null) {
+            gd9Var.b--;
         }
-        if (hd9Var.b == 0) {
-            hd9Var.a();
+        if (gd9Var.b == 0) {
+            gd9Var.a();
         }
-        if (sc9Var2 != null) {
-            hd9Var.b++;
+        if (rc9Var2 != null) {
+            gd9Var.b++;
         }
     }
 
@@ -118,13 +118,13 @@ public final class dj2 {
 
     public final void g(int i) {
         ArrayList arrayList = (ArrayList) this.e;
-        a((pd9) arrayList.get(i), true);
+        a((od9) arrayList.get(i), true);
         arrayList.remove(i);
     }
 
     public final void h(View view) {
         RecyclerView recyclerView = (RecyclerView) this.h;
-        pd9 V = RecyclerView.V(view);
+        od9 V = RecyclerView.V(view);
         if (V.l()) {
             recyclerView.removeDetachedView(view, false);
         }
@@ -139,15 +139,15 @@ public final class dj2 {
         }
     }
 
-    public final void i(defpackage.pd9 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.i(pd9):void");
+    public final void i(defpackage.od9 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.i(od9):void");
     }
 
     public final void j(View view) {
-        xc9 xc9Var;
+        wc9 wc9Var;
         RecyclerView recyclerView = (RecyclerView) this.h;
-        pd9 V = RecyclerView.V(view);
-        if (!V.e(12) && V.m() && (xc9Var = recyclerView.d0) != null && !xc9Var.c(V, V.d())) {
+        od9 V = RecyclerView.V(view);
+        if (!V.e(12) && V.m() && (wc9Var = recyclerView.d0) != null && !wc9Var.c(V, V.d())) {
             ArrayList arrayList = (ArrayList) this.d;
             if (arrayList == null) {
                 arrayList = new ArrayList();
@@ -157,7 +157,7 @@ public final class dj2 {
             V.q = true;
             arrayList.add(V);
         } else if (V.h() && !V.j() && !recyclerView.x.b) {
-            of6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
+            nf6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
         } else {
             V.p = this;
             V.q = false;
@@ -165,27 +165,27 @@ public final class dj2 {
         }
     }
 
-    public final defpackage.pd9 k(int r29, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.k(int, long):pd9");
+    public final defpackage.od9 k(int r29, long r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.k(int, long):od9");
     }
 
-    public final void l(pd9 pd9Var) {
-        if (pd9Var.q) {
-            ((ArrayList) this.d).remove(pd9Var);
+    public final void l(od9 od9Var) {
+        if (od9Var.q) {
+            ((ArrayList) this.d).remove(od9Var);
         } else {
-            ((ArrayList) this.c).remove(pd9Var);
+            ((ArrayList) this.c).remove(od9Var);
         }
-        pd9Var.p = null;
-        pd9Var.q = false;
-        pd9Var.l &= -33;
+        od9Var.p = null;
+        od9Var.q = false;
+        od9Var.l &= -33;
     }
 
     public final void m() {
         int i;
         ArrayList arrayList = (ArrayList) this.e;
-        ad9 ad9Var = ((RecyclerView) this.h).y;
-        if (ad9Var != null) {
-            i = ad9Var.i;
+        zc9 zc9Var = ((RecyclerView) this.h).y;
+        if (zc9Var != null) {
+            i = zc9Var.i;
         } else {
             i = 0;
         }
@@ -195,14 +195,14 @@ public final class dj2 {
         }
     }
 
-    public dj2(dr4 dr4Var, dr4 dr4Var2, int i, int i2, p10 p10Var, h30 h30Var, xxb xxbVar, Object obj) {
-        this.c = dr4Var;
-        this.d = dr4Var2;
+    public dj2(cr4 cr4Var, cr4 cr4Var2, int i, int i2, p10 p10Var, h30 h30Var, wxb wxbVar, Object obj) {
+        this.c = cr4Var;
+        this.d = cr4Var2;
         this.a = i;
         this.b = i2;
         this.e = p10Var;
         this.f = h30Var;
-        this.g = xxbVar;
+        this.g = wxbVar;
         this.h = obj;
     }
 

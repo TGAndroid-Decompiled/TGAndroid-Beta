@@ -1,19 +1,16 @@
 package defpackage;
-public final class fb6 {
-    public static jv5 a(long j, Object obj) {
-        int i;
-        jv5 jv5Var = (jv5) dgc.h(j, obj);
-        if (!((t3) jv5Var).a) {
-            int size = jv5Var.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            z19 j2 = ((z19) jv5Var).j(i);
-            dgc.o(j, obj, j2);
-            return j2;
+public abstract class fb6 {
+    public static final eb6 a;
+    public static final eb6 b;
+
+    static {
+        x19 x19Var = x19.c;
+        eb6 eb6Var = null;
+        try {
+            eb6Var = (eb6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        return jv5Var;
+        a = eb6Var;
+        b = new Object();
     }
 }

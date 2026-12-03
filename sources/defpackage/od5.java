@@ -1,14 +1,9 @@
 package defpackage;
+public final class od5 extends od9 {
+    public final pd5 v;
 
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-public final class od5 {
-    public int a;
-    public int b;
-    public final RectF c = new RectF();
-    public final Path d = new Path();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final PointF g = new PointF();
+    public od5(pd5 pd5Var) {
+        super(pd5Var);
+        this.v = pd5Var;
+    }
 }

@@ -76,7 +76,7 @@ public final class h93 implements Callable {
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;
-                hea t = hea.t();
+                gea t = gea.t();
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Starting service");
                 }
@@ -114,7 +114,7 @@ public final class h93 implements Callable {
                 }
                 try {
                     if (t.v(context)) {
-                        startService = apd.d(context, intent2);
+                        startService = zod.d(context, intent2);
                     } else {
                         startService = context.startService(intent2);
                         Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");

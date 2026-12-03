@@ -1,27 +1,35 @@
 package defpackage;
+public final class s7d {
+    public final t6d a;
+    public final t7d[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final z7d g;
+    public final boolean h;
+    public final boolean i;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class s7d implements br4 {
-    public final Context a;
-
-    public s7d(Context context) {
-        this.a = context;
+    public s7d(t6d t6dVar, t7d[] t7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, z7d z7dVar, boolean z, boolean z2) {
+        this.g = z7dVar;
+        this.h = z;
+        this.i = z2;
+        this.a = t6dVar;
+        this.b = t7dVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    @Override
-    public final void a() {
-        x xVar = x.v;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public final boolean a() {
+        if (this.a.e()) {
+            for (t7d t7dVar : this.b) {
+                if (t7dVar.a.e()) {
+                }
+            }
+            return true;
         }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.c(new yg1(this.a, (byte) 29));
+        return false;
     }
 }

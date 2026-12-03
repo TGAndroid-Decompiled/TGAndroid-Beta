@@ -21,7 +21,7 @@ public abstract class c64 extends FrameLayout {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof c99)) {
+        if (this.a && (view instanceof b99)) {
             return true;
         }
         return super.drawChild(canvas, view, j);
@@ -29,7 +29,7 @@ public abstract class c64 extends FrameLayout {
 
     @Override
     public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (view instanceof qrb) {
+        if (view instanceof prb) {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
             view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
             return;
@@ -58,7 +58,7 @@ public abstract class c64 extends FrameLayout {
             if (!this.f && actionMasked == 2) {
                 float x = motionEvent.getX();
                 float y = motionEvent.getY();
-                if (this.c || yze.a(x, y, this.d, this.e) > ol.e) {
+                if (this.c || xze.a(x, y, this.d, this.e) > ol.e) {
                     this.c = true;
                     L.n = true;
                     L.e(x - this.d, y - this.e);

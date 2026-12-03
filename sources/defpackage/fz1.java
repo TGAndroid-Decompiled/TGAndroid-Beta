@@ -35,12 +35,12 @@ public final class fz1 implements Runnable {
         boolean z = false;
         switch (this.a) {
             case 0:
-                ((qtc) this.b).a((zn3) this.c);
+                ((ptc) this.b).a((zn3) this.c);
                 return;
             case 1:
                 c cVar = (c) this.b;
                 cVar.getClass();
-                ol.C2((xtc) this.c);
+                ol.C2((wtc) this.c);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
                 chatActivityEnterView.t1 = false;
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
@@ -83,18 +83,18 @@ public final class fz1 implements Runnable {
                             }
                         }
                     }
-                    op8.q(audioRightMs, op8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
+                    np8.q(audioRightMs, np8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
                     ol.d3(ap1Var);
                     return;
                 } else if (y.k1 == null) {
                     ol.d3(ap1Var);
                     return;
                 } else {
-                    y.N1.c(new qy4(y, new ur6(qe4.A(1), System.currentTimeMillis() + "_" + qe4.s(null, y.g1), (byte) 0), audioLeftMs, audioRightMs, ap1Var, (byte) 5));
+                    y.N1.c(new py4(y, new tr6(pe4.A(1), System.currentTimeMillis() + "_" + pe4.s(null, y.g1), (byte) 0), audioLeftMs, audioRightMs, ap1Var, (byte) 5));
                     return;
                 }
             case 4:
-                ((w22) this.b).d.removeView((fk5) this.c);
+                ((w22) this.b).d.removeView((ek5) this.c);
                 return;
             case 5:
                 e eVar = (e) this.c;
@@ -118,16 +118,16 @@ public final class fz1 implements Runnable {
                 tL_attachMenuBot.side_menu_disclaimer_needed = false;
                 tL_attachMenuBot.inactive = false;
                 w22Var2.a1(tL_attachMenuBot.bot_id, null, false, true);
-                hw6 d0 = hw6.d0(w22Var2.N2);
+                gw6 d0 = gw6.d0(w22Var2.N2);
                 TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
                 if (tL_attachMenuBots != null) {
-                    d0.getMessagesStorage().a.c(new ub7(d0, tL_attachMenuBots, d0.a, d0.e, (byte) 7));
+                    d0.getMessagesStorage().a.c(new tb7(d0, tL_attachMenuBots, d0.a, d0.e, (byte) 7));
                     return;
                 }
                 return;
             case 8:
                 w22 w22Var3 = (w22) this.b;
-                hw6.d0(w22Var3.N2).H0(false, true, null);
+                gw6.d0(w22Var3.N2).H0(false, true, null);
                 if (w22Var3.H1 == w22Var3.G1.get(((TLRPC.TL_attachMenuBot) this.c).bot_id)) {
                     w22Var3.d1(w22Var3.p1);
                     return;
@@ -181,7 +181,7 @@ public final class fz1 implements Runnable {
                 boolean z2 = c52Var.n0;
                 q42 q42Var = c52Var.K;
                 if (z2) {
-                    sc9 adapter = q42Var.getAdapter();
+                    rc9 adapter = q42Var.getAdapter();
                     b52 b52Var3 = c52Var.P;
                     if (adapter != b52Var3) {
                         q42Var.setAdapter(b52Var3);
@@ -196,7 +196,7 @@ public final class fz1 implements Runnable {
                 w22Var4.k1.presentFragment(bw1.ga(((TLRPC.User) this.c).id));
                 return;
             case 17:
-                wt2.v(null, 2131742838, new b41((p52) this.b, (stb) this.c), 2131623994, 36);
+                wt2.v(null, 2131742838, new b41((p52) this.b, (rtb) this.c), 2131623994, 36);
                 return;
             case 18:
                 float[] fArr = (float[]) this.c;
@@ -239,12 +239,12 @@ public final class fz1 implements Runnable {
                 ha2 ha2Var2 = (ha2) this.b;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
                 if (ha2Var2.X != null && tL_error2.text.equals("BOOSTS_REQUIRED")) {
-                    ia9.f(-ha2Var2.T, ha2Var2.Y, ha2Var2.X);
+                    ha9.f(-ha2Var2.T, ha2Var2.Y, ha2Var2.X);
                     return;
                 }
                 String str2 = tL_error2.text;
                 if (str2.equals("REACTIONS_TOO_MANY")) {
-                    str2 = pf6.G(ha2Var2.O, "ReactionMaxCountError", new Object[0]);
+                    str2 = of6.G(ha2Var2.O, "ReactionMaxCountError", new Object[0]);
                 }
                 b41.b0(ha2Var2).t(str2, null).j();
                 return;
@@ -271,7 +271,7 @@ public final class fz1 implements Runnable {
             case 24:
                 ua2 ua2Var = (ua2) this.b;
                 ua2Var.getClass();
-                ua2Var.presentFragment(p7b.e0((TLRPC.Chat) this.c, true));
+                ua2Var.presentFragment(o7b.e0((TLRPC.Chat) this.c, true));
                 return;
             case 25:
                 jb2 jb2Var = (jb2) this.b;

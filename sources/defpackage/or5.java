@@ -1,138 +1,134 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import android.widget.TextView;
-import androidx.core.content.FileProvider;
-import java.io.File;
+import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-import org.telegram.ui.g0;
-public final class or5 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public final class or5 implements q22 {
+    public final sr5 a;
 
-    public or5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public or5(sr5 sr5Var) {
+        this.a = sr5Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e eVar;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        int i2 = 1;
-        switch (b) {
-            case 0:
-                tr5 tr5Var = (tr5) obj3;
-                Runnable runnable = (Runnable) obj;
-                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue != 2) {
-                            if (intValue != 3) {
-                                if (intValue == 4 && (eVar = tr5Var.a) != null && eVar.getParentActivity() != null) {
-                                    try {
-                                        if (tr5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                                            tr5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
-                                            return;
-                                        }
-                                        Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
-                                        File t0 = ol.t0(false);
-                                        if (t0 != null) {
-                                            if (Build.VERSION.SDK_INT >= 24) {
-                                                Activity parentActivity = tr5Var.a.getParentActivity();
-                                                a.d();
-                                                intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
-                                                intent.addFlags(2);
-                                                intent.addFlags(1);
-                                            } else {
-                                                intent.putExtra("output", Uri.fromFile(t0));
-                                            }
-                                            intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
-                                            intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
-                                            intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
-                                            intent.putExtra("android.intent.extra.durationLimit", 10);
-                                            tr5Var.f = t0.getAbsolutePath();
-                                        }
-                                        tr5Var.a.startActivityForResult(intent, 15);
-                                        return;
-                                    } catch (Exception e) {
-                                        ve4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                return;
-                            }
-                            runnable.run();
-                            return;
-                        }
-                        tr5Var.q();
-                        return;
-                    }
-                    tr5Var.m();
+    public final void R() {
+        this.a.q();
+    }
+
+    @Override
+    public final void b0() {
+        ol.u1(this.a.a.getFragmentView().findFocus());
+    }
+
+    @Override
+    public final void n(p1 p1Var) {
+        p1Var.run();
+    }
+
+    @Override
+    public final void t0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        w22 w22Var;
+        sr5 sr5Var = this.a;
+        e eVar = sr5Var.a;
+        if (eVar != null && eVar.getParentActivity() != null && (w22Var = sr5Var.c) != null) {
+            if (i != 8 && i != 7) {
+                w22Var.Y(i);
+                if (i == 0) {
+                    sr5Var.l();
                     return;
                 }
-                tr5Var.l();
                 return;
-            default:
-                f0 f0Var = (f0) obj3;
-                vtb vtbVar = (vtb) obj2;
-                g0 g0Var = (g0) obj;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if (i == 0) {
-                        if (i == 1) {
-                            i2 = 2;
-                        }
-                        qj.T(themeActivity, i2, vtbVar.b, vtbVar);
-                        return;
-                    } else if (i == 1) {
-                        if (vtbVar.r == null) {
-                            themeActivity.getMessagesController().I4(vtbVar.b, vtbVar);
-                            es7.e().k(273, vtbVar.b, vtbVar);
-                            return;
-                        }
-                        String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + vtbVar.r.slug;
-                        themeActivity.showDialog(new zja(themeActivity.getParentActivity(), null, str, false, str, false, null));
-                        return;
-                    } else if (i == 2) {
-                        themeActivity.presentFragment(new vwb(vtbVar.b, vtbVar, false));
-                        return;
-                    } else if (i == 3 && themeActivity.getParentActivity() != null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        String M0 = pf6.M0(2131751441, "DeleteThemeTitle");
-                        pd pdVar = alertDialog$Builder.a;
-                        pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131751442, "DeleteThemeAlert");
-                        alertDialog$Builder.j(pf6.M0(2131751555, "Delete"), new o98(f0Var, g0Var, vtbVar, (byte) 17));
-                        alertDialog$Builder.g(pf6.M0(2131752562, "Cancel"), null);
-                        themeActivity.showDialog(pdVar);
-                        TextView textView = (TextView) pdVar.c(-1);
-                        if (textView != null) {
-                            vub.X(textView, xtb.q7, null);
-                            return;
-                        }
-                        return;
+            }
+            HashMap<Object, Object> selectedPhotos = w22Var.p1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = sr5Var.c.p1.getSelectedPhotosOrder();
+            ArrayList arrayList = new ArrayList();
+            boolean z5 = false;
+            for (int i4 = 0; i4 < selectedPhotosOrder.size(); i4++) {
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                ?? obj2 = new Object();
+                arrayList.add(obj2);
+                String str = null;
+                if (obj instanceof ks6) {
+                    ks6 ks6Var = (ks6) obj;
+                    String str2 = ks6Var.h;
+                    if (str2 != null) {
+                        obj2.c = str2;
                     } else {
-                        return;
+                        obj2.c = ks6Var.I;
                     }
+                    obj2.e = ks6Var.c;
+                    obj2.f = ks6Var.g;
+                    obj2.k = ks6Var.s;
+                    obj2.p = ks6Var.d();
+                    obj2.o = ks6Var.b;
+                    obj2.z = ks6Var.m;
+                    obj2.q = true;
+                    CharSequence charSequence = ks6Var.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = ks6Var.n;
+                    obj2.j = ks6Var.r;
+                    obj2.h = ks6Var.x;
+                    TLRPC.VideoSize videoSize = ks6Var.S;
+                    obj2.v = videoSize;
+                    z5 = videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup;
+                } else if (obj instanceof os6) {
+                    os6 os6Var = (os6) obj;
+                    String str3 = os6Var.h;
+                    if (str3 != null) {
+                        obj2.c = str3;
+                    } else {
+                        obj2.l = os6Var;
+                    }
+                    obj2.e = os6Var.c;
+                    obj2.f = os6Var.g;
+                    obj2.k = os6Var.s;
+                    CharSequence charSequence2 = os6Var.I;
+                    if (charSequence2 != null) {
+                        str = charSequence2.toString();
+                    }
+                    obj2.d = str;
+                    obj2.i = os6Var.n;
+                    obj2.j = os6Var.r;
+                    obj2.h = os6Var.x;
+                    TLRPC.BotInlineResult botInlineResult = os6Var.N;
+                    if (botInlineResult != null && os6Var.H) {
+                        obj2.m = botInlineResult;
+                        obj2.n = os6Var.O;
+                    }
+                    System.currentTimeMillis();
                 }
-                return;
+            }
+            sr5Var.e(arrayList, z5);
+            if (i != 8) {
+                sr5Var.c.W(true);
+            }
         }
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final boolean z0() {
+        return false;
+    }
+
+    @Override
+    public final void e0(Object obj) {
+    }
+
+    @Override
+    public final void p0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

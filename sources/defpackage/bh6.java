@@ -1,41 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bh6 implements RequestDelegate {
+import android.location.Location;
+import org.telegram.messenger.Utilities;
+public final class bh6 implements lv2 {
     public final byte a;
-    public final jh6 b;
+    public final ih6 b;
 
-    public bh6(jh6 jh6Var, byte b) {
+    public bh6(ih6 ih6Var, byte b) {
         this.a = b;
-        this.b = jh6Var;
+        this.b = ih6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        jh6 jh6Var = this.b;
+        ih6 ih6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    jh6Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 1:
-                if (tL_error == null) {
-                    jh6Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                ih6Var.m((Location) obj);
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_messages_affectedMessages) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    jh6Var.getMessagesController().V3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                Integer num = (Integer) obj;
+                ih6Var.getClass();
+                int intValue = num.intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue == 2) {
+                            Utilities.d.c(new zg6(ih6Var, (byte) 3));
+                            return;
+                        }
+                        return;
+                    }
+                    Utilities.d.c(new ch6(ih6Var, num, (byte) 0));
                     return;
                 }
-                jh6Var.getClass();
+                Utilities.d.c(new wgc((byte) 25, ih6Var, true));
                 return;
         }
     }

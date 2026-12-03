@@ -1,22 +1,13 @@
 package defpackage;
 public final class vmf {
-    public static final vmf c;
-    public static final vmf d;
-    public final boolean a;
-    public final RuntimeException b;
+    public final Throwable a;
 
     static {
-        if (dnf.d) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new vmf(false, null);
-        c = new vmf(true, null);
+        new vmf(new j2("Failure occurred while trying to finish a future.", (byte) 5));
     }
 
-    public vmf(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    public vmf(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

@@ -23,7 +23,7 @@ public final class v20 extends FrameLayout {
             if (i == 1) {
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], tye.c(-1.0f, -1));
+            addView(this.a[i], sye.c(-1.0f, -1));
         }
     }
 

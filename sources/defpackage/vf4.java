@@ -1,21 +1,22 @@
 package defpackage;
 public final class vf4 extends xy2 {
-    public xf4 a;
-    public ef4 b;
-    public boolean c;
-    public Object d;
-    public final xf4 e;
-    public int f;
+    public wf4 a;
+    public Object b;
+    public Object c;
+    public hg4 d;
+    public Object e;
+    public final wf4 f;
+    public int h;
 
-    public vf4(xf4 xf4Var, xy2 xy2Var) {
+    public vf4(wf4 wf4Var, xy2 xy2Var) {
         super(xy2Var);
-        this.e = xf4Var;
+        this.f = wf4Var;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.b(null, this);
     }
 }

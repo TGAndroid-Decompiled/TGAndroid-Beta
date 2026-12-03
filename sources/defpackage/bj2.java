@@ -12,7 +12,7 @@ public final class bj2 extends InputStream {
         try {
             this.c = g93Var.open(m93Var);
         } catch (IOException e) {
-            knb.h(e);
+            jnb.h(e);
             throw null;
         }
     }

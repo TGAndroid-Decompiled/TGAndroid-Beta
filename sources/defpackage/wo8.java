@@ -1,52 +1,16 @@
 package defpackage;
-
-import java.io.Serializable;
-import java.util.List;
-public final class wo8 implements vo8, Serializable {
-    public final List a;
-
-    public wo8(List list) {
-        this.a = list;
+public enum wo8 extends ap8 {
+    public wo8() {
+        super("ALWAYS_TRUE", 0);
     }
 
     @Override
     public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i < list.size()) {
-                if (!((vo8) list.get(i)).apply(obj)) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
-        }
+        return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wo8) {
-            return this.a.equals(((wo8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
+    @Override
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+        return "Predicates.alwaysTrue()";
     }
 }

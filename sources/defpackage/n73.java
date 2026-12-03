@@ -10,7 +10,7 @@ public abstract class n73 {
     public static final String e;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         a = "0";
         b = "1";
         c = "2";

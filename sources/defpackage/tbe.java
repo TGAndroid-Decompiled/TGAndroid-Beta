@@ -1,28 +1,47 @@
 package defpackage;
+public abstract class tbe {
+    public static final ece a;
 
-import java.lang.ref.WeakReference;
-public final class tbe extends WeakReference {
-    public final int a;
-
-    public tbe(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == tbe.class) {
-            if (this == obj) {
-                return true;
-            }
-            tbe tbeVar = (tbe) obj;
-            if (this.a == tbeVar.a && get() == tbeVar.get()) {
-                return true;
-            }
+    static {
+        ece eceVar;
+        if (cbe.f && cbe.e) {
+            eceVar = new ece((byte) 1);
+        } else {
+            eceVar = new ece((byte) 0);
         }
-        return false;
+        a = eceVar;
     }
 
-    public final int hashCode() {
-        return this.a;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
+                    }
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
+                } else {
+                    u95.g();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
+                }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
+        }
     }
 }

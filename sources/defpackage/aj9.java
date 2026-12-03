@@ -1,41 +1,42 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum aj9 implements Parcelable {
-    RESIDENT_KEY_DISCOURAGED("discouraged"),
-    RESIDENT_KEY_PREFERRED("preferred"),
-    RESIDENT_KEY_REQUIRED("required");
-    
-    public static final Parcelable.Creator<aj9> CREATOR = new vkd((byte) 5);
-    public final String a;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class aj9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    aj9(String str) {
-        this.a = str;
+    public aj9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    public static aj9 a(String str) {
-        aj9[] values;
-        for (aj9 aj9Var : values()) {
-            if (str.equals(aj9Var.a)) {
-                return aj9Var;
-            }
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        throw new Exception(jg4.y("Resident key requirement ", str, " not supported"));
+        return null;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final void c(int i, oz2 oz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, oz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, oz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

@@ -28,7 +28,7 @@ public final class ob3 {
         int i10 = this.j;
         long j = this.k;
         int i11 = this.l;
-        String str = hic.a;
+        String str = gic.a;
         Locale locale = Locale.US;
         StringBuilder p = wt2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
         wt2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");

@@ -1,31 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-public final class caf implements y8f {
-    public final f66 a;
-    public final p7f b;
-
-    public caf(Context context, p7f p7fVar) {
-        this.b = p7fVar;
-        o61 o61Var = o61.e;
-        gbc.b(context);
-        ebc c = gbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new f66(new s9f(c, (byte) 0));
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+public abstract class caf {
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            ue4.g(e, true);
+            return true;
         }
-        this.a = new f66(new s9f(c, (byte) 1));
     }
 
-    @Override
-    public final void a(dy dyVar) {
-        ma0 ma0Var;
-        this.b.getClass();
-        fbc fbcVar = (fbc) this.a.get();
-        if (dyVar.b) {
-            ma0Var = ma0.a(dyVar.k());
-        } else {
-            ma0Var = new ma0(null, dyVar.k(), wr8.b, null);
-        }
-        fbcVar.a(ma0Var, new knb((byte) 20));
+    public static boolean b() {
+        return !TextUtils.isEmpty(ol.k1("ro.miui.ui.version.name"));
     }
 }

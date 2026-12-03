@@ -1,15 +1,15 @@
 package defpackage;
 
 import com.google.android.gms.cast.MediaError;
-public final class oe1 extends ef9 {
+public final class oe1 extends df9 {
     @Override
     public final void b(MediaError mediaError) {
-        ve4.d("Chromecast Media Error: " + mediaError);
+        ue4.d("Chromecast Media Error: " + mediaError);
     }
 
     @Override
     public final void g() {
-        ve4.b("onStatusUpdated");
+        ue4.b("onStatusUpdated");
         so.E();
     }
 }

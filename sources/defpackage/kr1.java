@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class kr1 implements bc9 {
+public final class kr1 implements ac9 {
     public final bw1 a;
 
     public kr1(bw1 bw1Var) {
@@ -15,7 +15,7 @@ public final class kr1 implements bc9 {
 
     @Override
     public final void J(View view, float f, float f2) {
-        t87 messageObject;
+        s87 messageObject;
         TLRPC.ChatFull chatFull;
         TLRPC.ChatFull chatFull2;
         bw1 bw1Var = this.a;
@@ -30,12 +30,12 @@ public final class kr1 implements bc9 {
             } else {
                 return;
             }
-            t87 t87Var = messageObject;
-            if (!(t87Var.k instanceof TLRPC.TL_message_secret) && t87Var.z() && !t87Var.g3() && t87Var.D != 27) {
+            s87 s87Var = messageObject;
+            if (!(s87Var.k instanceof TLRPC.TL_message_secret) && s87Var.z() && !s87Var.g3() && s87Var.D != 27) {
                 TLRPC.Chat chat = bw1Var.e;
                 if (chat == null || ne2.V(chat) || ne2.w(26, bw1Var.e)) {
                     boolean z = false;
-                    ba9.b(false);
+                    aa9.b(false);
                     String S = bw1Var.getMediaDataController().S();
                     if (S.startsWith("animated_")) {
                         if (bw1Var.l6 >= 0) {
@@ -45,13 +45,13 @@ public final class kr1 implements bc9 {
                             z = ne2.w0(chatFull2, S);
                         }
                         if (z) {
-                            bw1Var.wb(view, t87Var, null, null, f, f2, fa9.b(S), true, false, false, false);
+                            bw1Var.wb(view, s87Var, null, null, f, f2, ea9.b(S), true, false, false, false);
                             return;
                         }
                         return;
                     }
                     TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) bw1Var.getMediaDataController().r.get(S);
-                    if (tL_availableReaction != null && !t87Var.q4()) {
+                    if (tL_availableReaction != null && !s87Var.q4()) {
                         if (bw1Var.l6 >= 0) {
                             z = true;
                         }
@@ -59,7 +59,7 @@ public final class kr1 implements bc9 {
                             z = ne2.w0(chatFull, tL_availableReaction.reaction);
                         }
                         if (z) {
-                            bw1Var.wb(view, t87Var, null, null, f, f2, fa9.c(tL_availableReaction), true, false, false, false);
+                            bw1Var.wb(view, s87Var, null, null, f, f2, ea9.c(tL_availableReaction), true, false, false, false);
                         }
                     }
                 }
@@ -71,7 +71,7 @@ public final class kr1 implements bc9 {
     public final boolean f0(View view) {
         boolean z;
         boolean z2;
-        t87 messageObject;
+        s87 messageObject;
         a aVar;
         TLRPC.ChatFull chatFull;
         bw1 bw1Var = this.a;
@@ -113,10 +113,10 @@ public final class kr1 implements bc9 {
         boolean z;
         a aVar;
         ld2 ld2Var;
-        t87 messageObject;
-        t87 messageObject2;
+        s87 messageObject;
+        s87 messageObject2;
         int i2;
-        stb stbVar;
+        rtb rtbVar;
         bw1 bw1Var = this.a;
         z = ((e) bw1Var).inPreviewMode;
         if (!z) {
@@ -126,13 +126,13 @@ public final class kr1 implements bc9 {
                 TLRPC.MessageAction messageAction = messageObject2.k.action;
                 if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
                     TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
-                    if (tL_messageActionWalletTonConnectRequest.expires > bw1Var.getConnectionsManager().getCurrentTime() && !messageObject2.N3() && t87.B0(messageObject2.k) == 777000) {
+                    if (tL_messageActionWalletTonConnectRequest.expires > bw1Var.getConnectionsManager().getCurrentTime() && !messageObject2.N3() && s87.B0(messageObject2.k) == 777000) {
                         Activity parentActivity = bw1Var.getParentActivity();
                         i2 = ((e) bw1Var).currentAccount;
                         long j = tL_messageActionWalletTonConnectRequest.session_id;
                         int e1 = messageObject2.e1();
-                        stbVar = ((e) bw1Var).resourceProvider;
-                        s85.q(parentActivity, i2, j, e1, stbVar, null);
+                        rtbVar = ((e) bw1Var).resourceProvider;
+                        r85.q(parentActivity, i2, j, e1, rtbVar, null);
                         return;
                     }
                     return;
@@ -155,7 +155,7 @@ public final class kr1 implements bc9 {
                     }
                     return;
                 } else if (em1Var.getMessageObject() != null && (em1Var.getMessageObject().k.action instanceof TLRPC.TL_messageActionBoostApply)) {
-                    bw1Var.getNotificationCenter().k(es7.o3, Long.valueOf(bw1Var.l6));
+                    bw1Var.getNotificationCenter().k(ds7.o3, Long.valueOf(bw1Var.l6));
                     return;
                 }
             }

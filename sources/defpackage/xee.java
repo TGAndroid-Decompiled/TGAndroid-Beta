@@ -1,46 +1,17 @@
 package defpackage;
-public final class xee extends dfe {
-    public final transient int r;
-    public final transient int s;
-    public final dfe w;
+public final class xee implements wv7 {
+    public static final xee a = new Object();
 
-    public xee(dfe dfeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = dfeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        ttb.y(ttb.o(sjd.class, new lid(1)));
     }
 
     @Override
-    public final Object get(int i) {
-        ddf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final dfe subList(int i, int i2) {
-        ddf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

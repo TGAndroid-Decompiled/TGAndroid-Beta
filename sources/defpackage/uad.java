@@ -1,83 +1,46 @@
 package defpackage;
+public final class uad extends vad {
+    public final transient int r;
+    public final transient int s;
+    public final vad w;
 
-import java.util.ListIterator;
-public final class uad extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final wad d;
-
-    public uad(wad wadVar, int i) {
-        super((byte) 1);
-        int size = wadVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = wadVar;
-            return;
-        }
-        xt3.g(haf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public uad(vad vadVar, int i, int i2) {
+        super((byte) 0);
+        this.w = vadVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(int i) {
+        gaf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final int i() {
+        return this.w.j() + this.r + this.s;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        v95.m();
-        return null;
+    public final Object[] k() {
+        return this.w.k();
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        v95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final vad subList(int i, int i2) {
+        gaf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

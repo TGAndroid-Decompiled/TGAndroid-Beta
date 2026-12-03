@@ -1,5 +1,6 @@
 package defpackage;
-public final class dw6 {
-    public String a;
-    public String b;
+
+import java.util.ArrayList;
+public interface dw6 {
+    void b(String str, ArrayList arrayList);
 }

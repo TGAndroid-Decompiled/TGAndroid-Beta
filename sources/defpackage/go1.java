@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class go1 implements qic {
+public final class go1 implements pic {
     public final byte a;
     public final long b;
     public final long c;
@@ -29,7 +29,7 @@ public final class go1 implements qic {
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((pr1) obj2).b).currentAccount;
                 boolean z = false;
-                c3b v = c3b.v(i, false);
+                b3b v = b3b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

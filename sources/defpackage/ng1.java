@@ -9,20 +9,20 @@ import org.telegram.messenger.MediaController;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class ng1 extends vg1 {
-    public final n1d r0;
+    public final m1d r0;
     public final xg1 s0;
 
     public ng1(xg1 xg1Var, Context context) {
         super(xg1Var, context);
         this.s0 = xg1Var;
-        this.r0 = new n1d();
+        this.r0 = new m1d();
     }
 
     @Override
     public final void U(Drawable drawable) {
-        n1d n1dVar = this.r0;
-        w25 c = n1dVar.c(drawable);
-        n1dVar.a(c);
+        m1d m1dVar = this.r0;
+        v25 c = m1dVar.c(drawable);
+        m1dVar.a(c);
         Typeface typeface = ol.a;
         xg1 xg1Var = this.s0;
         xg1Var.a.a = c;
@@ -34,9 +34,9 @@ public final class ng1 extends vg1 {
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        qk4 qk4Var = qk4.f;
-        if (qk4Var != null && qk4Var.a) {
-            qc0 qc0Var = (qc0) qk4.t().d;
+        pk4 pk4Var = pk4.f;
+        if (pk4Var != null && pk4Var.a) {
+            qc0 qc0Var = (qc0) pk4.t().d;
             if (qc0Var != null) {
                 qc0Var.onTouchEvent(motionEvent);
                 return true;
@@ -49,9 +49,9 @@ public final class ng1 extends vg1 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null && t87Var.g4() && t87Var.T != 0) {
-            long B0 = t87.B0(t87Var.k);
+        s87 s87Var = MediaController.y().v0;
+        if (s87Var != null && s87Var.g4() && s87Var.T != 0) {
+            long B0 = s87.B0(s87Var.k);
             xg1 xg1Var = this.s0;
             if (B0 == (-xg1Var.f.id)) {
                 MediaController.y().r0(xg1Var.N0(false), xg1Var.f0, xg1Var.e0, true);
@@ -73,9 +73,9 @@ public final class ng1 extends vg1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         xg1 xg1Var = this.s0;
-        w25 w25Var = xg1Var.a.a;
-        if (w25Var instanceof x25) {
-            ((x25) w25Var).b(size, size2);
+        v25 v25Var = xg1Var.a.a;
+        if (v25Var instanceof w25) {
+            ((w25) v25Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

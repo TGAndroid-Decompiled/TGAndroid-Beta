@@ -17,12 +17,12 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
-public final class cj2 extends qo7 {
+public final class cj2 extends po7 {
     public static final ej2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final k32 f;
-    public final xgf g;
+    public final wgf g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -45,7 +45,7 @@ public final class cj2 extends qo7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new k32((byte) 13);
-        this.g = new xgf((byte) 19);
+        this.g = new wgf((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -65,22 +65,22 @@ public final class cj2 extends qo7 {
                     }
                 }
             } catch (SocketException e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         return (String.valueOf(ipAddress & 255) + '.' + ((ipAddress >> 8) & 255) + '.' + ((ipAddress >> 16) & 255) + '.' + ((ipAddress >> 24) & 255)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return jg4.y("http://", str, str2);
+        return ig4.y("http://", str, str2);
     }
 
     @Override
-    public final oo7 d(mo7 mo7Var) {
+    public final no7 d(lo7 lo7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder m2 = dn9.m(incrementAndGet, "Request ", " ");
-        switch (mo7Var.g) {
+        StringBuilder m2 = cn9.m(incrementAndGet, "Request ", " ");
+        switch (lo7Var.g) {
             case 1:
                 str = "GET";
                 break;
@@ -135,12 +135,12 @@ public final class cj2 extends qo7 {
         }
         m2.append(str);
         m2.append(" ");
-        m2.append(mo7Var.f);
+        m2.append(lo7Var.f);
         m2.append(" ");
-        m2.append((String) mo7Var.i.get("range"));
+        m2.append((String) lo7Var.i.get("range"));
         Log.d("CAST_SERVER", m2.toString());
         try {
-            oo7 j = j(mo7Var);
+            no7 j = j(lo7Var);
             g02 g02Var = j.e;
             g02Var.put("Access-Control-Allow-Origin", "*");
             g02Var.put("Access-Control-Max-Age", "3628800");
@@ -149,7 +149,7 @@ public final class cj2 extends qo7 {
             return j;
         } catch (Throwable unused) {
             Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            oo7 b = qo7.b(29, "text/plain", "Error reading file");
+            no7 b = po7.b(29, "text/plain", "Error reading file");
             g02 g02Var2 = b.e;
             g02Var2.put("Access-Control-Allow-Origin", "*");
             g02Var2.put("Access-Control-Max-Age", "3628800");
@@ -165,23 +165,23 @@ public final class cj2 extends qo7 {
         if (isEmpty) {
             if (z) {
                 try {
-                    qo7.c(this.a);
+                    po7.c(this.a);
                     ArrayList arrayList = new ArrayList((List) this.c.c);
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        jo7 jo7Var = (jo7) obj;
-                        qo7.c(jo7Var.a);
-                        qo7.c(jo7Var.b);
+                        io7 io7Var = (io7) obj;
+                        po7.c(io7Var.a);
+                        po7.c(io7Var.b);
                     }
                     Thread thread = this.b;
                     if (thread != null) {
                         thread.join();
                     }
                 } catch (Exception e) {
-                    qo7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
+                    po7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e);
                 }
                 this.j = false;
             }
@@ -190,13 +190,13 @@ public final class cj2 extends qo7 {
                 e();
                 this.j = true;
             } catch (IOException e2) {
-                knb.h(e2);
+                jnb.h(e2);
             }
         }
     }
 
-    public final defpackage.oo7 j(defpackage.mo7 r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj2.j(mo7):oo7");
+    public final defpackage.no7 j(defpackage.lo7 r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj2.j(lo7):no7");
     }
 
     public final void k(File file, String str) {

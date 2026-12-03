@@ -38,7 +38,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public class lb1 extends e {
     public boolean E;
-    public nva F;
+    public mva F;
     public float G;
     public final PointF[] H;
     public final PointF[] I;
@@ -55,16 +55,16 @@ public class lb1 extends e {
     public String T;
     public final byte U;
     public boolean V;
-    public gw8 W;
+    public fw8 W;
     public xf0 X;
     public final byte Y;
     public ValueAnimator Z;
-    public gj4 a;
+    public fj4 a;
     public float a0;
     public jb1 b;
     public float b0;
     public TextView c;
-    public nva c0;
+    public mva c0;
     public CameraView d;
     public float d0;
     public final HandlerThread e;
@@ -119,7 +119,7 @@ public class lb1 extends e {
         if (f0()) {
             Utilities.e.c(new db1(this, (byte) 7));
         }
-        int o = mka.o();
+        int o = lka.o();
         if (o != 0) {
             if (o != 1) {
                 this.U = (byte) 40;
@@ -166,7 +166,7 @@ public class lb1 extends e {
         if (activity == null) {
             return null;
         }
-        hb1 hb1Var = new hb1(activity, new ro5[]{new ActionBarLayout(activity, false)}, i, kb1Var);
+        hb1 hb1Var = new hb1(activity, new qo5[]{new ActionBarLayout(activity, false)}, i, kb1Var);
         hb1Var.v0(false);
         ol.j3(hb1Var, false);
         ol.p3(hb1Var, -16777216, false, null);
@@ -191,19 +191,19 @@ public class lb1 extends e {
         boolean z = this.E;
         a aVar = this.actionBar;
         byte b = this.Y;
-        dz7 dz7Var = null;
+        cz7 cz7Var = null;
         if (z) {
             aVar.L(-1, false);
             this.actionBar.K(-1, false);
             this.actionBar.setTitleColor(-1);
         } else if (b == 0) {
-            vub.l(aVar, 1, xtb.z6, null);
-            vub.l(this.actionBar, 3, xtb.u8, null);
-            vub.l(this.actionBar, 5, xtb.A8, null);
+            uub.l(aVar, 1, wtb.z6, null);
+            uub.l(this.actionBar, 3, wtb.u8, null);
+            uub.l(this.actionBar, 5, wtb.A8, null);
         } else {
-            aVar.L(xtb.w0(null, xtb.z6, false), false);
-            this.actionBar.K(xtb.w0(null, xtb.u8, false), false);
-            this.actionBar.setTitleColor(xtb.w0(null, xtb.A8, false));
+            aVar.L(wtb.w0(null, wtb.z6, false), false);
+            this.actionBar.K(wtb.w0(null, wtb.u8, false), false);
+            this.actionBar.setTitleColor(wtb.w0(null, wtb.A8, false));
         }
         this.actionBar.setCastShadows(false);
         if (!ol.P1() && !f0()) {
@@ -211,7 +211,7 @@ public class lb1 extends e {
             if (aVar2.J && aVar2.w == null) {
                 View view = new View(aVar2.getContext());
                 aVar2.w = view;
-                vub.h(xtb.x8, aVar2.K0, view);
+                uub.h(wtb.x8, aVar2.K0, view);
                 aVar2.addView(aVar2.w);
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) aVar2.w.getLayoutParams();
                 layoutParams.height = aVar2.getStatusBarInset();
@@ -235,9 +235,9 @@ public class lb1 extends e {
         }
         a aVar3 = this.actionBar;
         if (b == 0) {
-            int i = xtb.d6;
-            vub.h(i, null, aVar3);
-            vub.h(i, null, this.fragmentView);
+            int i = wtb.d6;
+            uub.h(i, null, aVar3);
+            uub.h(i, null, this.fragmentView);
         } else {
             aVar3.setBackgroundDrawable(null);
             this.actionBar.setAddToContainer(false);
@@ -248,10 +248,10 @@ public class lb1 extends e {
             ib1Var.addView(this.actionBar);
         }
         if (b == 2 || b == 3) {
-            this.actionBar.setTitle(pf6.M0(2131753870, null));
+            this.actionBar.setTitle(of6.M0(2131753870, null));
         }
         Paint paint2 = new Paint(1);
-        paint2.setPathEffect(da6.c());
+        paint2.setPathEffect(ca6.c());
         paint2.setColor(lo2.o(-1, 40));
         jb1 jb1Var = new jb1(context, paint2);
         this.b = jb1Var;
@@ -261,9 +261,9 @@ public class lb1 extends e {
         TextView textView = new TextView(context);
         this.c = textView;
         if (b == 3) {
-            textView.setTextColor(xtb.w0(null, xtb.D6, false));
+            textView.setTextColor(wtb.w0(null, wtb.D6, false));
         } else {
-            vub.X(textView, xtb.D6, null);
+            uub.X(textView, wtb.D6, null);
         }
         this.c.setGravity(1);
         this.c.setTextSize(1, 16.0f);
@@ -274,14 +274,14 @@ public class lb1 extends e {
         this.h.setGravity(81);
         this.h.setAlpha(0.0f);
         if (b == 0) {
-            this.b.setText(pf6.M0(2131747184, null));
-            this.c.setText(pf6.M0(2131747183, null));
-            vub.X(this.b, xtb.G6, null);
+            this.b.setText(of6.M0(2131747184, null));
+            this.c.setText(of6.M0(2131747183, null));
+            uub.X(this.b, wtb.G6, null);
             this.h.setTypeface(Typeface.MONOSPACE);
         } else {
             if (b != 1 && b != 3) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131753873, null));
-                String[] strArr = {pf6.M0(2131753878, null), pf6.M0(2131753868, null)};
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6.M0(2131753873, null));
+                String[] strArr = {of6.M0(2131753878, null), of6.M0(2131753868, null)};
                 int i2 = 0;
                 for (int i3 = 2; i2 < i3; i3 = 2) {
                     String spannableStringBuilder2 = spannableStringBuilder.toString();
@@ -294,8 +294,8 @@ public class lb1 extends e {
                     this.b.setMovementMethod(new kl((byte) 0));
                     spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) " ");
                     spannableStringBuilder.replace(indexOf, i4, (CharSequence) " ");
-                    spannableStringBuilder.setSpan(new gec(strArr[i2], 0), i4, indexOf2, 33);
-                    spannableStringBuilder.setSpan(new zdc(ol.o()), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new fec(strArr[i2], 0), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new ydc(ol.o()), i4, indexOf2, 33);
                     i2++;
                 }
                 this.b.setLinkTextColor(-1);
@@ -304,7 +304,7 @@ public class lb1 extends e {
                 this.b.setPadding(0, 0, 0, 0);
                 this.b.setText(spannableStringBuilder);
             } else {
-                this.b.setText(pf6.M0(2131753870, null));
+                this.b.setText(of6.M0(2131753870, null));
             }
             this.b.setTextColor(-1);
             if (b == 3) {
@@ -312,26 +312,26 @@ public class lb1 extends e {
             }
             this.h.setTextSize(1, 16.0f);
             this.h.setPadding(ol.M(10.0f), 0, ol.M(10.0f), ol.M(10.0f));
-            dz7Var = null;
-            this.h.setText(pf6.M0(2131753872, null));
+            cz7Var = null;
+            this.h.setText(of6.M0(2131753872, null));
             ib1Var.addView(this.h);
             ImageView imageView = new ImageView(context);
             this.w = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.w.setImageResource(2131232649);
-            this.w.setBackgroundDrawable(xtb.K(ol.M(60.0f), 587202559));
+            this.w.setBackgroundDrawable(wtb.K(ol.M(60.0f), 587202559));
             ib1Var.addView(this.w);
             this.w.setOnClickListener(new r91(this, (byte) 2));
         }
         Activity parentActivity = getParentActivity();
         if (parentActivity instanceof LaunchActivity) {
-            dz7Var = ((LaunchActivity) parentActivity).t1;
+            cz7Var = ((LaunchActivity) parentActivity).t1;
         }
-        if (dz7Var != null && this.a == null) {
-            gj4 gj4Var = new gj4(dz7Var, (byte) 20);
-            dz7Var.b.add(gj4Var);
-            dz7Var.a();
-            this.a = gj4Var;
+        if (cz7Var != null && this.a == null) {
+            fj4 fj4Var = new fj4(cz7Var, (byte) 20);
+            cz7Var.b.add(fj4Var);
+            cz7Var.a();
+            this.a = fj4Var;
         }
         this.fragmentView.setKeepScreenOn(true);
         return this.fragmentView;
@@ -346,7 +346,7 @@ public class lb1 extends e {
             cameraView.setUseMaxPreview(true);
             this.d.setOptimizeForBarcode(true);
             this.d.setDelegate(new ah0(this, (byte) 27));
-            ((ViewGroup) this.fragmentView).addView(this.d, 0, tye.c(-1.0f, -1));
+            ((ViewGroup) this.fragmentView).addView(this.d, 0, sye.c(-1.0f, -1));
             if (this.Y == 0 && (textView = this.h) != null) {
                 this.d.addView(textView);
             }
@@ -367,8 +367,8 @@ public class lb1 extends e {
         if (f0()) {
             return arrayList;
         }
-        arrayList.add(new xub(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.G6));
-        arrayList.add(new xub(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.D6));
+        arrayList.add(new wub(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.G6));
+        arrayList.add(new wub(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.D6));
         return arrayList;
     }
 
@@ -376,21 +376,21 @@ public class lb1 extends e {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.lb1.h0(android.graphics.Bitmap):void");
     }
 
-    public final o17 l0(Size size, int i, int i2, int i3, Bitmap bitmap) {
-        o17 o17Var;
+    public final n17 l0(Size size, int i, int i2, int i3, Bitmap bitmap) {
+        n17 n17Var;
         RectF rectF;
         xf0 xf0Var;
         float f;
         float f2;
         int i4;
-        o17 o17Var2;
+        n17 n17Var2;
         int i5;
         int i6;
-        lm6 lm6Var;
+        km6 km6Var;
         ?? r5;
         String str;
         no3 no3Var;
-        o17 o17Var3 = null;
+        n17 n17Var3 = null;
         try {
             rectF = new RectF();
             xf0Var = this.X;
@@ -398,7 +398,7 @@ public class lb1 extends e {
             f2 = Float.MAX_VALUE;
             i4 = 0;
         } catch (Throwable unused) {
-            o17Var = o17Var3;
+            n17Var = n17Var3;
         }
         try {
             if (xf0Var != null && xf0Var.b.k()) {
@@ -440,7 +440,7 @@ public class lb1 extends e {
                     r5 = k0(pointArr, i5, i6);
                     if (pointArr.length == 0) {
                         rectF = null;
-                        o17Var2 = null;
+                        n17Var2 = null;
                         str = str2;
                     } else {
                         int length = pointArr.length;
@@ -448,20 +448,20 @@ public class lb1 extends e {
                         float f4 = Float.MAX_VALUE;
                         while (i4 < length) {
                             Point point = pointArr[i4];
-                            o17 o17Var4 = o17Var3;
+                            n17 n17Var4 = n17Var3;
                             f2 = Math.min(f2, point.x);
                             f = Math.max(f, point.x);
                             f4 = Math.min(f4, point.y);
                             f3 = Math.max(f3, point.y);
                             i4++;
-                            o17Var3 = o17Var4;
+                            n17Var3 = n17Var4;
                         }
-                        o17Var2 = o17Var3;
+                        n17Var2 = n17Var3;
                         rectF.set(f2, f4, f, f3);
                         str = str2;
                     }
                 } else {
-                    o17Var2 = null;
+                    n17Var2 = null;
                     if (bitmap != null) {
                         Bitmap e0 = e0(bitmap);
                         bitmap.recycle();
@@ -541,49 +541,49 @@ public class lb1 extends e {
                             }
                         }
                     }
-                    o17 o17Var5 = o17Var2;
-                    r5 = o17Var5;
-                    str = o17Var5;
+                    n17 n17Var5 = n17Var2;
+                    r5 = n17Var5;
+                    str = n17Var5;
                 }
             } else {
-                o17Var2 = null;
+                n17Var2 = null;
                 if (this.W != null) {
                     if (bitmap != null) {
                         int[] iArr = new int[bitmap.getWidth() * bitmap.getHeight()];
                         bitmap.getPixels(iArr, 0, bitmap.getWidth(), 0, 0, bitmap.getWidth(), bitmap.getHeight());
-                        lm6Var = new h79(bitmap.getWidth(), bitmap.getHeight(), iArr);
+                        km6Var = new g79(bitmap.getWidth(), bitmap.getHeight(), iArr);
                         int width6 = bitmap.getWidth();
                         i6 = bitmap.getHeight();
                         i5 = width6;
                     } else {
-                        kk8 kk8Var = new kk8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
+                        jk8 jk8Var = new jk8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
                         i5 = size.getWidth();
                         i6 = size.getHeight();
-                        lm6Var = kk8Var;
+                        km6Var = jk8Var;
                     }
-                    no3 j = this.W.j(new aj2(new o17(lm6Var), (byte) 9));
-                    vj9[] vj9VarArr = (vj9[]) j.b;
+                    no3 j = this.W.j(new aj2(new n17(km6Var), (byte) 9));
+                    uj9[] uj9VarArr = (uj9[]) j.b;
                     String str5 = (String) j.c;
-                    if (vj9VarArr.length == 0) {
+                    if (uj9VarArr.length == 0) {
                         r5 = null;
                         rectF = null;
                     } else {
                         float f9 = Float.MIN_VALUE;
                         float f10 = Float.MAX_VALUE;
-                        for (vj9 vj9Var : vj9VarArr) {
-                            float f11 = vj9Var.a;
-                            float f12 = vj9Var.b;
+                        for (uj9 uj9Var : uj9VarArr) {
+                            float f11 = uj9Var.a;
+                            float f12 = uj9Var.b;
                             f2 = Math.min(f2, f11);
-                            f = Math.max(f, vj9Var.a);
+                            f = Math.max(f, uj9Var.a);
                             f10 = Math.min(f10, f12);
                             f9 = Math.max(f9, f12);
                         }
                         rectF.set(f2, f10, f, f9);
-                        if (vj9VarArr.length == 4) {
+                        if (uj9VarArr.length == 4) {
                             r5 = new PointF[4];
                             for (int i7 = 0; i7 < 4; i7++) {
-                                vj9 vj9Var2 = vj9VarArr[i7];
-                                r5[i7] = new PointF(vj9Var2.a / i5, vj9Var2.b / i6);
+                                uj9 uj9Var2 = uj9VarArr[i7];
+                                r5[i7] = new PointF(uj9Var2.a / i5, uj9Var2.b / i6);
                             }
                         } else {
                             r5 = null;
@@ -593,19 +593,19 @@ public class lb1 extends e {
                 } else {
                     i5 = 1;
                     i6 = 1;
-                    o17 o17Var52 = o17Var2;
-                    r5 = o17Var52;
-                    str = o17Var52;
+                    n17 n17Var52 = n17Var2;
+                    r5 = n17Var52;
+                    str = n17Var52;
                 }
             }
             if (TextUtils.isEmpty(str)) {
                 ol.d3(new db1(this, (byte) 8));
-                return o17Var2;
+                return n17Var2;
             } else if (this.Y == 2 && !str.startsWith("tg://login?token=")) {
                 ol.d3(new db1(this, (byte) 8));
-                return o17Var2;
+                return n17Var2;
             } else {
-                o17 o17Var6 = new o17((byte) 13);
+                n17 n17Var6 = new n17((byte) 13);
                 if (rectF != null) {
                     float M = ol.M(25.0f);
                     float M2 = ol.M(15.0f);
@@ -614,14 +614,14 @@ public class lb1 extends e {
                     float f14 = i6;
                     rectF.set(rectF.left / f13, rectF.top / f14, rectF.right / f13, rectF.bottom / f14);
                 }
-                o17Var6.d = r5;
-                o17Var6.c = rectF;
-                o17Var6.b = str;
-                return o17Var6;
+                n17Var6.d = r5;
+                n17Var6.c = rectF;
+                n17Var6.b = str;
+                return n17Var6;
             }
         } catch (Throwable unused2) {
             ol.d3(new db1(this, (byte) 8));
-            return o17Var;
+            return n17Var;
         }
     }
 
@@ -642,7 +642,7 @@ public class lb1 extends e {
         if (i2 == -1 && i == 11 && intent != null && intent.getData() != null) {
             try {
                 Point c1 = ol.c1();
-                o17 l0 = l0(null, 0, 0, 0, cr5.H(null, intent.getData(), c1.x, c1.y, true));
+                n17 l0 = l0(null, 0, 0, 0, br5.H(null, intent.getData(), c1.x, c1.y, true));
                 if (l0 != null) {
                     kb1 kb1Var = this.O;
                     if (kb1Var != null) {
@@ -651,7 +651,7 @@ public class lb1 extends e {
                     finishFragment();
                 }
             } catch (Throwable th) {
-                ve4.g(th, true);
+                ue4.g(th, true);
             }
         }
     }
@@ -665,11 +665,11 @@ public class lb1 extends e {
             this.d = null;
         }
         this.e.quitSafely();
-        gj4 gj4Var = this.a;
-        if (gj4Var != null) {
-            dz7 dz7Var = (dz7) gj4Var.b;
-            if (dz7Var.b.remove(gj4Var)) {
-                dz7Var.a();
+        fj4 fj4Var = this.a;
+        if (fj4Var != null) {
+            cz7 cz7Var = (cz7) fj4Var.b;
+            if (cz7Var.b.remove(fj4Var)) {
+                cz7Var.a();
             }
             this.a = null;
         }

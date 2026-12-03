@@ -1,16 +1,15 @@
 package defpackage;
+public final class f6d implements Comparable {
+    public final int a;
+    public final b6d b;
 
-import java.util.Set;
-public final class f6d {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+    public f6d(int i, b6d b6dVar) {
+        this.a = i;
+        this.b = b6dVar;
+    }
 
-    public f6d(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
+    @Override
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((f6d) obj).a);
     }
 }

@@ -1,43 +1,30 @@
 package defpackage;
+public final class r5d extends po {
+    public final byte e;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class r5d extends qo {
-    public final Pattern d;
-
-    public r5d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public r5d(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
     }
 
     @Override
     public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = q5d.a;
-            if (i >= 26) {
-                packageInfo = ku5.c();
-            } else {
-                try {
-                    packageInfo = q5d.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !s5d.a("MULTI_PROCESS")) {
+                    return false;
                 }
-            }
-            if (packageInfo == null) {
+                boolean z = p5d.a;
+                if (s5d.b.b()) {
+                    return t5d.a.getStatics().isMultiProcessEnabled();
+                }
+                qkc.e("This method is not supported by the current version of the framework and the current WebView APK");
                 return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
+            default:
+                if (!s5d.a("MULTI_PROFILE")) {
+                    return false;
+                }
+                return super.b();
         }
-        return b;
     }
 }

@@ -1,11 +1,32 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class cna extends ViewOutlineProvider {
+import android.content.Context;
+public final class cna extends qoa {
+    public final toa H;
+
+    public cna(toa toaVar, Context context) {
+        super(toaVar, context, 0, false);
+        this.H = toaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), ol.M(24.0f) + view.getHeight(), ol.M(24.0f));
+    public final void f() {
+        boolean z;
+        super.f();
+        toa toaVar = this.H;
+        nna P = toaVar.P(8);
+        if (P != null && P.n.getVisibility() == 0) {
+            toaVar.g0.f();
+        }
+        if (P != null) {
+            jma jmaVar = P.w;
+            pbb pbbVar = this.s;
+            if (pbbVar != null && (pbbVar.k() || (toaVar.d0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            jmaVar.e(z, true);
+        }
     }
 }

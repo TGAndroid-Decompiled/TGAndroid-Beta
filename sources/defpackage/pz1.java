@@ -12,13 +12,13 @@ public final class pz1 implements oj, md {
     public final Object f;
     public final Object h;
 
-    public pz1(sz1 sz1Var, View view, Object obj, String str, Object obj2, ls6 ls6Var, boolean z) {
+    public pz1(sz1 sz1Var, View view, Object obj, String str, Object obj2, ks6 ks6Var, boolean z) {
         this.c = sz1Var;
         this.d = view;
         this.e = obj;
         this.a = str;
         this.f = obj2;
-        this.h = ls6Var;
+        this.h = ks6Var;
         this.b = z;
     }
 
@@ -40,7 +40,7 @@ public final class pz1 implements oj, md {
     @Override
     public final void y(int i, int i2, boolean z) {
         boolean z2 = this.b;
-        ((sz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (ls6) this.h, z2);
+        ((sz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (ks6) this.h, z2);
     }
 
     public pz1(rh2 rh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {

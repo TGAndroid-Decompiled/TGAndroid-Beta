@@ -1,44 +1,44 @@
 package defpackage;
-public final class nze extends lde {
-    private static final nze zzb;
-    private int zzd;
-    private jee zze = xle.e;
-    private String zzf = "";
-    private boolean zzg;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class nze {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        nze nzeVar = new nze();
-        zzb = nzeVar;
-        lde.k(nze.class, nzeVar);
-    }
-
-    public static void n(nze nzeVar, boolean z) {
-        nzeVar.zzd |= 2;
-        nzeVar.zzg = z;
-    }
-
-    public static nze o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new nbe(zzb);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
                 }
-                return new nze();
+                throw m0f.a();
             }
-            return new dme(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", dze.class, "zzf", "zzg"});
+            throw m0f.b();
+        } catch (m0f e) {
+            throw new IllegalArgumentException(e);
         }
-        return (byte) 1;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static uye b(Object obj, Object obj2) {
+        uye uyeVar = (uye) ((xoe) obj);
+        qye qyeVar = (qye) uyeVar.d(5);
+        qyeVar.a(uyeVar);
+        xoe xoeVar = (xoe) obj2;
+        if (qyeVar.a.getClass().isInstance(xoeVar)) {
+            qyeVar.a((uye) xoeVar);
+            return qyeVar.e();
+        }
+        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

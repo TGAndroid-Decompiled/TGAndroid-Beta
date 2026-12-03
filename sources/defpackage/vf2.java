@@ -13,16 +13,16 @@ import org.telegram.tgnet.tl.TL_stories;
 public final class vf2 implements q22 {
     public final w22 a;
     public final TL_stories.TL_premium_boostsStatus b;
-    public final stb c;
+    public final rtb c;
     public final uu2 d;
     public final long e;
     public final bi1 f;
     public final xi1 h;
 
-    public vf2(w22 w22Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, stb stbVar, uu2 uu2Var, long j, bi1 bi1Var, xi1 xi1Var) {
+    public vf2(w22 w22Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, rtb rtbVar, uu2 uu2Var, long j, bi1 bi1Var, xi1 xi1Var) {
         this.a = w22Var;
         this.b = tL_premium_boostsStatus;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.d = uu2Var;
         this.e = j;
         this.f = bi1Var;
@@ -54,18 +54,18 @@ public final class vf2 implements q22 {
         try {
             HashMap<Object, Object> selectedPhotos = w22Var.p1.getSelectedPhotos();
             if (!selectedPhotos.isEmpty()) {
-                ls6 ls6Var = (ls6) selectedPhotos.values().iterator().next();
-                String str = ls6Var.h;
+                ks6 ks6Var = (ks6) selectedPhotos.values().iterator().next();
+                String str = ks6Var.h;
                 if (str == null) {
-                    str = ls6Var.I;
+                    str = ks6Var.I;
                 }
                 if (str != null) {
-                    File A = qe4.A(4);
+                    File A = pe4.A(4);
                     File file = new File(A, Utilities.b.nextInt() + ".jpg");
                     Point c1 = ol.c1();
-                    Bitmap H = cr5.H(str, null, (float) c1.x, (float) c1.y, true);
+                    Bitmap H = br5.H(str, null, (float) c1.x, (float) c1.y, true);
                     H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    uf2 uf2Var = new uf2(new p2d(file, file, ""), H, false, (byte) 0);
+                    uf2 uf2Var = new uf2(new o2d(file, file, ""), H, false, (byte) 0);
                     uf2Var.X1 = this.b;
                     uf2Var.a.a = this.c;
                     uf2Var.r1 = this.d;
@@ -82,7 +82,7 @@ public final class vf2 implements q22 {
                 }
             }
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 

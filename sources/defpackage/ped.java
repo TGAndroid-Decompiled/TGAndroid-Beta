@@ -1,37 +1,39 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class ped implements rb8 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final sb8 c;
+import android.os.Bundle;
+public final class ped implements t35, u35 {
+    public final mo a;
+    public final boolean b;
+    public zcd c;
 
-    public ped(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, sb8 sb8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = sb8Var;
+    public ped(mo moVar, boolean z) {
+        this.a = moVar;
+        this.b = z;
     }
 
     @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            v2f.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
-                }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
-            }
-            v2f.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.D(basePendingResult.j()));
-            return;
+    public final void onConnected(Bundle bundle) {
+        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
+
+    @Override
+    public final void onConnectionFailed(ru2 ru2Var) {
+        mo moVar = this.a;
+        boolean z = this.b;
+        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        zcd zcdVar = this.c;
+        zcdVar.a.lock();
+        try {
+            zcdVar.m.x1(ru2Var, moVar, z);
+        } finally {
+            zcdVar.a.unlock();
         }
-        this.b.setException(rxd.a(status));
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

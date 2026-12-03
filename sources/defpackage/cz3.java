@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public class cz3 extends ky0 implements as7 {
+public class cz3 extends ky0 implements zr7 {
     public static int y1 = 1;
     public String h1;
     public int i1;
@@ -17,15 +17,15 @@ public class cz3 extends ky0 implements as7 {
     public final boolean p1;
     public boolean q1;
     public int r1;
-    public zw4 s1;
+    public yw4 s1;
     public float t1;
-    public mic u1;
+    public lic u1;
     public x41 v1;
-    public ric w1;
+    public qic w1;
     public final ArrayList x1;
 
-    public cz3(stb stbVar, Context context, boolean z, boolean z2) {
-        super(1, stbVar, context, true);
+    public cz3(rtb rtbVar, Context context, boolean z, boolean z2) {
+        super(1, rtbVar, context, true);
         int i;
         this.h1 = null;
         this.i1 = -1;
@@ -36,7 +36,7 @@ public class cz3 extends ky0 implements as7 {
         this.o1 = z;
         this.p1 = z2;
         this.F = true;
-        H(xtb.v0(xtb.h5, stbVar));
+        H(wtb.v0(wtb.h5, rtbVar));
         this.r1 = this.F0;
         this.w = true;
         v0(false);
@@ -50,28 +50,28 @@ public class cz3 extends ky0 implements as7 {
         }
         is1Var.b = i;
         is1Var.setAdapter(new by3(this, z, context));
-        this.b.addView(is1Var, tye.e(-1, -1, 87));
-        new n16(this.b, false, new yx3(this, (byte) 0));
+        this.b.addView(is1Var, sye.e(-1, -1, 87));
+        new m16(this.b, false, new yx3(this, (byte) 0));
         if (!z) {
             bz3 bz3Var = new bz3(context);
             this.m1 = bz3Var;
             bz3Var.H = new yx3(this, (byte) 1);
             bz3Var.G = is1Var.b;
             bz3Var.invalidate();
-            this.b.addView(bz3Var, tye.e(-1, -2, 87));
+            this.b.addView(bz3Var, sye.e(-1, -2, 87));
         }
-        es7.f(this.a).b(this, es7.x0);
-        es7.f(this.a).b(this, es7.B0);
-        boolean z3 = ve4.j;
+        ds7.f(this.a).b(this, ds7.x0);
+        ds7.f(this.a).b(this, ds7.B0);
+        boolean z3 = ue4.j;
         if (!z) {
-            hw6.d0(this.a).D(5);
-            hw6.d0(this.a).y();
-            hw6.d0(this.a).Y0(true, true, false, 0);
+            gw6.d0(this.a).D(5);
+            gw6.d0(this.a).y();
+            gw6.d0(this.a).Y0(true, true, false, 0);
         }
-        hw6.d0(this.a).D(0);
-        hw6.d0(this.a).Y0(false, true, false, 0);
-        hw6.d0(this.a).Y0(false, true, false, 2);
-        hw6.d0(this.a).Y0(false, true, false, 7);
+        gw6.d0(this.a).D(0);
+        gw6.d0(this.a).Y0(false, true, false, 0);
+        gw6.d0(this.a).Y0(false, true, false, 2);
+        gw6.d0(this.a).Y0(false, true, false, 7);
     }
 
     public boolean A0(Runnable runnable) {
@@ -136,7 +136,7 @@ public class cz3 extends ky0 implements as7 {
             }
             if (z0 != z) {
                 if (z0) {
-                    arrayList2.add(size2, new xy3(az3Var, 6, 2131231193, pf6.M0(2131744083, null)));
+                    arrayList2.add(size2, new xy3(az3Var, 6, 2131231193, of6.M0(2131744083, null)));
                 } else {
                     arrayList2.remove(i2);
                 }
@@ -146,9 +146,9 @@ public class cz3 extends ky0 implements as7 {
         }
     }
 
-    public final void E0(ric ricVar) {
+    public final void E0(qic qicVar) {
         View[] viewPages;
-        this.w1 = ricVar;
+        this.w1 = qicVar;
         for (View view : this.l1.getViewPages()) {
             if (view instanceof ry3) {
                 qy3 qy3Var = ((ry3) view).c;
@@ -170,8 +170,8 @@ public class cz3 extends ky0 implements as7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         View[] viewPages;
-        int i3 = es7.x0;
-        int i4 = es7.B0;
+        int i3 = ds7.x0;
+        int i4 = ds7.B0;
         if (i == i3 || i == i4) {
             for (View view : this.l1.getViewPages()) {
                 if (view instanceof ry3) {
@@ -189,11 +189,11 @@ public class cz3 extends ky0 implements as7 {
 
     @Override
     public final void dismiss() {
-        es7.f(this.a).n(this, es7.x0);
-        es7.f(this.a).n(this, es7.B0);
+        ds7.f(this.a).n(this, ds7.x0);
+        ds7.f(this.a).n(this, ds7.B0);
         B0();
         super.dismiss();
-        boolean z = ve4.j;
+        boolean z = ue4.j;
     }
 
     @Override
@@ -201,13 +201,13 @@ public class cz3 extends ky0 implements as7 {
         int v0;
         super.l0();
         try {
-            if (this.E0 < 0 && this.F0 == this.r1 && (v0 = xtb.v0(xtb.h5, this.H0)) != this.F0) {
+            if (this.E0 < 0 && this.F0 == this.r1 && (v0 = wtb.v0(wtb.h5, this.H0)) != this.F0) {
                 this.F0 = v0;
                 this.r1 = v0;
                 t0(v0);
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

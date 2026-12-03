@@ -9,8 +9,8 @@ public final class hw3 extends r44 {
     public boolean X2;
     public final nw3 Y2;
 
-    public hw3(nw3 nw3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, stb stbVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, stbVar, false, z4);
+    public hw3(nw3 nw3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, rtb rtbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, rtbVar, false, z4);
         this.Y2 = nw3Var;
     }
 
@@ -36,7 +36,7 @@ public final class hw3 extends r44 {
             }
             if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
                 setTranslationY(i6 - i5);
-                op8.t(animate().translationY(0.0f), hb.w, 250L);
+                np8.t(animate().translationY(0.0f), hb.w, 250L);
                 this.X2 = false;
             }
             this.W2 = nw3Var.y;

@@ -56,7 +56,7 @@ public final class ss0 implements Runnable {
                     ky0Var.E();
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 7:
@@ -64,7 +64,7 @@ public final class ss0 implements Runnable {
                     ((dy0) obj).b.E();
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
             case 8:
@@ -108,11 +108,11 @@ public final class ss0 implements Runnable {
                 ArrayList d1 = ol.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(mka.d0)) {
+                if (!TextUtils.isEmpty(lka.d0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(mka.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(lka.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -122,7 +122,7 @@ public final class ss0 implements Runnable {
                     ol.d3(new wq0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ba2Var));
                     return;
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ue4.g(e3, true);
                     return;
                 }
             case 15:
@@ -149,7 +149,7 @@ public final class ss0 implements Runnable {
                 return;
             case 19:
                 cc1 cc1Var = (cc1) obj;
-                if (gc6.e(512)) {
+                if (fc6.e(512)) {
                     cc1Var.invalidateSelf();
                     return;
                 }
@@ -202,7 +202,7 @@ public final class ss0 implements Runnable {
                     og1Var.W = -1;
                 }
                 if (d21.a) {
-                    ve4.b("admin logs chatItemAnimator enable notifications");
+                    ue4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;

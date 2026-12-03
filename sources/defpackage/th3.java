@@ -21,7 +21,7 @@ public abstract class th3 {
         mo2 mo2Var = (mo2) sparseArray.get(i);
         if (mo2Var == null) {
             mo2Var = new mo2(i, 0);
-            mo2Var.a(xtb.Zl);
+            mo2Var.a(wtb.Zl);
             sparseArray.put(i, mo2Var);
         }
         spannableStringBuilder.setSpan(mo2Var, 0, 1, 33);

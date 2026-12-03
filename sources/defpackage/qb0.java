@@ -5,29 +5,29 @@ import java.util.Arrays;
 public final class qb0 {
     public final String a;
     public final byte[] b;
-    public final wr8 c;
+    public final vr8 c;
 
-    public qb0(String str, byte[] bArr, wr8 wr8Var) {
+    public qb0(String str, byte[] bArr, vr8 vr8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = wr8Var;
+        this.c = vr8Var;
     }
 
-    public static o17 a() {
-        o17 o17Var = new o17((byte) 8);
-        o17Var.d = wr8.a;
-        return o17Var;
+    public static n17 a() {
+        n17 n17Var = new n17((byte) 8);
+        n17Var.d = vr8.a;
+        return n17Var;
     }
 
-    public final qb0 b(wr8 wr8Var) {
-        o17 a = a();
+    public final qb0 b(vr8 vr8Var) {
+        n17 a = a();
         a.o0(this.a);
-        if (wr8Var != null) {
-            a.d = wr8Var;
+        if (vr8Var != null) {
+            a.d = vr8Var;
             a.c = this.b;
             return a.v();
         }
-        h7d.j("Null priority");
+        g7d.j("Null priority");
         return null;
     }
 

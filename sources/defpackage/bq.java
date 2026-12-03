@@ -10,7 +10,7 @@ public final class bq extends RatingBar {
 
     public bq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968908);
-        zwb.a(getContext(), this);
+        ywb.a(getContext(), this);
         aj2 aj2Var = new aj2(this, (byte) 1);
         this.a = aj2Var;
         aj2Var.D(attributeSet, 2130968908);

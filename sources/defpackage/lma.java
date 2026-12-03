@@ -1,40 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class lma extends kka {
-    public final uoa m0;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class lma extends FragmentContextView {
+    public final toa X0;
 
-    public lma(uoa uoaVar, Context context) {
-        super(context);
-        this.m0 = uoaVar;
+    public lma(toa toaVar, Context context, e eVar, toa toaVar2, rtb rtbVar) {
+        super(context, eVar, toaVar2, false, rtbVar);
+        this.X0 = toaVar;
     }
 
     @Override
-    public final boolean d(t87 t87Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        uoa uoaVar = this.m0;
-        joa[] joaVarArr = uoaVar.w1;
-        if (!t87.Q4(t87Var.k) && !t87Var.g4()) {
-            if (!t87Var.I3()) {
-                return false;
-            }
-            MediaController y = MediaController.y();
-            ArrayList arrayList2 = joaVarArr[4].a;
-            long j = uoaVar.f1;
-            playlistTopicId = uoaVar.getPlaylistTopicId();
-            return y.p0(arrayList2, t87Var, j, true, null, playlistTopicId);
-        }
-        boolean U = MediaController.y().U(t87Var);
-        MediaController y2 = MediaController.y();
-        if (U) {
-            arrayList = joaVarArr[4].a;
+    public final void setVisibility(int i) {
+        boolean z;
+        toa toaVar = this.X0;
+        ul3 ul3Var = toaVar.S0;
+        FrameLayout frameLayout = toaVar.T0;
+        if (i == 0) {
+            z = true;
         } else {
-            arrayList = null;
+            z = false;
         }
-        y2.t0(arrayList, false);
-        return U;
+        ul3Var.j(frameLayout, z, true);
     }
 }

@@ -3,12 +3,12 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.StickersActivity;
-public final class cj extends gec {
+public final class cj extends fec {
     public final byte e;
     public Object f;
 
     public cj(Object obj, byte b) {
-        super("@stickers", (psb) null);
+        super("@stickers", (osb) null);
         this.e = b;
         this.f = obj;
     }
@@ -22,22 +22,22 @@ public final class cj extends gec {
                 super.onClick(view);
                 return;
             case 1:
-                hh5 hh5Var = ((fh5) this.f).d;
-                i = ((e) hh5Var).currentAccount;
-                zg7.s1(i).G3("stickers", hh5Var, 1, null);
+                gh5 gh5Var = ((eh5) this.f).d;
+                i = ((e) gh5Var).currentAccount;
+                yg7.s1(i).G3("stickers", gh5Var, 1, null);
                 return;
             case 2:
-                ((l58) this.f).a.dismissCurrentDialog();
+                ((k58) this.f).a.dismissCurrentDialog();
                 super.onClick(view);
                 return;
             case 3:
                 StickersActivity stickersActivity = (StickersActivity) this.f;
-                zg7.s1(StickersActivity.b0(stickersActivity)).G3("stickers", stickersActivity, 3, null);
+                yg7.s1(StickersActivity.b0(stickersActivity)).G3("stickers", stickersActivity, 3, null);
                 return;
             case 4:
-                nab nabVar = (nab) this.f;
-                zg7.s1(nabVar.a).G3(getURL(), nabVar.B1, 1, null);
-                nabVar.dismiss();
+                mab mabVar = (mab) this.f;
+                yg7.s1(mabVar.a).G3(getURL(), mabVar.B1, 1, null);
+                mabVar.dismiss();
                 return;
             default:
                 ol.g(getURL());
@@ -47,18 +47,18 @@ public final class cj extends gec {
     }
 
     public cj(Object obj, String str, byte b) {
-        super(str, (psb) null);
+        super(str, (osb) null);
         this.e = b;
         this.f = obj;
     }
 
-    public cj(String str, psb psbVar) {
-        super(str, psbVar);
+    public cj(String str, osb osbVar) {
+        super(str, osbVar);
         this.e = (byte) 5;
     }
 
     public cj(String str, e eVar) {
-        super(str, (psb) null);
+        super(str, (osb) null);
         this.e = (byte) 0;
         this.f = eVar;
     }

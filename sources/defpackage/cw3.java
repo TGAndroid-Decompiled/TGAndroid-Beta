@@ -29,13 +29,13 @@ public final class cw3 implements Runnable {
                 dw3Var.h();
                 ArrayList arrayList = dw3Var.a;
                 if (!arrayList.isEmpty()) {
-                    ((fva) arrayList.get(0)).q = new cw3(dw3Var, (byte) 3);
+                    ((eva) arrayList.get(0)).q = new cw3(dw3Var, (byte) 3);
                     float sqrt = (float) Math.sqrt(Math.pow(dw3Var.getHeight(), 2.0d) + Math.pow(dw3Var.getWidth(), 2.0d));
                     int size = arrayList.size();
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((fva) obj).k(dw3Var.w, dw3Var.x, sqrt, true);
+                        ((eva) obj).k(dw3Var.w, dw3Var.x, sqrt, true);
                     }
                     return;
                 }

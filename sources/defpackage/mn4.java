@@ -1,5 +1,6 @@
 package defpackage;
+public abstract class mn4 {
+    public abstract float a(Object obj);
 
-import java.util.RandomAccess;
-public abstract class mn4 extends t3 implements RandomAccess {
+    public abstract void b(Object obj, float f);
 }

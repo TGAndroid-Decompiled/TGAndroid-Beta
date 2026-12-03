@@ -3,7 +3,7 @@ package defpackage;
 import java.nio.ByteBuffer;
 import sun.misc.Unsafe;
 public abstract class tf3 {
-    public static final iu5 a = new iu5("CLOSED");
+    public static final hu5 a = new hu5("CLOSED");
 
     public static void a(ld ldVar, ld ldVar2) {
         boolean j0;
@@ -22,7 +22,7 @@ public abstract class tf3 {
                         throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", tf3.class.getSimpleName(), Integer.valueOf(iArr[0])));
                     }
                 } else {
-                    c(ldVar, iArr, ldVar2, um4.e, pm4.e);
+                    c(ldVar, iArr, ldVar2, tm4.e, om4.e);
                 }
             } else {
                 int i = ((iArr[0] + 7) & (-8)) / 8;
@@ -46,30 +46,30 @@ public abstract class tf3 {
         } while (!j0);
     }
 
-    public static final Object b(s4a s4aVar, long j, av4 av4Var) {
+    public static final Object b(r4a r4aVar, long j, zu4 zu4Var) {
         while (true) {
-            s4a s4aVar2 = s4aVar;
+            r4a r4aVar2 = r4aVar;
             while (true) {
-                if (s4aVar2.d >= j && !s4aVar2.d()) {
-                    return s4aVar2;
+                if (r4aVar2.d >= j && !r4aVar2.d()) {
+                    return r4aVar2;
                 }
-                Object objectVolatile = qx.a.getObjectVolatile(s4aVar2, it2.a);
-                iu5 iu5Var = a;
-                if (objectVolatile == iu5Var) {
-                    return iu5Var;
+                Object objectVolatile = qx.a.getObjectVolatile(r4aVar2, it2.a);
+                hu5 hu5Var = a;
+                if (objectVolatile == hu5Var) {
+                    return hu5Var;
                 }
-                s4aVar = (s4a) ((it2) objectVolatile);
-                if (s4aVar == null) {
-                    s4a s4aVar3 = (s4a) av4Var.invoke(Long.valueOf(s4aVar2.d + 1), s4aVar2);
+                r4aVar = (r4a) ((it2) objectVolatile);
+                if (r4aVar == null) {
+                    r4a r4aVar3 = (r4a) zu4Var.invoke(Long.valueOf(r4aVar2.d + 1), r4aVar2);
                     while (true) {
                         Unsafe unsafe = qx.a;
                         long j2 = it2.a;
-                        if (unsafe.compareAndSwapObject(s4aVar2, j2, (Object) null, s4aVar3)) {
-                            if (s4aVar2.d()) {
-                                s4aVar2.e();
+                        if (unsafe.compareAndSwapObject(r4aVar2, j2, (Object) null, r4aVar3)) {
+                            if (r4aVar2.d()) {
+                                r4aVar2.e();
                             }
-                            s4aVar2 = s4aVar3;
-                        } else if (unsafe.getObjectVolatile(s4aVar2, j2) != null) {
+                            r4aVar2 = r4aVar3;
+                        } else if (unsafe.getObjectVolatile(r4aVar2, j2) != null) {
                             break;
                         }
                     }

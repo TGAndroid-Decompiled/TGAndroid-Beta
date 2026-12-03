@@ -4,19 +4,19 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 public class l61 implements Iterable, Serializable {
-    public static final l61 c = new l61(kv5.b);
+    public static final l61 c = new l61(jv5.b);
     public static final k61 d;
     public int a = 0;
     public final byte[] b;
 
     static {
-        k61 xgfVar;
+        k61 wgfVar;
         if (ek.a()) {
-            xgfVar = new mpf((byte) 14);
+            wgfVar = new lpf((byte) 14);
         } else {
-            xgfVar = new xgf((byte) 14);
+            wgfVar = new wgf((byte) 14);
         }
-        d = xgfVar;
+        d = wgfVar;
     }
 
     public l61(byte[] bArr) {
@@ -35,7 +35,7 @@ public class l61 implements Iterable, Serializable {
                 xt3.g(z00.h(i2, i3, "End index: ", " >= "));
                 return 0;
             }
-            xt3.g(jg4.n(i, "Beginning index: ", " < 0"));
+            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         return i4;
@@ -70,10 +70,10 @@ public class l61 implements Iterable, Serializable {
                                     }
                                     return true;
                                 }
-                                h7d.h(l61Var.size(), dn9.m(size, "Ran off end of other: 0, ", ", "));
+                                g7d.h(l61Var.size(), cn9.m(size, "Ran off end of other: 0, ", ", "));
                                 return false;
                             }
-                            h7d.c(size, size());
+                            g7d.c(size, size());
                             return false;
                         }
                     } else {
@@ -138,7 +138,7 @@ public class l61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = t6f.a(this);
+            concat = s6f.a(this);
         } else {
             int i = i(0, 47, size());
             if (i == 0) {
@@ -146,7 +146,7 @@ public class l61 implements Iterable, Serializable {
             } else {
                 j61Var = new j61(this.b, l(), i);
             }
-            concat = t6f.a(j61Var).concat("...");
+            concat = s6f.a(j61Var).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

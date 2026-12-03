@@ -1,65 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class znf extends c4 {
-    public static final Parcelable.Creator<znf> CREATOR = new lbf((byte) 26);
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final int d;
-    public final boolean e;
-    public final String f;
-    public final fbf[] h;
-    public final String n;
-    public final qqf r;
+import java.util.ListIterator;
+public final class znf extends ufc implements ListIterator {
+    public final int b;
+    public int c;
+    public final qqf d;
 
-    public znf(String str, String str2, boolean z, int i, boolean z2, String str3, fbf[] fbfVarArr, String str4, qqf qqfVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = i;
-        this.e = z2;
-        this.f = str3;
-        this.h = fbfVarArr;
-        this.n = str4;
-        this.r = qqfVar;
+    public znf(qqf qqfVar, int i) {
+        super((byte) 4);
+        int size = qqfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = qqfVar;
+            return;
+        }
+        xt3.g(nef.c(i, size, "index"));
+        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof znf)) {
-            return false;
-        }
-        znf znfVar = (znf) obj;
-        if (this.c == znfVar.c && this.d == znfVar.d && this.e == znfVar.e && q1f.a(this.a, znfVar.a) && q1f.a(this.b, znfVar.b) && q1f.a(this.f, znfVar.f) && q1f.a(this.n, znfVar.n) && q1f.a(this.r, znfVar.r) && Arrays.equals(this.h, znfVar.h)) {
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.l(parcel, 6, this.f);
-        w4f.o(parcel, 7, this.h, i);
-        w4f.l(parcel, 11, this.n);
-        w4f.k(parcel, 12, this.r, i);
-        w4f.s(parcel, r);
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

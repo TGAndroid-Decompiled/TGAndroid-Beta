@@ -1,48 +1,26 @@
 package defpackage;
-public final class atf extends rqf {
-    public static final atf r = new atf(0, new Object[0]);
+public final class atf extends nif {
     public final transient Object[] h;
-    public final transient int n;
+    public final transient boolean n;
+    public final transient boolean r;
 
     public atf(int i, Object[] objArr) {
-        super((byte) 3);
+        super((byte) 2);
         this.h = objArr;
         this.n = i;
+        this.r = true;
     }
 
     @Override
     public final Object get(int i) {
-        oef.a(i, this.n);
-        Object obj = this.h[i];
+        ddf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
     public final int size() {
-        return this.n;
+        return this.r ? 1 : 0;
     }
 }

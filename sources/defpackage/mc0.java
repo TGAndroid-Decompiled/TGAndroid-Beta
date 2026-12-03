@@ -33,9 +33,9 @@ public final class mc0 implements Runnable {
                 int i3 = iArr[1];
                 int i4 = iArr[2];
                 int i5 = iArr[3];
-                y45 y45Var = new y45();
-                g72Var.f = y45Var;
-                y45Var.d(i2, i3, i4, i5);
+                x45 x45Var = new x45();
+                g72Var.f = x45Var;
+                x45Var.d(i2, i3, i4, i5);
                 g72Var.x = 0.0f;
                 g72Var.b();
                 g72Var.invalidate();

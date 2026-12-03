@@ -1,17 +1,14 @@
 package defpackage;
 public final class snf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof snf)) {
-            return true;
-        }
-        return false;
-    }
+    public final Integer a;
+    public final Integer b;
+    public final Integer c;
+    public final Integer d;
 
-    public final int hashCode() {
-        return -228219804;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
+    public snf(c5d c5dVar) {
+        this.a = (Integer) c5dVar.b;
+        this.b = (Integer) c5dVar.c;
+        this.c = (Integer) c5dVar.d;
+        this.d = (Integer) c5dVar.e;
     }
 }

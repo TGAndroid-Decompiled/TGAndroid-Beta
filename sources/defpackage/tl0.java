@@ -28,19 +28,19 @@ public final class tl0 {
     public boolean t;
     public float u;
     public final Paint x;
-    public final stb y;
+    public final rtb y;
     public boolean l = true;
     public boolean p = true;
     public sl0 v = new sl0(this);
     public final Paint w = new Paint(2);
 
-    public tl0(View view, y81 y81Var, stb stbVar) {
+    public tl0(View view, y81 y81Var, rtb rtbVar) {
         Paint paint = new Paint();
         this.x = paint;
         this.b = true;
         this.c = view;
         this.d = y81Var;
-        this.y = stbVar;
+        this.y = rtbVar;
         paint.setColor(-16777216);
     }
 
@@ -76,9 +76,9 @@ public final class tl0 {
                 int i2 = (int) (measuredWidth / 15.0f);
                 Bitmap.Config config = Bitmap.Config.ARGB_8888;
                 bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                stb stbVar = this.y;
+                rtb rtbVar = this.y;
                 if (i == 1) {
-                    this.e[i].eraseColor(xtb.v0(xtb.d6, stbVar));
+                    this.e[i].eraseColor(wtb.v0(wtb.d6, rtbVar));
                 }
                 this.j[i] = new Canvas(this.e[i]);
                 if (i == 0) {
@@ -92,10 +92,10 @@ public final class tl0 {
                 View view = this.c;
                 Drawable background = view.getBackground();
                 if (background == null) {
-                    if (stbVar instanceof zv1) {
-                        background = ((zv1) stbVar).l();
+                    if (rtbVar instanceof zv1) {
+                        background = ((zv1) rtbVar).l();
                     } else {
-                        background = xtb.s0();
+                        background = wtb.s0();
                     }
                 }
                 view.setTag(67108867, Integer.valueOf(i));
@@ -116,7 +116,7 @@ public final class tl0 {
                 Paint paint = this.w;
                 paint.setAlpha(255);
                 if (i == 1) {
-                    this.g[i].eraseColor(xtb.v0(xtb.d6, stbVar));
+                    this.g[i].eraseColor(wtb.v0(wtb.d6, rtbVar));
                 }
                 this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }

@@ -1,31 +1,13 @@
 package defpackage;
+public final class s2a extends yd3 {
+    public final yk3 F;
 
-import android.app.Activity;
-public final class s2a extends qn3 {
-    public final rl3 J0;
-    public final Activity K0;
-    public final yk3 L0;
-
-    public s2a(yk3 yk3Var, Activity activity, rl3 rl3Var, int i, int i2, yd3 yd3Var, boolean z, rl3 rl3Var2, Activity activity2) {
-        super(activity, rl3Var, i, i2, yd3Var, z);
-        this.L0 = yk3Var;
-        this.J0 = rl3Var2;
-        this.K0 = activity2;
+    public s2a(yk3 yk3Var) {
+        this.F = yk3Var;
     }
 
     @Override
-    public final void f() {
-        s1a s1aVar;
-        int i = this.C0;
-        super.f();
-        yk3 yk3Var = this.L0;
-        if (!yk3Var.L0 && (s1aVar = yk3Var.b0) != null) {
-            s1aVar.z0(0);
-            yk3Var.L0 = true;
-        }
-        if (b() != 0 || i == 0 || this.E0 > 0) {
-            return;
-        }
-        yk3Var.c0.e(false, false);
+    public final void P(od9 od9Var) {
+        this.F.invalidate();
     }
 }

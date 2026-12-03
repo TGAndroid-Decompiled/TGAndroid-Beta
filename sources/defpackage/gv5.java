@@ -1,34 +1,34 @@
 package defpackage;
-public final class gv5 {
-    public final int a;
-    public final int b;
 
-    public gv5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gv5 implements Parcelable {
+    public static final Parcelable.Creator<gv5> CREATOR = new e41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
+
+    public gv5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && gv5.class == obj.getClass()) {
-            gv5 gv5Var = (gv5) obj;
-            if (this.a == gv5Var.a && this.b == gv5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return dn9.l(sb, this.b, ")");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

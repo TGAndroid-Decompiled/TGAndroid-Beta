@@ -1,40 +1,17 @@
 package defpackage;
+public final class rtd implements wv7 {
+    public static final rtd a = new Object();
 
-import java.util.Iterator;
-public final class rtd extends hrd {
-    public final transient aud c;
-    public final transient utd d;
-
-    public rtd(aud audVar, utd utdVar) {
-        this.c = audVar;
-        this.d = utdVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final pqd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        throw new ClassCastException();
     }
 }

@@ -15,17 +15,17 @@ public class t51 {
     public boolean i;
     public float j;
 
-    public t51(b28 b28Var) {
+    public t51(a28 a28Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = b28Var;
+        this.a = a28Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return jg4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return ig4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {

@@ -1,36 +1,35 @@
 package defpackage;
+public final class ydb implements Runnable {
+    public final byte a;
+    public final eeb b;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-public final class ydb {
-    public final mb8 a;
-    public final tm b;
-    public final TextPaint c;
-    public final StaticLayout d;
-    public final float e;
-    public final float f;
-    public float g;
-    public boolean h;
-    public int i;
+    public ydb(eeb eebVar, byte b) {
+        this.a = b;
+        this.b = eebVar;
+    }
 
-    public ydb(ob8 ob8Var, mb8 mb8Var) {
-        float f;
-        this.a = mb8Var;
-        this.b = new tm(ob8Var, 0L, 360L, j63.h);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setTextSize(ol.M(14.0f));
-        textPaint.setColor(-1);
-        textPaint.setShadowLayer(ol.M(3.0f), 0.0f, ol.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(pf6.M0(2131744120, null), textPaint, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.d = staticLayout;
-        if (staticLayout.getLineCount() > 0) {
-            f = staticLayout.getLineLeft(0);
-        } else {
-            f = 0.0f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        eeb eebVar = this.b;
+        switch (b) {
+            case 0:
+                eebVar.b();
+                return;
+            case 1:
+                ol.d3(new ydb(eebVar, (byte) 0));
+                return;
+            case 2:
+                eebVar.dismiss();
+                return;
+            default:
+                an9 an9Var = eebVar.I;
+                if (an9Var != null) {
+                    an9Var.a(null);
+                    eebVar.I = null;
+                }
+                eebVar.dismiss();
+                return;
         }
-        this.e = f;
-        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

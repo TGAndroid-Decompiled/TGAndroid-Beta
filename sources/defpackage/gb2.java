@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.ScrollView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gb2 implements ac9 {
+public final class gb2 implements zb9 {
     public final ib2 a;
 
     public gb2(ib2 ib2Var) {
@@ -34,7 +34,7 @@ public final class gb2 implements ac9 {
             } else {
                 i2 = 2131743312;
             }
-            String M0 = pf6.M0(i2, null);
+            String M0 = of6.M0(i2, null);
             pd pdVar = alertDialog$Builder.a;
             pdVar.S = M0;
             if (tL_username.active) {
@@ -42,14 +42,14 @@ public final class gb2 implements ac9 {
             } else {
                 i3 = 2131743311;
             }
-            pdVar.U = pf6.M0(i3, null);
+            pdVar.U = of6.M0(i3, null);
             if (tL_username.active) {
                 i4 = 2131749071;
             } else {
                 i4 = 2131745068;
             }
-            alertDialog$Builder.j(pf6.M0(i4, null), new pe(this, tL_username, view, (byte) 27));
-            alertDialog$Builder.g(pf6.M0(2131752562, null), new k32((byte) 9));
+            alertDialog$Builder.j(of6.M0(i4, null), new pe(this, tL_username, view, (byte) 27));
+            alertDialog$Builder.g(of6.M0(2131752562, null), new k32((byte) 9));
             alertDialog$Builder.o();
         }
     }

@@ -1,25 +1,24 @@
 package defpackage;
+public final class m6a implements Runnable {
+    public final byte a;
+    public final n6a b;
 
-import android.content.Context;
-public final class m6a extends n8b {
-    public final p5a H3;
-
-    public m6a(p5a p5aVar, Context context, int i, stb stbVar) {
-        super(i, stbVar, context);
-        this.H3 = p5aVar;
+    public m6a(n6a n6aVar, byte b) {
+        this.a = b;
+        this.b = n6aVar;
     }
 
     @Override
-    public final boolean I1() {
-        if (!gc6.e(16388) && this.H3.G.a0 != 4) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        n6a n6aVar = this.b;
+        switch (b) {
+            case 0:
+                n6aVar.dismiss();
+                return;
+            default:
+                n6aVar.b();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void O1(int i) {
-        super.O1(i);
-        this.H3.d(false);
     }
 }

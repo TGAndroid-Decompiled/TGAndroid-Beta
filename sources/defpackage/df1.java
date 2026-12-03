@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayDeque;
-public abstract class df1 implements fkb {
+public abstract class df1 implements ekb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -12,7 +12,7 @@ public abstract class df1 implements fkb {
 
     public df1() {
         for (int i = 0; i < 10; i++) {
-            this.a.add(new kkb());
+            this.a.add(new jkb());
         }
         this.b = new ArrayDeque();
         for (int i2 = 0; i2 < 2; i2++) {
@@ -44,7 +44,7 @@ public abstract class df1 implements fkb {
         } else {
             z = false;
         }
-        w2f.p(z);
+        v2f.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -57,14 +57,14 @@ public abstract class df1 implements fkb {
     @Override
     public final void e(Object obj) {
         boolean z;
-        kkb kkbVar = (kkb) obj;
-        if (kkbVar == this.d) {
+        jkb jkbVar = (jkb) obj;
+        if (jkbVar == this.d) {
             z = true;
         } else {
             z = false;
         }
-        w2f.f(z);
-        bf1 bf1Var = (bf1) kkbVar;
+        v2f.f(z);
+        bf1 bf1Var = (bf1) jkbVar;
         if (!bf1Var.isEndOfStream()) {
             long j = bf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -98,7 +98,7 @@ public abstract class df1 implements fkb {
                 break;
             }
             bf1 bf1Var = (bf1) arrayDeque2.poll();
-            String str = hic.a;
+            String str = gic.a;
             bf1Var.clear();
             arrayDeque.add(bf1Var);
         }
@@ -113,7 +113,7 @@ public abstract class df1 implements fkb {
     public abstract void g(bf1 bf1Var);
 
     @Override
-    public lkb c() {
+    public kkb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -121,29 +121,29 @@ public abstract class df1 implements fkb {
         while (true) {
             ArrayDeque arrayDeque2 = this.c;
             if (!arrayDeque2.isEmpty()) {
-                String str = hic.a;
+                String str = gic.a;
                 if (((bf1) arrayDeque2.peek()).e <= this.e) {
                     bf1 bf1Var = (bf1) arrayDeque2.poll();
                     boolean isEndOfStream = bf1Var.isEndOfStream();
                     ArrayDeque arrayDeque3 = this.a;
                     if (isEndOfStream) {
-                        lkb lkbVar = (lkb) arrayDeque.pollFirst();
-                        lkbVar.addFlag(4);
+                        kkb kkbVar = (kkb) arrayDeque.pollFirst();
+                        kkbVar.addFlag(4);
                         bf1Var.clear();
                         arrayDeque3.add(bf1Var);
-                        return lkbVar;
+                        return kkbVar;
                     }
                     g(bf1Var);
                     if (i()) {
                         ef1 f = f();
-                        lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                        kkb kkbVar2 = (kkb) arrayDeque.pollFirst();
                         long j = bf1Var.e;
-                        lkbVar2.timeUs = j;
-                        lkbVar2.a = f;
-                        lkbVar2.b = j;
+                        kkbVar2.timeUs = j;
+                        kkbVar2.a = f;
+                        kkbVar2.b = j;
                         bf1Var.clear();
                         arrayDeque3.add(bf1Var);
-                        return lkbVar2;
+                        return kkbVar2;
                     }
                     bf1Var.clear();
                     arrayDeque3.add(bf1Var);

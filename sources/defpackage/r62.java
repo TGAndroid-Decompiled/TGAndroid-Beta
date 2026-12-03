@@ -57,7 +57,7 @@ public final class r62 extends AnimatorListenerAdapter {
                 }
                 return;
             default:
-                jad jadVar = chatAttachAlertPhotoLayout.x0;
+                iad iadVar = chatAttachAlertPhotoLayout.x0;
                 chatAttachAlertPhotoLayout.u1.e();
                 chatAttachAlertPhotoLayout.B1 = false;
                 chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
@@ -77,9 +77,9 @@ public final class r62 extends AnimatorListenerAdapter {
                 if (gdVar != null) {
                     gdVar.setVisibility(8);
                 }
-                if (jadVar != null) {
-                    jadVar.setVisibility(8);
-                    jadVar.setTag(null);
+                if (iadVar != null) {
+                    iadVar.setVisibility(8);
+                    iadVar.setTag(null);
                 }
                 s62 s62Var3 = chatAttachAlertPhotoLayout.K;
                 if (s62Var3 != null) {

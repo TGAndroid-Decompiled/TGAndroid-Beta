@@ -1,15 +1,11 @@
 package defpackage;
-public final class ovd {
-    public static final ovd a;
-    public static final ovd[] b;
+public abstract class ovd {
+    public static final ab4 a;
+    public static final ab4[] b;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ovd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static ovd[] values() {
-        return (ovd[]) b.clone();
+        ab4 ab4Var = new ab4("register", -1, 1L, true);
+        a = ab4Var;
+        b = new ab4[]{ab4Var, new ab4("unregister", -1, 1L, true)};
     }
 }

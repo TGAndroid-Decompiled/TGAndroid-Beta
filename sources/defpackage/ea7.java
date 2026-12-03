@@ -1,40 +1,47 @@
 package defpackage;
+
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
 public final class ea7 implements Runnable {
     public final byte a;
-    public final ta7 b;
+    public final sa7 b;
+    public final EditText c;
 
-    public ea7(ta7 ta7Var, byte b) {
+    public ea7(sa7 sa7Var, EditText editText, byte b) {
         this.a = b;
-        this.b = ta7Var;
+        this.b = sa7Var;
+        this.c = editText;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ta7 ta7Var = this.b;
+        EditText editText = this.c;
+        sa7 sa7Var = this.b;
         switch (b) {
             case 0:
-                ta7Var.l();
-                return;
-            case 1:
-                ta7Var.getClass();
-                eva.f(false);
-                eva evaVar = ta7Var.i0;
-                if (evaVar != null) {
-                    evaVar.b(ta7Var.F);
+                if (!sa7Var.t0) {
+                    try {
+                        Window window = sa7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        sa7Var.t0 = true;
+                    } catch (Exception e) {
+                        ue4.g(e, true);
+                    }
                 }
-                ol.d3(new ea7(ta7Var, (byte) 0));
-                return;
-            case 2:
-                eva.f(false);
-                eva evaVar2 = ta7Var.i0;
-                if (evaVar2 != null) {
-                    evaVar2.b(ta7Var.F);
-                }
-                ol.d3(new ea7(ta7Var, (byte) 3));
+                ol.e3(new ea7(sa7Var, editText, (byte) 1), 100L);
                 return;
             default:
-                ta7Var.k();
+                ol.F3(editText);
+                if (sa7Var.W != null) {
+                    sa7Var.b(sa7Var.r0);
+                    sa7Var.X.setScaleX(sa7Var.W.getScaleX());
+                    sa7Var.X.setScaleY(sa7Var.W.getScaleY());
+                    return;
+                }
                 return;
         }
     }

@@ -1,14 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class one {
-    public static final one d = new one(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public one c;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class one implements IInterface {
+    public final IBinder a;
 
-    public one(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public one(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

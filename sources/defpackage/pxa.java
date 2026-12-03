@@ -1,34 +1,26 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_stars;
-public final class pxa implements Runnable {
+public final class pxa implements md {
     public final byte a;
-    public final u2b b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final p0b b;
 
-    public pxa(u2b u2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public pxa(p0b p0bVar, byte b) {
         this.a = b;
-        this.b = u2bVar;
-        this.c = tL_starGiftUnique;
+        this.b = p0bVar;
     }
 
     @Override
-    public final void run() {
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        u2b u2bVar = this.b;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                if (u2bVar instanceof pi9) {
-                    ((pi9) u2bVar).q(tL_starGiftUnique);
-                    return;
-                }
+                p0bVar.S1();
+                return;
+            case 1:
+                xwc.O0(p0bVar.a, p0bVar.H0, p0bVar.getContext());
                 return;
             default:
-                if (u2bVar instanceof pi9) {
-                    ((pi9) u2bVar).q(tL_starGiftUnique);
-                    return;
-                }
+                p0bVar.S1();
                 return;
         }
     }

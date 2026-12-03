@@ -1,42 +1,18 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class xcd extends n35 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        if (queryLocalInterface instanceof hed) {
-            return (hed) queryLocalInterface;
-        }
-        return new nad(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
-    }
+import android.os.Bundle;
+public interface xcd {
+    void F0(int i);
 
-    @Override
-    public final bb4[] f() {
-        return lpd.c;
-    }
+    void H1();
 
-    @Override
-    public final int i() {
-        return 253600000;
-    }
+    void J(Bundle bundle);
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
+    void a();
 
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
+    hh0 c(hh0 hh0Var);
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
+    boolean m1();
+
+    void x1(ru2 ru2Var, mo moVar, boolean z);
 }

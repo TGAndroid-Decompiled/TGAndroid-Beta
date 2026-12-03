@@ -10,7 +10,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-public class rh3 extends zr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+public class rh3 extends yr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     public Handler l0;
     public boolean u0;
     public Dialog w0;
@@ -25,7 +25,7 @@ public class rh3 extends zr4 implements DialogInterface.OnCancelListener, Dialog
     public boolean r0 = true;
     public boolean s0 = true;
     public int t0 = -1;
-    public final ls9 v0 = new ls9(this, (byte) 28);
+    public final ks9 v0 = new ks9(this, (byte) 28);
     public boolean A0 = false;
 
     @Override
@@ -141,14 +141,14 @@ public class rh3 extends zr4 implements DialogInterface.OnCancelListener, Dialog
         }
         this.x0 = true;
         if (this.t0 >= 0) {
-            ct4 p = p();
+            bt4 p = p();
             int i = this.t0;
             if (i >= 0) {
-                p.y(new at4(p, i), true);
+                p.y(new zs4(p, i), true);
                 this.t0 = -1;
                 return;
             }
-            of6.i(dn9.k(i, "Bad id: "));
+            nf6.i(cn9.k(i, "Bad id: "));
             return;
         }
         he0 he0Var = new he0(p());
@@ -158,21 +158,21 @@ public class rh3 extends zr4 implements DialogInterface.OnCancelListener, Dialog
     }
 
     public Dialog P() {
-        if (ct4.K(3)) {
+        if (bt4.K(3)) {
             Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
         }
         return new hs2(K(), this.q0);
     }
 
     @Override
-    public final bue h() {
+    public final aue h() {
         return new qh3(this, new qh3(this));
     }
 
     @Override
     public final void onDismiss(DialogInterface dialogInterface) {
         if (!this.x0) {
-            if (ct4.K(3)) {
+            if (bt4.K(3)) {
                 Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
             }
             O(true);
@@ -188,33 +188,33 @@ public class rh3 extends zr4 implements DialogInterface.OnCancelListener, Dialog
     public final void y(Context context) {
         Object obj;
         super.y(context);
-        sn7 sn7Var = this.f0;
-        sn7Var.getClass();
-        sn7.a("observeForever");
-        ls9 ls9Var = this.v0;
-        sd6 sd6Var = new sd6(sn7Var, ls9Var);
-        yx9 yx9Var = sn7Var.b;
-        vx9 h = yx9Var.h(ls9Var);
+        rn7 rn7Var = this.f0;
+        rn7Var.getClass();
+        rn7.a("observeForever");
+        ks9 ks9Var = this.v0;
+        rd6 rd6Var = new rd6(rn7Var, ks9Var);
+        xx9 xx9Var = rn7Var.b;
+        ux9 h = xx9Var.h(ks9Var);
         if (h != null) {
             obj = h.b;
         } else {
-            vx9 vx9Var = new vx9(ls9Var, sd6Var);
-            yx9Var.d++;
-            vx9 vx9Var2 = yx9Var.b;
-            if (vx9Var2 == null) {
-                yx9Var.a = vx9Var;
-                yx9Var.b = vx9Var;
+            ux9 ux9Var = new ux9(ks9Var, rd6Var);
+            xx9Var.d++;
+            ux9 ux9Var2 = xx9Var.b;
+            if (ux9Var2 == null) {
+                xx9Var.a = ux9Var;
+                xx9Var.b = ux9Var;
             } else {
-                vx9Var2.c = vx9Var;
-                vx9Var.d = vx9Var2;
-                yx9Var.b = vx9Var;
+                ux9Var2.c = ux9Var;
+                ux9Var.d = ux9Var2;
+                xx9Var.b = ux9Var;
             }
             obj = null;
         }
-        sd6 sd6Var2 = (sd6) obj;
-        if (!(sd6Var2 instanceof rd6)) {
-            if (sd6Var2 == null) {
-                sd6Var.a(true);
+        rd6 rd6Var2 = (rd6) obj;
+        if (!(rd6Var2 instanceof qd6)) {
+            if (rd6Var2 == null) {
+                rd6Var.a(true);
             }
             if (!this.z0) {
                 this.y0 = false;
@@ -222,7 +222,7 @@ public class rh3 extends zr4 implements DialogInterface.OnCancelListener, Dialog
             }
             return;
         }
-        of6.i("Cannot add the same observer with different lifecycles");
+        nf6.i("Cannot add the same observer with different lifecycles");
     }
 
     @Override

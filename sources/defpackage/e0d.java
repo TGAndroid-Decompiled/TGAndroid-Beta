@@ -1,96 +1,69 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.EditText;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class e0d implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class e0d extends EditTextBoldCursor {
+    public final tm N1;
+    public final tm O1;
+    public float P1;
+    public float Q1;
+    public final i0d R1;
 
-    public e0d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public e0d(i0d i0dVar, Context context) {
+        super(context);
+        this.R1 = i0dVar;
+        this.N1 = new tm(180L, this, j63.h);
+        this.O1 = new tm(320L, this, i0d.T);
+        this.P1 = 1.0f;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                k0d k0dVar = (k0d) obj;
-                if (i == 6) {
-                    a61 a61Var = k0dVar.e0;
-                    if (a61Var.e0) {
-                        a61Var.performClick();
-                        return true;
-                    }
-                }
-                return false;
-            case 1:
-                z0d z0dVar = (z0d) obj;
-                if (i != 6) {
-                    return false;
-                }
-                z0dVar.n0();
-                return true;
-            default:
-                l1d l1dVar = (l1d) obj;
-                EditText editText = l1dVar.a;
-                if (keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i != 5 && !z) {
-                    return false;
-                }
-                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
-                    return true;
-                }
-                String lowerCase = editText.getText().toString().trim().toLowerCase();
-                if (!lowerCase.isEmpty() && l1dVar.b()) {
-                    l1dVar.setError(false);
-                    l1dVar.a();
-                    Runnable runnable = l1dVar.r;
-                    if (runnable == null) {
-                        return true;
-                    }
-                    editText.post(runnable);
-                    return true;
-                }
-                String str = null;
-                if (!lowerCase.isEmpty()) {
-                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
-                    int length = mnemonicWordlist.length;
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < length) {
-                            String str2 = mnemonicWordlist[i2];
-                            if (str2.startsWith(lowerCase)) {
-                                str = str2;
-                            } else {
-                                i2++;
-                            }
-                        }
-                    }
-                }
-                if (str != null) {
-                    editText.setText(str);
-                    editText.setSelection(str.length());
-                    l1dVar.setError(false);
-                    l1dVar.a();
-                    Runnable runnable2 = l1dVar.r;
-                    if (runnable2 == null) {
-                        return true;
-                    }
-                    editText.post(runnable2);
-                    return true;
-                }
-                l1dVar.setError(true);
-                return true;
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(ol.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
         }
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e0d.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O1.a(z);
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

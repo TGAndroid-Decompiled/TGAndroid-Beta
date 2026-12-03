@@ -1,13 +1,17 @@
 package defpackage;
+public final class coe implements wv7 {
+    public static final coe a = new Object();
 
-import java.io.IOException;
-public abstract class coe {
-    public static void a(g93 g93Var) {
-        if (g93Var != null) {
-            try {
-                g93Var.close();
-            } catch (IOException unused) {
-            }
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            xv7 xv7Var = (xv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

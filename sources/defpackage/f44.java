@@ -12,14 +12,14 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-public abstract class f44 extends FrameLayout implements ptb, ta4 {
+public abstract class f44 extends FrameLayout implements otb, sa4 {
     public ValueAnimator E;
     public xx3 F;
     public boolean G;
     public final r44 H;
     public final cn0 a;
     public final byte b;
-    public final o1a c;
+    public final n1a c;
     public final d44 d;
     public final View e;
     public final View f;
@@ -45,20 +45,20 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
         this.H = r44Var;
         this.a = new cn0(0, this, j63.g, 200L, false);
         this.y = false;
-        uub uubVar = vub.a;
+        tub tubVar = uub.a;
         this.b = i;
         View view = new View(context);
         this.e = view;
         view.setVisibility(4);
-        int i4 = xtb.Cf;
-        stb stbVar = r44Var.a2;
+        int i4 = wtb.Cf;
+        rtb rtbVar = r44Var.a2;
         boolean z = r44Var.j2;
-        vub.h(i4, stbVar, view);
+        uub.h(i4, rtbVar, view);
         addView(view, new FrameLayout.LayoutParams(-1, ol.f1(), 83));
         View view2 = new View(context);
         this.f = view2;
         if (r44Var.v0) {
-            vub.h(xtb.zf, stbVar, view2);
+            uub.h(wtb.zf, rtbVar, view2);
         }
         addView(view2, new FrameLayout.LayoutParams(-1, r44Var.c1));
         FrameLayout frameLayout = new FrameLayout(context);
@@ -67,33 +67,33 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
         if (z) {
             x = r44Var.t(0.06f);
         } else {
-            x = r44Var.x(xtb.Af);
+            x = r44Var.x(wtb.Af);
         }
-        frameLayout.setBackground(xtb.b0(M, x));
+        frameLayout.setBackground(wtb.b0(M, x));
         frameLayout.setClipToOutline(true);
-        fj fjVar = aoc.a;
-        frameLayout.setOutlineProvider(new ync(0, ol.M(18.0f)));
+        fj fjVar = znc.a;
+        frameLayout.setOutlineProvider(new xnc(0, ol.M(18.0f)));
         if (i == 2) {
-            addView(frameLayout, tye.d(-1, 36.0f, 119, 10.0f, 8.0f, 10.0f, 8.0f));
+            addView(frameLayout, sye.d(-1, 36.0f, 119, 10.0f, 8.0f, 10.0f, 8.0f));
         } else {
-            addView(frameLayout, tye.d(-1, 36.0f, 119, 10.0f, 6.0f, 10.0f, 8.0f));
+            addView(frameLayout, sye.d(-1, 36.0f, 119, 10.0f, 6.0f, 10.0f, 8.0f));
         }
         eu euVar = new eu((byte) 13, context, this);
         this.s = euVar;
-        frameLayout.addView(euVar, tye.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(euVar, sye.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
-        o1a o1aVar = new o1a();
-        this.c = o1aVar;
-        o1aVar.c(0, false, false);
+        n1a n1aVar = new n1a();
+        this.c = n1aVar;
+        n1aVar.c(0, false, false);
         if (z) {
             x2 = r44Var.t(0.4f);
         } else {
-            x2 = r44Var.x(xtb.Bf);
+            x2 = r44Var.x(wtb.Bf);
         }
-        o1aVar.a(x2);
+        n1aVar.a(x2);
         ImageView.ScaleType scaleType2 = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType2);
-        imageView.setImageDrawable(o1aVar);
+        imageView.setImageDrawable(n1aVar);
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final f44 b;
 
@@ -142,20 +142,20 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
                 }
             }
         });
-        frameLayout.addView(imageView, tye.e(36, 36, 51));
+        frameLayout.addView(imageView, sye.e(36, 36, 51));
         d44 d44Var2 = new d44(this, context, i);
         this.d = d44Var2;
         d44Var2.setTextSize(1, 16.0f);
         if (z) {
             x3 = r44Var.t(0.45f);
         } else {
-            x3 = r44Var.x(xtb.Bf);
+            x3 = r44Var.x(wtb.Bf);
         }
         d44Var2.setHintTextColor(x3);
         if (z) {
             x4 = r44Var.t(0.8f);
         } else {
-            x4 = r44Var.x(xtb.G6);
+            x4 = r44Var.x(wtb.G6);
         }
         d44Var2.setTextColor(x4);
         d44Var2.setBackgroundDrawable(null);
@@ -164,26 +164,26 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
         d44Var2.setLines(1);
         d44Var2.setSingleLine(true);
         d44Var2.setImeOptions(268435459);
-        d44Var2.setHint(pf6.M0(2131745551, null));
-        vub.l(d44Var2, 30, xtb.Di, stbVar);
+        d44Var2.setHint(of6.M0(2131745551, null));
+        uub.l(d44Var2, 30, wtb.Di, rtbVar);
         d44Var2.setCursorSize(ol.M(20.0f));
         d44Var2.setCursorWidth(1.5f);
         d44Var2.setTranslationY(ol.M(-2.0f));
-        euVar.addView(d44Var2, tye.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        euVar.addView(d44Var2, sye.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
         d44Var2.addTextChangedListener(new b7(this, (byte) 21));
         if (r44Var.v0) {
             View view3 = new View(context);
             this.w = view3;
             Drawable e = z00.e(context, 2131231233);
-            rub p = vub.p(xtb.zf, xtb.Af);
+            qub p = uub.p(wtb.zf, wtb.Af);
             d44Var = d44Var2;
             scaleType = scaleType2;
             i2 = 3;
             f = 16.0f;
-            vub.k(this, e, p.a, p.b, 4, 0.0f, stbVar, PorterDuff.Mode.MULTIPLY);
+            uub.k(this, e, p.a, p.b, 4, 0.0f, rtbVar, PorterDuff.Mode.MULTIPLY);
             view3.setBackground(e);
             view3.setAlpha(0.0f);
-            euVar.addView(view3, tye.e(18, -1, 3));
+            euVar.addView(view3, sye.e(18, -1, 3));
         } else {
             d44Var = d44Var2;
             scaleType = scaleType2;
@@ -194,11 +194,11 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
         this.h = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageDrawable(new d7(this));
-        int i5 = xtb.i6;
-        eg0 f0 = xtb.f0(xtb.v0(i5, stbVar), 1, ol.M(15.0f));
-        rub M2 = vub.M(i5);
+        int i5 = wtb.i6;
+        eg0 f0 = wtb.f0(wtb.v0(i5, rtbVar), 1, ol.M(15.0f));
+        qub M2 = uub.M(i5);
         imageView2.setBackground(f0);
-        vub.j(imageView2, f0, null, M2, stbVar);
+        uub.j(imageView2, f0, null, M2, rtbVar);
         imageView2.setAlpha(0.0f);
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final f44 b;
@@ -248,8 +248,8 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
                 }
             }
         });
-        frameLayout.addView(imageView2, tye.e(36, 36, 53));
-        if (i == 1 && (!r44Var.d2 || !ygc.h(ygc.t0).p())) {
+        frameLayout.addView(imageView2, sye.e(36, 36, 53));
+        if (i == 1 && (!r44Var.d2 || !xgc.h(xgc.t0).p())) {
             return;
         }
         if (i == 0) {
@@ -263,9 +263,9 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
         TextPaint paint = d44Var.getPaint();
         e44Var.setDontOccupyWidth(ol.M(f) + ((int) paint.measureText(((Object) d44Var.getHint()) + "")));
         if (r44Var.v0) {
-            vub.i(e44Var, vub.p(xtb.zf, xtb.Af), stbVar);
+            uub.i(e44Var, uub.p(wtb.zf, wtb.Af), rtbVar);
         }
-        e44Var.setOnScrollIntoOccupiedWidth(new qic(this) {
+        e44Var.setOnScrollIntoOccupiedWidth(new pic(this) {
             public final f44 b;
 
             {
@@ -290,29 +290,29 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
                         f44Var.g(false);
                         return;
                     default:
-                        k8b k8bVar = (k8b) obj;
+                        j8b j8bVar = (j8b) obj;
                         r44 r44Var2 = f44Var.H;
                         e44 e44Var2 = f44Var.r;
-                        if (k8bVar == null) {
+                        if (j8bVar == null) {
                             f44Var.c(false);
                             e44Var2.P1(null);
                             r44Var2.p0.d.setText("");
                             r44Var2.j0.g1(0, 0);
                             return;
-                        } else if (e44Var2.getSelectedCategory() == k8bVar) {
+                        } else if (e44Var2.getSelectedCategory() == j8bVar) {
                             f44Var.b(null, false);
                             e44Var2.P1(null);
                             return;
                         } else {
-                            f44Var.b(k8bVar.a, false);
-                            e44Var2.P1(k8bVar);
+                            f44Var.b(j8bVar.a, false);
+                            e44Var2.P1(j8bVar);
                             return;
                         }
                 }
             }
         });
         e44Var.setOnTouchListener(new n34(this, (byte) 1));
-        e44Var.setOnCategoryClick(new qic(this) {
+        e44Var.setOnCategoryClick(new pic(this) {
             public final f44 b;
 
             {
@@ -337,32 +337,32 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
                         f44Var.g(false);
                         return;
                     default:
-                        k8b k8bVar = (k8b) obj;
+                        j8b j8bVar = (j8b) obj;
                         r44 r44Var2 = f44Var.H;
                         e44 e44Var2 = f44Var.r;
-                        if (k8bVar == null) {
+                        if (j8bVar == null) {
                             f44Var.c(false);
                             e44Var2.P1(null);
                             r44Var2.p0.d.setText("");
                             r44Var2.j0.g1(0, 0);
                             return;
-                        } else if (e44Var2.getSelectedCategory() == k8bVar) {
+                        } else if (e44Var2.getSelectedCategory() == j8bVar) {
                             f44Var.b(null, false);
                             e44Var2.P1(null);
                             return;
                         } else {
-                            f44Var.b(k8bVar.a, false);
-                            e44Var2.P1(k8bVar);
+                            f44Var.b(j8bVar.a, false);
+                            e44Var2.P1(j8bVar);
                             return;
                         }
                 }
             }
         });
-        frameLayout.addView(e44Var, tye.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(e44Var, sye.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         int i2;
         if (i == 0) {
             View view = this.e;
@@ -398,7 +398,7 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
                 m44Var.F.clear();
                 m44Var.I.clear();
                 m44Var.L = new ArrayList();
-                sc9 adapter = z14Var.getAdapter();
+                rc9 adapter = z14Var.getAdapter();
                 j44 j44Var = r44Var2.z0;
                 if (adapter != j44Var) {
                     z14Var.setAdapter(j44Var);
@@ -495,10 +495,10 @@ public abstract class f44 extends FrameLayout implements ptb, ta4 {
     @Override
     public final void updateColors() {
         try {
-            this.d.setCursorColor(this.H.x(xtb.Di));
+            this.d.setCursorColor(this.H.x(wtb.Di));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

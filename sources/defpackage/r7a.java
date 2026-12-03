@@ -1,78 +1,105 @@
 package defpackage;
-public final class r7a extends d6 {
-    public final r7 a;
-    public final long b;
-    public final s7a c;
 
-    public r7a(s7a s7aVar, r7 r7Var, long j) {
-        this.c = s7aVar;
-        this.a = r7Var;
-        this.b = j;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class r7a extends lz0 implements zr7 {
+    public final int O1;
+    public final s2b P1;
+    public final HashSet Q1;
+    public final r94 R1;
+    public final FrameLayout S1;
+    public final a61 T1;
+    public by5 U1;
+    public final x25 V1;
+    public final x25 W1;
+    public kfc X1;
+    public eu5 Y1;
+    public boolean Z1;
+    public int a2;
+
+    public r7a(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.g71 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r7a.<init>(org.telegram.ui.ActionBar.e, long, int, g71):void");
     }
 
     @Override
-    public final void b(int i) {
-        boolean w;
-        a8 a8Var;
-        a8 a8Var2;
-        s7a s7aVar = this.c;
-        t2b t2bVar = s7aVar.P1;
-        if (i == 1) {
-            cy5 cy5Var = s7aVar.U1;
-            if (cy5Var != null) {
-                cy5Var.v();
+    public final kc9 B0(lc9 lc9Var) {
+        kfc kfcVar = new kfc(lc9Var, getContext(), this.a, 0, false, new qn8(this, (byte) 19), this.H0);
+        this.X1 = kfcVar;
+        kfcVar.r = false;
+        return kfcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return of6.M0(2131750200, null);
+    }
+
+    public final void T0() {
+        this.j1.setPadding(ol.M(9.0f) + this.Y1.a + this.s0, 0, ol.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        eu5 eu5Var = this.Y1;
+        int i = eu5Var.a;
+        int i2 = this.s0;
+        int i3 = eu5Var.d;
+        this.S1.setPadding(i + i2, 0, eu5Var.c + i2, i3);
+    }
+
+    public final boolean U0() {
+        lc9 lc9Var = this.j1;
+        if (lc9Var != null && lc9Var.H) {
+            for (int i = 0; i < lc9Var.getChildCount(); i++) {
+                if (lc9Var.getChildAt(i) instanceof kn4) {
+                    return true;
+                }
             }
-            cy5 I = cy5.I(s7aVar.c, s7aVar.H0, this.a);
-            s7aVar.U1 = I;
-            long e = ygc.h(s7aVar.a).e();
-            long j = this.b;
-            if (j == e) {
-                w = true;
-            } else if (j >= 0) {
-                w = false;
-            } else {
-                w = ne2.w(5, zg7.s1(s7aVar.a).M0(Long.valueOf(-j)));
+        }
+        return false;
+    }
+
+    @Override
+    public final d9d V(d9d d9dVar) {
+        this.Y1 = ol.I0(d9dVar, false);
+        T0();
+        return d9d.b;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kfc kfcVar;
+        if (i == ds7.H3 && (kfcVar = this.X1) != null) {
+            kfcVar.O(true);
+            if (U0()) {
+                this.P1.a();
             }
-            a8 a8Var3 = new a8(0, I.d, I.e, false, false);
-            I.c(a8Var3);
-            I.k();
-            a8 g = I.g();
-            g.setText(pf6.M0(2131750146, null));
-            a8 g2 = I.g();
-            g2.setText(pf6.M0(2131750150, null));
-            a8 g3 = I.g();
-            g3.setText(pf6.M0(2131750145, null));
-            a8 g4 = I.g();
-            g4.setText(pf6.M0(2131750147, null));
-            if (w) {
-                I.k();
-                a8 g5 = I.g();
-                g5.setText(pf6.M0(2131750152, null));
-                a8 g6 = I.g();
-                g6.setText(pf6.M0(2131750151, null));
-                a8Var2 = g6;
-                a8Var = g5;
-            } else {
-                a8Var = null;
-                a8Var2 = null;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        ds7.f(this.a).n(this, ds7.H3);
+        super.dismiss();
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            x25 x25Var = this.V1;
+            if (x25Var != null) {
+                x25Var.a(wtb.v0(wtb.d6, this.H0));
             }
-            q7a q7aVar = new q7a(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
-            q7aVar.run();
-            a8Var3.setOnClickListener(new w29(this, q7aVar, (byte) 9));
-            oz8.j(g, t2bVar, q7aVar, 1);
-            oz8.j(g2, t2bVar, q7aVar, 2);
-            oz8.j(g3, t2bVar, q7aVar, 4);
-            oz8.j(g4, t2bVar, q7aVar, 8);
-            if (w) {
-                oz8.j(a8Var, t2bVar, q7aVar, 256);
-                oz8.j(a8Var2, t2bVar, q7aVar, 512);
+            x25 x25Var2 = this.W1;
+            if (x25Var2 != null) {
+                x25Var2.a(wtb.v0(wtb.a7, this.H0));
             }
-            I.j0 = true;
-            I.O = false;
-            I.s = (short) 0;
-            I.c0();
-        } else if (i == -1) {
-            s7aVar.dismiss();
+            int v0 = wtb.v0(wtb.a7, this.H0);
+            if (this.Z1 && v0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = v0;
+            o0(v0);
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
     }
 }

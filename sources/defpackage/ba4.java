@@ -1,83 +1,38 @@
 package defpackage;
 
-import android.widget.TextView;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.Wallet.c;
-public final class ba4 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final Object c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import android.content.Context;
+import android.view.View;
+public final class ba4 extends osa {
+    public final byte q0;
 
-    public ba4(int i, File file, String str, pd pdVar, boolean[] zArr, String str2, qic qicVar, boolean[] zArr2) {
-        this.d = i;
-        this.e = file;
-        this.b = str;
-        this.f = pdVar;
-        this.h = zArr;
-        this.c = str2;
-        this.n = qicVar;
-        this.r = zArr2;
+    public ba4(Context context, qo5 qo5Var, byte b) {
+        super(context, qo5Var);
+        this.q0 = b;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ba4.run():void");
+    public final boolean P() {
+        switch (this.q0) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.P();
+        }
     }
 
-    public ba4(m65 m65Var, String str, byte[] bArr, JSONObject jSONObject, String str2, int i, f95 f95Var, c cVar) {
-        this.e = m65Var;
-        this.b = str;
-        this.f = bArr;
-        this.h = jSONObject;
-        this.c = str2;
-        this.d = i;
-        this.n = f95Var;
-        this.r = cVar;
-    }
-
-    public ba4(TLObject tLObject, e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, ar8 ar8Var, cj0 cj0Var, int i, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
-        this.h = tLObject;
-        this.e = eVar;
-        this.f = tL_inputStorePaymentPremiumSubscription;
-        this.n = ar8Var;
-        this.r = cj0Var;
-        this.d = i;
-        this.b = tL_error;
-        this.c = tL_payments_canPurchaseStore;
-    }
-
-    public ba4(ExternalActionActivity externalActionActivity, pd pdVar, TLObject tLObject, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2) {
-        this.e = externalActionActivity;
-        this.f = pdVar;
-        this.h = tLObject;
-        this.d = i;
-        this.n = authorizationform;
-        this.r = getauthorizationform;
-        this.b = str;
-        this.c = str2;
-    }
-
-    public ba4(Runnable[] runnableArr, TextView[] textViewArr, int i, stb stbVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
-        this.e = runnableArr;
-        this.f = textViewArr;
-        this.d = i;
-        this.h = stbVar;
-        this.n = wallettransaction;
-        this.r = strArr;
-        this.b = zArr;
-        this.c = bArr;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.q0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

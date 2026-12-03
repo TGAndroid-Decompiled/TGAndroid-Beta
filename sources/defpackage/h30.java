@@ -3,13 +3,13 @@ package defpackage;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 public final class h30 {
-    public final te9 a;
+    public final se9 a;
     public final ArrayList b = new ArrayList();
     public ByteBuffer[] c = new ByteBuffer[0];
     public boolean d;
 
-    public h30(te9 te9Var) {
-        this.a = te9Var;
+    public h30(se9 se9Var) {
+        this.a = se9Var;
         i30 i30Var = i30.e;
         this.d = false;
     }
@@ -68,11 +68,11 @@ public final class h30 {
     public final boolean equals(Object obj) {
         if (this != obj) {
             if (obj instanceof h30) {
-                te9 te9Var = ((h30) obj).a;
-                te9 te9Var2 = this.a;
-                if (te9Var2.d == te9Var.d) {
-                    for (int i = 0; i < te9Var2.d; i++) {
-                        if (te9Var2.get(i) == te9Var.get(i)) {
+                se9 se9Var = ((h30) obj).a;
+                se9 se9Var2 = this.a;
+                if (se9Var2.d == se9Var.d) {
+                    for (int i = 0; i < se9Var2.d; i++) {
+                        if (se9Var2.get(i) == se9Var.get(i)) {
                         }
                     }
                     return true;

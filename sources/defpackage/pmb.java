@@ -1,43 +1,143 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class pmb implements e66, Serializable {
-    public ku4 a;
-    public volatile Object b;
-    public final Object c;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class pmb implements hq6 {
+    public final MediaCodec a;
+    public final fm6 b;
 
-    public pmb(ku4 ku4Var) {
-        ku4Var.getClass();
-        this.a = ku4Var;
-        this.b = kj5.d;
-        this.c = this;
+    public pmb(MediaCodec mediaCodec, fm6 fm6Var) {
+        this.a = mediaCodec;
+        this.b = fm6Var;
+        if (Build.VERSION.SDK_INT >= 35 && fm6Var != null) {
+            fm6Var.a(mediaCodec);
+        }
     }
 
     @Override
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        kj5 kj5Var = kj5.d;
-        if (obj2 != kj5Var) {
-            return obj2;
-        }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == kj5Var) {
-                ku4 ku4Var = this.a;
-                ku4Var.getClass();
-                obj = ku4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, f63Var.i, j, i2);
     }
 
-    public final String toString() {
-        if (this.b != kj5.d) {
-            return String.valueOf(getValue());
+    @Override
+    public final void b(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override
+    public final int f() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override
+    public final void h(fxb fxbVar) {
+        fxbVar.run();
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override
+    public final boolean j(zo3 zo3Var) {
+        return false;
+    }
+
+    @Override
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void m(yq6 yq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ay(this, yq6Var, (byte) 1), handler);
+    }
+
+    @Override
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void release() {
+        fm6 fm6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && fm6Var != null) {
+                fm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && fm6Var != null) {
+                fm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
         }
-        return "Lazy value not initialized yet.";
+    }
+
+    @Override
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

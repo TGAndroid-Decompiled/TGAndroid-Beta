@@ -18,9 +18,9 @@ public final class tb0 {
 
     public static String a(int i, int i2, int i3, boolean z) {
         String str;
-        StringBuilder m = dn9.m(i, "av01.", ".");
+        StringBuilder m = cn9.m(i, "av01.", ".");
         Object[] objArr = {Integer.valueOf(i2)};
-        String str2 = hic.a;
+        String str2 = gic.a;
         Locale locale = Locale.US;
         m.append(String.format(locale, "%02d", objArr));
         if (z) {
@@ -45,7 +45,7 @@ public final class tb0 {
             ze1Var.m();
             int f3 = ze1Var.f(7);
             if (f3 != 1) {
-                bmd.f("Av1Config", "Unsupported av1C version: " + f3);
+                amd.f("Av1Config", "Unsupported av1C version: " + f3);
                 return null;
             }
             int f4 = ze1Var.f(3);
@@ -71,28 +71,28 @@ public final class tb0 {
             ze1Var.m();
             int f6 = ze1Var.f(4);
             if (f6 != 1) {
-                bmd.e("Av1Config", "Unsupported obu_type: " + f6);
+                amd.e("Av1Config", "Unsupported obu_type: " + f6);
                 return new tb0(i, a);
             } else if (ze1Var.e()) {
-                bmd.e("Av1Config", "Unsupported obu_extension_flag");
+                amd.e("Av1Config", "Unsupported obu_extension_flag");
                 return new tb0(i, a);
             } else {
                 boolean e4 = ze1Var.e();
                 ze1Var.m();
                 if (e4 && ze1Var.f(8) > 127) {
-                    bmd.e("Av1Config", "Excessive obu_size");
+                    amd.e("Av1Config", "Excessive obu_size");
                     return new tb0(i, a);
                 }
                 int f7 = ze1Var.f(3);
                 ze1Var.m();
                 if (ze1Var.e()) {
-                    bmd.e("Av1Config", "Unsupported reduced_still_picture_header");
+                    amd.e("Av1Config", "Unsupported reduced_still_picture_header");
                     return new tb0(i, a);
                 } else if (ze1Var.e()) {
-                    bmd.e("Av1Config", "Unsupported timing_info_present_flag");
+                    amd.e("Av1Config", "Unsupported timing_info_present_flag");
                     return new tb0(i, a);
                 } else if (ze1Var.e()) {
-                    bmd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
+                    amd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
                     return new tb0(i, a);
                 } else {
                     int f8 = ze1Var.f(5);
@@ -155,7 +155,7 @@ public final class tb0 {
                 }
             }
         } catch (RuntimeException e7) {
-            throw g38.a("Error parsing AV1 config", e7);
+            throw f38.a("Error parsing AV1 config", e7);
         }
     }
 

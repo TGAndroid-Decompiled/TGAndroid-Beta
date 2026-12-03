@@ -26,29 +26,29 @@ public final class fw3 implements Runnable {
         boolean z2;
         boolean z3;
         MediaController y = MediaController.y();
-        qs6 qs6Var = (qs6) this.b;
-        t87 t87Var = qs6Var.a;
-        pkc pkcVar = qs6Var.b;
-        if (t87Var != null && pkcVar != null) {
-            String str3 = pkcVar.o;
-            long j2 = pkcVar.p;
-            long j3 = pkcVar.a;
-            long j4 = pkcVar.c;
-            long j5 = pkcVar.b;
-            int i5 = pkcVar.k;
-            int i6 = pkcVar.l;
-            int i7 = pkcVar.g;
-            int i8 = pkcVar.h;
-            int i9 = pkcVar.i;
-            int i10 = pkcVar.n;
-            int i11 = pkcVar.m;
-            int i12 = pkcVar.j;
-            if (!uh3.B(t87.B0(t87Var.k)) && !pkcVar.U) {
+        ps6 ps6Var = (ps6) this.b;
+        s87 s87Var = ps6Var.a;
+        okc okcVar = ps6Var.b;
+        if (s87Var != null && okcVar != null) {
+            String str3 = okcVar.o;
+            long j2 = okcVar.p;
+            long j3 = okcVar.a;
+            long j4 = okcVar.c;
+            long j5 = okcVar.b;
+            int i5 = okcVar.k;
+            int i6 = okcVar.l;
+            int i7 = okcVar.g;
+            int i8 = okcVar.h;
+            int i9 = okcVar.i;
+            int i10 = okcVar.n;
+            int i11 = okcVar.m;
+            int i12 = okcVar.j;
+            if (!uh3.B(s87.B0(s87Var.k)) && !okcVar.U) {
                 z = false;
             } else {
                 z = true;
             }
-            File file2 = new File(t87Var.k.attachPath);
+            File file2 = new File(s87Var.k.attachPath);
             if (file2.exists()) {
                 file2.delete();
             }
@@ -81,7 +81,7 @@ public final class fw3 implements Runnable {
                 sb.append(" originalBitrate = ");
                 i2 = i12;
                 sb.append(i2);
-                ve4.b(sb.toString());
+                ue4.b(sb.toString());
             } else {
                 file = file2;
                 i = i11;
@@ -105,7 +105,7 @@ public final class fw3 implements Runnable {
                     j = j5;
                 } else {
                     i4 = i;
-                    long j6 = pkcVar.v;
+                    long j6 = okcVar.v;
                     if (i13 > 0) {
                         j6 -= j3;
                     }
@@ -121,10 +121,10 @@ public final class fw3 implements Runnable {
                 i6 = i5;
                 i5 = i6;
             }
-            if (!pkcVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
+            if (!okcVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
                 i10 = 30;
             }
-            if (j4 == -1 && pkcVar.H == null && pkcVar.G == null && pkcVar.B == null && pkcVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !pkcVar.s && j3 == -1 && pkcVar.a0.isEmpty()) {
+            if (j4 == -1 && okcVar.H == null && okcVar.G == null && okcVar.B == null && okcVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !okcVar.s && j3 == -1 && okcVar.a0.isEmpty()) {
                 z2 = false;
             } else {
                 z2 = true;
@@ -132,20 +132,20 @@ public final class fw3 implements Runnable {
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("videoconvert", 0);
             long currentTimeMillis = System.currentTimeMillis();
             File file3 = file;
-            x70 x70Var = new x70(y, pkcVar, file3, qs6Var);
-            pkcVar.W = true;
+            x70 x70Var = new x70(y, okcVar, file3, ps6Var);
+            okcVar.W = true;
             MediaCodecVideoConvertor mediaCodecVideoConvertor = new MediaCodecVideoConvertor();
-            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, x70Var, pkcVar);
-            of.soundInfos.addAll(pkcVar.a0);
+            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, x70Var, okcVar);
+            of.soundInfos.addAll(okcVar.a0);
             boolean convertVideo = mediaCodecVideoConvertor.convertVideo(of);
-            boolean z4 = pkcVar.V;
+            boolean z4 = okcVar.V;
             if (!z4) {
                 synchronized (y.b) {
-                    z4 = pkcVar.V;
+                    z4 = okcVar.V;
                 }
             }
             if (d21.a) {
-                ve4.b("time=" + (System.currentTimeMillis() - currentTimeMillis) + " canceled=" + z4);
+                ue4.b("time=" + (System.currentTimeMillis() - currentTimeMillis) + " canceled=" + z4);
             }
             sharedPreferences.edit().putBoolean("isPreviousOk", true).apply();
             long lastFrameTimestamp = mediaCodecVideoConvertor.getLastFrameTimestamp();
@@ -156,12 +156,12 @@ public final class fw3 implements Runnable {
             } else {
                 z3 = true;
             }
-            pkc pkcVar2 = qs6Var.b;
-            boolean z6 = pkcVar2.W;
+            okc okcVar2 = ps6Var.b;
+            boolean z6 = okcVar2.W;
             if (z6) {
-                pkcVar2.W = false;
+                okcVar2.W = false;
             }
-            ol.d3(new nr6(y, z3, true, qs6Var, file3, 1.0f, lastFrameTimestamp, z6, length));
+            ol.d3(new mr6(y, z3, true, ps6Var, file3, 1.0f, lastFrameTimestamp, z6, length));
         }
     }
 

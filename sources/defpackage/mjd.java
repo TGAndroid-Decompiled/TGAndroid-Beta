@@ -1,50 +1,15 @@
 package defpackage;
+public final class mjd {
+    public static final mjd a;
+    public static final mjd[] b;
 
-import j$.util.Objects;
-public final class mjd extends cid {
-    public static final mjd w = new mjd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public mjd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new mjd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final Object get(int i) {
-        cgf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public static mjd[] values() {
+        return (mjd[]) b.clone();
     }
 }

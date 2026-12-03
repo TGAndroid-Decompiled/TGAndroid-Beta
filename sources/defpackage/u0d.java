@@ -1,26 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class u0d extends FrameLayout {
-    public final w0d a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class u0d extends AnimatorListenerAdapter {
+    public final w22 a;
+    public final eyc b;
+    public final v0d c;
 
-    public u0d(w0d w0dVar, Context context) {
-        super(context);
-        this.a = w0dVar;
+    public u0d(v0d v0dVar, w22 w22Var, eyc eycVar) {
+        this.c = v0dVar;
+        this.a = w22Var;
+        this.b = eycVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        m0d m0dVar = this.a.j;
-        m0dVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (m0dVar.d()) {
-            postInvalidateOnAnimation();
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            ol.u1(this.b);
         }
     }
 }

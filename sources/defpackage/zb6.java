@@ -1,4 +1,4 @@
 package defpackage;
 public interface zb6 {
-    void invoke(Object obj);
+    void b(Object obj, cn4 cn4Var);
 }

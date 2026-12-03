@@ -1,4 +1,15 @@
 package defpackage;
-public interface hkb {
-    public static final yt8 A = new yt8((byte) 21);
+public final class hkb implements Comparable {
+    public final long a;
+    public final byte[] b;
+
+    public hkb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((hkb) obj).a);
+    }
 }

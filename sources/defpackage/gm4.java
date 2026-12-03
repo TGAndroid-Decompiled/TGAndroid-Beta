@@ -1,26 +1,24 @@
 package defpackage;
 
-import java.util.Iterator;
+import j$.util.DesugarCollections;
 import java.util.LinkedHashMap;
-public final class gm4 extends xy2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public vfa c;
-    public LinkedHashMap d;
-    public Object e;
-    public Object f;
-    public final hm4 h;
-    public int n;
+import java.util.Map;
+public final class gm4 {
+    public static final gm4 a = new Object();
+    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public gm4(hm4 hm4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.h = hm4Var;
+    public static em4 a(ufa ufaVar) {
+        Map map = b;
+        map.getClass();
+        Object obj = map.get(ufaVar);
+        if (obj != null) {
+            return (em4) obj;
+        }
+        dl4.g(ufaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        return null;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.b(this);
+    public final java.lang.Object b(defpackage.wy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm4.b(wy2):java.lang.Object");
     }
 }

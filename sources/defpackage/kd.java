@@ -13,7 +13,7 @@ import android.view.MotionEvent;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.HashSet;
-public final class kd extends LinearLayout implements ptb {
+public final class kd extends LinearLayout implements otb {
     public boolean a;
     public final tm b;
     public final Paint c;
@@ -169,38 +169,38 @@ public final class kd extends LinearLayout implements ptb {
                 }
                 FrameLayout frameLayout = pdVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    xtb.A1(pdVar.V0, pdVar.r.getBackground());
+                    wtb.A1(pdVar.V0, pdVar.r.getBackground());
                 }
                 kd kdVar = pdVar.b1;
                 if (kdVar != null) {
                     kdVar.invalidate();
                 }
             }
-            l86 l86Var = pdVar.v0;
-            if (l86Var != null) {
-                l86Var.setProgressColor(pdVar.e(xtb.F5));
-                pdVar.v0.setBackColor(pdVar.e(xtb.G5));
+            k86 k86Var = pdVar.v0;
+            if (k86Var != null) {
+                k86Var.setProgressColor(pdVar.e(wtb.F5));
+                pdVar.v0.setBackColor(pdVar.e(wtb.G5));
                 pdVar.v0.invalidate();
             }
-            if (pdVar.w != null && (e = pdVar.e(xtb.A5)) != pdVar.e1) {
+            if (pdVar.w != null && (e = pdVar.e(wtb.A5)) != pdVar.e1) {
                 pdVar.e1 = e;
                 ol.v3(pdVar.w, e);
             }
             if (!pdVar.h1) {
-                lva lvaVar = pdVar.f;
-                if (lvaVar != null && lvaVar.getCurrentTextColor() == pdVar.f1) {
-                    lva lvaVar2 = pdVar.f;
-                    int e3 = pdVar.e(xtb.j5);
+                kva kvaVar = pdVar.f;
+                if (kvaVar != null && kvaVar.getCurrentTextColor() == pdVar.f1) {
+                    kva kvaVar2 = pdVar.f;
+                    int e3 = pdVar.e(wtb.j5);
                     pdVar.f1 = e3;
-                    lvaVar2.setTextColor(e3);
+                    kvaVar2.setTextColor(e3);
                 }
                 xw3 xw3Var = pdVar.n;
                 if (xw3Var != null && xw3Var.getCurrentTextColor() == pdVar.g1) {
                     xw3 xw3Var2 = pdVar.n;
                     if (pdVar.X) {
-                        i = xtb.y6;
+                        i = wtb.y6;
                     } else {
-                        i = xtb.j5;
+                        i = wtb.j5;
                     }
                     int e4 = pdVar.e(i);
                     pdVar.g1 = e4;
@@ -208,7 +208,7 @@ public final class kd extends LinearLayout implements ptb {
                 }
             }
         } catch (Exception e5) {
-            ve4.g(e5, true);
+            ue4.g(e5, true);
         }
     }
 

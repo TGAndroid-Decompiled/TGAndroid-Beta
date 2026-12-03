@@ -1,3 +1,3 @@
 package defpackage;
-public @interface bbc {
+public interface bbc {
 }

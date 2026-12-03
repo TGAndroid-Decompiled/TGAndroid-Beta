@@ -1,64 +1,36 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class yfa {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final p37 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
+public final class yfa implements pic {
+    public final byte a;
+    public final SessionsActivity b;
 
-    static {
-        String str = hic.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+    public yfa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public yfa(int i2, String str, p37 p37Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = p37Var;
-        this.d = bundle;
-        this.e = token;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yfa) {
-            yfa yfaVar = (yfa) obj;
-            if (this.a == yfaVar.a && TextUtils.equals(this.b, yfaVar.b) && this.c == yfaVar.c && Objects.equals(this.e, yfaVar.e)) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.r0();
+                        sessionsActivity.a.f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                sessionsActivity.n0((Boolean) obj);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

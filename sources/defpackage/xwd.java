@@ -1,40 +1,50 @@
 package defpackage;
-public abstract class xwd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
-            }
-            return false;
-        }
+
+import j$.util.Objects;
+public final class xwd extends gtd {
+    public static final xwd w = new xwd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public xwd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final Object get(int i) {
+        xbf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
-        }
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
+    @Override
+    public final int q() {
+        return this.s;
     }
 
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

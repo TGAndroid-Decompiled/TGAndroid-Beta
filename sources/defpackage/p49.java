@@ -1,65 +1,33 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
 public final class p49 implements Runnable {
     public final byte a;
-    public final u49 b;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public p49(u49 u49Var, byte b) {
+    public p49(int i, Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = u49Var;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        u49 u49Var = this.b;
-        switch (b) {
-            case 0:
-                u49Var.g();
-                u49Var.a.A(u49Var);
-                return;
-            case 1:
-                xf0 xf0Var = u49Var.j0;
-                if (xf0Var != null) {
-                    xf0Var.d();
-                    u49Var.j0 = null;
-                }
-                Bitmap bitmap = u49Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    u49Var.l0 = null;
-                }
-                u49Var.g0.quitSafely();
-                return;
-            case 2:
-                try {
-                    Context context = a.b;
-                    ?? obj = new Object();
-                    obj.a = 256;
-                    u49Var.j0 = new xf0(new vmd(context, (h3f) obj));
-                } catch (Throwable th) {
-                    ve4.g(th, true);
-                }
-                u49Var.k0 = new gw8();
-                return;
-            default:
-                if (!u49Var.W && !u49Var.V && u49Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(u49Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new md8(u49Var, cameraView, (byte) 17));
-                    u49Var.b = cameraView;
-                    u49Var.addView(cameraView, 0, tye.c(-1.0f, -1));
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p49.run():void");
+    }
+
+    public p49(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public p49(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

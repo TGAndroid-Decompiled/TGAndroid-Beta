@@ -1,93 +1,35 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class p18 implements q99 {
-    public um0 a;
-    private final Path b = new Path();
-    public final um0 c;
-    public final Paint d;
-    public final c28 e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class p18 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final b28 b;
 
-    public p18(c28 c28Var, um0 um0Var, Paint paint) {
-        this.e = c28Var;
-        this.c = um0Var;
-        this.d = paint;
+    public p18(b28 b28Var, byte b) {
+        this.a = b;
+        this.b = b28Var;
     }
 
     @Override
-    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
-        c28 c28Var = this.e;
-        c99 c99Var = c28Var.U1;
-        if (c99Var == null) {
-            return;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        b28 b28Var = this.b;
+        switch (b) {
+            case 0:
+                b28Var.V1 = 0.0f;
+                b28Var.T1.setAlpha(1.0f);
+                b28Var.T1.setVisibility(8);
+                b28Var.T1.k();
+                return;
+            case 1:
+                b28Var.n2.setTranslationY(0.0f);
+                return;
+            default:
+                b28Var.q2 = false;
+                b28Var.n2.setTranslationY(0.0f);
+                b28Var.v0();
+                return;
         }
-        c99Var.s(fa9Var, true);
-        c28Var.P0(false);
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint;
-        qm0 qm0Var;
-        um0 um0Var = this.c;
-        Paint paint2 = this.d;
-        c28 c28Var = this.e;
-        if (!z && (qm0Var = c28Var.Y1) != null && qm0Var.c()) {
-            if (z) {
-                um0Var = this.a;
-            }
-            this.b.rewind();
-            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            um0Var.b(canvas, true);
-            paint2.setAlpha((int) (i * 0.4f));
-            canvas.drawPaint(paint2);
-            canvas.restore();
-            return;
-        }
-        if (z) {
-            um0 um0Var2 = this.a;
-            if (um0Var2 == null) {
-                um0Var2 = new um0(c28Var.Y1, c28Var.T1.getReactionsWindow().c, 0, false);
-                this.a = um0Var2;
-            }
-            float f4 = -f2;
-            float f5 = -f3;
-            um0Var2.e(f4, f5, c28Var.getMeasuredWidth() + f4, c28Var.getMeasuredHeight() + f5);
-            paint = this.a.h;
-        } else {
-            float f6 = -f2;
-            float f7 = -f3;
-            um0Var.e(f6, f7, c28Var.getMeasuredWidth() + f6, c28Var.getMeasuredHeight() + f7);
-            paint = um0Var.h;
-        }
-        paint.setAlpha(i);
-        paint2.setAlpha((int) (i * 0.4f));
-        canvas.drawRoundRect(rectF, f, f, paint);
-        canvas.drawRoundRect(rectF, f, f, paint2);
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
     }
 }

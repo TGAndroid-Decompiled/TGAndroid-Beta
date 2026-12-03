@@ -1,38 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ki6 implements Runnable {
+import android.animation.ValueAnimator;
+public final class ki6 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final sl6 b;
+    public final rl6 b;
 
-    public ki6(sl6 sl6Var, byte b) {
+    public ki6(rl6 rl6Var, byte b) {
         this.a = b;
-        this.b = sl6Var;
+        this.b = rl6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sl6 sl6Var = this.b;
+        rl6 rl6Var = this.b;
         switch (b) {
             case 0:
-                sl6Var.d0 = false;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl6Var.c.setAlpha(floatValue);
+                rl6Var.c.setTranslationY((1.0f - floatValue) * ol.M(230.0f));
                 return;
             case 1:
-                sl6Var.y0 = false;
-                sl6Var.N1(true, true);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl6Var.c.setAlpha(floatValue2);
+                rl6Var.c.setTranslationY((1.0f - floatValue2) * ol.M(230.0f));
                 return;
             default:
-                if (sl6Var.getParentActivity() != null && !sl6Var.getParentActivity().isFinishing() && sl6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sl6Var.getParentActivity());
-                    String M0 = pf6.M0(2131745785, null);
-                    pd pdVar = alertDialog$Builder.a;
-                    pdVar.S = M0;
-                    pdVar.U = pf6.M0(2131745664, null);
-                    alertDialog$Builder.j(pf6.M0(2131747545, null), new mi6(sl6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    return;
-                }
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                rl6Var.W.setScaleX(f);
+                rl6Var.W.setScaleY(f);
+                rl6Var.W.setAlpha(floatValue3);
                 return;
         }
     }

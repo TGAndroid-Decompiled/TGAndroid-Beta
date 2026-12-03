@@ -1,6 +1,6 @@
 package defpackage;
 public interface vk0 {
-    vb6 F(kx6 kx6Var);
+    ub6 F(jx6 jx6Var);
 
-    vb6 O(byte[] bArr);
+    ub6 O(byte[] bArr);
 }

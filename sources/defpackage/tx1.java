@@ -113,7 +113,7 @@ public final class tx1 extends FrameLayout {
                                     gm0Var.setAlpha((int) (f2 * 255.0f));
                                     gm0Var.draw(canvas);
                                 } else {
-                                    paint.setColor(xtb.p1(f2, chatActivityEnterView.J0(xtb.Je)));
+                                    paint.setColor(wtb.p1(f2, chatActivityEnterView.J0(wtb.Je)));
                                     canvas.drawRoundRect(rectF, ol.M(f3), ol.M(f3), paint);
                                 }
                                 canvas.restore();
@@ -192,7 +192,7 @@ public final class tx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.y0(canvas, new iic() {
+                    return chatActivityEnterView.y0(canvas, new hic() {
                         @Override
                         public final Object run() {
                             return tx1.this.a(canvas, view, j);
@@ -259,25 +259,25 @@ public final class tx1 extends FrameLayout {
                 super.onMeasure(i, i2);
                 int max = Math.max(ol.M(44.0f), getMeasuredHeight());
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                ua4 ua4Var = chatActivityEnterView.L7;
-                float f = ua4Var.f;
+                ta4 ta4Var = chatActivityEnterView.L7;
+                float f = ta4Var.f;
                 if (f > 0.0f) {
-                    if (ua4Var.h) {
-                        f = ua4Var.g;
+                    if (ta4Var.h) {
+                        f = ta4Var.g;
                     }
                     float f2 = max;
                     if (f != f2) {
-                        ua4Var.d = chatActivityEnterView.H0();
-                        ua4Var.e = (byte) 0;
+                        ta4Var.d = chatActivityEnterView.H0();
+                        ta4Var.e = (byte) 0;
                         j63 j63Var2 = pc2.V;
                         if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (j63Var = chatActivityEnterView.G1) != null) {
                             j63Var2 = j63Var;
                         }
-                        ua4Var.c = j63Var2;
+                        ta4Var.c = j63Var2;
                     }
-                    ua4Var.a(f2);
+                    ta4Var.a(f2);
                 } else {
-                    ua4Var.c(max);
+                    ta4Var.c(max);
                 }
                 chatActivityEnterView.T();
                 return;

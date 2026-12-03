@@ -1,98 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-public abstract class rhd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final ys9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile ahd e = null;
+import java.util.ListIterator;
+public final class rhd extends ufc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kid d;
 
-    public rhd(ys9 ys9Var, String str, Object obj) {
-        String str2;
-        String str3;
-        if (((Uri) ys9Var.b) != null) {
-            this.a = ys9Var;
-            String valueOf = String.valueOf((String) ys9Var.c);
-            if (str.length() != 0) {
-                str2 = valueOf.concat(str);
-            } else {
-                str2 = new String(valueOf);
-            }
-            this.c = str2;
-            String valueOf2 = String.valueOf((String) ys9Var.d);
-            if (str.length() != 0) {
-                str3 = valueOf2.concat(str);
-            } else {
-                str3 = new String(valueOf2);
-            }
-            this.b = str3;
-            this.d = obj;
+    public rhd(kid kidVar, int i) {
+        super((byte) 5);
+        int size = kidVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = kidVar;
             return;
         }
-        of6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        xt3.g(qff.c(i, size, "index"));
         throw null;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
     }
 
-    public static Object c(rjd rjdVar) {
-        try {
-            return rjdVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return rjdVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
+        return false;
     }
 
-    public static boolean e() {
-        String str;
-        if (h == null) {
-            Context context = g;
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (Binder.getCallingPid() == Process.myPid()) {
-                str = context.getPackageName();
-            } else {
-                str = null;
-            }
-            if (f2f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
         }
-        return h.booleanValue();
+        u95.m();
+        return null;
     }
 
-    public final java.lang.Object a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rhd.a():java.lang.Object");
+    @Override
+    public final int nextIndex() {
+        return this.c;
     }
 
-    public abstract Object d(String str);
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        u95.m();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

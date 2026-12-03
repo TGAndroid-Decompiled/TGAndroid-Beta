@@ -1,3 +1,4 @@
 package defpackage;
-public final class lbd extends nad implements nbd {
+public abstract class lbd extends bbd implements mbd {
+    public static final int i = 0;
 }

@@ -1,48 +1,26 @@
 package defpackage;
-public final class g26 implements e28 {
-    public final byte a;
-    public final Object b;
-    public final float c;
 
-    public g26(Object obj, float f, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = f;
+import android.content.Context;
+public final class g26 extends cz3 {
+    public final s26 z1;
+
+    public g26(s26 s26Var, Context context, t16 t16Var) {
+        super(t16Var, context, false, false);
+        this.z1 = s26Var;
     }
 
     @Override
-    public final void M(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                qrb qrbVar = (qrb) obj;
-                qrbVar.B0 = true;
-                qrbVar.setBaseFontSize((int) (f2 * f));
-                return;
-            default:
-                qrb qrbVar2 = (qrb) obj;
-                qrbVar2.B0 = true;
-                qrbVar2.setBaseFontSize((int) (f2 * f));
-                return;
+    public final boolean z0(Integer num) {
+        if (num.intValue() == 6) {
+            fd1 fd1Var = this.z1.T1;
+            if (fd1Var != null && fd1Var.c()) {
+                return true;
+            }
+            return false;
+        } else if (num.intValue() == 2) {
+            return true;
+        } else {
+            return false;
         }
-    }
-
-    @Override
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = ((qrb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = ((qrb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
     }
 }

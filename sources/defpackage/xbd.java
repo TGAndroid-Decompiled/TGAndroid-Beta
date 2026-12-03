@@ -1,22 +1,19 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.List;
-public final class xbd extends c4 {
-    public static final Parcelable.Creator<xbd> CREATOR = new j17((byte) 26);
-    public final List a;
-
-    public xbd(List list) {
-        list.getClass();
-        this.a = list;
-    }
-
+public abstract class xbd extends bbd {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = w4f.r(parcel, 20293);
-        w4f.h(parcel, 1, this.a);
-        w4f.s(parcel, r);
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            gbd.b(parcel);
+            b((Bundle) gbd.a(parcel));
+            return true;
+        }
+        return false;
     }
+
+    public abstract void b(Bundle bundle);
 }

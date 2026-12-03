@@ -46,13 +46,13 @@ public final class q91 implements RequestDelegate {
                 }
                 return;
             case 1:
-                ol.d3(new de7((lv1) obj, tLObject, z, (byte) 10));
+                ol.d3(new ce7((lv1) obj, tLObject, z, (byte) 10));
                 return;
             case 2:
                 ua2 ua2Var = (ua2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     ua2Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    ol.d3(new xgc((byte) 11, ua2Var, z));
+                    ol.d3(new wgc((byte) 11, ua2Var, z));
                     return;
                 }
                 ol.d3(new pa2(ua2Var, (byte) 3));
@@ -61,55 +61,55 @@ public final class q91 implements RequestDelegate {
                 ol.d3(new sg((jb2) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 4:
-                ol.d3(new de7((rw4) obj, tLObject, z, (byte) 21));
+                ol.d3(new ce7((qw4) obj, tLObject, z, (byte) 21));
                 return;
             case 5:
-                ol.d3(new sg((xg5) obj, tL_error, tLObject, this.b, (byte) 21));
+                ol.d3(new sg((wg5) obj, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 6:
-                zg7 zg7Var = (zg7) obj;
+                yg7 yg7Var = (yg7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                zg7Var.D0 = System.currentTimeMillis() - 4000;
+                                yg7Var.D0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    zg7Var.X3(updates, false);
+                    yg7Var.X3(updates, false);
                     return;
                 }
                 return;
             case 7:
-                ol.d3(new qf7((q58) obj, tL_error, tLObject, this.b, (byte) 7));
+                ol.d3(new pf7((p58) obj, tL_error, tLObject, this.b, (byte) 7));
                 return;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                ol.d3(new qf7(pVar, tL_error, tLObject, this.b, (byte) 9));
+                ol.d3(new pf7(pVar, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 9:
-                ol.d3(new bb8((wb8) obj, tL_error, tLObject, z));
+                ol.d3(new ab8((vb8) obj, tL_error, tLObject, z));
                 return;
             case 10:
-                ke8 ke8Var = (ke8) obj;
+                je8 je8Var = (je8) obj;
                 if (tLObject != null) {
-                    ol.d3(new sv6(ke8Var, tLObject, z, (byte) 11));
+                    ol.d3(new rv6(je8Var, tLObject, z, (byte) 11));
                     return;
                 }
                 return;
             case 11:
-                pdc pdcVar = (pdc) obj;
-                pdcVar.getClass();
-                ol.d3(new qf7(pdcVar, tL_error, tLObject, this.b, (byte) 19));
+                odc odcVar = (odc) obj;
+                odcVar.getClass();
+                ol.d3(new pf7(odcVar, tL_error, tLObject, this.b, (byte) 19));
                 return;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 return;
             default:
-                ol.d3(new i2d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
+                ol.d3(new h2d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
                 return;
         }
     }

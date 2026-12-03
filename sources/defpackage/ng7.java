@@ -1,6 +1,6 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public interface ng7 {
-    void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str);
+    void a();
+
+    void m(boolean z);
 }

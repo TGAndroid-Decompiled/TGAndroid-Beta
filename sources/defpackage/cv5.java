@@ -1,49 +1,61 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class cv5 implements Iterator {
+public final class cv5 implements Iterable {
+    public static final cv5 d = new cv5(1, 0, 1);
     public final int a;
     public final int b;
-    public boolean c;
-    public int d;
+    public final int c;
 
     public cv5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = b3f.a(i, i2, i3);
+                this.c = i3;
+                return;
             }
-            v95.m();
-            return 0;
+            nf6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
         }
-        this.d = this.a + i;
-        return i;
+        nf6.i("Step must be non-zero.");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof cv5) {
+            if (!isEmpty() || !((cv5) obj).isEmpty()) {
+                cv5 cv5Var = (cv5) obj;
+                if (this.a == cv5Var.a && this.b == cv5Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final Iterator iterator() {
+        return new bv5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

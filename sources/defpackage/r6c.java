@@ -1,60 +1,33 @@
 package defpackage;
+public final class r6c implements Runnable {
+    public final byte a;
+    public final i7c b;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-public final class r6c implements ta4, oic, pic {
-    public final j7c a;
-
-    public r6c(j7c j7cVar) {
-        this.a = j7cVar;
+    public r6c(i7c i7cVar, byte b) {
+        this.a = b;
+        this.b = i7cVar;
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        this.a.e();
-    }
-
-    @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        j7c j7cVar = this.a;
-        boolean z = false;
-        if (!j7cVar.K.k3 && !j7cVar.y.k3) {
-            Object obj = cecVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = j7cVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    public final void run() {
+        byte b = this.a;
+        i7c i7cVar = this.b;
+        switch (b) {
+            case 0:
+                if (i7cVar.i()) {
+                    i7cVar.j();
+                    return;
+                }
+                return;
+            default:
+                y6c y6cVar = i7cVar.K;
+                y6cVar.G1(true);
+                w6c w6cVar = i7cVar.y;
+                w6cVar.G1(true);
+                i7cVar.N.a(true, true);
+                ol.W3(w6cVar);
+                ol.W3(y6cVar);
+                return;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        cec cecVar = (cec) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        j7c j7cVar = this.a;
-        if (j7cVar.n) {
-            jic jicVar = j7cVar.j0;
-            if (jicVar != null) {
-                jicVar.a(Long.valueOf(cecVar.C), Boolean.FALSE);
-            }
-        } else if (cecVar.C == -2) {
-            Runnable runnable = j7cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-            }
-        } else {
-            jic jicVar2 = j7cVar.h0;
-            if (jicVar2 != null) {
-                jicVar2.a(Integer.valueOf(cecVar.d), Boolean.FALSE);
-            }
-        }
-    }
-
-    @Override
-    public final void G(float f, int i) {
     }
 }

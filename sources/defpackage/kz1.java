@@ -30,14 +30,14 @@ public final class kz1 extends AnimatorListenerAdapter {
             int i2 = ChatActivityEnterView.Y7;
             chatActivityEnterView.i0();
         }
-        pda pdaVar = chatActivityEnterView.q0;
-        if (pdaVar != null) {
+        oda odaVar = chatActivityEnterView.q0;
+        if (odaVar != null) {
             if (z) {
                 i = 0;
             } else {
                 i = 8;
             }
-            pdaVar.setVisibility(i);
+            odaVar.setVisibility(i);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -54,9 +54,9 @@ public final class kz1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         if (!this.a) {
             ChatActivityEnterView chatActivityEnterView = this.f;
-            pda pdaVar = chatActivityEnterView.q0;
-            if (pdaVar != null) {
-                pdaVar.setVisibility(8);
+            oda odaVar = chatActivityEnterView.q0;
+            if (odaVar != null) {
+                odaVar.setVisibility(8);
             }
             chatActivityEnterView.R0.setTranslationX(0.0f);
             chatActivityEnterView.H = 0.0f;
@@ -74,9 +74,9 @@ public final class kz1 extends AnimatorListenerAdapter {
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        pda pdaVar = chatActivityEnterView.q0;
-        if (pdaVar != null) {
-            pdaVar.setAlpha(this.b);
+        oda odaVar = chatActivityEnterView.q0;
+        if (odaVar != null) {
+            odaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

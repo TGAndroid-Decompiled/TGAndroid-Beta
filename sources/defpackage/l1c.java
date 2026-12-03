@@ -1,15 +1,22 @@
 package defpackage;
-public enum l1c extends q2c {
+public enum l1c extends p2c {
     public l1c() {
-        super("BogusComment", 42);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        jl1Var.q();
-        qzb qzbVar = new qzb();
-        qzbVar.e.append(jl1Var.f('>'));
-        a0cVar.g(qzbVar);
-        a0cVar.a(q2c.a);
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        if (jl1Var.k("--")) {
+            zzbVar.n.s();
+            zzbVar.c = p2c.i0;
+        } else if (jl1Var.l("DOCTYPE")) {
+            zzbVar.c = p2c.o0;
+        } else if (jl1Var.k("[CDATA[")) {
+            zzbVar.e();
+            zzbVar.c = p2c.E0;
+        } else {
+            zzbVar.m(this);
+            zzbVar.a(p2c.g0);
+        }
     }
 }

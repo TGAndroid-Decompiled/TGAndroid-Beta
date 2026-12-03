@@ -1,8 +1,13 @@
 package defpackage;
 
-import java.util.List;
-public interface sr7 {
-    void a(int i);
-
-    List b();
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class sr7 extends AsyncQueryHandler {
+    @Override
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
+    }
 }

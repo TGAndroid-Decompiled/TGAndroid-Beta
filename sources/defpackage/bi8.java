@@ -1,267 +1,73 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public class bi8 implements hi8 {
-    @Override
-    public CharSequence B(int i) {
-        return null;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class bi8 extends ImageView {
+    public static final int r = 0;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public llc e;
+    public final j63 f;
+    public ValueAnimator h;
+    public final PhotoViewer n;
+
+    public bi8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.n = photoViewer;
+        this.a = 0;
+        this.b = false;
+        this.c = false;
+        this.d = false;
+        this.f = j63.i;
+        setAlpha(0.0f);
     }
 
-    @Override
-    public int D(int i, pkc pkcVar) {
-        return -1;
-    }
-
-    @Override
-    public int G() {
-        return 0;
-    }
-
-    @Override
-    public boolean H() {
-        return true;
-    }
-
-    @Override
-    public boolean J() {
-        return false;
-    }
-
-    @Override
-    public boolean K() {
-        return this instanceof au1;
-    }
-
-    @Override
-    public ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public boolean N() {
-        return true;
-    }
-
-    @Override
-    public boolean O() {
-        return false;
-    }
-
-    @Override
-    public boolean P() {
-        return false;
-    }
-
-    @Override
-    public boolean Q() {
-        return this instanceof dab;
-    }
-
-    @Override
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override
-    public boolean T() {
-        return !(this instanceof vt1);
-    }
-
-    @Override
-    public final boolean U() {
-        return !(this instanceof xt1);
-    }
-
-    @Override
-    public t87 V() {
-        return null;
-    }
-
-    @Override
-    public long a() {
-        return 0L;
-    }
-
-    @Override
-    public boolean a0() {
-        return false;
-    }
-
-    @Override
-    public boolean b() {
-        return false;
-    }
-
-    @Override
-    public String c0() {
-        return null;
-    }
-
-    @Override
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean h() {
-        return !(this instanceof vt1);
-    }
-
-    @Override
-    public boolean i() {
-        return false;
-    }
-
-    @Override
-    public gr5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean l() {
-        return false;
-    }
-
-    @Override
-    public boolean o() {
-        return false;
-    }
-
-    @Override
-    public boolean p() {
-        return false;
-    }
-
-    @Override
-    public boolean q() {
-        return false;
-    }
-
-    @Override
-    public boolean s() {
-        return !(this instanceof ra2);
-    }
-
-    @Override
-    public boolean t() {
-        return !(this instanceof v62);
-    }
-
-    @Override
-    public HashMap u() {
-        return null;
-    }
-
-    @Override
-    public boolean v() {
-        return false;
-    }
-
-    @Override
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override
-    public int x() {
-        return -1;
-    }
-
-    @Override
-    public boolean y() {
-        return !(this instanceof n12);
-    }
-
-    @Override
-    public boolean z() {
-        return false;
-    }
-
-    @Override
-    public void A(int i) {
-    }
-
-    @Override
-    public void C() {
-    }
-
-    @Override
-    public void E(boolean z) {
-    }
-
-    @Override
-    public void F() {
-    }
-
-    @Override
-    public void I() {
-    }
-
-    @Override
-    public void W() {
-    }
-
-    @Override
-    public void X(int i) {
-    }
-
-    @Override
-    public void Y(bw1 bw1Var) {
-    }
-
-    @Override
-    public void Z(int i) {
-    }
-
-    @Override
-    public void b0(int i) {
-    }
-
-    @Override
-    public void c(pkc pkcVar) {
-    }
-
-    @Override
-    public void e() {
-    }
-
-    @Override
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override
-    public void j() {
-    }
-
-    @Override
-    public void m() {
-    }
-
-    @Override
-    public void n() {
-    }
-
-    @Override
-    public void r() {
-    }
-
-    @Override
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override
-    public void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void a() {
+        PhotoViewer photoViewer = this.n;
+        llc llcVar = photoViewer.G2;
+        if (llcVar != null && llcVar.U() != -9223372036854775807L) {
+            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
+            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
+            if (max2 <= 0.0f) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
+                }
+                setAlpha(0.0f);
+                return;
+            }
+            boolean c0 = photoViewer.G2.c0();
+            ValueAnimator valueAnimator2 = this.h;
+            if (c0) {
+                if (valueAnimator2 == null) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new lt7(this, (byte) 11));
+                    this.h.setDuration(max);
+                    this.h.setInterpolator(this.f);
+                    this.h.start();
+                    setAlpha(max2);
+                    return;
+                }
+                return;
+            }
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+                this.h = null;
+            }
+            setAlpha(max2);
+            return;
+        }
+        ValueAnimator valueAnimator3 = this.h;
+        if (valueAnimator3 != null) {
+            valueAnimator3.cancel();
+            this.h = null;
+        }
+        setAlpha(0.0f);
     }
 }

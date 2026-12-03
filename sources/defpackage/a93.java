@@ -31,7 +31,7 @@ public final class a93 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 a93 a93Var = new a93(dataSettingsActivity2, (byte) 1);
                 ol.e3(a93Var, 100L);
-                x71.d0(new oac(dataSettingsActivity2, a93Var, System.currentTimeMillis(), (byte) 1));
+                x71.d0(new nac(dataSettingsActivity2, a93Var, System.currentTimeMillis(), (byte) 1));
                 return;
         }
     }

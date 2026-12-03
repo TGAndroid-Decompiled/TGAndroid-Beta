@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface j37 {
-    void e(ul8 ul8Var, u07 u07Var);
+    void c(tl8 tl8Var, t07 t07Var, List list);
 }

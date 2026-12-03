@@ -22,7 +22,7 @@ public final class gp implements OnBackInvokedCallback {
                 ((np) obj).r();
                 return;
             case 1:
-                ((ku4) obj).invoke();
+                ((ju4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -38,23 +38,23 @@ public final class gp implements OnBackInvokedCallback {
                     return;
                 }
             case 3:
-                ((ohb) obj).L();
+                ((nhb) obj).L();
                 return;
             case 4:
-                hib hibVar = (hib) obj;
+                gib gibVar = (gib) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    hibVar.p();
+                    gibVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((aqc) obj).run();
+                ((zpc) obj).run();
                 return;
         }
     }

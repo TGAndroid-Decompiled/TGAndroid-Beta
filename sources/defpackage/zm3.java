@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public abstract class zm3 extends LinearLayout implements as7 {
+public abstract class zm3 extends LinearLayout implements zr7 {
     public final int a;
     public final af0 b;
     public final TextView c;
@@ -16,14 +16,14 @@ public abstract class zm3 extends LinearLayout implements as7 {
 
     public zm3(Context context) {
         super(context);
-        this.a = ygc.t0;
+        this.a = xgc.t0;
         setOrientation(1);
-        vub.h(xtb.a7, null, this);
+        uub.h(wtb.a7, null, this);
         ?? linearLayout = new LinearLayout(context);
         linearLayout.a = new Path();
         Paint paint = new Paint(1);
         linearLayout.b = paint;
-        paint.setColor(xtb.w0(null, xtb.d6, false));
+        paint.setColor(wtb.w0(null, wtb.d6, false));
         paint.setShadowLayer(ol.M(1.33f), 0.0f, ol.M(0.33f), 503316480);
         linearLayout.setWillNotDraw(false);
         linearLayout.setOrientation(1);
@@ -47,26 +47,26 @@ public abstract class zm3 extends LinearLayout implements as7 {
             }
         });
         a();
-        linearLayout.addView(af0Var, tye.r(130, 130, 49));
+        linearLayout.addView(af0Var, sye.r(130, 130, 49));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setGravity(17);
         textView.setTextSize(1, 18.0f);
-        vub.X(textView, xtb.G6, null);
+        uub.X(textView, wtb.G6, null);
         textView.setTypeface(ol.o());
-        linearLayout.addView(textView, tye.t(-1, -2, 49, 0, 6, 0, 0));
+        linearLayout.addView(textView, sye.t(-1, -2, 49, 0, 6, 0, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
-        vub.X(textView2, xtb.y6, null);
-        linearLayout.addView(textView2, tye.t(-1, -2, 49, 0, 7, 0, 0));
+        uub.X(textView2, wtb.y6, null);
+        linearLayout.addView(textView2, sye.t(-1, -2, 49, 0, 7, 0, 0));
         TextView textView3 = new TextView(context);
         this.e = textView3;
         textView3.setGravity(17);
-        textView3.setBackground(otb.f(xtb.Fi, 8.0f));
+        textView3.setBackground(ntb.f(wtb.Fi, 8.0f));
         textView3.setTextSize(1, 14.0f);
-        vub.X(textView3, xtb.Ji, null);
+        uub.X(textView3, wtb.Ji, null);
         textView3.setTypeface(ol.o());
         textView3.setPadding(ol.M(14.0f), ol.M(14.0f), ol.M(14.0f), ol.M(14.0f));
         textView3.setOnClickListener(new View.OnClickListener() {
@@ -84,17 +84,17 @@ public abstract class zm3 extends LinearLayout implements as7 {
                 }
             }
         });
-        linearLayout.addView(textView3, tye.t(-1, -2, 49, 0, 18, 0, 0));
-        addView((View) linearLayout, tye.o(-1, -2));
+        linearLayout.addView(textView3, sye.t(-1, -2, 49, 0, 18, 0, 0));
+        addView((View) linearLayout, sye.o(-1, -2));
         set(null);
     }
 
     public final void a() {
         TLRPC.Document document;
         int i = this.a;
-        TLRPC.TL_messages_stickerSet q0 = hw6.d0(i).q0("tg_placeholders_android");
+        TLRPC.TL_messages_stickerSet q0 = gw6.d0(i).q0("tg_placeholders_android");
         if (q0 == null) {
-            q0 = hw6.d0(i).o0("tg_placeholders_android");
+            q0 = gw6.d0(i).o0("tg_placeholders_android");
         }
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
         boolean z = true;
@@ -105,16 +105,16 @@ public abstract class zm3 extends LinearLayout implements as7 {
         }
         af0 af0Var = this.b;
         if (document != null) {
-            cmb d = mr3.d(document.thumbs, xtb.a7, 0.2f, false);
+            bmb d = mr3.d(document.thumbs, wtb.a7, 0.2f, false);
             if (d != null) {
                 d.e = 512;
                 d.f = 512;
             }
-            this.b.o(dr5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+            this.b.o(cr5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
             af0Var.getImageReceiver().M(2);
             return;
         }
-        hw6 d0 = hw6.d0(i);
+        gw6 d0 = gw6.d0(i);
         if (tL_messages_stickerSet != null) {
             z = false;
         }
@@ -124,7 +124,7 @@ public abstract class zm3 extends LinearLayout implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
+        if (i == ds7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
             a();
         }
     }
@@ -132,13 +132,13 @@ public abstract class zm3 extends LinearLayout implements as7 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        es7.f(this.a).b(this, es7.y0);
+        ds7.f(this.a).b(this, ds7.y0);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        es7.f(this.a).n(this, es7.y0);
+        ds7.f(this.a).n(this, ds7.y0);
     }
 
     public void set(TLRPC.RequestPeerType requestPeerType) {
@@ -147,18 +147,18 @@ public abstract class zm3 extends LinearLayout implements as7 {
         TextView textView2 = this.d;
         TextView textView3 = this.e;
         if (z) {
-            textView.setText(pf6.M0(2131747862, null));
-            textView2.setText(pf6.M0(2131747861, null));
+            textView.setText(of6.M0(2131747862, null));
+            textView2.setText(of6.M0(2131747861, null));
             textView3.setVisibility(0);
-            textView3.setText(pf6.M0(2131751709, null));
+            textView3.setText(of6.M0(2131751709, null));
         } else if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
-            textView.setText(pf6.M0(2131747860, null));
-            textView2.setText(pf6.M0(2131747859, null));
+            textView.setText(of6.M0(2131747860, null));
+            textView2.setText(of6.M0(2131747859, null));
             textView3.setVisibility(0);
-            textView3.setText(pf6.M0(2131751703, null));
+            textView3.setText(of6.M0(2131751703, null));
         } else {
-            textView.setText(pf6.M0(2131747858, null));
-            textView2.setText(pf6.M0(2131747857, null));
+            textView.setText(of6.M0(2131747858, null));
+            textView2.setText(of6.M0(2131747857, null));
             textView3.setVisibility(8);
         }
     }

@@ -51,7 +51,7 @@ public final class eo2 extends View {
     public final void b(float f) {
         int argb;
         float M = ol.M(6.0f);
-        float a = zze.a(((f - M) + (ol.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = yze.a(((f - M) + (ol.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         jo2 jo2Var = this.e;
         if (b != 1) {
@@ -95,7 +95,7 @@ public final class eo2 extends View {
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        e08.H1(max, height, strokeWidth, this.d, canvas);
+        d08.H1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override

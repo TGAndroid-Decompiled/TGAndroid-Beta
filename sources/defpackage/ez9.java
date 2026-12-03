@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.os.Bundle;
-public interface ez9 {
-    Bundle c();
+public interface ez9 extends e76 {
+    ap g();
 }

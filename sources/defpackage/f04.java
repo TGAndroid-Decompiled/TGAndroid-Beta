@@ -24,7 +24,7 @@ public final class f04 extends gt3 {
             return;
         }
         boolean z2 = true;
-        if (arrayList.size() > 3 && mka.o() != 0) {
+        if (arrayList.size() > 3 && lka.o() != 0) {
             z = false;
         } else {
             z = true;
@@ -114,19 +114,19 @@ public final class f04 extends gt3 {
         for (int i = 0; i < this.O.size(); i++) {
             h04 h04Var = (h04) this.O.get(i);
             om omVar = h04Var.c;
-            fr5[] fr5VarArr = h04Var.a;
+            er5[] er5VarArr = h04Var.a;
             if (omVar != null && (dmVar = (dm) o04Var.h1.get(omVar.getDocumentId())) != null && dmVar.k != null) {
                 dmVar.s(j);
                 ul ulVar = dmVar.k;
                 int i2 = this.L;
-                fr5 Q = ulVar.Q(fr5VarArr[i2], i2);
-                fr5VarArr[i2] = Q;
+                er5 Q = ulVar.Q(er5VarArr[i2], i2);
+                er5VarArr[i2] = Q;
                 Q.c = j;
                 dmVar.setAlpha(255);
                 Rect rect = ol.Q;
                 rect.set(h04Var.getPaddingLeft() + h04Var.getLeft(), h04Var.getPaddingTop(), h04Var.getRight() - h04Var.getPaddingRight(), h04Var.getMeasuredHeight() - h04Var.getPaddingBottom());
-                fr5VarArr[i2].d(rect);
-                int v0 = xtb.v0(xtb.G6, o04Var.H0);
+                er5VarArr[i2].d(rect);
+                int v0 = wtb.v0(wtb.G6, o04Var.H0);
                 if (v0 != o04Var.K1 || (porterDuffColorFilter = o04Var.J1) == null) {
                     o04Var.K1 = v0;
                     porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);

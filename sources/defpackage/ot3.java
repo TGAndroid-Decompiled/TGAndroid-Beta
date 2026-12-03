@@ -1,12 +1,12 @@
 package defpackage;
 public interface ot3 {
-    void I(int i, s37 s37Var);
+    void I(int i, r37 r37Var);
 
-    void N(int i, s37 s37Var, gl2 gl2Var);
+    void N(int i, r37 r37Var, gl2 gl2Var);
 
-    void h(int i, s37 s37Var, Exception exc);
+    void h(int i, r37 r37Var, Exception exc);
 
-    void n(int i, s37 s37Var, int i2);
+    void n(int i, r37 r37Var, int i2);
 
-    void y(int i, s37 s37Var);
+    void y(int i, r37 r37Var);
 }

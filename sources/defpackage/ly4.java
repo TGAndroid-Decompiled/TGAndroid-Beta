@@ -1,8 +1,25 @@
 package defpackage;
-public final class ly4 extends h43 {
-    public final String e;
 
-    public ly4(java.lang.String r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ly4.<init>(java.lang.String):void");
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ly4 implements d6b {
+    public final TaskCompletionSource a;
+
+    public ly4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override
+    public final boolean b(fb0 fb0Var) {
+        int i = fb0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(fb0Var.a);
+            return true;
+        }
+        return false;
     }
 }

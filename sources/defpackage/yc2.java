@@ -18,18 +18,18 @@ public final class yc2 implements Runnable {
     private final void a() {
         int i;
         k5 k5Var = (k5) this.d;
-        dda B = dda.B(k5Var.a);
+        cda B = cda.B(k5Var.a);
         ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
         if (arrayList != null && !arrayList.isEmpty()) {
-            pca pcaVar = (pca) arrayList.get(0);
-            t87 t87Var = (t87) z00.g(1, pcaVar.x);
-            pcaVar.G = t87Var.e1();
-            t87Var.k.params.put("final", "1");
+            oca ocaVar = (oca) arrayList.get(0);
+            s87 s87Var = (s87) z00.g(1, ocaVar.x);
+            ocaVar.G = s87Var.e1();
+            s87Var.k.params.put("final", "1");
             TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(t87Var.k);
-            if (!pcaVar.I && !pcaVar.J) {
-                pj7 a0 = pj7.a0(k5Var.a);
-                long j = pcaVar.a;
+            tL_messages_messages.messages.add(s87Var.k);
+            if (!ocaVar.I && !ocaVar.J) {
+                oj7 a0 = oj7.a0(k5Var.a);
+                long j = ocaVar.a;
                 if (this.b != 0) {
                     i = 1;
                 } else {
@@ -37,7 +37,7 @@ public final class yc2 implements Runnable {
                 }
                 a0.i1(-2, 0, i, j, 0L, tL_messages_messages, false);
             }
-            B.s0(pcaVar, true);
+            B.s0(ocaVar, true);
         }
     }
 

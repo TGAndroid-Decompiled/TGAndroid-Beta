@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPPendingCall;
-public final class kx2 implements as7 {
+public final class kx2 implements zr7 {
     public final byte a;
     public final Object b;
 
@@ -24,9 +24,9 @@ public final class kx2 implements as7 {
                 }
                 return;
             case 1:
-                osb osbVar = (osb) obj;
+                nsb nsbVar = (nsb) obj;
                 if (i == 263) {
-                    osbVar.getTextView().invalidate();
+                    nsbVar.getTextView().invalidate();
                     return;
                 }
                 return;
@@ -34,16 +34,16 @@ public final class kx2 implements as7 {
                 ((cy0) obj).invalidate();
                 return;
             case 3:
-                q59 q59Var = (q59) obj;
-                if (objArr.length > 1 && objArr[1] == q59Var.k2) {
-                    q59Var.y0();
+                p59 p59Var = (p59) obj;
+                if (objArr.length > 1 && objArr[1] == p59Var.k2) {
+                    p59Var.y0();
                     return;
                 }
                 return;
             case 4:
-                bqb bqbVar = (bqb) obj;
+                aqb aqbVar = (aqb) obj;
                 if (i == 257) {
-                    ol.d3(new ocb(bqbVar, (byte) 17));
+                    ol.d3(new ncb(aqbVar, (byte) 17));
                     return;
                 }
                 return;
@@ -51,8 +51,8 @@ public final class kx2 implements as7 {
                 VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
                 return;
             default:
-                s0d s0dVar = (s0d) obj;
-                if (!s0dVar.r && (waVar = s0dVar.a) != null) {
+                r0d r0dVar = (r0d) obj;
+                if (!r0dVar.r && (waVar = r0dVar.a) != null) {
                     waVar.g3.O(true);
                     return;
                 }

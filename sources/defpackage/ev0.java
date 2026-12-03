@@ -32,7 +32,7 @@ public final class ev0 implements Runnable {
                         ow0.t(i, kw0Var, mw0Var, "phone_requested", jSONObject);
                         return;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return;
                     }
                 }
@@ -44,7 +44,7 @@ public final class ev0 implements Runnable {
                     ow0.t(i, kw0Var, mw0Var, "write_access_requested", jSONObject2);
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
         }

@@ -1,88 +1,108 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-public final class yrf {
-    public static final yrf c = new yrf();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final sfd a = new sfd((byte) 2);
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class yrf extends sof implements RandomAccess {
+    public static final yrf d = new yrf(new Object[0], 0, false);
+    public Object[] b;
+    public int c;
 
-    public final bsf a(Class cls) {
-        boolean z;
-        bsf j;
-        Class cls2;
-        Charset charset = mqf.a;
-        if (cls != null) {
-            ConcurrentHashMap concurrentHashMap = this.b;
-            bsf bsfVar = (bsf) concurrentHashMap.get(cls);
-            if (bsfVar == null) {
-                Class cls3 = csf.a;
-                if (!dqf.class.isAssignableFrom(cls) && (cls2 = csf.a) != null && !cls2.isAssignableFrom(cls)) {
-                    of6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-                    return null;
-                }
-                asf zzb = ((irf) this.a.a).zzb(cls);
-                if ((zzb.d & 2) == 2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    if (dqf.class.isAssignableFrom(cls)) {
-                        j = new urf(csf.c, xpf.a, zzb.a);
-                    } else {
-                        lsf lsfVar = csf.b;
-                        wpf wpfVar = xpf.b;
-                        if (wpfVar != null) {
-                            j = new urf(lsfVar, wpfVar, zzb.a);
-                        } else {
-                            knb.g("Protobuf runtime is not correctly loaded.");
-                            return null;
-                        }
-                    }
-                } else if (dqf.class.isAssignableFrom(cls)) {
-                    if (zzb.a() - 1 != 1) {
-                        int i = wrf.a;
-                        erf erfVar = grf.b;
-                        lsf lsfVar2 = csf.c;
-                        wpf wpfVar2 = xpf.a;
-                        int i2 = krf.a;
-                        j = trf.j(zzb, erfVar, lsfVar2, wpfVar2);
-                    } else {
-                        int i3 = wrf.a;
-                        erf erfVar2 = grf.b;
-                        lsf lsfVar3 = csf.c;
-                        int i4 = krf.a;
-                        j = trf.j(zzb, erfVar2, lsfVar3, null);
-                    }
-                } else if (zzb.a() - 1 != 1) {
-                    int i5 = wrf.a;
-                    crf crfVar = grf.a;
-                    lsf lsfVar4 = csf.b;
-                    wpf wpfVar3 = xpf.b;
-                    if (wpfVar3 != null) {
-                        int i6 = krf.a;
-                        j = trf.j(zzb, crfVar, lsfVar4, wpfVar3);
-                    } else {
-                        knb.g("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    int i7 = wrf.a;
-                    crf crfVar2 = grf.a;
-                    lsf lsfVar5 = csf.b;
-                    int i8 = krf.a;
-                    j = trf.j(zzb, crfVar2, lsfVar5, null);
-                }
-                bsf bsfVar2 = (bsf) concurrentHashMap.putIfAbsent(cls, j);
-                if (bsfVar2 == null) {
-                    return j;
-                }
-                return bsfVar2;
+    public yrf(Object[] objArr, int i, boolean z) {
+        super(z);
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            int i3 = i + 1;
+            Object[] objArr = this.b;
+            if (i2 < objArr.length) {
+                System.arraycopy(objArr, i, objArr, i3, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[my6.y(i2, 3, 2, 1)];
+                System.arraycopy(objArr, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
+                this.b = objArr2;
             }
-            return bsfVar;
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
         }
-        h7d.j("messageType");
+        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        xt3.g(z00.h(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final kqf zzg(int i) {
+        if (i >= this.c) {
+            return new yrf(Arrays.copyOf(this.b, i), this.c, true);
+        }
+        yf8.d();
         return null;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

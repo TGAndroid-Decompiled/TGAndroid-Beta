@@ -25,45 +25,45 @@ public final class dm3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.dm3.run():void");
     }
 
-    public dm3(n27 n27Var, o27 o27Var, int i, m27 m27Var, boolean z) {
+    public dm3(m27 m27Var, n27 n27Var, int i, l27 l27Var, boolean z) {
         this.a = (byte) 2;
-        this.f = n27Var;
-        this.c = o27Var;
+        this.f = m27Var;
+        this.c = n27Var;
         this.b = i;
-        this.e = m27Var;
+        this.e = l27Var;
         this.d = z;
     }
 
-    public dm3(zg7 zg7Var, TLRPC.Chat chat, boolean z, int i, un1 un1Var) {
+    public dm3(yg7 yg7Var, TLRPC.Chat chat, boolean z, int i, un1 un1Var) {
         this.a = (byte) 3;
-        this.f = zg7Var;
+        this.f = yg7Var;
         this.c = chat;
         this.d = z;
         this.b = i;
         this.e = un1Var;
     }
 
-    public dm3(m28 m28Var, j68 j68Var, int i, boolean z, st5 st5Var) {
+    public dm3(l28 l28Var, i68 i68Var, int i, boolean z, rt5 rt5Var) {
         this.a = (byte) 4;
-        this.f = m28Var;
-        this.c = j68Var;
+        this.f = l28Var;
+        this.c = i68Var;
         this.b = i;
         this.d = z;
-        this.e = st5Var;
+        this.e = rt5Var;
     }
 
-    public dm3(dda ddaVar, TLObject tLObject, pca pcaVar, boolean z, int i) {
+    public dm3(cda cdaVar, TLObject tLObject, oca ocaVar, boolean z, int i) {
         this.a = (byte) 5;
-        this.f = ddaVar;
+        this.f = cdaVar;
         this.e = tLObject;
-        this.c = pcaVar;
+        this.c = ocaVar;
         this.d = z;
         this.b = i;
     }
 
-    public dm3(lfc lfcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public dm3(kfc kfcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.f = lfcVar;
+        this.f = kfcVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

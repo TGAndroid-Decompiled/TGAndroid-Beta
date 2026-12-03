@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class mj9 extends n35 {
+public final class mj9 implements m39 {
 }

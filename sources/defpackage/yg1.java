@@ -29,19 +29,19 @@ public final class yg1 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                k11.u(context, pf6.M0(2131752473, null));
+                k11.u(context, of6.M0(2131752473, null));
                 return;
             case 1:
-                xtb.J(context, false);
+                wtb.J(context, false);
                 return;
             case 2:
-                new rh5(context).show();
+                new qh5(context).show();
                 return;
             case 3:
-                me5.k(context);
+                le5.k(context);
                 return;
             case 4:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 return;
             case 5:
                 Activity X = ol.X(context);
@@ -55,7 +55,7 @@ public final class yg1 implements Runnable {
                 return;
             case 6:
                 if (Build.VERSION.SDK_INT >= 28) {
-                    handler = yz8.a(Looper.getMainLooper());
+                    handler = xz8.a(Looper.getMainLooper());
                 } else {
                     handler = new Handler(Looper.getMainLooper());
                 }
@@ -65,7 +65,7 @@ public final class yg1 implements Runnable {
                 new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new yg1(context, (byte) 8));
                 return;
             case 8:
-                und.b(context, new pc((byte) 1), und.a, false);
+                tnd.b(context, new pc((byte) 1), tnd.a, false);
                 return;
             case 9:
                 k11.u(context, "https://promote.telegram.org/guidelines");
@@ -86,54 +86,54 @@ public final class yg1 implements Runnable {
                 k11.u(context, "https://promote.telegram.org/guidelines");
                 return;
             case 15:
-                new rh5(context).show();
+                new qh5(context).show();
                 return;
             case 16:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 return;
             case 17:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 return;
             case 18:
-                k11.u(context, pf6.M0(2131747448, null));
+                k11.u(context, of6.M0(2131747448, null));
                 return;
             case 19:
-                k11.u(context, pf6.M0(2131744662, null));
+                k11.u(context, of6.M0(2131744662, null));
                 return;
             case 20:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 return;
             case 21:
-                k11.u(context, pf6.M0(2131744687, null));
+                k11.u(context, of6.M0(2131744687, null));
                 return;
             case 22:
                 Activity X2 = ol.X(context);
                 if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, j86.g1(10)));
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, i86.g1(10)));
                     return;
                 }
                 return;
             case 23:
                 Activity X3 = ol.X(context);
                 if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, j86.g1(9)));
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, i86.g1(9)));
                     return;
                 }
                 return;
             case 24:
-                new rh5(context).show();
+                new qh5(context).show();
                 return;
             case 25:
-                k11.w(context, pf6.M0(2131743835, null), false);
+                k11.w(context, of6.M0(2131743835, null), false);
                 return;
             case 26:
-                k11.w(context, pf6.M0(2131743835, null), false);
+                k11.w(context, of6.M0(2131743835, null), false);
                 return;
             case 27:
-                new bxc(context.getApplicationContext(), 2131232839, 46, new rc((byte) 10));
+                new axc(context.getApplicationContext(), 2131232839, 46, new rc((byte) 10));
                 return;
             case 28:
-                k11.u(context, pf6.M0(2131742487, null));
+                k11.u(context, of6.M0(2131742487, null));
                 return;
             default:
                 z.d(context);

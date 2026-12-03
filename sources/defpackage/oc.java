@@ -16,7 +16,7 @@ public final class oc extends Drawable {
     public final Object c;
     public final Object d;
 
-    public oc(int i, stb stbVar, Context context, boolean z) {
+    public oc(int i, rtb rtbVar, Context context, boolean z) {
         String str;
         this.a = (byte) 3;
         if (z) {
@@ -24,11 +24,11 @@ public final class oc extends Drawable {
         } else {
             str = "BoostLevel";
         }
-        this.c = new nqb(pf6.G(i, str, new Object[0]), 12.0f, ol.o());
+        this.c = new mqb(of6.G(i, str, new Object[0]), 12.0f, ol.o());
         Drawable e = z00.e(context, 2131231983);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new gq8(xtb.Ck, xtb.Dk, -1, -1, stbVar);
+        this.d = new fq8(wtb.Ck, wtb.Dk, -1, -1, rtbVar);
     }
 
     public final void a() {
@@ -82,7 +82,7 @@ public final class oc extends Drawable {
             case 2:
                 Paint paint2 = (Paint) obj3;
                 ld2 ld2Var = (ld2) obj2;
-                int v = xtb.v(xtb.v0(xtb.ra, ld2Var.gc), xtb.p1(0.5f, xtb.v0(xtb.y6, ld2Var.gc)));
+                int v = wtb.v(wtb.v0(wtb.ra, ld2Var.gc), wtb.p1(0.5f, wtb.v0(wtb.y6, ld2Var.gc)));
                 int[] iArr = (int[]) obj;
                 if (v != iArr[0]) {
                     int alpha = paint2.getAlpha();
@@ -98,13 +98,13 @@ public final class oc extends Drawable {
                 RectF rectF = ol.P;
                 float f = centerY;
                 rectF.set(i, f - (ol.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (ol.M(18.33f) / 2.0f) + f);
-                gq8 gq8Var = (gq8) obj3;
-                gq8Var.e(rectF);
-                canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), gq8Var.f);
+                fq8 fq8Var = (fq8) obj3;
+                fq8Var.e(rectF);
+                canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), fq8Var.f);
                 Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(ol.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + ol.M(3.33f) + i), (int) ny6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
+                drawable3.setBounds(ol.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + ol.M(3.33f) + i), (int) my6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
                 drawable3.draw(canvas);
-                ((nqb) obj).c(ol.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
+                ((mqb) obj).c(ol.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
                 return;
         }
     }
@@ -138,7 +138,7 @@ public final class oc extends Drawable {
                 return ((Drawable) this.b).getIntrinsicWidth();
             case 3:
                 float intrinsicWidth = ((Drawable) this.b).getIntrinsicWidth() * 0.875f;
-                return (int) (((nqb) this.c).j() + intrinsicWidth + ol.M(9.66f));
+                return (int) (((mqb) this.c).j() + intrinsicWidth + ol.M(9.66f));
             default:
                 return super.getIntrinsicWidth();
         }
@@ -191,7 +191,7 @@ public final class oc extends Drawable {
                 invalidateSelf();
                 return;
             case 2:
-                ((Paint) this.d).setAlpha(xtb.p1(i / 255.0f, ((int[]) obj2)[0]));
+                ((Paint) this.d).setAlpha(wtb.p1(i / 255.0f, ((int[]) obj2)[0]));
                 return;
             default:
                 return;

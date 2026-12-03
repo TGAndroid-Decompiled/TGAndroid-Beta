@@ -1,39 +1,37 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class i0b implements View.OnClickListener {
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public final class i0b implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final m0b b;
+    public final l0b b;
 
-    public i0b(m0b m0bVar, byte b) {
+    public i0b(l0b l0bVar, byte b) {
         this.a = b;
-        this.b = m0bVar;
+        this.b = l0bVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        m0b m0bVar = this.b;
+        l0b l0bVar = this.b;
         switch (b) {
             case 0:
-                CharSequence text = m0bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
+                l0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l0bVar.d(l0bVar.b0);
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float x = z00.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
+                l0bVar.A0 = x;
+                FrameLayout frameLayout = l0bVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(l0bVar.A0);
+                l0bVar.invalidate();
                 return;
             default:
-                if (m0bVar.P.getVisibility() == 0 && (onClickListener = m0bVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
+                l0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l0bVar.d(l0bVar.b0);
                 return;
         }
     }

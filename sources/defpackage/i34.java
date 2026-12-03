@@ -46,7 +46,7 @@ public final class i34 implements View.OnClickListener {
                 }
                 return;
             case 1:
-                up8 up8Var = j34Var.r;
+                tp8 tp8Var = j34Var.r;
                 TextView textView = j34Var.n;
                 TextView textView2 = j34Var.h;
                 if (textView2 != null && textView2.getVisibility() == 0 && textView2.isEnabled()) {
@@ -55,8 +55,8 @@ public final class i34 implements View.OnClickListener {
                 } else if (textView != null && textView.getVisibility() == 0 && textView.isEnabled()) {
                     textView.performClick();
                     return;
-                } else if (up8Var != null && up8Var.getVisibility() == 0 && up8Var.w.isEnabled()) {
-                    up8Var.performClick();
+                } else if (tp8Var != null && tp8Var.getVisibility() == 0 && tp8Var.w.isEnabled()) {
+                    tp8Var.performClick();
                     return;
                 } else {
                     return;
@@ -96,7 +96,7 @@ public final class i34 implements View.OnClickListener {
                         TLRPC.StickerSet stickerSet4 = j34Var.x.b;
                         tL_inputStickerSetID2.id = stickerSet4.id;
                         tL_inputStickerSetID2.access_hash = stickerSet4.access_hash;
-                        TLRPC.TL_messages_stickerSet n0 = hw6.d0(i2).n0(tL_inputStickerSetID2, true);
+                        TLRPC.TL_messages_stickerSet n0 = gw6.d0(i2).n0(tL_inputStickerSetID2, true);
                         if (n0 != null && n0.set != null) {
                             e eVar = r44Var2.Z1;
                             if (eVar == null) {
@@ -105,8 +105,8 @@ public final class i34 implements View.OnClickListener {
                             o04.z0(eVar, n0, true, null, new xx3(j34Var, (byte) 8));
                             return;
                         }
-                        es7.f(i2).b(j34Var, 65);
-                        hw6 d0 = hw6.d0(i2);
+                        ds7.f(i2).b(j34Var, 65);
+                        gw6 d0 = gw6.d0(i2);
                         j34Var.s = tL_inputStickerSetID2;
                         d0.n0(tL_inputStickerSetID2, false);
                         return;
@@ -133,7 +133,7 @@ public final class i34 implements View.OnClickListener {
                         TLRPC.StickerSet stickerSet5 = j34Var.x.b;
                         tL_inputStickerSetID3.id = stickerSet5.id;
                         tL_inputStickerSetID3.access_hash = stickerSet5.access_hash;
-                        TLRPC.TL_messages_stickerSet n02 = hw6.d0(i4).n0(tL_inputStickerSetID3, true);
+                        TLRPC.TL_messages_stickerSet n02 = gw6.d0(i4).n0(tL_inputStickerSetID3, true);
                         if (n02 != null && n02.set != null) {
                             e eVar2 = r44Var3.Z1;
                             if (eVar2 == null) {
@@ -143,13 +143,13 @@ public final class i34 implements View.OnClickListener {
                             c24 c24Var = new c24(j34Var, n02, (byte) 2);
                             Pattern pattern = o04.L1;
                             if (eVar3.getFragmentView() != null) {
-                                hw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), n02, null, 0, eVar3, null, true, true, c24Var, false);
+                                gw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), n02, null, 0, eVar3, null, true, true, c24Var, false);
                                 return;
                             }
                             return;
                         }
-                        es7.f(i4).b(j34Var, 65);
-                        hw6 d02 = hw6.d0(i4);
+                        ds7.f(i4).b(j34Var, 65);
+                        gw6 d02 = gw6.d0(i4);
                         j34Var.w = tL_inputStickerSetID3;
                         d02.n0(tL_inputStickerSetID3, false);
                         return;

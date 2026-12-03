@@ -1,8 +1,8 @@
 package defpackage;
 public final class r74 {
-    public final f29 a;
+    public final e29 a;
 
-    public r74(f29 f29Var) {
-        this.a = f29Var;
+    public r74(e29 e29Var) {
+        this.a = e29Var;
     }
 }

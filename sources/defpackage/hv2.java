@@ -2,20 +2,20 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
-public final class hv2 implements sda {
+public final class hv2 implements rda {
     public final AtomicReference a;
 
-    public hv2(yda ydaVar) {
-        this.a = new AtomicReference(ydaVar);
+    public hv2(xda xdaVar) {
+        this.a = new AtomicReference(xdaVar);
     }
 
     @Override
     public final Iterator iterator() {
-        sda sdaVar = (sda) this.a.getAndSet(null);
-        if (sdaVar != null) {
-            return sdaVar.iterator();
+        rda rdaVar = (rda) this.a.getAndSet(null);
+        if (rdaVar != null) {
+            return rdaVar.iterator();
         }
-        knb.g("This sequence can be consumed only once.");
+        jnb.g("This sequence can be consumed only once.");
         return null;
     }
 }

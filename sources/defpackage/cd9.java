@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public interface cd9 {
-    void b(View view);
-
-    void c();
+public abstract class cd9 {
+    public abstract boolean a(int i, int i2);
 }

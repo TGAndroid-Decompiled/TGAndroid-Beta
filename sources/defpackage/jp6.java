@@ -1,50 +1,20 @@
 package defpackage;
+public final class jp6 extends wxb {
+    public final bx6 e;
 
-import j$.util.Objects;
-public final class jp6 extends qr4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
-
-    public jp6(xxb xxbVar, Object obj, Object obj2) {
-        super(xxbVar);
-        this.f = obj;
-        this.g = obj2;
+    public jp6(bx6 bx6Var) {
+        this.e = bx6Var;
     }
 
     @Override
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
+    public final vxb m(int i, vxb vxbVar, long j) {
+        vxbVar.b(vxb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        vxbVar.j = true;
+        return vxbVar;
     }
 
     @Override
-    public final uxb f(int i, uxb uxbVar, boolean z) {
-        this.e.f(i, uxbVar, z);
-        if (Objects.equals(uxbVar.b, this.g) && z) {
-            uxbVar.b = h;
-        }
-        return uxbVar;
-    }
-
-    @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        if (Objects.equals(l, this.g)) {
-            return h;
-        }
-        return l;
-    }
-
-    @Override
-    public final wxb m(int i, wxb wxbVar, long j) {
-        this.e.m(i, wxbVar, j);
-        if (Objects.equals(wxbVar.a, this.f)) {
-            wxbVar.a = wxb.p;
-        }
-        return wxbVar;
+    public final int o() {
+        return 1;
     }
 }

@@ -1,159 +1,117 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewParent;
-public final class nub extends mc9 {
-    public final byte f3;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+public final class nub extends FrameLayout implements otb {
+    public final pwb a;
+    public final e4a b;
+    public final tqb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final ThemeActivity r;
 
-    public nub(Context context) {
+    public nub(ThemeActivity themeActivity, Context context) {
         super(context);
-        this.f3 = (byte) 12;
+        qo5 qo5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        e4a e4aVar = new e4a(context);
+        this.b = e4aVar;
+        e4aVar.setReportChanges(true);
+        e4aVar.setSeparatorsCount(19);
+        e4aVar.setDelegate(new xc9(this, (byte) 15));
+        e4aVar.setImportantForAccessibility(2);
+        addView(e4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = d21.a;
+        tqb tqbVar = new tqb(context);
+        this.c = tqbVar;
+        tqbVar.setBackground(wtb.L0(false));
+        tqbVar.f(of6.M0(2131751789, null), lka.C0, false);
+        tqbVar.setOnClickListener(new fya(this, (byte) 16));
+        qo5Var = ((e) themeActivity).parentLayout;
+        pwb pwbVar = new pwb(context, qo5Var, 0);
+        this.a = pwbVar;
+        pwbVar.setImportantForAccessibility(4);
+        addView(pwbVar, sye.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final Integer a1(int i) {
-        switch (this.f3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.a1(i);
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Mj));
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int w0 = wtb.w0(null, wtb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(lka.R0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.f3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-                return;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = lka.R0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.f3) {
-            case 3:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            case 10:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
-                return super.requestChildRectangleOnScreen(view, rect, z);
-            default:
-                return super.requestChildRectangleOnScreen(view, rect, z);
+    public final void updateColors() {
+        e4a e4aVar = this.b;
+        if (e4aVar == null) {
+            return;
         }
-    }
-
-    @Override
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.f3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
+        try {
+            int w0 = wtb.w0(null, wtb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                e4aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
-    }
-
-    @Override
-    public final void v0(View view, View view2) {
-        switch (this.f3) {
-            case 3:
-                if (view instanceof fn8) {
-                    super.v0(view, view2);
-                    return;
-                }
-                return;
-            case 10:
-                if (view instanceof fn8) {
-                    super.v0(view, view2);
-                    return;
-                }
-                return;
-            default:
-                super.v0(view, view2);
-                return;
-        }
-    }
-
-    public nub(Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.f3 = b;
     }
 }

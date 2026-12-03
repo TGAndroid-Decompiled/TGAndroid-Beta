@@ -1,71 +1,74 @@
 package defpackage;
 
-import android.graphics.Rect;
-import java.util.Arrays;
-public final class itc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class itc implements nkb {
+    public static final o63 e;
+    public final c38 a = new c38();
+    public final c38 b = new c38();
+    public final htc c;
+    public Inflater d;
 
-    public static int a(int[] iArr, int i) {
-        if (i >= 0 && i < iArr.length) {
-            return iArr[i];
-        }
-        return iArr[0];
+    static {
+        gs5 gs5Var = is5.b;
+        e = new o63(-9223372036854775807L, -9223372036854775807L, se9.e);
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
-    }
-
-    public final void b(ze1 ze1Var, boolean z, Rect rect, int[] iArr) {
+    public itc(List list) {
+        String[] split;
         int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (ze1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
+        htc htcVar = new htc();
+        this.c = htcVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = gic.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                htcVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = htcVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        amd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
                     }
-                    i6 = (i6 << 4) | ze1Var.f(4);
+                    iArr[i2] = i;
                 }
-                i = i6 & 3;
-                if (i6 < 4) {
-                    i2 = width;
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    amd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
                 } else {
-                    i2 = i6 >> 2;
+                    try {
+                        htcVar.g = Integer.parseInt(split3[0]);
+                        htcVar.h = Integer.parseInt(split3[1]);
+                        htcVar.d = true;
+                    } catch (RuntimeException e3) {
+                        amd.g("VobsubParser", "Parsing IDX failed", e3);
+                    }
                 }
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                    continue;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
             }
-            i4 = i3 * width;
-            ze1Var.c();
         }
+    }
+
+    @Override
+    public final void E(byte[] r26, int r27, int r28, defpackage.mkb r29, defpackage.kv2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.itc.E(byte[], int, int, mkb, kv2):void");
+    }
+
+    @Override
+    public final int K() {
+        return 2;
+    }
+
+    @Override
+    public final dkb s(int i, int i2, byte[] bArr) {
+        return cn9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

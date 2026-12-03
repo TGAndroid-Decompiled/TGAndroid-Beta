@@ -27,7 +27,7 @@ public final class bf3 implements Runnable {
 
     @Override
     public final void run() {
-        fua fuaVar;
+        eua euaVar;
         d94 d94Var;
         cn0 cn0Var;
         byte b = this.a;
@@ -35,7 +35,7 @@ public final class bf3 implements Runnable {
         switch (b) {
             case 0:
                 lf3 lf3Var = (lf3) obj;
-                if (lf3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (fuaVar = lf3Var.i) != null && fuaVar.b && (d94Var = lf3Var.a) != null) {
+                if (lf3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (euaVar = lf3Var.i) != null && euaVar.b && (d94Var = lf3Var.a) != null) {
                     d94Var.h.c(10, null).b();
                     return;
                 }
@@ -60,7 +60,7 @@ public final class bf3 implements Runnable {
                 ((qm3) obj).updateColors();
                 return;
             case 5:
-                ((xec) obj).updateColors();
+                ((wec) obj).updateColors();
                 return;
             case 6:
                 ((l9) obj).updateColors();
@@ -71,13 +71,13 @@ public final class bf3 implements Runnable {
             case 8:
                 Bundle bundle = new Bundle();
                 rl3 rl3Var = ((cl3) obj).a;
-                bundle.putLong("user_id", ygc.h(rl3.F0(rl3Var)).e());
+                bundle.putLong("user_id", xgc.h(rl3.F0(rl3Var)).e());
                 bundle.putBoolean("my_profile", true);
                 rl3Var.presentFragment(new ProfileActivity(bundle, null));
                 return;
             case 9:
                 rl3 rl3Var2 = ((fl3) obj).I0;
-                rl3Var2.showDialog(new dq8((e) rl3Var2, 9, true));
+                rl3Var2.showDialog(new cq8((e) rl3Var2, 9, true));
                 rl3Var2.A0.setIsEditing(false);
                 rl3Var2.d5(false);
                 return;
@@ -92,13 +92,13 @@ public final class bf3 implements Runnable {
                 ol.e3(sl3Var.f, 3000L);
                 return;
             case 12:
-                ((u2a) obj).W(false);
+                ((t2a) obj).W(false);
                 return;
             case 13:
-                s2a s2aVar = (s2a) obj;
-                kj4 kj4Var = s2aVar.B0;
-                if (kj4Var != null) {
-                    ((wi3) kj4Var).i(false, null, s2aVar.z0, s2aVar.A0);
+                r2a r2aVar = (r2a) obj;
+                jj4 jj4Var = r2aVar.B0;
+                if (jj4Var != null) {
+                    ((wi3) jj4Var).i(false, null, r2aVar.z0, r2aVar.A0);
                     return;
                 }
                 return;
@@ -118,10 +118,10 @@ public final class bf3 implements Runnable {
                 wn3Var.w = null;
                 Choreographer.getInstance().removeFrameCallback(wn3Var);
                 wn3Var.G = 0L;
-                dyc dycVar = (dyc) wn3Var;
-                fyc fycVar = dycVar.M;
-                if (fycVar.d == dycVar) {
-                    fycVar.h();
+                cyc cycVar = (cyc) wn3Var;
+                eyc eycVar = cycVar.M;
+                if (eycVar.d == cycVar) {
+                    eycVar.h();
                     return;
                 }
                 return;
@@ -138,7 +138,7 @@ public final class bf3 implements Runnable {
                 ((jv3) obj).a();
                 return;
             case 20:
-                ol.u1(((gaa) obj).b.getEditText());
+                ol.u1(((faa) obj).b.getEditText());
                 return;
             case 21:
                 ((nw3) obj).e();
@@ -197,7 +197,7 @@ public final class bf3 implements Runnable {
                             tL_messages_setTyping.flags |= 1;
                         }
                         tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
-                        tL_messages_setTyping.peer = zg7.s1(wx3Var.b).j1(wx3Var.J);
+                        tL_messages_setTyping.peer = yg7.s1(wx3Var.b).j1(wx3Var.J);
                         ConnectionsManager.getInstance(wx3Var.b).sendRequest(tL_messages_setTyping, null);
                         wx3Var.r = 0;
                         wx3Var.w = null;
@@ -210,7 +210,7 @@ public final class bf3 implements Runnable {
                         wx3Var.s = 0L;
                         arrayList2.clear();
                         arrayList.clear();
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                 }
                 wx3Var.E = null;

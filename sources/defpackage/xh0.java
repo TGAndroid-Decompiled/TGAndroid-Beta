@@ -14,9 +14,9 @@ public final class xh0 extends rb3 {
 
     public final boolean h(rb3 rb3Var) {
         ByteBuffer byteBuffer;
-        w2f.f(!rb3Var.getFlag(1073741824));
-        w2f.f(!rb3Var.hasSupplementalData());
-        w2f.f(!rb3Var.isEndOfStream());
+        v2f.f(!rb3Var.getFlag(1073741824));
+        v2f.f(!rb3Var.hasSupplementalData());
+        v2f.f(!rb3Var.isEndOfStream());
         if (i()) {
             if (this.s < this.w) {
                 ByteBuffer byteBuffer2 = rb3Var.c;

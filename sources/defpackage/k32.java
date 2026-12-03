@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
+public final class k32 implements ora, pra, vx4, uw4, md, jic, e93, oic, ks2 {
     public final byte a;
 
     public k32(byte b) {
@@ -53,12 +53,12 @@ public final class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
     }
 
     @Override
-    public final boolean c(ls6 ls6Var) {
+    public final boolean c(ks6 ks6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(ls6Var);
+                return ChatAttachAlertPhotoLayout.L1.containsValue(ks6Var);
         }
     }
 
@@ -112,7 +112,7 @@ public final class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
     }
 
     @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -126,7 +126,7 @@ public final class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
     public final Object g(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
         if (num.intValue() == 0) {
-            return pf6.H(',', "Stars", num2.intValue());
+            return of6.H(',', "Stars", num2.intValue());
         }
         return String.valueOf(num2);
     }
@@ -154,7 +154,7 @@ public final class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:
-                rra rraVar = q32.c0;
+                qra qraVar = q32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

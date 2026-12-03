@@ -1,105 +1,100 @@
 package defpackage;
 
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class s7a extends lz0 implements as7 {
-    public final int O1;
-    public final t2b P1;
-    public final HashSet Q1;
-    public final r94 R1;
-    public final FrameLayout S1;
-    public final a61 T1;
-    public cy5 U1;
-    public final y25 V1;
-    public final y25 W1;
-    public lfc X1;
-    public fu5 Y1;
-    public boolean Z1;
-    public int a2;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class s7a extends FrameLayout {
+    public final int a;
+    public final oc0 b;
+    public final af0 c;
+    public final TextView d;
+    public ViewPropertyAnimator e;
 
-    public s7a(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.g71 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s7a.<init>(org.telegram.ui.ActionBar.e, long, int, g71):void");
+    public s7a(Activity activity, int i) {
+        super(activity);
+        this.a = i;
+        this.b = new oc0((rtb) null);
+        af0 af0Var = new af0(activity);
+        this.c = af0Var;
+        af0Var.setRoundRadius(ol.M(15.0f));
+        addView(af0Var, sye.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setTypeface(ol.o());
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, sye.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(wtb.p1(0.85f, -1));
+        addView(textView2, sye.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
+        textView2.setText(ol.G2(of6.M0(2131748550, null), false, ol.M(2.6666667f), ol.M(0.33f), 1.0f, 2131232249));
+        set(null);
     }
 
-    @Override
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, false, new rn8(this, (byte) 19), this.H0);
-        this.X1 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return pf6.M0(2131750200, null);
-    }
-
-    public final void T0() {
-        this.j1.setPadding(ol.M(9.0f) + this.Y1.a + this.s0, 0, ol.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
-        fu5 fu5Var = this.Y1;
-        int i = fu5Var.a;
-        int i2 = this.s0;
-        int i3 = fu5Var.d;
-        this.S1.setPadding(i + i2, 0, fu5Var.c + i2, i3);
-    }
-
-    public final boolean U0() {
-        mc9 mc9Var = this.j1;
-        if (mc9Var != null && mc9Var.H) {
-            for (int i = 0; i < mc9Var.getChildCount(); i++) {
-                if (mc9Var.getChildAt(i) instanceof ln4) {
-                    return true;
-                }
-            }
+    public final void a(boolean z, boolean z2) {
+        ViewPropertyAnimator viewPropertyAnimator = this.e;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+            this.e = null;
         }
-        return false;
-    }
-
-    @Override
-    public final e9d V(e9d e9dVar) {
-        this.Y1 = ol.I0(e9dVar, false);
-        T0();
-        return e9d.b;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lfc lfcVar;
-        if (i == es7.H3 && (lfcVar = this.X1) != null) {
-            lfcVar.O(true);
-            if (U0()) {
-                this.P1.a();
+        float f = 0.0f;
+        int i = 0;
+        if (z2) {
+            setVisibility(0);
+            ViewPropertyAnimator animate = animate();
+            if (z) {
+                f = 1.0f;
             }
+            ViewPropertyAnimator duration = animate.alpha(f).setInterpolator(j63.h).withEndAction(new q88((byte) 11, this, z)).setDuration(320L);
+            this.e = duration;
+            duration.start();
+            return;
         }
-    }
-
-    @Override
-    public final void dismiss() {
-        es7.f(this.a).n(this, es7.H3);
-        super.dismiss();
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            y25 y25Var = this.V1;
-            if (y25Var != null) {
-                y25Var.a(xtb.v0(xtb.d6, this.H0));
-            }
-            y25 y25Var2 = this.W1;
-            if (y25Var2 != null) {
-                y25Var2.a(xtb.v0(xtb.a7, this.H0));
-            }
-            int v0 = xtb.v0(xtb.a7, this.H0);
-            if (this.Z1 && v0 == this.a2) {
-                return;
-            }
-            this.Z1 = true;
-            this.a2 = v0;
-            o0(v0);
-        } catch (Exception e) {
-            ve4.g(e, true);
+        if (!z) {
+            i = 8;
         }
+        setVisibility(i);
+        if (z) {
+            f = 1.0f;
+        }
+        setAlpha(f);
+    }
+
+    public void set(TLRPC.InputPeer inputPeer) {
+        long m;
+        String str;
+        int i = this.a;
+        if (inputPeer == null) {
+            m = xgc.h(i).e();
+        } else {
+            m = uh3.m(inputPeer);
+        }
+        int i2 = (m > 0L ? 1 : (m == 0L ? 0 : -1));
+        TextView textView = this.d;
+        af0 af0Var = this.c;
+        oc0 oc0Var = this.b;
+        if (i2 >= 0) {
+            TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(m));
+            oc0Var.q(X1);
+            af0Var.g(X1, oc0Var);
+            textView.setText(lhc.r(X1));
+            return;
+        }
+        TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-m));
+        oc0Var.p(M0);
+        af0Var.g(M0, oc0Var);
+        if (M0 == null) {
+            str = "";
+        } else {
+            str = M0.title;
+        }
+        textView.setText(str);
     }
 }

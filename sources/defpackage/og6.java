@@ -1,32 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-public final class og6 extends uoa {
-    public final vg6 x2;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class og6 extends m8 {
+    public final ug6 o;
 
-    public og6(vg6 vg6Var, Context context, moa moaVar, vg6 vg6Var2, ng6 ng6Var, stb stbVar) {
-        super(context, 0L, moaVar, 0, null, null, null, 8, 0, vg6Var2, ng6Var, 0, stbVar, null);
-        this.x2 = vg6Var;
+    public og6(ug6 ug6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = ug6Var;
     }
 
     @Override
-    public final boolean H() {
-        return true;
-    }
-
-    @Override
-    public final int I0() {
-        return 32;
-    }
-
-    @Override
-    public final int Z0() {
-        return 3;
-    }
-
-    @Override
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.x2.T0;
+    public final void dismiss() {
+        d(true);
+        this.o.P0 = null;
     }
 }

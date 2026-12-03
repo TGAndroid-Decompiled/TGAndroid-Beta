@@ -1,25 +1,26 @@
 package defpackage;
-public final class ny5 extends vfc {
-    public final Object b;
-    public boolean c;
+public abstract class ny5 {
+    public static final Integer a;
 
-    public ny5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.c) {
-            this.c = true;
-            return this.b;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        v95.m();
-        return null;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }
