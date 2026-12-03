@@ -316,7 +316,7 @@ public final class ul4 implements jic {
                         l65Var = null;
                     }
                     if (l65Var == null) {
-                        gy7.u(context2, i18, stbVar, c41Var, tL_error3, bool);
+                        gy7.v(context2, i18, stbVar, c41Var, tL_error3, bool);
                         return;
                     }
                     List<l65> list2 = l65Var.g;
@@ -325,7 +325,7 @@ public final class ul4 implements jic {
                     }
                     for (l65 l65Var3 : list2) {
                         if (l65Var3.e != 3) {
-                            gy7.t(context2, i18, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
+                            gy7.u(context2, i18, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
                             return;
                         }
                     }
@@ -333,7 +333,7 @@ public final class ul4 implements jic {
                     return;
                 } catch (Exception e) {
                     ve4.g(e, true);
-                    gy7.t(context2, i18, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
+                    gy7.u(context2, i18, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", Boolean.valueOf(z));
                     return;
                 }
         }

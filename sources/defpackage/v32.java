@@ -53,7 +53,7 @@ public final class v32 extends l22 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(qf6.M0(2131745376, null));
+        setHeaderTitle(qf6.M0(2131745375, null));
         this.L.g1(0, 0);
     }
 

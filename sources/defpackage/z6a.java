@@ -35,7 +35,7 @@ public final class z6a implements jic {
                 if (!c7aVar.Q1) {
                     if (TextUtils.isEmpty(c7aVar.h2) && !c7aVar.Y1) {
                         lfcVar.V();
-                        cec c = cec.c(1, 2131232034, qf6.M0(2131744247, null));
+                        cec c = cec.c(1, 2131232034, qf6.M0(2131744246, null));
                         c.r = true;
                         arrayList.add(c);
                         lfcVar.U();

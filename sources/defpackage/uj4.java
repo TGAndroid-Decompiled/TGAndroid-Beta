@@ -158,12 +158,12 @@ public final class uj4 extends FrameLayout implements ptb, as7, ta4 {
             CharSequence charSequence = null;
             if (u87Var.r4()) {
                 if (u87Var.b1) {
-                    return qf6.M0(2131744899, null);
+                    return qf6.M0(2131744898, null);
                 }
                 if (u87Var.U0) {
-                    return qf6.M0(2131744900, null);
+                    return qf6.M0(2131744899, null);
                 }
-                return qf6.M0(2131744901, null);
+                return qf6.M0(2131744900, null);
             }
             SpannableStringBuilder[] spannableStringBuilderArr = t0;
             if (spannableStringBuilderArr[i] == null) {

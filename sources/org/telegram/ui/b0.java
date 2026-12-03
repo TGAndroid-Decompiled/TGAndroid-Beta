@@ -90,11 +90,11 @@ public final class b0 extends lc9 {
             if (i == premiumPreviewFragment.s) {
                 ((hj5) view).setText(qf6.M0(2131746710, null));
             } else if (i == premiumPreviewFragment.H) {
-                ((hj5) view).setText(qf6.M0(2131745063, null));
+                ((hj5) view).setText(qf6.M0(2131745062, null));
             } else if (i == premiumPreviewFragment.showAdsRow) {
                 TLRPC.UserFull Y1 = premiumPreviewFragment.getMessagesController().Y1(premiumPreviewFragment.getUserConfig().e());
                 qqb qqbVar = (qqb) view;
-                String M0 = qf6.M0(2131745065, null);
+                String M0 = qf6.M0(2131745064, null);
                 if (Y1 != null && !Y1.sponsored_enabled) {
                     z2 = false;
                 }
@@ -109,7 +109,7 @@ public final class b0 extends lc9 {
             }
             grbVar2.setFixedSize(0);
             if (i == premiumPreviewFragment.I) {
-                grbVar2.setText(pl.F2(pl.P2(qf6.M0(2131745064, null), -1, 0, new rj8(this, (byte) 6), null), true));
+                grbVar2.setText(pl.F2(pl.P2(qf6.M0(2131745063, null), -1, 0, new rj8(this, (byte) 6), null), true));
             } else if (i == premiumPreviewFragment.E) {
                 if (premiumPreviewFragment.h0) {
                     grbVar2.setText(qf6.M0(2131746709, null));

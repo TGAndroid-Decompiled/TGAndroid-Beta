@@ -113,7 +113,7 @@ public final class p1 implements Runnable {
                                     pl.g(str2);
                                     if (pl.E3()) {
                                         if (str2.startsWith("@")) {
-                                            zt2.v(null, 2131743304, c41.b0(eVar), 2131623994, 36);
+                                            zt2.v(null, 2131743303, c41.b0(eVar), 2131623994, 36);
                                         } else if (!str2.startsWith("#") && !str2.startsWith("$")) {
                                             zt2.v(null, 2131748664, c41.b0(eVar), 2131623994, 36);
                                         } else {
@@ -166,9 +166,8 @@ public final class p1 implements Runnable {
                         animatorSet.playTogether(ObjectAnimator.ofFloat(x22Var, d22Var, 0.0f, 400.0f));
                         x22Var.S3.setDuration(400L);
                         x22Var.S3.setStartDelay(20L);
-                        Float valueOf = Float.valueOf(0.0f);
                         d22Var.getClass();
-                        d22Var.a(x22Var, valueOf);
+                        d22Var.c(x22Var, 0.0f);
                         x22Var.S3.start();
                         nva nvaVar = x22Var.R3;
                         if (nvaVar != null) {

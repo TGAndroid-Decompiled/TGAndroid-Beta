@@ -86,10 +86,10 @@ public final class lyc implements Runnable {
             case 4:
                 nzc nzcVar = (nzc) this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nzcVar.getResourceProvider(), nzcVar.getParentActivity());
-                alertDialog$Builder.a.S = qf6.M0(2131742766, null);
-                alertDialog$Builder.a.U = qf6.M0(2131742769, null);
+                alertDialog$Builder.a.S = qf6.M0(2131742765, null);
+                alertDialog$Builder.a.U = qf6.M0(2131742768, null);
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                alertDialog$Builder.j(qf6.M0(2131742771, null), new o98(nzcVar, (c) this.d, (k65) this.c, (byte) 23));
+                alertDialog$Builder.j(qf6.M0(2131742770, null), new o98(nzcVar, (c) this.d, (k65) this.c, (byte) 23));
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
@@ -206,10 +206,10 @@ public final class lyc implements Runnable {
                         iw6.d0(i3).f2(bf0Var2, "Utya3D", "😎", "130_130");
                         int i7 = wtb.j5;
                         TextView b = t6f.b(context, 20.0f, i7, true, stbVar);
-                        ep9.p(b, 17, null, 2131742486);
+                        ep9.p(b, 17, null, 2131742485);
                         i6.addView(b, sye.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
                         TextView b2 = t6f.b(context, 14.0f, i7, false, null);
-                        ep9.p(b2, 17, null, 2131742487);
+                        ep9.p(b2, 17, null, 2131742486);
                         i6.addView(b2, sye.t(-1, -2, 49, 32, 0, 32, 24));
                         b61 i8 = zzb.i(24, stbVar, context, true);
                         i8.setText(qf6.M0(2131747968, null));

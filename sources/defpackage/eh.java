@@ -160,7 +160,7 @@ public final class eh implements bv7, jr5, k01, gj7, pj, bc9, mp3, ac6, sg6, nd,
                         if (locale == null) {
                             locale = Locale.getDefault();
                         }
-                        D0.r = qf6.k(D0.O0(2131742308, "formatterMonthOnly", null), "MMMM", locale);
+                        D0.r = qf6.k(D0.O0(2131742307, "formatterMonthOnly", null), "MMMM", locale);
                     }
                 }
             }
@@ -192,7 +192,7 @@ public final class eh implements bv7, jr5, k01, gj7, pj, bc9, mp3, ac6, sg6, nd,
         Object obj = this.c;
         switch (b) {
             case 6:
-                ((ContactsActivity) obj).l0(view, i2, i);
+                ((ContactsActivity) obj).k0(view, i2, i);
                 return;
             default:
                 rm7 rm7Var = (rm7) obj;

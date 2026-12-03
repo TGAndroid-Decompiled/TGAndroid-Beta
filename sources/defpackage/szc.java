@@ -117,7 +117,7 @@ public final class szc extends FrameLayout {
                 uub.x(bf0Var, K, wtb.Fi, this.a, PorterDuff.Mode.SRC_IN);
             }
             bf0Var.setImageDrawable(new qo2(this.e, getContext().getResources().getDrawable(2131231836).mutate()));
-            textView.setText(qf6.M0(2131742733, null));
+            textView.setText(qf6.M0(2131742732, null));
             rzcVar.c(str, z);
             imageView.setVisibility(8);
         } else {

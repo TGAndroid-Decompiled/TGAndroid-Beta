@@ -45,7 +45,7 @@ public final class pl6 extends AnimatedPhoneNumberEditText {
                     tl6Var.c.setEditText(this);
                     tl6Var.c.setDispatchBackWhenEmpty(true);
                     if (sl6Var.F == 2) {
-                        sl6.n(sl6Var, qf6.M0(2131742401, null));
+                        sl6.n(sl6Var, qf6.M0(2131742400, null));
                         return;
                     }
                     return;

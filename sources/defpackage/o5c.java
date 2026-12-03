@@ -235,7 +235,7 @@ public final class o5c extends nh3 {
                 this.N1 = wtb.d9;
                 this.O1 = wtb.c9;
                 this.P1 = "Unhide";
-                this.Q1 = 2131743523;
+                this.Q1 = 2131743522;
                 this.R1 = wtb.y1;
             } else {
                 this.M1 = true;

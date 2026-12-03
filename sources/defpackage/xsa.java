@@ -104,7 +104,7 @@ public class xsa extends View {
             } else if (i == 2) {
                 unVar2.t(qf6.M0(2131750644, null), true, true);
             } else if (i == 3) {
-                unVar2.t(qf6.M0(2131742496, null), true, true);
+                unVar2.t(qf6.M0(2131742495, null), true, true);
             }
         }
         unVar.t("", true, true);
@@ -299,7 +299,7 @@ public class xsa extends View {
             M = pl.M(48.0f);
             this.Q = M;
         } else if (b == 0) {
-            this.P = (int) Math.min(textPaint.measureText(qf6.M0(2131744361, null)) + pl.M(88.0f), View.MeasureSpec.getSize(i));
+            this.P = (int) Math.min(textPaint.measureText(qf6.M0(2131744360, null)) + pl.M(88.0f), View.MeasureSpec.getSize(i));
             M = pl.M(48.0f);
             this.Q = M;
         } else {

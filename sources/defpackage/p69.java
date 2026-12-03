@@ -48,7 +48,7 @@ public final class p69 implements ValueAnimator.AnimatorUpdateListener {
             TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
             pc0Var.q(X1);
             if (mhc.D(X1)) {
-                str2 = qf6.M0(2131745614, null);
+                str2 = qf6.M0(2131745613, null);
                 pc0Var.f(1);
                 pc0Var.p = 0.75f;
                 imageReceiver = imageReceiver2;

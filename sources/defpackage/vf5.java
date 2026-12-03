@@ -509,14 +509,14 @@ public class vf5 extends FrameLayout implements ptb {
                     this.d[i13].k(qf6.M0(2131748620, null));
                 } else if (i13 == 1) {
                     uub.W(this.d[i13], wtb.hh, null);
-                    this.d[i13].k(qf6.M0(2131744984, null));
+                    this.d[i13].k(qf6.M0(2131744983, null));
                     this.d[i13].setDrawablePadding(pl.M(2.0f));
                 } else if (i13 == 2) {
                     uub.W(this.d[i13], wtb.jh, null);
-                    this.d[i13].k(qf6.M0(2131742993, null));
+                    this.d[i13].k(qf6.M0(2131742992, null));
                 } else if (i13 == 3) {
                     uub.W(this.d[i13], wtb.gh, null);
-                    this.d[i13].k(qf6.M0(2131742492, null));
+                    this.d[i13].k(qf6.M0(2131742491, null));
                 }
                 ura uraVar4 = this.d[i13];
                 boolean z5 = qf6.a0;
@@ -817,9 +817,9 @@ public class vf5 extends FrameLayout implements ptb {
         if (accessibilityNodeInfo.isEnabled()) {
             TLRPC.GroupCallParticipant groupCallParticipant = this.G;
             if (groupCallParticipant.muted && !groupCallParticipant.can_self_unmute) {
-                i = 2131742866;
+                i = 2131742865;
             } else {
-                i = 2131742929;
+                i = 2131742928;
             }
             accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(i, null)));
         }

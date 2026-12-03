@@ -110,7 +110,7 @@ public final class i09 extends lc9 {
                     hj5Var.setText(qf6.M0(2131747618, null));
                     return;
                 } else if (i == k09Var.R) {
-                    hj5Var.setText(qf6.M0(2131742915, null));
+                    hj5Var.setText(qf6.M0(2131742914, null));
                     return;
                 } else {
                     return;
@@ -121,13 +121,13 @@ public final class i09 extends lc9 {
                 i2 = ((e) k09Var).currentAccount;
                 SharedPreferences sharedPreferences = ah7.s1(i2).Z3;
                 if (i == k09Var.Y) {
-                    osbVar.b(qf6.M0(2131745816, null), false);
+                    osbVar.b(qf6.M0(2131745815, null), false);
                     uub.X(osbVar.getTextView(), wtb.q7, stbVar);
                     return;
                 }
                 uub.X(osbVar.getTextView(), wtb.G6, stbVar);
                 if (i == k09Var.H) {
-                    String string = sharedPreferences.getString(a10.i("sound_", p), qf6.M0(2131744993, null));
+                    String string = sharedPreferences.getString(a10.i("sound_", p), qf6.M0(2131744992, null));
                     long j3 = sharedPreferences.getLong("sound_document_id_" + p, 0L);
                     if (j3 != 0) {
                         TLRPC.Document c = k09Var.getMediaDataController().A0.c(j3);
@@ -140,38 +140,38 @@ public final class i09 extends lc9 {
                     } else if (string.equals("NoSound")) {
                         string = qf6.M0(2131747869, null);
                     } else if (string.equals("Default")) {
-                        string = qf6.M0(2131744993, null);
+                        string = qf6.M0(2131744992, null);
                     }
-                    osbVar.c(qf6.M0(2131744996, null), string, false, true);
+                    osbVar.c(qf6.M0(2131744995, null), string, false, true);
                     return;
                 } else if (i == k09Var.S) {
                     String string2 = sharedPreferences.getString(a10.i("ringtone_", p), qf6.M0(2131751556, null));
                     if (string2.equals("NoSound")) {
                         string2 = qf6.M0(2131747869, null);
                     }
-                    osbVar.c(qf6.M0(2131742877, null), string2, false, false);
+                    osbVar.c(qf6.M0(2131742876, null), string2, false, false);
                     return;
                 } else if (i == k09Var.I) {
                     int g = x07.g("vibrate_", p, sharedPreferences, 0);
                     if (g != 0 && g != 4) {
                         if (g == 1) {
-                            String M02 = qf6.M0(2131743253, null);
-                            String M03 = qf6.M0(2131745079, null);
+                            String M02 = qf6.M0(2131743252, null);
+                            String M03 = qf6.M0(2131745078, null);
                             if (k09Var.J == -1 && k09Var.K == -1) {
                                 z2 = false;
                             }
                             osbVar.c(M02, M03, false, z2);
                             return;
                         } else if (g == 2) {
-                            String M04 = qf6.M0(2131743253, null);
-                            String M05 = qf6.M0(2131743251, null);
+                            String M04 = qf6.M0(2131743252, null);
+                            String M05 = qf6.M0(2131743250, null);
                             if (k09Var.J == -1 && k09Var.K == -1) {
                                 z2 = false;
                             }
                             osbVar.c(M04, M05, false, z2);
                             return;
                         } else if (g == 3) {
-                            String M06 = qf6.M0(2131743253, null);
+                            String M06 = qf6.M0(2131743252, null);
                             String M07 = qf6.M0(2131748466, null);
                             if (k09Var.J == -1 && k09Var.K == -1) {
                                 z2 = false;
@@ -182,8 +182,8 @@ public final class i09 extends lc9 {
                             return;
                         }
                     }
-                    String M08 = qf6.M0(2131743253, null);
-                    String M09 = qf6.M0(2131743252, null);
+                    String M08 = qf6.M0(2131743252, null);
+                    String M09 = qf6.M0(2131743251, null);
                     if (k09Var.J == -1 && k09Var.K == -1) {
                         z2 = false;
                     }
@@ -215,8 +215,8 @@ public final class i09 extends lc9 {
                     int g3 = x07.g("smart_max_count_", p, sharedPreferences, 2);
                     int g4 = x07.g("smart_delay_", p, sharedPreferences, 180);
                     if (g3 == 0) {
-                        String M010 = qf6.M0(2131745013, null);
-                        String M011 = qf6.M0(2131745012, null);
+                        String M010 = qf6.M0(2131745012, null);
+                        String M011 = qf6.M0(2131745011, null);
                         if (k09Var.K == -1) {
                             z2 = false;
                         }
@@ -224,8 +224,8 @@ public final class i09 extends lc9 {
                         return;
                     }
                     String G = qf6.G(g4 / 60, "Minutes", new Object[0]);
-                    String M012 = qf6.M0(2131745013, null);
-                    String a0 = qf6.a0("SmartNotificationsInfo", null, 2131745011, Integer.valueOf(g3), G);
+                    String M012 = qf6.M0(2131745012, null);
+                    String a0 = qf6.a0("SmartNotificationsInfo", null, 2131745010, Integer.valueOf(g3), G);
                     if (k09Var.K == -1) {
                         z2 = false;
                     }
@@ -235,19 +235,19 @@ public final class i09 extends lc9 {
                     int g5 = x07.g("calls_vibrate_", p, sharedPreferences, 0);
                     if (g5 != 0 && g5 != 4) {
                         if (g5 == 1) {
-                            osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131745079, null), false, true);
+                            osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131745078, null), false, true);
                             return;
                         } else if (g5 == 2) {
-                            osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131743251, null), false, true);
+                            osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131743250, null), false, true);
                             return;
                         } else if (g5 == 3) {
-                            osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131748466, null), false, true);
+                            osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131748466, null), false, true);
                             return;
                         } else {
                             return;
                         }
                     }
-                    osbVar.c(qf6.M0(2131743253, null), qf6.M0(2131743252, null), false, true);
+                    osbVar.c(qf6.M0(2131743252, null), qf6.M0(2131743251, null), false, true);
                     return;
                 } else {
                     return;
@@ -270,7 +270,7 @@ public final class i09 extends lc9 {
                         return;
                     }
                 } else if (i == k09Var.U) {
-                    grbVar.setText(qf6.M0(2131742880, null));
+                    grbVar.setText(qf6.M0(2131742879, null));
                     return;
                 } else {
                     return;
@@ -385,7 +385,7 @@ public final class i09 extends lc9 {
                     if (k09Var.b0 || (sharedPreferences4.contains("EnableAllStories") && sharedPreferences4.getBoolean("EnableAllStories", true))) {
                         z3 = true;
                     }
-                    uqbVar.f(qf6.M0(2131744385, null), sharedPreferences4.getBoolean(i12, z3), true);
+                    uqbVar.f(qf6.M0(2131744384, null), sharedPreferences4.getBoolean(i12, z3), true);
                     return;
                 } else {
                     return;

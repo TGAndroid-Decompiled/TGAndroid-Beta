@@ -2242,7 +2242,7 @@ public abstract class wtb {
                     } else {
                         M02 = qf6.M0(2131753775, "AutoNightModeOff");
                     }
-                    b02.J(2131623938, M02, qf6.M0(2131745208, "Settings"), 5000, false, new ox8(eVar, (byte) 7)).j();
+                    b02.J(2131623938, M02, qf6.M0(2131745207, "Settings"), 5000, false, new ox8(eVar, (byte) 7)).j();
                 } catch (Exception e10) {
                     ve4.g(e10, true);
                 }

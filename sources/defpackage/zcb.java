@@ -326,7 +326,7 @@ public final class zcb {
         if (adbVar.b) {
             float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
             if (this == zcbVarArr[0]) {
-                String M0 = qf6.M0(2131745052, null);
+                String M0 = qf6.M0(2131745051, null);
                 adbVar.w = adb.a(i, textPaint, M0);
                 adbVar.h = ((adbVar.H + i2) + topPadding) - pl.O(0.3f);
                 adbVar.n = (adbVar.G + i) - textPaint.measureText(M0);

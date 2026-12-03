@@ -98,7 +98,7 @@ public abstract class ip6 extends FrameLayout {
         l.setBackground(f0);
         uub.j(l, f0, null, K, null);
         l.setPadding(pl.M(28.0f), 0, pl.M(28.0f), 0);
-        l.setText(qf6.M0(2131745659, null).toUpperCase());
+        l.setText(qf6.M0(2131745658, null).toUpperCase());
         uub.X(l, i3, null);
         l.setGravity(17);
         frameLayout.addView(l, sye.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));

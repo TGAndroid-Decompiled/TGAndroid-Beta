@@ -38,26 +38,26 @@ public final class sj6 implements Runnable {
                     return;
                 } else if (tL_error != null && (str = tL_error.text) != null) {
                     if (str.contains("PHONE_NUMBER_INVALID")) {
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, null));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, null));
                         return;
                     } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
                         if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
                             vj6Var.c(true);
                             tl6Var.J1(0, true, null, true);
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                             return;
                         } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, null));
+                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, null));
                             return;
                         } else if (tL_error.code != -1000) {
-                            String M0 = qf6.M0(2131745783, null);
+                            String M0 = qf6.M0(2131745782, null);
                             tl6Var.z1(M0, qf6.M0(2131751062, null) + "\n" + tL_error.text);
                             return;
                         } else {
                             return;
                         }
                     } else {
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                         return;
                     }
                 } else {
@@ -72,20 +72,20 @@ public final class sj6 implements Runnable {
                     String str2 = tL_error.text;
                     if (str2 != null) {
                         if (str2.contains("PHONE_NUMBER_INVALID")) {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, null));
                         } else if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
                             if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
                                 vj6Var.c(true);
                                 tl6Var2.J1(0, true, null, true);
-                                tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, null));
+                                tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
                             } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                                tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, null));
+                                tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, null));
                             } else if (tL_error.code != -1000) {
-                                String M02 = qf6.M0(2131745783, null);
+                                String M02 = qf6.M0(2131745782, null);
                                 tl6Var2.z1(M02, qf6.M0(2131751062, null) + "\n" + tL_error.text);
                             }
                         } else {
-                            tl6Var2.z1(qf6.M0(2131745783, null), qf6.M0(2131748929, null));
+                            tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131748929, null));
                         }
                     }
                 }

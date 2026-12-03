@@ -66,7 +66,7 @@ public class u39 extends ly0 {
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(pl.o());
-        textView2.setText(qf6.M0(2131745161, null));
+        textView2.setText(qf6.M0(2131745160, null));
         textView2.setOnClickListener(new w29(this, context, (byte) 1));
         linearLayout.addView(textView2, sye.t(-1, 48, 80, 16, 15, 16, 3));
         if (z) {
@@ -75,7 +75,7 @@ public class u39 extends ly0 {
             textView3.setPadding(pl.M(34.0f), 0, pl.M(34.0f), 0);
             textView3.setGravity(17);
             textView3.setTextSize(1, 14.0f);
-            textView3.setText(qf6.M0(2131745171, null));
+            textView3.setText(qf6.M0(2131745170, null));
             textView3.setOnClickListener(new w29(str2, context, (byte) 2));
             linearLayout.addView(textView3, sye.t(-1, 48, 80, 16, 3, 16, 16));
         }

@@ -132,7 +132,7 @@ public final class lk1 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 cw1Var4.getClass();
                 if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
-                    rj.t0(qf6.M0(2131745015, null), cw1Var4);
+                    rj.t0(qf6.M0(2131745014, null), cw1Var4);
                     return;
                 } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
                     rj.t0(qf6.M0(2131753940, null), cw1Var4);

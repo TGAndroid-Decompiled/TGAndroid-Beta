@@ -71,7 +71,7 @@ public final class lt8 extends TextView {
                 }
                 super.onDraw(canvas);
                 if (kqcVar.P) {
-                    canvas.drawText(qf6.M0(2131742876, null), getWidth() / 2, (int) ((getHeight() / 2) - ((lt8Var.getPaint().ascent() + lt8Var.getPaint().descent()) / 2.0f)), lt8Var.getPaint());
+                    canvas.drawText(qf6.M0(2131742875, null), getWidth() / 2, (int) ((getHeight() / 2) - ((lt8Var.getPaint().ascent() + lt8Var.getPaint().descent()) / 2.0f)), lt8Var.getPaint());
                     return;
                 }
                 return;

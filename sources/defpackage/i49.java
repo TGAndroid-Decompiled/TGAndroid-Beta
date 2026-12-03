@@ -29,7 +29,7 @@ public final class i49 extends FrameLayout {
         textView2.setTypeface(pl.o());
         textView2.setGravity(17);
         textView2.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-        textView2.setText(qf6.M0(2131743515, null));
+        textView2.setText(qf6.M0(2131743514, null));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(620756991);
         gradientDrawable.setCornerRadius(pl.M(13.0f));

@@ -130,13 +130,13 @@ public final class tfb extends View {
 
     public final void c(float f, int i) {
         if (i == 2131232394) {
-            setContentDescription(qf6.M0(2131744170, null));
+            setContentDescription(qf6.M0(2131744169, null));
         } else if (i == 2131232170) {
-            setContentDescription(qf6.M0(2131744168, null));
+            setContentDescription(qf6.M0(2131744167, null));
         } else if (i == 2131232168) {
-            setContentDescription(qf6.M0(2131744158, null));
+            setContentDescription(qf6.M0(2131744157, null));
         } else if (i == 2131232167) {
-            setContentDescription(qf6.M0(2131744166, null));
+            setContentDescription(qf6.M0(2131744165, null));
         }
         Drawable[] drawableArr = this.n;
         Drawable drawable = drawableArr[0];

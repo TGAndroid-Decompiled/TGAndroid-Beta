@@ -78,41 +78,41 @@ public final class uwb extends e implements as7 {
                     char charAt = str.charAt(i);
                     if (i == 0 && charAt >= '0' && charAt <= '9') {
                         if (z) {
-                            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745215, null), null);
+                            rj.r0(this, qf6.M0(2131743826, null), qf6.M0(2131745214, null), null);
                             return false;
                         }
-                        f0(wtb.p7, qf6.M0(2131745215, null));
+                        f0(wtb.p7, qf6.M0(2131745214, null));
                         return false;
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         if (z) {
-                            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745218, null), null);
+                            rj.r0(this, qf6.M0(2131743826, null), qf6.M0(2131745217, null), null);
                             return false;
                         }
-                        f0(wtb.p7, qf6.M0(2131745218, null));
+                        f0(wtb.p7, qf6.M0(2131745217, null));
                         return false;
                     }
                 }
             } else {
-                f0(wtb.p7, qf6.M0(2131745218, null));
+                f0(wtb.p7, qf6.M0(2131745217, null));
                 return false;
             }
         }
         if (str != null && str.length() >= 5) {
             if (str.length() > 64) {
                 if (z) {
-                    rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745217, null), null);
+                    rj.r0(this, qf6.M0(2131743826, null), qf6.M0(2131745216, null), null);
                     return false;
                 }
-                f0(wtb.p7, qf6.M0(2131745217, null));
+                f0(wtb.p7, qf6.M0(2131745216, null));
                 return false;
             }
             if (!z) {
                 TLRPC.TL_theme tL_theme = this.L;
                 if (str.equals((tL_theme == null || (r11 = tL_theme.slug) == null) ? "" : "")) {
-                    f0(wtb.w6, qf6.a0("SetUrlAvailable", null, 2131745221, str));
+                    f0(wtb.w6, qf6.a0("SetUrlAvailable", null, 2131745220, str));
                     return true;
                 }
-                f0(wtb.F6, qf6.M0(2131745220, null));
+                f0(wtb.F6, qf6.M0(2131745219, null));
                 this.E = str;
                 ieb iebVar2 = new ieb(this, str, (byte) 15);
                 this.F = iebVar2;
@@ -120,10 +120,10 @@ public final class uwb extends e implements as7 {
             }
             return true;
         } else if (z) {
-            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131745216, null), null);
+            rj.r0(this, qf6.M0(2131743826, null), qf6.M0(2131745215, null), null);
             return false;
         } else {
-            f0(wtb.p7, qf6.M0(2131745216, null));
+            f0(wtb.p7, qf6.M0(2131745215, null));
             return false;
         }
     }
@@ -241,7 +241,7 @@ public final class uwb extends e implements as7 {
         this.b.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         this.b.setInputType(163872);
         this.b.setImeOptions(6);
-        this.b.setHint(qf6.M0(2131743813, null));
+        this.b.setHint(qf6.M0(2131743812, null));
         uub.v(this.b, i4, null);
         this.b.setCursorSize(pl.M(20.0f));
         this.b.setCursorWidth(1.5f);
@@ -305,7 +305,7 @@ public final class uwb extends e implements as7 {
         this.a.setSingleLine(true);
         this.a.setInputType(163872);
         this.a.setImeOptions(6);
-        this.a.setHint(qf6.M0(2131745214, null));
+        this.a.setHint(qf6.M0(2131745213, null));
         uub.v(this.a, i4, null);
         this.a.setCursorSize(pl.M(20.0f));
         this.a.setCursorWidth(1.5f);
@@ -355,9 +355,9 @@ public final class uwb extends e implements as7 {
         uub.C(this.d.getTextView(), wtb.K6, null);
         grb grbVar3 = this.d;
         if (z) {
-            grbVar3.setText(pl.U2(qf6.M0(2131743822, null)));
+            grbVar3.setText(pl.U2(qf6.M0(2131743821, null)));
         } else {
-            SpannableStringBuilder U2 = pl.U2(qf6.M0(2131743781, null));
+            SpannableStringBuilder U2 = pl.U2(qf6.M0(2131743780, null));
             this.H = U2;
             grbVar3.setText(U2);
         }
@@ -375,12 +375,12 @@ public final class uwb extends e implements as7 {
             qub M2 = uub.M(wtb.i6);
             osbVar.setBackground(L0);
             uub.j(osbVar, L0, M, M2, null);
-            this.h.b(qf6.M0(2131743438, null), false);
+            this.h.b(qf6.M0(2131743437, null), false);
             linearLayout2.addView(this.h, sye.o(-1, -2));
             this.h.setOnClickListener(new aob(this, context, (byte) 3));
             grb grbVar5 = new grb(context);
             this.n = grbVar5;
-            grbVar5.setText(pl.U2(qf6.M0(2131743437, null)));
+            grbVar5.setText(pl.U2(qf6.M0(2131743436, null)));
             uub.Z(this.n, context, 2131231236, i5);
             linearLayout2.addView(this.n, sye.o(-1, -2));
         } else {
@@ -443,7 +443,7 @@ public final class uwb extends e implements as7 {
             return;
         }
         if (this.b.length() == 0) {
-            rj.r0(this, qf6.M0(2131743827, null), qf6.M0(2131743814, null), null);
+            rj.r0(this, qf6.M0(2131743826, null), qf6.M0(2131743813, null), null);
             return;
         }
         boolean z = this.I;

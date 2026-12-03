@@ -404,10 +404,10 @@ public final class q57 extends lc9 implements as7 {
                 if (!sharedPreferences.getBoolean("inlinegeo_" + this.x0.id, false) && (cw1Var = this.H0) != null && cw1Var.getParentActivity() != null) {
                     TLRPC.User user2 = this.x0;
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.H0.getParentActivity());
-                    String M0 = qf6.M0(2131745136, null);
+                    String M0 = qf6.M0(2131745135, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745137, null);
+                    qdVar.U = qf6.M0(2131745136, null);
                     boolean[] zArr = new boolean[1];
                     q57Var = this;
                     alertDialog$Builder.j(qf6.M0(2131747545, null), new cw2(q57Var, zArr, user2, false, (byte) 19));

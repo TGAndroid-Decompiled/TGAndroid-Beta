@@ -98,9 +98,9 @@ public final class z0d extends nfc implements as7 {
     public final CharSequence a0() {
         int i;
         if (this.e) {
-            i = 2131742516;
+            i = 2131742515;
         } else {
-            i = 2131742615;
+            i = 2131742614;
         }
         return qf6.M0(i, null);
     }
@@ -216,9 +216,9 @@ public final class z0d extends nfc implements as7 {
         uub.X(this.G, i6, getResourceProvider());
         TextView textView6 = this.G;
         if (this.e) {
-            i = 2131742525;
+            i = 2131742524;
         } else {
-            i = 2131742623;
+            i = 2131742622;
         }
         textView6.setText(qf6.M0(i, null));
         d5f.a(this.G);
@@ -253,7 +253,7 @@ public final class z0d extends nfc implements as7 {
         m2.setTextSize(1, 13.0f);
         this.I.setGravity(17);
         uub.X(this.I, i4, getResourceProvider());
-        this.I.setText(qf6.M0(2131742569, null));
+        this.I.setText(qf6.M0(2131742568, null));
         this.I.setVisibility(8);
         this.F.addView(this.I, sye.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
         b61 b61Var = new b61(getResourceProvider(), context, true);
@@ -430,43 +430,43 @@ public final class z0d extends nfc implements as7 {
             }
             switch (c) {
                 case 0:
-                    M0 = qf6.M0(2131742607, null);
+                    M0 = qf6.M0(2131742606, null);
                     break;
                 case 1:
-                    M0 = qf6.M0(2131742569, null);
+                    M0 = qf6.M0(2131742568, null);
                     break;
                 case 2:
-                    M0 = qf6.M0(2131742604, null);
+                    M0 = qf6.M0(2131742603, null);
                     break;
                 case 3:
-                    M0 = qf6.M0(2131742513, null);
+                    M0 = qf6.M0(2131742512, null);
                     break;
                 case 4:
                     M0 = qf6.M0(2131749576, null);
                     break;
                 case 5:
-                    M0 = qf6.M0(2131742608, null);
+                    M0 = qf6.M0(2131742607, null);
                     break;
                 case 6:
-                    M0 = qf6.M0(2131742601, null);
+                    M0 = qf6.M0(2131742600, null);
                     break;
                 case 7:
-                    M0 = qf6.M0(2131742602, null);
+                    M0 = qf6.M0(2131742601, null);
                     break;
                 case '\b':
-                    M0 = qf6.M0(2131742568, null);
+                    M0 = qf6.M0(2131742567, null);
                     break;
                 case '\t':
-                    M0 = qf6.M0(2131742606, null);
-                    break;
-                case '\n':
-                    M0 = qf6.M0(2131742603, null);
-                    break;
-                case 11:
                     M0 = qf6.M0(2131742605, null);
                     break;
+                case '\n':
+                    M0 = qf6.M0(2131742602, null);
+                    break;
+                case 11:
+                    M0 = qf6.M0(2131742604, null);
+                    break;
                 case '\f':
-                    M0 = qf6.M0(2131742600, null);
+                    M0 = qf6.M0(2131742599, null);
                     break;
                 default:
                     M0 = null;
@@ -481,15 +481,15 @@ public final class z0d extends nfc implements as7 {
         } else {
             if (this.e) {
                 if (z) {
-                    V = qf6.M0(2131742514, null);
+                    V = qf6.M0(2131742513, null);
                 } else {
-                    V = qf6.V(null, null, 2131742512, c.w(j, false));
+                    V = qf6.V(null, null, 2131742511, c.w(j, false));
                 }
             } else {
                 if (z) {
                     j = k0();
                 }
-                V = qf6.V(null, null, 2131742579, c.w(j, false));
+                V = qf6.V(null, null, 2131742578, c.w(j, false));
             }
             finishFragment();
             c41.Y().Q(2131623990, 36, V).j();
@@ -518,41 +518,41 @@ public final class z0d extends nfc implements as7 {
                 if (j3 > 0 && j3 >= j2) {
                     c D = c.D(this.currentAccount);
                     if (D.I() && !D.J()) {
-                        return qf6.M0(2131742568, null);
+                        return qf6.M0(2131742567, null);
                     }
                     if (b.halted) {
-                        return qf6.M0(2131742605, null);
+                        return qf6.M0(2131742604, null);
                     }
                     boolean z = this.e;
                     if (!z) {
                         if (b.deposits_closed) {
-                            return qf6.M0(2131742607, null);
+                            return qf6.M0(2131742606, null);
                         }
                     } else if (b.staked <= 0) {
-                        return qf6.M0(2131742603, null);
+                        return qf6.M0(2131742602, null);
                     } else {
                         if (c.D(this.currentAccount).A() < 1055000000) {
-                            return r0(qf6.V(null, null, 2131742521, c.w(1050000000L, false)));
+                            return r0(qf6.V(null, null, 2131742520, c.w(1050000000L, false)));
                         }
                     }
                     if (j > 0) {
                         if (z) {
                             if (j < 100000000 && !o0(j)) {
-                                return qf6.V(null, null, 2131742617, c.w(100000000L, false));
+                                return qf6.V(null, null, 2131742616, c.w(100000000L, false));
                             }
                             long j4 = b.staked;
                             if (j > j4 && !this.K) {
-                                return qf6.V(null, null, 2131742614, c.x(c.t(j4, false)));
+                                return qf6.V(null, null, 2131742613, c.x(c.t(j4, false)));
                             }
                         } else if (j < 1000000000) {
-                            return qf6.V(null, null, 2131742617, c.w(1000000000L, false));
+                            return qf6.V(null, null, 2131742616, c.w(1000000000L, false));
                         } else {
                             if (!this.K && j > k0()) {
                                 long A = ((((1060000000 + j) - c.D(this.currentAccount).A()) + 9999999) / 10000000) * 10000000;
                                 if (j <= c.D(this.currentAccount).A()) {
-                                    return r0(qf6.V(null, null, 2131742616, c.w(A, false)));
+                                    return r0(qf6.V(null, null, 2131742615, c.w(A, false)));
                                 }
-                                return r0(qf6.M0(2131742718, null));
+                                return r0(qf6.M0(2131742717, null));
                             }
                         }
                         return null;
@@ -780,8 +780,8 @@ public final class z0d extends nfc implements as7 {
             int k = c.k();
             if (j7 <= j2) {
                 p0(false);
-                this.w.setText(qf6.M0(2131742522, null));
-                this.x.setText(qf6.M0(2131742523, null));
+                this.w.setText(qf6.M0(2131742521, null));
+                this.x.setText(qf6.M0(2131742522, null));
                 j = j2;
                 str2 = null;
                 r16 = 0;
@@ -791,30 +791,30 @@ public final class z0d extends nfc implements as7 {
                 if (min <= j2) {
                     p0(true);
                     str2 = null;
-                    this.w.setText(qf6.M0(2131742517, null));
+                    this.w.setText(qf6.M0(2131742516, null));
                     TextView textView = this.x;
                     SpannableStringBuilder x = c.x(c1d.d(j7));
                     if (k <= 0) {
-                        a02 = qf6.M0(2131742578, null);
+                        a02 = qf6.M0(2131742577, null);
                     } else {
-                        a02 = qf6.a0(null, null, 2131742597, qf6.c0(Math.max(60, k)));
+                        a02 = qf6.a0(null, null, 2131742596, qf6.c0(Math.max(60, k)));
                     }
-                    textView.setText(qf6.V(null, null, 2131742518, x, a02));
+                    textView.setText(qf6.V(null, null, 2131742517, x, a02));
                     r16 = z6;
                 } else {
                     str2 = null;
                     p0(true);
-                    this.w.setText(qf6.M0(2131742515, null));
+                    this.w.setText(qf6.M0(2131742514, null));
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    f0(spannableStringBuilder, 1, qf6.V(null, null, 2131742519, c.x(c1d.d(min))));
+                    f0(spannableStringBuilder, 1, qf6.V(null, null, 2131742518, c.x(c1d.d(min))));
                     spannableStringBuilder.append('\n');
                     SpannableStringBuilder x2 = c.x(c1d.d(j7));
                     if (k <= 0) {
-                        a0 = qf6.M0(2131742578, null);
+                        a0 = qf6.M0(2131742577, null);
                     } else {
-                        a0 = qf6.a0(null, null, 2131742597, qf6.c0(Math.max(60, k)));
+                        a0 = qf6.a0(null, null, 2131742596, qf6.c0(Math.max(60, k)));
                     }
-                    f0(spannableStringBuilder, 2, qf6.V(null, null, 2131742520, x2, a0));
+                    f0(spannableStringBuilder, 2, qf6.V(null, null, 2131742519, x2, a0));
                     this.x.setText(spannableStringBuilder);
                     r16 = z6;
                 }
@@ -822,20 +822,20 @@ public final class z0d extends nfc implements as7 {
             TextView textView2 = this.H;
             Object[] objArr = new Object[1];
             objArr[r16] = c.x(c1d.d(j5));
-            textView2.setText(qf6.V(str2, str2, 2131742614, objArr));
+            textView2.setText(qf6.V(str2, str2, 2131742613, objArr));
             z = r16;
         } else {
             j = 0;
             p0(false);
             if (e0 > 0 && b != null) {
-                this.w.setText(qf6.V(null, null, 2131742618, c1d.c(c1d.j(b.apr, e0))));
-                this.x.setText(qf6.a0(null, null, 2131742619, b2));
+                this.w.setText(qf6.V(null, null, 2131742617, c1d.c(c1d.j(b.apr, e0))));
+                this.x.setText(qf6.a0(null, null, 2131742618, b2));
             } else {
-                this.w.setText(qf6.a0(null, null, 2131742620, b2));
-                this.x.setText(qf6.M0(2131742621, null));
+                this.w.setText(qf6.a0(null, null, 2131742619, b2));
+                this.x.setText(qf6.M0(2131742620, null));
             }
             z = false;
-            this.H.setText(qf6.V(null, null, 2131742820, c.x(c1d.d(c.D(this.currentAccount).A()))));
+            this.H.setText(qf6.V(null, null, 2131742819, c.x(c1d.d(c.D(this.currentAccount).A()))));
         }
         this.y.setText("≈ " + ((Object) D.q(e0, z)));
         CharSequence m0 = m0(e0);
@@ -878,16 +878,16 @@ public final class z0d extends nfc implements as7 {
             str = "";
         }
         if (z4) {
-            i = 2131742524;
+            i = 2131742523;
         } else {
-            i = 2131742622;
+            i = 2131742621;
         }
         b61 b61Var = this.J;
         if (TextUtils.isEmpty(str)) {
             if (z4) {
-                i2 = 2131742516;
+                i2 = 2131742515;
             } else {
-                i2 = 2131742615;
+                i2 = 2131742614;
             }
             V = qf6.M0(i2, null);
             z2 = false;
@@ -928,7 +928,7 @@ public final class z0d extends nfc implements as7 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) qf6.M0(2131742772, null));
+        spannableStringBuilder.append((CharSequence) qf6.M0(2131742771, null));
         spannableStringBuilder.append((CharSequence) " >");
         no2 no2Var = new no2(2131232717, 0);
         float O = pl.O(0.66f);

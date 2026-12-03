@@ -164,7 +164,7 @@ public final class zv2 extends e implements as7, tr5 {
         if (this.J) {
             i = 2131751710;
         } else {
-            i = 2131745659;
+            i = 2131745658;
         }
         this.a = braVar2.B(1, qf6.M0(i, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -418,7 +418,7 @@ public final class zv2 extends e implements as7, tr5 {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
             qqb qqbVar = new qqb(context, stbVar);
             this.y = qqbVar;
-            qqbVar.o(2131232055, qf6.a0(null, null, 2131744035, X1.first_name), true);
+            qqbVar.o(2131232055, qf6.a0(null, null, 2131744034, X1.first_name), true);
             this.y.setBackground(wtb.K0(stbVar, true));
             qqb qqbVar2 = this.y;
             int i12 = wtb.v6;
@@ -535,7 +535,7 @@ public final class zv2 extends e implements as7, tr5 {
             });
             qqb qqbVar3 = new qqb(context, stbVar);
             this.E = qqbVar3;
-            qqbVar3.o(2131232055, qf6.a0(null, null, 2131743318, X1.first_name), false);
+            qqbVar3.o(2131232055, qf6.a0(null, null, 2131743317, X1.first_name), false);
             this.E.setBackground(wtb.K0(stbVar, true));
             this.E.g(i12, i13);
             final l79 l79Var2 = new l79(2131623965, pl.M(50.0f), pl.M(50.0f), false, null);
@@ -656,14 +656,14 @@ public final class zv2 extends e implements as7, tr5 {
             }
             this.V.g(X1.photo, pc0Var);
             this.F.addView(this.V, sye.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(qf6.M0(2131745800, null), false);
+            this.F.k(qf6.M0(2131745799, null), false);
             this.F.getImageView().setVisibility(0);
             this.F.setBackground(wtb.K0(stbVar, true));
             this.F.g(i12, i13);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
             qqb qqbVar4 = new qqb(context, stbVar);
             this.G = qqbVar4;
-            qqbVar4.o(2131231774, qf6.a0(null, null, 2131743317, new Object[0]), false);
+            qqbVar4.o(2131231774, qf6.a0(null, null, 2131743316, new Object[0]), false);
             this.G.setBackground(wtb.K0(stbVar, true));
             this.G.g(i12, i13);
             this.G.setNeedDivider(true);
@@ -929,9 +929,9 @@ public final class zv2 extends e implements as7, tr5 {
                     getNotificationCenter().k(2, 2);
                     if (getParentActivity() != null) {
                         if (i == 2) {
-                            c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743382, X1.first_name)), null, null).j();
+                            c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743381, X1.first_name)), null, null).j();
                         } else {
-                            c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743382, X1.first_name)), null, null).j();
+                            c41.b0(this).V(arrayList2, pl.U2(qf6.a0("UserCustomPhotoSeted", null, 2131743381, X1.first_name)), null, null).j();
                         }
                     }
                 }

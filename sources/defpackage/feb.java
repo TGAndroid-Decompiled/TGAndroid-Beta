@@ -57,11 +57,11 @@ public final class feb extends Dialog {
         frameLayout.setBackgroundColor(-14737633);
         cebVar.addView(frameLayout, sye.e(-1, 56, 55));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131744271, null));
+        textView.setText(qf6.M0(2131744270, null));
         textView.setTextColor(-1);
         zt2.s(textView, 1, 18.0f);
         TextView l = op8.l(frameLayout, textView, sye.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
-        l.setText(qf6.M0(2131744272, null));
+        l.setText(qf6.M0(2131744271, null));
         l.setTextColor(-8421505);
         l.setTextSize(1, 14.0f);
         frameLayout.addView(l, sye.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
@@ -76,7 +76,7 @@ public final class feb extends Dialog {
         this.f = debVar;
         b91Var.addView(debVar, sye.e(-2, -2, 17));
         dy5 I = dy5.I(bebVar, x73Var, bebVar);
-        v97 v97Var = new v97(getContext(), 2131624141, qf6.M0(2131744282, null), 2131624140, qf6.M0(2131744281, null), x73Var);
+        v97 v97Var = new v97(getContext(), 2131624141, qf6.M0(2131744281, null), 2131624140, qf6.M0(2131744280, null), x73Var);
         this.x = v97Var;
         v97Var.setOnClickListener(new View.OnClickListener(this) {
             public final feb b;

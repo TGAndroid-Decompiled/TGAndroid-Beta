@@ -20,9 +20,9 @@ public final class f4b extends ClickableSpan {
         int i;
         this.a[0].dismiss();
         if (this.c) {
-            i = 2131744568;
+            i = 2131744567;
         } else {
-            i = 2131744565;
+            i = 2131744564;
         }
         l11.u(this.b, qf6.M0(i, null));
     }

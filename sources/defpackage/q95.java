@@ -223,11 +223,11 @@ public final class q95 implements View.OnClickListener {
                             if (VoIPService.getSharedInstance().currentBluetoothDeviceName != null) {
                                 M0 = VoIPService.getSharedInstance().currentBluetoothDeviceName;
                             } else {
-                                M0 = qf6.M0(2131743139, null);
+                                M0 = qf6.M0(2131743138, null);
                             }
                             a8Var3.setSubtext(M0);
                         } else {
-                            int i7 = 2131743136;
+                            int i7 = 2131743135;
                             int i8 = 2131232436;
                             if (currentAudioRoute == 0) {
                                 if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
@@ -235,16 +235,16 @@ public final class q95 implements View.OnClickListener {
                                 }
                                 a8Var3.setIcon(i8);
                                 if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
-                                    i7 = 2131743137;
+                                    i7 = 2131743136;
                                 }
                                 a8Var3.setSubtext(qf6.M0(i7, null));
                             } else if (currentAudioRoute == 1) {
                                 if (VoipAudioManager.get().isSpeakerphoneOn()) {
                                     a8Var3.setIcon(2131232438);
-                                    a8Var3.setSubtext(qf6.M0(2131743135, null));
+                                    a8Var3.setSubtext(qf6.M0(2131743134, null));
                                 } else {
                                     a8Var3.setIcon(2131232436);
-                                    a8Var3.setSubtext(qf6.M0(2131743136, null));
+                                    a8Var3.setSubtext(qf6.M0(2131743135, null));
                                 }
                             }
                         }

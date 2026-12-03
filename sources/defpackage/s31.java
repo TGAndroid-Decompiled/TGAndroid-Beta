@@ -34,7 +34,7 @@ public final class s31 extends o21 implements ptb {
             textView.setBackground(wtb.f0((w0 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             zt2.s(textView, 1, 14.0f);
-            op8.x(textView, i, stbVar, null, 2131743524);
+            op8.x(textView, i, stbVar, null, 2131743523);
             textView.setGravity(16);
             if (z2) {
                 f = 34.0f;

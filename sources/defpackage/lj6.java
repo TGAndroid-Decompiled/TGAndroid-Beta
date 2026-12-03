@@ -62,7 +62,7 @@ public final class lj6 extends vsa {
         float f2 = 2.0f;
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         textView.setGravity(49);
-        textView.setText(qf6.M0(2131745235, null));
+        textView.setText(qf6.M0(2131745234, null));
         if (pl.O1()) {
             i3 = 16;
         } else {
@@ -219,7 +219,7 @@ public final class lj6 extends vsa {
         textView4.setTextSize(1, 15.0f);
         textView4.setLineSpacing(pl.M(f4), 1.0f);
         textView4.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-        textView4.setText(qf6.M0(2131742359, null));
+        textView4.setText(qf6.M0(2131742358, null));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.addView(textView4, sye.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
         addView(frameLayout, sye.r(-1, -1, 80));

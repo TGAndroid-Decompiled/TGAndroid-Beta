@@ -135,14 +135,14 @@ public final class x58 extends vsa implements as7, ptb {
                 imageView.setImageResource(2131232765);
                 uub.s(imageView, wtb.P9, null, mode);
                 frameLayout2.addView(imageView, sye.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(qf6.M0(2131745285, null));
+                textView2.setText(qf6.M0(2131745284, null));
             } else {
                 ImageView imageView2 = new ImageView(context);
                 this.h = imageView2;
                 imageView2.setImageResource(2131232766);
                 uub.s(imageView2, wtb.P9, null, PorterDuff.Mode.MULTIPLY);
                 frameLayout2.addView(imageView2, sye.d(-2, -2.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
-                textView2.setText(qf6.M0(2131745279, null));
+                textView2.setText(qf6.M0(2131745278, null));
             }
             addView(textView2, sye.t(-2, -2, 49, 0, 18, 0, 0));
             addView(textView, sye.t(-2, -2, 49, 0, 17, 0, 0));
@@ -234,9 +234,9 @@ public final class x58 extends vsa implements as7, ptb {
             String M0 = qf6.M0(2131689472, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744464, null);
+            qdVar.U = qf6.M0(2131744463, null);
             alertDialog$Builder.j(qf6.M0(2131751728, null), null);
-            alertDialog$Builder.g(qf6.M0(2131744482, null), new s58(this, (byte) 0));
+            alertDialog$Builder.g(qf6.M0(2131744481, null), new s58(this, (byte) 0));
             b68Var.showDialog(qdVar);
             return false;
         }
@@ -464,11 +464,11 @@ public final class x58 extends vsa implements as7, ptb {
             }
             String k = zzb.k(new StringBuilder("+"), this.a, fc8.g());
             if (i9 == 2) {
-                charSequence = pl.U2(qf6.a0("SentSmsCode", null, 2131745280, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentSmsCode", null, 2131745279, qf6.a(k)));
             } else if (i9 == 3) {
-                charSequence = pl.U2(qf6.a0("SentCallCode", null, 2131745283, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentCallCode", null, 2131745282, qf6.a(k)));
             } else if (i9 == 4) {
-                charSequence = pl.U2(qf6.a0("SentCallOnly", null, 2131745282, qf6.a(k)));
+                charSequence = pl.U2(qf6.a0("SentCallOnly", null, 2131745281, qf6.a(k)));
             }
             this.e.setText(charSequence);
             EditTextBoldCursor[] editTextBoldCursorArr4 = this.d;
@@ -493,7 +493,7 @@ public final class x58 extends vsa implements as7, ptb {
                     if (i16 == 4) {
                         xbVar2.setText(qf6.a0("CallText", null, 2131752574, 1, 0));
                     } else if (i16 == 2) {
-                        xbVar2.setText(qf6.a0("SmsText", null, 2131745008, 1, 0));
+                        xbVar2.setText(qf6.a0("SmsText", null, 2131745007, 1, 0));
                     }
                     p();
                     return;
@@ -531,7 +531,7 @@ public final class x58 extends vsa implements as7, ptb {
                 Object[] objArr2 = new Object[2];
                 objArr2[i3] = 2;
                 objArr2[1] = 0;
-                xbVar2.setText(qf6.a0("SmsText", null, 2131745008, objArr2));
+                xbVar2.setText(qf6.a0("SmsText", null, 2131745007, objArr2));
                 if (this.E < 1000) {
                     i4 = i3;
                 } else {

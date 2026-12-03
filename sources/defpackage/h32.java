@@ -636,7 +636,7 @@ public final class h32 extends l22 implements as7, ta4 {
         this.N = v22Var;
         p22Var.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
         p22Var.r.addTextChangedListener(new b7(this, (byte) 7));
-        p22Var.r.setHint(qf6.M0(2131745453, null));
+        p22Var.r.setHint(qf6.M0(2131745452, null));
         frameLayout2.addView(v22Var, sye.g());
         FrameLayout.LayoutParams d = sye.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
@@ -1257,7 +1257,8 @@ public final class h32 extends l22 implements as7, ta4 {
     @Override
     public final boolean w() {
         if (this.d0 != null && MediaController.z().H(this.d0)) {
-            MediaController.z().m(true, true, false, false);
+            MediaController.z().l(true, true);
+            return false;
         }
         return false;
     }

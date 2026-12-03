@@ -91,7 +91,7 @@ public final class jk5 extends nfc {
 
     @Override
     public final CharSequence a0() {
-        return qf6.M0(2131742462, null);
+        return qf6.M0(2131742461, null);
     }
 
     @Override
@@ -136,8 +136,8 @@ public final class jk5 extends nfc {
         b.N();
         b.I = new an0(this);
         this.x = b;
-        b.setSearchFieldHint(qf6.M0(2131745549, null));
-        this.x.setContentDescription(qf6.M0(2131745549, null));
+        b.setSearchFieldHint(qf6.M0(2131745548, null));
+        this.x.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = this.x.getSearchField();
         uub.X(searchField, i3, getResourceProvider());
         uub.D(searchField, wtb.Jj, getResourceProvider());
@@ -145,9 +145,9 @@ public final class jk5 extends nfc {
         t8b t8bVar = new t8b(context, null, 1, null);
         this.y = t8bVar;
         if (TextUtils.isEmpty(this.r)) {
-            i = 2131742460;
-        } else {
             i = 2131742459;
+        } else {
+            i = 2131742458;
         }
         t8bVar.d.setText(qf6.M0(i, null));
         this.y.e.setVisibility(8);

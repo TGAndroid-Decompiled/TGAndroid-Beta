@@ -73,11 +73,11 @@ public final class p09 extends ooc {
     @Override
     public final CharSequence g(int i) {
         if (i == 0) {
-            return qf6.M0(2131744427, null);
+            return qf6.M0(2131744426, null);
         }
         if (this.a && i == e() - 1) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131744448, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131744447, null));
             no2 no2Var = new no2(2131232580, 0);
             no2Var.H = 0.8f;
             spannableStringBuilder.setSpan(no2Var, 0, 1, 33);

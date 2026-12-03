@@ -158,7 +158,7 @@ public final class ao6 extends FrameLayout {
             int i6 = tL_chatInviteExported.subscription_pricing.period;
             TextView textView2 = this.h;
             if (i6 == 2592000) {
-                textView2.setText(qf6.M0(2131744697, null));
+                textView2.setText(qf6.M0(2131744696, null));
             } else if (i6 == 300) {
                 textView2.setText("per 5 minutes");
             } else if (i6 == 60) {
@@ -271,7 +271,7 @@ public final class ao6 extends FrameLayout {
                 spannableStringBuilder2.append((CharSequence) qf6.M0(2131748643, null));
             } else {
                 if (z) {
-                    i3 = 2131745727;
+                    i3 = 2131745726;
                 } else {
                     i3 = 2131750833;
                 }

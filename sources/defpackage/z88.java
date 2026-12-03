@@ -31,14 +31,14 @@ public final class z88 extends FrameLayout implements ptb {
             if (z2) {
                 i2 = 2131752270;
             } else {
-                i2 = 2131743369;
+                i2 = 2131743368;
             }
             textView.setText(qf6.M0(i2, null));
         } else {
             if (z2) {
                 i = 2131752283;
             } else {
-                i = 2131743372;
+                i = 2131743371;
             }
             textView.setText(qf6.M0(i, null));
         }
@@ -108,7 +108,7 @@ public final class z88 extends FrameLayout implements ptb {
             if (a98Var.q0.a) {
                 i = 2131752269;
             } else {
-                i = 2131743368;
+                i = 2131743367;
             }
             this.b = new nqb(qf6.M0(i, null), 16.0f, null);
         }

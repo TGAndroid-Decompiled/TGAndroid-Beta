@@ -57,9 +57,9 @@ public final class f1a implements Runnable {
                     if (l1aVar.r == 0) {
                         t8bVar.e(false, true);
                         oa6 oa6Var = t8bVar.e;
-                        t8bVar.d.setText(qf6.M0(2131745513, null));
+                        t8bVar.d.setText(qf6.M0(2131745512, null));
                         oa6Var.setVisibility(0);
-                        oa6Var.setText(qf6.M0(2131745520, null));
+                        oa6Var.setText(qf6.M0(2131745519, null));
                         return;
                     }
                     return;

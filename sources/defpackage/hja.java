@@ -52,14 +52,14 @@ public final class hja implements as7 {
                 aVar.setAlpha(0.0f);
                 if (mhc.w(ah7.s1(zjaVar.a).X1(Long.valueOf(dialog.id)))) {
                     aVar.setTitle(vh3.t(ah7.s1(zjaVar.a).X1(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(qf6.M0(2131745382, null));
+                    aVar.setSubtitle(qf6.M0(2131745381, null));
                 } else if (oe2.o0(zjaVar.a, dialog.id)) {
                     int i3 = zjaVar.a;
                     aVar.setTitle(lr4.j(i3, ah7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(qf6.M0(2131745382, null));
+                    aVar.setSubtitle(qf6.M0(2131745381, null));
                 } else {
                     aVar.setTitle(ah7.s1(zjaVar.a).M0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(qf6.M0(2131745362, null));
+                    aVar.setSubtitle(qf6.M0(2131745361, null));
                 }
                 zjaVar.D2 = zjaVar.C2;
                 nva nvaVar = zjaVar.s2;

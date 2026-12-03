@@ -43,15 +43,15 @@ public final class g03 extends TimerTask {
                 }
                 return;
             default:
-                v0a v0aVar = (v0a) this.c;
+                fw2 fw2Var = (fw2) this.c;
                 try {
-                    v0aVar.n.cancel();
-                    v0aVar.n = null;
+                    fw2Var.n.cancel();
+                    fw2Var.n = null;
                 } catch (Exception e3) {
                     ve4.g(e3, true);
                 }
-                v0aVar.getClass();
-                pl.e3(new zo9(v0aVar, (String) this.b, (byte) 17));
+                fw2Var.getClass();
+                pl.e3(new zo9(fw2Var, (String) this.b, (byte) 17));
                 return;
         }
     }

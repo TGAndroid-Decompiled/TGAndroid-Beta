@@ -1713,7 +1713,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             if (!TwoStepVerificationActivity.b0(password, false)) {
-                rj.u0(getParentActivity(), qf6.M0(2131743459, null), true);
+                rj.u0(getParentActivity(), qf6.M0(2131743458, null), true);
                 return;
             } else if (!password.has_password) {
                 this.w0 = false;
@@ -1933,7 +1933,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
         }
         connectionsManager.sendRequest(resendpasswordemail, og2Var, i);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131745832, null);
+        String M0 = qf6.M0(2131745831, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = M0;
         qdVar.S = qf6.M0(2131689472, null);
@@ -2172,10 +2172,10 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
             this.d0 = Utilities.z(tL_error.text).intValue();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
             alertDialog$Builder.j(qf6.M0(2131747545, null), new rq6(this, str, (byte) 16));
-            String M0 = qf6.M0(2131742363, null);
+            String M0 = qf6.M0(2131742362, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.U = M0;
-            qdVar.S = qf6.M0(2131742364, null);
+            qdVar.S = qf6.M0(2131742363, null);
             Dialog showDialog = showDialog(qdVar);
             if (showDialog != null) {
                 showDialog.setCanceledOnTouchOutside(false);

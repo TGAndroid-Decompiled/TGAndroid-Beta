@@ -22,7 +22,7 @@ public final class a03 extends Drawable {
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = qf6.M0(2131743110, null);
+        String M0 = qf6.M0(2131743109, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(pl.M(11.0f));

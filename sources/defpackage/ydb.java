@@ -23,7 +23,7 @@ public final class ydb {
         textPaint.setTextSize(pl.M(14.0f));
         textPaint.setColor(-1);
         textPaint.setShadowLayer(pl.M(3.0f), 0.0f, pl.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(qf6.M0(2131744118, null), textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(qf6.M0(2131744117, null), textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.d = staticLayout;
         if (staticLayout.getLineCount() > 0) {
             f = staticLayout.getLineLeft(0);

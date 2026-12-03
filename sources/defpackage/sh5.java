@@ -46,7 +46,7 @@ public final class sh5 extends mz0 {
         frameLayout.addView(imageView, sye.d(80, 80.0f, 1, 0.0f, 20.0f, 0.0f, 0.0f));
         linearLayout.addView(frameLayout, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 100));
         TextView textView = new TextView(activity);
-        textView.setText(qf6.M0(2131745538, null));
+        textView.setText(qf6.M0(2131745537, null));
         textView.setTypeface(pl.o());
         int i3 = wtb.G6;
         uub.X(textView, i3, stbVar);
@@ -54,18 +54,18 @@ public final class sh5 extends mz0 {
         textView.setGravity(1);
         linearLayout.addView(textView, sye.t(-2, -2, 1, 22, 14, 22, 0));
         TextView textView2 = new TextView(activity);
-        textView2.setText(qf6.M0(2131745539, null));
+        textView2.setText(qf6.M0(2131745538, null));
         uub.X(textView2, i3, stbVar);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
         linearLayout.addView(textView2, sye.t(-2, -2, 1, 22, 8, 22, 0));
-        linearLayout.addView(new sw8(this, activity, 2131231867, qf6.M0(2131745546, null), (CharSequence) qf6.M0(2131745547, null)), sye.q(-1, -2, 0.0f, 0, 0, 20, 0, 0));
+        linearLayout.addView(new sw8(this, activity, 2131231867, qf6.M0(2131745545, null), (CharSequence) qf6.M0(2131745546, null)), sye.q(-1, -2, 0.0f, 0, 0, 20, 0, 0));
         boolean p = ygc.h(this.a).p();
-        String M0 = qf6.M0(2131745543, null);
+        String M0 = qf6.M0(2131745542, null);
         if (p) {
-            i = 2131745544;
+            i = 2131745543;
         } else {
-            i = 2131745545;
+            i = 2131745544;
         }
         linearLayout.addView(new sw8(this, activity, 2131231814, M0, (CharSequence) pl.F2(pl.P2(qf6.M0(i, null), -1, 0, new tv6(this, p, zo9Var, (byte) 21), null), true)), sye.q(-1, -2, 0.0f, 0, 0, 16, 0, 0));
         View view = new View(getContext());
@@ -74,14 +74,14 @@ public final class sh5 extends mz0 {
         layoutParams.setMargins(pl.M(24.0f), pl.M(20.0f), pl.M(24.0f), pl.M(20.0f));
         linearLayout.addView(view, layoutParams);
         TextView textView3 = new TextView(activity);
-        textView3.setText(qf6.M0(2131745540, null));
+        textView3.setText(qf6.M0(2131745539, null));
         textView3.setTypeface(pl.o());
         uub.X(textView3, i3, stbVar);
         textView3.setTextSize(1, 20.0f);
         textView3.setTextAlignment(4);
         textView3.setGravity(17);
         linearLayout.addView(textView3, sye.t(-2, -2, 1, 22, 0, 22, 0));
-        SpannableStringBuilder I2 = pl.I2(pl.U2(qf6.M0(2131745541, null)), pl.F2(pl.P2(qf6.M0(2131745542, null), -1, 0, new d1a(this, (byte) 0), null), true), "%1$s");
+        SpannableStringBuilder I2 = pl.I2(pl.U2(qf6.M0(2131745540, null)), pl.F2(pl.P2(qf6.M0(2131745541, null), -1, 0, new d1a(this, (byte) 0), null), true), "%1$s");
         oa6 oa6Var = new oa6(activity, null);
         oa6Var.setText(I2);
         uub.X(oa6Var, i3, stbVar);
@@ -98,7 +98,7 @@ public final class sh5 extends mz0 {
         uub.X(textView4, wtb.Ji, stbVar);
         textView4.setTypeface(pl.o());
         textView4.setTextSize(1, 14.0f);
-        textView4.setText(qf6.M0(2131745537, null));
+        textView4.setText(qf6.M0(2131745536, null));
         fg0 e = otb.e(wtb.v0(i2, stbVar), 24.0f);
         qub M2 = uub.M(i2);
         qub e2 = uub.e(i2);

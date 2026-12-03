@@ -315,7 +315,7 @@ public final class pj9 extends e implements as7 {
         ira a = this.simpleActionBar.C().a(0, 2131232506);
         a.N();
         a.E0 = new p20(this, (byte) 21);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.a = new l36(this, context, false, (byte) 1);
         this.c = new l36(this, context, true, (byte) 1);
         FrameLayout frameLayout = new FrameLayout(context);

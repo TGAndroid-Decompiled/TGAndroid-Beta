@@ -427,7 +427,7 @@ public final class cw2 implements nd, Continuation, OnFailureListener, omb, jf3,
                 } else {
                     str = "0";
                 }
-                contactsActivity.h0(user, false, str);
+                contactsActivity.g0(user, false, str);
                 return;
             case 3:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;

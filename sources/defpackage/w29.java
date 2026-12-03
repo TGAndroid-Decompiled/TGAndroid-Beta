@@ -138,7 +138,7 @@ public final class w29 implements View.OnClickListener {
                 Intent intent2 = new Intent("android.intent.action.SEND");
                 intent2.setType("text/plain");
                 intent2.putExtra("android.intent.extra.TEXT", (String) this.c);
-                Intent createChooser = Intent.createChooser(intent2, qf6.M0(2131745171, null));
+                Intent createChooser = Intent.createChooser(intent2, qf6.M0(2131745170, null));
                 createChooser.setFlags(268435456);
                 ((Context) this.b).startActivity(createChooser);
                 return;
@@ -174,9 +174,9 @@ public final class w29 implements View.OnClickListener {
                 xi9 xi9Var = (xi9) this.c;
                 wi9 wi9Var = (wi9) this.b;
                 dy5 I = dy5.I(xi9Var.c, xi9Var.H0, xi9Var.R1);
-                I.b(2131231897, qf6.M0(2131745851, null), new ti9(wi9Var, (byte) 3), false);
-                I.b(2131231895, qf6.M0(2131745855, null), new ti9(wi9Var, (byte) 4), false);
-                I.b(2131231896, qf6.M0(2131745853, null), new ti9(wi9Var, (byte) 5), false);
+                I.b(2131231897, qf6.M0(2131745850, null), new ti9(wi9Var, (byte) 3), false);
+                I.b(2131231895, qf6.M0(2131745854, null), new ti9(wi9Var, (byte) 4), false);
+                I.b(2131231896, qf6.M0(2131745852, null), new ti9(wi9Var, (byte) 5), false);
                 I.t = false;
                 I.j0 = true;
                 I.d0(0.0f, pl.M(-8.0f));
@@ -223,7 +223,7 @@ public final class w29 implements View.OnClickListener {
                         FrameLayout frameLayout = new FrameLayout(context3);
                         iiVar.addView(frameLayout, sye.t(-1, -2, 51, 22, 0, 0, 4));
                         TextView textView = new TextView(context3);
-                        textView.setText(qf6.M0(2131745239, null));
+                        textView.setText(qf6.M0(2131745238, null));
                         textView.setTextColor(w0);
                         zt2.s(textView, 1, 20.0f);
                         frameLayout.addView(textView, sye.d(-2, -2.0f, 51, 0.0f, 12.0f, 0.0f, 0.0f));
@@ -278,7 +278,7 @@ public final class w29 implements View.OnClickListener {
                         xbVar.setTypeface(pl.o());
                         int M = pl.M(8.0f);
                         xbVar.setBackgroundDrawable(wtb.i0(M, M, M, M, w04, w05, w05));
-                        xbVar.setText(qf6.M0(2131745241, null));
+                        xbVar.setText(qf6.M0(2131745240, null));
                         iiVar.addView(xbVar, sye.t(-1, 48, 83, 16, 15, 16, 16));
                         rfd rfdVar4 = rfdVar;
                         rfdVar2 = rfdVar4;

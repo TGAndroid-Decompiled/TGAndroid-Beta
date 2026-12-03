@@ -209,7 +209,7 @@ public final class f92 implements wk9, jj7, nd, bdc, l8, as8, ks2, OnFailureList
                 zv2Var.finishFragment();
                 return;
             case 11:
-                ((ContactsActivity) obj2).k0((String) obj);
+                ((ContactsActivity) obj2).j0((String) obj);
                 return;
             case 12:
                 ContactsActivity contactsActivity = (ContactsActivity) obj2;

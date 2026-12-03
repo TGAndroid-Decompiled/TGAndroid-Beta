@@ -296,10 +296,10 @@ public abstract class lw2 extends hc9 {
                             hj5Var.setText(qf6.M0(2131748897, null));
                             return;
                         } else if (this.G == 1) {
-                            hj5Var.setText(qf6.M0(2131744997, null));
+                            hj5Var.setText(qf6.M0(2131744996, null));
                             return;
                         } else {
-                            hj5Var.setText(qf6.M0(2131744998, null));
+                            hj5Var.setText(qf6.M0(2131744997, null));
                             return;
                         }
                     }
@@ -317,10 +317,10 @@ public abstract class lw2 extends hc9 {
                     i95Var.setText(qf6.M0(2131751737, null));
                     return;
                 } else if (b == 1) {
-                    i95Var.setText(qf6.M0(2131744997, null));
+                    i95Var.setText(qf6.M0(2131744996, null));
                     return;
                 } else {
-                    i95Var.setText(qf6.M0(2131744998, null));
+                    i95Var.setText(qf6.M0(2131744997, null));
                     return;
                 }
             }

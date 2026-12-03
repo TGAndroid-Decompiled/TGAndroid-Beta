@@ -127,7 +127,7 @@ public final class ol3 extends qm0 implements dcb {
     @Override
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
-        view.setTranslationY(sl3.H4);
+        view.setTranslationY(sl3.I4);
         view.setTranslationX(0.0f);
         view.setAlpha(1.0f);
     }
@@ -161,13 +161,13 @@ public final class ol3 extends qm0 implements dcb {
     }
 
     public float getViewOffset() {
-        return sl3.H4;
+        return sl3.I4;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         rl3 rl3Var = this.n3;
-        if (rl3Var.n != null && sl3.H4 != 0.0f) {
+        if (rl3Var.n != null && sl3.I4 != 0.0f) {
             int paddingTop = getPaddingTop();
             if (paddingTop != 0) {
                 canvas.save();
@@ -500,7 +500,7 @@ public final class ol3 extends qm0 implements dcb {
 
     public void setViewsOffset(float f) {
         View m;
-        sl3.H4 = f;
+        sl3.I4 = f;
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             getChildAt(i).setTranslationY(f);

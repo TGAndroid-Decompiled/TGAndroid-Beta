@@ -110,7 +110,7 @@ public final class s76 implements View.OnClickListener {
                                 qdVar.U = pl.U2(qf6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
                             }
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                            alertDialog$Builder.j(qf6.M0(2131743000, null), new cw2(k86Var2, arrayList2, X1, false, (byte) 15));
+                            alertDialog$Builder.j(qf6.M0(2131742999, null), new cw2(k86Var2, arrayList2, X1, false, (byte) 15));
                             qdVar.show();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {

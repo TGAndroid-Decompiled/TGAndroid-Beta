@@ -105,7 +105,7 @@ public final class qq2 implements qic {
                 if (tL_storyAlbum == null) {
                     c41 Y = c41.Y();
                     if (Y != null) {
-                        zt2.v(null, 2131744371, Y, 2131624233, 36);
+                        zt2.v(null, 2131744370, Y, 2131624233, 36);
                         return;
                     }
                     return;
@@ -128,13 +128,13 @@ public final class qq2 implements qic {
                 String str2 = (String) obj3;
                 pxa pxaVar = (pxa) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    gy7.o(i, tL_starGiftUnique.slug, false);
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str2));
+                    gy7.p(i, tL_starGiftUnique.slug, false);
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str2));
                     return;
                 }
                 c3b.v(i, false).O(tL_starGiftUnique.slug);
                 pxaVar.run();
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749376, str2));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749376, str2));
                 return;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
@@ -194,7 +194,7 @@ public final class qq2 implements qic {
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(x51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(qf6.M0(2131744860, null), new tka(this.b, context, stbVar, savedStarGift, (byte) 4), stbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(qf6.M0(2131744859, null), new tka(this.b, context, stbVar, savedStarGift, (byte) 4), stbVar, null));
                     x51Var.setText(spannableStringBuilder);
                     return;
                 }

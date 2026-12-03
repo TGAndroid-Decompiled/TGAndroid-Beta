@@ -110,10 +110,10 @@ public final class l05 extends mz0 implements as7 {
         }
         braVar.setActionBarMenuOnItemClick(new fp2(this, (byte) 19));
         ira a = braVar.C().a(2, 2131232506);
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         a.N();
         a.E0 = new p20(this, (byte) 11);
-        braVar.setSearchFieldHint(qf6.M0(2131745549, null));
+        braVar.setSearchFieldHint(qf6.M0(2131745548, null));
         dh0Var.j((FrameLayout) this.b, this.j1, braVar, stbVar);
         int i4 = this.s0;
         pl.x3(braVar, i4, 0, i4, 0);

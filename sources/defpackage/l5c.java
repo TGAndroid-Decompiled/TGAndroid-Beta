@@ -56,10 +56,10 @@ public final class l5c extends lc9 {
         if (d(i) == 1) {
             i95 i95Var = (i95) view;
             if (i == n5cVar.h0) {
-                i95Var.setText(qf6.M0(2131743635, null));
+                i95Var.setText(qf6.M0(2131743634, null));
             }
             if (i == n5cVar.k0) {
-                i95Var.setText(qf6.M0(2131745469, null));
+                i95Var.setText(qf6.M0(2131745468, null));
             }
         }
         if (d(i) == 2) {

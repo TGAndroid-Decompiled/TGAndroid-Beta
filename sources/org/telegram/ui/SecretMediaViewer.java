@@ -853,7 +853,7 @@ public class SecretMediaViewer implements as7, GestureDetector.OnGestureListener
         int i;
         this.r.q(true);
         if (this.K) {
-            i = 2131743216;
+            i = 2131743215;
         } else {
             i = 2131746976;
         }

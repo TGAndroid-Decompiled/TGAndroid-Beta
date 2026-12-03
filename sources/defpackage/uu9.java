@@ -54,7 +54,7 @@ public final class uu9 extends e {
             case 0:
                 setHasOwnBackground(true);
                 this.simpleActionBar.setBackButtonImage(2131231246);
-                this.simpleActionBar.setTitle(qf6.M0(2131745697, null));
+                this.simpleActionBar.setTitle(qf6.M0(2131745696, null));
                 this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 10));
                 FrameLayout frameLayout = new FrameLayout(context);
                 this.fragmentView = frameLayout;

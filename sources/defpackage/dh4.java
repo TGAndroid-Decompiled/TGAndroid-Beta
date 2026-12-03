@@ -65,10 +65,10 @@ public final class dh4 extends e {
         }
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131743474, null);
+            String M0 = qf6.M0(2131743473, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131743473, null);
+            qdVar.U = qf6.M0(2131743472, null);
             alertDialog$Builder.j(qf6.M0(2131754201, null), new nd(this) {
                 public final dh4 b;
 
@@ -164,7 +164,7 @@ public final class dh4 extends e {
         if (arrayList.size() >= Math.min(d0(), arrayList2.size())) {
             i = 2131751414;
         } else {
-            i = 2131745383;
+            i = 2131745382;
         }
         gq4Var.a(qf6.M0(i, null), new ie7(this, gq4Var, z, (byte) 19));
         this.G = true;
@@ -409,7 +409,7 @@ public final class dh4 extends e {
                 }
                 gq4 gq4Var2 = this.P;
                 if (!z2) {
-                    i = 2131745383;
+                    i = 2131745382;
                 } else {
                     i = 2131751414;
                 }

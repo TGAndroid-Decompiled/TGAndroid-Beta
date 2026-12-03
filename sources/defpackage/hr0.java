@@ -171,7 +171,7 @@ public final class hr0 implements qic {
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
                         if (arrayList2.size() == 1) {
-                            textView2.setText(qf6.a0(null, null, 2131743544, xec.a((uec) arrayList2.get(0))));
+                            textView2.setText(qf6.a0(null, null, 2131743543, xec.a((uec) arrayList2.get(0))));
                         } else {
                             String str2 = "\n";
                             for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
@@ -180,7 +180,7 @@ public final class hr0 implements qic {
                                 l.append("\n");
                                 str2 = l.toString();
                             }
-                            textView2.setText(qf6.a0(null, null, 2131743545, str2));
+                            textView2.setText(qf6.a0(null, null, 2131743544, str2));
                         }
                         uub.X(textView2, wtb.j5, null);
                         linearLayout.addView(textView2, sye.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
@@ -206,7 +206,7 @@ public final class hr0 implements qic {
                         textView3.setTypeface(pl.o());
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
-                        op8.x(textView3, i12, null, null, 2131743540);
+                        op8.x(textView3, i12, null, null, 2131743539);
                         frameLayout.addView(textView3, sye.e(-1, -1, 119));
                         linearLayout.addView(frameLayout, sye.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
                         b61 b61Var = new b61(null, xecVar.getContext(), true);
@@ -230,7 +230,7 @@ public final class hr0 implements qic {
                         pl.f3(y31Var, 1000L);
                         b61Var.setOnClickListener(new aob(b61Var, g, (byte) 8));
                     } else {
-                        zzb.x(null, 2131743518, new c41(n21.a(xecVar.getContext()), null), null);
+                        zzb.x(null, 2131743517, new c41(n21.a(xecVar.getContext()), null), null);
                     }
                 }
                 xecVar.e.a(false, true);

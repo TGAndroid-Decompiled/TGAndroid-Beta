@@ -693,7 +693,7 @@ public final class n15 {
             String format = qf6.D0().r0().format(date);
             String format2 = qf6.D0().o0().format(date);
             spannableStringBuilder4.append((CharSequence) "\n");
-            spannableStringBuilder4.append((CharSequence) qf6.a0("formatDateAtTime", null, 2131742325, format, format2));
+            spannableStringBuilder4.append((CharSequence) qf6.a0("formatDateAtTime", null, 2131742324, format, format2));
             TextPaint textPaint2 = this.E;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
             TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;

@@ -90,7 +90,7 @@ public final class i03 extends e {
         r7 a = this.actionBar.w().a(0, 2131232506);
         a.N();
         a.I = new p20(this, (byte) 8);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.actionBar.P(wtb.w0(null, wtb.y6, false), true);
         this.actionBar.P(wtb.w0(null, i, false), false);
         this.actionBar.setSearchCursorColor(wtb.w0(null, i, false));

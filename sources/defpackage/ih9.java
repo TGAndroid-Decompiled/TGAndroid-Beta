@@ -108,7 +108,7 @@ public final class ih9 extends LinearLayout {
                             x07.q(1, qf6.M0(2131751260, null), arrayList2);
                         }
                         if (tL_chatAdminRights.manage_call) {
-                            x07.q(1, qf6.M0(2131744542, null), arrayList2);
+                            x07.q(1, qf6.M0(2131744541, null), arrayList2);
                         }
                         if (tL_chatAdminRights.manage_topics && !z) {
                             x07.q(1, qf6.M0(2131748435, null), arrayList2);

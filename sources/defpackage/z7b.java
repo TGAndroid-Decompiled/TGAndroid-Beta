@@ -39,7 +39,7 @@ public final class z7b extends ly0 {
         y7bVar.addView(linearLayout, sye.d(-1, -2.0f, 0, 0.0f, 116.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         zt2.s(textView, 1, 20.0f);
-        op8.x(textView, wtb.G6, stbVar, null, 2131744519);
+        op8.x(textView, wtb.G6, stbVar, null, 2131744518);
         linearLayout.addView(textView, sye.r(-2, -2, 1));
         ura uraVar = new ura(getContext());
         uraVar.setTextSize(14);
@@ -47,9 +47,9 @@ public final class z7b extends ly0 {
         uraVar.setMaxLines(100);
         uub.W(uraVar, wtb.y6, stbVar);
         if (ygc.h(this.a).p()) {
-            uraVar.l(qf6.M0(2131744524, null), false);
+            uraVar.l(qf6.M0(2131744523, null), false);
         } else {
-            uraVar.l(qf6.M0(2131744520, null), false);
+            uraVar.l(qf6.M0(2131744519, null), false);
         }
         linearLayout.addView(uraVar, sye.t(-2, -2, 1, 36, 10, 36, 0));
         b91 b91Var = new b91(this, getContext());
@@ -71,7 +71,7 @@ public final class z7b extends ly0 {
         TLRPC.User f2 = ygc.h(this.a).f();
         if (!f2.premium) {
             up8Var.setIcon(2131624312);
-            up8Var.b(qf6.M0(2131743490, null), new gya(this, (byte) 6), false);
+            up8Var.b(qf6.M0(2131743489, null), new gya(this, (byte) 6), false);
         } else {
             z0(false);
         }
@@ -89,8 +89,8 @@ public final class z7b extends ly0 {
             Y = c41.Y();
         }
         if (Y != null) {
-            String M0 = qf6.M0(2131744522, null);
-            String M02 = qf6.M0(2131744521, null);
+            String M0 = qf6.M0(2131744521, null);
+            String M02 = qf6.M0(2131744520, null);
             q31 q31Var = new q31(Y.X(), Y.c);
             q31Var.a.setImageResource(2131232401);
             q31Var.b.setText(M0);
@@ -108,7 +108,7 @@ public final class z7b extends ly0 {
         if (tL_storiesStealthMode != null) {
             if (ConnectionsManager.getInstance(this.a).getCurrentTime() < tL_storiesStealthMode.active_until_date) {
                 this.i1 = true;
-                up8Var.c(qf6.M0(2131744523, null), true, z);
+                up8Var.c(qf6.M0(2131744522, null), true, z);
                 uub.U(up8Var.h, wtb.Ji, null);
                 return;
             }

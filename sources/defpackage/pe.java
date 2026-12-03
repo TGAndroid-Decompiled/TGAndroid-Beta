@@ -453,7 +453,7 @@ public final class pe implements Runnable {
                 } else {
                     i = 2131749472;
                 }
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, i, str));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, i, str));
                 String str2 = tL_starGiftUnique.slug;
                 if (!TextUtils.isEmpty(str2)) {
                     pl.f3(new ww1(i9, 0, j9, str2, true), gy7.b[0]);

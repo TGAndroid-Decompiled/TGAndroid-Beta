@@ -54,7 +54,7 @@ public class sl1 extends FrameLayout {
         addView(textView4, sye.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         textView4.setVisibility(8);
         textView2.setVisibility(8);
-        textView2.setText(qf6.M0(2131742329, null));
+        textView2.setText(qf6.M0(2131742328, null));
         Drawable drawable = getContext().getDrawable(2131232448);
         this.h = drawable;
         textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);

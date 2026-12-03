@@ -130,7 +130,7 @@ public final class zt7 implements Runnable {
                     iebVar.run();
                 }
                 if (tL_error3 != null && !"STORY_NOT_MODIFIED".equals(tL_error3.text)) {
-                    zt2.v(null, 2131743518, new c41(ta8Var, x73Var), 2131624012, 36);
+                    zt2.v(null, 2131743517, new c41(ta8Var, x73Var), 2131624012, 36);
                     z4 = false;
                 } else {
                     storyItem.parsedPrivacy = qfbVar;
@@ -396,7 +396,7 @@ public final class zt7 implements Runnable {
                     }
                     return;
                 }
-                zt2.v(null, 2131743518, c41.b0(privacyControlActivity2), 2131624012, 36);
+                zt2.v(null, 2131743517, c41.b0(privacyControlActivity2), 2131624012, 36);
                 return;
             case 10:
                 ProfileActivity profileActivity = (ProfileActivity) this.b;
@@ -478,7 +478,7 @@ public final class zt7 implements Runnable {
                     if (!qx8Var.x && (eVar instanceof ProfileActivity)) {
                         try {
                             ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                            ((ProfileActivity) eVar).P.d.setText(qf6.M0(2131745189, null));
+                            ((ProfileActivity) eVar).P.d.setText(qf6.M0(2131745188, null));
                         } catch (Exception e3) {
                             ve4.g(e3, true);
                         }

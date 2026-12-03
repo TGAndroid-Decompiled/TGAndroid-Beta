@@ -112,7 +112,7 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         lt8Var.setGravity(17);
         lt8Var.setTypeface(pl.o());
         lt8Var.getPaint().setTextAlign(Paint.Align.CENTER);
-        lt8Var.setContentDescription(qf6.M0(2131742876, null));
+        lt8Var.setContentDescription(qf6.M0(2131742875, null));
         int M = pl.M(8.0f);
         int o = mo2.o(wtb.w0(null, i, false), 76);
         lt8Var.setForeground(wtb.i0(M, M, M, M, 0, o, o));
@@ -125,11 +125,11 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         addView(kubVar, sye.e(-1, 64, 80));
         for (int i2 = 0; i2 < this.e.length; i2++) {
             if (i2 == 0) {
-                M0 = qf6.M0(2131742895, null);
+                M0 = qf6.M0(2131742894, null);
             } else if (i2 == 1) {
-                M0 = qf6.M0(2131743041, null);
+                M0 = qf6.M0(2131743040, null);
             } else {
-                M0 = qf6.M0(2131743129, null);
+                M0 = qf6.M0(2131743128, null);
             }
             this.e[i2] = new usc(context, M0);
             this.e[i2].setContentDescription(M0);
@@ -152,7 +152,7 @@ public abstract class nt8 extends FrameLayout implements VoIPService.StateListen
         imageView.setImageResource(2131232699);
         frameLayout.addView(imageView, sye.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
         TextView textView = new TextView(getContext());
-        textView.setText(qf6.M0(2131742859, null));
+        textView.setText(qf6.M0(2131742858, null));
         textView.setGravity(17);
         textView.setLineSpacing(pl.M(2.0f), 1.0f);
         textView.setTextColor(-1);

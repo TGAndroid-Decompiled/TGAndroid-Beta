@@ -196,9 +196,9 @@ public final class us8 extends lc9 {
                 qqb qqbVar = new qqb(privacyControlActivity.getParentActivity());
                 privacyControlActivity.w0 = qqbVar;
                 if (privacyControlActivity.z0 == null) {
-                    qqbVar.o(2131232055, qf6.a0(null, null, 2131745230, new Object[0]), false);
+                    qqbVar.o(2131232055, qf6.a0(null, null, 2131745229, new Object[0]), false);
                 } else {
-                    qqbVar.o(2131232055, qf6.a0("UpdatePhotoForRest", null, 2131743456, new Object[0]), true);
+                    qqbVar.o(2131232055, qf6.a0("UpdatePhotoForRest", null, 2131743455, new Object[0]), true);
                 }
                 privacyControlActivity.w0.setBackgroundDrawable(wtb.L0(false));
                 privacyControlActivity.w0.g(wtb.v6, wtb.u6);

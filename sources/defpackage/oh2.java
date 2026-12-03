@@ -199,7 +199,7 @@ public final class oh2 extends lc9 {
             case 9:
             default:
                 ssa ssaVar3 = new ssa(context, null);
-                ssaVar3.b(sh2Var.p1, null, qf6.M0(2131745018, "SlowmodeOff"), qf6.a0(null, null, 2131745017, 5), qf6.a0(null, null, 2131745017, 10), qf6.a0(null, null, 2131745017, 30), qf6.a0(null, null, 2131745019, 1), qf6.a0(null, null, 2131745019, 5), qf6.a0(null, null, 2131745019, 15), qf6.a0(null, null, 2131745022, 1));
+                ssaVar3.b(sh2Var.p1, null, qf6.M0(2131745017, "SlowmodeOff"), qf6.a0(null, null, 2131745016, 5), qf6.a0(null, null, 2131745016, 10), qf6.a0(null, null, 2131745016, 30), qf6.a0(null, null, 2131745018, 1), qf6.a0(null, null, 2131745018, 5), qf6.a0(null, null, 2131745018, 15), qf6.a0(null, null, 2131745021, 1));
                 ssaVar3.setCallback(new nh2(this, (byte) 1));
                 ssaVar = ssaVar3;
                 break;

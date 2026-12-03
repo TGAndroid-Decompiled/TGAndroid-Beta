@@ -96,7 +96,7 @@ public final class qg1 implements gd2 {
             if (characterStyle instanceof fec) {
                 ((fec) characterStyle).a();
                 if (pl.E3()) {
-                    Toast.makeText(yg1Var.getParentActivity(), qf6.M0(2131743831, null), 0).show();
+                    Toast.makeText(yg1Var.getParentActivity(), qf6.M0(2131743830, null), 0).show();
                 }
             } else if (characterStyle instanceof jec) {
                 Long A = Utilities.A(((jec) characterStyle).getURL());

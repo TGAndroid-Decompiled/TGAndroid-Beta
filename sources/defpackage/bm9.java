@@ -72,7 +72,7 @@ public final class bm9 extends psa {
         hm9 hm9Var = this.u0;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if (hm9Var.s0()) {
-                zt2.v(null, 2131745715, new c41(hm9Var.Y, hm9Var.getResourceProvider()), 2131623990, 36);
+                zt2.v(null, 2131745714, new c41(hm9Var.Y, hm9Var.getResourceProvider()), 2131623990, 36);
                 return true;
             }
         } else if (!hm9Var.Q.k3(keyEvent)) {

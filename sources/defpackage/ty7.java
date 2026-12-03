@@ -244,7 +244,7 @@ public final class ty7 extends e implements as7 {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(qf6.M0(2131752737, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 14));
-        this.b = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.b = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         qfc qfcVar = new qfc(this, new ax4(this, (byte) 24), new bq6(this, (byte) 23), null);
@@ -298,7 +298,7 @@ public final class ty7 extends e implements as7 {
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             if (getParentActivity() != null) {
                 this.b.b(false);
-                zzb.x(null, 2131743518, c41.b0(this), null);
+                zzb.x(null, 2131743517, c41.b0(this), null);
             }
         } else if (!this.isFinished && !this.finishing) {
             finishFragment();

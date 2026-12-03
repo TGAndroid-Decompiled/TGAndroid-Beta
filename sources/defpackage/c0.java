@@ -485,7 +485,7 @@ public final class c0 implements View.OnClickListener {
             case 26:
                 zv2 zv2Var = (zv2) obj3;
                 TLRPC.User user = (TLRPC.User) obj;
-                rj.L((Context) obj2, qf6.M0(2131745798, null), qf6.a0(null, null, 2131745799, user.first_name), qf6.M0(2131745830, null), new pv2(zv2Var, user, (byte) 1), zv2Var.r).o();
+                rj.L((Context) obj2, qf6.M0(2131745797, null), qf6.a0(null, null, 2131745798, user.first_name), qf6.M0(2131745829, null), new pv2(zv2Var, user, (byte) 1), zv2Var.r).o();
                 return;
             case 27:
                 aw3 aw3Var = (aw3) obj3;

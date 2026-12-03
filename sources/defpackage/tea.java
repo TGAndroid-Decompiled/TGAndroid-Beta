@@ -215,9 +215,9 @@ public final class tea extends FrameLayout {
             bf0Var.setRoundRadius(pl.M(21.0f));
             bf0Var.g(X1, pc0Var);
             textView4.setText(mhc.r(X1));
-            textView3.setText(qf6.M0(2131745273, null));
+            textView3.setText(qf6.M0(2131745272, null));
             if (TLObject.hasFlag(tL_connectedBot.flags, 2)) {
-                textView2.setText(qf6.a0(null, null, 2131745271, qf6.x(tL_connectedBot.date, false)));
+                textView2.setText(qf6.a0(null, null, 2131745270, qf6.x(tL_connectedBot.date, false)));
             }
         } else if (tLObject instanceof TLRPC.TL_authorization) {
             TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;

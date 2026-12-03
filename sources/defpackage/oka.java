@@ -852,7 +852,7 @@ public final class oka extends FrameLayout implements ptb, ls3 {
                 this.r.setText(qf6.e1(this.F.k.date));
                 return;
             }
-            String a0 = qf6.a0("formatDateAtTime", null, 2131742325, qf6.D0().B0().format(new Date(j)), qf6.D0().o0().format(new Date(j)));
+            String a0 = qf6.a0("formatDateAtTime", null, 2131742324, qf6.D0().B0().format(new Date(j)), qf6.D0().o0().format(new Date(j)));
             omVar.setText(x + ", " + a0);
         }
     }

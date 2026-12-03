@@ -248,7 +248,7 @@ public class m0b extends FrameLayout {
         }
         fu fuVar2 = new fu(context);
         this.K = fuVar2;
-        fuVar2.e(2131231098, qf6.M0(2131742743, null), false);
+        fuVar2.e(2131231098, qf6.M0(2131742742, null), false);
         fuVar2.setBackground(wtb.Z(0, 285212671, 16, 16));
         d5f.b(fuVar2, 0.075f, 1.5f);
         fuVar2.setVisibility(8);
@@ -1173,10 +1173,10 @@ public class m0b extends FrameLayout {
         fu fuVar = this.J[1];
         if (z) {
             i = 2131231100;
-            i2 = 2131742736;
+            i2 = 2131742735;
         } else {
             i = 2131231097;
-            i2 = 2131742744;
+            i2 = 2131742743;
         }
         fuVar.e(i, qf6.M0(i2, null), false);
     }

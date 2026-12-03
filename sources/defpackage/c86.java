@@ -144,7 +144,7 @@ public final class c86 extends lc9 {
                 hj5 hj5Var = (hj5) view;
                 if (i2 != 11 && i2 != 34) {
                     if (i2 == 2) {
-                        hj5Var.setText(qf6.M0(2131742333, null));
+                        hj5Var.setText(qf6.M0(2131742332, null));
                         return;
                     } else {
                         hj5Var.setText(qf6.M0(2131748776, null));

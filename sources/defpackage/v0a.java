@@ -87,7 +87,7 @@ public abstract class v0a extends lc9 {
         if (!TextUtils.isEmpty(str)) {
             Timer timer2 = new Timer();
             this.n = timer2;
-            timer2.schedule(new g03(this, str, (byte) 3), 200L, 300L);
+            timer2.schedule(new g03((fw2) this, str, (byte) 3), 200L, 300L);
         }
     }
 

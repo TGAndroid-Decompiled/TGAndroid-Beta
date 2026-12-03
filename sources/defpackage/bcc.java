@@ -62,7 +62,7 @@ public final class bcc extends FrameLayout implements as7 {
         uub.h(wtb.h5, stbVar, frameLayout);
         qbc qbcVar = new qbc(this, context, stbVar);
         this.h = qbcVar;
-        qbcVar.setHint(qf6.M0(2131745418, null));
+        qbcVar.setHint(qf6.M0(2131745417, null));
         frameLayout.addView(qbcVar, sye.e(-1, -1, 48));
         rbc rbcVar = new rbc(this, context, ybcVar);
         this.n = rbcVar;

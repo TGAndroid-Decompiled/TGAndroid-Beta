@@ -65,16 +65,16 @@ public final class nv7 implements qic {
                 int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
                 if (i > 0) {
                     b = 0;
-                    a0 = qf6.a0(null, null, 2131749503, gy7.l(j), gy7.l(max));
+                    a0 = qf6.a0(null, null, 2131749503, gy7.m(j), gy7.m(max));
                 } else {
                     b = 0;
-                    a0 = qf6.a0(null, null, 2131749501, gy7.l(max));
+                    a0 = qf6.a0(null, null, 2131749501, gy7.m(max));
                 }
                 SpannableStringBuilder U2 = pl.U2(a0);
                 if (i > 0) {
-                    String l = gy7.l(j);
+                    String m = gy7.m(j);
                     Object[] objArr = new Object[1];
-                    objArr[b] = l;
+                    objArr[b] = m;
                     M0 = qf6.a0(null, null, 2131749502, objArr);
                 } else {
                     M0 = qf6.M0(2131749505, null);

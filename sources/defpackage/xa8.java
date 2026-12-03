@@ -89,7 +89,7 @@ public final class xa8 extends bdb {
             M(2, ((URLSpan) characterStyle).getURL(), characterStyle, characterStyle instanceof iec);
         } else if (characterStyle instanceof fec) {
             ((fec) characterStyle).a();
-            new c41(ob8Var.W0, this.y0).i(qf6.M0(2131743831, null)).j();
+            new c41(ob8Var.W0, this.y0).i(qf6.M0(2131743830, null)).j();
         } else if (characterStyle instanceof ClickableSpan) {
             ((ClickableSpan) characterStyle).onClick(view);
         }
@@ -158,7 +158,7 @@ public final class xa8 extends bdb {
             dy5 I = dy5.I(hibVar.w, x73Var, ob8Var.E0);
             I.i = (byte) 3;
             I.d0(-pl.M(8.0f), 0.0f);
-            I.l(2131232359, qf6.M0(2131744363, null), new Runnable(this) {
+            I.l(2131232359, qf6.M0(2131744362, null), new Runnable(this) {
                 public final xa8 b;
 
                 {
@@ -185,7 +185,7 @@ public final class xa8 extends bdb {
                                 storyItem = null;
                             }
                             B.q0(bda.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
-                            new c41(ob8Var2.W0, x73Var2).Q(2131624187, 36, pl.P2(qf6.M0(2131744362, null), -1, 2, new sc((byte) 15), null)).k(true);
+                            new c41(ob8Var2.W0, x73Var2).Q(2131624187, 36, pl.P2(qf6.M0(2131744361, null), -1, 2, new sc((byte) 15), null)).k(true);
                             return;
                         default:
                             ob8 ob8Var3 = xa8Var.z0;
@@ -201,12 +201,12 @@ public final class xa8 extends bdb {
                                 vg7Var.e();
                             }
                             ConnectionsManager.getInstance(ob8Var3.w2).sendRequest(tL_account_saveMusic, null);
-                            new c41(ob8Var3.W0, x73Var2).Q(2131624058, 36, qf6.M0(2131744364, null)).k(true);
+                            new c41(ob8Var3.W0, x73Var2).Q(2131624058, 36, qf6.M0(2131744363, null)).k(true);
                             return;
                     }
                 }
             }, document instanceof TLRPC.TL_document);
-            I.b(2131232409, qf6.M0(2131744365, null), new Runnable(this) {
+            I.b(2131232409, qf6.M0(2131744364, null), new Runnable(this) {
                 public final xa8 b;
 
                 {
@@ -233,7 +233,7 @@ public final class xa8 extends bdb {
                                 storyItem = null;
                             }
                             B.q0(bda.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
-                            new c41(ob8Var2.W0, x73Var2).Q(2131624187, 36, pl.P2(qf6.M0(2131744362, null), -1, 2, new sc((byte) 15), null)).k(true);
+                            new c41(ob8Var2.W0, x73Var2).Q(2131624187, 36, pl.P2(qf6.M0(2131744361, null), -1, 2, new sc((byte) 15), null)).k(true);
                             return;
                         default:
                             ob8 ob8Var3 = xa8Var.z0;
@@ -249,7 +249,7 @@ public final class xa8 extends bdb {
                                 vg7Var.e();
                             }
                             ConnectionsManager.getInstance(ob8Var3.w2).sendRequest(tL_account_saveMusic, null);
-                            new c41(ob8Var3.W0, x73Var2).Q(2131624058, 36, qf6.M0(2131744364, null)).k(true);
+                            new c41(ob8Var3.W0, x73Var2).Q(2131624058, 36, qf6.M0(2131744363, null)).k(true);
                             return;
                     }
                 }
@@ -269,7 +269,7 @@ public final class xa8 extends bdb {
         } else if (wcbVar.b != null && wcbVar.c != null) {
             ah7.s1(ob8Var.w2).O1().f0(wcbVar.c.intValue(), wcbVar.b.longValue(), new jv0(this, wcbVar, hibVar, x73Var, (byte) 14));
         } else {
-            u31 Q = new c41(ob8Var.W0, x73Var).Q(2131624012, 36, qf6.M0(2131744302, null));
+            u31 Q = new c41(ob8Var.W0, x73Var).Q(2131624012, 36, qf6.M0(2131744301, null));
             Q.a = 3;
             Q.k(true);
         }

@@ -475,9 +475,9 @@ public final class j8c extends FrameLayout implements ptb {
         if (this.n) {
             int k = a75.c(this.a).k();
             if (k > 0) {
-                M0 = qf6.a0(null, null, 2131742587, a75.a(k));
+                M0 = qf6.a0(null, null, 2131742586, a75.a(k));
             } else {
-                M0 = qf6.M0(2131742586, null);
+                M0 = qf6.M0(2131742585, null);
             }
             this.x.setText(M0);
             if (k > 0 && isAttachedToWindow()) {

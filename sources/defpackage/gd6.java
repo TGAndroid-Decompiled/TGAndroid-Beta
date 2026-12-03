@@ -75,7 +75,7 @@ public final class gd6 extends ReplacementSpan {
     public gd6(stb stbVar) {
         this.a = (byte) 2;
         this.b = stbVar;
-        this.d = new nqb(qf6.M0(2131744878, null), 12.0f, pl.o());
+        this.d = new nqb(qf6.M0(2131744877, null), 12.0f, pl.o());
         this.c = new Paint(1);
     }
 }

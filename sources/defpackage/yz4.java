@@ -124,8 +124,8 @@ public final class yz4 extends ly0 {
             vl5 vl5Var = new vl5(context, stbVar);
             this.l1 = vl5Var;
             ArrayList arrayList = new ArrayList();
-            arrayList.add(qf6.M0(2131744014, null));
             arrayList.add(qf6.M0(2131744013, null));
+            arrayList.add(qf6.M0(2131744012, null));
             vl5Var.b(arrayList, new bg1(this, (byte) 2));
             i3.addView(vl5Var, sye.k(16.0f, 0.0f, 16.0f, 14.0f, -1, -2));
         } else {

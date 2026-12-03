@@ -3916,16 +3916,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         Notification.Builder contentIntent = new Notification.Builder(this).setContentText(str).setContentIntent(PendingIntent.getActivity(this, 50, action, 33554432));
         int i3 = 2131232831;
         if (isConference()) {
-            contentIntent.setContentTitle(qf6.M0(2131743062, null));
+            contentIntent.setContentTitle(qf6.M0(2131743061, null));
             if (isMicMute()) {
                 i3 = 2131232832;
             }
             contentIntent.setSmallIcon(i3);
         } else if (this.groupCall != null) {
             if (oe2.W(this.chat)) {
-                i = 2131742931;
+                i = 2131742930;
             } else {
-                i = 2131742855;
+                i = 2131742854;
             }
             contentIntent.setContentTitle(qf6.M0(i, null));
             if (isMicMute()) {
@@ -3933,23 +3933,23 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             contentIntent.setSmallIcon(i3);
         } else {
-            contentIntent.setContentTitle(qf6.M0(2131742901, null));
+            contentIntent.setContentTitle(qf6.M0(2131742900, null));
             contentIntent.setSmallIcon(2131230914);
             contentIntent.setOngoing(true);
         }
         Intent intent2 = new Intent(this, VoIPActionsReceiver.class);
         intent2.setAction(getPackageName() + ".END_CALL");
         if (isConference()) {
-            contentIntent.addAction(2131231269, qf6.M0(2131743059, null), PendingIntent.getBroadcast(this, 0, intent2, 167772160));
+            contentIntent.addAction(2131231269, qf6.M0(2131743058, null), PendingIntent.getBroadcast(this, 0, intent2, 167772160));
         } else if (this.groupCall != null) {
             if (oe2.W(this.chat)) {
-                i2 = 2131743107;
+                i2 = 2131743106;
             } else {
-                i2 = 2131742997;
+                i2 = 2131742996;
             }
             contentIntent.addAction(2131231269, qf6.M0(i2, null), PendingIntent.getBroadcast(this, 0, intent2, 167772160));
         } else {
-            contentIntent.addAction(2131231269, qf6.M0(2131743048, null), PendingIntent.getBroadcast(this, 0, intent2, 167772160));
+            contentIntent.addAction(2131231269, qf6.M0(2131743047, null), PendingIntent.getBroadcast(this, 0, intent2, 167772160));
         }
         contentIntent.setPriority(2);
         contentIntent.setShowWhen(false);
@@ -5479,7 +5479,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             if (callIShouldHavePutIntoIntent != null) {
                 fu7.c();
                 zt2.p();
-                Notification.Builder showWhen = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131742901, null)).setShowWhen(false);
+                Notification.Builder showWhen = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131742900, null)).setShowWhen(false);
                 if (this.groupCall != null) {
                     if (isMicMute()) {
                         i = 2131232832;
@@ -5508,7 +5508,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             }
             fu7.c();
             zt2.p();
-            Notification.Builder showWhen2 = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131743126, null)).setShowWhen(false);
+            Notification.Builder showWhen2 = new Notification.Builder(this, fu7.k0).setContentTitle(qf6.M0(2131743125, null)).setShowWhen(false);
             showWhen2.setSmallIcon(2131230914);
             this.foregroundStarted = true;
             if (i2 >= 33) {
@@ -6567,7 +6567,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
         int i4 = 0;
         if (isBluetoothHeadsetConnected() && hasEarpiece()) {
             ly0 g = ep9.g(1, null, context, false);
-            g.O = qf6.M0(2131742900, null);
+            g.O = qf6.M0(2131742899, null);
             g.P = true;
             g.X = num;
             if (num != null) {
@@ -6576,16 +6576,16 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
                 b = 0;
             }
             g.W = b;
-            String M0 = qf6.M0(2131743135, null);
+            String M0 = qf6.M0(2131743134, null);
             if (this.isHeadsetPlugged) {
-                i = 2131743137;
+                i = 2131743136;
             } else {
-                i = 2131743138;
+                i = 2131743137;
             }
             String M02 = qf6.M0(i, null);
             String str = this.currentBluetoothDeviceName;
             if (str == null) {
-                str = qf6.M0(2131743139, null);
+                str = qf6.M0(2131743138, null);
             }
             CharSequence[] charSequenceArr = {M0, M02, str};
             if (this.isHeadsetPlugged) {

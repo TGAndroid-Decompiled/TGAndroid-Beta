@@ -594,10 +594,10 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
             ira a = this.simpleActionBar.C().a(0, 2131231250);
             this.s = a;
             a.setContentDescription(qf6.M0(2131754834, "AccDescrMoreOptions"));
-            this.s.e(2, 2131232371, qf6.M0(2131745139, "ShareTheme"));
+            this.s.e(2, 2131232371, qf6.M0(2131745138, "ShareTheme"));
             this.s.e(3, 2131232124, qf6.M0(2131751176, "EditThemeColors"));
             this.s.e(1, 2131232278, qf6.M0(2131751666, "CreateNewThemeMenu"));
-            this.s.e(4, 2131232349, qf6.M0(2131743785, "ThemeResetToDefaults"));
+            this.s.e(4, 2131232349, qf6.M0(2131743784, "ThemeResetToDefaults"));
             if (getMessagesController().e5 == null) {
                 getMessagesController().R0(new bn9(this, (byte) 20));
             }
@@ -1125,7 +1125,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
                         });
                     }
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder2.a.S = qf6.M0(2131745512, null);
+                    alertDialog$Builder2.a.S = qf6.M0(2131745511, null);
                     alertDialog$Builder2.n(i8);
                     alertDialog$Builder2.g(qf6.M0(2131752562, "Cancel"), null);
                     qd qdVar2 = alertDialog$Builder2.a;
@@ -1282,8 +1282,8 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements as7 {
                 if (i == this.R) {
                     if (getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                        alertDialog$Builder5.a.S = qf6.M0(2131745004, "SortBy");
-                        alertDialog$Builder5.e(new CharSequence[]{qf6.M0(2131751557, "Default"), qf6.M0(2131745000, "SortFirstName"), qf6.M0(2131744999, "SortLastName")}, new rw3(this, i, (byte) 2));
+                        alertDialog$Builder5.a.S = qf6.M0(2131745003, "SortBy");
+                        alertDialog$Builder5.e(new CharSequence[]{qf6.M0(2131751557, "Default"), qf6.M0(2131744999, "SortFirstName"), qf6.M0(2131744998, "SortLastName")}, new rw3(this, i, (byte) 2));
                         alertDialog$Builder5.g(qf6.M0(2131752562, "Cancel"), null);
                         showDialog(alertDialog$Builder5.a);
                     }

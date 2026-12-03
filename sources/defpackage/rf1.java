@@ -37,7 +37,7 @@ public final class rf1 extends FrameLayout implements ptb {
         editTextBoldCursor.setGravity(i | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(qf6.M0(2131743287, null));
+        editTextBoldCursor.setHint(qf6.M0(2131743286, null));
         uub.l(editTextBoldCursor, 30, i2, null);
         editTextBoldCursor.setCursorSize(pl.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);

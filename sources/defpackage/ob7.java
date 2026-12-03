@@ -465,7 +465,7 @@ public final class ob7 implements Runnable {
         c3b.v(this.b, false).P();
         e S = LaunchActivity.S();
         if (S != null) {
-            c41.b0(S).V(Collections.singletonList(tLObject), qf6.M0(2131744620, null), pl.U2(qf6.a0(null, null, 2131744619, str)), null).k(false);
+            c41.b0(S).V(Collections.singletonList(tLObject), qf6.M0(2131744619, null), pl.U2(qf6.a0(null, null, 2131744618, str)), null).k(false);
         }
     }
 

@@ -70,7 +70,7 @@ public final class ty implements q21 {
             case 7:
                 ContactsActivity contactsActivity = (ContactsActivity) obj;
                 contactsActivity.k0 = Math.max(0.0f, (f - contactsActivity.l0) - contactsActivity.j0);
-                contactsActivity.e0();
+                contactsActivity.d0();
                 return;
             case 8:
                 return;

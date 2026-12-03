@@ -112,7 +112,7 @@ public final class ve2 extends e implements as7 {
         s79Var.c(qf6.M0(2131754276, null), false, true);
         s79 s79Var2 = new s79(context, null);
         this.y = s79Var2;
-        s79Var2.c(qf6.M0(2131745005, null), false, true);
+        s79Var2.c(qf6.M0(2131745004, null), false, true);
         s79 s79Var3 = new s79(context, null);
         this.E = s79Var3;
         s79Var3.c(qf6.M0(2131747893, null), false, false);

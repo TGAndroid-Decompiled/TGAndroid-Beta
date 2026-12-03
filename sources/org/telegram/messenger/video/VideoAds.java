@@ -816,7 +816,7 @@ public class VideoAds {
         public final int color;
         public final Drawable icon;
         public final Paint backgroundPaint = new Paint(1);
-        public final nqb text = new nqb(qf6.M0(2131744899, null), 11.0f, pl.o());
+        public final nqb text = new nqb(qf6.M0(2131744898, null), 11.0f, pl.o());
         private float alpha = 1.0f;
 
         public AdOptionsDrawable(Context context, int i) {

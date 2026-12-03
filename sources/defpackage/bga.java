@@ -36,7 +36,7 @@ public final class bga implements RequestDelegate {
                                     if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
                                         zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
                                     } else {
-                                        zt2.v(null, 2131743518, c41.b0(sessionsActivity2), 2131624012, 36);
+                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
                                     }
                                     sessionsActivity2.p0(false);
                                     return;
@@ -83,7 +83,7 @@ public final class bga implements RequestDelegate {
                                     if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
                                         zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
                                     } else {
-                                        zt2.v(null, 2131743518, c41.b0(sessionsActivity2), 2131624012, 36);
+                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
                                     }
                                     sessionsActivity2.p0(false);
                                     return;
@@ -130,7 +130,7 @@ public final class bga implements RequestDelegate {
                                     if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
                                         zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
                                     } else {
-                                        zt2.v(null, 2131743518, c41.b0(sessionsActivity2), 2131624012, 36);
+                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
                                     }
                                     sessionsActivity2.p0(false);
                                     return;

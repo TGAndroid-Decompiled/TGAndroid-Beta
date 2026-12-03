@@ -175,7 +175,7 @@ public class cka extends FrameLayout implements as7 {
                         akaVar.f(12);
                         bf0Var.n(null, null, akaVar, this.h);
                     } else if (mhc.D(this.h)) {
-                        m69Var.setText(qf6.M0(2131745614, null));
+                        m69Var.setText(qf6.M0(2131745613, null));
                         akaVar.f(1);
                         bf0Var.n(null, null, akaVar, this.h);
                     }

@@ -126,8 +126,8 @@ public final class si2 extends nfc {
         a.N();
         a.E0 = new p20(this, (byte) 6);
         this.r = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
-        this.r.setContentDescription(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
+        this.r.setContentDescription(qf6.M0(2131745548, null));
         this.r.setVisibility(8);
         setHasOwnBackground(true);
         super.createView(context);

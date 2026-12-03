@@ -72,16 +72,16 @@ public final class fgb implements View.OnClickListener {
                         gk5 gk5Var = ohbVar.l1;
                         if (wdbVar2.Y) {
                             if (isEmpty && !z) {
-                                i2 = 2131744098;
+                                i2 = 2131744097;
                             } else {
-                                i2 = 2131744230;
+                                i2 = 2131744229;
                             }
                             M0 = qf6.M0(i2, null);
                         } else {
                             if (isEmpty && !z) {
-                                i = 2131744097;
+                                i = 2131744096;
                             } else {
-                                i = 2131744229;
+                                i = 2131744228;
                             }
                             M0 = qf6.M0(i, null);
                         }

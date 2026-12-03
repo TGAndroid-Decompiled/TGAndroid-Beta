@@ -1065,7 +1065,7 @@ public abstract class y6a extends FrameLayout implements as7, ptb {
             }
             e07 e07Var = this.t0;
             e07Var.b = i3;
-            e07Var.o(i, i2, false, false);
+            e07Var.n(i, i2, false, false);
             return;
         }
         fy3 fy3Var = new fy3((byte) 4, this.i0.getContext(), this);

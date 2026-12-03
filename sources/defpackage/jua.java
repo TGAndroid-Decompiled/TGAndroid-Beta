@@ -46,7 +46,7 @@ public final class jua extends View {
         this.e = textPaint;
         this.f = new Path();
         this.h = new Paint(1);
-        this.E = qf6.M0(2131744939, null).concat(" · ");
+        this.E = qf6.M0(2131744938, null).concat(" · ");
         this.F = new el0(12, -1);
         this.G = new el0(11, -1);
         int v0 = wtb.v0(i, stbVar);

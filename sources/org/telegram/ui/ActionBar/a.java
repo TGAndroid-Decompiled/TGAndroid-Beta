@@ -453,7 +453,7 @@ public class a extends FrameLayout implements ta4, ptb, n67 {
         }
     }
 
-    public final void I() {
+    public void I(String str) {
         r6 r6Var = this.F;
         if (r6Var != null) {
             boolean z = this.o0;
@@ -791,7 +791,7 @@ public class a extends FrameLayout implements ta4, ptb, n67 {
                 cm cmVar = null;
                 if (this.A1 != null) {
                     if (i == 2131751762) {
-                        spannableStringBuilder = pl.G2(qf6.M0(2131743750, null), true, pl.M(2.6666667f), pl.M(2.0f));
+                        spannableStringBuilder = pl.G2(qf6.M0(2131743749, null), true, pl.M(2.6666667f), pl.M(2.0f));
                     } else {
                         spannableStringBuilder = null;
                     }

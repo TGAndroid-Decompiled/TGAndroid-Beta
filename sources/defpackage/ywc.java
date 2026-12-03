@@ -228,13 +228,13 @@ public final class ywc extends nfc implements as7 {
         frameLayout.addView(linearLayout, sye.c(-2.0f, -1));
         linearLayout.addView(new fyc(160, context, false), sye.t(160, 160, 1, 0, -12, 0, -8));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131742731, null));
+        textView.setText(qf6.M0(2131742730, null));
         uub.X(textView, wtb.j5, stbVar);
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(pl.p1("fonts/rmedium.ttf"));
         textView.setGravity(17);
         TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 1, 0, 0, 0, 6), context);
-        m.setText(qf6.M0(2131742730, null));
+        m.setText(qf6.M0(2131742729, null));
         int i2 = wtb.z6;
         uub.X(m, i2, stbVar);
         m.setTextSize(1, 14.0f);
@@ -243,25 +243,25 @@ public final class ywc extends nfc implements as7 {
         linearLayout.addView(m, sye.t(-1, -2, 1, 0, 0, 0, 24));
         rwc rwcVar = new rwc(context, stbVar);
         rwcVar.setPadding(pl.M(0.0f), pl.M(8.0f), pl.M(0.0f), pl.M(8.0f));
-        rwcVar.a(2131232858, qf6.M0(2131742634, null), qf6.M0(2131742633, null));
+        rwcVar.a(2131232858, qf6.M0(2131742633, null), qf6.M0(2131742632, null));
         linearLayout.addView(rwcVar, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         rwc rwcVar2 = new rwc(context, stbVar);
         rwcVar2.setPadding(pl.M(0.0f), pl.M(8.0f), pl.M(0.0f), pl.M(8.0f));
-        rwcVar2.a(2131232856, qf6.M0(2131742702, null), qf6.M0(2131742701, null));
+        rwcVar2.a(2131232856, qf6.M0(2131742701, null), qf6.M0(2131742700, null));
         linearLayout.addView(rwcVar2, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         rwc rwcVar3 = new rwc(context, stbVar);
         rwcVar3.setPadding(pl.M(0.0f), pl.M(8.0f), pl.M(0.0f), pl.M(8.0f));
-        rwcVar3.a(2131232860, qf6.M0(2131742817, null), qf6.M0(2131742816, null));
+        rwcVar3.a(2131232860, qf6.M0(2131742816, null), qf6.M0(2131742815, null));
         linearLayout.addView(rwcVar3, sye.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
         b61 i3 = zzb.i(24, stbVar, context, true);
-        i3.setText(qf6.M0(2131742735, null));
+        i3.setText(qf6.M0(2131742734, null));
         linearLayout.addView(i3, sye.t(-1, 48, 1, 0, 0, 0, 0));
         d5f.b(i3, 0.02f, 1.1f);
         oa6 oa6Var = new oa6(context, null);
         uub.X(oa6Var, i2, stbVar);
         oa6Var.setTextSize(1, 13.0f);
         oa6Var.setGravity(17);
-        oa6Var.setText(Y0(qf6.M0(2131742562, null), wtb.Xc, stbVar, new zg1(context, (byte) 26)));
+        oa6Var.setText(Y0(qf6.M0(2131742561, null), wtb.Xc, stbVar, new zg1(context, (byte) 26)));
         linearLayout.addView(oa6Var, sye.k(0.0f, 12.0f, 0.0f, 6.0f, -1, -2));
         g.N = frameLayout;
         ly0[] ly0VarArr = {g};
@@ -299,7 +299,7 @@ public final class ywc extends nfc implements as7 {
         }
         linearLayout.addView(wwcVar, sye.r(288, 302, 1));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131742656, null));
+        textView.setText(qf6.M0(2131742655, null));
         textView.setTextColor(-1);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
@@ -313,13 +313,13 @@ public final class ywc extends nfc implements as7 {
         if (z) {
             spannableStringBuilder.append((CharSequence) "$");
             spannableStringBuilder.setSpan(new no2(2131232836, 0), 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131742815, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131742814, null));
         } else {
             no2 no2Var = new no2(2131231963, 0);
             no2Var.c(pl.M(20.0f));
             spannableStringBuilder.append((CharSequence) "G");
             spannableStringBuilder.setSpan(no2Var, 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131742632, null));
+            spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131742631, null));
         }
         b61Var.setText(spannableStringBuilder);
         linearLayout.addView(b61Var, sye.t(-1, 48, 1, 0, 0, 0, 0));
@@ -430,7 +430,7 @@ public final class ywc extends nfc implements as7 {
 
     public static CharSequence o0(String str, Runnable runnable) {
         if (TextUtils.isEmpty(str)) {
-            return qf6.M0(2131742529, null);
+            return qf6.M0(2131742528, null);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int i = 0;
@@ -762,7 +762,7 @@ public final class ywc extends nfc implements as7 {
 
     public final void K0(boolean z) {
         if (a75.c(this.currentAccount).f()) {
-            zt2.v(null, 2131742569, c41.b0(this), 2131624012, 36);
+            zt2.v(null, 2131742568, c41.b0(this), 2131624012, 36);
         } else {
             presentFragment(new z0d(z));
         }
@@ -822,7 +822,7 @@ public final class ywc extends nfc implements as7 {
             linearLayout.addView(bf0Var, sye.r(120, 120, 1));
             TextView textView = new TextView(parentActivity);
             if (TextUtils.isEmpty(nftitem.name)) {
-                str = qf6.M0(2131742811, null);
+                str = qf6.M0(2131742810, null);
             } else {
                 str = nftitem.name;
             }
@@ -864,9 +864,9 @@ public final class ywc extends nfc implements as7 {
                 linearLayout3.setClickable(true);
                 linearLayout3.setFocusable(true);
                 if (i10 == 0) {
-                    i2 = 2131742537;
+                    i2 = 2131742536;
                 } else {
-                    i2 = 2131742638;
+                    i2 = 2131742637;
                 }
                 String M0 = qf6.M0(i2, null);
                 linearLayout3.setContentDescription(M0);
@@ -922,7 +922,7 @@ public final class ywc extends nfc implements as7 {
             }
             b61 b61Var = new b61(resourceProvider, parentActivity, true);
             b61Var.setRoundRadius(24);
-            b61Var.setText(qf6.M0(2131742697, null));
+            b61Var.setText(qf6.M0(2131742696, null));
             linearLayout.addView(b61Var, sye.o(-1, 48));
             ly0Var.N = scrollView;
             ly0Var.R0 = false;
@@ -1112,23 +1112,23 @@ public final class ywc extends nfc implements as7 {
         boolean T0 = T0();
         this.w0 = T0;
         if (T0) {
-            String M0 = qf6.M0(2131742634, null);
-            String M02 = qf6.M0(2131742633, null);
+            String M0 = qf6.M0(2131742633, null);
+            String M02 = qf6.M0(2131742632, null);
             int i = qwc.b;
             cec L = cec.L(qwc.class);
             L.k = 2131232858;
             L.m = M0;
             L.n = M02;
             arrayList.add(L);
-            String M03 = qf6.M0(2131742702, null);
-            String M04 = qf6.M0(2131742701, null);
+            String M03 = qf6.M0(2131742701, null);
+            String M04 = qf6.M0(2131742700, null);
             cec L2 = cec.L(qwc.class);
             L2.k = 2131232856;
             L2.m = M03;
             L2.n = M04;
             arrayList.add(L2);
-            String M05 = qf6.M0(2131742817, null);
-            String M06 = qf6.M0(2131742816, null);
+            String M05 = qf6.M0(2131742816, null);
+            String M06 = qf6.M0(2131742815, null);
             cec L3 = cec.L(qwc.class);
             L3.k = 2131232860;
             L3.m = M05;
@@ -1216,7 +1216,7 @@ public final class ywc extends nfc implements as7 {
 
     @Override
     public final CharSequence a0() {
-        return qf6.M0(2131742559, null);
+        return qf6.M0(2131742558, null);
     }
 
     public final void a1() {
@@ -1638,7 +1638,7 @@ public final class ywc extends nfc implements as7 {
         this.T.setOnAnimatedHeightChangedListener(new gvc(this, (byte) 18));
         TextView textView = new TextView(context);
         this.V = textView;
-        textView.setText(qf6.M0(2131742504, null));
+        textView.setText(qf6.M0(2131742503, null));
         this.U = l0(this.V, new gvc(this, (byte) 19));
         TextView textView2 = new TextView(context);
         this.X = textView2;
@@ -1660,7 +1660,7 @@ public final class ywc extends nfc implements as7 {
         uub.X(oa6Var2, i, this.resourceProvider);
         this.f0.setTextSize(1, 13.0f);
         this.f0.setGravity(17);
-        this.f0.setText(Y0(qf6.M0(2131742562, null), wtb.Xc, this.resourceProvider, new zg1(context, (byte) 25)));
+        this.f0.setText(Y0(qf6.M0(2131742561, null), wtb.Xc, this.resourceProvider, new zg1(context, (byte) 25)));
         this.f0.setVisibility(4);
         if (((FrameLayout) createView) != null) {
             ((FrameLayout) createView).addView(this.f0, sye.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 24.0f));
@@ -1692,7 +1692,7 @@ public final class ywc extends nfc implements as7 {
         this.j0.addView(imageView, sye.d(28, 28.0f, 19, 14.0f, 11.0f, 16.0f, 11.0f));
         TextView textView5 = new TextView(context);
         uub.X(textView5, wtb.q7, this.resourceProvider);
-        zt2.q(16.0f, 1, 2131742659, textView5, null);
+        zt2.q(16.0f, 1, 2131742658, textView5, null);
         this.j0.addView(textView5, sye.d(-1, -2.0f, 19, 58.0f, 0.0f, 32.0f, 0.0f));
         this.j0.setOnClickListener(new View.OnClickListener(this) {
             public final ywc b;
@@ -1797,7 +1797,7 @@ public final class ywc extends nfc implements as7 {
         b61 b61Var = new b61(this.resourceProvider, context, true);
         b61Var.setRoundRadius(24);
         this.J0 = b61Var;
-        b61Var.setText(qf6.M0(2131742839, null));
+        b61Var.setText(qf6.M0(2131742838, null));
         this.H0.addView(this.J0, sye.m(1.0f, 0, 48, 0, 4, 0));
         this.J0.setOnClickListener(new View.OnClickListener(this) {
             public final ywc b;
@@ -1832,7 +1832,7 @@ public final class ywc extends nfc implements as7 {
         b61 b61Var2 = new b61(this.resourceProvider, context, true);
         b61Var2.setRoundRadius(24);
         this.K0 = b61Var2;
-        b61Var2.setText(qf6.M0(2131742637, null));
+        b61Var2.setText(qf6.M0(2131742636, null));
         this.K0.setEnabled(c.D(this.currentAccount).e());
         this.K0.setOnClickListener(new View.OnClickListener(this) {
             public final ywc b;
@@ -2307,9 +2307,9 @@ public final class ywc extends nfc implements as7 {
             int k = c.k();
             TextView textView = this.b0;
             if (k > 0) {
-                V = qf6.V(null, null, 2131742572, spannableStringBuilder, a75.a(k));
+                V = qf6.V(null, null, 2131742571, spannableStringBuilder, a75.a(k));
             } else {
-                V = qf6.V(null, null, 2131742571, spannableStringBuilder);
+                V = qf6.V(null, null, 2131742570, spannableStringBuilder);
             }
             textView.setText(V);
             if (k > 0) {
@@ -2394,7 +2394,7 @@ public final class ywc extends nfc implements as7 {
             z3 = false;
         }
         if (z3) {
-            this.X.setText(q0(2131742696, j));
+            this.X.setText(q0(2131742695, j));
         }
         this.T.j(this.W, z3, z);
         long j3 = c3b.v(this.currentAccount, true).m().amount;
@@ -2404,7 +2404,7 @@ public final class ywc extends nfc implements as7 {
             z4 = false;
         }
         if (z4) {
-            this.Z.setText(q0(2131742734, j3));
+            this.Z.setText(q0(2131742733, j3));
         }
         this.T.j(this.Y, z4, z);
         TL_wallet.walletStakingInfo b = a75.c(this.currentAccount).b();
@@ -2739,7 +2739,7 @@ public final class ywc extends nfc implements as7 {
         L.s = (short) 0;
         L.Y(5);
         dy5 M = L.M();
-        M.b(2131231246, qf6.M0(2131742827, null), new jo1(L, (byte) 0), false);
+        M.b(2131231246, qf6.M0(2131742826, null), new jo1(L, (byte) 0), false);
         M.k();
         ScrollView scrollView = new ScrollView(context);
         LinearLayout linearLayout = new LinearLayout(context);
@@ -2747,7 +2747,7 @@ public final class ywc extends nfc implements as7 {
         scrollView.addView(linearLayout);
         mvc mvcVar = new mvc(this, linearLayout, D, L, (byte) 0);
         M.r(scrollView, sye.o(-1, 350));
-        L.b(2131232844, qf6.M0(2131742783, null), new tyb(mvcVar, L, M, (byte) 23), false);
+        L.b(2131232844, qf6.M0(2131742782, null), new tyb(mvcVar, L, M, (byte) 23), false);
         a8 B = L.B();
         s63 s63Var = D.h;
         String i = s63Var.i();
@@ -2801,7 +2801,7 @@ public final class ywc extends nfc implements as7 {
                 }
             }
         }, false);
-        L.b(2131232855, qf6.M0(2131742714, null), new Runnable(this) {
+        L.b(2131232855, qf6.M0(2131742713, null), new Runnable(this) {
             public final ywc b;
 
             {
@@ -2834,7 +2834,7 @@ public final class ywc extends nfc implements as7 {
                 }
             }
         }, false);
-        L.l(2131232835, qf6.M0(2131742791, null), new Runnable(this) {
+        L.l(2131232835, qf6.M0(2131742790, null), new Runnable(this) {
             public final ywc b;
 
             {
@@ -2868,7 +2868,7 @@ public final class ywc extends nfc implements as7 {
             }
         }, !D.g.d.isEmpty());
         L.k();
-        L.b(2131232848, qf6.M0(2131742502, null), new Runnable(this) {
+        L.b(2131232848, qf6.M0(2131742501, null), new Runnable(this) {
             public final ywc b;
 
             {

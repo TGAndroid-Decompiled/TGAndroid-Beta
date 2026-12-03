@@ -52,9 +52,9 @@ public final class f33 extends mz0 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
         if (W) {
-            a0 = qf6.a0(null, null, 2131743091, new Object[0]);
+            a0 = qf6.a0(null, null, 2131743090, new Object[0]);
         } else {
-            a0 = qf6.a0(null, null, 2131742960, new Object[0]);
+            a0 = qf6.a0(null, null, 2131742959, new Object[0]);
         }
         textView.setText(a0);
         uub.X(textView, wtb.Ji, null);
@@ -77,10 +77,10 @@ public final class f33 extends mz0 {
         textView2.setTypeface(pl.o());
         if (W) {
             z2 = false;
-            a02 = qf6.a0(null, null, 2131743098, new Object[0]);
+            a02 = qf6.a0(null, null, 2131743097, new Object[0]);
         } else {
             z2 = false;
-            a02 = qf6.a0(null, null, 2131742977, new Object[0]);
+            a02 = qf6.a0(null, null, 2131742976, new Object[0]);
         }
         textView2.setText(a02);
         textView2.setLetterSpacing(0.025f);
@@ -169,8 +169,8 @@ public final class f33 extends mz0 {
     @Override
     public final CharSequence E0() {
         if (this.S1) {
-            return qf6.M0(2131744544, null);
+            return qf6.M0(2131744543, null);
         }
-        return qf6.M0(2131744541, null);
+        return qf6.M0(2131744540, null);
     }
 }

@@ -255,7 +255,7 @@ public abstract class qd6 extends FrameLayout implements as7 {
     }
 
     private String getStarsToastTitle() {
-        return qf6.M0(2131744666, null);
+        return qf6.M0(2131744665, null);
     }
 
     private int getTotalMyStars() {
@@ -883,7 +883,7 @@ public abstract class qd6 extends FrameLayout implements as7 {
             this.b0.b.setText(getStarsToastTitle());
             s31 s31Var = new s31(x73Var, getContext(), true, false);
             this.c0 = s31Var;
-            s31Var.e(qf6.M0(2131744664, null));
+            s31Var.e(qf6.M0(2131744663, null));
             this.c0.b = new ad6((ba8) this, (byte) 0);
             n31 n31Var = new n31(getContext(), x73Var);
             this.d0 = n31Var;

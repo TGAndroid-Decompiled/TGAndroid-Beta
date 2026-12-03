@@ -70,7 +70,7 @@ public final class m23 implements Runnable {
             final grb grbVar = this.r;
             final stb stbVar = this.s;
             if (length >= 4 && sb.length() <= 32) {
-                grbVar.setText(qf6.M0(2131743305, null));
+                grbVar.setText(qf6.M0(2131743304, null));
                 uub.X(grbVar.getTextView(), wtb.B6, stbVar);
                 final int[] iArr = this.w;
                 final int i2 = iArr[0];
@@ -159,9 +159,9 @@ public final class m23 implements Runnable {
                 return;
             }
             if (sb.length() < 4) {
-                i = 2131743293;
+                i = 2131743292;
             } else {
-                i = 2131743294;
+                i = 2131743293;
             }
             grbVar.setText(qf6.M0(i, null));
             uub.X(grbVar.getTextView(), wtb.q7, stbVar);

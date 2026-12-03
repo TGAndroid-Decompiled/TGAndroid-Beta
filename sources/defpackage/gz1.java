@@ -196,7 +196,7 @@ public final class gz1 implements Runnable {
                 x22Var4.k1.presentFragment(cw1.ga(((TLRPC.User) this.c).id));
                 return;
             case 17:
-                zt2.v(null, 2131742836, new c41((q52) this.b, (stb) this.c), 2131623994, 36);
+                zt2.v(null, 2131742835, new c41((q52) this.b, (stb) this.c), 2131623994, 36);
                 return;
             case 18:
                 float[] fArr = (float[]) this.c;

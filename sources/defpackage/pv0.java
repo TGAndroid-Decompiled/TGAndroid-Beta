@@ -35,7 +35,7 @@ public final class pv0 extends e {
                 a aVar = this.actionBar;
                 s47 s47Var = (s47) this.b;
                 if (s47Var.a) {
-                    i = 2131744073;
+                    i = 2131744072;
                 } else {
                     i = 2131748378;
                 }
@@ -43,7 +43,7 @@ public final class pv0 extends e {
                 r7 a = this.actionBar.w().a(0, 2131232506);
                 a.N();
                 a.I = new p20(this, (byte) 16);
-                a.setSearchFieldHint(qf6.M0(2131745549, null));
+                a.setSearchFieldHint(qf6.M0(2131745548, null));
                 a.setVisibility(8);
                 e eVar = s47Var.g;
                 if (s47Var.m == null) {

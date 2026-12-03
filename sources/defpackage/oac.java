@@ -99,11 +99,11 @@ public final class oac implements qic {
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
                 String str = (String) obj2;
                 if (((Boolean) obj).booleanValue()) {
-                    a0 = qf6.a0(null, null, 2131749496, str, gy7.l(j));
+                    a0 = qf6.a0(null, null, 2131749496, str, gy7.m(j));
                 } else {
                     a0 = qf6.a0(null, null, 2131749573, str);
                 }
-                gy7.v(tL_starGiftUnique, a0);
+                gy7.w(tL_starGiftUnique, a0);
                 return;
             case 7:
                 RectF rectF = ProfileActivity.a7;

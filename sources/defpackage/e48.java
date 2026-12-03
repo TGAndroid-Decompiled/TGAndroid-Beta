@@ -74,7 +74,7 @@ public class e48 extends FrameLayout implements as7 {
     public e48(Context context) {
         super(context);
         int i;
-        String M0 = qf6.M0(2131743489, null);
+        String M0 = qf6.M0(2131743488, null);
         int i2 = 0;
         this.H = 0;
         y25 y25Var = new y25();
@@ -1135,8 +1135,8 @@ public class e48 extends FrameLayout implements as7 {
                 if (new ek0(new dk0(getContext(), (byte) 0)).a(15) == 0 && dse.d() && !dse.a()) {
                     rfd rfdVar = new rfd(LaunchActivity.H1, es.g(getContext()), new qp0(this, (byte) 1));
                     hk0 hk0Var = new hk0();
-                    hk0Var.a = qf6.M0(2131743489, null);
-                    hk0Var.c = qf6.M0(2131743431, null);
+                    hk0Var.a = qf6.M0(2131743488, null);
+                    hk0Var.c = qf6.M0(2131743430, null);
                     hk0Var.d = (byte) 15;
                     rfdVar.F0(hk0Var.a(), null);
                     o(false);
@@ -1191,7 +1191,7 @@ public class e48 extends FrameLayout implements as7 {
         if (i > 0) {
             int max = Math.max(1, (int) Math.ceil(j2 / 1000.0d));
             if (max != this.e0) {
-                textView.setText(qf6.a0(null, null, 2131743674, qf6.G(max, "Seconds", new Object[0])));
+                textView.setText(qf6.a0(null, null, 2131743673, qf6.G(max, "Seconds", new Object[0])));
                 this.e0 = max;
             }
             if (textView.getVisibility() != 0) {

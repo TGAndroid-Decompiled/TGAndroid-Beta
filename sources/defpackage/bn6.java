@@ -56,7 +56,7 @@ public final class bn6 implements Runnable {
                     gn6Var.U.setPadding(pl.M(7.33f), 0, pl.M(7.33f), 0);
                     gn6Var.U.q(false);
                     gn6Var.U.j(true);
-                    gn6Var.U.u(qf6.M0(2131743938, null));
+                    gn6Var.U.u(qf6.M0(2131743937, null));
                     gn6Var.U.o(1.0f, (-width) + 7.33f);
                     gn6Var.b.addView(gn6Var.U, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
                     gk5 gk5Var2 = gn6Var.U;

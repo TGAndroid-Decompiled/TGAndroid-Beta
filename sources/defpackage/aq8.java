@@ -25,13 +25,13 @@ public final class aq8 implements eoc {
                     dq8Var.D1.setTitle(qf6.M0(2131751306, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 14) {
-                    dq8Var.D1.setTitle(qf6.M0(2131743444, null));
+                    dq8Var.D1.setTitle(qf6.M0(2131743443, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 40) {
                     dq8Var.D1.setTitle(qf6.M0(2131750794, null));
                     dq8Var.D1.requestLayout();
                 } else if (((zq8) arrayList.get(i)).a == 28) {
-                    dq8Var.D1.setTitle(qf6.M0(2131743889, null));
+                    dq8Var.D1.setTitle(qf6.M0(2131743888, null));
                     dq8Var.D1.requestLayout();
                 }
                 d();

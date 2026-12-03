@@ -363,10 +363,10 @@ public final class zw2 implements Runnable {
                 boolean i1 = wtb.i1();
                 qqb qqbVar = af3Var.e;
                 if (i1) {
-                    qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
+                    qqbVar.p(qf6.M0(2131745178, null), l79Var, true);
                     qqbVar.x += 2;
                 } else {
-                    qqbVar.p(qf6.M0(2131745180, null), l79Var, true);
+                    qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
                     qqbVar.x += 2;
                 }
                 wtb.K1(eVar);

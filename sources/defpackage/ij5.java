@@ -117,7 +117,7 @@ public final class ij5 extends nfc {
             braVar.r();
             braVar.requestLayout();
         }
-        this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null).a(this.e, false);
+        this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null).a(this.e, false);
     }
 
     @Override

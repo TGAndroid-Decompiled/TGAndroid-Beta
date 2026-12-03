@@ -378,7 +378,7 @@ public class k86 extends mz0 implements as7 {
                         case 27:
                         case 28:
                         case 29:
-                            return qf6.M0(2131743513, null);
+                            return qf6.M0(2131743512, null);
                         case 19:
                         case 30:
                             if (!d1()) {
@@ -393,7 +393,7 @@ public class k86 extends mz0 implements as7 {
                             return qf6.M0(2131748721, null);
                     }
                 }
-                return qf6.M0(2131743513, null);
+                return qf6.M0(2131743512, null);
             }
             return qf6.M0(2131752595, null);
         }
@@ -665,7 +665,7 @@ public class k86 extends mz0 implements as7 {
             }
             TLRPC.Chat M0 = ah7.s1(this.a).M0(Long.valueOf(-this.R1));
             if (this.T1.d) {
-                return qf6.a0("YouBoostedChannel2", null, 2131742382, M0.title);
+                return qf6.a0("YouBoostedChannel2", null, 2131742381, M0.title);
             }
             if (d1()) {
                 i3 = 2131753610;
@@ -678,9 +678,9 @@ public class k86 extends mz0 implements as7 {
             return qf6.M0(i3, null);
         } else if (this.T1.d) {
             if (d1()) {
-                i2 = 2131742381;
+                i2 = 2131742380;
             } else {
-                i2 = 2131742383;
+                i2 = 2131742382;
             }
             return qf6.M0(i2, null);
         } else {
@@ -1051,17 +1051,17 @@ public class k86 extends mz0 implements as7 {
             boolean z = this.m2;
             int i = this.a;
             if (z) {
-                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
+                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745732, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
             } else {
-                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745734, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
+                qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(chat, false), chat.title));
             }
         } else if (this.m2) {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlertChannel", null, 2131745730, new Object[0]));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlertChannel", null, 2131745729, new Object[0]));
         } else {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlert", null, 2131745731, new Object[0]));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinksAlert", null, 2131745730, new Object[0]));
         }
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(qf6.M0(2131745736, null), new y54(this, arrayList, (byte) 17));
+        alertDialog$Builder.j(qf6.M0(2131745735, null), new y54(this, arrayList, (byte) 17));
         qdVar.show();
         TextView textView = (TextView) qdVar.c(-1);
         if (textView != null) {
@@ -1439,7 +1439,7 @@ public class k86 extends mz0 implements as7 {
                 int size = hashSet.size();
                 y76 y76Var3 = this.v2;
                 if (size > 0) {
-                    y76Var3.c(qf6.M0(2131745332, null), true, true);
+                    y76Var3.c(qf6.M0(2131745331, null), true, true);
                 } else {
                     y76Var3.c(qf6.M0(2131754550, null), true, true);
                 }

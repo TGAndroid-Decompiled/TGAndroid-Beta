@@ -43,7 +43,7 @@ public final class w33 extends mz0 {
         textView.setSingleLine(true);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
-        textView.setText(qf6.M0(2131743092, null));
+        textView.setText(qf6.M0(2131743091, null));
         uub.X(textView, wtb.Ji, this.H0);
         int M = pl.M(8.0f);
         int i2 = wtb.Fi;
@@ -108,7 +108,7 @@ public final class w33 extends mz0 {
 
     @Override
     public final CharSequence E0() {
-        return qf6.M0(2131744075, null);
+        return qf6.M0(2131744074, null);
     }
 
     public w33(Context context, int i, TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl, TL_phone.groupCallStreamRtmpUrl groupcallstreamrtmpurl, pw9 pw9Var, x73 x73Var) {

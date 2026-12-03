@@ -77,7 +77,7 @@ public final class wo0 implements View.OnClickListener {
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             qdVar.U = pl.U2(qf6.M0(2131753177, null));
-                            alertDialog$Builder.j(qf6.M0(2131744556, null), new bh0(ry4Var, (byte) 6));
+                            alertDialog$Builder.j(qf6.M0(2131744555, null), new bh0(ry4Var, (byte) 6));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), new pn0((byte) 1));
                             alertDialog$Builder.o();
                             return;
@@ -401,7 +401,7 @@ public final class wo0 implements View.OnClickListener {
                 qd qdVar4 = alertDialog$Builder4.a;
                 qdVar4.S = M04;
                 qdVar4.U = qf6.M0(2131748542, null);
-                alertDialog$Builder4.j(qf6.M0(2131745736, null), new ot0(w33Var, b61Var, this.b, (byte) 2));
+                alertDialog$Builder4.j(qf6.M0(2131745735, null), new ot0(w33Var, b61Var, this.b, (byte) 2));
                 alertDialog$Builder4.g(qf6.M0(2131752562, null), null);
                 alertDialog$Builder4.c(-1);
                 alertDialog$Builder4.o();

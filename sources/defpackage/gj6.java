@@ -59,7 +59,7 @@ public final class gj6 extends vsa {
 
     @Override
     public String getHeaderName() {
-        return qf6.M0(2131743258, null);
+        return qf6.M0(2131743257, null);
     }
 
     @Override
@@ -200,7 +200,7 @@ public final class gj6 extends vsa {
                 lvaVar.setText(qf6.a0(null, null, 2131752099, this.L));
                 pl.V3(frameLayout, false, 1.0f, true, false);
             } else if (this.Q) {
-                lvaVar.setText(qf6.a0(null, null, 2131743257, this.L));
+                lvaVar.setText(qf6.a0(null, null, 2131743256, this.L));
                 pl.V3(frameLayout, false, 1.0f, true, false);
             } else {
                 pl.V3(frameLayout, true, 1.0f, true, false);

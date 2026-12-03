@@ -70,12 +70,12 @@ public final class p03 extends mz0 implements ta4 {
         this.V1 = b61Var;
         b61Var.f();
         b61Var.setCountFilled(true);
-        b61Var.setText(qf6.M0(2131745659, null));
+        b61Var.setText(qf6.M0(2131745658, null));
         b61Var.setOnClickListener(new j03(this, (byte) 0));
         t8 t8Var = new t8(this, context);
         this.W1 = t8Var;
         uub.X(t8Var, wtb.Ji, stbVar);
-        t8Var.setText(qf6.M0(2131745659, null));
+        t8Var.setText(qf6.M0(2131745658, null));
         t8Var.setTypeface(pl.o());
         t8Var.setTextSize(1, 14.0f);
         t8Var.setGravity(17);
@@ -101,7 +101,7 @@ public final class p03 extends mz0 implements ta4 {
         i95 i95Var = new i95(18, stbVar, context);
         this.Z1 = i95Var;
         i95Var.setTranslationY(pl.M(48.0f));
-        i95Var.b(qf6.M0(2131745523, null), qf6.M0(2131751414, null), new j03(this, (byte) 2));
+        i95Var.b(qf6.M0(2131745522, null), qf6.M0(2131751414, null), new j03(this, (byte) 2));
         hp0Var.addView(i95Var, sye.e(-1, 32, 48));
         this.b.addView(hp0Var, sye.e(-1, 216, 48));
         FrameLayout frameLayout = new FrameLayout(context);

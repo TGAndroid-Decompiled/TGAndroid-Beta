@@ -229,7 +229,7 @@ public final class vg6 extends e implements as7 {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(qf6.M0(2131752671, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 4));
-        this.b = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.b = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         o52 o52Var = new o52(this, getParentActivity());
@@ -357,7 +357,7 @@ public final class vg6 extends e implements as7 {
         if (a0() && !z2) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743474, null);
+                String M0 = qf6.M0(2131743473, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131752663, null);

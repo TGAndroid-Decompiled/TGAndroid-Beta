@@ -308,12 +308,12 @@ public final class bu implements nd, ml3, pj, OnFailureListener, jf3, dv7, fw6, 
                         return;
                     } else if (cVar.A() < l.longValue()) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nzcVar.getResourceProvider(), nzcVar.getParentActivity());
-                        String M0 = qf6.M0(2131742700, null);
+                        String M0 = qf6.M0(2131742699, null);
                         qd qdVar2 = alertDialog$Builder.a;
                         qdVar2.S = M0;
-                        qdVar2.U = qf6.V(null, null, 2131742508, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
-                        alertDialog$Builder.g(qf6.M0(2131742698, null), new dx9((byte) 26));
-                        alertDialog$Builder.j(qf6.M0(2131742546, null), new dzb(nzcVar, (byte) 18));
+                        qdVar2.U = qf6.V(null, null, 2131742507, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
+                        alertDialog$Builder.g(qf6.M0(2131742697, null), new dx9((byte) 26));
+                        alertDialog$Builder.j(qf6.M0(2131742545, null), new dzb(nzcVar, (byte) 18));
                         alertDialog$Builder.o();
                         return;
                     } else {

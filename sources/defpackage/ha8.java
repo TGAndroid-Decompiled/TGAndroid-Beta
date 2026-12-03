@@ -50,9 +50,9 @@ public final class ha8 implements a02 {
         }
         hk5 hk5Var2 = ob8Var.Q2;
         if (ob8Var.V1.d1) {
-            i = 2131743233;
+            i = 2131743232;
         } else {
-            i = 2131743156;
+            i = 2131743155;
         }
         hk5Var2.setText(pl.U2(qf6.a0(null, null, i, str)));
         ob8Var.Q2.c(ob8Var.V1.getAudioVideoButtonContainer());

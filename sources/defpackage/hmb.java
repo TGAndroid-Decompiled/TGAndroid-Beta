@@ -53,7 +53,7 @@ public final class hmb extends FrameLayout implements ptb {
         this.y = new int[6];
         this.F = new o79[2];
         this.H = 1.0f;
-        String[] strArr = {qf6.M0(2131743952, null), qf6.M0(2131743951, null), qf6.M0(2131743956, null), qf6.M0(2131743953, null), qf6.M0(2131743955, null), qf6.M0(2131743954, null)};
+        String[] strArr = {qf6.M0(2131743951, null), qf6.M0(2131743950, null), qf6.M0(2131743955, null), qf6.M0(2131743952, null), qf6.M0(2131743954, null), qf6.M0(2131743953, null)};
         int i3 = wtb.c9;
         int[] iArr = {i3, i3, i3, i3, wtb.Y5, wtb.d9};
         Paint.Style style = Paint.Style.STROKE;

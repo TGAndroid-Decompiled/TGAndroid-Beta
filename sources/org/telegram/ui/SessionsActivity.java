@@ -102,7 +102,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
         if (!z) {
             braVar.setTitle(qf6.M0(2131751412, null));
         } else {
-            braVar.setTitle(qf6.M0(2131742453, null));
+            braVar.setTitle(qf6.M0(2131742452, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 13));
         so5 so5Var = this.parentLayout;
@@ -250,7 +250,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
                     i6 = 3;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M02 = qf6.M0(2131745266, null);
+                String M02 = qf6.M0(2131745265, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M02;
                 String[] strArr = {qf6.G(1, "Weeks", new Object[0]), qf6.G(3, "Months", new Object[0]), qf6.G(6, "Months", new Object[0]), qf6.G(1, "Years", new Object[0])};
@@ -311,7 +311,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
                             }
                         }
                     }
-                    rj.f0(getParentActivity(), qf6.M0(2131754056, null), qf6.M0(2131754057, null), qf6.V(null, null, 2131754256, spannableStringBuilder), qf6.M0(2131743846, null), new zfa(this, (byte) 1), this.resourceProvider, false);
+                    rj.f0(getParentActivity(), qf6.M0(2131754056, null), qf6.M0(2131754057, null), qf6.V(null, null, 2131754256, spannableStringBuilder), qf6.M0(2131743845, null), new zfa(this, (byte) 1), this.resourceProvider, false);
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
@@ -319,10 +319,10 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
                 if (!z5) {
                     qdVar2.U = qf6.M0(2131754057, null);
                     qdVar2.S = qf6.M0(2131754056, null);
-                    M0 = qf6.M0(2131743846, null);
+                    M0 = qf6.M0(2131743845, null);
                 } else {
                     qdVar2.U = qf6.M0(2131754047, null);
-                    qdVar2.S = qf6.M0(2131743836, null);
+                    qdVar2.S = qf6.M0(2131743835, null);
                     M0 = qf6.M0(2131751348, null);
                 }
                 alertDialog$Builder2.j(M0, new ega(this, (byte) 1));
@@ -571,7 +571,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
                         textView4.setGravity(17);
                         textView4.setTextSize(1, 14.0f);
                         textView4.setTypeface(pl.o());
-                        textView4.setText(qf6.M0(2131743842, null));
+                        textView4.setText(qf6.M0(2131743841, null));
                         uub.X(textView4, wtb.Ji, null);
                         int M8 = pl.M(24.0f);
                         int i19 = wtb.ka;
@@ -598,13 +598,13 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
             boolean[] zArr = new boolean[1];
             qd qdVar3 = alertDialog$Builder3.a;
             if (!z5) {
-                qdVar3.U = qf6.M0(2131743841, null);
+                qdVar3.U = qf6.M0(2131743840, null);
                 qdVar3.S = qf6.M0(2131754058, null);
-                charSequence = qf6.M0(2131743846, null);
+                charSequence = qf6.M0(2131743845, null);
             } else {
                 TLRPC.TL_webAuthorization tL_webAuthorization = (TLRPC.TL_webAuthorization) arrayList4.get(i - this.K);
-                qdVar3.U = qf6.a0("TerminateWebSessionText", null, 2131743838, tL_webAuthorization.domain);
-                qdVar3.S = qf6.M0(2131743837, null);
+                qdVar3.U = qf6.a0("TerminateWebSessionText", null, 2131743837, tL_webAuthorization.domain);
+                qdVar3.S = qf6.M0(2131743836, null);
                 CharSequence M03 = qf6.M0(2131751348, null);
                 FrameLayout frameLayout = new FrameLayout(getParentActivity());
                 TLRPC.User X12 = ah7.s1(this.currentAccount).X1(Long.valueOf(tL_webAuthorization.bot_id));
@@ -615,7 +615,7 @@ public class SessionsActivity extends org.telegram.ui.ActionBar.e implements as7
                 }
                 ji2 ji2Var = new ji2(getParentActivity(), 1);
                 ji2Var.setBackgroundDrawable(wtb.L0(false));
-                ji2Var.e(qf6.a0("TerminateWebSessionStop", null, 2131743839, str), "", false, false, false);
+                ji2Var.e(qf6.a0("TerminateWebSessionStop", null, 2131743838, str), "", false, false, false);
                 if (qf6.a0) {
                     M = pl.M(16.0f);
                 } else {

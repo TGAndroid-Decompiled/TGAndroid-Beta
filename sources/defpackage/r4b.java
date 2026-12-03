@@ -59,7 +59,7 @@ public final class r4b extends mz0 implements as7 {
                         owaVar.show();
                         return;
                     default:
-                        l11.u(r4bVar.getContext(), qf6.M0(2131744607, null));
+                        l11.u(r4bVar.getContext(), qf6.M0(2131744606, null));
                         return;
                 }
             }
@@ -76,7 +76,7 @@ public final class r4b extends mz0 implements as7 {
         oa6Var2.setTextSize(1, 12.0f);
         uub.X(oa6Var2, wtb.B6, stbVar);
         uub.G(oa6Var2, wtb.Xc, stbVar);
-        oa6Var2.setText(pl.P2(qf6.M0(2131744608, null), -1, 0, new Runnable(this) {
+        oa6Var2.setText(pl.P2(qf6.M0(2131744607, null), -1, 0, new Runnable(this) {
             public final r4b b;
 
             {
@@ -97,7 +97,7 @@ public final class r4b extends mz0 implements as7 {
                         owaVar.show();
                         return;
                     default:
-                        l11.u(r4bVar.getContext(), qf6.M0(2131744607, null));
+                        l11.u(r4bVar.getContext(), qf6.M0(2131744606, null));
                         return;
                 }
             }
@@ -147,7 +147,7 @@ public final class r4b extends mz0 implements as7 {
             w56 w56Var = LaunchActivity.H1.w0;
             if (S != null) {
                 if (bool.booleanValue()) {
-                    u31 L = c41.b0(S).L(2131624222, qf6.M0(2131744741, null), pl.U2(qf6.G((int) cecVar.C, "StarsGiftSentPopupInfo", mhc.l(this.Q1))), qf6.M0(2131743188, null), new r37((byte) 5, j));
+                    u31 L = c41.b0(S).L(2131624222, qf6.M0(2131744740, null), pl.U2(qf6.G((int) cecVar.C, "StarsGiftSentPopupInfo", mhc.l(this.Q1))), qf6.M0(2131743187, null), new r37((byte) 5, j));
                     L.j = 5000;
                     L.k(true);
                     if (w56Var != null) {
@@ -155,7 +155,7 @@ public final class r4b extends mz0 implements as7 {
                     }
                     c3b.v(this.a, false).Q(true);
                 } else if (str != null) {
-                    c41.b0(S).Q(2131624012, 36, qf6.a0(null, null, 2131743517, str)).j();
+                    c41.b0(S).Q(2131624012, 36, qf6.a0(null, null, 2131743516, str)).j();
                 }
             }
         }

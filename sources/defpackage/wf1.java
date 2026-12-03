@@ -61,7 +61,7 @@ public final class wf1 extends FrameLayout {
             oa6Var.setText(spannableStringBuilder);
             return;
         }
-        oa6Var.setText(pl.U2(qf6.M0(2131743299, null)));
+        oa6Var.setText(pl.U2(qf6.M0(2131743298, null)));
     }
 
     public final void a() {

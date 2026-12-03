@@ -985,7 +985,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
                 qd qdVar = alertDialog$Builder.a;
                 if (i == 1) {
-                    qdVar.U = qf6.M0(2131742423, null);
+                    qdVar.U = qf6.M0(2131742422, null);
                 } else {
                     qdVar.U = qf6.M0(2131751642, null);
                 }
@@ -1056,10 +1056,10 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
         qqb qqbVar = this.w0;
         if (qqbVar != null) {
             if (this.z0 == null) {
-                qqbVar.getTextView().k(qf6.a0("SetPhotoForRest", null, 2131745230, new Object[0]));
+                qqbVar.getTextView().k(qf6.a0("SetPhotoForRest", null, 2131745229, new Object[0]));
                 this.w0.setNeedDivider(false);
             } else {
-                qqbVar.getTextView().k(qf6.a0("UpdatePhotoForRest", null, 2131743456, new Object[0]));
+                qqbVar.getTextView().k(qf6.a0("UpdatePhotoForRest", null, 2131743455, new Object[0]));
                 this.w0.setNeedDivider(true);
             }
         }
@@ -1470,7 +1470,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 28));
         this.simpleActionBar.C();
-        era B = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        era B = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         this.b = B;
         B.a(C0(), false);
         this.a = new us8(this, context);
@@ -2252,7 +2252,7 @@ public class PrivacyControlActivity extends org.telegram.ui.ActionBar.e implemen
         if (this.b.x.f) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743365, null);
+                String M0 = qf6.M0(2131743364, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131746486, null);

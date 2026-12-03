@@ -43,8 +43,8 @@ public final class n69 extends LinearLayout implements ptb {
         int i2 = 22;
         if (i == 9) {
             imageView.setImageResource(2131231613);
-            textView.setText(qf6.M0(2131742438, null));
-            m69Var.setText(qf6.M0(2131742439, null));
+            textView.setText(qf6.M0(2131742437, null));
+            m69Var.setText(qf6.M0(2131742438, null));
             m69Var.setMaxWidth(Math.min(pl.M(160.0f), gk5.a(m69Var.getText(), m69Var.getPaint())));
         } else if ("hello".equalsIgnoreCase(str)) {
             imageView.setImageResource(2131231613);

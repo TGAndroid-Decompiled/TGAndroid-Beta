@@ -59,7 +59,7 @@ public class ix5 extends yhc implements as7 {
         this.g2 = eVar;
         this.l2 = j;
         F();
-        this.r1.L.setHint(qf6.M0(2131745483, null));
+        this.r1.L.setHint(qf6.M0(2131745482, null));
         this.f2 = ViewConfiguration.get(context).getScaledTouchSlop();
         ex5 ex5Var = new ex5(this);
         this.M1 = ex5Var;

@@ -44,12 +44,12 @@ public final class yxa implements qic {
         if (i < 0) {
             k11Var.b();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q0bVar.H0, q0bVar.getContext());
-            String M0 = qf6.M0(2131742700, null);
+            String M0 = qf6.M0(2131742699, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.V(null, null, 2131742699, c.r(max, false));
-            alertDialog$Builder.g(qf6.M0(2131742698, null), null);
-            alertDialog$Builder.j(qf6.M0(2131742546, null), new qxa(q0bVar, (byte) 1));
+            qdVar.U = qf6.V(null, null, 2131742698, c.r(max, false));
+            alertDialog$Builder.g(qf6.M0(2131742697, null), null);
+            alertDialog$Builder.j(qf6.M0(2131742545, null), new qxa(q0bVar, (byte) 1));
             alertDialog$Builder.o();
             return;
         }

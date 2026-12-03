@@ -258,10 +258,10 @@ public final class ad5 extends lc9 {
                                 boolean W = oe2.W(fd5Var.O2);
                                 k5 k5Var = fd5Var.j1;
                                 if (W) {
-                                    textView.setText(qf6.a0(null, null, 2131743085, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Participants", new Object[0])));
+                                    textView.setText(qf6.a0(null, null, 2131743084, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Participants", new Object[0])));
                                     tbVar = textView;
                                 } else {
-                                    textView.setText(qf6.a0(null, null, 2131742861, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Members", new Object[0])));
+                                    textView.setText(qf6.a0(null, null, 2131742860, qf6.G(ah7.s1(k5Var.a).n4.W0.f(), "Members", new Object[0])));
                                     tbVar = textView;
                                 }
                             }

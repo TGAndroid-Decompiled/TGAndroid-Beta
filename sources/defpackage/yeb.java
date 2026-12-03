@@ -64,9 +64,9 @@ public final class yeb extends ly0 implements as7 {
         uub.h(wtb.h5, stbVar, textView);
         textView.setTypeface(pl.o());
         if (z) {
-            i2 = 2131744155;
+            i2 = 2131744154;
         } else {
-            i2 = 2131744156;
+            i2 = 2131744155;
         }
         textView.setText(qf6.M0(i2, null));
         this.b.addView(textView, sye.c(-2.0f, -1));

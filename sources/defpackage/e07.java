@@ -298,11 +298,7 @@ public class e07 implements n67 {
         }
     }
 
-    public final void n(int i, int i2, boolean z) {
-        o(i, i2, z, false);
-    }
-
-    public final void o(int i, int i2, boolean z, boolean z2) {
+    public final void n(int i, int i2, boolean z, boolean z2) {
         boolean z3;
         ob9 ob9Var;
         sc9 sc9Var;
@@ -317,7 +313,7 @@ public class e07 implements n67 {
                     xc9 itemAnimator = mc9Var.getItemAnimator();
                     mb9 mb9Var = new mb9(this, i, i2, z);
                     if (!itemAnimator.k()) {
-                        o(i, i2, z, false);
+                        n(i, i2, z, false);
                     } else {
                         itemAnimator.b.add(mb9Var);
                         return;
@@ -416,7 +412,7 @@ public class e07 implements n67 {
         }
     }
 
-    public void p(int i) {
+    public void o(int i) {
         this.b = i;
     }
 

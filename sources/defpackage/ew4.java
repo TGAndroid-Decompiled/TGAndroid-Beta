@@ -71,7 +71,7 @@ public final class ew4 extends LinearLayout {
         } else {
             this.d = 0L;
         }
-        spannableStringBuilder2.append((CharSequence) qf6.M0(2131743436, null));
+        spannableStringBuilder2.append((CharSequence) qf6.M0(2131743435, null));
         b61Var3.i(spannableStringBuilder2, false, true);
         addView(b61Var3, sye.t(-2, 44, 49, 0, 1, 0, 0));
     }

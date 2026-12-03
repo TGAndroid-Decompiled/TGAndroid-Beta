@@ -34,10 +34,10 @@ public final class iz9 extends Drawable {
             if (i != 2) {
                 M0 = qf6.M0(2131750800, null);
             } else {
-                M0 = qf6.M0(2131744985, null);
+                M0 = qf6.M0(2131744984, null);
             }
         } else {
-            M0 = qf6.M0(2131745575, null);
+            M0 = qf6.M0(2131745574, null);
         }
         this.e = M0;
         this.d = (int) Math.ceil(textPaint.measureText(M0));
@@ -50,10 +50,10 @@ public final class iz9 extends Drawable {
             if (i != 2) {
                 M0 = qf6.M0(2131750800, null);
             } else {
-                M0 = qf6.M0(2131744985, null);
+                M0 = qf6.M0(2131744984, null);
             }
         } else {
-            M0 = qf6.M0(2131745575, null);
+            M0 = qf6.M0(2131745574, null);
         }
         if (!M0.equals(this.e)) {
             this.e = M0;

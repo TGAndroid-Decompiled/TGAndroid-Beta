@@ -73,11 +73,11 @@ public final class b96 implements View.OnClickListener {
                 e eVar = h96Var.c;
                 if (eVar.getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
-                    String M02 = qf6.M0(2131745735, null);
+                    String M02 = qf6.M0(2131745734, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M02;
-                    qdVar.U = qf6.M0(2131745738, null);
-                    alertDialog$Builder.j(qf6.M0(2131745736, null), new a96(h96Var, (byte) 1));
+                    qdVar.U = qf6.M0(2131745737, null);
+                    alertDialog$Builder.j(qf6.M0(2131745735, null), new a96(h96Var, (byte) 1));
                     alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                     TextView textView = (TextView) qdVar.c(-1);
                     if (textView != null) {

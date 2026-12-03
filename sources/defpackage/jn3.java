@@ -48,7 +48,7 @@ public final class jn3 implements pn3, cc9 {
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = pl.U2(qf6.a0("ChatHintsDeleteAlert", null, 2131752192, jx2.m(0, X1.first_name, X1.last_name)));
-                alertDialog$Builder.j(qf6.M0(2131744496, null), new i12(bl3Var, longValue, (byte) 2));
+                alertDialog$Builder.j(qf6.M0(2131744495, null), new i12(bl3Var, longValue, (byte) 2));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 sl3Var.showDialog(qdVar);
                 TextView textView = (TextView) qdVar.c(-1);

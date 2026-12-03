@@ -44,13 +44,13 @@ public final class oua extends nfc {
             linearLayout = new LinearLayout(getParentActivity());
             linearLayout.setOrientation(1);
             linearLayout.setPadding(pl.M(21.0f), pl.M(16.0f), pl.M(21.0f), pl.M(13.0f));
-            FrameLayout d0 = d0(2131232773, qf6.M0(2131744959, null), qf6.M0(2131744960, null));
+            FrameLayout d0 = d0(2131232773, qf6.M0(2131744958, null), qf6.M0(2131744959, null));
             TextView textView = new TextView(getParentActivity());
             textView.setTextSize(1, 14.0f);
             int i = wtb.q6;
             int v0 = wtb.v0(i, getResourceProvider());
             textView.setTextColor(v0);
-            SpannableStringBuilder append = new SpannableStringBuilder(qf6.M0(2131744953, null)).append((CharSequence) " >");
+            SpannableStringBuilder append = new SpannableStringBuilder(qf6.M0(2131744952, null)).append((CharSequence) " >");
             no2 no2Var = new no2(2131232067, 0);
             no2Var.a(i);
             no2Var.c(pl.M(16.0f));
@@ -66,20 +66,20 @@ public final class oua extends nfc {
             textView.setBackground(new RippleDrawable(ColorStateList.valueOf(wtb.p1(0.14f, v0)), null, gradientDrawable));
             textView.setOnClickListener(new mua(this, (byte) 1));
             ((LinearLayout) d0.getChildAt(1)).addView(textView, sye.s(-2, -2, 3, -6.75f, -1.0f, 0.0f, 0.0f));
-            linearLayout.addView(d0(2131232774, qf6.M0(2131744942, null), qf6.M0(2131744961, null)));
-            linearLayout.addView(d0(2131232772, qf6.M0(2131744974, null), qf6.M0(2131744962, null)), sye.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(d0(2131232774, qf6.M0(2131744941, null), qf6.M0(2131744960, null)));
+            linearLayout.addView(d0(2131232772, qf6.M0(2131744973, null), qf6.M0(2131744961, null)), sye.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
             linearLayout.addView(d0, sye.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
             linearLayout.setBackgroundColor(wtb.v0(wtb.d6, getResourceProvider()));
             this.y = linearLayout;
         }
         arrayList.add(cec.j(12, linearLayout));
         arrayList.add(cec.D(null));
-        cec i2 = cec.i(6, qf6.M0(2131744948, null));
+        cec i2 = cec.i(6, qf6.M0(2131744947, null));
         i2.M(ah7.e1().getBoolean("asr_live_text", true));
         arrayList.add(i2);
-        arrayList.add(cec.D(qf6.M0(2131744947, null)));
+        arrayList.add(cec.D(qf6.M0(2131744946, null)));
         lfcVar.V();
-        arrayList.add(cec.u(2, qf6.M0(2131744956, null)));
+        arrayList.add(cec.u(2, qf6.M0(2131744955, null)));
         nua nuaVar = this.f;
         if (nuaVar != null) {
             arrayList.add(cec.j(1, nuaVar));
@@ -108,22 +108,22 @@ public final class oua extends nfc {
             }
         }
         if (this.x) {
-            cec e = cec.e(4, qf6.M0(2131744973, null));
+            cec e = cec.e(4, qf6.M0(2131744972, null));
             e.s = true;
             arrayList.add(e);
         }
-        cec e2 = cec.e(5, qf6.M0(2131744972, null));
+        cec e2 = cec.e(5, qf6.M0(2131744971, null));
         e2.s = true;
         arrayList.add(e2);
         lfcVar.U();
         arrayList.add(cec.D(null));
         boolean E = DictationAsr.E(this.currentAccount);
         lfcVar.V();
-        arrayList.add(cec.u(3, qf6.M0(2131744919, null)));
-        cec y = cec.y(10, qf6.M0(2131744917, null));
+        arrayList.add(cec.u(3, qf6.M0(2131744918, null)));
+        cec y = cec.y(10, qf6.M0(2131744916, null));
         y.M(E);
         arrayList.add(y);
-        SpannableStringBuilder append2 = new SpannableStringBuilder(qf6.M0(2131744921, null)).append((CharSequence) "  *");
+        SpannableStringBuilder append2 = new SpannableStringBuilder(qf6.M0(2131744920, null)).append((CharSequence) "  *");
         fq8 fq8Var = hq8.d().f;
         if (fq8Var != null) {
             dm dmVar = new dm(pl.M(18.0f), pl.M(18.0f), fq8Var);
@@ -134,7 +134,7 @@ public final class oua extends nfc {
         y2.M(!E);
         arrayList.add(y2);
         lfcVar.U();
-        arrayList.add(cec.D(qf6.M0(2131744918, null)));
+        arrayList.add(cec.D(qf6.M0(2131744917, null)));
         cec i4 = cec.i(8, "Show Detected Languages");
         i4.M(DictationAsr.I());
         arrayList.add(i4);
@@ -144,7 +144,7 @@ public final class oua extends nfc {
 
     @Override
     public final CharSequence a0() {
-        return qf6.M0(2131744943, null);
+        return qf6.M0(2131744942, null);
     }
 
     @Override
@@ -166,7 +166,7 @@ public final class oua extends nfc {
                             z2 = true;
                         }
                         if (!z2 && !ygc.h(this.currentAccount).p()) {
-                            u31 J = c41.b0(this).J(2131624213, pl.U2(qf6.M0(2131744920, null)), qf6.M0(2131743199, null), 2750, false, new kua(this, (byte) 1));
+                            u31 J = c41.b0(this).J(2131624213, pl.U2(qf6.M0(2131744919, null)), qf6.M0(2131743198, null), 2750, false, new kua(this, (byte) 1));
                             y21 y21Var = J.e;
                             if (y21Var instanceof b31) {
                                 ((b31) y21Var).b.setMaxLines(5);
@@ -219,7 +219,7 @@ public final class oua extends nfc {
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        nua nuaVar = new nua(context, null, qf6.M0(2131744975, null), false, true);
+        nua nuaVar = new nua(context, null, qf6.M0(2131744974, null), false, true);
         this.f = nuaVar;
         nuaVar.setOnClickListener(new mua(this, (byte) 0));
         e0(context);

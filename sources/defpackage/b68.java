@@ -692,10 +692,6 @@ public final class b68 extends e implements as7 {
         return "";
     }
 
-    public static int m0(b68 b68Var) {
-        return b68Var.currentAccount;
-    }
-
     public static boolean n1(TLRPC.SecureValueType secureValueType) {
         if (!(secureValueType instanceof TLRPC.TL_secureValueTypeUtilityBill) && !(secureValueType instanceof TLRPC.TL_secureValueTypeBankStatement) && !(secureValueType instanceof TLRPC.TL_secureValueTypePassportRegistration) && !(secureValueType instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) && !(secureValueType instanceof TLRPC.TL_secureValueTypeRentalAgreement)) {
             return false;
@@ -719,10 +715,6 @@ public final class b68 extends e implements as7 {
     }
 
     public static int y0(b68 b68Var) {
-        return b68Var.currentAccount;
-    }
-
-    public static int z0(b68 b68Var) {
         return b68Var.currentAccount;
     }
 
@@ -3273,7 +3265,7 @@ public final class b68 extends e implements as7 {
                         J1(arrayList);
                         return;
                     } else if (getParentActivity() != null) {
-                        Toast.makeText(getParentActivity(), qf6.M0(2131743472, null), 0).show();
+                        Toast.makeText(getParentActivity(), qf6.M0(2131743471, null), 0).show();
                         return;
                     } else {
                         return;
@@ -3561,11 +3553,11 @@ public final class b68 extends e implements as7 {
         } else {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
             alertDialog$Builder.j(qf6.M0(2131747545, null), null);
-            alertDialog$Builder.g(qf6.M0(2131745782, null), new u48(this, (byte) 4));
-            String M0 = qf6.M0(2131745783, null);
+            alertDialog$Builder.g(qf6.M0(2131745781, null), new u48(this, (byte) 4));
+            String M0 = qf6.M0(2131745782, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131745785, null);
+            qdVar.U = qf6.M0(2131745784, null);
             showDialog(qdVar);
         }
     }

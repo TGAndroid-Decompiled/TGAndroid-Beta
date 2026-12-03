@@ -50,7 +50,7 @@ public final class adc extends lc9 {
             if (i4 == 1) {
                 grb grbVar = (grb) view;
                 if (i == twoStepVerificationActivity.Q) {
-                    grbVar.setText(qf6.M0(2131745261, null));
+                    grbVar.setText(qf6.M0(2131745260, null));
                     return;
                 } else if (i == twoStepVerificationActivity.T) {
                     grbVar.setText(qf6.M0(2131751099, null));
@@ -71,14 +71,14 @@ public final class adc extends lc9 {
         } else if (i != twoStepVerificationActivity.P) {
             i3 = twoStepVerificationActivity.turnPasswordOffRow;
             if (i == i3) {
-                osbVar.b(qf6.M0(2131743581, null), true);
+                osbVar.b(qf6.M0(2131743580, null), true);
             } else if (i == twoStepVerificationActivity.S) {
                 osbVar.b(qf6.M0(2131752504, null), false);
             } else if (i == twoStepVerificationActivity.R) {
-                osbVar.b(qf6.M0(2131745228, null), false);
+                osbVar.b(qf6.M0(2131745227, null), false);
             }
         } else {
-            osbVar.b(qf6.M0(2131745262, null), true);
+            osbVar.b(qf6.M0(2131745261, null), true);
         }
     }
 

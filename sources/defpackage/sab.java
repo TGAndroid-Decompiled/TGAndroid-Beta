@@ -25,10 +25,10 @@ public abstract class sab {
     public static void b(TLRPC.StickerSet stickerSet, stb stbVar, Context context, Runnable runnable) {
         if (stickerSet != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-            String M0 = qf6.M0(2131744500, null);
+            String M0 = qf6.M0(2131744499, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744501, null);
+            qdVar.U = qf6.M0(2131744500, null);
             alertDialog$Builder.j(qf6.M0(2131751555, null), new k2a(runnable, stickerSet, (byte) 6));
             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
             qdVar.show();
@@ -59,7 +59,7 @@ public abstract class sab {
         String M0 = qf6.M0(i, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131744505, null);
+        qdVar.U = qf6.M0(2131744504, null);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(pl.M(24.0f), 0, pl.M(20.0f), 0);
         ?? editTextBoldCursor = new EditTextBoldCursor(context);

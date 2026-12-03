@@ -8,7 +8,7 @@ public final class us1 extends e07 {
     }
 
     @Override
-    public final void p(int i) {
+    public final void o(int i) {
         if (this.x.pb) {
             if (i == 0) {
                 i = 1;

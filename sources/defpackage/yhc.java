@@ -97,7 +97,7 @@ public abstract class yhc extends ly0 {
         String M0 = qf6.M0(2131747885, null);
         lva lvaVar = t8bVar.d;
         lvaVar.setText(M0);
-        String M02 = qf6.M0(2131745520, null);
+        String M02 = qf6.M0(2131745519, null);
         oa6 oa6Var = t8bVar.e;
         oa6Var.setText(M02);
         t8bVar.setVisibility(8);

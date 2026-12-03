@@ -75,9 +75,9 @@ public final class ww3 extends e {
         }
         a aVar = this.actionBar;
         if (this.x == 0) {
-            aVar.setTitle(qf6.M0(2131742419, null));
+            aVar.setTitle(qf6.M0(2131742418, null));
         } else {
-            aVar.setTitle(qf6.M0(2131742410, null));
+            aVar.setTitle(qf6.M0(2131742409, null));
         }
         this.actionBar.w().e(1, qf6.M0(2131751311, null).toUpperCase());
         this.actionBar.setActionBarMenuOnItemClick(new fp2(this, (byte) 13));

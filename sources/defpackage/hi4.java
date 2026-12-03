@@ -254,7 +254,7 @@ public final class hi4 extends e {
             } else if ("DIALOG_FILTERS_TOO_MUCH".equals(tL_error.text)) {
                 new k86(3, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
             } else {
-                zzb.x(null, 2131743518, c41Var, null);
+                zzb.x(null, 2131743517, c41Var, null);
             }
         }
     }
@@ -454,7 +454,7 @@ public final class hi4 extends e {
             }
         }
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(qf6.M0(2131744496, null), new jh(this, xh4Var, z, (byte) 8));
+        alertDialog$Builder.j(qf6.M0(2131744495, null), new jh(this, xh4Var, z, (byte) 8));
         showDialog(qdVar);
         TextView textView = (TextView) qdVar.c(-1);
         if (textView != null) {
@@ -1074,7 +1074,7 @@ public final class hi4 extends e {
         if (this.s) {
             i2 = 2131751710;
         } else {
-            i2 = 2131745659;
+            i2 = 2131745658;
         }
         this.c = braVar3.B(1, qf6.M0(i2, null), null, null);
         x91 x91Var = new x91((byte) 2, context, this);

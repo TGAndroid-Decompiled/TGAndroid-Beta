@@ -649,7 +649,7 @@ public class c15 extends FrameLayout implements ptb {
             this.P = z;
             if (getUniqueStarGift() != null) {
                 if (z) {
-                    concat = qf6.M0(2131742738, null);
+                    concat = qf6.M0(2131742737, null);
                 } else {
                     concat = "#".concat(qf6.E(uniqueStarGift.num, ','));
                 }
@@ -674,7 +674,7 @@ public class c15 extends FrameLayout implements ptb {
             if (starGift instanceof TL_stars.TL_starGiftUnique) {
                 d15Var.setVisibility(0);
                 TL_stars.StarGift starGift2 = this.f0.gift;
-                if (starGift2.resell_amount != null && (!gy7.n(starGift2) || ah7.s1(this.a).n4.w0.f)) {
+                if (starGift2.resell_amount != null && (!gy7.o(starGift2) || ah7.s1(this.a).n4.w0.f)) {
                     int v = wtb.v(wtb.v0(wtb.d6, stbVar), wtb.p1(0.04f, wtb.v0(wtb.G6, stbVar)));
                     setRibbonColorKey(wtb.lk);
                     d15Var.setStrokeColor(v);

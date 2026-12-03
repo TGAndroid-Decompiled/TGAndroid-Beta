@@ -57,7 +57,7 @@ public final class xd2 implements qic {
                 String str = (String) obj3;
                 pxa pxaVar = (pxa) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str));
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str));
                     return;
                 }
                 pxaVar.run();
@@ -65,7 +65,7 @@ public final class xd2 implements qic {
                 long j3 = this.c;
                 if (j3 != 0) {
                     c3b.v(i, false).M(j3);
-                    gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749616, str, vh3.r(i, j3)));
+                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749616, str, vh3.r(i, j3)));
                     return;
                 }
                 c3b.v(i, false).M(this.d);
@@ -85,7 +85,7 @@ public final class xd2 implements qic {
                     D.A = i2 + 1;
                     pl.f3(l55Var, jArr[i2]);
                 }
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, 2131749617, str));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749617, str));
                 return;
         }
     }

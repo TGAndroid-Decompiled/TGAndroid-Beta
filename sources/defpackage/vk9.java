@@ -45,7 +45,7 @@ public final class vk9 {
             d.add(new vk9(2131231583, qf6.M0(2131754033, null), "1."));
             d.add(new vk9(2131231604, qf6.M0(2131753989, null), "[]", "/todo", "/checklist"));
             d.add(new vk9(2131231559, qf6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new vk9(2131231555, qf6.M0(2131745723, null), "/button"));
+            d.add(new vk9(2131231555, qf6.M0(2131745722, null), "/button"));
             d.add(new vk9(2131231591, qf6.M0(2131754032, null), "/table"));
             d.add(new vk9(2131231576, qf6.M0(2131754034, null), "/math", "/latex", "/expression"));
             d.add(new vk9(2131231560, qf6.M0(2131754038, null), "---"));

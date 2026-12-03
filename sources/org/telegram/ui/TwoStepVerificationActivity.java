@@ -134,11 +134,11 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
 
     public final void C0() {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131742490, null);
+        String M0 = qf6.M0(2131742489, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         qdVar.U = qf6.G(this.Y, "ForceSetPasswordAlertMessageShort", new Object[0]);
-        alertDialog$Builder.j(qf6.M0(2131743572, null), null);
+        alertDialog$Builder.j(qf6.M0(2131743571, null), null);
         alertDialog$Builder.g(qf6.M0(2131750546, null), new e55(this, (byte) 1));
         uub.X((TextView) alertDialog$Builder.o().c(-2), wtb.q7, null);
     }
@@ -417,13 +417,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             if (i != this.R && i != this.S) {
                 if (i == this.turnPasswordOffRow) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qf6.M0(2131743579, null);
+                    String M0 = qf6.M0(2131743578, null);
                     if (this.J.has_secure_values) {
                         StringBuilder l = a10.l(M0, "\n\n");
-                        l.append(qf6.M0(2131743580, null));
+                        l.append(qf6.M0(2131743579, null));
                         M0 = l.toString();
                     }
-                    String M02 = qf6.M0(2131743578, null);
+                    String M02 = qf6.M0(2131743577, null);
                     String M03 = qf6.M0(2131751392, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.U = M0;
@@ -459,7 +459,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             TL_account.Password password = (TL_account.Password) tLObject;
             this.J = password;
             if (!b0(password, false)) {
-                rj.u0(getParentActivity(), qf6.M0(2131743459, null), true);
+                rj.u0(getParentActivity(), qf6.M0(2131743458, null), true);
                 return;
             }
             if (!z || z2) {
@@ -531,7 +531,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 return;
             }
         }
-        rj.u0(getParentActivity(), qf6.M0(2131743459, null), true);
+        rj.u0(getParentActivity(), qf6.M0(2131743458, null), true);
     }
 
     public final void o0(byte[] bArr, TLObject tLObject, byte[] bArr2) {
@@ -816,12 +816,12 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             if (this.J.pending_reset_date != 0) {
                 if (getConnectionsManager().getCurrentTime() > this.J.pending_reset_date) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder.j(qf6.M0(2131745830, null), new e55(this, (byte) 4));
+                    alertDialog$Builder.j(qf6.M0(2131745829, null), new e55(this, (byte) 4));
                     alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                    String M0 = qf6.M0(2131745805, null);
+                    String M0 = qf6.M0(2131745804, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745778, null);
+                    qdVar.U = qf6.M0(2131745777, null);
                     showDialog(qdVar);
                     TextView textView = (TextView) qdVar.c(-1);
                     if (textView != null) {
@@ -834,12 +834,12 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 return;
             }
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder2.j(qf6.M0(2131745830, null), new e55(this, (byte) 5));
+            alertDialog$Builder2.j(qf6.M0(2131745829, null), new e55(this, (byte) 5));
             alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
-            String M02 = qf6.M0(2131745805, null);
+            String M02 = qf6.M0(2131745804, null);
             qd qdVar2 = alertDialog$Builder2.a;
             qdVar2.S = M02;
-            qdVar2.U = qf6.M0(2131745784, null);
+            qdVar2.U = qf6.M0(2131745783, null);
             showDialog(qdVar2);
         }
     }

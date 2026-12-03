@@ -863,7 +863,7 @@ public class xx3 implements as7 {
             s31 s31Var = new s31(cw1Var.getResourceProvider(), cw1Var.getParentActivity(), true);
             g9bVar.setButton(s31Var);
             s31Var.b = new vi3(this, u87Var, (byte) 27);
-            s31Var.e(qf6.M0(2131743199, null));
+            s31Var.e(qf6.M0(2131743198, null));
             u31 g = u31.g(cw1Var, g9bVar, 2750);
             g.b = u87Var.f1();
             g.j();

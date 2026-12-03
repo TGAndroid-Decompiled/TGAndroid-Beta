@@ -105,7 +105,7 @@ public final class rkb {
         this.g[1] = new nqb(qf6.M0(2131751630, null), 11.0f, null);
         nqb[] nqbVarArr2 = this.h;
         int i3 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        int[] iArr = {2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745278, 2131747544, 2131747549, 2131751562};
+        int[] iArr = {2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745277, 2131747544, 2131747549, 2131751562};
         if (i3 >= 0 && i3 < 12) {
             valueOf = qf6.M0(iArr[i3], null);
         } else {
@@ -129,6 +129,6 @@ public final class rkb {
             i2 = -16777216;
         }
         this.l.setColor(wtb.p1(0.12f, i2));
-        this.j = new nqb(qf6.M0(2131744032, null), 14.0f, pl.o());
+        this.j = new nqb(qf6.M0(2131744031, null), 14.0f, pl.o());
     }
 }

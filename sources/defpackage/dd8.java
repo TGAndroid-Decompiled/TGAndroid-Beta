@@ -267,7 +267,7 @@ public final class dd8 extends FrameLayout {
             ad8Var.setVisibility(0);
             imageView.setVisibility(8);
             ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = pl.M(0.0f);
-            textView.setText(qf6.M0(2131745078, null));
+            textView.setText(qf6.M0(2131745077, null));
         } else {
             imageView.setVisibility(8);
             ad8Var.setVisibility(4);
@@ -587,7 +587,7 @@ public final class dd8 extends FrameLayout {
                     ad8Var.setVisibility(0);
                     imageView.setVisibility(8);
                     ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = pl.M(0.0f);
-                    textView.setText(qf6.M0(2131745078, null));
+                    textView.setText(qf6.M0(2131745077, null));
                 } else {
                     imageView.setVisibility(8);
                     ad8Var.setVisibility(4);

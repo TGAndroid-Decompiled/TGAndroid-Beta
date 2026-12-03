@@ -53,15 +53,15 @@ public final class nd2 {
                 }
                 if (this.d) {
                     this.f |= 1;
-                    this.g.add(md2.x0(5, qf6.M0(2131743192, "ViewContact"), D, O));
+                    this.g.add(md2.x0(5, qf6.M0(2131743191, "ViewContact"), D, O));
                 }
                 if (this.c) {
                     this.f |= 2;
-                    this.g.add(md2.x0(30, qf6.M0(2131745130, "SharedContactMessage"), D, O));
+                    this.g.add(md2.x0(30, qf6.M0(2131745129, "SharedContactMessage"), D, O));
                 }
                 if (this.e) {
                     this.f |= 4;
-                    this.g.add(md2.x0(31, qf6.M0(2131745131, "SharedContactAdd"), D, O));
+                    this.g.add(md2.x0(31, qf6.M0(2131745130, "SharedContactAdd"), D, O));
                 }
             }
         }

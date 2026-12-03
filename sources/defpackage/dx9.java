@@ -3,7 +3,6 @@ package defpackage;
 import android.app.ApplicationExitInfo;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.os.Build;
 import android.util.Base64;
 import android.util.Log;
 import android.view.View;
@@ -23,10 +22,6 @@ public final class dx9 implements NativeLifecycleLock.NativePointerCallable, Nat
 
     public static ApplicationExitInfo b(Object obj) {
         return (ApplicationExitInfo) obj;
-    }
-
-    public static String c() {
-        return Build.SOC_MODEL;
     }
 
     public static void f(String str, Object obj, Throwable th) {

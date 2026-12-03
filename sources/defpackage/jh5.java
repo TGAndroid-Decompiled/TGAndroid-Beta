@@ -87,7 +87,7 @@ public final class jh5 extends lc9 {
                         return;
                     } else if (i == nh5Var.c2) {
                         if (nh5Var.X1) {
-                            i95Var.setText(qf6.M0(2131742367, null));
+                            i95Var.setText(qf6.M0(2131742366, null));
                             return;
                         } else {
                             i95Var.setText(qf6.M0(2131749202, null));
@@ -104,7 +104,7 @@ public final class jh5 extends lc9 {
                 if ((!nh5Var.S1 || nh5Var.T1) && nh5Var.f2 == -1 && !arrayList.isEmpty()) {
                     z = true;
                 }
-                jn6Var.b(2131232211, 7, qf6.M0(2131743026, null), z);
+                jn6Var.b(2131232211, 7, qf6.M0(2131743025, null), z);
                 return;
             }
             return;

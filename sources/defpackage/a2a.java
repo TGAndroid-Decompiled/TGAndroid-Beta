@@ -114,9 +114,9 @@ public abstract class a2a extends FrameLayout implements as7 {
         }
         SpannableStringBuilder append = new SpannableStringBuilder(spannableString).append((CharSequence) "  ");
         if (TextUtils.isEmpty(J1)) {
-            i2 = 2131745594;
+            i2 = 2131745593;
         } else {
-            i2 = 2131745582;
+            i2 = 2131745581;
         }
         SpannableStringBuilder append2 = append.append((CharSequence) qf6.M0(i2, null));
         qd qdVar = alertDialog$Builder2.a;
@@ -132,7 +132,7 @@ public abstract class a2a extends FrameLayout implements as7 {
         int i3 = wtb.j5;
         uub.X(u1aVar, i3, stbVar);
         uub.l(u1aVar, 34, wtb.Oi, stbVar);
-        u1aVar.setHintText(qf6.M0(2131745595, null));
+        u1aVar.setHintText(qf6.M0(2131745594, null));
         u1aVar.setSingleLine(true);
         u1aVar.setFocusable(true);
         u1aVar.setInputType(16384);
@@ -144,12 +144,12 @@ public abstract class a2a extends FrameLayout implements as7 {
         TextView textView = new TextView(context);
         uub.X(textView, i3, stbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(qf6.M0(2131745593, null));
+        textView.setText(qf6.M0(2131745592, null));
         i4.addView(textView, sye.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
         i4.addView(u1aVar, sye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder2.n(i4);
         qdVar.a = pl.M(292.0f);
-        alertDialog$Builder2.j(qf6.M0(2131745659, null), new kf(u1aVar, i, reaction, (byte) 15));
+        alertDialog$Builder2.j(qf6.M0(2131745658, null), new kf(u1aVar, i, reaction, (byte) 15));
         alertDialog$Builder2.g(qf6.M0(2131752562, null), new dx9((byte) 16));
         if (z) {
             I = qdVar;

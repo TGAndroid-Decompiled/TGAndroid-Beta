@@ -144,7 +144,7 @@ public final class yw5 extends ly0 {
             if (tL_chatInviteExported.expired) {
                 textView.setText(qf6.M0(2131750832, null));
             } else if (tL_chatInviteExported.revoked) {
-                textView.setText(qf6.M0(2131745726, null));
+                textView.setText(qf6.M0(2131745725, null));
             } else {
                 textView.setText(qf6.M0(2131748895, null));
             }
@@ -227,7 +227,7 @@ public final class yw5 extends ly0 {
         imageView2.setTranslationY(pl.M(35.0f));
         TextView textView = new TextView(context);
         zt2.t(textView, wtb.j5, stbVar, 1, 20.0f);
-        ep9.p(textView, 17, null, 2131744612);
+        ep9.p(textView, 17, null, 2131744611);
         TextView m = op8.m(i3, textView, sye.t(-1, -2, 17, 20, 0, 20, 4), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(17);
@@ -237,7 +237,7 @@ public final class yw5 extends ly0 {
         if (i6 == 2592000) {
             Object[] objArr = new Object[1];
             objArr[r16] = Long.valueOf(tL_starsSubscriptionPricing.amount);
-            m.setText(f5b.b1(r16, qf6.a0(null, null, 2131744624, objArr), 0.8f, null));
+            m.setText(f5b.b1(r16, qf6.a0(null, null, 2131744623, objArr), 0.8f, null));
             i2 = i5;
         } else {
             boolean z = r16;
@@ -255,7 +255,7 @@ public final class yw5 extends ly0 {
         uub.X(m2, i2, stbVar);
         int i7 = tL_starsSubscriptionPricing.period;
         if (i7 == 2592000) {
-            m2.setText(qf6.a0(null, null, 2131744699, bj0.h().e((int) ((tL_starsSubscriptionPricing.amount / 1000.0d) * ah7.s1(i).n4.C3.i), "USD")));
+            m2.setText(qf6.a0(null, null, 2131744698, bj0.h().e((int) ((tL_starsSubscriptionPricing.amount / 1000.0d) * ah7.s1(i).n4.C3.i), "USD")));
         } else {
             m2.setText(String.format(Locale.US, "appx. %1$s per %2$s", bj0.h().e((int) (ah7.s1(i).n4.C3.i * (tL_starsSubscriptionPricing.amount / 1000.0d)), "USD"), i7 == 300 ? "5min" : "min"));
         }
@@ -283,19 +283,19 @@ public final class yw5 extends ly0 {
             str = null;
         } else {
             str = null;
-            epbVar.m(oa6Var, qf6.M0(2131744700, null));
+            epbVar.m(oa6Var, qf6.M0(2131744699, null));
         }
-        epbVar.g(qf6.M0(2131744695, str), qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(tL_chatInviteImporter.date * 1000)), qf6.D0().o0().format(new Date(tL_chatInviteImporter.date * 1000))), null, null);
+        epbVar.g(qf6.M0(2131744694, str), qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(tL_chatInviteImporter.date * 1000)), qf6.D0().o0().format(new Date(tL_chatInviteImporter.date * 1000))), null, null);
         int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
         if (channelParticipant != null) {
-            epbVar.g(qf6.M0(channelParticipant.subscription_until_date > currentTime ? 2131744696 : 2131744698, null), qf6.a0(null, null, 2131742325, qf6.D0().r0().format(new Date(channelParticipant.subscription_until_date * 1000)), qf6.D0().o0().format(new Date(channelParticipant.subscription_until_date * 1000))), null, null);
+            epbVar.g(qf6.M0(channelParticipant.subscription_until_date > currentTime ? 2131744695 : 2131744697, null), qf6.a0(null, null, 2131742324, qf6.D0().r0().format(new Date(channelParticipant.subscription_until_date * 1000)), qf6.D0().o0().format(new Date(channelParticipant.subscription_until_date * 1000))), null, null);
         }
         i3.addView(epbVar, sye.k(0.0f, 17.0f, 0.0f, 0.0f, -1, -2));
         oa6 oa6Var2 = new oa6(context, stbVar);
         uub.X(oa6Var2, wtb.z6, stbVar);
         uub.G(oa6Var2, i8, stbVar);
         oa6Var2.setTextSize(1, 14.0f);
-        oa6Var2.setText(pl.P2(qf6.M0(2131744567, null), -1, 0, new zg1(context, (byte) 4), null));
+        oa6Var2.setText(pl.P2(qf6.M0(2131744566, null), -1, 0, new zg1(context, (byte) 4), null));
         oa6Var2.setGravity(17);
         i3.addView(oa6Var2, sye.k(14.0f, 15.0f, 14.0f, 15.0f, -1, -2));
         b61 b61Var = new b61(stbVar, context, true);

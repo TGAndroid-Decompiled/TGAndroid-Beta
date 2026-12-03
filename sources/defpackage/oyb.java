@@ -74,39 +74,39 @@ public final class oyb extends Drawable {
             if (i3 >= 1 && i3 < 60) {
                 valueOf = String.valueOf(i);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745401, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745400, null));
                 }
             } else if (i3 >= 60 && i3 < 3600) {
                 valueOf = String.valueOf(i / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745403, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745402, null));
                 }
             } else if (i3 >= 3600 && i3 < 86400) {
                 valueOf = String.valueOf((i / 60) / 60);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745404, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745403, null));
                 }
             } else if (i3 >= 86400 && i3 < 604800) {
                 valueOf = String.valueOf(((i / 60) / 60) / 24);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745405, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745404, null));
                 }
             } else if (i3 < 2678400) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745400, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745399, null));
                 } else if (valueOf.length() > 2) {
                     valueOf = "c";
                 }
             } else if (i3 < 31449600) {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745402, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745401, null));
                 }
             } else {
                 valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
                 if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(qf6.M0(2131745399, null));
+                    valueOf = valueOf.concat(qf6.M0(2131745398, null));
                 }
             }
             String str = valueOf;

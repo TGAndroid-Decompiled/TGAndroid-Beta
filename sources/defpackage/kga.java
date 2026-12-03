@@ -282,7 +282,7 @@ public final class kga extends lc9 {
                     hj5Var.setText(qf6.M0(2131748482, null));
                     return;
                 } else if (i == sessionsActivity3.T) {
-                    hj5Var.setText(qf6.M0(2131743843, null));
+                    hj5Var.setText(qf6.M0(2131743842, null));
                     return;
                 } else {
                     return;
@@ -305,11 +305,11 @@ public final class kga extends lc9 {
                         grbVar.setText("");
                         return;
                     } else {
-                        grbVar.setText(qf6.M0(2131745267, null));
+                        grbVar.setText(qf6.M0(2131745266, null));
                         return;
                     }
                 }
-                grbVar.setText(qf6.M0(2131743840, null));
+                grbVar.setText(qf6.M0(2131743839, null));
                 return;
             } else if (i == sessionsActivity4.I) {
                 grbVar.setText(qf6.M0(2131748481, null));
@@ -329,9 +329,9 @@ public final class kga extends lc9 {
             qqbVar.g(i9, i9);
             qqbVar.setTag(Integer.valueOf(i9));
             if (!this.d.w) {
-                qqbVar.o(2131232076, qf6.M0(2131743845, null), false);
-            } else {
                 qqbVar.o(2131232076, qf6.M0(2131743844, null), false);
+            } else {
+                qqbVar.o(2131232076, qf6.M0(2131743843, null), false);
             }
         } else if (i == this.d.Q) {
             int i10 = wtb.q6;

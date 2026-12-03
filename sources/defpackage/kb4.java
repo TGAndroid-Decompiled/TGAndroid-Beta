@@ -35,7 +35,7 @@ public final class kb4 extends FrameLayout {
             bf0Var.getImageReceiver().U(f, pc0Var, null);
             TextView textView = new TextView(context);
             zt2.s(textView, 1, 20.0f);
-            op8.x(textView, wtb.G6, stbVar, null, 2131743444);
+            op8.x(textView, wtb.G6, stbVar, null, 2131743443);
             addView(textView, sye.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
             z45Var.m = true;
             z45Var.a = true;
@@ -64,12 +64,12 @@ public final class kb4 extends FrameLayout {
             TextView textView2 = new TextView(context);
             textView2.setTextSize(1, 20.0f);
             textView2.setTypeface(pl.o());
-            op8.x(textView2, wtb.G6, stbVar, null, 2131743889);
+            op8.x(textView2, wtb.G6, stbVar, null, 2131743888);
             textView2.setGravity(17);
             addView(textView2, sye.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 14.0f);
-            op8.x(textView3, wtb.z6, stbVar, null, 2131743885);
+            op8.x(textView3, wtb.z6, stbVar, null, 2131743884);
             textView3.setGravity(17);
             addView(textView3, sye.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
         }

@@ -210,7 +210,7 @@ public final class ci2 extends e {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(qf6.M0(2131752756, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
-        this.a = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.a = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         new LinearLayout(getParentActivity()).setOrientation(0);
@@ -314,7 +314,7 @@ public final class ci2 extends e {
             c41.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            zzb.x(null, 2131743518, c41.b0(this), null);
+            zzb.x(null, 2131743517, c41.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.b(new yb2(this, tLObject, (byte) 17));
@@ -957,7 +957,7 @@ public final class ci2 extends e {
         if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743474, null);
+                String M0 = qf6.M0(2131743473, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131752759, null);

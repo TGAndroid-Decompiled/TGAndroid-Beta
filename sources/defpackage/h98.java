@@ -426,13 +426,13 @@ public final class h98 extends e implements as7 {
             if (z) {
                 i = 2131752394;
             } else {
-                i = 2131743385;
+                i = 2131743384;
             }
             String M0 = qf6.M0(i, null);
             if (z) {
                 i2 = 2131752395;
             } else {
-                i2 = 2131743386;
+                i2 = 2131743385;
             }
             ng4Var.setTabs(M0, qf6.M0(i2, null));
             this.N.r = new e88(this, (byte) 0);
@@ -689,7 +689,7 @@ public final class h98 extends e implements as7 {
                 if (z2) {
                     i = 2131752392;
                 } else {
-                    i = 2131743384;
+                    i = 2131743383;
                 }
                 String M0 = qf6.M0(i, null);
                 qd qdVar = alertDialog$Builder.a;
@@ -697,7 +697,7 @@ public final class h98 extends e implements as7 {
                 if (z2) {
                     i2 = 2131752391;
                 } else {
-                    i2 = 2131743383;
+                    i2 = 2131743382;
                 }
                 qdVar.U = qf6.M0(i2, null);
                 alertDialog$Builder.g(qf6.M0(2131751326, null), new i88(this, (byte) 1));

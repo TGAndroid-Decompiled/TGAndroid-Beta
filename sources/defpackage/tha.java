@@ -44,11 +44,11 @@ public abstract class tha extends LinearLayout {
             textView3.setVisibility(0);
             textView3.setText(qf6.M0(2131752110, null));
         } else if (i == 1) {
-            textView2.setText(qf6.M0(2131742345, null));
-            oa6Var.setText(qf6.M0(2131742344, null));
-            textView.setText(qf6.M0(2131742342, null));
+            textView2.setText(qf6.M0(2131742344, null));
+            oa6Var.setText(qf6.M0(2131742343, null));
+            textView.setText(qf6.M0(2131742341, null));
             textView3.setVisibility(0);
-            textView3.setText(qf6.M0(2131742343, null));
+            textView3.setText(qf6.M0(2131742342, null));
         } else if (i == 2) {
             textView2.setText(qf6.M0(2131749289, null));
             oa6Var.setText(qf6.M0(2131749290, null));

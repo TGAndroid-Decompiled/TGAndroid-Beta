@@ -326,9 +326,9 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z, (byte) 28);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
                                 if (z) {
-                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j();
+                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j();
                                 } else {
-                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j();
+                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j();
                                 }
                                 j.w = new y96(eq6Var2, zArr2, (byte) 28);
                                 return;
@@ -477,9 +477,9 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z, (byte) 28);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
                                 if (z) {
-                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j();
+                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j();
                                 } else {
-                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j();
+                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j();
                                 }
                                 j.w = new y96(eq6Var2, zArr2, (byte) 28);
                                 return;
@@ -635,9 +635,9 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z, (byte) 28);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
                                 if (z) {
-                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j();
+                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j();
                                 } else {
-                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j();
+                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j();
                                 }
                                 j.w = new y96(eq6Var2, zArr2, (byte) 28);
                                 return;
@@ -788,9 +788,9 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z, (byte) 28);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
                                 if (z) {
-                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j();
+                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i3, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j();
                                 } else {
-                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j();
+                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i3, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j();
                                 }
                                 j.w = new y96(eq6Var2, zArr2, (byte) 28);
                                 return;
@@ -824,7 +824,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
             frameLayout.setPadding(pl.M(16.0f), pl.M(8.0f), pl.M(16.0f), pl.M(8.0f));
             b61 b61Var = new b61(getResourceProvider(), context, true);
             this.O = b61Var;
-            b61Var.i(qf6.M0(2131745622, null), false, true);
+            b61Var.i(qf6.M0(2131745621, null), false, true);
             this.O.setShowZero(true);
             this.O.c(0, false);
             this.O.setEnabled(false);
@@ -966,9 +966,9 @@ public final class eq6 extends e implements noa, xn4, as7 {
                                 eq6Var2.R = new ie7(eq6Var2, arrayList, z, (byte) 28);
                                 aa5 aa5Var = new aa5(eq6Var2, zArr2, arrayList, zArr, (byte) 22);
                                 if (z) {
-                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i32, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743526, null), aa5Var).j();
+                                    j = c41.b0(eq6Var2).L(2131623990, qf6.G(i32, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743525, null), aa5Var).j();
                                 } else {
-                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i32, "StoryArchived", new Object[0]), qf6.M0(2131743526, null), 5000, false, aa5Var).j();
+                                    j = c41.b0(eq6Var2).J(2131623980, qf6.G(i32, "StoryArchived", new Object[0]), qf6.M0(2131743525, null), 5000, false, aa5Var).j();
                                 }
                                 j.w = new y96(eq6Var2, zArr2, (byte) 28);
                                 return;
@@ -1187,7 +1187,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                         }
                         b61Var.i(qf6.G(size, "ArchiveStories", new Object[0]), z, true);
                     } else {
-                        b61Var.i(qf6.M0(2131745622, null), z, true);
+                        b61Var.i(qf6.M0(2131745621, null), z, true);
                     }
                     this.V = closestTab;
                 }
@@ -1253,7 +1253,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                     TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
                     if (X1 != null) {
                         if (X1.self) {
-                            str = qf6.M0(2131745614, null);
+                            str = qf6.M0(2131745613, null);
                         } else {
                             str = jx2.m(0, X1.first_name, X1.last_name);
                         }
@@ -1267,7 +1267,7 @@ public final class eq6 extends e implements noa, xn4, as7 {
                     str = null;
                 }
                 if (TextUtils.isEmpty(str)) {
-                    str = qf6.M0(2131745128, null);
+                    str = qf6.M0(2131745127, null);
                 }
             }
         }

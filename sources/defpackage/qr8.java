@@ -36,7 +36,7 @@ public final class qr8 extends FrameLayout {
         String r = mhc.r(f);
         dg0 dg0Var = lb8Var.b;
         dg0Var.l(tx3.m(r, dg0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        lb8Var.b(qf6.M0(2131745710, null), false);
+        lb8Var.b(qf6.M0(2131745709, null), false);
         b91Var.addView(lb8Var, sye.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());

@@ -109,7 +109,7 @@ public final class cb1 implements Runnable {
                 }
                 pl.g(str);
                 if (str4.startsWith("@")) {
-                    c41.b0(xq7Var).i(qf6.M0(2131743304, null)).j();
+                    c41.b0(xq7Var).i(qf6.M0(2131743303, null)).j();
                     return;
                 } else if (z8) {
                     c41.b0(xq7Var).i(qf6.M0(2131749108, null)).j();

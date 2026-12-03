@@ -59,7 +59,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
         super(null);
         this.h = true;
         this.y = new HashMap();
-        this.E = new int[]{2131743252, 2131745079, 2131743251, 2131748466, 2131747535};
+        this.E = new int[]{2131743251, 2131745078, 2131743250, 2131748466, 2131747535};
         this.F = new int[]{2131747895, 2131747532, 2131747533, 2131754251};
         this.G = new int[]{2131747597, 2131747593, 2131747593, 2131747595, 2131747596, 2131747595};
         this.newRow = -1;
@@ -169,7 +169,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             ira a = this.simpleActionBar.C().a(0, 2131232506);
             a.N();
             a.E0 = new p20(this, (byte) 17);
-            a.setSearchFieldHint(qf6.M0(2131745549, "Search"));
+            a.setSearchFieldHint(qf6.M0(2131745548, "Search"));
         }
         this.d = new qu7(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -392,7 +392,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             Uri uri = (Uri) intent.getParcelableExtra("android.intent.extra.ringtone.PICKED_URI");
             if (uri != null && (ringtone = RingtoneManager.getRingtone(getParentActivity(), uri)) != null) {
                 if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = qf6.M0(2131744993, "SoundDefault");
+                    str = qf6.M0(2131744992, "SoundDefault");
                 } else {
                     str = ringtone.getTitle(getParentActivity());
                 }
@@ -589,7 +589,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                     }
                     arrayList4.add(ou7.b(102, M02, z3));
                 }
-                arrayList4.add(ou7.d(-1, qf6.M0(2131744359, null)));
+                arrayList4.add(ou7.d(-1, qf6.M0(2131744358, null)));
             } else if (i5 != 4 && i5 != 5) {
                 if (i5 == 1) {
                     i3 = 2131747552;
@@ -640,7 +640,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                 arrayList4.add(kaVar3);
                 arrayList4.add(ou7.d(-1, null));
             }
-            String M07 = qf6.M0(2131745696, null);
+            String M07 = qf6.M0(2131745695, null);
             ?? kaVar4 = new ka(0, true);
             kaVar4.e = M07;
             arrayList4.add(kaVar4);
@@ -669,9 +669,9 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                 arrayList4.add(ou7.b(0, qf6.M0(2131747647, null), notificationsSettings.getBoolean("EnableReactionsPreview", true)));
             }
             this.soundRow = arrayList4.size();
-            String M08 = qf6.M0(2131744996, "Sound");
+            String M08 = qf6.M0(2131744995, "Sound");
             SharedPreferences notificationsSettings2 = getNotificationsSettings();
-            String M09 = qf6.M0(2131744993, "SoundDefault");
+            String M09 = qf6.M0(2131744992, "SoundDefault");
             arrayList = arrayList3;
             if (i5 != 0) {
                 if (i5 != 1) {
@@ -706,7 +706,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
             } else if (string.equals("NoSound")) {
                 string = qf6.M0(2131747869, "NoSound");
             } else if (string.equals("Default")) {
-                string = qf6.M0(2131744993, "SoundDefault");
+                string = qf6.M0(2131744992, "SoundDefault");
             }
             arrayList4.add(ou7.c(3, M08, string));
             if (this.H) {
@@ -739,7 +739,7 @@ public class NotificationsCustomSettingsActivity extends org.telegram.ui.ActionB
                     i4 = notificationsSettings.getInt("vibrate_group", 0);
                 }
                 this.vibrateRow = arrayList4.size();
-                String M011 = qf6.M0(2131743253, "Vibrate");
+                String M011 = qf6.M0(2131743252, "Vibrate");
                 int[] iArr = this.E;
                 arrayList4.add(ou7.c(1, M011, qf6.M0(iArr[Utilities.j(i4, iArr.length - 1, 0)], null)));
                 if (i5 == 1 || i5 == 0) {

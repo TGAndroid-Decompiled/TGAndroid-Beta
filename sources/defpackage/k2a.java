@@ -124,10 +124,10 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
                 String M0 = qf6.M0(2131747511, "OpenInEditor");
-                String M02 = qf6.M0(2131745139, "ShareTheme");
+                String M02 = qf6.M0(2131745138, "ShareTheme");
                 TLRPC.TL_theme tL_theme = utbVar.r;
                 if (tL_theme != null && tL_theme.creator) {
-                    str = qf6.M0(2131743782, "ThemeSetUrl");
+                    str = qf6.M0(2131743781, "ThemeSetUrl");
                 } else {
                     str = null;
                 }
@@ -349,9 +349,9 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                                 if (d) {
                                     c41 c41Var = new c41(cy0Var, stbVar);
                                     if (i7 != 0) {
-                                        i5 = 2131744307;
+                                        i5 = 2131744306;
                                     } else {
-                                        i5 = 2131744308;
+                                        i5 = 2131744307;
                                     }
                                     u31 G = c41Var.G(2131624056, 4, qf6.M0(i5, null));
                                     G.j = 5000;
@@ -360,9 +360,9 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                                 }
                                 c41 c41Var2 = new c41(cy0Var, stbVar);
                                 if (i7 != 0) {
-                                    i4 = 2131744321;
+                                    i4 = 2131744320;
                                 } else {
-                                    i4 = 2131744322;
+                                    i4 = 2131744321;
                                 }
                                 u31 G2 = c41Var2.G(2131624115, 4, qf6.M0(i4, null));
                                 G2.j = 5000;
@@ -376,9 +376,9 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                                 if (d2) {
                                     c41 c41Var3 = new c41(cy0Var, stbVar2);
                                     if (z) {
-                                        i3 = 2131744345;
+                                        i3 = 2131744344;
                                     } else {
-                                        i3 = 2131744309;
+                                        i3 = 2131744308;
                                     }
                                     u31 G3 = c41Var3.G(2131624103, 4, qf6.M0(i3, null));
                                     G3.j = 5000;
@@ -386,9 +386,9 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                                 } else {
                                     c41 c41Var4 = new c41(cy0Var, stbVar2);
                                     if (z) {
-                                        i2 = 2131744346;
+                                        i2 = 2131744345;
                                     } else {
-                                        i2 = 2131744323;
+                                        i2 = 2131744322;
                                     }
                                     u31 G4 = c41Var4.G(2131624021, 4, qf6.M0(i2, null));
                                     G4.j = 5000;
@@ -423,7 +423,7 @@ public final class k2a implements nd, fw6, QuickAckDelegate, gj7, bc9, lv2, cc9,
                             }
                             int i9 = sfb.T1;
                             dy5 I = dy5.I(nfbVar, sfbVar.H0, view);
-                            I.b(2131232054, qf6.M0(2131744426, null), new hwa(nfbVar, e, (byte) 5), false);
+                            I.b(2131232054, qf6.M0(2131744425, null), new hwa(nfbVar, e, (byte) 5), false);
                             I.k();
                             dy5.e(I, ah7.s1(sfbVar.a).O1().A(e, true), sfbVar.q1, false, null, new pw9(nfbVar, I, (byte) 14));
                             I.c0();

@@ -87,7 +87,7 @@ public abstract class xc9 {
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
             mb9 mb9Var = (mb9) arrayList.get(i);
-            mb9Var.a.o(mb9Var.b, mb9Var.c, mb9Var.d, false);
+            mb9Var.a.n(mb9Var.b, mb9Var.c, mb9Var.d, false);
         }
         arrayList.clear();
     }

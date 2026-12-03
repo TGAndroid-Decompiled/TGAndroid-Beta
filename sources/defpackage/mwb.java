@@ -805,7 +805,7 @@ public class mwb extends e implements ls3, as7 {
                     alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 } else {
                     qdVar.U = qf6.M0(2131752522, null);
-                    alertDialog$Builder.j(qf6.M0(2131745830, null), new cvb(this, (byte) 5));
+                    alertDialog$Builder.j(qf6.M0(2131745829, null), new cvb(this, (byte) 5));
                     alertDialog$Builder.g(qf6.M0(2131751728, null), new cvb(this, (byte) 6));
                 }
                 showDialog(qdVar);

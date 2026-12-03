@@ -29,7 +29,7 @@ public final class db5 implements gy0 {
                     fd5Var.c2.setVisibility(4);
                     fd5Var.c2.setShowingDuration(4000L);
                     fd5Var.b.addView(fd5Var.c2, sye.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                    fd5Var.c2.setText(qf6.M0(2131743074, null));
+                    fd5Var.c2.setText(qf6.M0(2131743073, null));
                     fd5Var.c2.b();
                 }
                 fd5Var.c2.setExtraTranslationY(-pl.m);

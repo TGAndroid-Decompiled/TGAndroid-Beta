@@ -307,7 +307,7 @@ public final class wc8 extends e implements as7 {
         this.actionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 18));
         r6 w = this.actionBar.w();
         if (this.F) {
-            w.a(2, 2131232506).setContentDescription(qf6.M0(2131745549, null));
+            w.a(2, 2131232506).setContentDescription(qf6.M0(2131745548, null));
         }
         r7 a = w.a(0, 2131231250);
         a.setContentDescription(qf6.M0(2131754834, null));

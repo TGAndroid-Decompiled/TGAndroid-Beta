@@ -86,10 +86,10 @@ public final class nua extends FrameLayout {
         this.E = nm4Var;
         k63 k63Var = k63.h;
         um umVar = new um(this, 0L, 320L, k63Var);
-        String M0 = qf6.M0(2131744968, null);
+        String M0 = qf6.M0(2131744967, null);
         this.F = M0;
-        this.G = qf6.M0(2131744926, null);
-        this.H = qf6.M0(2131744913, null);
+        this.G = qf6.M0(2131744925, null);
+        this.H = qf6.M0(2131744912, null);
         this.I = M0;
         this.J = new RectF();
         this.K = new RectF();
@@ -493,18 +493,18 @@ public final class nua extends FrameLayout {
         boolean z = false;
         if (this.d0) {
             sb.append(", ");
-            sb.append(qf6.a0(null, null, 2131744981, Integer.valueOf(Math.round(this.i0 * 100.0f))));
+            sb.append(qf6.a0(null, null, 2131744980, Integer.valueOf(Math.round(this.i0 * 100.0f))));
         } else if (!this.b0) {
             sb.append(", ");
             if (this.c0) {
-                i = 2131744958;
+                i = 2131744957;
             } else {
-                i = 2131744980;
+                i = 2131744979;
             }
             sb.append(qf6.M0(i, null));
         } else if (this.e0) {
             sb.append(", ");
-            sb.append(qf6.M0(2131744979, null));
+            sb.append(qf6.M0(2131744978, null));
         }
         accessibilityNodeInfo.setText(sb);
         if (this.b0) {
@@ -530,7 +530,7 @@ public final class nua extends FrameLayout {
             accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296268, this.H));
         }
         if (this.k0 != null && this.l0 != null) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296269, qf6.M0(2131744978, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296269, qf6.M0(2131744977, null)));
         }
     }
 

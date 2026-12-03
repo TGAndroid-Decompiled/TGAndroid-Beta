@@ -32,7 +32,7 @@ public final class onb extends mz0 implements as7 {
         this.O1 = wjVar;
         ii2 ii2Var = new ii2(context, stbVar, (byte) 7);
         this.P1 = ii2Var;
-        ((TextView) ii2Var.c).setText(qf6.a0(null, null, 2131743682, wj.j(wjVar.b - c3b.v(this.a, true).p().b, xj.b).d()));
+        ((TextView) ii2Var.c).setText(qf6.a0(null, null, 2131743681, wj.j(wjVar.b - c3b.v(this.a, true).p().b, xj.b).d()));
         ((TextView) ii2Var.d).setVisibility(8);
         this.k1.setTitle(E0());
         FrameLayout frameLayout = new FrameLayout(context);
@@ -81,7 +81,7 @@ public final class onb extends mz0 implements as7 {
             }
             wj p = c3b.v(this.a, true).p();
             wj wjVar = this.O1;
-            ((TextView) this.P1.c).setText(qf6.a0(null, null, 2131743682, wj.j(wjVar.b - p.b, xj.b).d()));
+            ((TextView) this.P1.c).setText(qf6.a0(null, null, 2131743681, wj.j(wjVar.b - p.b, xj.b).d()));
             iz0 iz0Var = this.k1;
             if (iz0Var != null) {
                 iz0Var.setTitle(E0());

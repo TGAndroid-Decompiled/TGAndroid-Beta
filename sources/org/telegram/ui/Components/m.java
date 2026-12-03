@@ -64,13 +64,13 @@ public final class m extends o94 {
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
             v4Var.h(chatActivityEnterView.H4);
-            v4Var.o(qf6.M0(2131745353, "Send"));
+            v4Var.o(qf6.M0(2131745352, "Send"));
         } else if (i == 2) {
             Rect rect2 = chatActivityEnterView.I4;
             RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(qf6.M0(2131744482, null));
+            v4Var.o(qf6.M0(2131744481, null));
         } else if (i == 3 && chatActivityEnterView.C2 != null) {
             ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
             if (slideTextView != null && (rect = slideTextView.I) != null) {

@@ -1391,7 +1391,7 @@ public abstract class dt4 {
                     }
                     qt4Var.a.Q(as4Var2, bundle4, false);
                     Bundle bundle5 = new Bundle();
-                    as4Var2.h0.i(bundle5);
+                    as4Var2.h0.h(bundle5);
                     if (!bundle5.isEmpty()) {
                         bundle3.putBundle("registryState", bundle5);
                     }

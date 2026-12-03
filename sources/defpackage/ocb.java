@@ -42,7 +42,7 @@ public abstract class ocb {
     private static final Path t = new Path();
 
     public static void a(ura uraVar) {
-        String M0 = qf6.M0(2131743439, null);
+        String M0 = qf6.M0(2131743438, null);
         if (M0.indexOf("…") > 0) {
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(M0);
             qgc qgcVar = new qgc();
@@ -145,7 +145,7 @@ public abstract class ocb {
 
     public static SpannableStringBuilder f() {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) qf6.M0(2131744376, null));
+        spannableStringBuilder.append((CharSequence) "d ").append((CharSequence) qf6.M0(2131744375, null));
         spannableStringBuilder.setSpan(new no2(2131232256, 0), 0, 1, 0);
         return spannableStringBuilder;
     }
@@ -426,9 +426,9 @@ public abstract class ocb {
     public static CharSequence u(TextView textView, boolean z) {
         String M0;
         if (z) {
-            M0 = qf6.M0(2131744310, null);
+            M0 = qf6.M0(2131744309, null);
         } else {
-            M0 = qf6.M0(2131743439, null);
+            M0 = qf6.M0(2131743438, null);
         }
         if (M0.indexOf("…") > 0) {
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(M0);

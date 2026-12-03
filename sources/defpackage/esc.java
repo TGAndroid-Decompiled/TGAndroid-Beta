@@ -20,10 +20,10 @@ public final class esc implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                VoIPService.P(voIPService, audioManager);
                 return;
             default:
-                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                VoIPService.Z(voIPService, audioManager);
                 return;
         }
     }

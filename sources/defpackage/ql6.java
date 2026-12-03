@@ -591,7 +591,7 @@ public final class ql6 implements TextWatcher {
                 if (!uwbVar.I) {
                     if (uwbVar.a.length() > 0) {
                         String str14 = "https://" + uwbVar.getMessagesController().P2 + "/addtheme/" + ((Object) uwbVar.a.getText());
-                        String a0 = qf6.a0("ThemeHelpLink", null, 2131743818, str14);
+                        String a0 = qf6.a0("ThemeHelpLink", null, 2131743817, str14);
                         int indexOf3 = a0.indexOf(str14);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                         if (indexOf3 >= 0) {

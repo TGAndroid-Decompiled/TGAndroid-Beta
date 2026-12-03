@@ -58,10 +58,10 @@ public final class nf1 implements Runnable {
                         tL_username.active = z2;
                         xf1Var.n0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xf1Var.getResourceProvider(), xf1Var.getParentActivity());
-                        String M0 = qf6.M0(2131743311, null);
+                        String M0 = qf6.M0(2131743310, null);
                         qd qdVar = alertDialog$Builder.a;
                         qdVar.S = M0;
-                        qdVar.U = qf6.M0(2131743312, null);
+                        qdVar.U = qf6.M0(2131743311, null);
                         alertDialog$Builder.j(qf6.M0(2131747545, null), new jh(of1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     } else {

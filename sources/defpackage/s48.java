@@ -72,10 +72,10 @@ public final class s48 implements View.OnClickListener {
                 return;
             case 13:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
-                String M0 = qf6.M0(2131743869, null);
+                String M0 = qf6.M0(2131743868, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131743870, null);
+                qdVar.U = qf6.M0(2131743869, null);
                 alertDialog$Builder.j(qf6.M0(2131751555, null), new u48(b68Var, (byte) 5));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 b68Var.showDialog(qdVar);

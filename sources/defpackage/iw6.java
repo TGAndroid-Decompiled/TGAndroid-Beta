@@ -1320,7 +1320,7 @@ public final class iw6 extends pg0 {
             linearLayout.addView(mc9Var, sye.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
             alertDialog$Builder.g(qf6.M0(2131751998, null), new cqa((byte) 12));
             if (eVar2 != null) {
-                alertDialog$Builder.j(qf6.M0(2131745208, null), new xoa(alertDialog$Builder, (byte) 15));
+                alertDialog$Builder.j(qf6.M0(2131745207, null), new xoa(alertDialog$Builder, (byte) 15));
             }
             eVar.showDialog(qdVar);
         }

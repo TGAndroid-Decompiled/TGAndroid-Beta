@@ -114,11 +114,11 @@ public class UserInfoActivity extends nfc implements as7 {
         arrayList.add(cec.v(qf6.M0(2131751290, null)));
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(cha.i(7, -11154873, -14175180, 2131232720, zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.M0(2131743897, null), null));
+            arrayList.add(cha.i(7, -11154873, -14175180, 2131232720, zzb.k(new StringBuilder("+"), f.phone, fc8.g()), qf6.M0(2131743896, null), null));
         }
         this.usernameRow = arrayList.size();
         if (mhc.p(f) != null) {
-            arrayList.add(cha.i(8, -1007845, -1996271, 2131231103, "@" + mhc.p(f), qf6.M0(2131743313, null), null));
+            arrayList.add(cha.i(8, -1007845, -1996271, 2131231103, "@" + mhc.p(f), qf6.M0(2131743312, null), null));
         } else {
             arrayList.add(cha.i(8, -1007845, -1996271, 2131231103, qf6.M0(2131754356, null), null, null));
         }
@@ -208,7 +208,7 @@ public class UserInfoActivity extends nfc implements as7 {
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
-                arrayList.add(cec.v(qf6.M0(2131745205, null)));
+                arrayList.add(cec.v(qf6.M0(2131745204, null)));
             }
             for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                 int intValue = ((Integer) arrayList2.get(i6)).intValue();
@@ -392,7 +392,7 @@ public class UserInfoActivity extends nfc implements as7 {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 25));
-        this.x = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.x = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         f0(false);
         i0();
         return this.fragmentView;
@@ -497,7 +497,7 @@ public class UserInfoActivity extends nfc implements as7 {
             }
         } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
             this.x.b(false);
-            zzb.x(null, 2131743518, c41.b0(this), null);
+            zzb.x(null, 2131743517, c41.b0(this), null);
         } else {
             this.Q = true;
             int i2 = iArr[0] + 1;

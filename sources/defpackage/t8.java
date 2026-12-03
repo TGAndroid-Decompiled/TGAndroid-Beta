@@ -18,8 +18,8 @@ public final class t8 extends TextView {
         this.b = new RectF();
         this.c = mpcVar;
         mpcVar.a(this);
-        setText(qf6.M0(2131742939, null));
-        setContentDescription(qf6.M0(2131742939, null));
+        setText(qf6.M0(2131742938, null));
+        setContentDescription(qf6.M0(2131742938, null));
         setTextColor(-1);
         setTypeface(pl.o());
         setPadding(pl.M(14.0f), pl.M(4.0f), pl.M(14.0f), pl.M(4.0f));

@@ -75,7 +75,7 @@ public final class w8a implements cc9 {
                         z3 = false;
                     }
                     final String str2 = str;
-                    I.l(2131232396, qf6.a0(null, null, 2131744300, str), new Runnable(this) {
+                    I.l(2131232396, qf6.a0(null, null, 2131744299, str), new Runnable(this) {
                         public final w8a b;
 
                         {
@@ -96,7 +96,7 @@ public final class w8a implements cc9 {
                                 case 0:
                                     ah7Var.O1().m0(user.id, true, true);
                                     k9a k9aVar2 = w8aVar.b;
-                                    new c41(k9aVar2, k9aVar2.s).Q(2131624050, 36, qf6.a0(null, null, 2131744301, str3)).j();
+                                    new c41(k9aVar2, k9aVar2.s).Q(2131624050, 36, qf6.a0(null, null, 2131744300, str3)).j();
                                     if (k9aVar2.b(storyView2)) {
                                         f = 1.0f;
                                     }
@@ -105,7 +105,7 @@ public final class w8a implements cc9 {
                                 default:
                                     ah7Var.O1().m0(user.id, false, true);
                                     k9a k9aVar3 = w8aVar.b;
-                                    new c41(k9aVar3, k9aVar3.s).Q(2131623990, 36, qf6.a0(null, null, 2131744099, str3)).j();
+                                    new c41(k9aVar3, k9aVar3.s).Q(2131623990, 36, qf6.a0(null, null, 2131744098, str3)).j();
                                     if (k9aVar3.b(storyView2)) {
                                         f = 1.0f;
                                     }
@@ -121,7 +121,7 @@ public final class w8a implements cc9 {
                     } else {
                         z4 = false;
                     }
-                    I.l(2131232231, qf6.a0(null, null, 2131744100, str2), new Runnable(this) {
+                    I.l(2131232231, qf6.a0(null, null, 2131744099, str2), new Runnable(this) {
                         public final w8a b;
 
                         {
@@ -142,7 +142,7 @@ public final class w8a implements cc9 {
                                 case 0:
                                     ah7Var.O1().m0(user.id, true, true);
                                     k9a k9aVar2 = w8aVar.b;
-                                    new c41(k9aVar2, k9aVar2.s).Q(2131624050, 36, qf6.a0(null, null, 2131744301, str3)).j();
+                                    new c41(k9aVar2, k9aVar2.s).Q(2131624050, 36, qf6.a0(null, null, 2131744300, str3)).j();
                                     if (k9aVar2.b(storyView2)) {
                                         f = 1.0f;
                                     }
@@ -151,7 +151,7 @@ public final class w8a implements cc9 {
                                 default:
                                     ah7Var.O1().m0(user.id, false, true);
                                     k9a k9aVar3 = w8aVar.b;
-                                    new c41(k9aVar3, k9aVar3.s).Q(2131623990, 36, qf6.a0(null, null, 2131744099, str3)).j();
+                                    new c41(k9aVar3, k9aVar3.s).Q(2131623990, 36, qf6.a0(null, null, 2131744098, str3)).j();
                                     if (k9aVar3.b(storyView2)) {
                                         f = 1.0f;
                                     }
@@ -211,7 +211,7 @@ public final class w8a implements cc9 {
                     } else {
                         z6 = false;
                     }
-                    I.l(2131232075, qf6.M0(2131743550, null), new Runnable(this) {
+                    I.l(2131232075, qf6.M0(2131743549, null), new Runnable(this) {
                         public final w8a b;
 
                         {
@@ -255,7 +255,7 @@ public final class w8a implements cc9 {
                     } else {
                         z7 = false;
                     }
-                    I.m(2131232423, new zt7(this, X1, str2, n89Var, storyView, (byte) 20), qf6.M0(2131744325, null), z7, true);
+                    I.m(2131232423, new zt7(this, X1, str2, n89Var, storyView, (byte) 20), qf6.M0(2131744324, null), z7, true);
                     TLRPC.Reaction reaction = storyView.reaction;
                     if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (c = em.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) != null) {
                         I.k();

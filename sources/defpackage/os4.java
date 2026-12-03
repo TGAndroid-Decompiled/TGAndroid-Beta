@@ -136,9 +136,9 @@ public final class os4 extends o79 {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(Button.class.getName());
         if (this.y.P) {
-            i = 2131742866;
+            i = 2131742865;
         } else {
-            i = 2131742929;
+            i = 2131742928;
         }
         accessibilityNodeInfo.setText(qf6.M0(i, null));
     }

@@ -34,10 +34,10 @@ public final class tcc implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.resetPasswordOk) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
                                     alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745805, null);
+                                    String M0 = qf6.M0(2131745804, null);
                                     qd qdVar = alertDialog$Builder.a;
                                     qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745779, null);
+                                    qdVar.U = qf6.M0(2131745778, null);
                                     twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
                                     return;
                                 } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
@@ -55,7 +55,7 @@ public final class tcc implements RequestDelegate {
                                     } else {
                                         G = qf6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
                                     }
-                                    twoStepVerificationActivity2.B0(qf6.M0(2131745805, null), qf6.a0("ResetPasswordWait", null, 2131745804, G));
+                                    twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, G));
                                     return;
                                 } else {
                                     return;
@@ -113,10 +113,10 @@ public final class tcc implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.resetPasswordOk) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
                                     alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745805, null);
+                                    String M0 = qf6.M0(2131745804, null);
                                     qd qdVar = alertDialog$Builder.a;
                                     qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745779, null);
+                                    qdVar.U = qf6.M0(2131745778, null);
                                     twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
                                     return;
                                 } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
@@ -134,7 +134,7 @@ public final class tcc implements RequestDelegate {
                                     } else {
                                         G = qf6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
                                     }
-                                    twoStepVerificationActivity2.B0(qf6.M0(2131745805, null), qf6.a0("ResetPasswordWait", null, 2131745804, G));
+                                    twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, G));
                                     return;
                                 } else {
                                     return;

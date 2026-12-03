@@ -170,7 +170,7 @@ public final class dq8 extends ly0 implements as7 {
         uub.h(wtb.h5, stbVar, frameLayout2);
         linearLayout.addView(frameLayout2, sye.r(-1, 68, 80));
         if (i2 == 40) {
-            up8Var.c(q0b.f2(qf6.M0(2131743527, null)), true, false);
+            up8Var.c(q0b.f2(qf6.M0(2131743526, null)), true, false);
         } else if (ygc.h(i).p()) {
             up8Var.c(qf6.M0(2131747545, null), false, false);
         }
@@ -269,10 +269,10 @@ public final class dq8 extends ly0 implements as7 {
         int i2 = this.w1;
         ArrayList arrayList = this.j1;
         if (((zq8) arrayList.get(i2)).a == 14) {
-            this.D1.setTitle(qf6.M0(2131743444, null));
+            this.D1.setTitle(qf6.M0(2131743443, null));
             this.D1.requestLayout();
         } else if (((zq8) arrayList.get(this.w1)).a == 28) {
-            this.D1.setTitle(qf6.M0(2131743889, null));
+            this.D1.setTitle(qf6.M0(2131743888, null));
             this.D1.requestLayout();
         } else {
             byte b = ((zq8) arrayList.get(this.w1)).a;
@@ -393,10 +393,10 @@ public final class dq8 extends ly0 implements as7 {
         } else if (this.u1) {
             byte b = this.t1;
             if (b == 4) {
-                up8Var.f.setText(qf6.M0(2131743498, null));
+                up8Var.f.setText(qf6.M0(2131743497, null));
                 up8Var.setIcon(2131624312);
             } else if (b == 10) {
-                up8Var.f.setText(qf6.M0(2131743499, null));
+                up8Var.f.setText(qf6.M0(2131743498, null));
                 up8Var.setIcon(2131624312);
             } else {
                 up8Var.f.setText(qf6.M0(2131754938, null));

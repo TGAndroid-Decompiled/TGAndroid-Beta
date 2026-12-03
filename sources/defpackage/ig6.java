@@ -33,7 +33,7 @@ public final class ig6 implements RequestDelegate {
                                     c41.e0(tL_error2);
                                     return;
                                 } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                    zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                     return;
                                 } else {
                                     vg6Var2.finishFragment();
@@ -46,7 +46,7 @@ public final class ig6 implements RequestDelegate {
                                     return;
                                 } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
                                     vg6Var2.b.b(false);
-                                    zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                    zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                     return;
                                 } else {
                                     vg6Var2.finishFragment();
@@ -71,7 +71,7 @@ public final class ig6 implements RequestDelegate {
                                     c41.e0(tL_error2);
                                     return;
                                 } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                    zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                     return;
                                 } else {
                                     vg6Var2.finishFragment();
@@ -84,7 +84,7 @@ public final class ig6 implements RequestDelegate {
                                     return;
                                 } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
                                     vg6Var2.b.b(false);
-                                    zzb.x(null, 2131743518, c41.b0(vg6Var2), null);
+                                    zzb.x(null, 2131743517, c41.b0(vg6Var2), null);
                                     return;
                                 } else {
                                     vg6Var2.finishFragment();

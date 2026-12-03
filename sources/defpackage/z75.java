@@ -119,7 +119,7 @@ public final class z75 implements jic {
                             linearLayout2.addView(bf0Var, sye.q(44, 44, 0.0f, 16, 0, 0, 12, 0));
                             LinearLayout linearLayout3 = new LinearLayout(context);
                             linearLayout3.setOrientation(1);
-                            TextView v = t85.v(context, qf6.M0(2131742626, null), 18, stbVar);
+                            TextView v = t85.v(context, qf6.M0(2131742625, null), 18, stbVar);
                             v.setTypeface(pl.o());
                             v.setGravity(3);
                             linearLayout3.addView(v, sye.o(-1, -2));
@@ -145,14 +145,14 @@ public final class z75 implements jic {
                                 M0 = jSONObject.optString("text");
                                 i7 = 14;
                             } else {
-                                M0 = qf6.M0(2131742818, null);
+                                M0 = qf6.M0(2131742817, null);
                                 i7 = 16;
                             }
                             TextView v3 = t85.v(context, M0, i7, stbVar);
                             v3.setGravity(3);
                             v3.setTextIsSelectable(equals);
                             if (equals) {
-                                TextView v4 = t85.v(context, qf6.M0(2131742625, null), 14, stbVar);
+                                TextView v4 = t85.v(context, qf6.M0(2131742624, null), 14, stbVar);
                                 v4.setGravity(3);
                                 v4.setTypeface(pl.o());
                                 uub.X(v4, wtb.L6, stbVar);
@@ -173,7 +173,7 @@ public final class z75 implements jic {
                                 v5.setBackground(b02);
                                 uub.j(v5, b02, M5, null, stbVar);
                                 linearLayout5.addView(v5, sye.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-                                TextView v6 = t85.v(context, qf6.M0(2131742819, null), 14, stbVar);
+                                TextView v6 = t85.v(context, qf6.M0(2131742818, null), 14, stbVar);
                                 v6.setGravity(3);
                                 v6.setTypeface(pl.o());
                                 i8 = -2;
@@ -193,7 +193,7 @@ public final class z75 implements jic {
                             vo7Var.y0(uo7Var);
                             LinearLayout i17 = ep9.i(context, 1);
                             if (equals) {
-                                TextView v7 = t85.v(context, qf6.M0(2131742644, null), 14, stbVar);
+                                TextView v7 = t85.v(context, qf6.M0(2131742643, null), 14, stbVar);
                                 v7.setGravity(3);
                                 uub.X(v7, i14, stbVar);
                                 i17.addView(v7, sye.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
@@ -205,7 +205,7 @@ public final class z75 implements jic {
                             b61Var.e();
                             b61Var.setText(qf6.M0(2131752562, null));
                             b61 i18 = zzb.i(24, stbVar, context, true);
-                            i18.setText(qf6.M0(2131742627, null));
+                            i18.setText(qf6.M0(2131742626, null));
                             i18.setEnabled(false);
                             linearLayout6.addView(b61Var, sye.m(1.0f, 0, 44, 0, 6, 0));
                             linearLayout6.addView(i18, sye.m(1.0f, 0, 44, 6, 0, 0));
@@ -313,9 +313,9 @@ public final class z75 implements jic {
                     }
                     linearLayout7.addView(bf0Var2, sye.t(76, 76, 1, 0, 24, 0, 0));
                     if (z) {
-                        i2 = 2131742831;
-                    } else {
                         i2 = 2131742830;
+                    } else {
+                        i2 = 2131742829;
                     }
                     TextView v8 = t85.v(context, qf6.V(null, null, i2, tonconnectsession2.manifest.name), 20, stbVar);
                     v8.setTypeface(pl.o());
@@ -404,7 +404,7 @@ public final class z75 implements jic {
                     uub.X(textView, i22, stbVar);
                     textView.setTextSize(1, 18.0f);
                     linearLayout8.addView(textView, sye.o(-1, -2));
-                    textView.setText(qf6.M0(2131742802, null));
+                    textView.setText(qf6.M0(2131742801, null));
                     if (!TextUtils.isEmpty(K0)) {
                         TextView textView2 = new TextView(context);
                         uub.X(textView2, wtb.z6, stbVar);
@@ -452,7 +452,7 @@ public final class z75 implements jic {
                     });
                     LinearLayout linearLayout9 = new LinearLayout(context);
                     linearLayout9.setOrientation(i3);
-                    LinearLayout F = t85.F(context, qf6.M0(2131742666, null), stbVar);
+                    LinearLayout F = t85.F(context, qf6.M0(2131742665, null), stbVar);
                     String C = t85.C(((r85) list.get(0)).a);
                     SpannableStringBuilder w = c.w(j, i3);
                     if (list.size() > i3) {
@@ -460,24 +460,24 @@ public final class z75 implements jic {
                         Object[] objArr = new Object[2];
                         objArr[0] = C;
                         objArr[i3] = valueOf;
-                        V = qf6.V(null, null, 2131742531, objArr);
+                        V = qf6.V(null, null, 2131742530, objArr);
                     } else {
                         Object[] objArr2 = new Object[i3];
                         objArr2[0] = C;
-                        V = qf6.V(null, null, 2131742532, objArr2);
+                        V = qf6.V(null, null, 2131742531, objArr2);
                     }
                     F.addView(t85.b(context, w, V, null, null, stbVar), sye.o(-1, -2));
                     linearLayout9.addView(F, sye.k(12.0f, 4.0f, 12.0f, 6.0f, -1, -2));
-                    LinearLayout F2 = t85.F(context, qf6.M0(2131742842, null), stbVar);
+                    LinearLayout F2 = t85.F(context, qf6.M0(2131742841, null), stbVar);
                     for (r85 r85Var : list) {
                         if (r85Var.b != null && r85Var.d == null) {
-                            i6 = 2131742788;
+                            i6 = 2131742787;
                             str = null;
                         } else {
                             str = null;
-                            i6 = 2131742537;
+                            i6 = 2131742536;
                         }
-                        F2.addView(t85.b(context, qf6.M0(i6, str), qf6.V(str, str, 2131742532, t85.C(r85Var.a)), t85.a(-r85Var.e), r85Var.d, stbVar), sye.o(-1, -2));
+                        F2.addView(t85.b(context, qf6.M0(i6, str), qf6.V(str, str, 2131742531, t85.C(r85Var.a)), t85.a(-r85Var.e), r85Var.d, stbVar), sye.o(-1, -2));
                     }
                     linearLayout9.addView(F2, sye.k(12.0f, 6.0f, 12.0f, 12.0f, -1, -2));
                     sk3 sk3Var2 = new sk3(context, (byte) 2);
@@ -492,7 +492,7 @@ public final class z75 implements jic {
                     TextView v9 = t85.v(context, null, 14, stbVar);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
                     spannableStringBuilder.setSpan(new ze6(pl.M(80.0f), v9), 0, spannableStringBuilder.length(), 33);
-                    v9.setText(qf6.V(null, null, 2131742754, spannableStringBuilder));
+                    v9.setText(qf6.V(null, null, 2131742753, spannableStringBuilder));
                     if (z) {
                         i4 = 8;
                     } else {
@@ -506,13 +506,13 @@ public final class z75 implements jic {
                     b61 b61Var2 = new b61(stbVar, context, true);
                     b61Var2.setRoundRadius(24);
                     b61Var2.e();
-                    b61Var2.setText(qf6.M0(2131742778, null));
+                    b61Var2.setText(qf6.M0(2131742777, null));
                     linearLayout10.addView(b61Var2, sye.m(1.0f, 0, 44, 0, 6, 0));
                     b61 i24 = zzb.i(24, stbVar, context, true);
                     if (z) {
-                        i5 = 2131742627;
+                        i5 = 2131742626;
                     } else {
-                        i5 = 2131742803;
+                        i5 = 2131742802;
                     }
                     i24.setText(qf6.M0(i5, null));
                     i24.setEnabled(false);
@@ -675,7 +675,7 @@ public final class z75 implements jic {
                     }
                     da6Var.c();
                     if (da6Var.a()) {
-                        c41.c0(qf6.M0(2131742549, null));
+                        c41.c0(qf6.M0(2131742548, null));
                         return;
                     }
                     return;

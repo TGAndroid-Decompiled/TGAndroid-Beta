@@ -92,7 +92,7 @@ public final class oo8 extends e {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(qf6.M0(2131746810, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 25));
-        this.e = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.e = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -195,7 +195,7 @@ public final class oo8 extends e {
         if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743474, null);
+                String M0 = qf6.M0(2131743473, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131748213, null);

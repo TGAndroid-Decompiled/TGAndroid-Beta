@@ -133,7 +133,7 @@ public final class c57 extends Dialog {
         a8 a8Var2 = new a8(0, stbVar, activity, false, false);
         a8Var2.c(i3, i4);
         a8Var2.h(1.0f, i5);
-        a8Var2.j(qf6.M0(2131745314, null), 2131232263, null);
+        a8Var2.j(qf6.M0(2131745313, null), 2131232263, null);
         a8Var2.setOnClickListener(new View.OnClickListener(this) {
             public final c57 b;
 

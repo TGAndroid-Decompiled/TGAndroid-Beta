@@ -32,12 +32,12 @@ public final class dw2 implements cc9, lw7, nd {
         }
         boolean z = contactsActivity.J;
         if (!z && !contactsActivity.K && (view instanceof vgc)) {
-            contactsActivity.n0((vgc) view);
+            contactsActivity.m0((vgc) view);
             return true;
         } else if (!z && !contactsActivity.K && (view instanceof m09)) {
             m09 m09Var = (m09) view;
             if (m09Var.getUser() != null && m09Var.getUser().contact) {
-                contactsActivity.n0(m09Var);
+                contactsActivity.m0(m09Var);
             }
             return true;
         } else {
@@ -81,7 +81,7 @@ public final class dw2 implements cc9, lw7, nd {
             m31Var.setButton(s31Var);
             u31.g(contactsActivity, m31Var, 5000).j();
         }
-        contactsActivity.i0();
+        contactsActivity.h0();
     }
 
     @Override
@@ -91,8 +91,8 @@ public final class dw2 implements cc9, lw7, nd {
         ContactsActivity contactsActivity = this.a;
         contactsActivity.l0 = i;
         dh0.i(contactsActivity.d, I0.b, i, a.getCurrentActionBarHeight(), contactsActivity.i0);
-        contactsActivity.e0();
         contactsActivity.d0();
+        contactsActivity.c0();
         return d9d.b;
     }
 }

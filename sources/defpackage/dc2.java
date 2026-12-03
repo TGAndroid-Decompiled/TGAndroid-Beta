@@ -127,7 +127,7 @@ public final class dc2 extends e implements as7 {
         a.N();
         a.E0 = new p20(this, (byte) 4);
         this.c = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.e = new cc2(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;

@@ -205,10 +205,6 @@ public abstract class e87 extends k64 {
         return null;
     }
 
-    public static md2 q(t18 t18Var) {
-        return t18Var.getCell();
-    }
-
     @Override
     public final j64 a() {
         return new d87(this, getContext());

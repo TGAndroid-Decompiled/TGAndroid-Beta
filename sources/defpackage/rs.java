@@ -60,7 +60,7 @@ public final class rs extends FrameLayout implements Checkable {
             e19Var2.setTextSize(1, 14.0f);
             int i2 = wtb.Ii;
             uub.X(e19Var2, i2, null);
-            e19Var2.setText(qf6.M0(2131744496, null));
+            e19Var2.setText(qf6.M0(2131744495, null));
             fg0 H0 = wtb.H0(pl.M(3.0f), wtb.w0(null, i2, false));
             qub g = uub.g(i2, 25);
             e19Var2.setBackground(H0);

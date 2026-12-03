@@ -91,7 +91,7 @@ public final class p20 extends n7 {
                 s2d s2dVar = wallpapersListActivity.I;
                 s2dVar.n = null;
                 s2dVar.E(null, true);
-                wallpapersListActivity.K.setSearchFieldHint(qf6.M0(2131745529, null));
+                wallpapersListActivity.K.setSearchFieldHint(qf6.M0(2131745528, null));
                 return;
             default:
                 return;
@@ -203,7 +203,7 @@ public final class p20 extends n7 {
                 contactsActivity.b.f();
                 contactsActivity.d.setFastScrollVisible(true);
                 contactsActivity.d.setVerticalScrollBarEnabled(false);
-                contactsActivity.f0();
+                contactsActivity.e0();
                 return;
             case 8:
                 i03 i03Var = (i03) obj;
@@ -218,7 +218,7 @@ public final class p20 extends n7 {
             case 9:
                 ai3 ai3Var = (ai3) obj;
                 ai3Var.a.getActionBar().r(false);
-                ai3Var.b.getActionBar().r(false);
+                ai3Var.b.getSimpleActionBar().w(false);
                 return;
             case 10:
                 sl3 sl3Var = (sl3) obj;
@@ -583,7 +583,7 @@ public final class p20 extends n7 {
             case 9:
                 ai3 ai3Var = (ai3) obj;
                 ai3Var.a.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
-                ai3Var.b.getActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
+                ai3Var.b.getSimpleActionBar().setSearchFieldText(editTextBoldCursor.getText().toString());
                 return;
             case 10:
                 sl3 sl3Var = (sl3) obj;
@@ -645,7 +645,7 @@ public final class p20 extends n7 {
                     ew5Var.r.e(true, true);
                     ew5Var.r.setStickerType(1);
                     ew5Var.r.d.setText(qf6.M0(2131747885, null));
-                    ew5Var.r.e.setText(qf6.M0(2131745520, null));
+                    ew5Var.r.e.setText(qf6.M0(2131745519, null));
                     return;
                 }
                 ew5Var.c0();

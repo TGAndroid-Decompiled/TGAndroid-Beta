@@ -165,7 +165,7 @@ public final class x91 extends psa {
             case 1:
                 ContactsActivity contactsActivity = (ContactsActivity) this.r0;
                 measureChildWithMargins(ContactsActivity.a0(contactsActivity), i, 0, i2, 0);
-                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = ContactsActivity.b0(contactsActivity).getMeasuredHeight();
+                ((ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams()).topMargin = contactsActivity.d.getPaddingTop() + ((ViewGroup.MarginLayoutParams) contactsActivity.d.getLayoutParams()).topMargin;
                 super.onMeasure(i, i2);
                 return;
             case 2:

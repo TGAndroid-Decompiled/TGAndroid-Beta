@@ -283,16 +283,16 @@ public final class f0 extends lc9 {
                                             i11 = themeActivity.stickersRow;
                                             if (i == i11) {
                                                 qqbVar.g(wtb.J5, wtb.G6);
-                                                qqbVar.o(2131232046, qf6.M0(2131744498, null), true);
-                                                qqbVar.setSubtitle(qf6.M0(2131744497, null));
+                                                qqbVar.o(2131232046, qf6.M0(2131744497, null), true);
+                                                qqbVar.setSubtitle(qf6.M0(2131744496, null));
                                                 qqbVar.s = 64;
                                                 qqbVar.w = (byte) 60;
                                                 qqbVar.x = 20;
                                                 return;
                                             } else if (i == themeActivity.B0) {
                                                 qqbVar.g(wtb.J5, wtb.G6);
-                                                qqbVar.o(2131232045, qf6.M0(2131744943, null), false);
-                                                qqbVar.setSubtitle(qf6.M0(2131744969, null));
+                                                qqbVar.o(2131232045, qf6.M0(2131744942, null), false);
+                                                qqbVar.setSubtitle(qf6.M0(2131744968, null));
                                                 qqbVar.s = 64;
                                                 qqbVar.w = (byte) 60;
                                                 qqbVar.x = 20;
@@ -330,7 +330,7 @@ public final class f0 extends lc9 {
                                 uqbVar.f(qf6.M0(2131751114, "EnableAnimations"), ah7.e1().getBoolean("view_animations", true), true);
                                 return;
                             } else if (i == themeActivity.H) {
-                                uqbVar.f(qf6.M0(2131745345, "SendByEnter"), ah7.e1().getBoolean("send_by_enter", false), true);
+                                uqbVar.f(qf6.M0(2131745344, "SendByEnter"), ah7.e1().getBoolean("send_by_enter", false), true);
                                 return;
                             } else if (i != themeActivity.F) {
                                 i4 = themeActivity.raiseToListenRow;
@@ -347,7 +347,7 @@ public final class f0 extends lc9 {
                                         } else if (i != themeActivity.E) {
                                             i7 = themeActivity.sensitiveContentRow;
                                             if (i == i7) {
-                                                uqbVar.g(qf6.M0(2131745043, null), qf6.M0(2131745042, null), themeActivity.getMessagesController().h5(), true, true);
+                                                uqbVar.g(qf6.M0(2131745042, null), qf6.M0(2131745041, null), themeActivity.getMessagesController().h5(), true, true);
                                                 return;
                                             } else if (i == themeActivity.t0) {
                                                 uqbVar.f(qf6.M0(2131753660, "BlurInChat"), mka.f(), true);
@@ -385,7 +385,7 @@ public final class f0 extends lc9 {
                         hj5Var.setText(qf6.M0(2131753774, "AutoNightPreferred"));
                         return;
                     } else if (i == themeActivity.y) {
-                        hj5Var.setText(qf6.M0(2131745696, "SETTINGS"));
+                        hj5Var.setText(qf6.M0(2131745695, "SETTINGS"));
                         return;
                     } else if (i == themeActivity.j0) {
                         if (themeActivity.f == 3) {
@@ -396,7 +396,7 @@ public final class f0 extends lc9 {
                             return;
                         }
                     } else if (i == themeActivity.x) {
-                        hj5Var.setText(qf6.M0(2131743828, "TextSizeHeader"));
+                        hj5Var.setText(qf6.M0(2131743827, "TextSizeHeader"));
                         return;
                     } else if (i == themeActivity.m0) {
                         hj5Var.setText(qf6.M0(2131752182, "ChatList"));
@@ -408,7 +408,7 @@ public final class f0 extends lc9 {
                         hj5Var.setText(qf6.M0(2131752179, "ChatListSwipeGesture"));
                         return;
                     } else if (i == themeActivity.x0) {
-                        hj5Var.setText(qf6.M0(2131745364, "SelectTheme"));
+                        hj5Var.setText(qf6.M0(2131745363, "SelectTheme"));
                         return;
                     } else if (i == themeActivity.J0) {
                         hj5Var.setText(qf6.M0(2131754225, null));
@@ -504,11 +504,11 @@ public final class f0 extends lc9 {
             if (i24 == 0) {
                 M02 = qf6.M0(2131751557, "Default");
             } else if (i24 == 1) {
-                M02 = qf6.M0(2131745000, "FirstName");
+                M02 = qf6.M0(2131744999, "FirstName");
             } else {
-                M02 = qf6.M0(2131744999, "LastName");
+                M02 = qf6.M0(2131744998, "LastName");
             }
-            osbVar.c(qf6.M0(2131745004, "SortBy"), M02, false, true);
+            osbVar.c(qf6.M0(2131745003, "SortBy"), M02, false, true);
         } else if (i == themeActivity.Q) {
             osbVar.b(qf6.M0(2131749010, "ImportContacts"), true);
         } else if (i == themeActivity.L) {
@@ -528,7 +528,7 @@ public final class f0 extends lc9 {
             osbVar.c(M010, M0, z4, z3);
             themeActivity.Q0 = false;
         } else if (i == themeActivity.M) {
-            osbVar.c(qf6.M0(2131745512, null), m1a.a().a, themeActivity.R0, false);
+            osbVar.c(qf6.M0(2131745511, null), m1a.a().a, themeActivity.R0, false);
         } else if (i == themeActivity.N) {
             String M011 = qf6.M0(2131748182, null);
             if (mka.q0) {

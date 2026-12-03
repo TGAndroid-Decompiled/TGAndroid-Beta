@@ -38,7 +38,7 @@ public final class bz3 extends View {
         this.c = arrayList;
         setPadding(0, 0, 0, 0);
         if (dz3Var.z0(4)) {
-            yy3 yy3Var = new yy3(this, 4, 2131232208, qf6.M0(2131744080, null));
+            yy3 yy3Var = new yy3(this, 4, 2131232208, qf6.M0(2131744079, null));
             int i = dz3.y1;
             if (!ygc.h(dz3Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(2131232251).mutate();
@@ -51,7 +51,7 @@ public final class bz3 extends View {
             arrayList.add(yy3Var);
         }
         if (dz3Var.z0(0)) {
-            arrayList.add(new yy3(this, 0, 2131231655, qf6.M0(2131744079, null)));
+            arrayList.add(new yy3(this, 0, 2131231655, qf6.M0(2131744078, null)));
         }
         if (dz3Var.z0(5)) {
             j3d j3dVar = k3d.b;
@@ -91,13 +91,13 @@ public final class bz3 extends View {
             arrayList.add(yy3Var2 == null ? new yy3(this, spannableStringBuilder) : yy3Var2);
         }
         if (dz3Var.z0(6)) {
-            arrayList.add(new yy3(this, 6, 2131231193, qf6.M0(2131744081, null)));
+            arrayList.add(new yy3(this, 6, 2131231193, qf6.M0(2131744080, null)));
         }
         if (dz3Var.z0(1)) {
-            arrayList.add(new yy3(this, 1, 2131231194, qf6.M0(2131744082, null)));
+            arrayList.add(new yy3(this, 1, 2131231194, qf6.M0(2131744081, null)));
         }
         if (dz3Var.z0(2)) {
-            arrayList.add(new yy3(this, 2, 2131231151, qf6.M0(2131744078, null)));
+            arrayList.add(new yy3(this, 2, 2131231151, qf6.M0(2131744077, null)));
         }
         if (dz3Var.z0(3)) {
             arrayList.add(new az3(this));

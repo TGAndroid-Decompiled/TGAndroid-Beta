@@ -24,12 +24,12 @@ public final class aw2 implements ij7 {
                 }
                 contactsActivity.Y = z;
                 if (i != 0) {
-                    contactsActivity.c0(false);
+                    contactsActivity.b0(false);
                     return;
                 }
                 return;
             default:
-                contactsActivity.j0(i);
+                contactsActivity.i0(i);
                 return;
         }
     }

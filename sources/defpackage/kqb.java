@@ -22,7 +22,7 @@ public final class kqb implements nd {
                 return;
             case 1:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mqbVar.getContext());
-                String M0 = qf6.M0(2131743615, null);
+                String M0 = qf6.M0(2131743614, null);
                 qd qdVar2 = alertDialog$Builder.a;
                 qdVar2.U = M0;
                 qdVar2.S = qf6.M0(2131689472, null);

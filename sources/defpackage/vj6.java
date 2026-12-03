@@ -154,13 +154,13 @@ public final class vj6 extends vsa {
                 uub.X(uk6Var, wtb.I6, null);
                 int i4 = this.F;
                 if (i4 == 17) {
-                    i3 = 2131745762;
-                } else if (i4 == 16) {
-                    i3 = 2131745760;
-                } else if (i4 == 3) {
-                    i3 = 2131745759;
-                } else {
                     i3 = 2131745761;
+                } else if (i4 == 16) {
+                    i3 = 2131745759;
+                } else if (i4 == 3) {
+                    i3 = 2131745758;
+                } else {
+                    i3 = 2131745760;
                 }
                 uk6Var.setText(pl.G2(qf6.M0(i3, null), true, pl.M(1.0f), pl.M(1.0f)));
                 return;
@@ -212,16 +212,16 @@ public final class vj6 extends vsa {
         TextView textView = this.r;
         if (str2 == null) {
             if (!z2) {
-                i2 = 2131745664;
+                i2 = 2131745663;
             } else {
-                i2 = 2131745672;
+                i2 = 2131745671;
             }
             ep9.q(null, null, i2, new Object[]{str}, textView);
         } else {
             if (!z2) {
-                i = 2131745668;
+                i = 2131745667;
             } else {
-                i = 2131745676;
+                i = 2131745675;
             }
             ep9.q(null, null, i, new Object[]{str, str2}, textView);
         }
@@ -438,18 +438,18 @@ public final class vj6 extends vsa {
         TextView textView = this.e;
         if (z) {
             if (!z2) {
-                i2 = 2131745669;
+                i2 = 2131745668;
             } else {
-                i2 = 2131745677;
+                i2 = 2131745676;
             }
             textView.setText(qf6.M0(i2, null));
         } else if (TextUtils.isEmpty(l7Var.getText())) {
             textView.setText("");
         } else {
             if (!z2) {
-                i = 2131745667;
+                i = 2131745666;
             } else {
-                i = 2131745675;
+                i = 2131745674;
             }
             textView.setText(qf6.M0(i, null));
         }

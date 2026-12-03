@@ -91,7 +91,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
         this.d.clear();
         this.c.f();
         if (getParentActivity() != null) {
-            Toast.makeText(getParentActivity(), qf6.M0(2131745806, "ResetNotificationsText"), 0).show();
+            Toast.makeText(getParentActivity(), qf6.M0(2131745805, "ResetNotificationsText"), 0).show();
         }
         pj7 messagesStorage = getMessagesStorage();
         messagesStorage.a.b(new mh7(messagesStorage, (byte) 13));
@@ -247,7 +247,7 @@ public class NotificationsSettingsActivity extends org.telegram.ui.ActionBar.e i
                         str = ringtone.getTitle(getParentActivity());
                     }
                 } else if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = qf6.M0(2131744993, "SoundDefault");
+                    str = qf6.M0(2131744992, "SoundDefault");
                 } else {
                     str = ringtone.getTitle(getParentActivity());
                 }

@@ -237,10 +237,10 @@ public final class w71 extends la {
                         osb osbVar = zabVar.E;
                         zabVar.e = z6;
                         TextView textView4 = zabVar.r;
-                        textView4.setText(qf6.a0("TotalDeviceFreeSize", null, 2131743612, pl.j0(j6, false, false)));
+                        textView4.setText(qf6.a0("TotalDeviceFreeSize", null, 2131743611, pl.j0(j6, false, false)));
                         TextView textView5 = zabVar.s;
                         long j8 = j7 - j6;
-                        textView5.setText(qf6.a0("TotalDeviceSize", null, 2131743611, pl.j0(j8, false, false)));
+                        textView5.setText(qf6.a0("TotalDeviceSize", null, 2131743610, pl.j0(j8, false, false)));
                         if (z6) {
                             textView3.setVisibility(0);
                             textView2.setVisibility(8);
@@ -266,7 +266,7 @@ public final class w71 extends la {
                                 textView2.setVisibility(0);
                                 textView.setVisibility(8);
                                 osbVar.c(qf6.M0(2131752004, null), pl.j0(j5, false, false), false, true);
-                                textView2.setText(qf6.a0("TelegramCacheSize", null, 2131743883, pl.j0(j5 + j4, false, false)));
+                                textView2.setText(qf6.a0("TelegramCacheSize", null, 2131743882, pl.j0(j5 + j4, false, false)));
                             } else {
                                 i2 = 0;
                                 textView2.setVisibility(8);

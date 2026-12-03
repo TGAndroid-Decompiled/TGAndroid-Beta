@@ -347,7 +347,7 @@ public final class iwb extends lc9 {
             arrayList.add(new u87(i16, tL_message12, true, false));
         } else {
             TLRPC.TL_message tL_message13 = new TLRPC.TL_message();
-            tL_message13.message = qf6.M0(2131743792, null);
+            tL_message13.message = qf6.M0(2131743791, null);
             int i31 = currentTimeMillis - 3540;
             tL_message13.date = i31;
             tL_message13.dialog_id = 1L;
@@ -365,7 +365,7 @@ public final class iwb extends lc9 {
             i2 = ((e) mwbVar).currentAccount;
             u87 u87Var11 = new u87(i2, tL_message13, true, false);
             TLRPC.TL_message tL_message14 = new TLRPC.TL_message();
-            tL_message14.message = qf6.M0(2131743791, null);
+            tL_message14.message = qf6.M0(2131743790, null);
             tL_message14.date = currentTimeMillis - 2640;
             tL_message14.dialog_id = 1L;
             tL_message14.flags = 259;
@@ -396,8 +396,8 @@ public final class iwb extends lc9 {
             document3.file_reference = new byte[0];
             TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2 = new TLRPC.TL_documentAttributeAudio();
             tL_documentAttributeAudio2.duration = 243.0d;
-            tL_documentAttributeAudio2.performer = qf6.M0(2131743787, null);
-            tL_documentAttributeAudio2.title = qf6.M0(2131743786, null);
+            tL_documentAttributeAudio2.performer = qf6.M0(2131743786, null);
+            tL_documentAttributeAudio2.title = qf6.M0(2131743785, null);
             tL_message15.media.document.attributes.add(tL_documentAttributeAudio2);
             tL_message15.out = false;
             TLRPC.TL_peerUser tL_peerUser18 = new TLRPC.TL_peerUser();
@@ -407,7 +407,7 @@ public final class iwb extends lc9 {
             i6 = ((e) mwbVar).currentAccount;
             arrayList.add(new u87(i6, tL_message15, true, false));
             TLRPC.TL_message tL_message16 = new TLRPC.TL_message();
-            tL_message16.message = qf6.M0(2131743790, null);
+            tL_message16.message = qf6.M0(2131743789, null);
             tL_message16.date = i31;
             tL_message16.dialog_id = 1L;
             tL_message16.flags = 265;
@@ -425,7 +425,7 @@ public final class iwb extends lc9 {
             tL_peerUser19.user_id = ygc.h(i7).e();
             i8 = ((e) mwbVar).currentAccount;
             u87 u87Var12 = new u87(i8, tL_message16, true, false);
-            u87Var12.D0 = qf6.M0(2131743789, null);
+            u87Var12.D0 = qf6.M0(2131743788, null);
             u87Var12.C = u87Var11;
             arrayList.add(u87Var12);
             TLRPC.TL_message tL_message17 = new TLRPC.TL_message();
@@ -484,7 +484,7 @@ public final class iwb extends lc9 {
             tL_photoSize.type = "s";
             tL_photoSize.location = new TLRPC.TL_fileLocationUnavailable();
             tL_message18.media.photo.sizes.add(tL_photoSize);
-            tL_message18.message = qf6.M0(2131743788, null);
+            tL_message18.message = qf6.M0(2131743787, null);
             tL_message18.out = false;
             TLRPC.TL_peerUser tL_peerUser22 = new TLRPC.TL_peerUser();
             tL_message18.peer_id = tL_peerUser22;

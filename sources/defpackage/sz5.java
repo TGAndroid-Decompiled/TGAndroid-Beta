@@ -315,7 +315,7 @@ public final class sz5 implements View.OnClickListener {
                 }
                 return;
             case 4:
-                rj.x((Context) this.c, qf6.M0(2131750834, null), qf6.M0(2131745223, null), -1L, new k96((u96) this.b, (byte) 0));
+                rj.x((Context) this.c, qf6.M0(2131750834, null), qf6.M0(2131745222, null), -1L, new k96((u96) this.b, (byte) 0));
                 return;
             case 5:
                 u96 u96Var = (u96) this.b;
@@ -431,10 +431,10 @@ public final class sz5 implements View.OnClickListener {
                     }
                     pl.v1(oj6Var.a);
                     AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(context3);
-                    alertDialog$Builder4.a.S = qf6.M0(2131745783, null);
-                    alertDialog$Builder4.a.U = qf6.M0(2131745785, null);
+                    alertDialog$Builder4.a.S = qf6.M0(2131745782, null);
+                    alertDialog$Builder4.a.U = qf6.M0(2131745784, null);
                     alertDialog$Builder4.j(qf6.M0(2131751998, null), null);
-                    alertDialog$Builder4.g(qf6.M0(2131745829, null), new p35(oj6Var, (byte) 27));
+                    alertDialog$Builder4.g(qf6.M0(2131745828, null), new p35(oj6Var, (byte) 27));
                     alertDialog$Builder4.o();
                     return;
                 }
@@ -467,7 +467,7 @@ public final class sz5 implements View.OnClickListener {
                             }
                             wk6Var.v0.getConnectionsManager().sendRequest(tL_auth_reportMissingCode, null, 8);
                             AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(context4);
-                            alertDialog$Builder5.a.S = qf6.M0(2131745783, null);
+                            alertDialog$Builder5.a.S = qf6.M0(2131745782, null);
                             Object[] objArr = new Object[i2];
                             objArr[0] = wk6Var.b;
                             alertDialog$Builder5.a.U = pl.U2(qf6.a0(null, null, 2131751402, objArr));
@@ -512,7 +512,7 @@ public final class sz5 implements View.OnClickListener {
                     sl6Var.P = i3;
                     sl6Var.Q = 0L;
                     AlertDialog$Builder alertDialog$Builder6 = new AlertDialog$Builder(sl6Var.getContext());
-                    alertDialog$Builder6.a.S = qf6.M0(2131745199, null);
+                    alertDialog$Builder6.a.S = qf6.M0(2131745198, null);
                     if (e21.a) {
                         i5 = 2131751596;
                     } else {
@@ -609,7 +609,7 @@ public final class sz5 implements View.OnClickListener {
                     hibVar.L(new ProfileActivity(bundle4, null));
                     return;
                 }
-                u31 Q = new c41(ob8Var2.W0, ob8Var2.v0).Q(2131624012, 36, qf6.M0(2131744302, null));
+                u31 Q = new c41(ob8Var2.W0, ob8Var2.v0).Q(2131624012, 36, qf6.M0(2131744301, null));
                 Q.a = 3;
                 Q.k(true);
                 return;
@@ -779,7 +779,7 @@ public final class sz5 implements View.OnClickListener {
                                 photoViewer2.n1 = textView2;
                                 k3cVar2 = textView2;
                             }
-                            k3cVar2.setText(qf6.M0(2131743222, "VideoQualityIsTooLow"));
+                            k3cVar2.setText(qf6.M0(2131743221, "VideoQualityIsTooLow"));
                             k3c k3cVar3 = photoViewer2.n1;
                             jkc jkcVar = photoViewer2.k1;
                             byb bybVar = k3cVar3.d;
@@ -841,9 +841,9 @@ public final class sz5 implements View.OnClickListener {
                     TLRPC.User user = (TLRPC.User) y54Var.c;
                     if (wg6Var2.getLocationController().h(wg6Var2.m0) == null) {
                         AlertDialog$Builder alertDialog$Builder8 = new AlertDialog$Builder(wg6Var2.getParentActivity());
-                        alertDialog$Builder8.a.S = qf6.M0(2131745166, null);
-                        alertDialog$Builder8.a.U = qf6.M0(2131745167, null);
-                        alertDialog$Builder8.j(qf6.M0(2131745168, null), new kf(wg6Var2, user, max, (byte) 8));
+                        alertDialog$Builder8.a.S = qf6.M0(2131745165, null);
+                        alertDialog$Builder8.a.U = qf6.M0(2131745166, null);
+                        alertDialog$Builder8.j(qf6.M0(2131745167, null), new kf(wg6Var2, user, max, (byte) 8));
                         alertDialog$Builder8.g(qf6.M0(2131752562, null), null);
                         wg6Var2.showDialog(alertDialog$Builder8.a);
                     } else {

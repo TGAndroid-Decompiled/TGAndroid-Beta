@@ -57,9 +57,9 @@ public final class ika extends FrameLayout {
     public void setAsNewBotForumTopic(boolean z) {
         int i;
         if (z) {
-            i = 2131745148;
-        } else {
             i = 2131745147;
+        } else {
+            i = 2131745146;
         }
         this.c.setText(qf6.M0(i, null));
         bf0 bf0Var = this.a;

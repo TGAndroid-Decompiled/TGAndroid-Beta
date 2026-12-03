@@ -638,7 +638,7 @@ public final class zt0 extends e implements as7 {
             arrayList.add(cec.w(this.F));
             arrayList.add(cec.w(this.G));
             if (this.c) {
-                i5 = 2131745358;
+                i5 = 2131745357;
             } else {
                 i5 = 2131752933;
             }
@@ -911,7 +911,7 @@ public final class zt0 extends e implements as7 {
                 i = 3;
             }
             textView.setGravity(i | 48);
-            textView.setText(pl.U2(qf6.M0(2131742406, null)));
+            textView.setText(pl.U2(qf6.M0(2131742405, null)));
             linearLayout.addView(textView, sye.o(-1, -2));
             LinearLayout linearLayout2 = new LinearLayout(activity);
             linearLayout2.setOrientation(0);

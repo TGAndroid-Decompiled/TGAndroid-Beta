@@ -92,7 +92,7 @@ public final class s63 {
         TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
         currencyrate.currency = "USD";
         currencyrate.rate = 1.0d;
-        currencyrate.title = qf6.M0(2131742782, null);
+        currencyrate.title = qf6.M0(2131742781, null);
         currencyrate.symbol = "$";
         currencyrate.thousandsSeparator = ",";
         currencyrate.decimalSeparator = ".";

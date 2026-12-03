@@ -117,7 +117,7 @@ public final class fp2 extends d6 {
                 if (i == -1) {
                     braVar = ((e) contactsActivity).simpleActionBar;
                     if (braVar.M()) {
-                        contactsActivity.i0();
+                        contactsActivity.h0();
                         return;
                     } else {
                         contactsActivity.finishFragment();

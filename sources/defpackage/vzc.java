@@ -120,9 +120,9 @@ public final class vzc extends e {
         textView.setGravity(1);
         uub.X(textView, i3, this.resourceProvider);
         if (this.h) {
-            i = 2131742781;
+            i = 2131742780;
         } else {
-            i = 2131742704;
+            i = 2131742703;
         }
         textView.setText(qf6.M0(i, null));
         TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 1, 32, 0, 32, 10), context);
@@ -130,9 +130,9 @@ public final class vzc extends e {
         m.setGravity(1);
         uub.X(m, wtb.z6, this.resourceProvider);
         if (this.h) {
-            i2 = 2131742780;
+            i2 = 2131742779;
         } else {
-            i2 = 2131742703;
+            i2 = 2131742702;
         }
         m.setText(qf6.M0(i2, null));
         linearLayout.addView(m, sye.t(-1, -2, 1, 32, 0, 32, 8));
@@ -145,7 +145,7 @@ public final class vzc extends e {
         b61 b61Var = new b61(this.resourceProvider, context, true);
         this.e = b61Var;
         b61Var.f();
-        this.e.setText(qf6.M0(2131742789, null));
+        this.e.setText(qf6.M0(2131742788, null));
         this.e.setOnClickListener(new View.OnClickListener(this) {
             public final vzc b;
 

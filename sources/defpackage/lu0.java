@@ -23,7 +23,7 @@ public final class lu0 extends FrameLayout {
         b.setText(mu0Var.c);
         addView(b, sye.t(-1, -2, 7, 62, 9, 8, 0));
         TextView b2 = t6f.b(context, 14.0f, wtb.y6, false, null);
-        b2.setText(qf6.a0(null, null, 2131752966, qf6.a0(null, null, 2131742325, qf6.T(mu0Var.d / 1000), qf6.D0().o0().format(new Date(mu0Var.d / 1000)))));
+        b2.setText(qf6.a0(null, null, 2131752966, qf6.a0(null, null, 2131742324, qf6.T(mu0Var.d / 1000), qf6.D0().o0().format(new Date(mu0Var.d / 1000)))));
         addView(b2, sye.t(-1, -2, 7, 62, 32, 8, 0));
         this.c = z;
         setWillNotDraw(!z);

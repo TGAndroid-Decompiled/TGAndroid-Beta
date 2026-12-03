@@ -45,9 +45,9 @@ public final class hj3 implements Runnable {
                     chat = M0;
                 }
                 if (sl3Var2.F3()) {
-                    U2 = pl.U2(qf6.a0("StoriesMovedToDialogs", null, 2131744399, str));
+                    U2 = pl.U2(qf6.a0("StoriesMovedToDialogs", null, 2131744398, str));
                 } else {
-                    U2 = pl.U2(qf6.a0("StoriesMovedToContacts", null, 2131744400, jx2.m(15, str, null)));
+                    U2 = pl.U2(qf6.a0("StoriesMovedToContacts", null, 2131744399, jx2.m(15, str, null)));
                 }
                 sl3Var2.T = c41.Y().V(Collections.singletonList(chat), U2, null, o17Var).j();
                 return;

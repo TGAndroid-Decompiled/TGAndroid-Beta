@@ -234,7 +234,7 @@ public class va2 extends e implements tr5, as7 {
             if ((ow3Var2 != null && !this.D0.first_name.equals(ow3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qf6.M0(2131743365, null);
+                    String M0 = qf6.M0(2131743364, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
                     qdVar.U = qf6.M0(2131752956, null);
@@ -254,7 +254,7 @@ public class va2 extends e implements tr5, as7 {
         if ((chatFull != null && oe2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((ow3Var = this.w) != null && !this.x0.title.equals(ow3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = qf6.M0(2131743365, "UserRestrictionsApplyChanges");
+                String M02 = qf6.M0(2131743364, "UserRestrictionsApplyChanges");
                 qd qdVar2 = alertDialog$Builder2.a;
                 qdVar2.S = M02;
                 if (this.J0) {
@@ -301,9 +301,9 @@ public class va2 extends e implements tr5, as7 {
         }
         TLRPC.ChatFull chatFull = this.y0;
         if (chatFull != null && !chatFull.has_welcome_messages && str == null) {
-            str = qf6.M0(2131742434, null);
+            str = qf6.M0(2131742433, null);
         }
-        this.f0.u(qf6.M0(2131742440, null), str, false, 2131231933, true);
+        this.f0.u(qf6.M0(2131742439, null), str, false, 2131231933, true);
     }
 
     @Override
@@ -1219,13 +1219,13 @@ public class va2 extends e implements tr5, as7 {
             TLRPC.ChatFull chatFull4 = this.y0;
             if (chatFull4 != null && (chatFull4.location instanceof TLRPC.TL_channelLocation)) {
                 if (!t0) {
-                    format = qf6.M0(2131743568, "TypeLocationGroupEdit");
+                    format = qf6.M0(2131743567, "TypeLocationGroupEdit");
                 } else {
                     format = String.format(a10.k(new StringBuilder("https://"), getMessagesController().P2, "/%s"), oe2.K(this.x0, false));
                 }
                 String str5 = format;
                 qqb qqbVar19 = this.J;
-                String M06 = qf6.M0(2131743569, "TypeLocationGroup");
+                String M06 = qf6.M0(2131743568, "TypeLocationGroup");
                 qqb qqbVar20 = this.O;
                 if ((qqbVar20 != null && qqbVar20.getVisibility() == 0) || (((qqbVar6 = this.K) != null && qqbVar6.getVisibility() == 0) || ((qqbVar7 = this.R) != null && qqbVar7.getVisibility() == 0))) {
                     z15 = true;
@@ -1239,28 +1239,28 @@ public class va2 extends e implements tr5, as7 {
                     if (!t0) {
                         if (z19) {
                             str3 = "TypePrivateRestrictedForwards";
-                            i11 = 2131743560;
+                            i11 = 2131743559;
                         } else {
                             str3 = "TypePrivate";
-                            i11 = 2131743563;
+                            i11 = 2131743562;
                         }
                     } else {
                         str3 = "TypePublic";
-                        i11 = 2131743559;
+                        i11 = 2131743558;
                     }
                     M0 = qf6.M0(i11, str3);
                 } else {
                     if (!t0) {
                         if (z19) {
                             str2 = "TypePrivateGroupRestrictedForwards";
-                            i10 = 2131743561;
+                            i10 = 2131743560;
                         } else {
                             str2 = "TypePrivateGroup";
-                            i10 = 2131743562;
+                            i10 = 2131743561;
                         }
                     } else {
                         str2 = "TypePublicGroup";
-                        i10 = 2131743558;
+                        i10 = 2131743557;
                     }
                     M0 = qf6.M0(i10, str2);
                 }

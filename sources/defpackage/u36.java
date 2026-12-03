@@ -35,14 +35,14 @@ public final class u36 implements qic {
                 if (storyItem == null) {
                     c41 Y = c41.Y();
                     if (Y != null) {
-                        zt2.v(null, 2131744244, Y, 2131624233, 36);
+                        zt2.v(null, 2131744243, Y, 2131624233, 36);
                         return;
                     }
                     return;
                 } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                     c41 Y2 = c41.Y();
                     if (Y2 != null) {
-                        zt2.v(null, 2131744244, Y2, 2131624232, 36);
+                        zt2.v(null, 2131744243, Y2, 2131624232, 36);
                         return;
                     }
                     return;
@@ -66,14 +66,14 @@ public final class u36 implements qic {
                 if (storyItem == null) {
                     c41 Y3 = c41.Y();
                     if (Y3 != null) {
-                        zt2.v(null, 2131744244, Y3, 2131624233, 36);
+                        zt2.v(null, 2131744243, Y3, 2131624233, 36);
                         return;
                     }
                     return;
                 } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                     c41 Y4 = c41.Y();
                     if (Y4 != null) {
-                        zt2.v(null, 2131744244, Y4, 2131624232, 36);
+                        zt2.v(null, 2131744243, Y4, 2131624232, 36);
                         return;
                     }
                     return;

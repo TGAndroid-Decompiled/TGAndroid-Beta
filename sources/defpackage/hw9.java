@@ -35,9 +35,9 @@ public final class hw9 extends d6 {
             AlertDialog$Builder c = ow9Var.c();
             qd qdVar = c.a;
             if (oe2.W(ow9Var.d)) {
-                i5 = 2131743089;
+                i5 = 2131743088;
             } else {
-                i5 = 2131742956;
+                i5 = 2131742955;
             }
             qdVar.S = qf6.M0(i5, null);
             TLRPC.Chat chat = ow9Var.d;
@@ -52,7 +52,7 @@ public final class hw9 extends d6 {
                 d.setText(me2Var.b.title);
                 d.setSelection(d.length());
             }
-            c.j(qf6.M0(2131745659, null), new nd() {
+            c.j(qf6.M0(2131745658, null), new nd() {
                 @Override
                 public final void n(qd qdVar2, int i6) {
                     byte b = r3;
@@ -84,22 +84,22 @@ public final class hw9 extends d6 {
             qd qdVar2 = c2.a;
             if (me2Var.w) {
                 boolean z = me2Var.b.record_video_active;
-                qdVar2.S = qf6.M0(2131742957, null);
+                qdVar2.S = qf6.M0(2131742956, null);
                 if (oe2.W(ow9Var.d)) {
-                    i4 = 2131743090;
+                    i4 = 2131743089;
                 } else {
-                    i4 = 2131742958;
+                    i4 = 2131742957;
                 }
                 qdVar2.U = qf6.M0(i4, null);
-                c2.j(qf6.M0(2131744482, null), new s51((byte) 13, ow9Var, z));
+                c2.j(qf6.M0(2131744481, null), new s51((byte) 13, ow9Var, z));
                 c2.g(qf6.M0(2131752562, null), null);
                 ow9.o(qdVar2);
                 return;
             }
-            qdVar2.S = qf6.M0(2131742962, null);
-            qdVar2.U = qf6.M0(2131742964, null);
-            final EditTextBoldCursor d2 = ow9Var.d(c2, qf6.M0(2131742979, null));
-            c2.j(qf6.M0(2131744556, null), new nd() {
+            qdVar2.S = qf6.M0(2131742961, null);
+            qdVar2.U = qf6.M0(2131742963, null);
+            final EditTextBoldCursor d2 = ow9Var.d(c2, qf6.M0(2131742978, null));
+            c2.j(qf6.M0(2131744555, null), new nd() {
                 @Override
                 public final void n(qd qdVar22, int i6) {
                     byte b = r3;
@@ -131,18 +131,18 @@ public final class hw9 extends d6 {
             qd qdVar3 = c3.a;
             boolean W = oe2.W(ow9Var.d);
             if (W) {
-                i2 = 2131743118;
+                i2 = 2131743117;
             } else {
-                i2 = 2131743017;
+                i2 = 2131743016;
             }
             qdVar3.S = qf6.M0(i2, null);
             if (W) {
-                i3 = 2131743119;
+                i3 = 2131743118;
             } else {
-                i3 = 2131743018;
+                i3 = 2131743017;
             }
             qdVar3.U = qf6.M0(i3, null);
-            c3.j(qf6.M0(2131743019, null), new bw9(ow9Var));
+            c3.j(qf6.M0(2131743018, null), new bw9(ow9Var));
             c3.g(qf6.M0(2131752562, null), null);
             ow9.o(qdVar3);
             View c4 = qdVar3.c(-1);

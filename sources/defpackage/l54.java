@@ -19,7 +19,7 @@ public final class l54 extends e {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new fp2(this, (byte) 14));
-        this.simpleActionBar.setTitle(qf6.M0(2131743620, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131743619, null));
         FrameLayout frameLayout = new FrameLayout(context);
         h54 h54Var = new h54(this, new ca2(this, (byte) 27), new jw3(this, (byte) 7), null, (byte) 0);
         this.f = h54Var;

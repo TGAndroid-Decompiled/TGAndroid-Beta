@@ -38,7 +38,7 @@ public final class o58 implements Runnable {
                     return;
                 }
                 if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    rj.u0(b68Var.getParentActivity(), qf6.M0(2131743459, null), true);
+                    rj.u0(b68Var.getParentActivity(), qf6.M0(2131743458, null), true);
                 } else {
                     b68Var.P1(qf6.M0(2131689472, null), tL_error.text);
                 }

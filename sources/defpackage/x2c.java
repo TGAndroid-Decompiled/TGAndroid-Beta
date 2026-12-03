@@ -161,17 +161,17 @@ public final class x2c extends lc9 {
             b91Var.setWillNotDraw(false);
             b91Var.addView(imageView, sye.e(-2, -2, 1));
             frameLayout.addView(b91Var, sye.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
-            textView.setText(qf6.M0(2131743678, null));
+            textView.setText(qf6.M0(2131743677, null));
             imageView.setImageResource(2131231240);
             a3c a3cVar = this.r;
             a3cVar.y = frameLayout;
             int i4 = a3cVar.H;
             if (i4 == 0) {
-                M0 = qf6.M0(2131743675, null);
+                M0 = qf6.M0(2131743674, null);
             } else if (i4 == 1) {
-                M0 = qf6.M0(2131743676, null);
+                M0 = qf6.M0(2131743675, null);
             } else {
-                M0 = qf6.M0(2131743677, null);
+                M0 = qf6.M0(2131743676, null);
             }
             a3cVar.y.setMessageText(M0);
             bd9 bd9Var = new bd9(-1, -2);

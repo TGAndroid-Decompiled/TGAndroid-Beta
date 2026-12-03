@@ -537,7 +537,7 @@ public final class sh2 extends e implements as7 {
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 28));
         if (i2 == 0 && i3 != 2 && i3 != 0 && i3 != 3) {
             if (i3 == 1 && oe2.V(this.n) && oe2.N(this.n)) {
-                this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+                this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
             }
         } else {
             this.e = new rh2(this, context);
@@ -552,13 +552,13 @@ public final class sh2 extends e implements as7 {
             if (i3 == 3) {
                 iraVar.setSearchFieldHint(qf6.M0(2131752265, "ChannelSearchException"));
             } else {
-                iraVar.setSearchFieldHint(qf6.M0(2131745549, "Search"));
+                iraVar.setSearchFieldHint(qf6.M0(2131745548, "Search"));
             }
             if (!oe2.T(this.n) && !this.n.creator) {
                 this.f.setVisibility(8);
             }
             if (i3 == 3) {
-                this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+                this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
             }
         }
         FrameLayout frameLayout = new FrameLayout(context);
@@ -583,7 +583,7 @@ public final class sh2 extends e implements as7 {
         t8b t8bVar = new t8b(context, frameLayout2, 1, null);
         this.b = t8bVar;
         t8bVar.d.setText(qf6.M0(2131747885, null));
-        this.b.e.setText(qf6.M0(2131745520, null));
+        this.b.e.setText(qf6.M0(2131745519, null));
         this.b.setVisibility(8);
         this.b.setAnimateLayoutChange(true);
         this.b.e(true, false);
@@ -824,7 +824,7 @@ public final class sh2 extends e implements as7 {
                                         str4 = null;
                                     } else {
                                         str4 = null;
-                                        i5 = 2131745260;
+                                        i5 = 2131745259;
                                     }
                                     K.l(2131232057, qf6.M0(i5, str4), new ce2(teVar, (byte) 3), z14);
                                     K.l(2131232284, qf6.M0(2131752513, "ChangePermissions"), new ep1(this, tLObject, X1, teVar, (byte) 10), z15);

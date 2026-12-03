@@ -72,13 +72,13 @@ public final class sc1 implements View.OnClickListener {
                 dy5 I = dy5.I(zVar, new x73(), uc1Var.V0);
                 uc1Var.X0 = I;
                 I.s = (short) 0;
-                I.p(13, pl.M(200.0f), qf6.M0(2131743772, null));
+                I.p(13, pl.M(200.0f), qf6.M0(2131743771, null));
                 uc1Var.X0.k();
                 for (int i2 : uc1Var.c1) {
                     if (i2 == 0) {
-                        G = qf6.M0(2131743773, null);
+                        G = qf6.M0(2131743772, null);
                     } else if (i2 == Integer.MAX_VALUE) {
-                        G = qf6.M0(2131743771, null);
+                        G = qf6.M0(2131743770, null);
                     } else {
                         G = qf6.G(i2, "Seconds", new Object[0]);
                     }
@@ -150,12 +150,12 @@ public final class sc1 implements View.OnClickListener {
                 } else {
                     if (mediaDataController.A0.c(F0.id) == null) {
                         if (F0.size > ah7.s1(mediaDataController.currentAccount).n4.b1.f()) {
-                            es7.e().k(296, 4, qf6.a0("TooLargeError", null, 2131743680, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)));
+                            es7.e().k(296, 4, qf6.a0("TooLargeError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)));
                         } else {
                             for (int i3 = 0; i3 < F0.attributes.size(); i3++) {
                                 TLRPC.DocumentAttribute documentAttribute = F0.attributes.get(i3);
                                 if ((documentAttribute instanceof TLRPC.TL_documentAttributeAudio) && documentAttribute.duration > ah7.s1(mediaDataController.currentAccount).n4.c1.f()) {
-                                    es7.e().k(296, 4, qf6.a0("TooLongError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())));
+                                    es7.e().k(296, 4, qf6.a0("TooLongError", null, 2131743678, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())));
                                 }
                             }
                             TL_account.saveRingtone saveringtone = new TL_account.saveRingtone();
@@ -450,7 +450,7 @@ public final class sc1 implements View.OnClickListener {
                 return;
             case 24:
                 zv2 zv2Var = (zv2) obj2;
-                zv2Var.showDialog((ly0) rj.l(zv2Var.getParentActivity(), qf6.a0(null, null, 2131743315, mhc.l((TLRPC.User) obj)), qf6.M0(2131743316, null), null, new kg2(zv2Var, (byte) 27), null, false, false, zv2Var.r).a);
+                zv2Var.showDialog((ly0) rj.l(zv2Var.getParentActivity(), qf6.a0(null, null, 2131743314, mhc.l((TLRPC.User) obj)), qf6.M0(2131743315, null), null, new kg2(zv2Var, (byte) 27), null, false, false, zv2Var.r).a);
                 return;
             case 25:
                 ArrayList arrayList = (ArrayList) obj;
@@ -530,7 +530,7 @@ public final class sc1 implements View.OnClickListener {
                 Context context3 = (Context) obj2;
                 pl.g(((arb) obj).a.getText().toString());
                 if (pl.E3()) {
-                    Toast.makeText(context3, qf6.M0(2131743831, null), 0).show();
+                    Toast.makeText(context3, qf6.M0(2131743830, null), 0).show();
                     return;
                 }
                 return;

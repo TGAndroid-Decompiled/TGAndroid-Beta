@@ -80,7 +80,7 @@ public final class m58 implements TextWatcher {
                         } else {
                             bk5Var.setHintText((String) null);
                             bk5Var.setHint(qf6.M0(2131747086, null));
-                            b68Var.Z[0].setText(qf6.M0(2131742401, null));
+                            b68Var.Z[0].setText(qf6.M0(2131742400, null));
                         }
                         if (!z) {
                             EditTextBoldCursor editTextBoldCursor2 = b68Var.Z[1];

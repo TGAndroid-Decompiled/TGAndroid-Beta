@@ -92,17 +92,17 @@ public final class af3 extends LinearLayout implements ptb {
             addView(qqbVar, sye.c(-2.0f, -1));
             qqb qqbVar2 = new qqb(context);
             this.f = qqbVar2;
-            qqbVar2.o(2131232105, qf6.M0(2131745204, null), false);
+            qqbVar2.o(2131232105, qf6.M0(2131745203, null), false);
             addView(qqbVar2, sye.c(-2.0f, -1));
             qqbVar.setOnClickListener(new ye3(this, eVar, (byte) 0));
             l79Var.h = true;
             qqbVar2.setOnClickListener(new s91(eVar, (byte) 27));
             if (!wtb.i1()) {
                 l79Var.I(l79Var.e[0] - 1);
-                qqbVar.p(qf6.M0(2131745180, null), l79Var, true);
+                qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
                 qqbVar.x += 2;
             } else {
-                qqbVar.p(qf6.M0(2131745179, null), l79Var, true);
+                qqbVar.p(qf6.M0(2131745178, null), l79Var, true);
                 qqbVar.x += 2;
             }
         }
@@ -369,9 +369,9 @@ public final class af3 extends LinearLayout implements ptb {
                 }
                 qqb qqbVar = this.e;
                 if (wtb.i1()) {
-                    i = 2131745179;
+                    i = 2131745178;
                 } else {
-                    i = 2131745180;
+                    i = 2131745179;
                 }
                 qqbVar.p(qf6.M0(i, null), this.d, true);
                 this.e.x += 2;

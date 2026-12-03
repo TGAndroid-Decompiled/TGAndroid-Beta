@@ -195,7 +195,7 @@ public final class hn3 implements Runnable {
                         rn3Var2.d = false;
                         kub kubVar = rn3Var2.F0;
                         if (kubVar != null) {
-                            ((TextView) kubVar.b).setText(qf6.a0(null, null, 2131745463, rn3Var2.a0));
+                            ((TextView) kubVar.b).setText(qf6.a0(null, null, 2131745462, rn3Var2.a0));
                         }
                         rn3Var2.f();
                         rn3Var2.P = i;

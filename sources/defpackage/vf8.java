@@ -33,9 +33,9 @@ public final class vf8 implements jd8 {
         photoViewer.q7.a(z2, true);
         a8 a8Var = photoViewer.p7;
         if (z2) {
-            i = 2131743225;
+            i = 2131743224;
         } else {
-            i = 2131743226;
+            i = 2131743225;
         }
         a8Var.setSubtext(qf6.M0(i, null));
     }

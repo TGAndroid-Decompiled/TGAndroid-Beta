@@ -25,10 +25,10 @@ public final class li6 implements Runnable {
             default:
                 if (tl6Var.getParentActivity() != null && !tl6Var.getParentActivity().isFinishing() && tl6Var.getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                    String M0 = qf6.M0(2131745783, null);
+                    String M0 = qf6.M0(2131745782, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745662, null);
+                    qdVar.U = qf6.M0(2131745661, null);
                     alertDialog$Builder.j(qf6.M0(2131747545, null), new ni6(tl6Var, (byte) 1));
                     alertDialog$Builder.o();
                     return;

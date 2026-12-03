@@ -169,7 +169,7 @@ public final class i15 extends mz0 implements as7 {
                 Object obj2 = arrayList5.get(i3);
                 i3++;
                 TL_stars.StarGift starGift2 = ((TL_stars.SavedStarGift) obj2).gift;
-                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !gy7.n(starGift2)) {
+                if ((starGift2 instanceof TL_stars.TL_starGiftUnique) && !gy7.o(starGift2)) {
                     z2 = true;
                     break;
                 }
@@ -295,7 +295,7 @@ public final class i15 extends mz0 implements as7 {
                     i7++;
                     TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj3;
                     TL_stars.StarGift starGift3 = savedStarGift.gift;
-                    if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !gy7.n(starGift3)) {
+                    if ((starGift3 instanceof TL_stars.TL_starGiftUnique) && !gy7.o(starGift3)) {
                         arrayList2.add(savedStarGift.gift);
                     }
                 }
@@ -485,7 +485,7 @@ public final class i15 extends mz0 implements as7 {
                         dismiss();
                         e S = LaunchActivity.S();
                         if (S != null) {
-                            a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), c41.b0(S), 2131624012, 36);
+                            a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), c41.b0(S), 2131624012, 36);
                             return;
                         }
                         return;
@@ -549,7 +549,7 @@ public final class i15 extends mz0 implements as7 {
         if (disallowedGiftsSettings != null && disallowedGiftsSettings.disallow_premium_gifts && disallowedGiftsSettings.disallow_unique_stargifts && disallowedGiftsSettings.disallow_limited_stargifts && disallowedGiftsSettings.disallow_unlimited_stargifts) {
             e S = LaunchActivity.S();
             if (S != null) {
-                a10.v(qf6.a0(null, null, 2131743381, vh3.s(this.S1)), c41.b0(S), 2131624012, 36);
+                a10.v(qf6.a0(null, null, 2131743380, vh3.s(this.S1)), c41.b0(S), 2131624012, 36);
                 return;
             }
             return;

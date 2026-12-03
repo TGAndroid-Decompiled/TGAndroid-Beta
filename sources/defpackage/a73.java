@@ -33,7 +33,7 @@ public final class a73 extends y6a {
                 fuVar.performHapticFeedback(3);
             } catch (Exception unused) {
             }
-            new c41(fuVar, null).r(document, pl.U2(qf6.M0(2131743500, null)), qf6.M0(2131746749, null), new ce2(this, (byte) 25)).j();
+            new c41(fuVar, null).r(document, pl.U2(qf6.M0(2131743499, null)), qf6.M0(2131746749, null), new ce2(this, (byte) 25)).j();
         } else if (l == null && document == null) {
         } else {
             if (document != null) {

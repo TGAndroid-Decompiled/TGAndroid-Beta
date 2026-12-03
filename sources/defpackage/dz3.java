@@ -136,7 +136,7 @@ public class dz3 extends ly0 implements as7 {
             }
             if (z0 != z) {
                 if (z0) {
-                    arrayList2.add(size2, new yy3(bz3Var, 6, 2131231193, qf6.M0(2131744081, null)));
+                    arrayList2.add(size2, new yy3(bz3Var, 6, 2131231193, qf6.M0(2131744080, null)));
                 } else {
                     arrayList2.remove(i2);
                 }

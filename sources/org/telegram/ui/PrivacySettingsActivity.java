@@ -422,7 +422,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     TL_account.Password password2 = this.d;
                     if (password2 != null) {
                         if (!TwoStepVerificationActivity.b0(password2, false)) {
-                            rj.u0(getParentActivity(), qf6.M0(2131743459, "UpdateAppAlert"), true);
+                            rj.u0(getParentActivity(), qf6.M0(2131743458, "UpdateAppAlert"), true);
                         }
                         TL_account.Password password3 = this.d;
                         if (password3.has_password) {
@@ -465,10 +465,10 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 } else if (i == this.contactsDeleteRow) {
                     if (getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                        String M03 = qf6.M0(2131743931, "SyncContactsDeleteTitle");
+                        String M03 = qf6.M0(2131743930, "SyncContactsDeleteTitle");
                         qd qdVar3 = alertDialog$Builder3.a;
                         qdVar3.S = M03;
-                        qdVar3.U = pl.U2(qf6.M0(2131743932, "SyncContactsDeleteText"));
+                        qdVar3.U = pl.U2(qf6.M0(2131743931, "SyncContactsDeleteText"));
                         alertDialog$Builder3.g(qf6.M0(2131752562, "Cancel"), null);
                         alertDialog$Builder3.j(qf6.M0(2131751555, "Delete"), new ys8(this, (byte) 5));
                         showDialog(qdVar3);
@@ -481,10 +481,10 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     uqb uqbVar2 = (uqb) view;
                     if (this.W) {
                         AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(getParentActivity());
-                        String M04 = qf6.M0(2131744046, "SuggestContactsTitle");
+                        String M04 = qf6.M0(2131744045, "SuggestContactsTitle");
                         qd qdVar4 = alertDialog$Builder4.a;
                         qdVar4.S = M04;
-                        qdVar4.U = qf6.M0(2131744048, "SuggestContactsAlert");
+                        qdVar4.U = qf6.M0(2131744047, "SuggestContactsAlert");
                         alertDialog$Builder4.j(qf6.M0(2131748056, "MuteDisable"), new md8(this, uqbVar2, (byte) 11));
                         alertDialog$Builder4.g(qf6.M0(2131752562, "Cancel"), null);
                         showDialog(qdVar4);

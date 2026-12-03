@@ -322,7 +322,7 @@ public final class otc extends View {
         this.u1 = new Paint(1);
         this.v1 = new Paint(1);
         this.y1 = Float.NaN;
-        this.A1 = qf6.M0(2131744971, null);
+        this.A1 = qf6.M0(2131744970, null);
         this.O1 = new RectF();
         this.P1 = new RectF();
         this.Q1 = new RectF();
@@ -620,7 +620,7 @@ public final class otc extends View {
                 eyVar = new ey(this, this.e.getTextSize());
                 this.D1 = eyVar;
             }
-            eyVar.j(qf6.M0(2131744952, null), false);
+            eyVar.i(qf6.M0(2131744951, null), false);
             this.S0 = null;
             this.G1 = 0.0f;
             this.q2 = false;
@@ -1286,7 +1286,7 @@ public final class otc extends View {
             f5 = 22.0f;
             float M = rectF.right - (((rectF.left + pl.M(2.0f)) + i) + pl.M(8.0f));
             if (!this.T && z) {
-                f10 = textPaint.measureText(qf6.M0(2131745353, null)) + pl.M(8.0f) + pl.M(22.0f) + pl.M(12.0f) + pl.M(8.0f) + pl.M(16.0f);
+                f10 = textPaint.measureText(qf6.M0(2131745352, null)) + pl.M(8.0f) + pl.M(22.0f) + pl.M(12.0f) + pl.M(8.0f) + pl.M(16.0f);
             } else {
                 f10 = 0.0f;
             }
@@ -1414,7 +1414,7 @@ public final class otc extends View {
         int i3 = (a > f6 ? 1 : (a == f6 ? 0 : -1));
         RectF rectF4 = this.Q1;
         if (i3 > 0) {
-            String M0 = qf6.M0(2131745353, null);
+            String M0 = qf6.M0(2131745352, null);
             float M9 = s + pl.M(8.0f);
             rectF4.set(M9, M6, textPaint.measureText(M0) + pl.M(12.0f) + M9 + pl.M(f5) + pl.M(8.0f) + pl.M(16.0f), M4);
             if (this.d2 == null) {
@@ -1461,9 +1461,9 @@ public final class otc extends View {
         float f4 = this.a0;
         float M2 = pl.M(36.0f);
         if (this.q2) {
-            i = 2131744963;
+            i = 2131744962;
         } else {
-            i = 2131744964;
+            i = 2131744963;
         }
         String M0 = qf6.M0(i, null);
         float m = m();
@@ -1704,9 +1704,9 @@ public final class otc extends View {
         boolean z = this.q2;
         float M = pl.M(6.0f) + pl.M(24.0f) + pl.M(12.0f);
         if (z) {
-            i = 2131744963;
+            i = 2131744962;
         } else {
-            i = 2131744964;
+            i = 2131744963;
         }
         return this.n.measureText(qf6.M0(i, null)) + M + pl.M(12.0f) + pl.M(1.0f) + pl.M(8.0f) + pl.M(14.0f) + pl.M(10.0f);
     }
@@ -1880,7 +1880,7 @@ public final class otc extends View {
                         if (wtcVar4.L != null && ((b = wtcVar4.c) == 2 || b == 4)) {
                             String[] M2 = DictationAsr.M();
                             ArrayList arrayList = new ArrayList();
-                            arrayList.add(qf6.M0(2131744975, null));
+                            arrayList.add(qf6.M0(2131744974, null));
                             boolean y2 = DictationAsr.y();
                             if (y2) {
                                 i = 0;
@@ -2217,15 +2217,15 @@ public final class otc extends View {
         }
         this.C1 = str;
         if (str == null) {
-            str = qf6.M0(2131744952, null);
+            str = qf6.M0(2131744951, null);
         }
         ey eyVar = this.D1;
         if (eyVar == null) {
             ey eyVar2 = new ey(this, this.e.getTextSize());
             this.D1 = eyVar2;
-            eyVar2.j(str, false);
+            eyVar2.i(str, false);
         } else {
-            eyVar.j(str, true);
+            eyVar.i(str, true);
         }
         invalidate();
     }

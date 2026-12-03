@@ -44,11 +44,11 @@ public final class s36 implements Runnable {
                         if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
                             b0 = c41.b0(S);
                             i = 2131624021;
-                            i2 = 2131743519;
+                            i2 = 2131743518;
                         } else {
                             b0 = c41.b0(S);
                             i = 2131624012;
-                            i2 = 2131743520;
+                            i2 = 2131743519;
                         }
                         zt2.v(null, i2, b0, i, 36);
                     } else {

@@ -591,7 +591,7 @@ public class EditTextBoldCursor extends ew3 {
             eyVar = new ey(this, getPaint().getTextSize());
             this.n1 = eyVar;
         }
-        eyVar.j(charSequence, true);
+        eyVar.i(charSequence, true);
     }
 
     @Override

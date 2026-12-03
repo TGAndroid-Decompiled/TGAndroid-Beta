@@ -133,7 +133,7 @@ public final class oo1 implements jic {
                     return;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        u31 K = c41.b0(S).K(2131624213, qf6.M0(2131743968, null), qf6.M0(2131743967, null), new ox8(S, (byte) 8));
+                        u31 K = c41.b0(S).K(2131624213, qf6.M0(2131743967, null), qf6.M0(2131743966, null), new ox8(S, (byte) 8));
                         K.j = 5000;
                         K.k(true);
                     }

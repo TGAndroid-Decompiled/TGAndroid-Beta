@@ -227,7 +227,7 @@ public final class s91 implements View.OnClickListener {
                 }
                 return;
             case 21:
-                ((ContactsActivity) obj).m0();
+                ((ContactsActivity) obj).l0();
                 return;
             case 22:
                 ((n23) obj).run();

@@ -69,10 +69,10 @@ public final class k1 implements View.OnClickListener {
             case 5:
                 fb fbVar = (fb) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fbVar.getContext());
-                String M0 = qf6.M0(2131742456, null);
+                String M0 = qf6.M0(2131742455, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131742457, null);
+                qdVar.U = qf6.M0(2131742456, null);
                 alertDialog$Builder.j(qf6.M0(2131747545, null), new ua(fbVar));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 alertDialog$Builder.o();
@@ -254,7 +254,7 @@ public final class k1 implements View.OnClickListener {
                 String concat = M03.concat(str);
                 qd qdVar3 = alertDialog$Builder3.a;
                 qdVar3.S = concat;
-                qdVar3.U = qf6.M0(2131744455, null);
+                qdVar3.U = qf6.M0(2131744454, null);
                 alertDialog$Builder3.j(q71Var.b.i, new bh0(q71Var, (byte) 23));
                 alertDialog$Builder3.g(qf6.M0(2131752562, null), null);
                 q71Var.d.showDialog(qdVar3);

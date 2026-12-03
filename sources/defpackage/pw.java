@@ -54,8 +54,8 @@ public final class pw extends FrameLayout {
     }
 
     public final void a(String str, String str2) {
-        this.d.setText(qf6.M0(2131742464, null));
-        ep9.q(null, null, 2131742466, new Object[]{str}, this.e);
+        this.d.setText(qf6.M0(2131742463, null));
+        ep9.q(null, null, 2131742465, new Object[]{str}, this.e);
         this.f.setText(str2);
     }
 

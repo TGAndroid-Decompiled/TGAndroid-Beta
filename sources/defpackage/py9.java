@@ -52,13 +52,13 @@ public final class py9 extends la {
             uqb uqbVar = (uqb) view;
             ty9 c0 = saveToGallerySettingsActivity.c0();
             if (i == saveToGallerySettingsActivity.e) {
-                uqbVar.f(qf6.M0(2131745633, null), c0.a, true);
+                uqbVar.f(qf6.M0(2131745632, null), c0.a, true);
                 int i2 = wtb.ck;
                 uqbVar.c(saveToGallerySettingsActivity.getThemedColor(i2), 2131232146);
                 saveToGallerySettingsActivity.b0(uqbVar, i2);
                 return;
             }
-            uqbVar.f(qf6.M0(2131745626, null), c0.b, false);
+            uqbVar.f(qf6.M0(2131745625, null), c0.b, false);
             int i3 = wtb.Zj;
             uqbVar.c(saveToGallerySettingsActivity.getThemedColor(i3), 2131232149);
             saveToGallerySettingsActivity.b0(uqbVar, i3);
@@ -67,18 +67,18 @@ public final class py9 extends la {
             if (i == saveToGallerySettingsActivity.h) {
                 long j = saveToGallerySettingsActivity.c0().c;
                 if (saveToGallerySettingsActivity.c != null) {
-                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintCurrent", null, 2131745629, new Object[0]));
+                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintCurrent", null, 2131745628, new Object[0]));
                     return;
                 }
                 int i4 = saveToGallerySettingsActivity.a;
                 if (i4 == 1) {
-                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintUser", null, 2131745627, new Object[0]));
+                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintUser", null, 2131745626, new Object[0]));
                     return;
                 } else if (i4 == 4) {
-                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintChannels", null, 2131745630, new Object[0]));
+                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintChannels", null, 2131745629, new Object[0]));
                     return;
                 } else if (i4 == 2) {
-                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintGroup", null, 2131745628, new Object[0]));
+                    grbVar.setText(qf6.a0("SaveToGalleryVideoHintGroup", null, 2131745627, new Object[0]));
                     return;
                 } else {
                     return;
@@ -94,7 +94,7 @@ public final class py9 extends la {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    str = qf6.M0(2131745614, null);
+                    str = qf6.M0(2131745613, null);
                 } else {
                     str = jx2.m(0, user.first_name, user.last_name);
                 }
@@ -107,7 +107,7 @@ public final class py9 extends la {
             StringBuilder sb = new StringBuilder();
             if (sy9Var.a()) {
                 if (sy9Var.a) {
-                    sb.append(qf6.M0(2131745633, null));
+                    sb.append(qf6.M0(2131745632, null));
                 }
                 if (sy9Var.b) {
                     if (sb.length() != 0) {
@@ -115,13 +115,13 @@ public final class py9 extends la {
                     }
                     long j2 = sy9Var.c;
                     if (j2 > 0 && j2 < 4194304000L) {
-                        sb.append(qf6.a0("SaveToGalleryVideosUpTo", null, 2131745625, pl.j0(j2, true, false)));
+                        sb.append(qf6.a0("SaveToGalleryVideosUpTo", null, 2131745624, pl.j0(j2, true, false)));
                     } else {
-                        sb.append(qf6.a0("SaveToGalleryVideos", null, 2131745626, new Object[0]));
+                        sb.append(qf6.a0("SaveToGalleryVideos", null, 2131745625, new Object[0]));
                     }
                 }
             } else {
-                sb.append(qf6.M0(2131745634, null));
+                sb.append(qf6.M0(2131745633, null));
             }
             if (i == arrayList.size() - 1 || ((qy9) arrayList.get(i + 1)).a == 2) {
                 z = true;

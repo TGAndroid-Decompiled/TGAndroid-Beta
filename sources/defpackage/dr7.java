@@ -22,13 +22,13 @@ public final class dr7 implements Runnable {
             case 0:
                 wz9Var.dismiss();
                 pl.g(str);
-                c41.b0(gr7Var.a).i(qf6.M0(2131742836, null)).j();
+                c41.b0(gr7Var.a).i(qf6.M0(2131742835, null)).j();
                 return;
             case 1:
                 gr7Var.getClass();
                 wz9Var.dismiss();
                 pl.g("@".concat(str));
-                c41.b0(gr7Var.a).i(qf6.M0(2131743304, null)).j();
+                c41.b0(gr7Var.a).i(qf6.M0(2131743303, null)).j();
                 return;
             case 2:
                 wz9Var.dismiss();

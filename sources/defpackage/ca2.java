@@ -45,11 +45,11 @@ public final class ca2 implements jic {
         if (TextUtils.isEmpty(u2aVar.e0)) {
             if (arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList3.size() > 5) {
-                    String M0 = qf6.M0(2131745452, null);
+                    String M0 = qf6.M0(2131745451, null);
                     if (u2aVar.X) {
-                        i2 = 2131745053;
-                    } else {
                         i2 = 2131745052;
+                    } else {
+                        i2 = 2131745051;
                     }
                     arrayList.add(cec.t(M0, qf6.M0(i2, null), new View.OnClickListener() {
                         @Override
@@ -77,7 +77,7 @@ public final class ca2 implements jic {
                         }
                     }));
                 } else {
-                    arrayList.add(cec.s(qf6.M0(2131745452, null)));
+                    arrayList.add(cec.s(qf6.M0(2131745451, null)));
                 }
                 int size = arrayList3.size();
                 if (!u2aVar.X) {
@@ -113,7 +113,7 @@ public final class ca2 implements jic {
                     }
                 }
                 if (!arrayList4.isEmpty()) {
-                    arrayList.add(cec.s(qf6.M0(2131745424, null)));
+                    arrayList.add(cec.s(qf6.M0(2131745423, null)));
                 }
                 int size3 = arrayList4.size();
                 while (i4 < size3) {
@@ -169,11 +169,11 @@ public final class ca2 implements jic {
         }
         if (!arrayList6.isEmpty()) {
             if (arrayList6.size() > 5 && !arrayList2.isEmpty()) {
-                String M06 = qf6.M0(2131745527, null);
+                String M06 = qf6.M0(2131745526, null);
                 if (u2aVar.W) {
-                    i = 2131745053;
-                } else {
                     i = 2131745052;
+                } else {
+                    i = 2131745051;
                 }
                 arrayList.add(cec.t(M06, qf6.M0(i, null), new View.OnClickListener() {
                     @Override
@@ -201,7 +201,7 @@ public final class ca2 implements jic {
                     }
                 }));
             } else {
-                arrayList.add(cec.s(qf6.M0(2131745527, null)));
+                arrayList.add(cec.s(qf6.M0(2131745526, null)));
             }
             int size7 = arrayList6.size();
             if (!u2aVar.W && !arrayList2.isEmpty()) {
@@ -212,7 +212,7 @@ public final class ca2 implements jic {
             }
         }
         if (!arrayList2.isEmpty()) {
-            arrayList.add(cec.s(qf6.M0(2131745469, null)));
+            arrayList.add(cec.s(qf6.M0(2131745468, null)));
             int size8 = arrayList2.size();
             while (i4 < size8) {
                 Object obj8 = arrayList2.get(i4);
@@ -247,7 +247,7 @@ public final class ca2 implements jic {
                 }
                 M.p(13, -1, tL_sponsoredPeer.additional_info);
             }
-            L.b(2131232096, qf6.M0(2131744889, null), new a20(L, M, (byte) 11), false);
+            L.b(2131232096, qf6.M0(2131744888, null), new a20(L, M, (byte) 11), false);
         }
         L.b(2131232193, qf6.M0(2131754939, null), new uu8(s2aVar, sl3Var, s2aVar.K0, L, (byte) 14), false);
         L.b(2131232076, qf6.M0(2131745946, null), new uu8(s2aVar, sl3Var, tL_sponsoredPeer, L, (byte) 15), false);
@@ -433,18 +433,18 @@ public final class ca2 implements jic {
         l54 l54Var = (l54) this.b;
         ArrayList arrayList = (ArrayList) obj;
         lfc lfcVar = (lfc) obj2;
-        String M0 = qf6.M0(2131743628, null);
+        String M0 = qf6.M0(2131743627, null);
         int i = 2;
         cec cecVar = new cec(2);
         cecVar.m = M0;
         cecVar.k = 2131624296;
         arrayList.add(cecVar);
-        cec i2 = cec.i(1, qf6.M0(2131743631, null));
+        cec i2 = cec.i(1, qf6.M0(2131743630, null));
         i2.M(l54Var.c);
         arrayList.add(i2);
         if (l54Var.c) {
             arrayList.add(cec.D(null));
-            arrayList.add(cec.v(qf6.M0(2131743627, null)));
+            arrayList.add(cec.v(qf6.M0(2131743626, null)));
             xl3 xl3Var = new xl3(l54Var, (byte) 7);
             int i3 = j54.b;
             cec L = cec.L(j54.class);
@@ -459,7 +459,7 @@ public final class ca2 implements jic {
             }
             L.A = i;
             arrayList.add(L);
-            arrayList.add(cec.D(qf6.M0(2131743626, null)));
+            arrayList.add(cec.D(qf6.M0(2131743625, null)));
         }
     }
 
@@ -560,18 +560,18 @@ public final class ca2 implements jic {
                 TL_account.TL_connectedBot tL_connectedBot = uh2Var.O1;
                 if (tL_connectedBot != null) {
                     if (TLObject.hasFlag(tL_connectedBot.flags, 1) || TLObject.hasFlag(tL_connectedBot.flags, 2) || TLObject.hasFlag(tL_connectedBot.flags, 4)) {
-                        arrayList3.add(cec.v(qf6.M0(2131745272, null)));
+                        arrayList3.add(cec.v(qf6.M0(2131745271, null)));
                         if (TLObject.hasFlag(tL_connectedBot.flags, 1)) {
-                            arrayList3.add(cec.f(qf6.M0(2131745269, null), tL_connectedBot.device, 1));
+                            arrayList3.add(cec.f(qf6.M0(2131745268, null), tL_connectedBot.device, 1));
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, 4)) {
                             i = 2;
-                            arrayList3.add(cec.f(qf6.M0(2131745268, null), tL_connectedBot.location, 2));
+                            arrayList3.add(cec.f(qf6.M0(2131745267, null), tL_connectedBot.location, 2));
                         } else {
                             i = 2;
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, i)) {
-                            arrayList3.add(cec.f(qf6.M0(2131745270, null), qf6.x(tL_connectedBot.date, false), 3));
+                            arrayList3.add(cec.f(qf6.M0(2131745269, null), qf6.x(tL_connectedBot.date, false), 3));
                         }
                         arrayList3.add(cec.D(null));
                     }
@@ -1341,7 +1341,7 @@ public final class ca2 implements jic {
                     u1Var3.addView((View) imageView, sye.t(112, 112, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(pl.o());
-                    textView.setText(qf6.a0(null, null, 2131744075, new Object[0]));
+                    textView.setText(qf6.a0(null, null, 2131744074, new Object[0]));
                     textView.setTextSize(1, 20.0f);
                     uub.X(textView, wtb.G6, stbVar);
                     u1Var3.addView(textView, sye.t(-2, -2, 1, 0, 14, 0, 7));
@@ -1349,7 +1349,7 @@ public final class ca2 implements jic {
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
                     uub.X(textView2, wtb.j5, stbVar);
-                    textView2.setText(qf6.a0(null, null, 2131742872, new Object[0]));
+                    textView2.setText(qf6.a0(null, null, 2131742871, new Object[0]));
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
                     u1Var3.addView(textView2, sye.t(-2, -2, 1, 28, 0, 28, 17));
                     w33Var.X1 = u1Var3;
@@ -1357,9 +1357,9 @@ public final class ca2 implements jic {
                 }
                 arrayList11.add(cec.k(u1Var2));
                 arrayList11.add(cec.D(null));
-                arrayList11.add(cec.v(qf6.M0(2131743067, null)));
+                arrayList11.add(cec.v(qf6.M0(2131743066, null)));
                 String str4 = w33Var.S1;
-                String M08 = qf6.M0(2131743068, null);
+                String M08 = qf6.M0(2131743067, null);
                 int i19 = v33.b;
                 cec L3 = cec.L(v33.class);
                 L3.m = str4;
@@ -1368,7 +1368,7 @@ public final class ca2 implements jic {
                 L3.g = false;
                 arrayList11.add(L3);
                 SpannableStringBuilder spannableStringBuilder = w33Var.U1;
-                String M09 = qf6.M0(2131743069, null);
+                String M09 = qf6.M0(2131743068, null);
                 cec L4 = cec.L(v33.class);
                 L4.m = spannableStringBuilder;
                 L4.o = M09;
@@ -1377,9 +1377,9 @@ public final class ca2 implements jic {
                 arrayList11.add(L4);
                 if (w33Var.W1) {
                     if (w33Var.O1) {
-                        i5 = 2131743064;
+                        i5 = 2131743063;
                     } else {
-                        i5 = 2131743065;
+                        i5 = 2131743064;
                     }
                     str = qf6.M0(i5, null);
                 }
@@ -1423,11 +1423,11 @@ public final class ca2 implements jic {
                     arrayList14.addAll(km3Var.V);
                     if (!arrayList14.isEmpty()) {
                         if (arrayList14.size() > 5 && !arrayList13.isEmpty() && !z18) {
-                            String M010 = qf6.M0(2131745535, null);
+                            String M010 = qf6.M0(2131745534, null);
                             if (km3Var.Y) {
-                                i7 = 2131745053;
-                            } else {
                                 i7 = 2131745052;
+                            } else {
+                                i7 = 2131745051;
                             }
                             arrayList12.add(cec.t(M010, qf6.M0(i7, null), new View.OnClickListener() {
                                 @Override
@@ -1447,7 +1447,7 @@ public final class ca2 implements jic {
                                 }
                             }));
                         } else {
-                            arrayList12.add(cec.s(qf6.M0(2131745535, null)));
+                            arrayList12.add(cec.s(qf6.M0(2131745534, null)));
                         }
                         int size2 = arrayList14.size();
                         if (!km3Var.Y && !arrayList13.isEmpty() && !z18) {
@@ -1461,7 +1461,7 @@ public final class ca2 implements jic {
                         }
                     }
                     if (!arrayList13.isEmpty() && !z18) {
-                        arrayList12.add(cec.s(qf6.M0(2131745469, null)));
+                        arrayList12.add(cec.s(qf6.M0(2131745468, null)));
                         int size3 = arrayList13.size();
                         while (i8 < size3) {
                             Object obj4 = arrayList13.get(i8);
@@ -1491,11 +1491,11 @@ public final class ca2 implements jic {
                 km3Var.a0 = arrayList12.size();
                 if (!arrayList16.isEmpty() && !z18) {
                     if (arrayList16.size() > 5) {
-                        String M011 = qf6.M0(2131745533, null);
+                        String M011 = qf6.M0(2131745532, null);
                         if (km3Var.X) {
-                            i6 = 2131745053;
-                        } else {
                             i6 = 2131745052;
+                        } else {
+                            i6 = 2131745051;
                         }
                         arrayList12.add(cec.t(M011, qf6.M0(i6, null), new View.OnClickListener() {
                             @Override
@@ -1515,7 +1515,7 @@ public final class ca2 implements jic {
                             }
                         }));
                     } else {
-                        arrayList12.add(cec.s(qf6.M0(2131745533, null)));
+                        arrayList12.add(cec.s(qf6.M0(2131745532, null)));
                     }
                     int i23 = 0;
                     for (int i24 = 5; i23 < arrayList16.size() && (i23 < i24 || km3Var.X); i24 = 5) {
@@ -1536,7 +1536,7 @@ public final class ca2 implements jic {
                 ArrayList arrayList17 = jm3Var.h;
                 if (!arrayList17.isEmpty()) {
                     if (!z18) {
-                        arrayList12.add(cec.s(qf6.M0(2131745532, null)));
+                        arrayList12.add(cec.s(qf6.M0(2131745531, null)));
                     }
                     int i25 = 0;
                     while (i8 < arrayList17.size()) {

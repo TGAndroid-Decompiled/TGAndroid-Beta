@@ -47,7 +47,7 @@ public final class tzc extends FrameLayout {
         uub.X(editTextBoldCursor, i, stbVar);
         uub.D(editTextBoldCursor, wtb.H6, stbVar);
         uub.l(editTextBoldCursor, 30, i, stbVar);
-        editTextBoldCursor.setHint(qf6.M0(2131742641, null));
+        editTextBoldCursor.setHint(qf6.M0(2131742640, null));
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setGravity(16);
@@ -59,7 +59,7 @@ public final class tzc extends FrameLayout {
         addView(editTextBoldCursor, sye.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
         View view2 = new View(context);
         this.c = view2;
-        view2.setContentDescription(qf6.M0(2131745549, null));
+        view2.setContentDescription(qf6.M0(2131745548, null));
         int i2 = wtb.i6;
         Drawable f0 = wtb.f0(wtb.v0(i2, stbVar), 1, -1);
         qub M = uub.M(i2);
@@ -104,7 +104,7 @@ public final class tzc extends FrameLayout {
         if (z) {
             i = 2131751998;
         } else {
-            i = 2131745549;
+            i = 2131745548;
         }
         this.c.setContentDescription(qf6.M0(i, null));
         if (!z) {
@@ -248,7 +248,7 @@ public final class tzc extends FrameLayout {
         TextPaint textPaint = this.n;
         textPaint.setTextSize(pl.M(14.0f));
         textPaint.setTypeface(pl.o());
-        int M = pl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742538, null)))) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742805, null))));
+        int M = pl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742537, null)))) + ((int) Math.ceil(textPaint.measureText(qf6.M0(2131742804, null))));
         int size = View.MeasureSpec.getSize(i);
         int min = Math.min(M, Math.max(0, size - pl.M(48.0f)));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();

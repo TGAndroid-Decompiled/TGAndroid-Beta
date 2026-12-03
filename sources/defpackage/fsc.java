@@ -16,7 +16,7 @@ public final class fsc implements Runnable {
         VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
+                VoIPService.z(voIPService);
                 return;
             case 1:
                 voIPService.lambda$updateConnectionState$79();
@@ -25,13 +25,13 @@ public final class fsc implements Runnable {
                 voIPService.lambda$updateConnectionState$80();
                 return;
             case 3:
-                voIPService.lambda$playConnectedSound$85();
+                VoIPService.r1(voIPService);
                 return;
             case 4:
                 voIPService.lambda$onConnectionStateChanged$114();
                 return;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                VoIPService.m0(voIPService);
                 return;
         }
     }

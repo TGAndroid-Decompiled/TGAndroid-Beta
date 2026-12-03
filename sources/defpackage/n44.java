@@ -190,7 +190,7 @@ public final class n44 extends lc9 {
             if (!isEmpty) {
                 int i18 = this.y;
                 this.y = i18 + 1;
-                sparseArray2.put(i18, qf6.M0(2131744515, null));
+                sparseArray2.put(i18, qf6.M0(2131744514, null));
                 int i19 = i + 1;
                 int size3 = this.J.size();
                 int i20 = 0;
@@ -257,7 +257,7 @@ public final class n44 extends lc9 {
             if (z3) {
                 int i30 = this.y;
                 this.y = i30 + 1;
-                sparseArray2.put(i30, qf6.M0(2131744516, null));
+                sparseArray2.put(i30, qf6.M0(2131744515, null));
                 int i31 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {

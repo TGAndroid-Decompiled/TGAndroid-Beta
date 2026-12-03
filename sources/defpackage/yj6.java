@@ -133,7 +133,7 @@ public final class yj6 extends vsa {
             obj.c = i;
             valueOf.setSpan(new qsb(obj, 0), indexOf, i, 0);
         }
-        this.d.setText(pl.n0(qf6.M0(2131745793, null), valueOf));
+        this.d.setText(pl.n0(qf6.M0(2131745792, null), valueOf));
         this.E.M1(ej6Var);
         ej6Var.requestFocus();
     }

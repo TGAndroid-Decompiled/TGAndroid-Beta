@@ -18,9 +18,9 @@ public final class gwc extends TextView {
         removeCallbacks(hqcVar);
         int k = this.b.k();
         if (k > 0) {
-            M0 = qf6.a0(null, null, 2131742575, a75.a(k));
+            M0 = qf6.a0(null, null, 2131742574, a75.a(k));
         } else {
-            M0 = qf6.M0(2131742574, null);
+            M0 = qf6.M0(2131742573, null);
         }
         setText(M0);
         if (k > 0 && isAttachedToWindow()) {

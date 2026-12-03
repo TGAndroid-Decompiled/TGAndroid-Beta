@@ -45,7 +45,7 @@ public final class x9b implements View.OnClickListener {
                 }
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = nabVar.I1;
                 if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && nabVar.o1 == null) {
-                    nabVar.n1.e(3, 2131232801, qf6.M0(2131744492, null));
+                    nabVar.n1.e(3, 2131232801, qf6.M0(2131744491, null));
                     nabVar.n1.e(4, 2131232124, qf6.M0(2131751221, null));
                     if (z) {
                         nabVar.o1 = nabVar.n1.e(5, 2131232116, qf6.M0(2131751555, null));
@@ -53,12 +53,12 @@ public final class x9b implements View.OnClickListener {
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, nabVar.H0, nabVar.getContext());
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
                         r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232065, qf6.M0(2131753741, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 4));
-                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744502, null), false, nabVar.H0);
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744501, null), false, nabVar.H0);
                         int i2 = wtb.q7;
                         nabVar.Q(i2);
                         c.c(i2, i2);
                         c.h(0.1f, i2);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744495, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 5));
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131744494, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 5));
                         c.setOnClickListener(new x9b(nabVar, (byte) 6));
                         nabVar.o1 = nabVar.n1.i(2131232116, null, qf6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
                     }

@@ -370,7 +370,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
                 ((uqb) view).setChecked(mka.y);
                 es7.e().k(es7.n0, Boolean.FALSE);
                 if (!mka.y) {
-                    rj.r0(this, null, qf6.M0(2131745557, null), null);
+                    rj.r0(this, null, qf6.M0(2131745556, null), null);
                 }
             } else if (i == this.K) {
                 org.telegram.ui.Wallet.c D = org.telegram.ui.Wallet.c.D(this.currentAccount);
@@ -487,7 +487,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         } else if (b == 2 || b == 3) {
             long j = mka.r;
             if (j > 0) {
-                Toast.makeText(getParentActivity(), qf6.a0("TooManyTries", null, 2131743674, qf6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
+                Toast.makeText(getParentActivity(), qf6.a0("TooManyTries", null, 2131743673, qf6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
                 for (fm2 fm2Var3 : this.n.f) {
                     fm2Var3.setText("");
                 }
@@ -627,7 +627,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         if (b == 2) {
             charSequence = qf6.M0(2131751068, null);
         } else if (b == 3) {
-            charSequence = qf6.M0(2131742828, null);
+            charSequence = qf6.M0(2131742827, null);
         } else if (!this.F) {
             if (!this.E) {
                 i = 2131751664;
@@ -646,7 +646,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements as7
         if (b == 2) {
             this.e.a(qf6.M0(2131751068, null), z, false);
         } else if (b == 3) {
-            this.e.setText(qf6.M0(2131742828, null));
+            this.e.setText(qf6.M0(2131742827, null));
         } else if (!this.F) {
             usb usbVar = this.e;
             if (!this.E) {

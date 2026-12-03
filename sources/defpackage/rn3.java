@@ -962,19 +962,19 @@ public abstract class rn3 extends lc9 {
                 int i3 = wtb.G6;
                 uub.X(textView2, i3, null);
                 textView2.setTypeface(pl.o());
-                textView2.setText(qf6.M0(2131745462, null));
+                textView2.setText(qf6.M0(2131745461, null));
                 textView2.setGravity(17);
                 kubVar2.addView(textView2, sye.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView3 = new TextView(activity);
                 kubVar2.b = textView3;
                 textView3.setTextSize(1, 14.0f);
                 uub.X(textView3, i3, null);
-                textView3.setText(qf6.a0(null, null, 2131745463, ""));
+                textView3.setText(qf6.a0(null, null, 2131745462, ""));
                 textView3.setGravity(17);
                 kubVar2.addView(textView3, sye.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView4 = new TextView(activity);
                 textView4.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), pl.M(4.0f));
-                zt2.q(14.0f, 1, 2131745464, textView4, null);
+                zt2.q(14.0f, 1, 2131745463, textView4, null);
                 int i4 = wtb.Fi;
                 uub.X(textView4, i4, null);
                 int p1 = wtb.p1(0.15f, wtb.w0(null, i4, false));
@@ -985,7 +985,7 @@ public abstract class rn3 extends lc9 {
                 textView4.setOnClickListener(new lj3(cf3Var, (byte) 3));
                 kubVar2.addView(textView4, sye.t(-2, -2, 1, 0, 0, 0, 38));
                 this.F0 = kubVar2;
-                textView3.setText(qf6.a0(null, null, 2131745463, this.a0));
+                textView3.setText(qf6.a0(null, null, 2131745462, this.a0));
                 kubVar = kubVar2;
                 break;
         }

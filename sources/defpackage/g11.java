@@ -163,7 +163,7 @@ public final class g11 implements RequestDelegateTimestamp, mic, nd, ml3, of9, r
                     int i2 = 2;
                     if (!containsKey && x22Var.W2 >= 0 && hashMap.size() >= x22Var.W2) {
                         if (x22Var.X2 && (eVar instanceof cw1) && (chat = ((cw1) eVar).e) != null && !oe2.N(chat) && chat.slowmode_enabled && chatAttachAlertPhotoLayout.a0 != 2) {
-                            rj.L(chatAttachAlertPhotoLayout.getContext(), qf6.M0(2131745023, null), qf6.M0(2131745016, null), null, null, chatAttachAlertPhotoLayout.c).o();
+                            rj.L(chatAttachAlertPhotoLayout.getContext(), qf6.M0(2131745022, null), qf6.M0(2131745015, null), null, null, chatAttachAlertPhotoLayout.c).o();
                             if (chatAttachAlertPhotoLayout.a0 == 1) {
                                 chatAttachAlertPhotoLayout.a0 = (byte) 2;
                                 return;

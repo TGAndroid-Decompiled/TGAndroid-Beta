@@ -22,9 +22,9 @@ public final class lq9 extends np9 implements Drawable.Callback {
         fgc fgcVar = new fgc();
         this.Z = fgcVar;
         fgcVar.setCallback(this);
-        fgcVar.n = qf6.M0(2131743470, null);
-        fgcVar.o = qf6.M0(2131743471, null);
-        fgcVar.p = qf6.M0(2131743465, null);
+        fgcVar.n = qf6.M0(2131743469, null);
+        fgcVar.o = qf6.M0(2131743470, null);
+        fgcVar.p = qf6.M0(2131743464, null);
         fgcVar.j = new n99(rq9Var, (byte) 17);
         int i4 = this.c;
         this.a0 = i4;

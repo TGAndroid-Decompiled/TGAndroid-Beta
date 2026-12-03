@@ -1920,7 +1920,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
             xd2 xd2Var = new xd2(L, currentAccount, j5, j4, cw1Var, resourceProvider);
             dy5 M = L.M();
             M.b(2131232065, qf6.M0(2131753741, null), new jo1(L, (byte) 0), false);
-            M.b(2131232411, qf6.M0(2131744988, null), new ge7(L, currentAccount, j5, j4, M, cw1Var, resourceProvider), false);
+            M.b(2131232411, qf6.M0(2131744987, null), new ge7(L, currentAccount, j5, j4, M, cw1Var, resourceProvider), false);
             a8 B2 = M.B();
             M.b(2131232266, qf6.M0(2131748051, null), new ft6(L, resourceProvider, currentAccount, xd2Var, (byte) 16), false);
             M.b(2131232114, qf6.M0(2131747631, null), new ry4(L, j5, j4, cw1Var, resourceProvider, (byte) 3), false);
@@ -1929,7 +1929,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
             long j6 = j7cVar.f;
             ah7 ah7Var2 = ah7Var;
             if (ah7Var2.p2(j6, tL_forumTopic2.id, null)) {
-                M0 = qf6.M0(2131743488, null);
+                M0 = qf6.M0(2131743487, null);
                 i4 = 2131232420;
             } else {
                 M0 = qf6.M0(2131748057, null);
@@ -1942,7 +1942,7 @@ public final class j7c extends FrameLayout implements as7, ta4, ptb {
             dy5Var4.b(i9, M0, new m2b(j7cVar2, ah7Var2, tL_forumTopic, L, M, (byte) 7), false);
             if (oe2.i(i7, chat3, tL_forumTopic) && !mhc.w(user)) {
                 if (tL_forumTopic.closed) {
-                    M02 = qf6.M0(2131745796, null);
+                    M02 = qf6.M0(2131745795, null);
                     i6 = 2131232414;
                 } else {
                     M02 = qf6.M0(2131751996, null);

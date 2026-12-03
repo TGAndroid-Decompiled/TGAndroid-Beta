@@ -219,7 +219,7 @@ public final class dy5 {
             int i = wtb.E8;
             a8Var.c(i, wtb.F8);
             a8Var.h(0.12f, i);
-            a8Var.j(qf6.M0(2131744426, null), 2131231772, null);
+            a8Var.j(qf6.M0(2131744425, null), 2131231772, null);
             a8Var.setOnClickListener(new cn3(runnable, (byte) 3));
             linearLayout.addView(a8Var, sye.o(-1, -2));
         }
@@ -863,11 +863,11 @@ public final class dy5 {
             z = false;
         }
         if (z2) {
-            i2 = 2131743182;
+            i2 = 2131743181;
         } else if (z) {
-            i2 = 2131743196;
+            i2 = 2131743195;
         } else {
-            i2 = 2131743189;
+            i2 = 2131743188;
         }
         n(b2, qf6.M0(i2, null), runnable);
     }

@@ -139,7 +139,7 @@ public final class s12 extends mc9 {
                     } else if (i4 == q22Var.d) {
                         str = qf6.M0(2131752195, null);
                     } else if (i4 == q22Var.r) {
-                        str = qf6.M0(2131742829, null);
+                        str = qf6.M0(2131742828, null);
                     } else if (i4 == q22Var.n) {
                         str = qf6.M0(2131752197, null);
                     } else if (i4 == q22Var.F) {
@@ -153,7 +153,7 @@ public final class s12 extends mc9 {
                     } else if (i4 == q22Var.E) {
                         str = qf6.M0(2131753927, null);
                     } else if (i4 == q22Var.x) {
-                        str = qf6.M0(2131743746, null);
+                        str = qf6.M0(2131743745, null);
                     } else if (i4 == q22Var.G) {
                         str = qf6.M0(2131752166, null);
                     } else if (i4 == q22Var.I) {

@@ -177,8 +177,8 @@ public final class d52 extends l22 {
         a.N();
         a.E0 = new p20(this, (byte) 2);
         this.R = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i4 = wtb.j5;
         uub.X(searchField, i4, stbVar);
@@ -417,7 +417,7 @@ public final class d52 extends l22 {
         g0();
         n0();
         l0();
-        setHeaderTitle(qf6.M0(2131745370, null));
+        setHeaderTitle(qf6.M0(2131745369, null));
         this.Q.g1(0, 0);
     }
 
@@ -494,7 +494,7 @@ public final class d52 extends l22 {
         String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(qe4.E(file));
         if (file.length() != 0 && mimeTypeFromExtension != null && hs9.i.contains(mimeTypeFromExtension)) {
             if (file.length() > ah7.s1(ygc.t0).n4.b1.f()) {
-                new c41(this.d.b, null).u(qf6.a0("TooLargeError", null, 2131743680, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)), null).j();
+                new c41(this.d.b, null).u(qf6.a0("TooLargeError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(ah7.s1(ygc.t0).n4.b1.f() / 1024)), null).j();
                 return false;
             }
             try {
@@ -507,7 +507,7 @@ public final class d52 extends l22 {
             if (i <= ah7.s1(ygc.t0).n4.c1.f() * 1000) {
                 return true;
             }
-            new c41(this.d.b, null).u(qf6.a0("TooLongError", null, 2131743679, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())), null).j();
+            new c41(this.d.b, null).u(qf6.a0("TooLongError", null, 2131743678, new Object[0]), qf6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(ah7.s1(ygc.t0).n4.c1.f())), null).j();
             return false;
         }
         new c41(this.d.b, null).u(qf6.a0("InvalidFormatError", null, 2131748927, new Object[0]), qf6.M0(2131751060, null), null).j();
@@ -548,7 +548,7 @@ public final class d52 extends l22 {
                         new c41(g22Var, stbVar).f(ah7.s1(i3).n4.r1.f(), new tr0(x22Var, (byte) 8)).j();
                         return;
                     } else {
-                        zzb.x(null, 2131743679, new c41(g22Var, stbVar), stbVar);
+                        zzb.x(null, 2131743678, new c41(g22Var, stbVar), stbVar);
                         return;
                     }
                 }
@@ -670,7 +670,7 @@ public final class d52 extends l22 {
         try {
             File[] listFiles = file.listFiles();
             if (listFiles == null) {
-                k0(qf6.M0(2131743518, null));
+                k0(qf6.M0(2131743517, null));
                 return false;
             }
             this.d0 = file;

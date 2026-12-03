@@ -61,7 +61,7 @@ public final class b15 extends bec {
             z05Var.e(null);
             z05Var.g(null);
             textView2.setText(qf6.G(d, "Gift2Months", new Object[0]));
-            textView.setText(qf6.M0(2131743867, null));
+            textView.setText(qf6.M0(2131743866, null));
             textView2.setVisibility(0);
             textView.setVisibility(0);
             bf0Var.setTranslationY(-pl.M(8.0f));

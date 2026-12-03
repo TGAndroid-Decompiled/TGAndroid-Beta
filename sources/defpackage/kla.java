@@ -37,13 +37,13 @@ public final class kla implements Runnable {
                 qdVar.Q0 = false;
                 u87 u87Var = this.d;
                 if (u87Var.c4()) {
-                    qdVar.S = qf6.M0(2131744465, null);
-                    qdVar.U = qf6.M0(2131744466, null);
+                    qdVar.S = qf6.M0(2131744464, null);
+                    qdVar.U = qf6.M0(2131744465, null);
                 } else {
-                    qdVar.S = qf6.M0(2131744470, null);
-                    qdVar.U = qf6.M0(2131744471, null);
+                    qdVar.S = qf6.M0(2131744469, null);
+                    qdVar.U = qf6.M0(2131744470, null);
                 }
-                alertDialog$Builder.j(qf6.M0(2131744482, null), new nn(uoaVar, stbVar, u87Var, this.e, (byte) 10));
+                alertDialog$Builder.j(qf6.M0(2131744481, null), new nn(uoaVar, stbVar, u87Var, this.e, (byte) 10));
                 op8.y(null, 2131752562, alertDialog$Builder, null);
                 return;
         }

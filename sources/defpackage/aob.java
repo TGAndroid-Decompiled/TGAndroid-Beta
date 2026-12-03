@@ -164,7 +164,7 @@ public final class aob implements View.OnClickListener {
                 final thc thcVar2 = (thc) this.b;
                 final TLRPC.User user = (TLRPC.User) this.c;
                 dy5 I = dy5.I(thcVar2.c, thcVar2.H0, (View) view.getParent());
-                I.b(2131232602, qf6.M0(2131745314, null), new Runnable() {
+                I.b(2131232602, qf6.M0(2131745313, null), new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r3;

@@ -632,9 +632,9 @@ public final class ok1 {
         }
         if (this.u == null) {
             if (this.c > 0) {
-                i = 2131745032;
+                i = 2131745031;
             } else {
-                i = 2131745030;
+                i = 2131745029;
             }
             nqb nqbVar = new nqb(qf6.M0(i, null), 14.0f, pl.o());
             nqbVar.o = true;

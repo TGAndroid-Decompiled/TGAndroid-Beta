@@ -164,7 +164,7 @@ public abstract class g44 extends FrameLayout implements ptb, ta4 {
         e44Var2.setLines(1);
         e44Var2.setSingleLine(true);
         e44Var2.setImeOptions(268435459);
-        e44Var2.setHint(qf6.M0(2131745549, null));
+        e44Var2.setHint(qf6.M0(2131745548, null));
         uub.l(e44Var2, 30, wtb.Di, stbVar);
         e44Var2.setCursorSize(pl.M(20.0f));
         e44Var2.setCursorWidth(1.5f);

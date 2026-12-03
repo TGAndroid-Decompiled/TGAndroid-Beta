@@ -114,7 +114,7 @@ public final class fg2 extends ly0 implements as7 {
         textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         textView.setLines(1);
         textView.setSingleLine(true);
-        textView.setText(qf6.M0(2131745364, null));
+        textView.setText(qf6.M0(2131745363, null));
         zt2.t(textView, wtb.j5, this.H0, 1, 20.0f);
         textView.setPadding(pl.M(12.0f), pl.M(6.0f), pl.M(12.0f), pl.M(8.0f));
         ImageView imageView = new ImageView(getContext());
@@ -223,7 +223,7 @@ public final class fg2 extends ly0 implements as7 {
             textView3.setGravity(17);
             textView3.setLines(1);
             textView3.setSingleLine(true);
-            textView3.setText(qf6.M0(2131745797, null));
+            textView3.setText(qf6.M0(2131745796, null));
             textView3.setTextSize(1, 15.0f);
             textView3.setOnClickListener(new sc1(this, cw1Var, (byte) 20));
             frameLayout.addView(textView3, sye.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));

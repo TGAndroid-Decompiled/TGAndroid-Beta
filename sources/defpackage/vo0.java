@@ -19,7 +19,7 @@ public final class vo0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                c41.b0(cw1Var).I(2131624223, qf6.M0(2131744733, null), pl.U2(qf6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                c41.b0(cw1Var).I(2131624223, qf6.M0(2131744732, null), pl.U2(qf6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 return;
             case 1:
                 cw1Var.getMessagesController().e3(0, j, true);

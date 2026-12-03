@@ -33,7 +33,7 @@ public final class q36 implements Runnable {
                 launchActivity.getClass();
                 b31 b31Var = new b31(launchActivity, null);
                 b31Var.h(2131624009, new String[0]);
-                b31Var.b.setText(qf6.M0(2131742353, null));
+                b31Var.b.setText(qf6.M0(2131742352, null));
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     u31.g(Q, b31Var, 1500).j();

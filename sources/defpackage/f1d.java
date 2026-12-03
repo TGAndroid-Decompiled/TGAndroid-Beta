@@ -187,13 +187,13 @@ public final class f1d extends e {
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(pl.o());
         textView.setGravity(1);
-        op8.x(textView, i2, this.resourceProvider, null, 2131742561);
+        op8.x(textView, i2, this.resourceProvider, null, 2131742560);
         TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 1, 32, 0, 32, 10), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(1);
         uub.X(m, wtb.z6, this.resourceProvider);
         int[] iArr = this.b;
-        ep9.q(null, null, 2131742560, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
+        ep9.q(null, null, 2131742559, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
         linearLayout.addView(m, sye.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
@@ -229,7 +229,7 @@ public final class f1d extends e {
         b61 b61Var = new b61(this.resourceProvider, context, true);
         this.h = b61Var;
         b61Var.f();
-        this.h.setText(qf6.M0(2131742789, null));
+        this.h.setText(qf6.M0(2131742788, null));
         this.h.setOnClickListener(new View.OnClickListener(this) {
             public final f1d b;
 

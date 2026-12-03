@@ -127,10 +127,10 @@ public abstract class q23 {
                 case 2:
                     return qf6.a0(null, null, 2131751679, b(treeSet));
                 case 3:
-                    return qf6.M0(2131743295, null);
+                    return qf6.M0(2131743294, null);
                 case 4:
                 case 5:
-                    return qf6.M0(2131743297, null);
+                    return qf6.M0(2131743296, null);
                 case 6:
                     return qf6.M0(2131751685, null);
             }

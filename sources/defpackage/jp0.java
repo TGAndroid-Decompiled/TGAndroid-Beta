@@ -215,7 +215,7 @@ public final class jp0 extends x45 implements as7 {
         this.d0.clear();
         this.d0.add(new ka(14, false));
         if (this.U != null) {
-            this.d0.add(new ip0(16, qf6.M0(2131744536, null)));
+            this.d0.add(new ip0(16, qf6.M0(2131744535, null)));
             this.d0.add(new ka(0, false));
             this.d0.add(new ka(2, false));
             if (this.U.prepaid_giveaways.size() > 0) {

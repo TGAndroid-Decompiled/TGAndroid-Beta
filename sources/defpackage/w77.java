@@ -24,24 +24,25 @@ public final class w77 extends FrameLayout {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
+        md2 cell;
         ImageReceiver photoImage;
         t18 t18Var = this.d;
         x77 x77Var = t18Var.t0;
         if (view == t18Var.y0) {
-            md2 q = e87.q(t18Var);
+            cell = t18Var.getCell();
             int i = 0;
-            if (q == null || (photoImage = q.getPhotoImage()) == null) {
+            if (cell == null || (photoImage = cell.getPhotoImage()) == null) {
                 return false;
             }
             Matrix matrix = this.a;
             matrix.reset();
             float max = Math.max(photoImage.N0 / t18Var.A0, photoImage.O0 / t18Var.B0);
             matrix.postScale((t18Var.A0 / t18Var.y0.getWidth()) * max, (t18Var.B0 / t18Var.y0.getHeight()) * max);
-            matrix.postTranslate((photoImage.r() + (q.getX() + x77Var.getX())) - ((t18Var.A0 * max) / 2.0f), (photoImage.s() + (q.getY() + x77Var.getY())) - ((t18Var.B0 * max) / 2.0f));
+            matrix.postTranslate((photoImage.r() + (cell.getX() + x77Var.getX())) - ((t18Var.A0 * max) / 2.0f), (photoImage.s() + (cell.getY() + x77Var.getY())) - ((t18Var.B0 * max) / 2.0f));
             t18Var.y0.setTransform(matrix);
             canvas.save();
             this.c.rewind();
-            pl.P.set(q.getX() + x77Var.getX() + photoImage.L0, q.getY() + x77Var.getY() + photoImage.M0, photoImage.w() + q.getX() + x77Var.getX(), photoImage.x() + q.getY() + x77Var.getY());
+            pl.P.set(cell.getX() + x77Var.getX() + photoImage.L0, cell.getY() + x77Var.getY() + photoImage.M0, photoImage.w() + cell.getX() + x77Var.getX(), photoImage.x() + cell.getY() + x77Var.getY());
             while (true) {
                 int[] iArr = photoImage.X0;
                 int length = iArr.length;

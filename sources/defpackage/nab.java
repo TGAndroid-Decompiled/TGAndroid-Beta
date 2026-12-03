@@ -323,7 +323,7 @@ public class nab extends ly0 implements as7 {
         int i4 = wtb.Ej;
         uub.R(r7Var2, wtb.f0(wtb.v0(i4, this.H0), 1, -1), null, uub.M(i4), this.H0);
         this.b.addView(this.n1, sye.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
-        this.n1.e(1, 2131232371, qf6.M0(2131744487, null));
+        this.n1.e(1, 2131232371, qf6.M0(2131744486, null));
         this.n1.e(2, 2131232211, qf6.M0(2131751719, null));
         this.n1.setOnClickListener(new x9b(this, (byte) 1));
         this.n1.setDelegate(new y9b(this));
@@ -719,7 +719,7 @@ public class nab extends ly0 implements as7 {
                             this.q1.setVisibility(0);
                             this.p1.setBackground(null);
                             J0(null, null, -1);
-                            this.q1.b(qf6.M0(2131743504, null), new x9b(this, (byte) 8), false);
+                            this.q1.b(qf6.M0(2131743503, null), new x9b(this, (byte) 8), false);
                             return;
                         }
                     }
@@ -753,14 +753,14 @@ public class nab extends ly0 implements as7 {
                     if (z4) {
                         i6 = 2131746024;
                     } else {
-                        i6 = 2131745257;
+                        i6 = 2131745256;
                     }
                     M0 = qf6.M0(i6, null);
                 } else {
                     if (z4) {
                         i3 = 2131746023;
                     } else {
-                        i3 = 2131745256;
+                        i3 = 2131745255;
                     }
                     M0 = qf6.M0(i3, null);
                 }
@@ -951,7 +951,7 @@ public class nab extends ly0 implements as7 {
             this.t1.setVisibility(0);
             this.u1.setVisibility(0);
         } else if (this.R1 != null && ((tL_messages_stickerSet = this.I1) == null || !tL_messages_stickerSet.set.masks)) {
-            this.t1.setText(qf6.M0(2131745302, null));
+            this.t1.setText(qf6.M0(2131745301, null));
             float f2 = min;
             this.v1.setLayoutParams(sye.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
             this.w1.setLayoutParams(sye.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));

@@ -85,6 +85,6 @@ public final class eb3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(qf6.a0("formatDateAtTime", null, 2131742325, qf6.D0().p0().format(date), qf6.D0().o0().format(date)), false);
+        this.a.l(qf6.a0("formatDateAtTime", null, 2131742324, qf6.D0().p0().format(date), qf6.D0().o0().format(date)), false);
     }
 }

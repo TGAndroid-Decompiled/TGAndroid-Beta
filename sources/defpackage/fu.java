@@ -1122,14 +1122,14 @@ public final class fu extends FrameLayout {
         setWillNotDraw(false);
         TextView textView = new TextView(activity);
         textView.setTextColor(-1);
-        en4.u(15.0f, 2131742890, 1, textView, null);
+        en4.u(15.0f, 2131742889, 1, textView, null);
         textView.setGravity(1);
         textView.setTypeface(pl.o());
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 15.0f);
         textView2.setTextColor(-1);
         textView2.setGravity(1);
-        textView2.setText(qf6.M0(2131742891, null));
+        textView2.setText(qf6.M0(2131742890, null));
         addView(textView, sye.d(-1, -2.0f, 3, 0.0f, 24.0f, 0.0f, 0.0f));
         addView(textView2, sye.d(-1, -2.0f, 3, 0.0f, 50.0f, 0.0f, 0.0f));
     }
@@ -1201,7 +1201,7 @@ public final class fu extends FrameLayout {
         this.c = paint2;
         setWillNotDraw(false);
         TextView textView = new TextView(context);
-        en4.u(16.0f, 2131744977, 1, textView, null);
+        en4.u(16.0f, 2131744976, 1, textView, null);
         textView.setTextColor(i);
         textView.setSingleLine(true);
         textView.setGravity(16);

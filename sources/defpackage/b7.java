@@ -187,7 +187,7 @@ public final class b7 implements TextWatcher {
                 }
                 if (xf1Var.r.length() > 0) {
                     String str4 = "https://" + ah7.s1(xf1.b0(xf1Var)).P2 + "/" + xf1Var.r;
-                    String a0 = qf6.a0("UsernameHelpLink", null, 2131743298, str4);
+                    String a0 = qf6.a0("UsernameHelpLink", null, 2131743297, str4);
                     int indexOf = a0.indexOf(str4);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                     if (indexOf >= 0) {

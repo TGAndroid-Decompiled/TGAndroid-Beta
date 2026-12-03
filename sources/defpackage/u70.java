@@ -167,7 +167,7 @@ public final class u70 extends e implements as7 {
         this.f.addView(hj5Var);
         ?? s79Var = new s79(getParentActivity(), null);
         this.a = s79Var;
-        s79Var.c(qf6.M0(2131745074, null), false, true);
+        s79Var.c(qf6.M0(2131745073, null), false, true);
         t70 t70Var = this.a;
         t70Var.e = 0;
         this.f.addView(t70Var);
@@ -191,7 +191,7 @@ public final class u70 extends e implements as7 {
         this.f.addView(t70Var4);
         ?? s79Var5 = new s79(getParentActivity(), null);
         this.e = s79Var5;
-        s79Var5.c(qf6.M0(2131745247, null), false, false);
+        s79Var5.c(qf6.M0(2131745246, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         t70 t70Var5 = this.a;

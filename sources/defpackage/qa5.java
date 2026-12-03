@@ -80,7 +80,7 @@ public final class qa5 implements View.OnClickListener {
                             if (b2 == 0) {
                                 LaunchActivity launchActivity = fd5Var.X1;
                                 if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                                    h2f.c(2131624123, 2131742919, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new zm0((byte) 15));
+                                    h2f.c(2131624123, 2131742918, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new zm0((byte) 15));
                                     return;
                                 }
                                 fd5Var.C1(1, true);

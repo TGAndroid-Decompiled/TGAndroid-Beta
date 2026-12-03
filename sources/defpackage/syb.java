@@ -31,18 +31,18 @@ public final class syb extends e implements as7 {
         ArrayList arrayList2 = b.d;
         if (!z) {
             lfcVar.V();
-            String M0 = qf6.M0(2131743757, null);
+            String M0 = qf6.M0(2131743756, null);
             cec cecVar = new cec(9);
             cecVar.d = -1;
             cecVar.m = M0;
             cecVar.M(this.h);
             arrayList.add(cecVar);
             lfcVar.U();
-            arrayList.add(cec.D(qf6.a0(null, null, 2131743756, b.d(this.n, true))));
+            arrayList.add(cec.D(qf6.a0(null, null, 2131743755, b.d(this.n, true))));
         }
         lfcVar.V();
         if (!z) {
-            arrayList.add(cec.v(qf6.M0(2131743755, null)));
+            arrayList.add(cec.v(qf6.M0(2131743754, null)));
         }
         boolean z3 = true;
         int i = 0;
@@ -129,12 +129,12 @@ public final class syb extends e implements as7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(qf6.M0(2131743753, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131743752, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 20));
         ira a = this.simpleActionBar.C().a(1, 2131232506);
         a.N();
         a.E0 = new p20(this, (byte) 23);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         FrameLayout frameLayout = new FrameLayout(context);
         qfc qfcVar = new qfc(this, new aab(this, (byte) 7), new xoa(this, (byte) 29), null);
         this.a = qfcVar;
@@ -151,7 +151,7 @@ public final class syb extends e implements as7 {
         iw6.d0(this.currentAccount).f2(bf0Var, "RestrictedEmoji", "🌖", "130_130");
         this.b.addView(bf0Var, sye.t(130, 130, 49, 0, 42, 0, 12));
         TextView textView = new TextView(context);
-        textView.setText(qf6.M0(2131743754, null));
+        textView.setText(qf6.M0(2131743753, null));
         uub.X(textView, wtb.y6, this.resourceProvider);
         textView.setTextSize(1, 15.0f);
         this.b.addView(textView, sye.t(-2, -2, 49, 0, 0, 0, 0));

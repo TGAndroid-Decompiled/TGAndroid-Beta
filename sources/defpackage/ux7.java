@@ -53,15 +53,15 @@ public final class ux7 implements jic {
                 stb stbVar = this.f;
                 kx7 kx7Var = new kx7(context, i4, tL_starGiftUnique, stbVar);
                 String M0 = qf6.M0(2131750215, null);
-                String l = gy7.l(j2);
+                String m = gy7.m(j2);
                 String str = this.g;
-                kx7Var.b1(pl.U2(qf6.a0(null, null, 2131749606, str, l)), M0);
+                kx7Var.b1(pl.U2(qf6.a0(null, null, 2131749606, str, m)), M0);
                 String M02 = qf6.M0(2131749488, null);
-                SpannableStringBuilder m = gy7.m(j2);
+                SpannableStringBuilder n = gy7.n(j2);
                 epb epbVar = kx7Var.U1;
-                epbVar.g(M02, m, null, null);
-                gy7.c(kx7Var, j2, gy7.g(tL_starGiftUnique), stbVar);
-                epbVar.g(qf6.M0(2131749493, null), gy7.j(l65Var.b), null, null);
+                epbVar.g(M02, n, null, null);
+                gy7.c(kx7Var, j2, gy7.h(tL_starGiftUnique), stbVar);
+                epbVar.g(qf6.M0(2131749493, null), gy7.k(l65Var.b), null, null);
                 kx7Var.Y0(qf6.M0(2131750215, null));
                 kx7Var.l2 = 2131749568;
                 kx7Var.Z0(l65Var);
@@ -94,15 +94,15 @@ public final class ux7 implements jic {
                     i2 = 2131749483;
                 }
                 int i6 = i2;
-                String l2 = gy7.l(j3);
+                String m2 = gy7.m(j3);
                 String str2 = this.g;
-                kx7Var2.b1(pl.U2(qf6.a0(null, null, i6, str2, l2)), M03);
+                kx7Var2.b1(pl.U2(qf6.a0(null, null, i6, str2, m2)), M03);
                 String M04 = qf6.M0(2131749488, null);
-                SpannableStringBuilder m2 = gy7.m(j3);
+                SpannableStringBuilder n2 = gy7.n(j3);
                 epb epbVar2 = kx7Var2.U1;
-                epbVar2.g(M04, m2, null, null);
-                gy7.c(kx7Var2, j3, gy7.g(tL_starGiftUnique2), stbVar2);
-                epbVar2.g(qf6.M0(2131749493, null), gy7.j(l65Var2.b), null, null);
+                epbVar2.g(M04, n2, null, null);
+                gy7.c(kx7Var2, j3, gy7.h(tL_starGiftUnique2), stbVar2);
+                epbVar2.g(qf6.M0(2131749493, null), gy7.k(l65Var2.b), null, null);
                 gy7.b(kx7Var2, tL_starGiftUnique2);
                 if (bool2.booleanValue()) {
                     i3 = 2131749477;

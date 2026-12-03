@@ -53,7 +53,7 @@ public final class x96 implements Runnable {
                 TLRPC.UserFull userFull = profileActivity.w2;
                 if (userFull != null) {
                     pl.g(u87.h0(userFull.note, false));
-                    c41.b0(profileActivity).i(qf6.M0(2131743831, null)).j();
+                    c41.b0(profileActivity).i(qf6.M0(2131743830, null)).j();
                     return;
                 }
                 return;

@@ -228,7 +228,7 @@ public class ThemeEditorView {
             textView2.setGravity(17);
             textView2.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
             textView2.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-            textView2.setText(qf6.M0(2131745645, null).toUpperCase());
+            textView2.setText(qf6.M0(2131745644, null).toUpperCase());
             textView2.setTypeface(pl.o());
             frameLayout2.addView(textView2, sye.e(-2, -1, 53));
             textView2.setOnClickListener(new View.OnClickListener(this) {
@@ -428,7 +428,7 @@ public class ThemeEditorView {
             textView5.setGravity(17);
             textView5.setBackgroundDrawable(wtb.f0(788529152, 0, -1));
             textView5.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-            textView5.setText(qf6.M0(2131745659, null).toUpperCase());
+            textView5.setText(qf6.M0(2131745658, null).toUpperCase());
             textView5.setTypeface(pl.o());
             linearLayout.addView(textView5, sye.e(-2, -1, 51));
             textView5.setOnClickListener(new View.OnClickListener(this) {

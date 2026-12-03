@@ -18,11 +18,11 @@ public final class tp8 extends FrameLayout {
         TextView textView = new TextView(context);
         uub.Y(textView, uub.g(wtb.G6, 100), stbVar);
         textView.setTextSize(1, 13.0f);
-        ep9.p(textView, 17, null, 2131743495);
+        ep9.p(textView, 17, null, 2131743494);
         linearLayout.addView(textView, sye.t(-1, -2, 0, 16, 17, 17, 16));
         up8 up8Var = new up8(stbVar, context, false);
         this.b = up8Var;
-        String M0 = qf6.M0(2131743496, null);
+        String M0 = qf6.M0(2131743495, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "d ").setSpan(new no2(0, context.getDrawable(2131232317)), 0, 1, 0);
         spannableStringBuilder.append((CharSequence) M0);

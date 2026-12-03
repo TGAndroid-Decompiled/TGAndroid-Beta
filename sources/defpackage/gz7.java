@@ -136,7 +136,7 @@ public final class gz7 extends lb9 implements ls3 {
             if (this.w) {
                 M0 = qf6.M0(2131752562, null).toUpperCase();
             } else {
-                M0 = qf6.M0(2131743895, null);
+                M0 = qf6.M0(2131743894, null);
             }
             M2 = pl.M(28.0f);
             textPaint4 = N;

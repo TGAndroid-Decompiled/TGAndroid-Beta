@@ -128,11 +128,11 @@ public final class hzc extends e {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        String M0 = qf6.M0(2131742717, null);
+        String M0 = qf6.M0(2131742716, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131742716, null);
-        a10.u(null, 2131742697, alertDialog$Builder, null);
+        qdVar.U = qf6.M0(2131742715, null);
+        a10.u(null, 2131742696, alertDialog$Builder, null);
     }
 
     public final void c0() {
@@ -193,9 +193,9 @@ public final class hzc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         qd qdVar = alertDialog$Builder.a;
-                        qdVar.S = qf6.M0(2131742717, null);
-                        qdVar.U = qf6.M0(2131742716, null);
-                        alertDialog$Builder.j(qf6.M0(2131742697, null), null);
+                        qdVar.S = qf6.M0(2131742716, null);
+                        qdVar.U = qf6.M0(2131742715, null);
+                        alertDialog$Builder.j(qf6.M0(2131742696, null), null);
                         alertDialog$Builder.o();
                     } else if (!Arrays.equals(bArr, this.s)) {
                         try {
@@ -227,8 +227,8 @@ public final class hzc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         qd qdVar2 = alertDialog$Builder2.a;
-                        qdVar2.S = qf6.M0(2131742499, null);
-                        qdVar2.U = qf6.M0(2131742498, null);
+                        qdVar2.S = qf6.M0(2131742498, null);
+                        qdVar2.U = qf6.M0(2131742497, null);
                         alertDialog$Builder2.n(frameLayout);
                         alertDialog$Builder2.j(qf6.M0(2131747545, null), null);
                         alertDialog$Builder2.o();
@@ -331,9 +331,9 @@ public final class hzc extends e {
         textView.setGravity(1);
         uub.X(textView, i2, this.resourceProvider);
         if (this.s != null) {
-            i = 2131742639;
+            i = 2131742638;
         } else {
-            i = 2131742729;
+            i = 2131742728;
         }
         textView.setText(qf6.M0(i, null));
         linearLayout.addView(textView, sye.t(-1, -2, 1, 32, 0, 32, 10));
@@ -346,9 +346,9 @@ public final class hzc extends e {
         byte[] bArr = this.s;
         oa6 oa6Var2 = this.h;
         if (bArr != null) {
-            oa6Var2.setText(pl.P2(qf6.M0(2131742760, null), -1, 0, new gzc(this, (byte) 0), null));
+            oa6Var2.setText(pl.P2(qf6.M0(2131742759, null), -1, 0, new gzc(this, (byte) 0), null));
         } else {
-            oa6Var2.setText(qf6.V(null, null, 2131742725, 12));
+            oa6Var2.setText(qf6.V(null, null, 2131742724, 12));
         }
         linearLayout.addView(this.h, sye.t(-1, -2, 1, 32, 0, 32, 8));
         twc twcVar = new twc(context, new CharSequence[]{qf6.G(12, "WalletPhraseWords", new Object[0]), qf6.G(24, "WalletPhraseWords", new Object[0])}, new bn9(this, (byte) 28), this.resourceProvider);
@@ -367,7 +367,7 @@ public final class hzc extends e {
         b61 b61Var = new b61(this.resourceProvider, context, true);
         this.d = b61Var;
         b61Var.f();
-        this.d.setText(qf6.M0(2131742728, null));
+        this.d.setText(qf6.M0(2131742727, null));
         this.d.setEnabled(false);
         this.d.setOnClickListener(new View.OnClickListener(this) {
             public final hzc b;

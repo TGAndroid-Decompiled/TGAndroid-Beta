@@ -142,17 +142,17 @@ public final class t75 implements jic {
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar2.q(wallettransaction.fee, true);
                         if (TextUtils.isEmpty(q)) {
-                            V = qf6.V(null, null, 2131742754, r);
+                            V = qf6.V(null, null, 2131742753, r);
                         } else {
-                            V = qf6.V(null, null, 2131742753, r, q);
+                            V = qf6.V(null, null, 2131742752, r, q);
                         }
                         textView.setText(V);
                     } else if (cVar2.A() < s85Var.c) {
                         iArr[0] = 2;
-                        textView.setText(qf6.M0(2131742700, null));
+                        textView.setText(qf6.M0(2131742699, null));
                     } else {
                         iArr[0] = 3;
-                        textView.setText(qf6.M0(2131742542, null));
+                        textView.setText(qf6.M0(2131742541, null));
                         if (str9 != null) {
                             t85.m("widget preview", str9);
                         }

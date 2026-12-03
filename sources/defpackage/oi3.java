@@ -970,7 +970,7 @@ public abstract class oi3 extends FrameLayout implements as7, ta4 {
         if (H) {
             arrayList2 = arrayList4;
             if (xbbVar.L(ygc.h(i2).e())) {
-                String M02 = qf6.M0(2131743439, null);
+                String M02 = qf6.M0(2131743438, null);
                 if (M02.indexOf("…") > 0) {
                     SpannableStringBuilder spannableStringBuilder = this.j0;
                     if (spannableStringBuilder == null) {

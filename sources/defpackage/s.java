@@ -49,11 +49,11 @@ public final class s implements View.OnLongClickListener {
                     z = false;
                 }
                 dy5 I = dy5.I(b1Var.c, stbVar, b1Var.y2);
-                I.l(2131231515, qf6.M0(2131745296, null), new a(b1Var, (byte) 4), !z);
+                I.l(2131231515, qf6.M0(2131745295, null), new a(b1Var, (byte) 4), !z);
                 if (z) {
-                    i = 2131745227;
+                    i = 2131745226;
                 } else {
-                    i = 2131745572;
+                    i = 2131745571;
                 }
                 I.b(2131232085, qf6.M0(i, null), new bw6(b1Var, context, stbVar, (byte) 6), false);
                 I.c0();

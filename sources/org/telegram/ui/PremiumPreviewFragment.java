@@ -376,7 +376,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         arrayList.add(new zq8(22, 2131232593, qf6.M0(2131746675, null), qf6.M0(2131746674, null)));
         arrayList.add(new zq8(23, 2131232589, qf6.M0(2131746701, null), qf6.M0(2131746700, null)));
         arrayList.add(new zq8(26, 2131231865, qf6.M0(2131746716, null), qf6.M0(2131746715, null)));
-        arrayList.add(new zq8(28, 2131231150, qf6.M0(2131743889, null), qf6.M0(2131746733, null)));
+        arrayList.add(new zq8(28, 2131231150, qf6.M0(2131743888, null), qf6.M0(2131746733, null)));
         arrayList.add(new zq8(38, 2131231862, qf6.M0(2131746725, null), qf6.M0(2131746724, null)));
         arrayList.add(new zq8(39, 2131232313, qf6.M0(2131746684, null), qf6.M0(2131746683, null)));
         arrayList.add(new zq8(41, 2131231175, qf6.M0(2131746694, null), qf6.M0(2131746693, null)));

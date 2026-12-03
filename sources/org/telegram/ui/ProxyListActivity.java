@@ -84,7 +84,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements as
         this.b.setOnItemClickListener(new vj4(this, (byte) 27));
         this.b.setOnItemLongClickListener(new n29(this));
         hra z = this.simpleActionBar.z();
-        z.b(1, 2131232371, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131744487, null));
+        z.b(1, 2131232371, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131744486, null));
         z.b(0, 2131232116, null, null, pl.M(54.0f), null).setContentDescription(qf6.M0(2131751555, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new o38(this, context, (byte) 1));
         return this.fragmentView;

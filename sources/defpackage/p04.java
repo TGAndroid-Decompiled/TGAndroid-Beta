@@ -238,7 +238,7 @@ public class p04 extends ly0 implements as7 {
                 }
                 e07 e07Var = this.u1;
                 e07Var.b = i;
-                e07Var.o(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
+                e07Var.n(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
             } else {
                 uwVar.C0(E);
             }

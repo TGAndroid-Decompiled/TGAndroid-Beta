@@ -37,7 +37,7 @@ public final class gn2 extends bec {
         bf0 bf0Var = hn2Var.b;
         er5 er5Var = null;
         if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(qf6.M0(2131742811, null));
+            textView2.setText(qf6.M0(2131742810, null));
         } else {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
             int indexOf = nftitem.name.indexOf(35);
@@ -49,7 +49,7 @@ public final class gn2 extends bec {
         String b2 = hn2.b(nftitem, "Model");
         String b3 = hn2.b(nftitem, "Backdrop");
         if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(qf6.V(null, null, 2131742809, b2, b3));
+            textView.setText(qf6.V(null, null, 2131742808, b2, b3));
         } else {
             textView.setText(nftitem.description);
         }

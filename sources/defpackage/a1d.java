@@ -82,26 +82,26 @@ public final class a1d extends LinearLayout {
         CharSequence charSequence = null;
         TextView textView2 = this.b;
         if (!z2) {
-            textView2.setText(qf6.a0(null, null, 2131742612, b));
-            op8.x(textView, wtb.z6, stbVar, null, 2131742611);
+            textView2.setText(qf6.a0(null, null, 2131742611, b));
+            op8.x(textView, wtb.z6, stbVar, null, 2131742610);
         } else {
-            textView2.setText(qf6.V(null, null, 2131742576, c.x(c1d.d(j2))));
+            textView2.setText(qf6.V(null, null, 2131742575, c.x(c1d.d(j2))));
             if (z) {
-                op8.x(textView, wtb.z6, stbVar, null, 2131742569);
+                op8.x(textView, wtb.z6, stbVar, null, 2131742568);
             } else {
                 uub.X(textView, wtb.lk, stbVar);
-                textView.setText(qf6.V(null, null, 2131742613, b, c1d.c(c1d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
+                textView.setText(qf6.V(null, null, 2131742612, b, c1d.c(c1d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
             }
         }
         if (walletstakinginfo.halted) {
-            charSequence = qf6.M0(2131742598, null);
+            charSequence = qf6.M0(2131742597, null);
         } else if (z2) {
             if (walletstakinginfo.deposits_closed) {
-                charSequence = qf6.M0(2131742609, null);
+                charSequence = qf6.M0(2131742608, null);
             } else if (!z) {
                 long max = Math.max(0L, j - 1060000000);
                 if (max >= 1000000000) {
-                    charSequence = pl.I2(pl.P2(qf6.M0(2131742599, null), wtb.Fi, 0, this.e, stbVar), c1d.c(c1d.j(walletstakinginfo.apr, max)), "%1$s");
+                    charSequence = pl.I2(pl.P2(qf6.M0(2131742598, null), wtb.Fi, 0, this.e, stbVar), c1d.c(c1d.j(walletstakinginfo.apr, max)), "%1$s");
                 }
             }
         }

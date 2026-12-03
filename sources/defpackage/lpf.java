@@ -104,7 +104,7 @@ public final class lpf implements ks2, fea, w8c, l61, h38, mkb, rt3, glc, dad, z
                 return;
             }
             bb4 bb4Var = null;
-            nxdVar.b.k().b = null;
+            nxdVar.b.j().b = null;
             if (z) {
                 eye eyeVar = azdVar.B;
                 if (eyeVar == null) {

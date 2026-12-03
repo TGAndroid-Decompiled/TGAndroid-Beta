@@ -198,7 +198,7 @@ public final class u96 extends e {
         if (!z2) {
             i = 2131751710;
         } else {
-            i = 2131745659;
+            i = 2131745658;
         }
         braVar.B(1, qf6.M0(i, null), null, null);
         o96 o96Var = new o96(this, context);
@@ -232,7 +232,7 @@ public final class u96 extends e {
         textView.setPadding(pl.M(22.0f), 0, pl.M(22.0f), 0);
         this.x.setGravity(16);
         this.x.setTextSize(1, 16.0f);
-        this.x.setHint(qf6.M0(2131743776, null));
+        this.x.setHint(qf6.M0(2131743775, null));
         this.x.setOnClickListener(new sz5(this, context, (byte) 4));
         this.d.setCallback(new k96(this, (byte) 2));
         ArrayList arrayList = this.P;
@@ -249,7 +249,7 @@ public final class u96 extends e {
         o96Var.addView(this.x, sye.o(-1, 50));
         grb grbVar = new grb(12, this.resourceProvider, context);
         this.E = grbVar;
-        grbVar.setText(qf6.M0(2131743777, null));
+        grbVar.setText(qf6.M0(2131743776, null));
         o96Var.addView(this.E);
         hj5 hj5Var2 = new hj5(context);
         this.F = hj5Var2;
@@ -265,14 +265,14 @@ public final class u96 extends e {
         p96Var.setPadding(pl.M(22.0f), 0, pl.M(22.0f), 0);
         this.G.setGravity(16);
         this.G.setTextSize(1, 16.0f);
-        this.G.setHint(qf6.M0(2131743259, null));
+        this.G.setHint(qf6.M0(2131743258, null));
         this.G.setKeyListener(DigitsKeyListener.getInstance("0123456789."));
         this.G.setInputType(2);
         this.G.addTextChangedListener(new q96(this, (byte) 0));
         o96Var.addView(this.G, sye.o(-1, 50));
         grb grbVar2 = new grb(12, this.resourceProvider, context);
         this.H = grbVar2;
-        grbVar2.setText(qf6.M0(2131743260, null));
+        grbVar2.setText(qf6.M0(2131743259, null));
         o96Var.addView(this.H);
         ah7 messagesController = getMessagesController();
         long j = this.b;
@@ -387,7 +387,7 @@ public final class u96 extends e {
             osb osbVar = new osb(context);
             this.J = osbVar;
             uub.h(i4, null, osbVar);
-            this.J.b(qf6.M0(2131745735, null), false);
+            this.J.b(qf6.M0(2131745734, null), false);
             uub.X(this.J.getTextView(), wtb.p7, null);
             this.J.setOnClickListener(new oe5(this, (byte) 18));
             o96Var.addView(this.J);

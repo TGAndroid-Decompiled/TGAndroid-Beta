@@ -144,7 +144,7 @@ public final class rg implements qic {
                         TLRPC.User X1 = ah7.s1(q0bVar.a).X1(l);
                         TLRPC.UserFull Y1 = ah7.s1(q0bVar.a).Y1(l.longValue());
                         if (Y1 != null && (disallowedGiftsSettings = Y1.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                            a10.v(qf6.a0(null, null, 2131743381, vh3.s(l.longValue())), new c41(l05VarArr[0].c, q0bVar.H0), 2131624012, 36);
+                            a10.v(qf6.a0(null, null, 2131743380, vh3.s(l.longValue())), new c41(l05VarArr[0].c, q0bVar.H0), 2131624012, 36);
                             return;
                         } else if (Y1 == null && X1 != null) {
                             TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
@@ -227,9 +227,9 @@ public final class rg implements qic {
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
                         int i17 = wtb.r5;
-                        q0bVar.W0(linearLayout2, 2131232368, 14, i17, qf6.M0(2131745208, null), true);
-                        q0bVar.W0(linearLayout2, 2131231961, 15, wtb.Fi, qf6.M0(2131742829, null), true);
-                        q0bVar.W0(linearLayout2, 2131231834, 14, i17, qf6.M0(2131742805, null), false);
+                        q0bVar.W0(linearLayout2, 2131232368, 14, i17, qf6.M0(2131745207, null), true);
+                        q0bVar.W0(linearLayout2, 2131231961, 15, wtb.Fi, qf6.M0(2131742828, null), true);
+                        q0bVar.W0(linearLayout2, 2131231834, 14, i17, qf6.M0(2131742804, null), false);
                         linearLayout.addView(linearLayout2, sye.t(-2, -2, 1, 0, 7, 0, 3));
                         q0bVar.r3 = true;
                         ji2 ji2Var = new ji2(1, q0bVar.H0, q0bVar.getContext());

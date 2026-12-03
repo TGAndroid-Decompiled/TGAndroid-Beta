@@ -2086,7 +2086,7 @@ public class nh3 extends hg0 implements ccb, ptb {
                         }
                         TLRPC.User user2 = this.g2;
                         if (user2.self) {
-                            sb.append(qf6.M0(2131745614, null));
+                            sb.append(qf6.M0(2131745613, null));
                         } else {
                             sb.append(jx2.m(0, user2.first_name, user2.last_name));
                         }

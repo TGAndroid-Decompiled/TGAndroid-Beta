@@ -118,7 +118,7 @@ public abstract class k55 {
             return true;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) qf6.M0(2131742406, null));
+        spannableStringBuilder.append((CharSequence) qf6.M0(2131742405, null));
         spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) pl.U2(qf6.M0(2131751257, null)));
         spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) pl.U2(qf6.M0(2131751256, null)));
         spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) qf6.M0(2131751255, null));

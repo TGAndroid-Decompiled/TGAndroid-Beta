@@ -412,9 +412,9 @@ public final class tt implements qic {
                                 b31Var.a.setImageDrawable(tx3.f("🎲"));
                             }
                         }
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744877, null));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(qf6.M0(2131744876, null));
                         spannableStringBuilder2.append((CharSequence) f5b.K0(j));
-                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) y51.b(qf6.M0(2131744875, null), new kca(cw1Var3, y0Var, (byte) 16), cw1Var3.getResourceProvider(), null));
+                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) y51.b(qf6.M0(2131744874, null), new kca(cw1Var3, y0Var, (byte) 16), cw1Var3.getResourceProvider(), null));
                         pl.D2(b31Var.b);
                         x51 x51Var = new x51(cw1Var3.getContext());
                         b31Var.b = x51Var;
@@ -430,7 +430,7 @@ public final class tt implements qic {
                         b31Var.b.setSingleLine(false);
                         b31Var.b.setMaxLines(2);
                         s31 s31Var = new s31(cw1Var3.getResourceProvider(), cw1Var3.getContext(), true);
-                        s31Var.e(qf6.M0(2131744876, null));
+                        s31Var.e(qf6.M0(2131744875, null));
                         s31Var.b = new hwa(y0Var, j, (byte) 0);
                         b31Var.setButton(s31Var);
                         c41.b0(cw1Var3).b(b31Var, 2750).j();

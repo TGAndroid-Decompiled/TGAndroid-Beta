@@ -163,7 +163,7 @@ public final class uv5 extends e implements as7 {
         t8 t8Var = new t8(this, context);
         this.n = t8Var;
         d5f.b(t8Var, 0.02f, 1.2f);
-        this.n.setText(qf6.M0(2131744552, null));
+        this.n.setText(qf6.M0(2131744551, null));
         this.n.setGravity(17);
         this.n.setTypeface(pl.o());
         this.n.setTextSize(1, 15.0f);

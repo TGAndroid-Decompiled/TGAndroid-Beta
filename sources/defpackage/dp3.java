@@ -766,16 +766,16 @@ public final class dp3 implements dq3 {
         if (!DictationAsr.Q(new long[2])) {
             concat = null;
         } else {
-            concat = " ".concat(qf6.a0(null, null, 2131744967, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d)))));
+            concat = " ".concat(qf6.a0(null, null, 2131744966, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d)))));
         }
         if (z || !TextUtils.equals(concat, this.m0)) {
             this.m0 = concat;
             d dVar = this.f;
             if (concat == null) {
-                dVar.d(qf6.M0(2131744952, null));
+                dVar.d(qf6.M0(2131744951, null));
                 return;
             }
-            String M0 = qf6.M0(2131744966, null);
+            String M0 = qf6.M0(2131744965, null);
             ChatActivityEnterView chatActivityEnterView = dVar.a;
             chatActivityEnterView.V1("", true);
             wy1 wy1Var = chatActivityEnterView.F0;
@@ -838,7 +838,7 @@ public final class dp3 implements dq3 {
         this.Q = 0.0f;
         pl.f3(this.u0, 460L);
         this.w.setStopMode(false);
-        this.w.e(qf6.M0(2131744964, null), false);
+        this.w.e(qf6.M0(2131744963, null), false);
         wy1 wy1Var2 = dVar.a.F0;
         wy1Var2.setSelection(wy1Var2.length());
         if (!this.p0) {
@@ -888,9 +888,9 @@ public final class dp3 implements dq3 {
             this.W = SystemClock.uptimeMillis();
             sp3 sp3Var = this.w;
             if (ao3Var.d) {
-                a0 = qf6.M0(2131744963, null);
+                a0 = qf6.M0(2131744962, null);
             } else {
-                a0 = qf6.a0(null, null, 2131744976, ao3Var.a());
+                a0 = qf6.a0(null, null, 2131744975, ao3Var.a());
             }
             sp3Var.e(a0, true);
             this.F.a();

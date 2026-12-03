@@ -185,7 +185,7 @@ public final class f51 extends nfc implements as7 {
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.f = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         g0(false);
         this.a.addOnLayoutChangeListener(new hx0(this, (byte) 1));
         this.a.j(new y(this, (byte) 10));
@@ -509,7 +509,7 @@ public final class f51 extends nfc implements as7 {
         if (h0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743474, null);
+                String M0 = qf6.M0(2131743473, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131752690, null);

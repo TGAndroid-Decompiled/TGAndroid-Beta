@@ -194,7 +194,7 @@ public final class vj3 extends fd9 {
             i3 = 0;
         }
         sl3Var.e.a((i9 > y3 || (i3 - sl3Var.O) + pl.M(5.0f) < rl3Var.a.getPaddingTop()) ? true : true, true);
-        if (i2 != 0 && (vs3Var = sl3Var.q4) != null && Build.VERSION.SDK_INT >= 31) {
+        if (i2 != 0 && (vs3Var = sl3Var.r4) != null && Build.VERSION.SDK_INT >= 31) {
             vs3Var.f(i, i2);
         }
     }

@@ -96,7 +96,7 @@ public final class yu7 extends e implements t42, as7 {
             str = str.substring(0, lastIndexOf);
         }
         if (TextUtils.isEmpty(str) && document != null) {
-            return qf6.a0("SoundNameEmpty", null, 2131744991, qf6.u(document.date, true));
+            return qf6.a0("SoundNameEmpty", null, 2131744990, qf6.u(document.date, true));
         }
         return str;
     }
@@ -160,7 +160,7 @@ public final class yu7 extends e implements t42, as7 {
             this.simpleActionBar.addView(this.K.e, sye.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
         hra z = this.simpleActionBar.z();
-        z.c(2, 2131232173, pl.M(54.0f), qf6.M0(2131745172, null));
+        z.c(2, 2131232173, pl.M(54.0f), qf6.M0(2131745171, null));
         z.c(1, 2131232116, pl.M(54.0f), qf6.M0(2131751555, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;

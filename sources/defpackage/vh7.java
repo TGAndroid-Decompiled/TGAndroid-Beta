@@ -9,6 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.p;
@@ -77,10 +78,10 @@ public final class vh7 implements Runnable {
         if (tL_error == null) {
             TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
-            String a0 = qf6.a0("RestoreEmailSent", null, 2131745792, tL_auth_passwordRecovery.email_pattern);
+            String a0 = qf6.a0("RestoreEmailSent", null, 2131745791, tL_auth_passwordRecovery.email_pattern);
             qd qdVar = alertDialog$Builder.a;
             qdVar.U = a0;
-            qdVar.S = qf6.M0(2131745790, null);
+            qdVar.S = qf6.M0(2131745789, null);
             alertDialog$Builder.j(qf6.M0(2131747545, null), new rq6(b68Var, tL_auth_passwordRecovery, (byte) 15));
             Dialog showDialog = b68Var.showDialog(qdVar);
             if (showDialog != null) {
@@ -105,6 +106,7 @@ public final class vh7 implements Runnable {
     }
 
     private final void i() {
+        int i;
         q58 q58Var = (q58) this.b;
         byte[] bArr = (byte[]) this.c;
         String str = (String) this.d;
@@ -140,16 +142,18 @@ public final class vh7 implements Runnable {
             tL_secureSecretSettings.secure_secret_id = b68Var.c1;
             passwordinputsettings.flags |= 4;
         }
-        ConnectionsManager.getInstance(b68.z0(b68Var)).sendRequest(updatepasswordsettings, new n58(q58Var, (byte) 0));
+        i = ((e) b68Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(updatepasswordsettings, new n58(q58Var, (byte) 0));
     }
 
     private final void j() {
         int i;
         int i2;
+        int i3;
         x58 x58Var = (x58) this.b;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
         TL_account.verifyPhone verifyphone = (TL_account.verifyPhone) this.d;
-        int i3 = x58Var.M;
+        int i4 = x58Var.M;
         b68 b68Var = x58Var.R;
         b68Var.A1();
         x58Var.K = false;
@@ -160,19 +164,20 @@ public final class vh7 implements Runnable {
             return;
         }
         x58Var.L = tL_error.text;
-        if ((i3 == 3 && ((i2 = x58Var.N) == 4 || i2 == 2)) || ((i3 == 2 && ((i = x58Var.N) == 4 || i == 3)) || (i3 == 4 && x58Var.N == 2))) {
+        if ((i4 == 3 && ((i3 = x58Var.N) == 4 || i3 == 2)) || ((i4 == 2 && ((i = x58Var.N) == 4 || i == 3)) || (i4 == 4 && x58Var.N == 2))) {
             x58Var.p();
         }
-        if (i3 == 2) {
+        if (i4 == 2) {
             pl.A3(true);
             es7.e().a(x58Var, es7.j4);
-        } else if (i3 == 3) {
+        } else if (i4 == 3) {
             pl.z3(true);
             es7.e().a(x58Var, es7.k4);
         }
         x58Var.J = true;
-        if (i3 != 3) {
-            rj.c0(b68.m0(b68Var), tL_error, b68Var, verifyphone, new Object[0]);
+        if (i4 != 3) {
+            i2 = ((e) b68Var).currentAccount;
+            rj.c0(i2, tL_error, b68Var, verifyphone, new Object[0]);
         }
         b68Var.Q1(true, false);
         if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
@@ -183,12 +188,12 @@ public final class vh7 implements Runnable {
             }
             return;
         }
-        int i4 = 0;
+        int i5 = 0;
         while (true) {
             EditTextBoldCursor[] editTextBoldCursorArr = x58Var.d;
-            if (i4 < editTextBoldCursorArr.length) {
-                editTextBoldCursorArr[i4].setText("");
-                i4++;
+            if (i5 < editTextBoldCursorArr.length) {
+                editTextBoldCursorArr[i5].setText("");
+                i5++;
             } else {
                 editTextBoldCursorArr[0].requestFocus();
                 return;

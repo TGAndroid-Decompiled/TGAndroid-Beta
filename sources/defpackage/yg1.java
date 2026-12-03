@@ -1239,7 +1239,7 @@ public final class yg1 extends e implements as7 {
         a.N();
         a.I = new p20(this, (byte) 1);
         this.O = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         u92 u92Var2 = this.J;
@@ -1408,7 +1408,7 @@ public final class yg1 extends e implements as7 {
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(pl.o());
         uub.X(this.G, wtb.sf, null);
-        this.G.setText(qf6.M0(2131745696, null));
+        this.G.setText(qf6.M0(2131745695, null));
         this.G.setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
         this.H.getContainer().addView(this.G, sye.e(-2, -2, 17));
         this.H.f.add(this.G);

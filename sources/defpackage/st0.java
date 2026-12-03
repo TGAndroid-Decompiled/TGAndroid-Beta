@@ -161,10 +161,10 @@ public final class st0 implements View.OnFocusChangeListener {
             case 19:
                 grb grbVar = ((uwb) obj).d;
                 if (z) {
-                    grbVar.setText(pl.U2(qf6.M0(2131743821, null)));
+                    grbVar.setText(pl.U2(qf6.M0(2131743820, null)));
                     return;
                 } else {
-                    grbVar.setText(pl.U2(qf6.M0(2131743822, null)));
+                    grbVar.setText(pl.U2(qf6.M0(2131743821, null)));
                     return;
                 }
             case 20:

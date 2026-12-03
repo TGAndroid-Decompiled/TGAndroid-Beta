@@ -61,7 +61,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
         i76Var.a(new bs2(this, (byte) 0));
         i76Var.a(new bs2(this, (byte) 1));
         i76Var.a(new bs2(this, (byte) 2));
-        eyVar.g();
+        eyVar.f();
         eod.b(this);
         if (Build.VERSION.SDK_INT <= 23) {
             bs2 bs2Var = new bs2();
@@ -175,7 +175,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
 
     @Override
     public void onCreate(Bundle bundle) {
-        this.e.h(bundle);
+        this.e.g(bundle);
         qy2 qy2Var = this.b;
         qy2Var.getClass();
         qy2Var.c = this;
@@ -313,7 +313,7 @@ public abstract class gs2 extends fs2 implements unc, ki5, fz9 {
             i76Var.f(x66.c);
         }
         super.onSaveInstanceState(bundle);
-        this.e.i(bundle);
+        this.e.h(bundle);
     }
 
     @Override

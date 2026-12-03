@@ -1685,7 +1685,7 @@ public class fm1 extends hg0 implements ls3, as7, lo5 {
                 if (((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift.burned) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        zt2.v(null, 2131743519, c41.b0(S), 2131624021, 36);
+                        zt2.v(null, 2131743518, c41.b0(S), 2131624021, 36);
                         return;
                     }
                     return;
@@ -2476,7 +2476,7 @@ public class fm1 extends hg0 implements ls3, as7, lo5 {
                                     }
                                 }
                             } else {
-                                int i10 = 2131745087;
+                                int i10 = 2131745086;
                                 if (b == 7) {
                                     cm1 cm1Var2 = this.g1;
                                     if (cm1Var2 != null) {
@@ -2489,15 +2489,15 @@ public class fm1 extends hg0 implements ls3, as7, lo5 {
                                         if (messageAction2 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest = (TLRPC.TL_messageActionNoForwardsRequest) messageAction2;
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
-                                                i10 = 2131745098;
+                                                i10 = 2131745097;
                                             }
                                             String M02 = qf6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
-                                                i4 = 2131745099;
+                                                i4 = 2131745098;
                                             } else {
-                                                i4 = 2131745088;
+                                                i4 = 2131745087;
                                             }
-                                            rj.s0(eVar2, M02, qf6.M0(i4, null), qf6.M0(2131745104, null), false, new Runnable(this) {
+                                            rj.s0(eVar2, M02, qf6.M0(i4, null), qf6.M0(2131745103, null), false, new Runnable(this) {
                                                 public final fm1 b;
 
                                                 {
@@ -2533,15 +2533,15 @@ public class fm1 extends hg0 implements ls3, as7, lo5 {
                                         if (messageAction3 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest2 = (TLRPC.TL_messageActionNoForwardsRequest) messageAction3;
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
-                                                i10 = 2131745098;
+                                                i10 = 2131745097;
                                             }
                                             String M03 = qf6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
-                                                i3 = 2131745097;
+                                                i3 = 2131745096;
                                             } else {
-                                                i3 = 2131745086;
+                                                i3 = 2131745085;
                                             }
-                                            rj.s0(eVar, M03, qf6.M0(i3, null), qf6.M0(2131745104, null), false, new Runnable(this) {
+                                            rj.s0(eVar, M03, qf6.M0(i3, null), qf6.M0(2131745103, null), false, new Runnable(this) {
                                                 public final fm1 b;
 
                                                 {

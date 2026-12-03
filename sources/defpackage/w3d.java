@@ -12,7 +12,7 @@ public final class w3d {
     public static void a(Context context, qic qicVar, Runnable runnable) {
         ?? obj = new Object();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = qf6.M0(2131743832, null);
+        String M0 = qf6.M0(2131743831, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         LinearLayout i = ep9.i(context, 1);

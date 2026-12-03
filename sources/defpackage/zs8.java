@@ -397,7 +397,7 @@ public final class zs8 extends lc9 {
                                                 i30 = i34;
                                                 str4 = str3;
                                             }
-                                            qqbVar.u(qf6.M0(2131743577, null), str4, true, i30, true);
+                                            qqbVar.u(qf6.M0(2131743576, null), str4, true, i30, true);
                                         }
                                     } else {
                                         TL_account.Password password2 = privacySettingsActivity2.d;
@@ -461,7 +461,7 @@ public final class zs8 extends lc9 {
                                         str6 = String.format(qf6.D0().y, "%d", Integer.valueOf(this.d.b0.i0()));
                                     }
                                     this.d.getMessagesController().a = this.d.b0.i0();
-                                    qqbVar.u(qf6.M0(2131745264, null), str6, true, 2131232031, false);
+                                    qqbVar.u(qf6.M0(2131745263, null), str6, true, 2131232031, false);
                                 }
                             }
                             qqbVar.h(16, z9, z7);
@@ -483,13 +483,13 @@ public final class zs8 extends lc9 {
                                 }
                                 return;
                             }
-                            uqbVar.f(qf6.M0(2131744049, "SuggestContacts"), this.d.W, false);
+                            uqbVar.f(qf6.M0(2131744048, "SuggestContacts"), this.d.W, false);
                             return;
                         }
-                        uqbVar.f(qf6.M0(2131743935, "SyncContacts"), this.d.U, true);
+                        uqbVar.f(qf6.M0(2131743934, "SyncContacts"), this.d.U, true);
                         return;
                     }
-                    String M05 = qf6.M0(2131745397, "SecretWebPage");
+                    String M05 = qf6.M0(2131745396, "SecretWebPage");
                     if (this.d.getMessagesController().B2 != 1) {
                         z10 = false;
                     }
@@ -502,13 +502,13 @@ public final class zs8 extends lc9 {
                     hj5Var.setText(qf6.M0(2131746485, "PrivacyTitle"));
                     return;
                 } else if (i == 0) {
-                    hj5Var.setText(qf6.M0(2131745395, "SecurityTitle"));
+                    hj5Var.setText(qf6.M0(2131745394, "SecurityTitle"));
                     return;
                 } else if (i == privacySettingsActivity5.E) {
                     hj5Var.setText(qf6.M0(2131751475, "DeleteMyAccount"));
                     return;
                 } else if (i == privacySettingsActivity5.N) {
-                    hj5Var.setText(qf6.M0(2131745408, "SecretChat"));
+                    hj5Var.setText(qf6.M0(2131745407, "SecretChat"));
                     return;
                 } else if (i == privacySettingsActivity5.G) {
                     hj5Var.setText(qf6.M0(2131746566, "PrivacyBots"));
@@ -532,10 +532,10 @@ public final class zs8 extends lc9 {
                 grbVar.setText(qf6.M0(2131749127, "GroupsAndChannelsHelp"));
                 return;
             } else if (i == privacySettingsActivity6.w) {
-                grbVar.setText(qf6.M0(2131745265, "SessionsSettingsInfo"));
+                grbVar.setText(qf6.M0(2131745264, "SessionsSettingsInfo"));
                 return;
             } else if (i == privacySettingsActivity6.O) {
-                grbVar.setText(qf6.M0(2131745396, "SecretWebPageInfo"));
+                grbVar.setText(qf6.M0(2131745395, "SecretWebPageInfo"));
                 return;
             } else if (i == privacySettingsActivity6.J) {
                 grbVar.setText(qf6.M0(2131746565, "PrivacyBotsInfo"));
@@ -544,7 +544,7 @@ public final class zs8 extends lc9 {
                 grbVar.setText(qf6.M0(2131746532, null));
                 return;
             } else if (i == privacySettingsActivity6.M) {
-                grbVar.setText(qf6.M0(2131744047, "SuggestContactsInfo"));
+                grbVar.setText(qf6.M0(2131744046, "SuggestContactsInfo"));
                 return;
             } else if (i == privacySettingsActivity6.y) {
                 grbVar.setText(qf6.M0(2131754155, "ArchiveAndMuteInfo"));
@@ -639,7 +639,7 @@ public final class zs8 extends lc9 {
                                                                         if (i != i16) {
                                                                             i17 = this.d.contactsDeleteRow;
                                                                             if (i == i17) {
-                                                                                osbVar.b(qf6.M0(2131743933, "SyncContactsDelete"), true);
+                                                                                osbVar.b(qf6.M0(2131743932, "SyncContactsDelete"), true);
                                                                             }
                                                                         } else {
                                                                             int i37 = mka.k0;
@@ -687,7 +687,7 @@ public final class zs8 extends lc9 {
                                                                 this.d.R = false;
                                                             }
                                                         } else {
-                                                            osbVar.b(qf6.M0(2131743874, "TelegramPassport"), true);
+                                                            osbVar.b(qf6.M0(2131743873, "TelegramPassport"), true);
                                                         }
                                                     } else {
                                                         if (privacySettingsActivity16.getContactsController().t(8)) {
@@ -811,7 +811,7 @@ public final class zs8 extends lc9 {
             }
             z9 = z6;
         } else {
-            osbVar.b(qf6.M0(2131742453, "WebSessionsTitle"), false);
+            osbVar.b(qf6.M0(2131742452, "WebSessionsTitle"), false);
         }
         osbVar.r = z9;
         osbVar.E = b;

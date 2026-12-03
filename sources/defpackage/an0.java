@@ -121,9 +121,9 @@ public final class an0 extends n7 {
                 }
                 lva lvaVar = jk5Var.y.d;
                 if (TextUtils.isEmpty(jk5Var.r)) {
-                    i = 2131742460;
-                } else {
                     i = 2131742459;
+                } else {
+                    i = 2131742458;
                 }
                 lvaVar.setText(qf6.M0(i, null));
                 return;
@@ -263,9 +263,9 @@ public final class an0 extends n7 {
                     pl.f3(sc5Var, 500L);
                     lva lvaVar = jk5Var.y.d;
                     if (TextUtils.isEmpty(obj4)) {
-                        i = 2131742460;
-                    } else {
                         i = 2131742459;
+                    } else {
+                        i = 2131742458;
                     }
                     lvaVar.setText(qf6.M0(i, null));
                 }

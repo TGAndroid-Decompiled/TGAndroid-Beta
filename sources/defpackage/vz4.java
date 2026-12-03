@@ -77,7 +77,7 @@ public final class vz4 implements View.OnClickListener {
                 vo7 vo7Var = (vo7) this.c;
                 stb stbVar2 = (stb) this.d;
                 if (pl.g(((JSONObject) this.b).optString("text"))) {
-                    new c41(vo7Var.E, stbVar2).i(qf6.M0(2131742624, null)).j();
+                    new c41(vo7Var.E, stbVar2).i(qf6.M0(2131742623, null)).j();
                     return;
                 }
                 return;
@@ -222,7 +222,7 @@ public final class vz4 implements View.OnClickListener {
                 ((a8) this.c).performHapticFeedback(3);
                 c41 Y = c41.Y();
                 if (Y != null) {
-                    Y.Q(2131624056, 36, pl.P2(qf6.M0(2131745646, null), -1, 0, new d78(ib8Var2, hibVar, (byte) 6), null)).j();
+                    Y.Q(2131624056, 36, pl.P2(qf6.M0(2131745645, null), -1, 0, new d78(ib8Var2, hibVar, (byte) 6), null)).j();
                     return;
                 }
                 return;
@@ -235,7 +235,7 @@ public final class vz4 implements View.OnClickListener {
                 stb stbVar3 = (stb) this.d;
                 cx4 cx4Var = oi8Var.h;
                 if (cx4Var == null) {
-                    cx4 cx4Var2 = new cx4(context4, stbVar3, qf6.M0(2131743246, null), oi8Var.f);
+                    cx4 cx4Var2 = new cx4(context4, stbVar3, qf6.M0(2131743245, null), oi8Var.f);
                     oi8Var.h = cx4Var2;
                     cx4Var2.n(new v58(oi8Var, (byte) 25));
                     cx4Var = oi8Var.h;
@@ -446,14 +446,14 @@ public final class vz4 implements View.OnClickListener {
                 TLRPC.Chat M02 = ah7.s1(bt1Var.a).M0(Long.valueOf(-j));
                 if (M02 != null) {
                     if (oe2.V(M02)) {
-                        M0 = qf6.M0(2131743589, null);
+                        M0 = qf6.M0(2131743588, null);
                     } else {
-                        M0 = qf6.M0(2131743587, null);
+                        M0 = qf6.M0(2131743586, null);
                     }
                 } else {
-                    M0 = qf6.M0(2131743588, null);
+                    M0 = qf6.M0(2131743587, null);
                 }
-                c41.b0(bt1Var.c).K(2131624104, pl.U2(M0), qf6.M0(2131743524, null), new cac(bt1Var, zacVar, (byte) 0)).j();
+                c41.b0(bt1Var.c).K(2131624104, pl.U2(M0), qf6.M0(2131743523, null), new cac(bt1Var, zacVar, (byte) 0)).j();
                 m8Var.d(true);
                 return;
             case 26:

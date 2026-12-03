@@ -24,7 +24,7 @@ public final class k54 extends LinearLayout implements ptb {
     public ValueAnimator w;
     public int x;
     public static final int[] y = {2131624295, 2131624293, 2131624294};
-    public static final int[] E = {2131743624, 2131743625, 2131743621};
+    public static final int[] E = {2131743623, 2131743624, 2131743620};
 
     public k54(Context context, stb stbVar) {
         super(context);

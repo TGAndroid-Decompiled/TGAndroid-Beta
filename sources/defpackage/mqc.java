@@ -23,9 +23,9 @@ public final class mqc extends LinearLayout {
             StringBuilder sb = new StringBuilder(text);
             sb.append(", ");
             if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(qf6.M0(2131742933, null));
+                sb.append(qf6.M0(2131742932, null));
             } else {
-                sb.append(qf6.M0(2131742936, null));
+                sb.append(qf6.M0(2131742935, null));
             }
             long callDuration = sharedState.getCallDuration();
             if (callDuration > 0) {

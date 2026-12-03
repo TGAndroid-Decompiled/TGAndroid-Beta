@@ -24,10 +24,10 @@ public final class w46 implements Runnable {
         switch (b) {
             case 0:
                 String str = LaunchActivity.C1;
-                c41.b0(cw1Var).I(2131624222, qf6.M0(2131744635, null), pl.U2(qf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                c41.b0(cw1Var).I(2131624222, qf6.M0(2131744634, null), pl.U2(qf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
             default:
-                c41.b0(cw1Var).I(2131624222, qf6.M0(2131744635, null), pl.U2(qf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                c41.b0(cw1Var).I(2131624222, qf6.M0(2131744634, null), pl.U2(qf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
         }
     }

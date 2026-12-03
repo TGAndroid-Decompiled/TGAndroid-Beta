@@ -97,9 +97,9 @@ public final class z82 implements jic {
                             SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                             CharSequence q = cVar.q(wallettransaction.fee, true);
                             if (TextUtils.isEmpty(q)) {
-                                V = qf6.V(null, null, 2131742754, r);
+                                V = qf6.V(null, null, 2131742753, r);
                             } else {
-                                V = qf6.V(null, null, 2131742753, r, q);
+                                V = qf6.V(null, null, 2131742752, r, q);
                             }
                             textView.setText(V);
                             return;
@@ -107,7 +107,7 @@ public final class z82 implements jic {
                         return;
                     }
                     if (str == null) {
-                        str = qf6.M0(2131742542, null);
+                        str = qf6.M0(2131742541, null);
                         t85.m("preview", str);
                     }
                     c41.d0(str, vo7Var.E, stbVar);

@@ -2,12 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class zh3 extends FrameLayout {
     public e a;
     public FrameLayout b;
-    public a c;
+    public FrameLayout c;
     public mc9 d;
     public s1a e;
     public int f;

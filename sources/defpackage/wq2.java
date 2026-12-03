@@ -220,7 +220,7 @@ public final class wq2 implements tp2 {
             hd0Var.setTranslationX(pl.M(32 - ((i2 - 1) * 12)));
         }
         s31 s31Var = new s31(stbVar, context, true, true);
-        s31Var.e(qf6.M0(2131743524, null));
+        s31Var.e(qf6.M0(2131743523, null));
         s31Var.b = new wt(this, j, (byte) 11);
         s31Var.c = this.i;
         t31Var.setButton(s31Var);

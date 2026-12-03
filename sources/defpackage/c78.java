@@ -31,7 +31,7 @@ public final class c78 implements Runnable {
                     TL_account.Password password = (TL_account.Password) tLObject;
                     pVar.b0 = password;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        rj.u0(pVar.getParentActivity(), qf6.M0(2131743459, null), true);
+                        rj.u0(pVar.getParentActivity(), qf6.M0(2131743458, null), true);
                         return;
                     }
                     TLRPC.PaymentForm paymentForm = pVar.D0;

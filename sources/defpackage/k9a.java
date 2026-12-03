@@ -107,7 +107,7 @@ public abstract class k9a extends FrameLayout implements ptb, as7 {
         frameLayout.addView(textView);
         x8a x8aVar = new x8a(this, getContext(), x73Var);
         this.M = x8aVar;
-        x8aVar.setHint(qf6.M0(2131745549, null));
+        x8aVar.setHint(qf6.M0(2131745548, null));
         frameLayout.addView(x8aVar, sye.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }

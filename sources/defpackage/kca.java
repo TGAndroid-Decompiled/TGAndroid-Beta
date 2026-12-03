@@ -135,7 +135,7 @@ public final class kca implements Runnable {
                 }
                 return;
             case 11:
-                c41.b0(((gna) this.b).f.y1).Q(2131623990, 36, qf6.a0(null, null, 2131742378, ((TLRPC.Chat) this.c).title)).k(true);
+                c41.b0(((gna) this.b).f.y1).Q(2131623990, 36, qf6.a0(null, null, 2131742377, ((TLRPC.Chat) this.c).title)).k(true);
                 return;
             case 12:
                 qna qnaVar = (qna) this.b;
@@ -254,7 +254,7 @@ public final class kca implements Runnable {
             case 19:
                 q0b q0bVar2 = (q0b) this.b;
                 if (!((c3b) this.c).e) {
-                    u31 Q2 = q0bVar2.j().Q(2131624012, 36, qf6.a0(null, null, 2131743517, "NO_BALANCE"));
+                    u31 Q2 = q0bVar2.j().Q(2131624012, 36, qf6.a0(null, null, 2131743516, "NO_BALANCE"));
                     Q2.u = true;
                     Q2.j();
                     return;
@@ -270,7 +270,7 @@ public final class kca implements Runnable {
                 return;
             case 22:
                 q0b q0bVar3 = (q0b) this.b;
-                c41.b0((cw1) this.c).L(2131624034, qf6.M0(2131744737, null), pl.U2(qf6.a0(null, null, 2131744735, vh3.s(q0bVar3.O1))), qf6.M0(2131744736, null), new bxa(q0bVar3, (byte) 10)).k(true);
+                c41.b0((cw1) this.c).L(2131624034, qf6.M0(2131744736, null), pl.U2(qf6.a0(null, null, 2131744734, vh3.s(q0bVar3.O1))), qf6.M0(2131744735, null), new bxa(q0bVar3, (byte) 10)).k(true);
                 return;
             case 23:
                 q0b q0bVar4 = (q0b) this.b;
@@ -294,10 +294,10 @@ public final class kca implements Runnable {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (tL_error != null && "STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                        zt2.v(null, 2131743519, c41.b0(S), 2131624021, 36);
+                        zt2.v(null, 2131743518, c41.b0(S), 2131624021, 36);
                         return;
                     } else {
-                        zt2.v(null, 2131743520, c41.b0(S), 2131624012, 36);
+                        zt2.v(null, 2131743519, c41.b0(S), 2131624012, 36);
                         return;
                     }
                 }

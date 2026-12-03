@@ -61,11 +61,11 @@ public final class hj6 implements Runnable {
                     boolean isEmpty = TextUtils.isEmpty(str2);
                     qd qdVar = alertDialog$Builder.a;
                     if (isEmpty) {
-                        qdVar.U = qf6.M0(2131742341, null);
+                        qdVar.U = qf6.M0(2131742340, null);
                     } else {
-                        qdVar.U = qf6.M0(2131742346, null);
+                        qdVar.U = qf6.M0(2131742345, null);
                     }
-                    qdVar.S = qf6.M0(2131743570, null);
+                    qdVar.S = qf6.M0(2131743569, null);
                     Dialog showDialog = tl6Var.showDialog(qdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);
@@ -82,10 +82,10 @@ public final class hj6 implements Runnable {
                         } else {
                             G = qf6.G(intValue / 60, "Minutes", new Object[0]);
                         }
-                        tl6Var.z1(qf6.M0(2131745783, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
+                        tl6Var.z1(qf6.M0(2131745782, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
                         return;
                     }
-                    tl6Var.z1(qf6.M0(2131745783, null), tL_error.text);
+                    tl6Var.z1(qf6.M0(2131745782, null), tL_error.text);
                     return;
                 } else {
                     return;

@@ -62,6 +62,7 @@ public final class ai3 extends e {
     @Override
     public final View createView(Context context) {
         float f;
+        FrameLayout simpleActionBar;
         mc9 mc9Var;
         s1a s1aVar;
         ContactsActivity contactsActivity = this.b;
@@ -85,7 +86,7 @@ public final class ai3 extends e {
         a.N();
         a.I = new p20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
@@ -128,7 +129,12 @@ public final class ai3 extends e {
             zh3 zh3Var4 = zh3VarArr[i];
             zh3Var4.b = (FrameLayout) zh3Var4.a.getFragmentView();
             zh3 zh3Var5 = zh3VarArr[i];
-            zh3Var5.c = zh3Var5.a.getActionBar();
+            if (zh3Var5.a.getActionBar() != null) {
+                simpleActionBar = zh3VarArr[i].a.getActionBar();
+            } else {
+                simpleActionBar = zh3VarArr[i].a.getSimpleActionBar();
+            }
+            zh3Var5.c = simpleActionBar;
             zh3 zh3Var6 = zh3VarArr[i];
             zh3Var6.addView(zh3Var6.b, sye.c(-1.0f, -1));
             pl.D2(zh3VarArr[i].c);
@@ -193,7 +199,7 @@ public final class ai3 extends e {
             rj.t0(qf6.M0(2131751062, null), this);
         } else {
             ah7.s1(this.currentAccount).u(user.id);
-            rj.t0(qf6.M0(2131743400, null), this);
+            rj.t0(qf6.M0(2131743399, null), this);
         }
         finishFragment();
     }

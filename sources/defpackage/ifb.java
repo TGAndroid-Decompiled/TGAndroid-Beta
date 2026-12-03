@@ -219,7 +219,7 @@ public final class ifb extends la {
             } else if (i == 5) {
                 t8b t8bVar2 = new t8b(context, null, 1, stbVar);
                 t8bVar2.d.setText(qf6.M0(2131747885, null));
-                t8bVar2.e.setText(qf6.M0(2131745520, null));
+                t8bVar2.e.setText(qf6.M0(2131745519, null));
                 t8bVar2.a.setTranslationY(pl.M(24.0f));
                 t8bVar = t8bVar2;
             } else if (i == 6) {

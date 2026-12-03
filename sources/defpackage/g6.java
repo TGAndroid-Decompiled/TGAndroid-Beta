@@ -103,7 +103,7 @@ public final class g6 implements View.OnClickListener {
                 vn vnVar = new vn(fg2Var.getContext(), true, true, true);
                 fg2Var.P1 = vnVar;
                 vnVar.setTextSize(pl.M(14.0f));
-                fg2Var.P1.setText(qf6.M0(2131745250, null));
+                fg2Var.P1.setText(qf6.M0(2131745249, null));
                 fg2Var.P1.setGravity(17);
                 vn vnVar2 = fg2Var.P1;
                 int i8 = wtb.Fi;
@@ -383,7 +383,7 @@ public final class g6 implements View.OnClickListener {
                 }
                 return;
             case 15:
-                l11.u((Activity) this.b, qf6.M0(2131744896, null));
+                l11.u((Activity) this.b, qf6.M0(2131744895, null));
                 return;
             case 16:
                 e3c e3cVar = ((Toolbar) this.b).f0;

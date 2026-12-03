@@ -17,7 +17,7 @@ public final class gzc implements Runnable {
         switch (b) {
             case 0:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hzcVar.getResourceProvider(), hzcVar.getParentActivity());
-                alertDialog$Builder.a.U = qf6.M0(2131742759, null);
+                alertDialog$Builder.a.U = qf6.M0(2131742758, null);
                 a10.u(null, 2131747545, alertDialog$Builder, null);
                 return;
             default:

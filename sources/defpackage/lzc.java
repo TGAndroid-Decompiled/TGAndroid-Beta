@@ -33,7 +33,7 @@ public final class lzc extends bec {
             spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
         if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(qf6.V(null, null, 2131742665, spannableStringBuilder, qf6.Q(i)));
+            spannableStringBuilder = new SpannableStringBuilder(qf6.V(null, null, 2131742664, spannableStringBuilder, qf6.Q(i)));
         }
         textView.setText(spannableStringBuilder);
         float f3 = 1.0f;

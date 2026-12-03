@@ -130,7 +130,7 @@ public final class k09 extends e implements as7 {
         bra braVar = this.simpleActionBar;
         if (this.n) {
             braVar.setSubtitle(qf6.M0(2131747609, null));
-            this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+            this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         } else {
             braVar.setSubtitle(qf6.M0(2131751641, null));
         }
@@ -225,11 +225,11 @@ public final class k09 extends e implements as7 {
             Parcelable parcelable = null;
             if (i == i2) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-                String M0 = qf6.M0(2131745814, null);
+                String M0 = qf6.M0(2131745813, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131745815, null);
-                alertDialog$Builder.j(qf6.M0(2131745830, null), new f09(this, str));
+                qdVar.U = qf6.M0(2131745814, null);
+                alertDialog$Builder.j(qf6.M0(2131745829, null), new f09(this, str));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 showDialog(qdVar);
                 TextView textView = (TextView) qdVar.c(-1);
@@ -654,7 +654,7 @@ public final class k09 extends e implements as7 {
                         str = ringtone.getTitle(getParentActivity());
                     }
                 } else if (uri.equals(Settings.System.DEFAULT_NOTIFICATION_URI)) {
-                    str = qf6.M0(2131744993, null);
+                    str = qf6.M0(2131744992, null);
                 } else {
                     str = ringtone.getTitle(getParentActivity());
                 }

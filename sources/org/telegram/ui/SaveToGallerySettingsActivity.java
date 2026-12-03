@@ -66,17 +66,17 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (z) {
                 braVar.setTitle(qf6.M0(2131747609, null));
             } else {
-                braVar.setTitle(qf6.M0(2131745640, null));
+                braVar.setTitle(qf6.M0(2131745639, null));
             }
         } else {
             int i2 = this.a;
             bra braVar2 = this.simpleActionBar;
             if (i2 == 1) {
-                braVar2.setTitle(qf6.M0(2131745632, null));
+                braVar2.setTitle(qf6.M0(2131745631, null));
             } else if (i2 == 2) {
-                braVar2.setTitle(qf6.M0(2131745639, null));
+                braVar2.setTitle(qf6.M0(2131745638, null));
             } else {
-                braVar2.setTitle(qf6.M0(2131745641, null));
+                braVar2.setTitle(qf6.M0(2131745640, null));
             }
         }
         mc9 mc9Var = new mc9(context, null);
@@ -105,7 +105,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (this.d) {
                 i = 2131754425;
             } else {
-                i = 2131745656;
+                i = 2131745655;
             }
             textView.setText(qf6.M0(i, null));
             textView.setGravity(17);
@@ -152,21 +152,21 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             arrayList2.add(new qy9(9));
             arrayList2.add(new qy9(3));
         }
-        arrayList2.add(new qy9(5, qf6.M0(2131745642, null)));
+        arrayList2.add(new qy9(5, qf6.M0(2131745641, null)));
         this.e = arrayList2.size();
         arrayList2.add(new qy9(6));
         this.f = arrayList2.size();
         arrayList2.add(new qy9(6));
         if (this.c != null) {
-            str = qf6.M0(2131745637, null);
+            str = qf6.M0(2131745636, null);
         } else {
             int i = this.a;
             if (i == 1) {
-                str = qf6.M0(2131745635, null);
+                str = qf6.M0(2131745634, null);
             } else if (i == 4) {
-                str = qf6.M0(2131745638, null);
+                str = qf6.M0(2131745637, null);
             } else if (i == 2) {
-                str = qf6.M0(2131745636, null);
+                str = qf6.M0(2131745635, null);
             } else {
                 str = null;
             }

@@ -150,7 +150,7 @@ public final class vh1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new ka(4, false));
-            this.y.add(new uh1(1, qf6.M0(2131744536, null)));
+            this.y.add(new uh1(1, qf6.M0(2131744535, null)));
             this.y.add(new ka(0, false));
             this.y.add(new ka(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {

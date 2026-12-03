@@ -350,9 +350,9 @@ public final class gu1 implements cm1 {
                     arrayList3.add(ms6Var);
                     PhotoViewer.r0().o1(arrayList3, 0, 1, false, new fu1(this, messageObject, ms6Var), null);
                     if (ms6Var.b) {
-                        PhotoViewer.r0().X1(qf6.M0(2131744009, null));
+                        PhotoViewer.r0().X1(qf6.M0(2131744008, null));
                     } else {
-                        PhotoViewer.r0().X1(qf6.M0(2131744012, null));
+                        PhotoViewer.r0().X1(qf6.M0(2131744011, null));
                     }
                     sr5 sr5Var = new sr5(1, cw1Var.getUserConfig().f());
                     if (videoSize != null) {
@@ -365,12 +365,12 @@ public final class gu1 implements cm1 {
             } else if (videoSize != null) {
                 PhotoViewer.r0().k1(videoSize.location, er5.j(videoSize, messageObject.k.action.photo), cw1Var.fb);
                 if (fm1Var.getMessageObject().D == 21) {
-                    PhotoViewer.r0().X1(qf6.M0(2131744009, null));
+                    PhotoViewer.r0().X1(qf6.M0(2131744008, null));
                 }
             } else if (x != null) {
                 PhotoViewer.r0().k1(x.location, er5.i(x, messageObject.k.action.photo), cw1Var.fb);
                 if (fm1Var.getMessageObject().D == 21) {
-                    PhotoViewer.r0().X1(qf6.M0(2131744012, null));
+                    PhotoViewer.r0().X1(qf6.M0(2131744011, null));
                 }
             } else {
                 PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, cw1Var.fb);

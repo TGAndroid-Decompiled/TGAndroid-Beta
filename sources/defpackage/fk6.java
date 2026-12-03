@@ -388,7 +388,7 @@ public final class fk6 extends vsa implements tr5 {
         textView4.setGravity(16);
         frameLayout3.addView(textView4, sye.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
         ys9.b(textView4);
-        String M0 = qf6.M0(2131743834, "TermsOfServiceLogin");
+        String M0 = qf6.M0(2131743833, "TermsOfServiceLogin");
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf(42);
         int lastIndexOf = M0.lastIndexOf(42);
@@ -415,11 +415,11 @@ public final class fk6 extends vsa implements tr5 {
         tl6 tl6Var = this.Q;
         if (!z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-            String M0 = qf6.M0(2131742490, null);
+            String M0 = qf6.M0(2131742489, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
             qdVar.U = qf6.M0(2131754065, "AreYouSureRegistration");
-            alertDialog$Builder.g(qf6.M0(2131744482, "Stop"), new zj6(this, (byte) 0));
+            alertDialog$Builder.g(qf6.M0(2131744481, "Stop"), new zj6(this, (byte) 0));
             alertDialog$Builder.j(qf6.M0(2131751728, "Continue"), null);
             tl6Var.showDialog(qdVar);
             return false;
@@ -447,7 +447,7 @@ public final class fk6 extends vsa implements tr5 {
 
     @Override
     public String getHeaderName() {
-        return qf6.M0(2131742352, "YourName");
+        return qf6.M0(2131742351, "YourName");
     }
 
     @Override
@@ -617,7 +617,7 @@ public final class fk6 extends vsa implements tr5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-        String M0 = qf6.M0(2131743835, "TermsOfService");
+        String M0 = qf6.M0(2131743834, "TermsOfService");
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
         if (z) {

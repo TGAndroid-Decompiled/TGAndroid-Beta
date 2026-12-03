@@ -162,9 +162,9 @@ public final class ur5 implements as7 {
             dy0 dy0Var2 = x22Var.v2;
             byte b3 = this.V;
             if (b3 == 1) {
-                dy0Var2.setText(qf6.a0("SetPhotoFor", null, 2131745231, this.M.first_name));
+                dy0Var2.setText(qf6.a0("SetPhotoFor", null, 2131745230, this.M.first_name));
             } else if (b3 == 2) {
-                dy0Var2.setText(qf6.a0("SuggestPhotoFor", null, 2131744043, this.M.first_name));
+                dy0Var2.setText(qf6.a0("SuggestPhotoFor", null, 2131744042, this.M.first_name));
             }
         }
     }
@@ -562,10 +562,10 @@ public final class ur5 implements as7 {
             }
             ly0 i2 = op8.i(eVar2.getParentActivity(), false, 1, null);
             if (i == 1) {
-                i2.O = qf6.a0("SetPhotoFor", null, 2131745231, this.M.first_name);
+                i2.O = qf6.a0("SetPhotoFor", null, 2131745230, this.M.first_name);
                 i2.P = true;
             } else if (i == 2) {
-                i2.O = qf6.a0("SuggestPhotoFor", null, 2131744043, this.M.first_name);
+                i2.O = qf6.a0("SuggestPhotoFor", null, 2131744042, this.M.first_name);
                 i2.P = true;
             } else {
                 i2.O = qf6.M0(2131752080, null);

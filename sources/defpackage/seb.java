@@ -33,7 +33,7 @@ public abstract class seb extends FrameLayout implements jn4 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
         textView.setTextColor(-1);
-        textView.setText(qf6.M0(2131744269, null));
+        textView.setText(qf6.M0(2131744268, null));
         frameLayout.addView(textView, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         rebVar.addView(frameLayout, sye.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout.setOnClickListener(new View.OnClickListener(this) {
@@ -68,7 +68,7 @@ public abstract class seb extends FrameLayout implements jn4 {
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(pl.o());
         textView2.setTextColor(-1);
-        textView2.setText(qf6.M0(2131744223, null));
+        textView2.setText(qf6.M0(2131744222, null));
         frameLayout2.addView(textView2, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         rebVar.addView(frameLayout2, sye.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
         frameLayout2.setOnClickListener(new View.OnClickListener(this) {
@@ -103,7 +103,7 @@ public abstract class seb extends FrameLayout implements jn4 {
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(pl.o());
         textView3.setTextColor(-1);
-        textView3.setText(qf6.M0(2131744088, null));
+        textView3.setText(qf6.M0(2131744087, null));
         frameLayout3.addView(textView3, sye.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
         rebVar.addView(frameLayout3, sye.t(-2, -1, 112, 0, 0, 0, 0));
         frameLayout3.setOnClickListener(new View.OnClickListener(this) {

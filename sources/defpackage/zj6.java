@@ -27,11 +27,11 @@ public final class zj6 implements nd {
             case 2:
                 tl6 tl6Var = fk6Var.Q;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                String M0 = qf6.M0(2131743835, "TermsOfService");
+                String M0 = qf6.M0(2131743834, "TermsOfService");
                 qd qdVar2 = alertDialog$Builder.a;
                 qdVar2.S = M0;
-                qdVar2.U = qf6.M0(2131743616, "TosDecline");
-                alertDialog$Builder.j(qf6.M0(2131745033, "SignUp"), new zj6(fk6Var, (byte) 3));
+                qdVar2.U = qf6.M0(2131743615, "TosDecline");
+                alertDialog$Builder.j(qf6.M0(2131745032, "SignUp"), new zj6(fk6Var, (byte) 3));
                 alertDialog$Builder.g(qf6.M0(2131751561, "Decline"), new zj6(fk6Var, (byte) 4));
                 tl6Var.showDialog(qdVar2);
                 return;

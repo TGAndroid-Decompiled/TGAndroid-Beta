@@ -784,9 +784,9 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                             str = "";
                         }
                         if (ah7.s1(this.currentAccount).N3()) {
-                            K = c41.b0(this).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743399, str)));
+                            K = c41.b0(this).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743398, str)));
                         } else {
-                            K = c41.b0(this).K(2131624213, pl.U2(qf6.a0(null, null, 2131743399, str)), qf6.M0(2131743398, null), new cg5(this, (byte) 2));
+                            K = c41.b0(this).K(2131624213, pl.U2(qf6.a0(null, null, 2131743398, str)), qf6.M0(2131743397, null), new cg5(this, (byte) 2));
                         }
                         K.j();
                         return;
@@ -802,7 +802,7 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                                 String M0 = qf6.M0(2131689472, null);
                                 qd qdVar2 = alertDialog$Builder.a;
                                 qdVar2.S = M0;
-                                qdVar2.U = qf6.M0(2131745007, null);
+                                qdVar2.U = qf6.M0(2131745006, null);
                                 alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                                 showDialog(qdVar2);
                                 return;
@@ -1114,13 +1114,13 @@ public class ng5 extends e implements as7, ta4, View.OnClickListener, a8d {
                     l7Var.setHint(qf6.M0(2131748030, null));
                     return;
                 } else {
-                    l7Var.setHint(qf6.M0(2131745308, null));
+                    l7Var.setHint(qf6.M0(2131745307, null));
                     return;
                 }
             }
-            l7Var.setHint(qf6.M0(2131745481, null));
+            l7Var.setHint(qf6.M0(2131745480, null));
         } else {
-            l7Var.setHint(qf6.M0(2131745482, null));
+            l7Var.setHint(qf6.M0(2131745481, null));
         }
     }
 

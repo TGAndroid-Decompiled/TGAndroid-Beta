@@ -44,7 +44,7 @@ public final class nja extends FrameLayout {
         uub.W(uraVar, i3, zjaVar.H0);
         uraVar.setTextSize(13);
         uraVar.setLeftDrawable(2131232404);
-        uraVar.l(qf6.M0(2131743011, null), false);
+        uraVar.l(qf6.M0(2131743010, null), false);
         uraVar.setGravity(17);
         addView(uraVar, sye.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
         uraVar.setOnClickListener(new View.OnClickListener(this) {
@@ -73,7 +73,7 @@ public final class nja extends FrameLayout {
         uub.W(uraVar2, i3, zjaVar.H0);
         uraVar2.setTextSize(13);
         uraVar2.setLeftDrawable(2131232405);
-        uraVar2.l(qf6.M0(2131743010, null), false);
+        uraVar2.l(qf6.M0(2131743009, null), false);
         uraVar2.setGravity(17);
         addView(uraVar2, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
         uraVar2.setOnClickListener(new View.OnClickListener(this) {

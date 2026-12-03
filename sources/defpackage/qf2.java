@@ -64,7 +64,7 @@ public final class qf2 implements View.OnClickListener {
                     kz0Var2.f();
                     return;
                 }
-                vnVar.setText(qf6.M0(2131745250, null));
+                vnVar.setText(qf6.M0(2131745249, null));
                 x22 x22Var3 = fg2Var.N1;
                 x22Var3.d1(x22Var3.p1);
                 return;

@@ -334,7 +334,7 @@ public class db7 extends e implements as7 {
 
     public final boolean d0(u87 u87Var) {
         if (u87Var.x4() && (u87Var.l instanceof TL_stories.TL_storyItemDeleted)) {
-            zt2.v(null, 2131744244, c41.b0(this), 2131624232, 36);
+            zt2.v(null, 2131744243, c41.b0(this), 2131624232, 36);
             return true;
         }
         return false;
@@ -479,7 +479,7 @@ public class db7 extends e implements as7 {
             statsGraph = tL_messageStats.views_graph;
             statsGraph2 = tL_messageStats.reactions_by_emotion_graph;
         }
-        this.r = p7b.g0(statsGraph, qf6.M0(2131743166, null), 1, false);
+        this.r = p7b.g0(statsGraph, qf6.M0(2131743165, null), 1, false);
         this.s = p7b.g0(statsGraph2, qf6.M0(2131746099, null), 2, false);
         b7b b7bVar = this.r;
         if (b7bVar != null && b7bVar.d.a.length <= 5) {
@@ -637,7 +637,7 @@ public class db7 extends e implements as7 {
         boolean x4 = u87Var.x4();
         za7 za7Var = this.c0;
         if (x4) {
-            za7Var.setTitle(qf6.M0(2131744096, null));
+            za7Var.setTitle(qf6.M0(2131744095, null));
             za7 za7Var2 = this.c0;
             if (za7Var2.getSubtitleTextView() != null) {
                 za7Var2.getSubtitleTextView().setVisibility(8);
@@ -671,7 +671,7 @@ public class db7 extends e implements as7 {
                 arrayList.clear();
             }
             w.removeAllViews();
-            w.a(0, 2131231250).e(1, 2131232386, qf6.M0(2131743195, null));
+            w.a(0, 2131231250).e(1, 2131232386, qf6.M0(2131743194, null));
         }
     }
 

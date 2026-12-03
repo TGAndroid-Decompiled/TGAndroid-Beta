@@ -146,13 +146,13 @@ public final class l1a extends FrameLayout implements as7 {
                     if (!this.H.hasStoryViewer()) {
                         c41 b0 = c41.b0(this.H);
                         if (z) {
-                            i = 2131743441;
+                            i = 2131743440;
                         } else {
                             i = 2131751305;
                         }
                         String M0 = qf6.M0(i, null);
                         if (z) {
-                            i2 = 2131743440;
+                            i2 = 2131743439;
                         } else {
                             i2 = 2131751304;
                         }
@@ -219,7 +219,7 @@ public final class l1a extends FrameLayout implements as7 {
         e(this.h, this.n, z);
         if (this.r == 0) {
             this.a.e(false, false);
-            this.a.d.setText(qf6.M0(2131745521, null));
+            this.a.d.setText(qf6.M0(2131745520, null));
             this.a.e.setVisibility(8);
         }
         this.a.setStickerType(9);

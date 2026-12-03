@@ -1062,9 +1062,9 @@ public final class ezc extends View {
         L.s = (short) 51;
         if (m(w) || str.equals(this.Q0)) {
             if (str.equals(this.Q0)) {
-                i = 2131742737;
+                i = 2131742736;
             } else {
-                i = 2131742743;
+                i = 2131742742;
             }
             L.b(2131232105, qf6.M0(i, null), new Runnable(this) {
                 public final ezc b;
@@ -1090,9 +1090,9 @@ public final class ezc extends View {
             }, false);
         }
         if (w.b()) {
-            i2 = 2131742736;
+            i2 = 2131742735;
         } else {
-            i2 = 2131742744;
+            i2 = 2131742743;
         }
         L.b(2131232390, qf6.M0(i2, null), new Runnable(this) {
             public final ezc b;

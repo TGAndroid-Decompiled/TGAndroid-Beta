@@ -238,7 +238,7 @@ public final class w0 implements View.OnClickListener {
                     if (!arrayList2.isEmpty()) {
                         ub7 ub7Var = new ub7(profileActivity, a, x1, arrayList2, (byte) 16);
                         profileActivity.getMessagesController().O1().e0(x1, a, arrayList2);
-                        c41.b0(profileActivity).K(2131623980, pl.U2(qf6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), qf6.M0(2131743524, null), ub7Var).j();
+                        c41.b0(profileActivity).K(2131623980, pl.U2(qf6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), qf6.M0(2131743523, null), ub7Var).j();
                         return;
                     }
                     return;
@@ -287,9 +287,9 @@ public final class w0 implements View.OnClickListener {
                     profileActivity.D5 = new i71(profileActivity, e, arrayList3, z2, (byte) 9);
                     ce7 ce7Var = new ce7(profileActivity, zArr3, arrayList3, zArr2, e, (byte) 13);
                     if (z5) {
-                        j = c41.b0(profileActivity).L(2131623990, qf6.G(i, "StorySavedTitle", new Object[0]), qf6.M0(2131744122, null), qf6.M0(2131743524, null), ce7Var).j();
+                        j = c41.b0(profileActivity).L(2131623990, qf6.G(i, "StorySavedTitle", new Object[0]), qf6.M0(2131744121, null), qf6.M0(2131743523, null), ce7Var).j();
                     } else {
-                        j = c41.b0(profileActivity).J(2131623980, qf6.G(i, "StoryArchived", new Object[0]), qf6.M0(2131743524, null), 5000, false, ce7Var).j();
+                        j = c41.b0(profileActivity).J(2131623980, qf6.G(i, "StoryArchived", new Object[0]), qf6.M0(2131743523, null), 5000, false, ce7Var).j();
                     }
                     j.w = new ns8(profileActivity, zArr3, (byte) 14);
                     return;
@@ -311,7 +311,7 @@ public final class w0 implements View.OnClickListener {
                             i2 = 0;
                         }
                         e07Var.b = i2;
-                        e07Var.o(i9, 0, false, false);
+                        e07Var.n(i9, 0, false, false);
                         return;
                     }
                     x86 x86Var = new x86(a59Var.getContext());

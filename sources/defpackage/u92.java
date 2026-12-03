@@ -488,9 +488,9 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                 iz9Var.b(wtb.v0(i2, this.e0));
                 this.h.j(iz9Var);
                 if (i == 2) {
-                    i3 = 2131744985;
+                    i3 = 2131744984;
                 } else {
-                    i3 = 2131745575;
+                    i3 = 2131745574;
                 }
                 this.r0 = qf6.M0(i3, null);
                 this.o0 = true;
@@ -586,11 +586,11 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
         String str;
         int i = this.W;
         if (i == 2) {
-            str = qf6.M0(2131742848, null);
+            str = qf6.M0(2131742847, null);
         } else if (i == 1) {
             str = qf6.M0(2131751766, null);
         } else if (i == 5) {
-            str = qf6.M0(2131743449, null);
+            str = qf6.M0(2131743448, null);
         } else if (i == 4) {
             str = qf6.M0(2131751764, null);
         } else {
@@ -842,7 +842,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                             if (i6 > 0) {
                                 G = qf6.G(i6, "messages", Integer.valueOf(i6));
                             } else {
-                                G = qf6.a0(null, null, 2131743651, lr4.j(i10, chat, false));
+                                G = qf6.a0(null, null, 2131743650, lr4.j(i10, chat, false));
                             }
                         }
                         charSequence = G;
@@ -885,7 +885,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                             } else {
                                 Object[] objArr2 = new Object[i3];
                                 objArr2[0] = chat.title;
-                                G = qf6.a0(null, null, 2131743651, objArr2);
+                                G = qf6.a0(null, null, 2131743650, objArr2);
                             }
                         } else if (chat != null) {
                             TLRPC.ChatFull chatFull = cw1Var.s8;
@@ -930,9 +930,9 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                                     G = qf6.M0(2131752291, null).toLowerCase();
                                 }
                             } else if (oe2.k0(chat)) {
-                                G = qf6.M0(2131742371, null);
+                                G = qf6.M0(2131742370, null);
                             } else if (oe2.l0(chat)) {
-                                G = qf6.M0(2131742377, null);
+                                G = qf6.M0(2131742376, null);
                             } else {
                                 int i16 = chat.participants_count;
                                 if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
@@ -954,12 +954,12 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                                     long j2 = i11.id;
                                     if (j2 != 489000) {
                                         if (j2 == ygc.h(i10).e()) {
-                                            charSequence = z5 ? pl.F2(qf6.M0(2131745605, null), false) : qf6.M0(2131752146, null);
+                                            charSequence = z5 ? pl.F2(qf6.M0(2131745604, null), false) : qf6.M0(2131752146, null);
                                         } else {
                                             long j3 = i11.id;
                                             if (j3 != 333000 && j3 != 777000 && j3 != 42777) {
                                                 if (ah7.K2(i11)) {
-                                                    charSequence = qf6.M0(2131743962, null);
+                                                    charSequence = qf6.M0(2131743961, null);
                                                 } else if (i11.bot) {
                                                     int i17 = i11.bot_active_users;
                                                     charSequence = i17 != 0 ? qf6.H(',', "BotUsers", i17) : mhc.e(i11);
@@ -975,7 +975,7 @@ public class u92 extends FrameLayout implements ta4, as7, ptb {
                                                 }
                                             } else {
                                                 z3 = false;
-                                                charSequence = qf6.M0(2131745274, null);
+                                                charSequence = qf6.M0(2131745273, null);
                                             }
                                         }
                                     }

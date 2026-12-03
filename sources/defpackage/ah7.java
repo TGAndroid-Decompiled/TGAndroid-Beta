@@ -2085,20 +2085,20 @@ public final class ah7 extends pg0 implements as7 {
                                     if (z) {
                                         str = qf6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                     } else {
-                                        str = qf6.M0(2131745288, null);
+                                        str = qf6.M0(2131745287, null);
                                     }
                                 } else {
                                     if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadAudioAction) {
                                         if (z) {
                                             M04 = qf6.a0("IsSendingAudio", null, 2131748840, Z1(X12));
                                         } else {
-                                            M04 = qf6.M0(2131745295, null);
+                                            M04 = qf6.M0(2131745294, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadVideoAction) {
                                         if (z) {
                                             M04 = qf6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                         } else {
-                                            M04 = qf6.M0(2131745288, null);
+                                            M04 = qf6.M0(2131745287, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordVideoAction) {
                                         if (z) {
@@ -2110,19 +2110,19 @@ public final class ah7 extends pg0 implements as7 {
                                         if (z) {
                                             M04 = qf6.a0("IsSendingFile", null, 2131748839, Z1(X12));
                                         } else {
-                                            M04 = qf6.M0(2131745294, null);
+                                            M04 = qf6.M0(2131745293, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadPhotoAction) {
                                         if (z) {
                                             M04 = qf6.a0("IsSendingPhoto", null, 2131748837, Z1(X12));
                                         } else {
-                                            M04 = qf6.M0(2131745291, null);
+                                            M04 = qf6.M0(2131745290, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageGamePlayAction) {
                                         if (z) {
                                             M03 = qf6.a0("IsSendingGame", null, 2131748838, Z1(X12));
                                         } else {
-                                            M03 = qf6.M0(2131745293, null);
+                                            M03 = qf6.M0(2131745292, null);
                                         }
                                         i = 3;
                                         str = M03;
@@ -2131,13 +2131,13 @@ public final class ah7 extends pg0 implements as7 {
                                             if (z) {
                                                 M0 = qf6.a0("IsSelectingLocation", null, 2131748841, Z1(X12));
                                             } else {
-                                                M0 = qf6.M0(2131745359, null);
+                                                M0 = qf6.M0(2131745358, null);
                                             }
                                         } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseContactAction) {
                                             if (z) {
                                                 M0 = qf6.a0("IsSelectingContact", null, 2131748842, Z1(X12));
                                             } else {
-                                                M0 = qf6.M0(2131745360, null);
+                                                M0 = qf6.M0(2131745359, null);
                                             }
                                         } else {
                                             if (sendMessageAction instanceof TLRPC.TL_sendMessageEmojiInteractionSeen) {
@@ -2156,7 +2156,7 @@ public final class ah7 extends pg0 implements as7 {
                                             } else if (z) {
                                                 M0 = qf6.a0("IsTypingGroup", null, 2131748834, Z1(X12));
                                             } else {
-                                                M0 = qf6.M0(2131743557, null);
+                                                M0 = qf6.M0(2131743556, null);
                                             }
                                             str = M02;
                                             i = 5;
@@ -4434,7 +4434,7 @@ public final class ah7 extends pg0 implements as7 {
             vecVar.a();
         }
         this.p3 = false;
-        sl3.F4[this.currentAccount] = false;
+        sl3.G4[this.currentAccount] = false;
         this.Z3.edit().clear().commit();
         this.b4.edit().putLong("lastGifLoadTime", 0L).putLong("lastStickersLoadTime", 0L).putLong("lastStickersLoadTimeMask", 0L).putLong("lastStickersLoadTimeFavs", 0L).commit();
         x07.i(this.a4.edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("gifhint"), "reminderhint", "soundHint", "dcDomainName2", "webFileDatacenterId").remove("themehint").remove("showFiltersTooltip").remove("transcribeButtonPressed").commit();

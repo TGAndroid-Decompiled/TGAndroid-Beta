@@ -46,20 +46,20 @@ public abstract class tx7 {
         String a0;
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
         if (starGift != null) {
-            str = gy7.i(starGift);
+            str = gy7.j(starGift);
         } else {
             str = "";
         }
         String replace2 = str.replace(' ', (char) 160);
-        String replace3 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace3 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         if (tL_messageActionStarGiftOnchainOffer.buyer) {
             return pl.U2(qf6.a0(null, null, 2131749533, replace3, replace2));
         }
-        String x = gy7.x(tL_messageActionStarGiftOnchainOffer.amount);
-        if (x == null) {
+        String y = gy7.y(tL_messageActionStarGiftOnchainOffer.amount);
+        if (y == null) {
             replace = null;
         } else {
-            replace = x.replace(' ', (char) 160);
+            replace = y.replace(' ', (char) 160);
         }
         if (replace != null) {
             a0 = qf6.a0(null, null, 2131749544, replace3, replace, replace2);
@@ -77,7 +77,7 @@ public abstract class tx7 {
         } else {
             TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
             if (starGift != null) {
-                str = gy7.i(starGift);
+                str = gy7.j(starGift);
             } else {
                 str = "";
             }
@@ -85,7 +85,7 @@ public abstract class tx7 {
             String M0 = qf6.M0(2131749556, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = pl.U2(qf6.a0(null, null, 2131749557, gy7.l(tL_messageActionStarGiftOnchainOffer.amount), str));
+            qdVar.U = pl.U2(qf6.a0(null, null, 2131749557, gy7.m(tL_messageActionStarGiftOnchainOffer.amount), str));
             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
             alertDialog$Builder.j(qf6.M0(2131749558, null), new nd() {
                 @Override
@@ -208,7 +208,7 @@ public abstract class tx7 {
             return l65.b(tL_payments_starGiftOnchainOfferTx.message);
         } catch (Exception e) {
             ve4.g(e, true);
-            gy7.t(context, i, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
+            gy7.u(context, i, stbVar, c41Var, "WALLET_UNSUPPORTED_SEND_MODE", null);
             return null;
         }
     }
@@ -219,12 +219,12 @@ public abstract class tx7 {
         ArrayList arrayList = new ArrayList();
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
         if (starGift != null) {
-            str = gy7.i(starGift);
+            str = gy7.j(starGift);
         } else {
             str = "";
         }
         String replace = str.replace(' ', (char) 160);
-        String replace2 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace2 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         if (!tL_messageActionStarGiftOnchainOffer.accepted && !tL_messageActionStarGiftOnchainOffer.settled) {
             z = false;
         } else {
@@ -239,12 +239,12 @@ public abstract class tx7 {
                 arrayList.add(pl.U2(qf6.a0(null, null, 2131749537, replace2, replace)));
             }
             if (!z && (tL_messageActionStarGiftOnchainOffer.flags & 16) != 0) {
-                arrayList.add(pl.U2(qf6.a0(null, null, 2131749538, gy7.l(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
+                arrayList.add(pl.U2(qf6.a0(null, null, 2131749538, gy7.m(tL_messageActionStarGiftOnchainOffer.buyer_refund).replace(' ', (char) 160))));
             }
             if (tL_messageActionStarGiftOnchainOffer.cancelled && (tL_messageActionStarGiftOnchainOffer.flags & 32) != 0) {
                 long j = tL_messageActionStarGiftOnchainOffer.fine;
                 if (j > 0) {
-                    arrayList.add(pl.U2(qf6.a0(null, null, 2131749539, gy7.l(j).replace(' ', (char) 160))));
+                    arrayList.add(pl.U2(qf6.a0(null, null, 2131749539, gy7.m(j).replace(' ', (char) 160))));
                 }
             }
         } else if (z) {
@@ -276,7 +276,7 @@ public abstract class tx7 {
     public static void s(int i, TL_stars.StarGift starGift) {
         String str;
         if (starGift != null) {
-            str = gy7.i(starGift);
+            str = gy7.j(starGift);
         } else {
             str = "";
         }
@@ -289,12 +289,12 @@ public abstract class tx7 {
         int i;
         TL_stars.StarGift starGift = tL_messageActionStarGiftOnchainOffer.gift;
         if (starGift != null) {
-            str = gy7.i(starGift);
+            str = gy7.j(starGift);
         } else {
             str = "";
         }
         String replace = str.replace(' ', (char) 160);
-        String replace2 = gy7.l(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
+        String replace2 = gy7.m(tL_messageActionStarGiftOnchainOffer.amount).replace(' ', (char) 160);
         if (!tL_messageActionStarGiftOnchainOffer.accepted && !tL_messageActionStarGiftOnchainOffer.settled) {
             z = false;
         } else {

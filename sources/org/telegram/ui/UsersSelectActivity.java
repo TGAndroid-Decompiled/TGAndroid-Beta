@@ -231,7 +231,7 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
         }
         l7Var3.setGravity(i | 16);
         this.b.addView(this.c);
-        this.c.setHintText(qf6.M0(2131745481, null));
+        this.c.setHintText(qf6.M0(2131745480, null));
         this.c.setCustomSelectionActionModeCallback(new q38((byte) 4));
         this.c.setOnKeyListener(new fg5(this, (byte) 1));
         this.c.addTextChangedListener(new ql6(this, (byte) 23));
@@ -407,14 +407,14 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             int i2 = this.x;
             rl rlVar = this.F;
             if (i2 == 0) {
-                rlVar.getTitle().c(qf6.M0(2131745381, null), true, true);
+                rlVar.getTitle().c(qf6.M0(2131745380, null), true, true);
                 int i3 = this.T;
                 rl rlVar2 = this.F;
                 if (i3 > 0) {
-                    rlVar2.getSubtitleTextView().c(qf6.M0(2131745380, null), true, true);
+                    rlVar2.getSubtitleTextView().c(qf6.M0(2131745379, null), true, true);
                     return;
                 } else {
-                    rlVar2.getSubtitleTextView().c(qf6.M0(2131745378, null), true, true);
+                    rlVar2.getSubtitleTextView().c(qf6.M0(2131745377, null), true, true);
                     return;
                 }
             }
@@ -424,9 +424,9 @@ public class UsersSelectActivity extends org.telegram.ui.ActionBar.e implements 
             int i5 = this.T;
             rl rlVar3 = this.F;
             if (i5 > 0) {
-                rlVar3.getSubtitleTextView().setText(qf6.M0(2131745379, null));
+                rlVar3.getSubtitleTextView().setText(qf6.M0(2131745378, null));
             } else {
-                rlVar3.getSubtitleTextView().setText(qf6.M0(2131745377, null));
+                rlVar3.getSubtitleTextView().setText(qf6.M0(2131745376, null));
             }
         }
     }

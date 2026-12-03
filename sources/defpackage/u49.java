@@ -855,7 +855,7 @@ public final class u49 extends FrameLayout {
         u49Var.h.set(f - f7, M3, f + f7, f8);
         float M4 = (f2 - pl.M(35.0f)) - f7;
         u49Var.n.set(M4 - f7, M3, M4 + f7, f8);
-        u49Var.R = new StaticLayout(qf6.M0(2131745574, null), u49Var.L, a10.d(72.0f, i6, 1), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        u49Var.R = new StaticLayout(qf6.M0(2131745573, null), u49Var.L, a10.d(72.0f, i6, 1), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         RectF rectF2 = u49Var.f;
         if (rectF2.isEmpty()) {
             String[] strArr = q59.C9;

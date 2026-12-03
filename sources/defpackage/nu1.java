@@ -111,9 +111,9 @@ public final class nu1 implements a02 {
                     TLRPC.UserFull userFull = cw1Var.t8;
                     if (userFull != null && userFull.voice_messages_forbidden) {
                         if (cw1Var.a0.d1) {
-                            i = 2131743233;
+                            i = 2131743232;
                         } else {
-                            i = 2131743156;
+                            i = 2131743155;
                         }
                         gk5Var2.u(pl.U2(qf6.a0(null, null, i, cw1Var.f.first_name)));
                     } else if (!oe2.v(cw1Var.e) && !oe2.s(cw1Var.e)) {
@@ -847,7 +847,7 @@ public final class nu1 implements a02 {
                 i5++;
             }
             if (z2) {
-                u31 I = c41.b0(cw1Var).I(2131624048, qf6.M0(2131743943, null), qf6.M0(2131743942, null));
+                u31 I = c41.b0(cw1Var).I(2131624048, qf6.M0(2131743942, null), qf6.M0(2131743941, null));
                 o79 o79Var = ((r31) I.e).a;
                 o79Var.setScaleX(1.8f);
                 o79Var.setScaleY(1.8f);

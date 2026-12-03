@@ -45,7 +45,7 @@ public final class a71 extends la {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    m = qf6.M0(2131745614, null);
+                    m = qf6.M0(2131745613, null);
                 } else {
                     m = jx2.m(0, user.first_name, user.last_name);
                 }

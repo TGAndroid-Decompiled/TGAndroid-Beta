@@ -12,7 +12,7 @@ public final class xhc extends kt4 {
         l7 l7Var = this.r;
         this.L = l7Var;
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(qf6.M0(2131742975, null));
+        l7Var.setHint(qf6.M0(2131742974, null));
         l7Var.addTextChangedListener(new ql6(this, (byte) 22));
         l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }

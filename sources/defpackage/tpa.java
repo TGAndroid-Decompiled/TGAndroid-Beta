@@ -92,14 +92,14 @@ public final class tpa extends ly0 implements as7 {
         uub.X(m, i3, null);
         m.setGravity(17);
         m.setCompoundDrawablePadding(pl.M(8.0f));
-        m.setText(qf6.M0(2131745353, null).toUpperCase());
+        m.setText(qf6.M0(2131745352, null).toUpperCase());
         m.setTypeface(pl.o());
         i4.addView(m, sye.r(-2, -2, 16));
         uub.h(i, stbVar, b6Var);
         this.b.addView(b6Var, sye.e(-1, 48, 83));
         textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
         uub.X(textView, wtb.q7, stbVar);
-        textView.setText(qf6.M0(2131744481, null));
+        textView.setText(qf6.M0(2131744480, null));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final tpa b;
 

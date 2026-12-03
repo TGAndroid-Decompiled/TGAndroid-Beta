@@ -31,7 +31,7 @@ public final class in1 implements Runnable {
                 ah7 ah7Var = this.c;
                 alertDialog$Builder.j(M02, new ig(cw1Var, ah7Var, this.d, this.e, (byte) 1));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                qdVar.U = qf6.M0(2131745398, null);
+                qdVar.U = qf6.M0(2131745397, null);
                 cw1Var.showDialog(qdVar);
                 ah7Var.B2 = 0;
                 ah7.e1().edit().putInt("secretWebpage2", ah7Var.B2).commit();

@@ -28,7 +28,7 @@ public final class oa5 extends o79 {
         }
         accessibilityNodeInfo.setEnabled(z);
         if (fd5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131742929, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, qf6.M0(2131742928, null)));
         }
     }
 

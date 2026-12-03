@@ -27,7 +27,7 @@ public final class u4b extends LinearLayout implements as7 {
         TextView textView = new TextView(context);
         int i2 = wtb.G6;
         uub.X(textView, i2, stbVar);
-        zt2.q(13.0f, 1, 2131744796, textView, null);
+        zt2.q(13.0f, 1, 2131744795, textView, null);
         textView.setGravity(5);
         textView.setTypeface(pl.o());
         addView(textView, sye.r(-2, -2, 5));

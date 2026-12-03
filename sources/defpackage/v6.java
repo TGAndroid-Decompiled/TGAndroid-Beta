@@ -153,15 +153,15 @@ public final class v6 implements View.OnClickListener {
                 }
                 c41 c41Var = new c41(ob8Var.W0, ob8Var.v0);
                 if (!z2) {
-                    i = 2131744145;
+                    i = 2131744144;
                 } else {
-                    i = 2131744148;
+                    i = 2131744147;
                 }
                 String M0 = qf6.M0(i, null);
                 if (!z2) {
-                    i2 = 2131744146;
+                    i2 = 2131744145;
                 } else {
-                    i2 = 2131744149;
+                    i2 = 2131744148;
                 }
                 c41Var.I(2131623982, M0, qf6.M0(i2, null)).j();
                 ib8 ib8Var = ob8Var.n1;

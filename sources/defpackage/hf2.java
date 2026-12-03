@@ -799,10 +799,10 @@ public class hf2 extends e implements as7 {
             if (!equals) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = qf6.M0(2131743365, null);
+                    String M0 = qf6.M0(2131743364, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = pl.U2(qf6.a0("UserRestrictionsApplyChangesText", null, 2131743364, ah7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
+                    qdVar.U = pl.U2(qf6.a0("UserRestrictionsApplyChangesText", null, 2131743363, ah7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
                     alertDialog$Builder.j(qf6.M0(2131754201, null), new ye2(this, (byte) 0));
                     alertDialog$Builder.g(qf6.M0(2131747294, null), new ye2(this, (byte) 4));
                     showDialog(qdVar);
@@ -826,11 +826,11 @@ public class hf2 extends e implements as7 {
         } else if (i2 == 2) {
             braVar.setTitle(qf6.M0(2131754456, null));
         } else {
-            braVar.setTitle(qf6.M0(2131743366, null));
+            braVar.setTitle(qf6.M0(2131743365, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
         if (this.J || (!this.F && this.x.creator && mhc.D(this.w))) {
-            this.h = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+            this.h = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         }
         y81 y81Var = new y81(this, context, (byte) 1);
         this.fragmentView = y81Var;
@@ -1013,7 +1013,7 @@ public class hf2 extends e implements as7 {
                                                     hf2Var2.a.g(hf2Var2.N0);
                                                 }
                                             }, 0, 0, true);
-                                            timePickerDialog.setButton(-1, qf6.M0(2131745263, null), timePickerDialog);
+                                            timePickerDialog.setButton(-1, qf6.M0(2131745262, null), timePickerDialog);
                                             timePickerDialog.setButton(-2, qf6.M0(2131752562, null), (DialogInterface.OnClickListener) new Object());
                                             hf2Var.showDialog(timePickerDialog);
                                         } catch (Exception e) {
@@ -1035,7 +1035,7 @@ public class hf2 extends e implements as7 {
                                 calendar2.set(13, calendar2.getMaximum(13));
                                 calendar2.set(14, calendar2.getMaximum(14));
                                 datePicker.setMaxDate(calendar2.getTimeInMillis());
-                                datePickerDialog.setButton(-1, qf6.M0(2131745263, null), datePickerDialog);
+                                datePickerDialog.setButton(-1, qf6.M0(2131745262, null), datePickerDialog);
                                 datePickerDialog.setButton(-2, qf6.M0(2131752562, null), (DialogInterface.OnClickListener) new Object());
                                 datePickerDialog.setOnShowListener(new qg(datePicker, (byte) 4));
                                 showDialog(datePickerDialog);

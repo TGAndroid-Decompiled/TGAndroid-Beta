@@ -322,7 +322,7 @@ public final class fc2 extends FrameLayout {
                 textView2.setGravity(17);
                 textView2.setBackgroundDrawable(wtb.f0(-12763843, 0, -1));
                 textView2.setPadding(pl.M(20.0f), 0, pl.M(20.0f), 0);
-                textView2.setText(qf6.M0(2131745353, null).toUpperCase());
+                textView2.setText(qf6.M0(2131745352, null).toUpperCase());
                 textView2.setTypeface(pl.o());
                 addView(textView2, sye.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);

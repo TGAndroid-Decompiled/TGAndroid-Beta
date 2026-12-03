@@ -583,11 +583,11 @@ public class vgc extends FrameLayout implements as7, ptb {
                         M0 = qf6.M0(2131747570, null);
                     }
                 } else if (currentTime < 3600) {
-                    M0 = qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G(currentTime / 60, "Minutes", new Object[0]));
+                    M0 = qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G(currentTime / 60, "Minutes", new Object[0]));
                 } else if (currentTime < 86400) {
-                    M0 = qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
+                    M0 = qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
                 } else if (currentTime < 31536000) {
-                    M0 = qf6.a0("WillUnmuteIn", null, 2131742407, qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
+                    M0 = qf6.a0("WillUnmuteIn", null, 2131742406, qf6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
                 } else {
                     M0 = null;
                 }

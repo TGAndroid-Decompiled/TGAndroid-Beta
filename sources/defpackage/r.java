@@ -181,7 +181,7 @@ public final class r implements ric {
                             cy0Var.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
-                        new c41(cy0Var, qo5Var).Q(2131624213, 36, pl.P2(qf6.M0(2131744273, null), -1, 2, new f18(c28Var, (byte) 1), null)).k(true);
+                        new c41(cy0Var, qo5Var).Q(2131624213, 36, pl.P2(qf6.M0(2131744272, null), -1, 2, new f18(c28Var, (byte) 1), null)).k(true);
                         return Boolean.FALSE;
                     }
                     int i = 0;
@@ -191,7 +191,7 @@ public final class r implements ric {
                         }
                     }
                     if (i >= 3) {
-                        new c41(cy0Var, qo5Var).I(2131624080, qf6.M0(2131744276, null), qf6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
+                        new c41(cy0Var, qo5Var).I(2131624080, qf6.M0(2131744275, null), qf6.G(3, "StoryLinkLimitMessage", new Object[0])).k(true);
                         return Boolean.FALSE;
                     }
                     zArr[0] = false;

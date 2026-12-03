@@ -32,7 +32,7 @@ public final class kdc implements Runnable {
                     String M0 = qf6.M0(2131747150, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.U = M0;
-                    qdVar.S = qf6.M0(2131743570, null);
+                    qdVar.S = qf6.M0(2131743569, null);
                     Dialog showDialog = pdcVar.showDialog(qdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);
@@ -47,10 +47,10 @@ public final class kdc implements Runnable {
                     } else {
                         G = qf6.G(intValue / 60, "Minutes", new Object[0]);
                     }
-                    pdcVar.L0(qf6.M0(2131743570, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
+                    pdcVar.L0(qf6.M0(2131743569, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
                     return;
                 } else {
-                    pdcVar.L0(qf6.M0(2131743570, null), tL_error.text);
+                    pdcVar.L0(qf6.M0(2131743569, null), tL_error.text);
                     return;
                 }
             case 1:

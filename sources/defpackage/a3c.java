@@ -128,8 +128,8 @@ public final class a3c extends e {
         r7 a = this.actionBar.w().a(0, 2131232506);
         a.N();
         a.I = new v2c(this);
-        a.setContentDescription(qf6.M0(2131745549, null));
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         mc9 mc9Var = new mc9(context, null);

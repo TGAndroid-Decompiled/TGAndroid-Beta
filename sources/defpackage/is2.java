@@ -80,7 +80,7 @@ public class is2 extends Dialog implements g76, fz9 {
             tw7Var.e = onBackInvokedDispatcher;
             tw7Var.b(tw7Var.g);
         }
-        this.b.h(bundle);
+        this.b.g(bundle);
         i76 i76Var = this.a;
         if (i76Var == null) {
             i76Var = new i76(this);
@@ -93,7 +93,7 @@ public class is2 extends Dialog implements g76, fz9 {
     public final Bundle onSaveInstanceState() {
         Bundle onSaveInstanceState = super.onSaveInstanceState();
         onSaveInstanceState.getClass();
-        this.b.i(onSaveInstanceState);
+        this.b.h(onSaveInstanceState);
         return onSaveInstanceState;
     }
 

@@ -594,7 +594,7 @@ public class q0b extends mz0 implements as7 {
         } else {
             r0 = D0.r0();
         }
-        return qf6.a0(null, null, 2131742325, r0.format(date), D0.o0().format(date));
+        return qf6.a0(null, null, 2131742324, r0.format(date), D0.o0().format(date));
     }
 
     public static String o1(TL_stars.StarGift starGift) {
@@ -636,7 +636,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public static boolean y1(int i, TL_stars.StarGift starGift) {
-        if (gy7.n(starGift)) {
+        if (gy7.o(starGift)) {
             tr trVar = ah7.s1(i).n4;
             if (!trVar.w0.f) {
                 return true;
@@ -673,7 +673,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean C1(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (op8.A(tL_starGiftUnique) && gy7.n(tL_starGiftUnique)) {
+        if (op8.A(tL_starGiftUnique) && gy7.o(tL_starGiftUnique)) {
             if (!tL_starGiftUnique.my_sale && this.W2 == null) {
                 TLRPC.Peer peer = tL_starGiftUnique.host_id;
                 if (peer == null || vh3.n(peer) != ygc.h(this.a).e()) {
@@ -735,10 +735,10 @@ public class q0b extends mz0 implements as7 {
         TL_stars.TL_starGiftUnique v1 = v1();
         b61 b61Var = this.b2;
         if (!b61Var.R && v1 != null && !y1(this.a, v1) && !C1(v1)) {
-            boolean n = gy7.n(v1);
+            boolean o = gy7.o(v1);
             TL_stars.TL_starGiftUnique tL_starGiftUnique = this.A2;
             long j = this.O1;
-            if (n) {
+            if (o) {
                 if (tL_starGiftUnique == null || !this.B2 || j == 0) {
                     j = ygc.h(this.a).e();
                 }
@@ -817,7 +817,7 @@ public class q0b extends mz0 implements as7 {
                 twoStepVerificationActivity.finishFragment();
             }
             if (z && ("WALLET_CREATING".equals(tL_error.text) || "WALLET_UNAVAILABLE".equals(tL_error.text))) {
-                gy7.t(getContext(), this.a, this.H0, null, tL_error.text, null);
+                gy7.u(getContext(), this.a, this.H0, null, tL_error.text, null);
                 return;
             }
             String str = tL_error.text;
@@ -952,12 +952,12 @@ public class q0b extends mz0 implements as7 {
         if (v1 == null) {
             return;
         }
-        if (gy7.y(v1)) {
+        if (gy7.z(v1)) {
             if (c1()) {
                 Q1();
                 return;
             } else {
-                gy7.t(getContext(), this.a, this.H0, j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v1.fixed_sale));
+                gy7.u(getContext(), this.a, this.H0, j(), "STARGIFT_ONCHAIN_SALE_DISABLED", Boolean.valueOf(v1.fixed_sale));
                 return;
             }
         }
@@ -1088,7 +1088,7 @@ public class q0b extends mz0 implements as7 {
 
     public final void P1(long j) {
         if (j > 0 && mhc.c(ah7.s1(this.a).Y1(j))) {
-            j().Q(2131624012, 36, pl.U2(qf6.a0(null, null, 2131743381, vh3.s(j)))).k(false);
+            j().Q(2131624012, 36, pl.U2(qf6.a0(null, null, 2131743380, vh3.s(j)))).k(false);
         } else {
             new i15(getContext(), this.a, j, null, new exa(this, (byte) 0)).show();
         }
@@ -1176,7 +1176,7 @@ public class q0b extends mz0 implements as7 {
             if (v1 != null && !TextUtils.isEmpty(v1.slug)) {
                 TL_stars.cancelStarGiftOnchainSale cancelstargiftonchainsale = new TL_stars.cancelStarGiftOnchainSale();
                 cancelstargiftonchainsale.slug = v1.slug;
-                gy7.q(context, i, cancelstargiftonchainsale, Boolean.valueOf(v1.fixed_sale), stbVar, lm7Var, j, new u85(v1, context, i, stbVar, gy7.i(v1), bxaVar));
+                gy7.r(context, i, cancelstargiftonchainsale, Boolean.valueOf(v1.fixed_sale), stbVar, lm7Var, j, new u85(v1, context, i, stbVar, gy7.j(v1), bxaVar));
             }
         }
     }
@@ -1687,7 +1687,7 @@ public class q0b extends mz0 implements as7 {
     public final boolean a1() {
         int i;
         TL_stars.TL_starGiftUnique v1 = v1();
-        if (v1 == null || v1.crafted || gy7.n(v1) || !B1(this.a, vh3.n(v1.owner_id))) {
+        if (v1 == null || v1.crafted || gy7.o(v1) || !B1(this.a, vh3.n(v1.owner_id))) {
             return false;
         }
         u87 u87Var = this.y2;
@@ -1737,7 +1737,7 @@ public class q0b extends mz0 implements as7 {
     public final boolean c1() {
         TL_stars.TL_starGiftUnique v1 = v1();
         if (v1 != null && !TextUtils.isEmpty(v1.slug)) {
-            if (this.W2 != null || C1(v1) || z1(v1) || (gy7.y(v1) && A1(this.a, vh3.n(v1.owner_id)))) {
+            if (this.W2 != null || C1(v1) || z1(v1) || (gy7.z(v1) && A1(this.a, vh3.n(v1.owner_id)))) {
                 tr trVar = ah7.s1(this.a).n4;
                 if (trVar.w0.f) {
                     if (trVar.s.f || trVar.t.f || C1(v1)) {
@@ -2071,21 +2071,8 @@ public class q0b extends mz0 implements as7 {
         return this.X1.getMeasuredHeight();
     }
 
-    public final void k2(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        wj resellAmount = tL_starGiftUnique.getResellAmount(xj.a);
-        boolean z = tL_starGiftUnique.resale_ton_only;
-        SpannableStringBuilder spannableStringBuilder = null;
-        b61 b61Var = this.b2;
-        if (z) {
-            b61Var.i(f5b.t1(f5b.V0(qf6.a0(null, null, 2131745858, tL_starGiftUnique.getResellAmount(xj.b).d()), true), true), !this.V2, true);
-            if (!gy7.n(tL_starGiftUnique)) {
-                spannableStringBuilder = f5b.T0(qf6.H(',', "ResellGiftBuyEq", (int) resellAmount.a()));
-            }
-            b61Var.g(spannableStringBuilder, !this.V2);
-            return;
-        }
-        b61Var.i(f5b.T0(qf6.H(',', "ResellGiftBuy", (int) resellAmount.a())), !this.V2, true);
-        b61Var.g(null, !this.V2);
+    public final void k2(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q0b.k2(org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique):void");
     }
 
     @Override
@@ -2660,7 +2647,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean r2() {
-        if (!gy7.n(v1())) {
+        if (!gy7.o(v1())) {
             return false;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
@@ -2707,7 +2694,7 @@ public class q0b extends mz0 implements as7 {
     }
 
     public final boolean s2(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (op8.A(tL_starGiftUnique) && !TextUtils.isEmpty(tL_starGiftUnique.gift_address) && !TextUtils.isEmpty(tL_starGiftUnique.owner_address) && !gy7.n(tL_starGiftUnique)) {
+        if (op8.A(tL_starGiftUnique) && !TextUtils.isEmpty(tL_starGiftUnique.gift_address) && !TextUtils.isEmpty(tL_starGiftUnique.owner_address) && !gy7.o(tL_starGiftUnique)) {
             c D = c.D(this.a);
             if (c.b(tL_starGiftUnique.owner_address, D.y()) || D.B().c(tL_starGiftUnique.gift_address)) {
                 return true;

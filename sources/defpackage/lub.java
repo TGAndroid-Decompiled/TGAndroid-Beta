@@ -44,7 +44,7 @@ public final class lub extends f {
                             } else {
                                 z = true;
                             }
-                            String M02 = qf6.M0(2131745172, "ShareFile");
+                            String M02 = qf6.M0(2131745171, "ShareFile");
                             String M03 = qf6.M0(2131750815, "ExportTheme");
                             TLRPC.TL_theme tL_theme2 = vtbVar.G;
                             if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
@@ -54,7 +54,7 @@ public final class lub extends f {
                             }
                             TLRPC.TL_theme tL_theme3 = vtbVar.G;
                             if (tL_theme3 != null && tL_theme3.creator) {
-                                str = qf6.M0(2131743782, "ThemeSetUrl");
+                                str = qf6.M0(2131743781, "ThemeSetUrl");
                             } else {
                                 str = null;
                             }

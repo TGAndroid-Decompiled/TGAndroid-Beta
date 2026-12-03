@@ -92,9 +92,9 @@ public final class xg5 extends lc9 {
         if (i == yg5Var.n) {
             osbVar.b(qf6.M0(2131751719, null), true);
         } else if (i == yg5Var.s) {
-            osbVar.b(qf6.M0(2131745171, null), false);
+            osbVar.b(qf6.M0(2131745170, null), false);
         } else if (i == yg5Var.r) {
-            osbVar.b(qf6.M0(2131745735, null), true);
+            osbVar.b(qf6.M0(2131745734, null), true);
         }
     }
 

@@ -203,7 +203,7 @@ public final class be0 extends e implements as7 {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(qf6.M0(2131752811, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
-        this.a = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.a = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         t51 t51Var = new t51(this, new f00(this, (byte) 8));
@@ -265,7 +265,7 @@ public final class be0 extends e implements as7 {
                     return false;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743474, null);
+                String M0 = qf6.M0(2131743473, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131752793, null);

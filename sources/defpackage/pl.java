@@ -476,7 +476,7 @@ public abstract class pl {
                 str = "store bundled " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            return qf6.a0("TelegramVersion", null, 2131743847, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
+            return qf6.a0("TelegramVersion", null, 2131743846, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
         } catch (Exception e2) {
             ve4.g(e2, true);
             return null;
@@ -884,24 +884,24 @@ public abstract class pl {
         linearLayout.setOrientation(1);
         ly0Var.N = linearLayout;
         TextView b2 = t6f.b(launchActivity, 20.0f, wtb.j5, true, null);
-        b2.setText(qf6.M0(2131743414, null));
+        b2.setText(qf6.M0(2131743413, null));
         linearLayout.addView(b2, sye.t(-1, -2, 55, 22, 18, 22, 0));
         epb epbVar = new epb(launchActivity, null);
         linearLayout.addView(epbVar, sye.t(-1, -2, 55, 14, 18, 14, 0));
         if (!TextUtils.isEmpty(str)) {
-            epbVar.g(qf6.M0(2131743430, null), str, null, null);
+            epbVar.g(qf6.M0(2131743429, null), str, null, null);
         }
         if (i2 != 0) {
-            epbVar.g(qf6.M0(2131743425, null), Integer.toString(i2), null, null);
+            epbVar.g(qf6.M0(2131743424, null), Integer.toString(i2), null, null);
         }
         if (!TextUtils.isEmpty(str4)) {
-            epbVar.g(qf6.M0(2131743423, null), str4, null, null);
+            epbVar.g(qf6.M0(2131743422, null), str4, null, null);
         }
         if (!TextUtils.isEmpty(str2)) {
-            epbVar.g(qf6.M0(2131743413, null), str2, null, null);
+            epbVar.g(qf6.M0(2131743412, null), str2, null, null);
         }
         if (!TextUtils.isEmpty(str3)) {
-            epbVar.g(qf6.M0(2131743426, null), str3, null, null);
+            epbVar.g(qf6.M0(2131743425, null), str3, null, null);
         }
         x51[] x51VarArr = new x51[1];
         epbVar.g(qf6.M0(2131746314, null), "", null, x51VarArr);
@@ -910,7 +910,7 @@ public abstract class pl {
         x51VarArr[0].setPadding(M(12.66f), M(9.33f), M(12.66f), M(9.33f));
         x51VarArr[0].setText(M2(qf6.M0(2131746323, null), wtb.w0(null, wtb.Xc, false), new dd7(new boolean[1], x51VarArr, t29Var, launchActivity, (byte) 8)));
         if (!TextUtils.isEmpty(str4)) {
-            cpb b3 = epbVar.b(qf6.M0(2131743415, null));
+            cpb b3 = epbVar.b(qf6.M0(2131743414, null));
             b3.setFilled(true);
             lva lvaVar = (lva) b3.getChildAt(0);
             lvaVar.setTextSize(1, 11.0f);

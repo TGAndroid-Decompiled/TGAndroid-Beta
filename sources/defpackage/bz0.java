@@ -186,7 +186,7 @@ public final class bz0 extends o94 {
                         eb9Var.A0 = false;
                         eb9Var.H0.e(true, 1.0f);
                         ck5 ck5Var = ((ogb) eb9Var.a).a.U0;
-                        ck5Var.a.t(qf6.M0(2131744299, null), true, true);
+                        ck5Var.a.t(qf6.M0(2131744298, null), true, true);
                         ck5Var.invalidate();
                         eb9Var.invalidate();
                     } else {
@@ -310,7 +310,7 @@ public final class bz0 extends o94 {
                     rect.set((int) (f4 - f5), (int) (f6 - f5), (int) (f4 + f5), (int) (f6 + f5));
                     v4Var.h(rect);
                     if (eb9Var.b()) {
-                        M02 = qf6.M0(2131745353, null);
+                        M02 = qf6.M0(2131745352, null);
                     } else if (eb9Var.s0) {
                         M02 = qf6.M0(2131754749, null);
                     } else if (eb9Var.p0) {

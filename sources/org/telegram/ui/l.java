@@ -33,12 +33,12 @@ public final class l extends pw0 {
                 str2 = null;
             }
             TextView textView = pwVar2.e;
-            pwVar2.d.setText(qf6.M0(2131742464, null));
+            pwVar2.d.setText(qf6.M0(2131742463, null));
             String r = pw0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = qf6.a0(null, null, 2131742465, Uri.parse(r).getAuthority());
+                M0 = qf6.a0(null, null, 2131742464, Uri.parse(r).getAuthority());
             } else {
-                M0 = qf6.M0(2131742467, null);
+                M0 = qf6.M0(2131742466, null);
             }
             textView.setText(tx3.m(pl.U2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             pwVar2.f.setText(str);

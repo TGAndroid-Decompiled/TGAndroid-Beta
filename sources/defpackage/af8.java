@@ -352,7 +352,7 @@ public final class af8 implements View.OnClickListener {
                             f9bVar.getClass();
                             f9bVar.setOnClickListener(new w29(f9bVar, p62Var, (byte) 25));
                             TextView textView = f9bVar.N;
-                            textView.setText(qf6.M0(2131745388, null));
+                            textView.setText(qf6.M0(2131745387, null));
                             textView.animate().cancel();
                             textView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(240L).setInterpolator(k63.h).start();
                             ValueAnimator valueAnimator = f9bVar.O;

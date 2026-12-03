@@ -1222,7 +1222,7 @@ public final class b1 extends mz0 implements as7 {
         b61 b61Var = this.y2;
         b61Var.setVisibility(i);
         String str2 = null;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131745353, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131745352, null));
         if (this.d2) {
             i2 = 2131231157;
         } else {

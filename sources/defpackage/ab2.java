@@ -24,12 +24,12 @@ public final class ab2 implements View.OnClickListener {
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 if (kb2Var.b0) {
-                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745733, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
+                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745732, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745734, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
+                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745733, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
                 }
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                alertDialog$Builder.j(qf6.M0(2131745736, null), new f92(kb2Var, currentChannel, (byte) 2));
+                alertDialog$Builder.j(qf6.M0(2131745735, null), new f92(kb2Var, currentChannel, (byte) 2));
                 kb2Var.showDialog(qdVar);
                 return;
             case 1:

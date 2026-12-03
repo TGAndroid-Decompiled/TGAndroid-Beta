@@ -161,7 +161,7 @@ public final class s2d extends lc9 {
         View view = pd9Var.a;
         if (i2 != 0) {
             if (i2 == 2) {
-                ((i95) view).setText(qf6.M0(2131745528, null));
+                ((i95) view).setText(qf6.M0(2131745527, null));
                 return;
             }
             return;

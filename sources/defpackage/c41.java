@@ -85,7 +85,7 @@ public final class c41 {
     public static u31 C(String str, e eVar) {
         b31 b31Var = new b31(eVar.getParentActivity(), eVar.getResourceProvider());
         b31Var.h(2131624049, "Shield");
-        ep9.q("UserSetAsAdminHint", null, 2131743319, new Object[]{str}, b31Var.b);
+        ep9.q("UserSetAsAdminHint", null, 2131743318, new Object[]{str}, b31Var.b);
         return u31.g(eVar, b31Var, 1500);
     }
 
@@ -98,7 +98,7 @@ public final class c41 {
         } else {
             str2 = user.first_name;
         }
-        ep9.q("UserRemovedFromChatHint", null, 2131743370, new Object[]{str2, str}, b31Var.b);
+        ep9.q("UserRemovedFromChatHint", null, 2131743369, new Object[]{str2, str}, b31Var.b);
         return u31.g(eVar, b31Var, 1500);
     }
 
@@ -119,14 +119,14 @@ public final class c41 {
         boolean z = true;
         if (i != 0) {
             if (i == 1) {
-                M0 = qf6.M0(2131744989, null);
+                M0 = qf6.M0(2131744988, null);
                 z = false;
             } else {
                 zf8.d();
                 return null;
             }
         } else {
-            M0 = qf6.M0(2131744987, null);
+            M0 = qf6.M0(2131744986, null);
         }
         if (z) {
             b31Var.h(2131624199, new String[0]);
@@ -141,7 +141,7 @@ public final class c41 {
         if ("STARGIFT_ALREADY_TRANSFERRED".equals(str)) {
             return qf6.M0(2131749690, null);
         }
-        return qf6.a0(null, null, 2131743517, str);
+        return qf6.a0(null, null, 2131743516, str);
     }
 
     public static c41 Y() {
@@ -189,10 +189,10 @@ public final class c41 {
         b31 b31Var = new b31(eVar.getParentActivity(), eVar.getResourceProvider());
         if (z) {
             b31Var.h(2131624050, "Hand");
-            M0 = qf6.M0(2131743400, null);
+            M0 = qf6.M0(2131743399, null);
         } else {
             b31Var.h(2131624059, "Main", "Finger 1", "Finger 2", "Finger 3", "Finger 4");
-            M0 = qf6.M0(2131743314, null);
+            M0 = qf6.M0(2131743313, null);
         }
         b31Var.b.setText(pl.U2(M0));
         return u31.g(eVar, b31Var, 1500);
@@ -629,7 +629,7 @@ public final class c41 {
         b31Var.b.setMaxLines(2);
         b31Var.setTimer();
         s31 s31Var = new s31(stbVar, X(), true, z);
-        s31Var.e(qf6.M0(2131743524, null));
+        s31Var.e(qf6.M0(2131743523, null));
         s31Var.b = runnable;
         s31Var.c = runnable2;
         b31Var.setButton(s31Var);
@@ -716,7 +716,7 @@ public final class c41 {
         }
         if (o17Var != null) {
             s31 s31Var = new s31(stbVar, X(), true);
-            s31Var.e(qf6.M0(2131743524, null));
+            s31Var.e(qf6.M0(2131743523, null));
             s31Var.b = (Runnable) o17Var.b;
             s31Var.c = (Runnable) o17Var.c;
             t31Var.setButton(s31Var);
@@ -747,7 +747,7 @@ public final class c41 {
             return new u31();
         }
         if (tL_error == null) {
-            return t(qf6.a0(null, null, 2131743518, new Object[0]), null);
+            return t(qf6.a0(null, null, 2131743517, new Object[0]), null);
         }
         return t(W(tL_error.text), null);
     }
@@ -777,10 +777,10 @@ public final class c41 {
         b31 b31Var = new b31(X(), this.c);
         if (z) {
             b31Var.h(2131624050, "Hand");
-            M0 = qf6.M0(2131743400, null);
+            M0 = qf6.M0(2131743399, null);
         } else {
             b31Var.h(2131624059, "Main", "Finger 1", "Finger 2", "Finger 3", "Finger 4");
-            M0 = qf6.M0(2131743314, null);
+            M0 = qf6.M0(2131743313, null);
         }
         b31Var.b.setText(pl.U2(M0));
         return b(b31Var, 1500);
@@ -807,7 +807,7 @@ public final class c41 {
             return;
         }
         if (TextUtils.isEmpty(str)) {
-            u31 t = t(qf6.a0(null, null, 2131743518, new Object[0]), null);
+            u31 t = t(qf6.a0(null, null, 2131743517, new Object[0]), null);
             t.s = false;
             t.k(z);
             return;
@@ -867,7 +867,7 @@ public final class c41 {
     public final void g0(TLRPC.TL_error tL_error, boolean z) {
         if (LaunchActivity.E1) {
             if (tL_error == null) {
-                u31 t = t(qf6.a0(null, null, 2131743518, new Object[0]), null);
+                u31 t = t(qf6.a0(null, null, 2131743517, new Object[0]), null);
                 t.s = false;
                 t.k(z);
             } else if (tL_error.code != 406) {
@@ -891,16 +891,16 @@ public final class c41 {
         TLRPC.TL_messages_stickerSet n0 = iw6.d0(ygc.t0).n0(j1, true);
         if (n0 != null && (stickerSet = n0.set) != null) {
             if (i == 1) {
-                U2 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743663, stickerSet.title));
+                U2 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, stickerSet.title));
             } else {
                 String str = stickerSet.title;
                 if (i == 2) {
-                    U2 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744337, str));
+                    U2 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, str));
                 } else {
                     U2 = pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str));
                 }
             }
-            return r(document, U2, qf6.M0(2131743199, null), new Runnable() {
+            return r(document, U2, qf6.M0(2131743198, null), new Runnable() {
                 @Override
                 public final void run() {
                     byte b = r3;
@@ -918,9 +918,9 @@ public final class c41 {
             });
         }
         if (i == 1) {
-            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743663, "<{LOADING}>")));
+            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, "<{LOADING}>")));
         } else if (i == 2) {
-            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744337, "<{LOADING}>")));
+            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, "<{LOADING}>")));
         } else {
             spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, "<{LOADING}>")));
         }
@@ -935,7 +935,7 @@ public final class c41 {
             ze6Var = null;
         }
         final long currentTimeMillis = System.currentTimeMillis();
-        String M0 = qf6.M0(2131743199, null);
+        String M0 = qf6.M0(2131743198, null);
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
@@ -1001,9 +1001,9 @@ public final class c41 {
                     String str2 = stickerSet2.title;
                     byte b2 = i;
                     if (b2 == 1) {
-                        M02 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743663, str2));
+                        M02 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, str2));
                     } else if (b2 == 2) {
-                        M02 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744337, str2));
+                        M02 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, str2));
                     } else {
                         M02 = pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str2));
                     }
@@ -1229,12 +1229,12 @@ public final class c41 {
         if (i > 1) {
             M0 = qf6.G(i, "SavedTagMessagesTagged", new Object[0]);
         } else {
-            M0 = qf6.M0(2131745591, null);
+            M0 = qf6.M0(2131745590, null);
         }
         textView.setText(new SpannableStringBuilder(M0).append((CharSequence) " ").append((CharSequence) spannableString));
         if (otVar != null) {
             s31 s31Var = new s31(stbVar, X(), true);
-            s31Var.e(qf6.M0(2131743199, null));
+            s31Var.e(qf6.M0(2131743198, null));
             s31Var.b = otVar;
             b31Var.setButton(s31Var);
         }

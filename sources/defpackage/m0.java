@@ -83,7 +83,7 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
             if (i == 0) {
                 ajVar.setText(qf6.M0(2131751391, null));
             } else {
-                ajVar.setText(qf6.M0(2131745253, null));
+                ajVar.setText(qf6.M0(2131745252, null));
             }
         } catch (Exception unused) {
         }

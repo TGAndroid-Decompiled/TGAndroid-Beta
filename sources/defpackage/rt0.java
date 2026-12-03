@@ -155,9 +155,9 @@ public final class rt0 implements Runnable {
                             arrayList5 = arrayList3;
                             if ("TO_LANG_INVALID".equals(tL_error2.text)) {
                                 zacVar.K(j4, false);
-                                es7.e().k(296, 1, qf6.M0(2131743585, null));
+                                es7.e().k(296, 1, qf6.M0(2131743584, null));
                             } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
-                                es7.e().k(296, 1, qf6.M0(2131743586, null));
+                                es7.e().k(296, 1, qf6.M0(2131743585, null));
                             }
                         }
                     } else {

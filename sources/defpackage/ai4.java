@@ -371,7 +371,7 @@ public final class ai4 extends AnimatorListenerAdapter {
                 return;
             case 22:
                 uj8 uj8Var = (uj8) obj;
-                ((ao2) uj8Var).E.n1.f();
+                ((ao2) uj8Var).E.n1.e();
                 if (z3) {
                     uj8Var.x.accept(Integer.valueOf(uj8Var.s));
                 }

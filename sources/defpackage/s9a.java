@@ -108,7 +108,7 @@ public final class s9a extends ly0 {
         vqb vqbVar = new vqb(context);
         this.n1 = vqbVar;
         vqbVar.c.setLayoutParams(sye.d(20, 20.0f, (qf6.a0 ? 5 : 3) | 48, 22.0f, 22.0f, 22.0f, 0.0f));
-        vqbVar.b(qf6.M0(2131745840, null), qf6.M0(2131745841, null), true, false);
+        vqbVar.b(qf6.M0(2131745839, null), qf6.M0(2131745840, null), true, false);
         vqbVar.setOnClickListener(new xs8(this, (byte) 22));
         linearLayout2.addView(vqbVar, sye.t(-1, -2, 55, 0, 16, 0, 16));
         LinearLayout linearLayout3 = new LinearLayout(context);
@@ -221,11 +221,11 @@ public final class s9a extends ly0 {
             i = 0;
             xj xjVar3 = this.u1.a;
             if (xjVar3 == xjVar2) {
-                vnVar.c(qf6.M0(2131745835, null), z3, true);
+                vnVar.c(qf6.M0(2131745834, null), z3, true);
                 editTextBoldCursor.setInputType(2);
                 editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length())});
             } else if (xjVar3 == xjVar) {
-                vnVar.c(qf6.M0(2131745834, null), z3, true);
+                vnVar.c(qf6.M0(2131745833, null), z3, true);
                 editTextBoldCursor.setInputType(8194);
                 editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length() + 3)});
             }
@@ -299,7 +299,7 @@ public final class s9a extends ly0 {
             if ((i4 & 4) != 0) {
                 Object[] objArr = new Object[1];
                 objArr[i] = y0().g();
-                iz7Var2.setText(qf6.a0(null, null, 2131745837, objArr));
+                iz7Var2.setText(qf6.a0(null, null, 2131745836, objArr));
             } else {
                 int i5 = i4 & 2;
                 wj wjVar7 = this.u1;
@@ -311,12 +311,12 @@ public final class s9a extends ly0 {
                     }
                     Object[] objArr2 = new Object[1];
                     objArr2[i] = wjVar2.g();
-                    iz7Var2.setText(qf6.a0(null, null, 2131745836, objArr2));
+                    iz7Var2.setText(qf6.a0(null, null, 2131745835, objArr2));
                 } else {
                     if (wjVar7.a == xjVar2) {
-                        i2 = 2131745839;
-                    } else {
                         i2 = 2131745838;
+                    } else {
+                        i2 = 2131745837;
                     }
                     iz7Var2.setText(qf6.M0(i2, null));
                 }
@@ -357,7 +357,7 @@ public final class s9a extends ly0 {
             if (xjVar4 == xjVar2) {
                 this.j1.setText(pl.U2(qf6.G((int) wj.j((wjVar8.b * trVar.m.f()) / 1000, wjVar8.a).a(), "ResellGiftInfo", new Object[i])));
             } else if (xjVar4 == xjVar) {
-                this.j1.setText(pl.U2(qf6.a0(null, null, 2131745844, wj.j((wjVar8.b * trVar.n.f()) / 1000, wjVar8.a).b())));
+                this.j1.setText(pl.U2(qf6.a0(null, null, 2131745843, wj.j((wjVar8.b * trVar.n.f()) / 1000, wjVar8.a).b())));
             }
             StringBuilder sb = new StringBuilder(10);
             sb.append('~');

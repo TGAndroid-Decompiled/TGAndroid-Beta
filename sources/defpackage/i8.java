@@ -220,7 +220,7 @@ public final class i8 extends AnimatorListenerAdapter {
                 if (o79Var2 != null) {
                     o79Var2.setVisibility(0);
                 }
-                sl3.E4 = false;
+                sl3.F4 = false;
                 return;
             case 10:
                 bcb bcbVar = (bcb) obj;

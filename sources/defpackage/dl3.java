@@ -60,14 +60,14 @@ public final class dl3 implements tr5 {
         Activity parentActivity2 = sl3Var.getParentActivity();
         stbVar2 = ((e) sl3Var).resourceProvider;
         s31 s31Var = new s31(stbVar2, parentActivity2, true);
-        s31Var.e(qf6.M0(2131743199, null));
+        s31Var.e(qf6.M0(2131743198, null));
         s31Var.b = new cf3(this, (byte) 8);
         p21Var.setButton(s31Var);
         p21Var.getButton().setVisibility(8);
         if (z2) {
-            i = 2131742334;
+            i = 2131742333;
         } else {
-            i = 2131742336;
+            i = 2131742335;
         }
         vnVar.c(qf6.M0(i, null), true, true);
         u31 b = c41.b0(sl3Var).b(p21Var, -1);

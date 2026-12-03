@@ -138,9 +138,9 @@ public final class af7 implements Runnable {
             l31 l31Var = (l31) u31Var.e;
             vn vnVar = l31Var.d;
             if (this.b) {
-                i2 = 2131742335;
+                i2 = 2131742334;
             } else {
-                i2 = 2131742337;
+                i2 = 2131742336;
             }
             vnVar.c(qf6.M0(i2, null), true, true);
             l31Var.setProgress(1.0f);

@@ -36,7 +36,7 @@ public final class hw2 extends fd9 {
             }
             if (i2 != 0 && this.a && (z || this.b)) {
                 contactsActivity.w = !z;
-                contactsActivity.f0();
+                contactsActivity.e0();
             }
             this.a = true;
         }

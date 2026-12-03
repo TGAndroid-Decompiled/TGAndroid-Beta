@@ -712,7 +712,7 @@ public final class co9 extends FrameLayout implements ptb {
         dm9 dm9Var2 = new dm9(2131231555, stbVar, context);
         this.Q = dm9Var2;
         dm9Var2.c(i4);
-        dm9Var2.setContentDescription(qf6.M0(2131745723, null));
+        dm9Var2.setContentDescription(qf6.M0(2131745722, null));
         dm9Var2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view3) {

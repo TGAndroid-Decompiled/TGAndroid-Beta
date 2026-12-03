@@ -59,7 +59,7 @@ public final class wy3 extends FrameLayout implements ptb {
         l7Var.setLines(1);
         l7Var.setSingleLine(true);
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(qf6.M0(2131745549, null));
+        l7Var.setHint(qf6.M0(2131745548, null));
         int i3 = wtb.Di;
         uub.l(l7Var, 30, i3, stbVar);
         uub.l(l7Var, 36, i3, stbVar);

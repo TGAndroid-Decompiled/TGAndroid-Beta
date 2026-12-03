@@ -251,7 +251,7 @@ public class MusicPlayerService extends Service implements as7 {
                     i3 = 2131232578;
                 }
                 f fVar2 = this.c;
-                String M0 = qf6.M0(2131745035, null);
+                String M0 = qf6.M0(2131745034, null);
                 if (!TextUtils.isEmpty(M0)) {
                     fVar2.a(new PlaybackStateCompat.CustomAction("org.telegram.android.musicplayer.shuffle", M0, i3, null));
                     j2 = 2360118;

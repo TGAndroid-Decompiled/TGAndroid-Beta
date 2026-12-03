@@ -1811,22 +1811,22 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
                     qdVar.W = view;
                     if (this.p2.c == 1) {
                         if (ygc.h(this.U).n == j) {
-                            qdVar.U = pl.U2(qf6.M0(2131745212, "SetUserPhotoSelfAlertMessage"));
+                            qdVar.U = pl.U2(qf6.M0(2131745211, "SetUserPhotoSelfAlertMessage"));
                         } else {
-                            qdVar.U = pl.U2(qf6.a0(null, null, 2131745213, str2, str2));
+                            qdVar.U = pl.U2(qf6.a0(null, null, 2131745212, str2, str2));
                         }
                         if (this.H4) {
-                            M0 = qf6.M0(2131745210, "SetVideo");
+                            M0 = qf6.M0(2131745209, "SetVideo");
                         } else {
-                            M0 = qf6.M0(2131745232, "SetPhoto");
+                            M0 = qf6.M0(2131745231, "SetPhoto");
                         }
                     } else {
                         if (this.H4) {
-                            qdVar.U = pl.U2(qf6.a0(null, null, 2131744033, str2));
+                            qdVar.U = pl.U2(qf6.a0(null, null, 2131744032, str2));
                         } else {
-                            qdVar.U = pl.U2(qf6.a0(null, null, 2131744044, str2));
+                            qdVar.U = pl.U2(qf6.a0(null, null, 2131744043, str2));
                         }
-                        M0 = qf6.M0(2131744042, "SuggestPhotoShort");
+                        M0 = qf6.M0(2131744041, "SuggestPhotoShort");
                     }
                     String str4 = M0;
                     alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), new rt7((byte) 29));
@@ -2225,9 +2225,9 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
                 kd8 kd8Var = this.D1;
                 String str2 = user.first_name;
                 if (z) {
-                    kd8Var.setSubtitle(qf6.a0(null, null, 2131745225, str2));
+                    kd8Var.setSubtitle(qf6.a0(null, null, 2131745224, str2));
                 } else {
-                    kd8Var.setSubtitle(qf6.a0(null, null, 2131745226, str2));
+                    kd8Var.setSubtitle(qf6.a0(null, null, 2131745225, str2));
                 }
             } else {
                 this.D1.setSubtitle(null);
@@ -2237,15 +2237,15 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             if (sr5Var.c == 2) {
                 if (sr5Var.e) {
                     str = "SuggestVideo";
-                    i = 2131744034;
+                    i = 2131744033;
                 } else {
                     str = "SuggestPhoto";
-                    i = 2131744045;
+                    i = 2131744044;
                 }
                 X1(qf6.M0(i, str));
             }
             if (sr5Var.e) {
-                this.Z7.setText(qf6.M0(2131745248, "SetCover"));
+                this.Z7.setText(qf6.M0(2131745247, "SetCover"));
             }
             this.G.setBackground(null);
             this.G.setElevation(2.0f);
@@ -3001,7 +3001,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
         this.f1.animate().alpha(1.0f).setDuration(180L).start();
         if (this.r) {
             if (this.e4 == null) {
-                this.N.a(qf6.M0(2131744992, "SoundMuted"), true);
+                this.N.a(qf6.M0(2131744991, "SoundMuted"), true);
             }
             wn7 wn7Var = this.e1;
             wn7Var.e = true;
@@ -4243,7 +4243,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             this.s0.setDrawShadow(false);
             this.s0.setBackgroundColor(-14540254);
             this.s0.setTextColor(-1);
-            this.s0.setLabel(qf6.L0(2131743223));
+            this.s0.setLabel(qf6.L0(2131743222));
             this.s0.setOnValueChange(new hf8(this, (byte) 1));
             this.q0.getPopupLayout().a(this.s0, sye.o(-1, 44));
             j8 a5 = this.q0.a(-1);
@@ -4257,7 +4257,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             this.y0 = linearLayout;
             linearLayout.setOrientation(1);
             this.q0.getPopupLayout().addView(this.y0);
-            a8 e = this.q0.e(22, 2131231920, qf6.L0(2131743224));
+            a8 e = this.q0.e(22, 2131231920, qf6.L0(2131743223));
             this.t0 = e;
             e.setSelectorColor(268435455);
             n20 n20Var = new n20(this, this.F, (byte) 1);
@@ -4271,7 +4271,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             }
             this.H0.setVisibility(4);
             if (z) {
-                a8 e3 = this.q0.e(24, 2131231919, qf6.L0(2131743228));
+                a8 e3 = this.q0.e(24, 2131231919, qf6.L0(2131743227));
                 this.G0 = e3;
                 e3.f(false);
                 this.G0.setSelectorColor(268435455);
@@ -4288,7 +4288,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             this.p0.getPopupLayout().c = true;
             this.p0.getPopupLayout().setFitItems(true);
             this.K0 = new ti2(this.F, this.p0.getPopupLayout().getSwipeBack(), new gf8(this));
-            a8 i2 = this.p0.i(2131232175, null, qf6.L0(2131745642), this.K0.a);
+            a8 i2 = this.p0.i(2131232175, null, qf6.L0(2131745641), this.K0.a);
             i2.d(-328966, -328966);
             this.u0 = i2;
             i2.setOnClickListener(new of8(this, (byte) 5));
@@ -4301,13 +4301,13 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             this.w0 = e4;
             vc6 vc6Var = new vc6(false);
             this.q7 = vc6Var;
-            a8 f = this.p0.f(vc6Var, qf6.L0(2131743227), 126, true, 0);
+            a8 f = this.p0.f(vc6Var, qf6.L0(2131743226), 126, true, 0);
             this.p7 = f;
             f.d(-328966, -328966);
             this.p7.setItemHeight(56);
             this.p7.setSelectorColor(268435455);
             this.p7.setRightIcon(2131232368);
-            this.p7.setSubtext(qf6.L0(2131743226));
+            this.p7.setSubtext(qf6.L0(2131743225));
             this.p7.getRightIcon().setBackground(wtb.e0(536870911, 1));
             int i3 = (qf6.a0 ? 3 : 5) | 16;
             ImageView rightIcon = this.p7.getRightIcon();
@@ -4332,24 +4332,24 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
                 }
                 i4++;
             }
-            this.p7.getRightIcon().setContentDescription(qf6.L0(2131744924));
+            this.p7.getRightIcon().setContentDescription(qf6.L0(2131744923));
             this.p7.getRightIcon().setOnClickListener(new of8(this, (byte) 7));
             this.p0.u(126);
-            a8 e5 = this.p0.e(3, 2131232227, qf6.L0(2131745060));
+            a8 e5 = this.p0.e(3, 2131232227, qf6.L0(2131745059));
             this.r0 = e5;
             e5.d(-328966, -328966);
-            this.p0.e(12, 2131232178, qf6.L0(2131745643)).d(-328966, -328966);
-            this.p0.e(5, 2131232232, qf6.L0(2131745055)).d(-328966, -328966);
+            this.p0.e(12, 2131232178, qf6.L0(2131745642)).d(-328966, -328966);
+            this.p0.e(5, 2131232232, qf6.L0(2131745054)).d(-328966, -328966);
             this.p0.e(25, 2131232390, qf6.L0(2131751661)).d(-328966, -328966);
             this.p0.e(21, 2131231883, qf6.L0(2131745975)).d(-328966, -328966);
             this.p0.e(23, 2131232341, qf6.L0(2131745924)).d(-328966, -328966);
-            this.p0.e(9, 2131232373, qf6.L0(2131745172)).d(-328966, -328966);
-            this.p0.e(13, 2131232390, qf6.L0(2131745041)).d(-328966, -328966);
-            this.p0.e(14, 2131232274, qf6.L0(2131745255)).d(-328966, -328966);
-            this.p0.e(19, 2131232416, qf6.L0(2131743595)).d(-328966, -328966);
+            this.p0.e(9, 2131232373, qf6.L0(2131745171)).d(-328966, -328966);
+            this.p0.e(13, 2131232390, qf6.L0(2131745040)).d(-328966, -328966);
+            this.p0.e(14, 2131232274, qf6.L0(2131745254)).d(-328966, -328966);
+            this.p0.e(19, 2131232416, qf6.L0(2131743594)).d(-328966, -328966);
             this.p0.e(20, 2131232416, qf6.L0(2131749050)).d(-328966, -328966);
             this.p0.e(7, 2131232116, qf6.L0(2131751555)).d(-328966, -328966);
-            this.p0.e(8, 2131232095, qf6.L0(2131744480)).d(-328966, -328966);
+            this.p0.e(8, 2131232095, qf6.L0(2131744479)).d(-328966, -328966);
             this.p0.I(-115203550);
             this.p0.u(19);
             this.p0.u(20);
@@ -4470,7 +4470,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             this.o0.setGravity(17);
             this.o0.setLines(1);
             this.o0.setSingleLine(true);
-            this.o0.setText(qf6.M0(2131745254, "SetAsMyPhoto"));
+            this.o0.setText(qf6.M0(2131745253, "SetAsMyPhoto"));
             this.o0.setTextSize(1, 15.0f);
             this.o0.setTypeface(pl.o());
             this.o0.setOnClickListener(new af8(this, (byte) 7));
@@ -4645,7 +4645,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
             a12.q(h0e.i(stbVar));
             ck3Var2.setBlurredBackgroundDrawable(a12);
             this.f0.addView(this.T0, sye.d(120, 120.0f, 85, 0.0f, 0.0f, 8.0f, 2.0f));
-            this.T0.setContentDescription(qf6.M0(2131745353, "Send"));
+            this.T0.setContentDescription(qf6.M0(2131745352, "Send"));
             d5f.a(this.T0);
             this.T0.setOnClickListener(new af8(this, (byte) 20));
             this.T0.setOnLongClickListener(new mt(this, (byte) 10));
@@ -4985,7 +4985,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
         if (hi8Var != null) {
             if (hi8Var.u() != null && this.h > 0 && this.d.u().size() >= this.h && !this.d.w(this.O4)) {
                 if (this.n && (cw1Var = this.k4) != null && (chat = cw1Var.e) != null && !oe2.N(chat) && chat.slowmode_enabled) {
-                    rj.K(this.E, qf6.M0(2131745023, "Slowmode"), qf6.M0(2131745016, "SlowmodeSelectSendError")).o();
+                    rj.K(this.E, qf6.M0(2131745022, "Slowmode"), qf6.M0(2131745015, "SlowmodeSelectSendError")).o();
                     return;
                 }
                 return;
@@ -5629,7 +5629,7 @@ public class PhotoViewer implements as7, ay4, zx4, ta4 {
                     } else {
                         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
                     }
-                    this.E.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745172, "ShareFile")), 500);
+                    this.E.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131745171, "ShareFile")), 500);
                     return;
                 }
                 d2();

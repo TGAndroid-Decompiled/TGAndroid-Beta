@@ -41,7 +41,7 @@ public final class n4a extends Drawable {
         this.d = paint;
         Path path = new Path();
         this.f = path;
-        this.g = new nqb(qf6.M0(2131745394, null), 14.0f, null);
+        this.g = new nqb(qf6.M0(2131745393, null), 14.0f, null);
         Path path2 = new Path();
         this.h = path2;
         Path path3 = new Path();

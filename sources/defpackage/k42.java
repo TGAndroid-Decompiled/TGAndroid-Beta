@@ -41,7 +41,7 @@ public final class k42 extends l22 implements ptb, as7, ta4 {
         v22 v22Var = new v22(context, this.d, new se1(p22Var, (byte) 20));
         this.T = v22Var;
         p22Var.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
-        String M0 = qf6.M0(2131745480, null);
+        String M0 = qf6.M0(2131745479, null);
         l7 l7Var = p22Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new b7(this, (byte) 8));

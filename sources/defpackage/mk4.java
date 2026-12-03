@@ -17,7 +17,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 public final class mk4 extends mc9 implements ptb {
-    public static final kk4[] k3 = {new kk4(2131232708, 2131745120, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new kk4(2131232707, 2131745123, new TLRPC.TL_inputMessagesFilterUrl(), 2), new kk4(2131232706, 2131745127, new TLRPC.TL_inputMessagesFilterDocument(), 1), new kk4(2131232709, 2131745118, new TLRPC.TL_inputMessagesFilterMusic(), 3), new kk4(2131232711, 2131745115, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
+    public static final kk4[] k3 = {new kk4(2131232708, 2131745119, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new kk4(2131232707, 2131745122, new TLRPC.TL_inputMessagesFilterUrl(), 2), new kk4(2131232706, 2131745126, new TLRPC.TL_inputMessagesFilterDocument(), 1), new kk4(2131232709, 2131745117, new TLRPC.TL_inputMessagesFilterMusic(), 3), new kk4(2131232711, 2131745114, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern l3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern m3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
     public static final Pattern n3 = Pattern.compile("([0-9]{0,4}) (\\w{2,})");
@@ -96,8 +96,8 @@ public final class mk4 extends mc9 implements ptb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (!qf6.M0(2131745421, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
-                    if (!qf6.M0(2131745420, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
+                if (!qf6.M0(2131745420, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
+                    if (!qf6.M0(2131745419, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
                         Calendar calendar = Calendar.getInstance();
                         int i = -1;
                         if (trim.length() > 3) {
@@ -255,7 +255,7 @@ public final class mk4 extends mc9 implements ptb {
                     int i13 = calendar7.get(5);
                     calendar7.set(i11, i12, i13, 0, 0, 0);
                     calendar7.set(i11, i12, i13 + 1, 0, 0, 0);
-                    arrayList.add(new ik4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, qf6.M0(2131745420, null)));
+                    arrayList.add(new ik4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, qf6.M0(2131745419, null)));
                     return;
                 }
                 Calendar calendar8 = Calendar.getInstance();
@@ -265,13 +265,13 @@ public final class mk4 extends mc9 implements ptb {
                 calendar8.set(i14, i15, i16, 0, 0, 0);
                 long timeInMillis8 = calendar8.getTimeInMillis();
                 calendar8.set(i14, i15, i16 + 1, 0, 0, 0);
-                arrayList.add(new ik4(timeInMillis8, calendar8.getTimeInMillis() - 1, qf6.M0(2131745421, null)));
+                arrayList.add(new ik4(timeInMillis8, calendar8.getTimeInMillis() - 1, qf6.M0(2131745420, null)));
             }
         }
     }
 
     public static int J1(String str) {
-        String[] strArr = {qf6.M0(2131748832, null).toLowerCase(), qf6.M0(2131750786, null).toLowerCase(), qf6.M0(2131748426, null).toLowerCase(), qf6.M0(2131754158, null).toLowerCase(), qf6.M0(2131748405, null).toLowerCase(), qf6.M0(2131748810, null).toLowerCase(), qf6.M0(2131748812, null).toLowerCase(), qf6.M0(2131753880, null).toLowerCase(), qf6.M0(2131745278, null).toLowerCase(), qf6.M0(2131747544, null).toLowerCase(), qf6.M0(2131747549, null).toLowerCase(), qf6.M0(2131751562, null).toLowerCase()};
+        String[] strArr = {qf6.M0(2131748832, null).toLowerCase(), qf6.M0(2131750786, null).toLowerCase(), qf6.M0(2131748426, null).toLowerCase(), qf6.M0(2131754158, null).toLowerCase(), qf6.M0(2131748405, null).toLowerCase(), qf6.M0(2131748810, null).toLowerCase(), qf6.M0(2131748812, null).toLowerCase(), qf6.M0(2131753880, null).toLowerCase(), qf6.M0(2131745277, null).toLowerCase(), qf6.M0(2131747544, null).toLowerCase(), qf6.M0(2131747549, null).toLowerCase(), qf6.M0(2131751562, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -300,7 +300,7 @@ public final class mk4 extends mc9 implements ptb {
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
                     if (ygc.h(ygc.t0).f().id == user.id) {
-                        m = qf6.M0(2131745614, null);
+                        m = qf6.M0(2131745613, null);
                     } else {
                         m = jx2.m(10, user.first_name, user.last_name);
                     }

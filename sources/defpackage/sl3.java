@@ -76,15 +76,15 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
 public class sl3 extends e implements as7, xn4, ta4, fn6 {
-    public static boolean E4;
-    public static final boolean[] F4 = new boolean[4];
-    public static final xh3 G4 = new xh3((byte) 1);
-    public static float H4;
+    public static boolean F4;
+    public static final boolean[] G4 = new boolean[4];
+    public static final xh3 H4 = new xh3((byte) 1);
+    public static float I4;
     public gl3 A0;
     public pb2 A1;
     public boolean A2;
     public float A3;
-    public final RectF A4;
+    public final ArrayList A4;
     public boolean B0;
     public FrameLayout B1;
     public boolean B2;
@@ -94,7 +94,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public FrameLayout C1;
     public boolean C2;
     public boolean C3;
-    public int C4;
+    public final RectF C4;
     public zk3 D0;
     public ak3 D1;
     public boolean D2;
@@ -105,6 +105,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public ck3 E1;
     public ml3 E2;
     public Drawable E3;
+    public int E4;
     public boolean F;
     public hk3 F0;
     public r7 F1;
@@ -302,13 +303,13 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public a8 q1;
     public String q2;
     public u31 q3;
-    public final vs3 q4;
+    public int q4;
     public final dn0 r;
     public gk5 r0;
     public a8 r1;
     public final oj7 r2;
     public final co r3;
-    public final c35 r4;
+    public final vs3 r4;
     public final dn0 s;
     public boolean s0;
     public a8 s1;
@@ -319,12 +320,12 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public a8 t1;
     public boolean t2;
     public boolean t3;
-    public final z25 t4;
+    public final c35 t4;
     public ss4 u0;
     public a8 u1;
     public boolean u2;
     public boolean u3;
-    public final jm0 u4;
+    public final z25 u4;
     public ss4 v0;
     public a8 v1;
     public boolean v2;
@@ -347,12 +348,12 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public AnimatorSet y1;
     public boolean y2;
     public float y3;
-    public jj3 y4;
+    public final jm0 y4;
     public final UndoView[] z0;
     public float z1;
     public boolean z2;
     public float z3;
-    public final ArrayList z4;
+    public jj3 z4;
 
     public sl3(Bundle bundle) {
         super(bundle);
@@ -421,31 +422,32 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         this.T3 = new bj3(this, (byte) 9);
         this.U3 = -1;
         this.d4 = 1.0f;
+        this.q4 = -1;
         ArrayList arrayList = new ArrayList();
-        this.z4 = arrayList;
+        this.A4 = arrayList;
         RectF rectF = new RectF();
-        this.A4 = rectF;
+        this.B4 = rectF;
         RectF rectF2 = new RectF();
-        this.B4 = rectF2;
+        this.C4 = rectF2;
         arrayList.add(rectF);
         arrayList.add(rectF2);
         z25 d = this.glassEngine.d(new xi3(this, (byte) 10));
-        this.t4 = d;
+        this.u4 = d;
         if (i >= 31) {
             vs3 vs3Var = new vs3(false);
-            this.q4 = vs3Var;
+            this.r4 = vs3Var;
             c35 c35Var = new c35(d);
-            this.s4 = c35Var;
+            this.t4 = c35Var;
             c35Var.f = d;
             c35Var.d = vs3Var;
             c35Var.e = -2;
             c35 c35Var2 = new c35(null);
-            this.r4 = c35Var2;
+            this.s4 = c35Var2;
             c35Var2.f = d;
             c35Var2.d = vs3Var;
             c35Var2.e = -3;
             jm0Var2 = new jm0(c35Var, c35Var, c35Var);
-            this.w4 = jm0Var2;
+            this.x4 = jm0Var2;
             jm0Var2.k = true;
             if (hc6.e(262144)) {
                 M = pl.M(8.0f);
@@ -455,26 +457,26 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             jm0Var2.d = M;
             jm0Var2.e = M;
             jm0Var = new jm0(c35Var2, c35Var2, c35Var2);
-            this.u4 = jm0Var;
+            this.v4 = jm0Var;
             jm0Var.k = true;
             int M2 = pl.M(48.0f);
             jm0Var.d = M2;
             jm0Var.e = M2;
             jm0Var3 = new jm0(c35Var2, c35Var2, c35Var2);
-            this.v4 = jm0Var3;
+            this.w4 = jm0Var3;
         } else {
-            this.q4 = null;
             this.r4 = null;
             this.s4 = null;
+            this.t4 = null;
             jm0Var = new jm0(d, d, d);
-            this.u4 = jm0Var;
+            this.v4 = jm0Var;
             jm0Var2 = new jm0(d, d, d);
-            this.w4 = jm0Var2;
+            this.x4 = jm0Var2;
             jm0Var3 = new jm0(d, d, d);
-            this.v4 = jm0Var3;
+            this.w4 = jm0Var3;
         }
         jm0 jm0Var4 = new jm0(d, d, d);
-        this.x4 = jm0Var4;
+        this.y4 = jm0Var4;
         f25 f25Var = this.glassEngine;
         jm0Var2.j = f25Var;
         jm0Var.j = f25Var;
@@ -541,7 +543,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public static void x4(k5 k5Var) {
         SharedPreferences.Editor editor;
         int i = k5Var.a;
-        boolean[] zArr = F4;
+        boolean[] zArr = G4;
         if (!zArr[i]) {
             ah7 s1 = ah7.s1(i);
             if (s1.m2 == 0 && !s1.getUserConfig().T) {
@@ -608,7 +610,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
 
     @Override
     public final c35 A() {
-        return this.s4;
+        return this.t4;
     }
 
     public final boolean A2(long j, View view) {
@@ -927,7 +929,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                         }
                         Drawable drawable2 = this.M3;
                         int themedColor = getThemedColor(wtb.qi);
-                        this.D4 = themedColor;
+                        this.E4 = themedColor;
                         drawable2.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
                         this.F3.g(this.M3, z);
                         this.F3.m(false, z);
@@ -1167,7 +1169,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             if (z3()) {
                 i = 2131754447;
             } else {
-                i = 2131745175;
+                i = 2131745174;
             }
             ak3Var2.setOverrideHint(qf6.M0(i, null));
             R2();
@@ -1218,7 +1220,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                         } else if (I instanceof TLRPC.User) {
                             TLRPC.User user = (TLRPC.User) I;
                             if (user.id == getUserConfig().n) {
-                                qdVar.U = qf6.a0("ClearSearchSingleChatAlertText", null, 2131752010, qf6.M0(2131745614, null));
+                                qdVar.U = qf6.a0("ClearSearchSingleChatAlertText", null, 2131752010, qf6.M0(2131745613, null));
                             } else {
                                 qdVar.U = qf6.a0("ClearSearchSingleUserAlertText", null, 2131752008, jx2.m(0, user.first_name, user.last_name));
                             }
@@ -1413,7 +1415,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                     sb.append(", ");
                 }
                 if (longValue == getUserConfig().e()) {
-                    sb.append(qf6.M0(2131745614, null));
+                    sb.append(qf6.M0(2131745613, null));
                 } else {
                     int size2 = arrayList.size();
                     int i2 = this.currentAccount;
@@ -1425,7 +1427,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                     sb.append(r);
                 }
             }
-            return qf6.a0(null, null, 2131745152, sb.toString());
+            return qf6.a0(null, null, 2131745151, sb.toString());
         }
         return qf6.G(arrayList.size(), "ShareSendToMany", new Object[0]);
     }
@@ -1894,8 +1896,8 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         if (this.F3 != null) {
             int themedColor2 = getThemedColor(wtb.qi);
             Drawable drawable = this.M3;
-            if (drawable != null && themedColor2 != this.D4) {
-                this.D4 = themedColor2;
+            if (drawable != null && themedColor2 != this.E4) {
+                this.E4 = themedColor2;
                 drawable.setColorFilter(new PorterDuffColorFilter(themedColor2, PorterDuff.Mode.MULTIPLY));
             }
             cm cmVar = this.F3;
@@ -1968,7 +1970,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             ss4Var2.updateColors();
         }
         int i4 = wtb.d6;
-        this.t4.a(getThemedColor(i4));
+        this.u4.a(getThemedColor(i4));
         vl3 vl3Var = this.L1;
         if (vl3Var != null) {
             vl3Var.updateColors();
@@ -1994,8 +1996,8 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         if (hk3Var != null) {
             hk3Var.o();
         }
-        if (this.E3 != null && (themedColor = getThemedColor(wtb.Xl)) != this.C4) {
-            this.C4 = themedColor;
+        if (this.E3 != null && (themedColor = getThemedColor(wtb.Xl)) != this.D4) {
+            this.D4 = themedColor;
             this.E3.setColorFilter(themedColor, PorterDuff.Mode.MULTIPLY);
         }
         fl3 fl3Var = this.Y;
@@ -2062,7 +2064,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         if ((this.U0 <= 1 && ((ak3Var = this.D1) == null || ak3Var.getVisibility() != 0 || TextUtils.isEmpty(this.D1.getFieldText()))) || !vh3.y(j) || (M0 = getMessagesController().M0(Long.valueOf(-j))) == null || oe2.N(M0) || !M0.slowmode_enabled) {
             return true;
         }
-        rj.r0(this, qf6.M0(2131745023, null), qf6.M0(2131745015, null), null);
+        rj.r0(this, qf6.M0(2131745022, null), qf6.M0(2131745014, null), null);
         return false;
     }
 
@@ -2189,12 +2191,12 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                         }
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M03 = qf6.M0(2131745309, null);
+                    String M03 = qf6.M0(2131745308, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M03;
                     int i3 = this.V0;
                     if (i3 == 3) {
-                        qdVar.U = qf6.M0(2131743728, null);
+                        qdVar.U = qf6.M0(2131743727, null);
                     } else if (i3 == 2) {
                         qdVar.U = qf6.M0(2131746301, null);
                     } else {
@@ -2208,12 +2210,12 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             } else if (vh3.B(j)) {
                 if (this.V0 != 0 || this.W0) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    String M04 = qf6.M0(2131745309, null);
+                    String M04 = qf6.M0(2131745308, null);
                     qd qdVar2 = alertDialog$Builder2.a;
                     qdVar2.S = M04;
                     int i4 = this.V0;
                     if (i4 == 3) {
-                        qdVar2.U = qf6.M0(2131743727, null);
+                        qdVar2.U = qf6.M0(2131743726, null);
                     } else if (i4 != 0) {
                         qdVar2.U = qf6.M0(2131746890, null);
                     } else {
@@ -2261,7 +2263,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public final void L3() {
         b31 b31Var = new b31(getParentActivity(), this.resourceProvider);
         b31Var.h(2131624009, new String[0]);
-        b31Var.b.setText(qf6.M0(2131742353, null));
+        b31Var.b.setText(qf6.M0(2131742352, null));
         u31.g(this, b31Var, 2750).j();
         try {
             this.fragmentView.performHapticFeedback(3, 2);
@@ -2757,7 +2759,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         if (z) {
             e07 e07Var = rl3VarArr[0].r;
             e07Var.b = 1;
-            e07Var.o(i, i2, false, false);
+            e07Var.n(i, i2, false, false);
             P4();
             return;
         }
@@ -3280,9 +3282,9 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public final void Z2() {
         int i;
         if (t3() > 0.5f) {
-            i = 2131745419;
+            i = 2131745418;
         } else {
-            i = 2131745526;
+            i = 2131745525;
         }
         String M0 = qf6.M0(i, null);
         this.Y.r.setContentDescription(M0);
@@ -3664,37 +3666,42 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         int i2;
         if (this.D0 != null && this.actionBar != null) {
             int i3 = pl.n;
-            int measuredHeight = this.actionBar.getMeasuredHeight() + pl.M(this.a);
+            int M = pl.M(this.a);
+            int i4 = this.q4;
+            if (i4 < 0) {
+                i4 = this.actionBar.getMeasuredHeight();
+            }
+            int i5 = M + i4;
             if (this.b0 != null) {
                 i = pl.M(50.0f);
             } else {
                 i = 0;
             }
-            int i4 = measuredHeight + i;
+            int i6 = i5 + i;
             vl3 vl3Var = this.L1;
             if (vl3Var != null) {
                 i2 = (int) vl3Var.c(pl.M(7.0f));
             } else {
                 i2 = 0;
             }
-            int i5 = i4 + i2;
+            int i7 = i6 + i2;
             zk3 zk3Var = this.D0;
             SparseArray sparseArray = zk3Var.h;
-            zk3Var.X0 = i5;
+            zk3Var.X0 = i7;
             zk3Var.Y0 = i3;
             s1a s1aVar = zk3Var.b0;
             if (z) {
-                s1aVar.x1(0, i5, 0, i3);
+                s1aVar.x1(0, i7, 0, i3);
             } else {
-                s1aVar.setPadding(0, i5, 0, i3);
+                s1aVar.setPadding(0, i7, 0, i3);
             }
             zk3Var.P0.j(zk3Var.X0, zk3Var.Y0, z);
             m2a m2aVar = zk3Var.c0;
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) m2aVar.getLayoutParams();
-            int i6 = marginLayoutParams.topMargin;
-            int i7 = zk3Var.X0;
-            if (i6 != i7 || marginLayoutParams.bottomMargin != zk3Var.Y0) {
-                marginLayoutParams.topMargin = i7;
+            int i8 = marginLayoutParams.topMargin;
+            int i9 = zk3Var.X0;
+            if (i8 != i9 || marginLayoutParams.bottomMargin != zk3Var.Y0) {
+                marginLayoutParams.topMargin = i9;
                 marginLayoutParams.bottomMargin = zk3Var.Y0;
                 m2aVar.requestLayout();
             }
@@ -3702,35 +3709,35 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             z2a.P(zk3Var.n0, zk3Var.q0, zk3Var.X0, zk3Var.Y0, z);
             z2a.P(zk3Var.u0, zk3Var.x0, zk3Var.X0, zk3Var.Y0, z);
             so8 so8Var = zk3Var.s0;
-            int i8 = zk3Var.X0;
-            int i9 = zk3Var.Y0;
+            int i10 = zk3Var.X0;
+            int i11 = zk3Var.Y0;
             so8Var.setClipToPadding(false);
             qfc qfcVar = so8Var.c;
             so8Var.K = z;
-            so8Var.setPadding(0, i8, 0, i9);
+            so8Var.setPadding(0, i10, 0, i11);
             if (z) {
-                qfcVar.x1(0, i8, 0, i9);
+                qfcVar.x1(0, i10, 0, i11);
             } else {
-                qfcVar.setPadding(0, i8, 0, i9);
+                qfcVar.setPadding(0, i10, 0, i11);
             }
             ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) qfcVar.getLayoutParams();
-            marginLayoutParams2.topMargin = -i8;
-            marginLayoutParams2.bottomMargin = -i9;
+            marginLayoutParams2.topMargin = -i10;
+            marginLayoutParams2.bottomMargin = -i11;
             so8Var.K = false;
             l1a l1aVar = zk3Var.J0;
             if (l1aVar != null) {
                 l1aVar.b(zk3Var.X0, zk3Var.Y0, z);
             }
             int size = sparseArray.size();
-            for (int i10 = 0; i10 < size; i10++) {
-                View view = (View) sparseArray.valueAt(i10);
+            for (int i12 = 0; i12 < size; i12++) {
+                View view = (View) sparseArray.valueAt(i12);
                 if (view instanceof uj4) {
                     ((uj4) view).j(zk3Var.X0, zk3Var.Y0, z);
                 }
             }
-            for (int i11 = 0; i11 < zk3Var.getChildCount(); i11++) {
-                if (zk3Var.getChildAt(i11) instanceof uj4) {
-                    ((uj4) zk3Var.getChildAt(i11)).j(zk3Var.X0, zk3Var.Y0, z);
+            for (int i13 = 0; i13 < zk3Var.getChildCount(); i13++) {
+                if (zk3Var.getChildAt(i13) instanceof uj4) {
+                    ((uj4) zk3Var.getChildAt(i13)).j(zk3Var.X0, zk3Var.Y0, z);
                 }
             }
         }
@@ -4114,7 +4121,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
         this.D0.setScaleX(1.05f);
         this.D0.setScaleY(1.05f);
         this.D0.setVisibility(8);
-        this.D0.setBlurredBackgroundDrawableFactory(this.v4);
+        this.D0.setBlurredBackgroundDrawableFactory(this.w4);
     }
 
     public final void i4() {
@@ -4134,9 +4141,9 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             str = "";
         }
         if (getMessagesController().N3()) {
-            K = c41.b0(this).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743399, str)));
+            K = c41.b0(this).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743398, str)));
         } else {
-            K = c41.b0(this).K(2131624213, pl.U2(qf6.a0(null, null, 2131743399, str)), qf6.M0(2131743398, null), new bj3(this, (byte) 3));
+            K = c41.b0(this).K(2131624213, pl.U2(qf6.a0(null, null, 2131743398, str)), qf6.M0(2131743397, null), new bj3(this, (byte) 3));
         }
         K.j();
     }
@@ -4160,7 +4167,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
 
     @Override
     public final c35 j() {
-        return this.r4;
+        return this.s4;
     }
 
     public final void j3() {
@@ -4222,23 +4229,23 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                         if (vh3.B(j)) {
                             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(getMessagesController().a1(Integer.valueOf((int) (4294967295L & j))).user_id));
                             if (X1 != null) {
-                                M0 = qf6.M0(2131745309, null);
+                                M0 = qf6.M0(2131745308, null);
                                 b0 = qf6.b0(this.h2, mhc.r(X1));
-                                M02 = qf6.M0(2131745353, null);
+                                M02 = qf6.M0(2131745352, null);
                             } else {
                                 return;
                             }
                         } else if (vh3.D(j)) {
                             if (j == getUserConfig().e()) {
-                                M0 = qf6.M0(2131745309, null);
-                                b0 = qf6.b0(this.i2, qf6.M0(2131745614, null));
-                                M02 = qf6.M0(2131745353, null);
+                                M0 = qf6.M0(2131745308, null);
+                                b0 = qf6.b0(this.i2, qf6.M0(2131745613, null));
+                                M02 = qf6.M0(2131745352, null);
                             } else {
                                 TLRPC.User X12 = getMessagesController().X1(Long.valueOf(j));
                                 if (X12 != null && this.h2 != null) {
-                                    M0 = qf6.M0(2131745309, null);
+                                    M0 = qf6.M0(2131745308, null);
                                     b0 = qf6.b0(this.h2, mhc.r(X12));
-                                    M02 = qf6.M0(2131745353, null);
+                                    M02 = qf6.M0(2131745352, null);
                                 } else {
                                     return;
                                 }
@@ -4255,9 +4262,9 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                                     b0 = qf6.b0(this.j2, str);
                                     M02 = qf6.M0(2131754479, null);
                                 } else {
-                                    M0 = qf6.M0(2131745309, null);
+                                    M0 = qf6.M0(2131745308, null);
                                     b0 = qf6.b0(this.i2, str);
-                                    M02 = qf6.M0(2131745353, null);
+                                    M02 = qf6.M0(2131745352, null);
                                 }
                             } else {
                                 return;
@@ -4293,7 +4300,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                     qd qdVar2 = alertDialog$Builder2.a;
                     qdVar2.S = a0;
                     qdVar2.U = TextUtils.concat(pl.U2(qf6.a0(null, null, 2131754060, mhc.k(X13, true), mhc.k(X14, true))));
-                    alertDialog$Builder2.j(qf6.a0("Send", null, 2131745353, new Object[0]), new ev2(lg2Var, (byte) 23));
+                    alertDialog$Builder2.j(qf6.a0("Send", null, 2131745352, new Object[0]), new ev2(lg2Var, (byte) 23));
                     alertDialog$Builder2.g(qf6.a0("Cancel", null, 2131752562, new Object[0]), new dx9((byte) 26));
                     showDialog(qdVar2);
                     return;
@@ -5562,7 +5569,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
             }
             return;
         }
-        zt2.v(null, 2131743518, c41.b0(this), 2131624012, 36);
+        zt2.v(null, 2131743517, c41.b0(this), 2131624012, 36);
     }
 
     public final void p5(boolean r30) {
@@ -5648,7 +5655,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
     public final void r4() {
         ah7.s1(this.currentAccount).w4(0L, "BIRTHDAY_SETUP");
         q5();
-        u31 K = c41.b0(this).K(2131623982, qf6.M0(2131753699, null), qf6.M0(2131745208, null), new qi3(this, (byte) 4));
+        u31 K = c41.b0(this).K(2131623982, qf6.M0(2131753699, null), qf6.M0(2131745207, null), new qi3(this, (byte) 4));
         K.j = 5000;
         K.j();
     }
@@ -6056,7 +6063,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                 if (this.T0 == 3 && this.h2 == null) {
                     i = 2131750527;
                 } else {
-                    i = 2131745382;
+                    i = 2131745381;
                 }
                 String M0 = qf6.M0(i, null);
                 boolean z = this.W3;
@@ -6081,7 +6088,7 @@ public class sl3 extends e implements as7, xn4, ta4, fn6 {
                     this.D1.setTag(1);
                     if (!this.c4 && (hkaVar = this.I2) != null) {
                         this.c4 = true;
-                        String M02 = qf6.M0(2131745142, null);
+                        String M02 = qf6.M0(2131745141, null);
                         hkaVar.j();
                         hkaVar.G = M02;
                         ((ura) hkaVar.a[0].f).l(M02, false);

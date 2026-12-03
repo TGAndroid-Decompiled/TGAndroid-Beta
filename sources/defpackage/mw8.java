@@ -78,8 +78,8 @@ public final class mw8 extends d6 {
                 String str3 = null;
                 if (i == 3) {
                     Bundle j2 = en4.j(3, "onlySelect", "dialogsType", true);
-                    j2.putString("selectAlertString", qf6.M0(2131745343, null));
-                    j2.putString("selectAlertStringGroup", qf6.M0(2131745344, null));
+                    j2.putString("selectAlertString", qf6.M0(2131745342, null));
+                    j2.putString("selectAlertStringGroup", qf6.M0(2131745343, null));
                     sl3 sl3Var = new sl3(j2);
                     sl3Var.E2 = profileActivity;
                     profileActivity.presentFragment(sl3Var);
@@ -306,7 +306,7 @@ public final class mw8 extends d6 {
                                 qd qdVar3 = alertDialog$Builder3.a;
                                 qdVar3.S = M02;
                                 qdVar3.U = qf6.M0(2131754064, null);
-                                alertDialog$Builder3.j(qf6.M0(2131744556, null), new nd(this) {
+                                alertDialog$Builder3.j(qf6.M0(2131744555, null), new nd(this) {
                                     public final mw8 b;
 
                                     {

@@ -163,9 +163,9 @@ public final class mv1 implements gd2 {
                 md2Var.setScrimBlockBounds(rectF);
                 dy5 K = dy5.K(cw1Var, md2Var);
                 if (K3) {
-                    i = 2131745624;
+                    i = 2131745623;
                 } else {
-                    i = 2131745644;
+                    i = 2131745643;
                 }
                 K.b(2131232122, qf6.M0(i, null), new ko1(this, md2Var, document, (byte) 6), false);
                 K.p = new xu1(md2Var, rectF, (byte) 0);
@@ -272,7 +272,7 @@ public final class mv1 implements gd2 {
             long n = vh3.n(peer2);
             c41 b0 = c41.b0(cw1Var);
             i2 = ((e) cw1Var).currentAccount;
-            b0.Q(2131624115, 36, pl.U2(qf6.a0(null, null, 2131743724, vh3.k(i2, n)))).k(true);
+            b0.Q(2131624115, 36, pl.U2(qf6.a0(null, null, 2131743723, vh3.k(i2, n)))).k(true);
             return false;
         } else if (!md2Var.getMessageObject().q()) {
             TLRPC.Message message2 = md2Var.getMessageObject().k;
@@ -284,10 +284,10 @@ public final class mv1 implements gd2 {
             long n2 = vh3.n(peer);
             c41 b02 = c41.b0(cw1Var);
             i = ((e) cw1Var).currentAccount;
-            b02.Q(2131624115, 36, pl.U2(qf6.a0(null, null, 2131743725, vh3.k(i, n2)))).k(true);
+            b02.Q(2131624115, 36, pl.U2(qf6.a0(null, null, 2131743724, vh3.k(i, n2)))).k(true);
             return false;
         } else if (!cw1Var.getUserConfig().p()) {
-            c41.b0(cw1Var).Q(2131624213, 36, pl.P2(qf6.M0(2131743701, null), -1, 2, new vu1(this, (byte) 9), null)).k(true);
+            c41.b0(cw1Var).Q(2131624213, 36, pl.P2(qf6.M0(2131743700, null), -1, 2, new vu1(this, (byte) 9), null)).k(true);
             return false;
         } else {
             final long M = oe2.M(cw1Var.e, cw1Var.s8, true);
@@ -991,7 +991,7 @@ public final class mv1 implements gd2 {
                 }
             }
         }, false);
-        K.b(2131232121, qf6.M0(2131745314, null), new ko1(this, md2Var, user, (byte) 7), false);
+        K.b(2131232121, qf6.M0(2131745313, null), new ko1(this, md2Var, user, (byte) 7), false);
         K.l(2131232230, qf6.M0(2131748352, null), new Runnable(this) {
             public final mv1 b;
 
@@ -1195,11 +1195,11 @@ public final class mv1 implements gd2 {
                 c41 b0 = c41.b0(cw1Var);
                 SpannableStringBuilder append = new SpannableStringBuilder().append((CharSequence) pl.U2(qf6.G(cw1Var.getMessagesController().J3, "TranscriptionTrialEnd", new Object[0]))).append((CharSequence) " ");
                 if (i == 2) {
-                    P2 = pl.P2(qf6.M0(2131743607, null), -1, 0, new vu1(this, (byte) 2), null);
+                    P2 = pl.P2(qf6.M0(2131743606, null), -1, 0, new vu1(this, (byte) 2), null);
                 } else if (cw1Var.getMessagesController().K3 <= 0) {
                     P2 = "";
                 } else {
-                    P2 = pl.P2(qf6.a0(null, null, 2131743606, x2), -1, 0, new vu1(this, (byte) 3), null);
+                    P2 = pl.P2(qf6.a0(null, null, 2131743605, x2), -1, 0, new vu1(this, (byte) 3), null);
                 }
                 SpannableStringBuilder append2 = append.append(P2);
                 b0.getClass();
@@ -1904,7 +1904,7 @@ public final class mv1 implements gd2 {
                     if (streamVolume == 0) {
                         audioManager.adjustStreamVolume(3, streamVolume, 1);
                         if (!u87Var.P3()) {
-                            c41.b0(this.a).w(2131232815, qf6.M0(2131743149, null)).k(true);
+                            c41.b0(this.a).w(2131232815, qf6.M0(2131743148, null)).k(true);
                             return false;
                         }
                     }
@@ -2092,17 +2092,17 @@ public final class mv1 implements gd2 {
                         }
                         gk5 gk5Var4 = v3aVar2.y;
                         if (v3aVar2.T) {
-                            i4 = 2131743229;
+                            i4 = 2131743228;
                         } else {
-                            i4 = 2131743150;
+                            i4 = 2131743149;
                         }
                         gk5Var4.u(pl.U2(qf6.a0(null, null, i4, str)));
                     } else {
                         gk5 gk5Var5 = v3aVar2.y;
                         if (v3aVar2.T) {
-                            i3 = 2131743230;
+                            i3 = 2131743229;
                         } else {
-                            i3 = 2131743151;
+                            i3 = 2131743150;
                         }
                         gk5Var5.u(pl.U2(qf6.M0(i3, null)));
                     }
@@ -2158,9 +2158,9 @@ public final class mv1 implements gd2 {
                 d5f.a(v3aVar2.E);
                 TextView textView4 = v3aVar2.E;
                 if (z2) {
-                    i2 = 2131743155;
+                    i2 = 2131743154;
                 } else {
-                    i2 = 2131743152;
+                    i2 = 2131743151;
                 }
                 textView4.setText(qf6.M0(i2, null));
                 v3aVar2.E.setOnClickListener(new r3a(v3aVar2, (byte) 1));
@@ -3082,7 +3082,7 @@ public final class mv1 implements gd2 {
             }
             TLRPC.TL_forumTopic tL_forumTopic = cw1Var.r4;
             if (tL_forumTopic != null && (peer = tL_forumTopic.from_id) != null && (peer.user_id == j || peer.channel_id == j || peer.chat_id == j)) {
-                return qf6.M0(2131743661, null);
+                return qf6.M0(2131743660, null);
             }
         }
         return null;
@@ -3227,15 +3227,15 @@ public final class mv1 implements gd2 {
                 Pattern pattern = rj.a;
                 Activity parentActivity = cw1Var.getParentActivity();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, parentActivity);
-                String M0 = qf6.M0(2131744024, null);
+                String M0 = qf6.M0(2131744023, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = pl.U2(qf6.a0(null, null, 2131744023, ah7.s1(ygc.t0).A1(n, false)));
+                qdVar.U = pl.U2(qf6.a0(null, null, 2131744022, ah7.s1(ygc.t0).A1(n, false)));
                 FrameLayout frameLayout = new FrameLayout(parentActivity);
                 frameLayout.setClipChildren(false);
                 EditText editText = new EditText(parentActivity);
                 uub.X(editText, wtb.G6, null);
-                editText.setHint(qf6.M0(2131744022, null));
+                editText.setHint(qf6.M0(2131744021, null));
                 uub.D(editText, wtb.H6, null);
                 editText.setTextSize(1, 16.0f);
                 editText.setBackground(wtb.T(parentActivity));

@@ -126,7 +126,7 @@ public final class bw5 extends lc9 {
             qqb qqbVar2 = new qqb(context);
             int i2 = wtb.G6;
             qqbVar2.g(i2, i2);
-            qqbVar2.u(qf6.M0(2131745140, null), "", false, 2131232373, false);
+            qqbVar2.u(qf6.M0(2131745139, null), "", false, 2131232373, false);
             qqbVar = qqbVar2;
         } else if (i == 2) {
             qqbVar = new fia(context, (ep9) null);

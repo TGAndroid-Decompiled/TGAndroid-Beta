@@ -126,7 +126,7 @@ public final class sp3 extends FrameLayout {
         this.s0 = new um(this, 0L, 300L, k63Var);
         this.t0 = new Paint(1);
         this.v0 = new um(this, 0L, 260L, k63Var3);
-        String M02 = qf6.M0(2131744971, null);
+        String M02 = qf6.M0(2131744970, null);
         this.w0 = M02;
         this.z0 = true;
         this.C0 = new um(this, 0L, 380L, k63Var2);
@@ -158,7 +158,7 @@ public final class sp3 extends FrameLayout {
         unVar.w(pl.M(15.0f));
         unVar.x(pl.o());
         unVar.setCallback(this);
-        unVar.t(qf6.M0(2131744964, null), false, true);
+        unVar.t(qf6.M0(2131744963, null), false, true);
         un unVar2 = new un(false, false, false);
         this.x0 = unVar2;
         unVar2.n(0.33f, 260L, k63Var3);

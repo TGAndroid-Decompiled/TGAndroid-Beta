@@ -149,7 +149,7 @@ public final class l6c extends FrameLayout implements as7 {
             pc0Var.f(1);
             pc0Var.p = 0.75f;
             bf0Var.setImageDrawable(pc0Var);
-            String M03 = qf6.M0(2131745614, null);
+            String M03 = qf6.M0(2131745613, null);
             i2 = i3;
             M0 = qf6.G(s1.F1().j.size(), "Chats", new Object[0]);
             z2 = p0;
@@ -173,7 +173,7 @@ public final class l6c extends FrameLayout implements as7 {
                     bf0Var.g(chat, pc0Var);
                     str = chat.title;
                 }
-                M0 = qf6.M0(2131743622, null);
+                M0 = qf6.M0(2131743621, null);
             } else if (M02 != null) {
                 pc0Var.p(M02);
                 bf0Var.g(M02, pc0Var);
@@ -183,7 +183,7 @@ public final class l6c extends FrameLayout implements as7 {
                 if (i4 > 0) {
                     M0 = qf6.H(',', "Members", i4);
                 } else {
-                    M0 = qf6.M0(2131743635, null);
+                    M0 = qf6.M0(2131743634, null);
                 }
             } else {
                 TLRPC.User X1 = s1.X1(Long.valueOf(j));
@@ -194,7 +194,7 @@ public final class l6c extends FrameLayout implements as7 {
                     bf0Var.g(X1, pc0Var);
                     str = mhc.r(X1);
                 }
-                M0 = qf6.M0(2131743635, null);
+                M0 = qf6.M0(2131743634, null);
             }
         }
         beb bebVar = new beb(activity);
@@ -463,7 +463,7 @@ public final class l6c extends FrameLayout implements as7 {
         editText.setTextSize(1, 15.0f);
         editText.setSingleLine();
         editText.setImeOptions(268435459);
-        editText.setHint(qf6.M0(2131745549, null));
+        editText.setHint(qf6.M0(2131745548, null));
         editText.setHintTextColor(wtb.v0(i6, stbVar));
         editText.setTextColor(wtb.v0(i5, stbVar));
         editText.addTextChangedListener(new ql6(this, (byte) 20));

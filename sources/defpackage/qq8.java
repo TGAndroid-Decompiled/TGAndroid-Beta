@@ -111,7 +111,7 @@ public class qq8 extends mz0 implements as7 {
 
     @Override
     public final CharSequence E0() {
-        return qf6.M0(2131743868, null);
+        return qf6.M0(2131743867, null);
     }
 
     @Override
@@ -268,10 +268,10 @@ public class qq8 extends mz0 implements as7 {
                 if (lastIndexOf >= 0) {
                     str2 = str2.substring(0, lastIndexOf);
                 }
-                this.F2[0].setText(pl.P2(qf6.a0(null, null, 2131743856, vh3.t(user), str2), -1, 0, new jq8(this, (byte) 0), null));
-                this.G2.setText(pl.U2(qf6.M0(2131743854, null)));
+                this.F2[0].setText(pl.P2(qf6.a0(null, null, 2131743855, vh3.t(user), str2), -1, 0, new jq8(this, (byte) 0), null));
+                this.G2.setText(pl.U2(qf6.M0(2131743853, null)));
             } else if (this.t2 != null) {
-                CharSequence Y0 = Y0(qf6.a0(null, null, 2131743853, jx2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
+                CharSequence Y0 = Y0(qf6.a0(null, null, 2131743852, jx2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
                 try {
                     Y0 = tx3.m(Y0, this.F2[0].getPaint().getFontMetricsInt(), false, null, 0);
                 } catch (Exception unused) {
@@ -345,10 +345,10 @@ public class qq8 extends mz0 implements as7 {
                         oa6VarArr2[0].setText(spannableStringBuilder, (TextView.BufferType) null);
                     }
                 }
-                this.G2.setText(pl.U2(qf6.M0(2131743854, null)));
+                this.G2.setText(pl.U2(qf6.M0(2131743853, null)));
             } else if (this.v2) {
-                oa6VarArr[0].setText(pl.U2(qf6.a0(null, null, 2131743855, jx2.m(0, user.first_name, user.last_name))));
-                this.G2.setText(pl.U2(qf6.a0(null, null, 2131743854, jx2.m(0, user.first_name, user.last_name))));
+                oa6VarArr[0].setText(pl.U2(qf6.a0(null, null, 2131743854, jx2.m(0, user.first_name, user.last_name))));
+                this.G2.setText(pl.U2(qf6.a0(null, null, 2131743853, jx2.m(0, user.first_name, user.last_name))));
             } else {
                 zz4 zz4Var = this.R1;
                 if (zz4Var != null) {
@@ -360,18 +360,18 @@ public class qq8 extends mz0 implements as7 {
                         } else {
                             str = user.first_name;
                         }
-                        oa6Var.setText(Y0(qf6.a0(null, null, 2131743857, str, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                        oa6Var.setText(Y0(qf6.a0(null, null, 2131743856, str, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
                         oa6 oa6Var2 = this.G2;
                         if (user != null) {
                             str3 = user.first_name;
                         }
-                        oa6Var2.setText(Y0(qf6.a0(null, null, 2131743858, str3)));
+                        oa6Var2.setText(Y0(qf6.a0(null, null, 2131743857, str3)));
                     } else if (user != null && !TextUtils.isEmpty(user.first_name) && user.id != 777000) {
-                        this.F2[0].setText(Y0(qf6.a0(null, null, 2131743860, user.first_name, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
-                        this.G2.setText(pl.U2(qf6.M0(2131743861, null)));
+                        this.F2[0].setText(Y0(qf6.a0(null, null, 2131743859, user.first_name, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                        this.G2.setText(pl.U2(qf6.M0(2131743860, null)));
                     } else {
-                        this.F2[0].setText(Y0(qf6.a0(null, null, 2131743859, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
-                        this.G2.setText(pl.U2(qf6.M0(2131743861, null)));
+                        this.F2[0].setText(Y0(qf6.a0(null, null, 2131743858, qf6.G(zz4Var.d(), "GiftMonths", new Object[0]))));
+                        this.G2.setText(pl.U2(qf6.M0(2131743860, null)));
                     }
                 } else {
                     TL_stars.StarGift starGift = this.S1;
@@ -387,11 +387,11 @@ public class qq8 extends mz0 implements as7 {
                         }
                         this.G2.setTextSize(1, 14.0f);
                     } else if (user == null) {
-                        oa6VarArr[0].setText(qf6.M0(2131743868, null));
-                        this.G2.setText(pl.U2(qf6.M0(2131743866, null)));
+                        oa6VarArr[0].setText(qf6.M0(2131743867, null));
+                        this.G2.setText(pl.U2(qf6.M0(2131743865, null)));
                     } else {
-                        oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743862, jx2.m(0, user.first_name, user.last_name))));
-                        this.G2.setText(pl.U2(qf6.M0(2131743863, null)));
+                        oa6VarArr[0].setText(Y0(qf6.a0(null, null, 2131743861, jx2.m(0, user.first_name, user.last_name))));
+                        this.G2.setText(pl.U2(qf6.M0(2131743862, null)));
                     }
                 }
             }

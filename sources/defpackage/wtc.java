@@ -1202,7 +1202,7 @@ public final class wtc implements dq3 {
                                 eyVar = new ey(ztcVar3, textPaint.getTextSize());
                                 ztcVar3.O = eyVar;
                             }
-                            eyVar.j(ztcVar3.L, false);
+                            eyVar.i(ztcVar3.L, false);
                             ztcVar3.s0 = true;
                             ztcVar3.u0 = SystemClock.uptimeMillis();
                             ztcVar3.w0 = 0L;
@@ -1238,7 +1238,7 @@ public final class wtc implements dq3 {
         long[] jArr = new long[2];
         String str = null;
         if (DictationAsr.Q(jArr)) {
-            str = qf6.a0(null, null, 2131744965, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d))));
+            str = qf6.a0(null, null, 2131744964, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d))));
         }
         ztc ztcVar = this.h;
         if (ztcVar != null) {

@@ -89,11 +89,11 @@ public abstract class brc {
                     zz5.z0(activity, -chat.id, k5Var, eVar, !z4 ? 1 : 0, null, new uqc(z4, activity, k5Var, chat, str, user, z2, z3, eVar));
                 } else if (z6 && !z && (inputPeer instanceof TLRPC.TL_inputPeerUser) && chat != null && (tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.anonymous && (!oe2.T(chat) || chat.megagroup)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = qf6.M0(oe2.W(chat) ? 2131743083 : 2131742942, null);
+                    String M0 = qf6.M0(oe2.W(chat) ? 2131743082 : 2131742941, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(oe2.W(chat) ? 2131743113 : 2131743005, null);
-                    alertDialog$Builder.j(qf6.M0(2131743078, null), new nd() {
+                    qdVar.U = qf6.M0(oe2.W(chat) ? 2131743112 : 2131743004, null);
+                    alertDialog$Builder.j(qf6.M0(2131743077, null), new nd() {
                         @Override
                         public final void n(qd qdVar2, int i) {
                             brc.b(TLRPC.User.this, chat, str, inputPeer, false, z2, z3, z4, activity, eVar, k5Var, false, false, false);
@@ -267,9 +267,9 @@ public abstract class brc {
                             j2 = 0;
                         }
                         if (j > j2) {
-                            i = 2131742903;
-                        } else {
                             i = 2131742902;
+                        } else {
+                            i = 2131742901;
                         }
                         str2 = sb.toString();
                     } else {
@@ -279,16 +279,16 @@ public abstract class brc {
                             TLRPC.User user2 = sharedInstance.getUser();
                             str2 = jx2.m(0, user2.first_name, user2.last_name);
                             if (j > 0) {
-                                i = 2131742909;
-                            } else {
                                 i = 2131742908;
+                            } else {
+                                i = 2131742907;
                             }
                         } else {
                             str2 = sharedInstance.getChat().title;
                             if (j > 0) {
-                                i = 2131742905;
+                                i = 2131742904;
                             } else {
-                                i = 2131742906;
+                                i = 2131742905;
                             }
                         }
                     }
@@ -299,9 +299,9 @@ public abstract class brc {
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
                     if (callerId < j2) {
-                        i2 = 2131742904;
+                        i2 = 2131742903;
                     } else {
-                        i2 = 2131742907;
+                        i2 = 2131742906;
                     }
                     String M0 = qf6.M0(i2, null);
                     qd qdVar = alertDialog$Builder.a;
@@ -384,14 +384,14 @@ public abstract class brc {
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         if (z) {
-            i2 = 2131742920;
-        } else {
             i2 = 2131742919;
+        } else {
+            i2 = 2131742918;
         }
         SpannableStringBuilder U2 = pl.U2(qf6.M0(i2, null));
         qd qdVar = alertDialog$Builder.a;
         qdVar.U = U2;
-        alertDialog$Builder.j(qf6.M0(2131745208, null), new we(activity, (byte) 4));
+        alertDialog$Builder.j(qf6.M0(2131745207, null), new we(activity, (byte) 4));
         alertDialog$Builder.g(qf6.M0(2131751729, null), null);
         qdVar.setOnDismissListener(new ce(runnable, (byte) 3));
         if (z) {
@@ -565,7 +565,7 @@ public abstract class brc {
         final TextView textView = new TextView(activity);
         textView.setTextSize(2, 16.0f);
         uub.X(textView, wtb.j5, null);
-        ep9.p(textView, 17, null, 2131742892);
+        ep9.p(textView, 17, null, 2131742891);
         l.addView(textView);
         final ?? view = new View(activity);
         view.c = new Paint();
@@ -643,7 +643,7 @@ public abstract class brc {
         l.addView(linearLayout, sye.k(-8.0f, 0.0f, -8.0f, 0.0f, -1, -2));
         linearLayout.setVisibility(8);
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
-        editTextBoldCursor.setHint(qf6.M0(2131743043, null));
+        editTextBoldCursor.setHint(qf6.M0(2131743042, null));
         editTextBoldCursor.setInputType(147457);
         uub.X(editTextBoldCursor, wtb.j5, null);
         uub.D(editTextBoldCursor, wtb.t5, null);
@@ -674,7 +674,7 @@ public abstract class brc {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
         alertDialog$Builder.a.S = qf6.M0(2131752587, null);
         alertDialog$Builder.n(l);
-        alertDialog$Builder.j(qf6.M0(2131745353, null), new dx9((byte) 26));
+        alertDialog$Builder.j(qf6.M0(2131745352, null), new dx9((byte) 26));
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
         alertDialog$Builder.a.setOnDismissListener(new jf8(bybVar, (byte) 16));
         final qd qdVar = alertDialog$Builder.a;
@@ -711,7 +711,7 @@ public abstract class brc {
                             textView2.setVisibility(0);
                         }
                         linearLayout2.setVisibility(0);
-                        ((TextView) c).setText(qf6.M0(2131745353, null).toUpperCase());
+                        ((TextView) c).setText(qf6.M0(2131745352, null).toUpperCase());
                         return;
                     }
                 }
@@ -775,24 +775,24 @@ public abstract class brc {
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
             if (z2) {
-                i = 2131742912;
+                i = 2131742911;
             } else {
-                i = 2131742910;
+                i = 2131742909;
             }
             String M0 = qf6.M0(i, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
             if (z2) {
-                i2 = 2131742991;
+                i2 = 2131742990;
             } else {
-                i2 = 2131742992;
+                i2 = 2131742991;
             }
             qdVar.U = qf6.M0(i2, null);
             alertDialog$Builder.j(qf6.M0(2131747545, null), null);
             if (z2) {
                 Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
                 if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                    alertDialog$Builder.h(qf6.M0(2131742911, null), new yqc(activity, intent, (byte) 1));
+                    alertDialog$Builder.h(qf6.M0(2131742910, null), new yqc(activity, intent, (byte) 1));
                 }
             }
             try {

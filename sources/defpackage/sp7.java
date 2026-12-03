@@ -430,7 +430,7 @@ public final class sp7 implements Runnable {
                     TL_account.Password password = (TL_account.Password) tLObject2;
                     b68Var2.K = password;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        rj.u0(b68Var2.getParentActivity(), qf6.M0(2131743459, null), true);
+                        rj.u0(b68Var2.getParentActivity(), qf6.M0(2131743458, null), true);
                         return;
                     }
                     TwoStepVerificationActivity.f0(b68Var2.K);
@@ -457,7 +457,7 @@ public final class sp7 implements Runnable {
                 }
                 b68Var3.Q1(false, false);
                 if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    rj.u0(b68Var3.getParentActivity(), qf6.M0(2131743459, null), true);
+                    rj.u0(b68Var3.getParentActivity(), qf6.M0(2131743458, null), true);
                     return;
                 } else {
                     b68Var3.P1(qf6.M0(2131689472, null), tL_error.text);

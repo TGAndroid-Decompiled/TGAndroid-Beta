@@ -68,16 +68,16 @@ public final class pj6 implements RequestDelegate {
                                     vj6Var2.S = false;
                                     if (b2 != 3) {
                                         if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
+                                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
                                         } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
                                             if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
                                                 vj6Var2.c(true);
                                                 tl6Var.J1(0, true, null, true);
-                                                tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                                                tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                                             } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                                                tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                                             } else {
-                                                String M0 = qf6.M0(2131745783, null);
+                                                String M0 = qf6.M0(2131745782, null);
                                                 tl6Var.z1(M0, qf6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
                                             }
                                         } else {
@@ -104,7 +104,7 @@ public final class pj6 implements RequestDelegate {
                                 if (tL_error2 == null) {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        rj.u0(tl6Var2.getParentActivity(), qf6.M0(2131743459, "UpdateAppAlert"), true);
+                                        rj.u0(tl6Var2.getParentActivity(), qf6.M0(2131743458, "UpdateAppAlert"), true);
                                         return;
                                     }
                                     Bundle bundle2 = new Bundle();
@@ -117,7 +117,7 @@ public final class pj6 implements RequestDelegate {
                                     tl6Var2.J1(6, true, bundle2, false);
                                     return;
                                 }
-                                tl6Var2.z1(qf6.M0(2131745783, null), tL_error2.text);
+                                tl6Var2.z1(qf6.M0(2131745782, null), tL_error2.text);
                                 return;
                         }
                     }
@@ -167,16 +167,16 @@ public final class pj6 implements RequestDelegate {
                                     vj6Var22.S = false;
                                     if (b2 != 3) {
                                         if (tL_error2.text.contains("PHONE_NUMBER_INVALID")) {
-                                            tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
+                                            tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131748925, "InvalidPhoneNumber"));
                                         } else if (!tL_error2.text.contains("PHONE_CODE_EMPTY") && !tL_error2.text.contains("PHONE_CODE_INVALID")) {
                                             if (tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
                                                 vj6Var22.c(true);
                                                 tl6Var.J1(0, true, null, true);
-                                                tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131751978, "CodeExpired"));
+                                                tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, "CodeExpired"));
                                             } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                                                tl6Var.z1(qf6.M0(2131745783, null), qf6.M0(2131750639, "FloodWait"));
+                                                tl6Var.z1(qf6.M0(2131745782, null), qf6.M0(2131750639, "FloodWait"));
                                             } else {
-                                                String M0 = qf6.M0(2131745783, null);
+                                                String M0 = qf6.M0(2131745782, null);
                                                 tl6Var.z1(M0, qf6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error2.text);
                                             }
                                         } else {
@@ -203,7 +203,7 @@ public final class pj6 implements RequestDelegate {
                                 if (tL_error2 == null) {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        rj.u0(tl6Var2.getParentActivity(), qf6.M0(2131743459, "UpdateAppAlert"), true);
+                                        rj.u0(tl6Var2.getParentActivity(), qf6.M0(2131743458, "UpdateAppAlert"), true);
                                         return;
                                     }
                                     Bundle bundle2 = new Bundle();
@@ -216,7 +216,7 @@ public final class pj6 implements RequestDelegate {
                                     tl6Var2.J1(6, true, bundle2, false);
                                     return;
                                 }
-                                tl6Var2.z1(qf6.M0(2131745783, null), tL_error2.text);
+                                tl6Var2.z1(qf6.M0(2131745782, null), tL_error2.text);
                                 return;
                         }
                     }

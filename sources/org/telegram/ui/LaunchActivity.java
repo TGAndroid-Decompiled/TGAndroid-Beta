@@ -1356,23 +1356,23 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = qf6.M0(2131743835, null);
+                            String M0 = qf6.M0(2131743834, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar, (byte) 1));
                             alertDialog$Builder.g(qf6.M0(2131753741, null), null);
-                            qdVar.U = qf6.M0(2131743614, null);
+                            qdVar.U = qf6.M0(2131743613, null);
                             alertDialog$Builder.o();
                             return;
                         default:
                             if (mqbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = qf6.M0(2131743617, null);
+                                String M02 = qf6.M0(2131743616, null);
                                 qd qdVar2 = alertDialog$Builder2.a;
                                 qdVar2.S = M02;
                                 alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar, (byte) 0));
                                 alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
-                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743617, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
@@ -1399,23 +1399,23 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = qf6.M0(2131743835, null);
+                            String M0 = qf6.M0(2131743834, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
                             alertDialog$Builder.j(qf6.M0(2131751559, null), new kqb(mqbVar, (byte) 1));
                             alertDialog$Builder.g(qf6.M0(2131753741, null), null);
-                            qdVar.U = qf6.M0(2131743614, null);
+                            qdVar.U = qf6.M0(2131743613, null);
                             alertDialog$Builder.o();
                             return;
                         default:
                             if (mqbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = qf6.M0(2131743617, null);
+                                String M02 = qf6.M0(2131743616, null);
                                 qd qdVar2 = alertDialog$Builder2.a;
                                 qdVar2.S = M02;
                                 alertDialog$Builder2.j(qf6.M0(2131754291, null), new kqb(mqbVar, (byte) 0));
                                 alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
-                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743618, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
+                                qdVar2.U = qf6.a0("TosAgeText", null, 2131743617, qf6.G(mqbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
@@ -1578,10 +1578,10 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
             q36 q36Var = null;
             if (connectionState == 2) {
                 str = "WaitingForNetwork";
-                i = 2131742848;
+                i = 2131742847;
             } else if (connectionState == 5) {
                 str = "Updating";
-                i = 2131743449;
+                i = 2131743448;
             } else if (connectionState == 4) {
                 str = "ConnectingToProxyWithDots";
                 i = 2131751762;
@@ -3041,7 +3041,7 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                     textView.setTextSize(1, 20.0f);
                     textView.setGravity(49);
                     textView.setTypeface(pl.o());
-                    textView.setText(qf6.M0(2131743455, null));
+                    textView.setText(qf6.M0(2131743454, null));
                     frameLayout3.addView(textView, sye.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     frameLayout.a = textView2;
@@ -3098,9 +3098,9 @@ public class LaunchActivity extends sh0 implements oo5, as7, ml3 {
                 boolean z3 = tL_help_appUpdate.document instanceof TLRPC.TL_document;
                 TextView textView4 = ql0Var.b;
                 if (z3) {
-                    textView4.setText(qf6.M0(2131743461, null).concat(String.format(Locale.US, " (%1$s)", pl.j0(tL_help_appUpdate.document.size, false, false))));
+                    textView4.setText(qf6.M0(2131743460, null).concat(String.format(Locale.US, " (%1$s)", pl.j0(tL_help_appUpdate.document.size, false, false))));
                 } else {
-                    textView4.setText(qf6.M0(2131743461, null));
+                    textView4.setText(qf6.M0(2131743460, null));
                 }
                 es7.f(ql0Var.s).b(ql0Var, es7.Y1);
                 es7.f(ql0Var.s).b(ql0Var, es7.Z1);

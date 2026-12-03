@@ -98,8 +98,8 @@ public class StoryUploadingService extends Service implements as7 {
             rs7 rs7Var2 = this.a;
             rs7Var2.y = fu7.k0;
             rs7Var2.e(qf6.M0(2131689472, null));
-            this.a.k(qf6.M0(2131744089, null));
-            this.a.d(qf6.M0(2131744089, null));
+            this.a.k(qf6.M0(2131744088, null));
+            this.a.d(qf6.M0(2131744088, null));
         }
         this.c = 0.0f;
         rs7 rs7Var3 = this.a;

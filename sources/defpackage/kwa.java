@@ -59,20 +59,20 @@ public final class kwa extends mz0 {
         int i4 = wtb.j5;
         TextView b = t6f.b(context, 20.0f, i4, true, null);
         b.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744879, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131744878, null));
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) qf6.M0(2131744878, null));
+        spannableStringBuilder.append((CharSequence) qf6.M0(2131744877, null));
         spannableStringBuilder.setSpan(new gd6(stbVar), length, spannableStringBuilder.length(), 33);
         b.setText(spannableStringBuilder);
         linearLayout.addView(b, sye.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
         TextView b2 = t6f.b(context, 14.0f, i4, false, null);
-        ep9.p(b2, 17, null, 2131744880);
+        ep9.p(b2, 17, null, 2131744879);
         linearLayout.addView(b2, sye.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
         TextView b3 = t6f.b(context, 14.0f, wtb.L6, true, null);
-        b3.setText(qf6.M0(2131744882, null));
+        b3.setText(qf6.M0(2131744881, null));
         linearLayout2.addView(b3, sye.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         epb epbVar = new epb(context, stbVar);
         linearLayout2.addView(epbVar, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
@@ -98,7 +98,7 @@ public final class kwa extends mz0 {
         no2Var.I = 0.8f;
         no2Var.J = 0.8f;
         spannableStringBuilder2.setSpan(no2Var, 0, spannableStringBuilder2.length(), 33);
-        b4.setText(pl.K2(qf6.M0(2131744881, null), spannableStringBuilder2, "🎲"));
+        b4.setText(pl.K2(qf6.M0(2131744880, null), spannableStringBuilder2, "🎲"));
         linearLayout2.addView(b4, sye.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
         linearLayout.addView(linearLayout2, sye.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
         LinearLayout linearLayout3 = new LinearLayout(context);
@@ -109,7 +109,7 @@ public final class kwa extends mz0 {
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         final iz7 iz7Var = new iz7(context, stbVar);
         iz7Var.setForceForceUseCenter(true);
-        iz7Var.setText(qf6.M0(2131744883, null));
+        iz7Var.setText(qf6.M0(2131744882, null));
         iz7Var.setLeftPadding(pl.M(36.0f));
         uub.X(editTextBoldCursor, wtb.G6, stbVar);
         editTextBoldCursor.setCursorSize(pl.M(20.0f));
@@ -191,7 +191,7 @@ public final class kwa extends mz0 {
                 no2 no2Var2 = new no2(2131231979, 0);
                 no2Var2.s = pl.M(f);
                 spannableStringBuilder3.setSpan(no2Var2, 0, spannableStringBuilder3.length(), 33);
-                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131744884, null));
+                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) qf6.M0(2131744883, null));
                 b61Var.i(spannableStringBuilder3, false, true);
                 b61Var.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -254,7 +254,7 @@ public final class kwa extends mz0 {
 
     @Override
     public final CharSequence E0() {
-        return qf6.M0(2131744879, null);
+        return qf6.M0(2131744878, null);
     }
 
     @Override

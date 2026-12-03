@@ -41,7 +41,7 @@ public final class my7 extends ly0 {
         this.h1 = tL_starGiftUnique;
         this.i1 = j;
         this.j1 = bxaVar;
-        this.k1 = gy7.i(tL_starGiftUnique);
+        this.k1 = gy7.j(tL_starGiftUnique);
         HashMap hashMap = tx7.a;
         long j2 = tL_starGiftUnique.offer_min_amount;
         this.l1 = j2 <= 0 ? 1000000000L : j2;

@@ -58,7 +58,7 @@ public final class fqc extends AnimatorListenerAdapter {
                 qqcVar.S.setVisibility(8);
                 return;
             case 5:
-                qqcVar.F.setText(qf6.M0(2131743126, null));
+                qqcVar.F.setText(qf6.M0(2131743125, null));
                 qqcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
                 return;
             case 6:

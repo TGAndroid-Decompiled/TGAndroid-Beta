@@ -113,9 +113,9 @@ public final class bh1 implements View.OnClickListener {
                                     if (!TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) && S != null) {
                                         c41 b0 = c41.b0(S);
                                         if (z2) {
-                                            i2 = 2131743925;
-                                        } else {
                                             i2 = 2131743924;
+                                        } else {
+                                            i2 = 2131743923;
                                         }
                                         u31 I = b0.I(2131623990, qf6.M0(i2, null), tL_messages_editChatParticipantRank2.rank);
                                         y21 y21Var = I.e;

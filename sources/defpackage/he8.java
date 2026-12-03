@@ -13,7 +13,7 @@ public final class he8 implements cd8 {
         TLRPC.Chat chat;
         ke8 ke8Var = (ke8) this.a.e;
         if (ke8Var.J && (cw1Var = ke8Var.V) != null && (chat = cw1Var.e) != null && !oe2.N(chat) && chat.slowmode_enabled && ke8Var.X != 2) {
-            rj.r0(ke8Var, qf6.M0(2131745023, null), qf6.M0(2131745016, null), null);
+            rj.r0(ke8Var, qf6.M0(2131745022, null), qf6.M0(2131745015, null), null);
             if (ke8Var.X == 1) {
                 ke8Var.X = (byte) 2;
             }

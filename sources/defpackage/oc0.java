@@ -58,7 +58,7 @@ public abstract class oc0 extends FrameLayout {
         uub.X(textView, wtb.J7, null);
         textView.setTypeface(pl.o());
         textView.setGravity(17);
-        textView.setText(qf6.M0(2131743436, null));
+        textView.setText(qf6.M0(2131743435, null));
         addView(textView, sye.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 

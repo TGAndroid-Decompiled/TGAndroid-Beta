@@ -24,7 +24,7 @@ public final class f31 extends b31 implements as7 {
         this.d.setClipToPadding(false);
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-pl.M(80.0f));
-        this.d.setHint(qf6.M0(2131745588, null));
+        this.d.setHint(qf6.M0(2131745587, null));
         addView(this.d, sye.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }

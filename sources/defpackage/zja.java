@@ -354,7 +354,7 @@ public class zja extends ly0 implements as7 {
                         TLRPC.Chat M02 = ah7.s1(this.a).M0(Long.valueOf(-dialog.id));
                         if ((!oe2.n(M02) && !M02.megagroup) || b == 2 || b == 3) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                            String M03 = qf6.M0(2131745309, null);
+                            String M03 = qf6.M0(2131745308, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M03;
                             if (b == 3) {
@@ -380,11 +380,11 @@ public class zja extends ly0 implements as7 {
                     }
                 } else if (vh3.B(dialog.id) && b != 0) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
-                    String M04 = qf6.M0(2131745309, null);
+                    String M04 = qf6.M0(2131745308, null);
                     qd qdVar2 = alertDialog$Builder2.a;
                     qdVar2.S = M04;
                     if (b == 3) {
-                        qdVar2.U = qf6.M0(2131743727, null);
+                        qdVar2.U = qf6.M0(2131743726, null);
                     } else if (b != 0) {
                         qdVar2.U = qf6.M0(2131746890, null);
                     } else {
@@ -1070,9 +1070,9 @@ public class zja extends ly0 implements as7 {
         stb stbVar = this.H0;
         FrameLayout frameLayout = this.r1;
         if (N3) {
-            K = new c41(frameLayout, stbVar).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743399, str)));
+            K = new c41(frameLayout, stbVar).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743398, str)));
         } else {
-            K = new c41(frameLayout, stbVar).K(2131624213, pl.U2(qf6.a0(null, null, 2131743399, str)), qf6.M0(2131743398, null), new uia(this, (byte) 1));
+            K = new c41(frameLayout, stbVar).K(2131624213, pl.U2(qf6.a0(null, null, 2131743398, str)), qf6.M0(2131743397, null), new uia(this, (byte) 1));
         }
         K.j();
     }

@@ -586,19 +586,19 @@ public final class vtb implements as7 {
 
     public final String l() {
         if ("Blue".equals(this.a)) {
-            return qf6.M0(2131743823, null);
+            return qf6.M0(2131743822, null);
         }
         if ("Dark Blue".equals(this.a)) {
-            return qf6.M0(2131743820, null);
-        }
-        if ("Arctic Blue".equals(this.a)) {
-            return qf6.M0(2131743824, null);
-        }
-        if ("Day".equals(this.a)) {
             return qf6.M0(2131743819, null);
         }
+        if ("Arctic Blue".equals(this.a)) {
+            return qf6.M0(2131743823, null);
+        }
+        if ("Day".equals(this.a)) {
+            return qf6.M0(2131743818, null);
+        }
         if ("Night".equals(this.a)) {
-            return qf6.M0(2131743812, null);
+            return qf6.M0(2131743811, null);
         }
         TLRPC.TL_theme tL_theme = this.G;
         if (tL_theme != null) {

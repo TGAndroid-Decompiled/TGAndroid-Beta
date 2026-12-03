@@ -145,7 +145,7 @@ public final class hd1 {
             o31Var.a.setAutoRepeat(true);
             ((o31) this.g).a.f(2131624005, 32, 32, null);
             ((o31) this.g).a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            ((o31) this.g).b.setText(qf6.a0(null, null, 2131744349, (String) this.a));
+            ((o31) this.g).b.setText(qf6.a0(null, null, 2131744348, (String) this.a));
             s31 s31Var = new s31(stbVar, context, true);
             s31Var.b = new ts0(this, (byte) 23);
             ((o31) this.g).setButton(s31Var);
@@ -158,7 +158,7 @@ public final class hd1 {
             this.h = f;
         }
         if (j2 > 0) {
-            ((o31) this.g).c.c(qf6.a0(null, null, 2131744348, pl.j0(Math.min(j, j2), false, false), pl.j0(j2, false, false)), !z2, true);
+            ((o31) this.g).c.c(qf6.a0(null, null, 2131744347, pl.j0(Math.min(j, j2), false, false), pl.j0(j2, false, false)), !z2, true);
         }
         if (z2) {
             ((u31) this.h).k(true);

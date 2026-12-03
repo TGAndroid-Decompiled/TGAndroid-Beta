@@ -43,7 +43,7 @@ public final class af2 implements Runnable {
                             String str = user.first_name;
                             b31 b31Var = new b31(cw1Var.getParentActivity(), cw1Var.Da);
                             b31Var.h(2131624049, "Shield");
-                            ep9.q("UserAddedAsAdminHint", null, 2131743407, new Object[]{str}, b31Var.b);
+                            ep9.q("UserAddedAsAdminHint", null, 2131743406, new Object[]{str}, b31Var.b);
                             u31.g(cw1Var, b31Var, 1500).j();
                             return;
                         }

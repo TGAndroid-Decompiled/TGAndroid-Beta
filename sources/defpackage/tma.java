@@ -163,7 +163,7 @@ public final class tma implements l0a {
         if (K0 >= pnaVarArr[0].h.getMeasuredHeight() * 1.2f) {
             e07 e07Var = pnaVarArr[0].E;
             e07Var.b = 1;
-            e07Var.o(0, 0, false, false);
+            e07Var.n(0, 0, false, false);
             return;
         }
         pnaVarArr[0].h.C0(0);

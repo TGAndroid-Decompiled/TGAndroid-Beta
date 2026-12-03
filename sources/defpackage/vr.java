@@ -138,7 +138,7 @@ public final class vr implements ac9 {
                                 r4bVar.show();
                                 return;
                             } else if (mhc.b(user3.id)) {
-                                a10.v(qf6.a0(null, null, 2131743381, vh3.s(user3.id)), new c41(cy0Var, l05Var.H0), 2131624012, 36);
+                                a10.v(qf6.a0(null, null, 2131743380, vh3.s(user3.id)), new c41(cy0Var, l05Var.H0), 2131624012, 36);
                                 return;
                             } else {
                                 i15 i15Var = new i15(l05Var.getContext(), l05Var.a, user3.id, mo0.d(mo0.c(1, l05Var.d2)), new b05(l05Var, (byte) 0));

@@ -377,7 +377,7 @@ public final class jh implements nd, nf9, bc9, Continuation, jw2, NativeLifecycl
                     return;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = qf6.M0(2131745783, null);
+                    alertDialog$Builder.a.S = qf6.M0(2131745782, null);
                     alertDialog$Builder.a.U = qf6.M0(2131747917, "NoMailInstalled");
                     alertDialog$Builder.j(qf6.M0(2131747545, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);

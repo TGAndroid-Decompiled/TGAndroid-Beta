@@ -98,7 +98,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements as7
         this.simpleActionBar.setBackButtonDrawable(new ee0(false));
         byte b = this.s;
         if (b == 0) {
-            this.simpleActionBar.setTitle(qf6.M0(2131744498, null));
+            this.simpleActionBar.setTitle(qf6.M0(2131744497, null));
         } else if (b == 1) {
             this.simpleActionBar.setTitle(qf6.M0(2131748422, null));
         } else if (b == 5) {
@@ -212,7 +212,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements as7
                     SharedPreferences.Editor edit = ah7.e1().edit();
                     edit.putBoolean("stickersReorderingHintUsed", mka.P);
                     edit.apply();
-                    u31.g(this, new eg9(getParentActivity(), qf6.M0(2131744491, null)), 3250).j();
+                    u31.g(this, new eg9(getParentActivity(), qf6.M0(2131744490, null)), 3250).j();
                 }
             }
         } else if (M) {
@@ -531,17 +531,17 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements as7
                 } else {
                     z = false;
                 }
-                K.h(new dd(view, (byte) 8), qf6.M0(2131744038, null), z);
+                K.h(new dd(view, (byte) 8), qf6.M0(2131744037, null), z);
                 if (mka.C == 1) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                K.h(new dd(view, (byte) 9), qf6.M0(2131744037, null), z2);
+                K.h(new dd(view, (byte) 9), qf6.M0(2131744036, null), z2);
                 if (mka.C != 2) {
                     z4 = false;
                 }
-                K.h(new dd(view, (byte) 10), qf6.M0(2131744036, null), z4);
+                K.h(new dd(view, (byte) 10), qf6.M0(2131744035, null), z4);
                 K.c0();
                 return;
             case 6:
@@ -713,7 +713,7 @@ public class StickersActivity extends org.telegram.ui.ActionBar.e implements as7
                                         Intent intent = new Intent("android.intent.action.SEND");
                                         intent.setType("text/plain");
                                         intent.putExtra("android.intent.extra.TEXT", stickersActivity.h0(tL_messages_stickerSet3));
-                                        stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, qf6.M0(2131744487, null)), 500);
+                                        stickersActivity.getParentActivity().startActivityForResult(Intent.createChooser(intent, qf6.M0(2131744486, null)), 500);
                                     } catch (Exception e) {
                                         ve4.g(e, true);
                                     }

@@ -46,7 +46,7 @@ public final class m71 extends FrameLayout implements ptb {
         vnVar.b(0.35f, 350L, k63Var);
         vnVar.setTypeface(pl.o());
         vnVar.setTextSize(pl.M(20.0f));
-        vnVar.setText(qf6.M0(2131744457, null));
+        vnVar.setText(qf6.M0(2131744456, null));
         vnVar.setGravity(17);
         uub.U(vnVar, wtb.G6, null);
         addView(vnVar, sye.e(-2, 26, 49));
@@ -56,13 +56,13 @@ public final class m71 extends FrameLayout implements ptb {
             this.b[i].setGravity(17);
             this.b[i].setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(qf6.M0(2131744456, null));
+                this.b[i].setText(qf6.M0(2131744455, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(qf6.M0(2131744454, null));
+                this.b[i].setText(qf6.M0(2131744453, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(qf6.M0(2131744462, null));
+                this.b[i].setText(qf6.M0(2131744461, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
@@ -112,18 +112,18 @@ public final class m71 extends FrameLayout implements ptb {
     public final void b(float f, float f2, boolean z) {
         String M0;
         if (z) {
-            M0 = qf6.M0(2131744457, null);
+            M0 = qf6.M0(2131744456, null);
         } else {
-            M0 = qf6.M0(2131744463, null);
+            M0 = qf6.M0(2131744462, null);
         }
         this.a.setText(M0);
         if (z) {
             int i = (f > 0.01f ? 1 : (f == 0.01f ? 0 : -1));
             TextView[] textViewArr = this.b;
             if (i < 0) {
-                textViewArr[1].setText(qf6.a0(null, null, 2131744453, y71.l0(f)));
+                textViewArr[1].setText(qf6.a0(null, null, 2131744452, y71.l0(f)));
             } else {
-                textViewArr[1].setText(qf6.a0(null, null, 2131744454, y71.l0(f)));
+                textViewArr[1].setText(qf6.a0(null, null, 2131744453, y71.l0(f)));
             }
             c(1);
         } else {

@@ -199,7 +199,7 @@ public final class jq4 extends mz0 {
         }
         X0(true);
         if (z) {
-            i = 2131745383;
+            i = 2131745382;
         } else {
             i = 2131751414;
         }
@@ -460,7 +460,7 @@ public final class jq4 extends mz0 {
             if (z) {
                 i = 2131751414;
             } else {
-                i = 2131745383;
+                i = 2131745382;
             }
             gq4Var2.a(qf6.M0(i, null), new xgc((byte) 20, this, z));
             return;

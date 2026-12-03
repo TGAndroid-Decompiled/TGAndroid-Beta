@@ -100,8 +100,8 @@ public abstract class m8a extends ScrollView implements ptb {
         }
         l7Var.setGravity(i | 16);
         l8aVar.addView(l7Var);
-        l7Var.setHintText(qf6.M0(2131745549, null));
-        this.c = (int) l7Var.getPaint().measureText(qf6.M0(2131745549, null));
+        l7Var.setHintText(qf6.M0(2131745548, null));
+        this.c = (int) l7Var.getPaint().measureText(qf6.M0(2131745548, null));
         l7Var.addTextChangedListener(new ql6(this, (byte) 12));
     }
 

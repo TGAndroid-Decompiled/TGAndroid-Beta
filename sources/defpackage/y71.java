@@ -200,7 +200,7 @@ public final class y71 extends e implements as7 {
         this.simpleActionBar.setBackground(null);
         this.simpleActionBar.setTitlesAlpha(0.0f);
         this.simpleActionBar.setBackButtonDrawable(new ee0(false));
-        this.simpleActionBar.setTitle(qf6.M0(2131744457, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131744456, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 14));
         this.simpleActionBar.z().b(1, 0, qf6.M0(2131752622, null), null, 0, null).getTextView().setTextColor(wtb.w0(null, wtb.Fi, false));
         a8 e = this.simpleActionBar.C().a(2, 2131231250).e(3, 2131232116, qf6.M0(2131752033, null));

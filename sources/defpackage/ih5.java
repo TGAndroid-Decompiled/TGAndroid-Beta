@@ -85,7 +85,7 @@ public final class ih5 extends e implements as7 {
         this.M = a;
         a.N();
         a.E0 = new p20(this, (byte) 12);
-        this.M.setSearchFieldHint(qf6.M0(2131745549, null));
+        this.M.setSearchFieldHint(qf6.M0(2131745548, null));
         this.e = new gh5(this, context);
         this.f = new hh5(this, context);
         FrameLayout frameLayout = new FrameLayout(context);

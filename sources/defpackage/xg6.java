@@ -285,20 +285,20 @@ public class xg6 extends nh0 {
                 } else if (this.R) {
                     M0 = qf6.M0(2131748522, null);
                 } else {
-                    M0 = qf6.M0(2131743516, null);
+                    M0 = qf6.M0(2131743515, null);
                 }
-                maaVar.b(qf6.M0(2131745224, null), M0);
+                maaVar.b(qf6.M0(2131745223, null), M0);
                 maaVar.setHasLocation(true);
                 return;
             }
             String str = "";
             if (b != 4 && this.H == null) {
                 if (this.G != null) {
-                    maaVar.b(qf6.M0(2131745324, null), qf6.a0(null, null, 2131754688, qf6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
+                    maaVar.b(qf6.M0(2131745323, null), qf6.a0(null, null, 2131754688, qf6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
                     maaVar.setHasLocation(true);
                     return;
                 }
-                String M02 = qf6.M0(2131745324, null);
+                String M02 = qf6.M0(2131745323, null);
                 if (!this.b0) {
                     str = qf6.M0(2131748522, null);
                 }
@@ -330,7 +330,7 @@ public class xg6 extends nh0 {
             } else if (b == 4) {
                 maaVar.b(qf6.M0(2131752168, null), str);
             } else {
-                maaVar.b(qf6.M0(2131745303, null), str);
+                maaVar.b(qf6.M0(2131745302, null), str);
             }
             maaVar.setHasLocation(true);
         }

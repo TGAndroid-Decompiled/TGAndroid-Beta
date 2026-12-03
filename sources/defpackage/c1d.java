@@ -114,14 +114,14 @@ public abstract class c1d {
             d = 0.0d;
         }
         String b3 = b(d);
-        LinearLayout g2 = g(2131742573, stbVar, context);
-        g2.addView(a(context, 2131232502, qf6.M0(2131742595, null), qf6.a0(null, null, 2131742594, b3), stbVar), sye.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        g2.addView(a(context, 2131231831, qf6.M0(2131742593, null), qf6.M0(2131742592, null), stbVar), sye.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        LinearLayout g2 = g(2131742572, stbVar, context);
+        g2.addView(a(context, 2131232502, qf6.M0(2131742594, null), qf6.a0(null, null, 2131742593, b3), stbVar), sye.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+        g2.addView(a(context, 2131231831, qf6.M0(2131742592, null), qf6.M0(2131742591, null), stbVar), sye.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
         b61 i2 = zzb.i(24, stbVar, context, true);
         if (gvcVar != null) {
-            f2 = qf6.M0(2131742596, null);
+            f2 = qf6.M0(2131742595, null);
         } else {
-            f2 = q0b.f2(qf6.M0(2131743527, null));
+            f2 = q0b.f2(qf6.M0(2131743526, null));
         }
         i2.i(f2, false, true);
         i2.setOnClickListener(new aob(g, gvcVar, (byte) 24));

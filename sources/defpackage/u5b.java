@@ -194,7 +194,7 @@ public final class u5b {
                 }
                 this.j = j;
                 if (this.p) {
-                    str2 = qf6.M0(2131744689, null);
+                    str2 = qf6.M0(2131744688, null);
                 } else {
                     int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
                     ImageReceiver imageReceiver = this.k;

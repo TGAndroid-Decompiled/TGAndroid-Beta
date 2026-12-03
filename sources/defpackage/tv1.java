@@ -72,9 +72,9 @@ public final class tv1 extends n7 {
             }
             r7 r7Var = cw1Var.k0;
             if (cw1Var.i8()) {
-                i = 2131745581;
+                i = 2131745580;
             } else {
-                i = 2131745549;
+                i = 2131745548;
             }
             r7Var.setSearchFieldHint(qf6.M0(i, null));
             cw1Var.h3.setVisibility(0);
@@ -123,9 +123,9 @@ public final class tv1 extends n7 {
         cw1Var.J3 = null;
         r7 r7Var = cw1Var.k0;
         if (cw1Var.i8()) {
-            i = 2131745581;
+            i = 2131745580;
         } else {
-            i = 2131745549;
+            i = 2131745548;
         }
         r7Var.setSearchFieldHint(qf6.M0(i, null));
         cw1Var.k0.setSearchFieldCaption(null);
@@ -405,7 +405,7 @@ public final class tv1 extends n7 {
         cw1Var.c6();
         if (cw1Var.C3) {
             cw1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, cw1Var.M6, true, true);
-        } else if (cw1Var.D3 == null && cw1Var.E3 == null && cw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), qf6.M0(2131745479, null))) {
+        } else if (cw1Var.D3 == null && cw1Var.E3 == null && cw1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), qf6.M0(2131745478, null))) {
             cw1Var.i3.callOnClick();
         }
         if (cw1Var.J3 != null) {

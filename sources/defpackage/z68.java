@@ -81,15 +81,15 @@ public final class z68 implements View.OnClickListener {
                 return;
             case 9:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pVar.getParentActivity());
-                String M0 = qf6.M0(2131743579, null);
+                String M0 = qf6.M0(2131743578, null);
                 if (pVar.b0.has_secure_values) {
                     StringBuilder l = a10.l(M0, "\n\n");
-                    l.append(qf6.M0(2131743580, null));
+                    l.append(qf6.M0(2131743579, null));
                     M0 = l.toString();
                 }
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.U = M0;
-                qdVar.S = qf6.M0(2131743578, null);
+                qdVar.S = qf6.M0(2131743577, null);
                 alertDialog$Builder.j(qf6.M0(2131751392, null), new b78(pVar, (byte) 3));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 pVar.showDialog(qdVar);

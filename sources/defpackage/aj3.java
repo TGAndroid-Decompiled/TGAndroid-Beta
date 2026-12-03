@@ -68,16 +68,16 @@ public final class aj3 implements View.OnLongClickListener {
                 }
                 dy5 K = dy5.K(sl3Var, view);
                 if (z2) {
-                    i = 2131745348;
+                    i = 2131745347;
                 } else {
-                    i = 2131745349;
+                    i = 2131745348;
                 }
                 K.l(2131232367, qf6.M0(i, null), new qi3(sl3Var, (byte) 22), z);
-                K.b(2131231515, qf6.M0(2131745296, null), new qi3(sl3Var, (byte) 23), false);
+                K.b(2131231515, qf6.M0(2131745295, null), new qi3(sl3Var, (byte) 23), false);
                 if (z3) {
-                    i2 = 2131745227;
+                    i2 = 2131745226;
                 } else {
-                    i2 = 2131745572;
+                    i2 = 2131745571;
                 }
                 K.l(2131232085, qf6.M0(i2, null), new xgc((byte) 15, sl3Var, z3), z4);
                 K.c0();

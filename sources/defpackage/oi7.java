@@ -127,20 +127,20 @@ public final class oi7 implements Runnable {
                                     return;
                                 }
                             } else {
-                                textView2.setText(qf6.M0(2131742373, null));
+                                textView2.setText(qf6.M0(2131742372, null));
                                 return;
                             }
                         }
-                        textView2.setText(qf6.M0(2131742374, null));
-                        textView.setText(qf6.M0(2131742372, null));
+                        textView2.setText(qf6.M0(2131742373, null));
+                        textView.setText(qf6.M0(2131742371, null));
                         textView.setVisibility(0);
                         textView.setOnClickListener(new ov7(si8Var, (byte) 17));
                         return;
                     }
-                    textView2.setText(qf6.M0(2131742376, null));
+                    textView2.setText(qf6.M0(2131742375, null));
                     return;
                 }
-                textView2.setText(qf6.M0(2131742375, null));
+                textView2.setText(qf6.M0(2131742374, null));
                 return;
             case 9:
                 ProfileActivity profileActivity = (ProfileActivity) this.c;
@@ -251,7 +251,7 @@ public final class oi7 implements Runnable {
                 k5 k5Var = (k5) this.c;
                 try {
                     if (i18 == 1) {
-                        es7.e().k(296, 1, qf6.M0(2131743472, null));
+                        es7.e().k(296, 1, qf6.M0(2131743471, null));
                     } else if (i18 == 2) {
                         es7.f(k5Var.a).k(315, 6);
                     } else {
@@ -443,7 +443,7 @@ public final class oi7 implements Runnable {
                         if (wtcVar.h != null && wtcVar.c == 2) {
                             String[] M = DictationAsr.M();
                             ArrayList arrayList5 = new ArrayList();
-                            arrayList5.add(qf6.M0(2131744975, null));
+                            arrayList5.add(qf6.M0(2131744974, null));
                             boolean y = DictationAsr.y();
                             if (y) {
                                 i3 = 0;

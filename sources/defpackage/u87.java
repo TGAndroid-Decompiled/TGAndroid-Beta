@@ -1983,7 +1983,7 @@ public class u87 {
                         spannableStringBuilder.append((CharSequence) qf6.M0(2131754851, null));
                         return;
                     } else if (pageBlock instanceof TL_iv.pageBlockUnsupported) {
-                        spannableStringBuilder.append((CharSequence) qf6.M0(2131743472, null));
+                        spannableStringBuilder.append((CharSequence) qf6.M0(2131743471, null));
                         return;
                     } else if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
                         TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
@@ -2428,7 +2428,7 @@ public class u87 {
             }
             return sb.toString();
         }
-        return qf6.M0(2131743300, null).toLowerCase();
+        return qf6.M0(2131743299, null).toLowerCase();
     }
 
     public static boolean g3(int i) {

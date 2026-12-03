@@ -37,7 +37,7 @@ public final class xe2 extends FrameLayout implements ptb {
         ura uraVar3 = new ura(context);
         this.e = uraVar3;
         uraVar3.setTextSize(14);
-        uraVar3.l(qf6.M0(2131743909, null), false);
+        uraVar3.l(qf6.M0(2131743908, null), false);
         uraVar3.setAlpha(0.0f);
         addView(uraVar3, sye.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
         we2 we2Var = new we2(this, context, new fva());

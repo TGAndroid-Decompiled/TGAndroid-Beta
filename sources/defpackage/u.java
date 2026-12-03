@@ -91,7 +91,7 @@ public final class u implements ac9 {
                     } else if (b2 == 7) {
                         if (!psVar.getUserConfig().p() && !psVar.getMessagesController().n4.V0.f && !psVar.d.archive_and_mute_new_noncontact_peers) {
                             m31 m31Var = new m31(psVar.getParentActivity(), psVar.getResourceProvider());
-                            m31Var.b.setText(pl.P2(qf6.M0(2131743505, null), wtb.xj, 0, new c1(psVar, (byte) 18), null));
+                            m31Var.b.setText(pl.P2(qf6.M0(2131743504, null), wtb.xj, 0, new c1(psVar, (byte) 18), null));
                             m31Var.b.setSingleLine(false);
                             m31Var.b.setPadding(0, pl.M(4.0f), 0, pl.M(4.0f));
                             m31Var.a.setImageResource(2131232370);
@@ -223,7 +223,7 @@ public final class u implements ac9 {
                     FrameLayout frameLayout = new FrameLayout(mc0Var.getParentActivity());
                     frameLayout.setBackground(otb.f(wtb.Fi, 8.0f));
                     TextView textView = new TextView(mc0Var.getParentActivity());
-                    zt2.q(14.0f, 1, 2131745251, textView, null);
+                    zt2.q(14.0f, 1, 2131745250, textView, null);
                     textView.setGravity(17);
                     textView.setTypeface(pl.o());
                     uub.X(textView, wtb.Ji, null);
@@ -577,9 +577,9 @@ public final class u implements ac9 {
                     return;
                 } else if (view instanceof qqb) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(ab3Var.getParentActivity());
-                    alertDialog$Builder2.a.S = qf6.M0(2131745801, null);
-                    alertDialog$Builder2.a.U = qf6.M0(2131745802, null);
-                    alertDialog$Builder2.j(qf6.M0(2131745830, null), new ta3(xa3Var));
+                    alertDialog$Builder2.a.S = qf6.M0(2131745800, null);
+                    alertDialog$Builder2.a.U = qf6.M0(2131745801, null);
+                    alertDialog$Builder2.j(qf6.M0(2131745829, null), new ta3(xa3Var));
                     alertDialog$Builder2.g(qf6.M0(2131752562, null), null);
                     qd qdVar2 = alertDialog$Builder2.a;
                     ab3Var.showDialog(qdVar2);

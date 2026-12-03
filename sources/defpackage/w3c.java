@@ -285,7 +285,7 @@ public final class w3c extends e {
                 if (!z && longValue != 0 && !getUserConfig().p()) {
                     TLRPC.Document e = em.e(this.currentAccount, l.longValue());
                     if (e != null) {
-                        c41.b0(this).r(e, pl.U2(qf6.M0(2131743503, null)), qf6.M0(2131746749, null), new r3c(this, (byte) 0)).j();
+                        c41.b0(this).r(e, pl.U2(qf6.M0(2131743502, null)), qf6.M0(2131746749, null), new r3c(this, (byte) 0)).j();
                         return;
                     }
                     return;

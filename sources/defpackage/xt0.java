@@ -37,11 +37,11 @@ public final class xt0 extends ooc {
     public final CharSequence g(int i) {
         int i2;
         if (i == 1) {
-            i2 = 2131744560;
-        } else if (i == 2) {
             i2 = 2131744559;
+        } else if (i == 2) {
+            i2 = 2131744558;
         } else {
-            i2 = 2131744561;
+            i2 = 2131744560;
         }
         return qf6.M0(i2, null);
     }

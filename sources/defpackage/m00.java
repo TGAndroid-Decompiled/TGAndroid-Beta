@@ -259,7 +259,7 @@ public final class m00 extends mz0 implements xy4 {
                 uub.s(imageView4, i10, stbVar3, mode);
                 linearLayout.addView(eq8Var3, sye.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
             }
-            b61Var.i(q0b.f2(qf6.M0(2131743527, null)), false, true);
+            b61Var.i(q0b.f2(qf6.M0(2131743526, null)), false, true);
             b61Var.setOnClickListener(new k1(this, (byte) 12));
             return;
         }

@@ -88,7 +88,7 @@ public final class thc extends mz0 implements as7 {
         uub.h(i2, w73Var, om7Var);
         om7Var.setOnSearchTextChange(new ohc(this, (byte) 1));
         hashSet.isEmpty();
-        om7Var.b.s(qf6.M0(2131745549, null), false);
+        om7Var.b.s(qf6.M0(2131745548, null), false);
         yv8 yv8Var = new yv8((byte) 15, getContext(), this);
         this.R1 = yv8Var;
         ViewGroup viewGroup = this.b;
@@ -172,7 +172,7 @@ public final class thc extends mz0 implements as7 {
                                     if (arrayList4.size() == 1) {
                                         long j = ((TLRPC.User) arrayList4.get(0)).id;
                                         if (mhc.b(j)) {
-                                            a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), new c41(thcVar.c, thcVar.H0), 2131624012, 36);
+                                            a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), new c41(thcVar.c, thcVar.H0), 2131624012, 36);
                                             return;
                                         }
                                         i15 i15Var = new i15(thcVar.getContext(), thcVar.a, j, d, new ohc(thcVar, (byte) 0));
@@ -240,7 +240,7 @@ public final class thc extends mz0 implements as7 {
                                     if (arrayList4.size() == 1) {
                                         long j = ((TLRPC.User) arrayList4.get(0)).id;
                                         if (mhc.b(j)) {
-                                            a10.v(qf6.a0(null, null, 2131743381, vh3.s(j)), new c41(thcVar.c, thcVar.H0), 2131624012, 36);
+                                            a10.v(qf6.a0(null, null, 2131743380, vh3.s(j)), new c41(thcVar.c, thcVar.H0), 2131624012, 36);
                                             return;
                                         }
                                         i15 i15Var = new i15(thcVar.getContext(), thcVar.a, j, d, new ohc(thcVar, (byte) 0));
@@ -321,7 +321,7 @@ public final class thc extends mz0 implements as7 {
                     if (b != 4) {
                         return qf6.M0(2131749363, null);
                     }
-                    return qf6.M0(2131743061, null);
+                    return qf6.M0(2131743060, null);
                 }
             } else {
                 return qf6.M0(2131749370, null);

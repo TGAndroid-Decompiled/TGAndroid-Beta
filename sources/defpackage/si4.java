@@ -58,7 +58,7 @@ public final class si4 extends zd3 {
     }
 
     @Override
-    public final boolean r(defpackage.pd9 r23, defpackage.w59 r24, int r25, int r26, int r27, int r28) {
+    public final boolean r(defpackage.pd9 r34, defpackage.w59 r35, int r36, int r37, int r38, int r39) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.si4.r(pd9, w59, int, int, int, int):boolean");
     }
 

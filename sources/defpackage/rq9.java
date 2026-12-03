@@ -950,7 +950,7 @@ public final class rq9 {
             }
             int v0 = wtb.v0(i4, this.D);
             if (this.I == null) {
-                this.I = new nqb(qf6.M0(2131745052, null), 16.0f, pl.o());
+                this.I = new nqb(qf6.M0(2131745051, null), 16.0f, pl.o());
             }
             u51 u51Var = this.G;
             if (u51Var == null) {

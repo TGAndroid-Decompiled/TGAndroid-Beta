@@ -89,8 +89,8 @@ public final class izb extends Dialog {
         fzbVar2.addView(fzbVar3, sye.e(-1, -1, 119));
         u97 u97Var = new u97(activity, stbVar);
         this.h = u97Var;
-        u97Var.a(0, qf6.M0(2131743706, null));
-        u97Var.a(1, qf6.M0(2131743707, null));
+        u97Var.a(0, qf6.M0(2131743705, null));
+        u97Var.a(1, qf6.M0(2131743706, null));
         fzbVar2.addView(u97Var, sye.e(-1, 66, 80));
         u97Var.setOnTabClick(new bn9(js1Var, (byte) 21));
         hm0 c = jm0Var.c(u97Var, null, false);
@@ -103,7 +103,7 @@ public final class izb extends Dialog {
         this.f = textView;
         textView.setTextSize(1, 13.0f);
         textView.setTextColor(u97Var.getColor());
-        textView.setText(qf6.M0(2131743708, null));
+        textView.setText(qf6.M0(2131743707, null));
         textView.setGravity(17);
         fzbVar2.addView(textView, sye.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
         yt8 yt8Var = new yt8(this, (byte) 24);

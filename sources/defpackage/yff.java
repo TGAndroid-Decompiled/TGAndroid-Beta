@@ -22,9 +22,9 @@ public final class yff implements fff {
         this.b.getClass();
         fbc fbcVar = (fbc) this.a.get();
         if (eyVar.b) {
-            na0Var = na0.a(eyVar.l());
+            na0Var = na0.a(eyVar.k());
         } else {
-            na0Var = new na0(null, eyVar.l(), wr8.b, null);
+            na0Var = new na0(null, eyVar.k(), wr8.b, null);
         }
         fbcVar.a(na0Var, new knb((byte) 20));
     }

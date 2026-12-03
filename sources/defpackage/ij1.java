@@ -883,12 +883,12 @@ public final class ij1 extends e implements as7, tr5 {
         boolean z = currentChannel.megagroup;
         int i = this.currentAccount;
         if (z) {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745734, ah7.s1(i).P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
         } else {
-            qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745733, ah7.s1(i).P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
+            qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745732, ah7.s1(i).P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
         }
         alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(qf6.M0(2131745736, null), new g11(this, currentChannel, (byte) 10));
+        alertDialog$Builder.j(qf6.M0(2131745735, null), new g11(this, currentChannel, (byte) 10));
         showDialog(qdVar);
     }
 
@@ -955,12 +955,12 @@ public final class ij1 extends e implements as7, tr5 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = qf6.M0(2131744473, null);
+        String M0 = qf6.M0(2131744472, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = qf6.M0(2131744474, null);
-        alertDialog$Builder.j(qf6.M0(2131742849, null), null);
-        alertDialog$Builder.g(qf6.M0(2131744482, null), new se1(this, (byte) 2));
+        qdVar.U = qf6.M0(2131744473, null);
+        alertDialog$Builder.j(qf6.M0(2131742848, null), null);
+        alertDialog$Builder.g(qf6.M0(2131744481, null), new se1(this, (byte) 2));
         this.w0 = alertDialog$Builder.o();
     }
 

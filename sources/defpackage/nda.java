@@ -88,9 +88,9 @@ public abstract class nda extends m8 {
                     int themedColor = g31Var.getThemedColor(wtb.yj);
                     g31Var.c = themedColor;
                     bf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-                    g31Var.b.setText(pl.U2(qf6.M0(2131745368, null)));
+                    g31Var.b.setText(pl.U2(qf6.M0(2131745367, null)));
                     s31 s31Var = new s31(aw1Var, context, true);
-                    s31Var.e(qf6.M0(2131745367, null));
+                    s31Var.e(qf6.M0(2131745366, null));
                     s31Var.b = kcaVar2;
                     g31Var.setButton(s31Var);
                     u31 f = u31.f(kdaVar, g31Var, 1500);

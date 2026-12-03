@@ -72,7 +72,7 @@ public class LocationSharingService extends Service implements as7 {
                     rs7Var.i(ms7Var);
                     rs7Var.g = activity;
                     rs7Var.f(16, true);
-                    rs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), qf6.M0(2131744479, null));
+                    rs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), qf6.M0(2131744478, null));
                     if (!z2) {
                         rs7Var.B = j;
                     }
@@ -176,7 +176,7 @@ public class LocationSharingService extends Service implements as7 {
                 rs7Var3.y = fu7.k0;
                 rs7Var3.e(qf6.M0(2131689472, null));
                 Intent intent3 = new Intent(a.b, StopLiveLocationReceiver.class);
-                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), qf6.M0(2131744479, null));
+                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), qf6.M0(2131744478, null));
             }
             c(false);
             Notification b = this.a.b();

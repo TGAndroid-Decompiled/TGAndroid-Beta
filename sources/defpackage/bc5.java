@@ -32,9 +32,9 @@ public final class bc5 extends df5 {
         viewGroup.setPadding(i5, 0, i5, 0);
         TextView textView = new TextView(getContext());
         if (oe2.W(chat)) {
-            textView.setText(qf6.M0(2131743102, null));
+            textView.setText(qf6.M0(2131743101, null));
         } else {
-            textView.setText(qf6.M0(2131742884, null));
+            textView.setText(qf6.M0(2131742883, null));
         }
         textView.setTextColor(-1);
         textView.setTextSize(1, 20.0f);
@@ -53,7 +53,7 @@ public final class bc5 extends df5 {
         }
         viewGroup2.addView(textView, sye.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(getContext());
-        textView2.setText(qf6.M0(2131742883, null));
+        textView2.setText(qf6.M0(2131742882, null));
         textView2.setTextColor(-1);
         textView2.setTextSize(1, 14.0f);
         if (qf6.a0) {
@@ -90,7 +90,7 @@ public final class bc5 extends df5 {
         uub.X(bf5Var, i6, null);
         bf5Var.setGravity(17);
         bf5Var.setTypeface(pl.o());
-        bf5Var.setText(qf6.M0(2131742885, null));
+        bf5Var.setText(qf6.M0(2131742884, null));
         int M = pl.M(6.0f);
         int o = mo2.o(wtb.w0(null, i6, false), 76);
         bf5Var.setForeground(wtb.i0(M, M, M, M, 0, o, o));
@@ -116,11 +116,11 @@ public final class bc5 extends df5 {
             this.j1.addView(this.k1[i7], sye.o(-2, -1));
             TextView[] textViewArr2 = this.k1;
             if (i7 == 0) {
-                textViewArr2[i7].setText(qf6.M0(2131742888, null));
-            } else if (i7 == 1) {
-                textViewArr2[i7].setText(qf6.M0(2131742886, null));
-            } else {
                 textViewArr2[i7].setText(qf6.M0(2131742887, null));
+            } else if (i7 == 1) {
+                textViewArr2[i7].setText(qf6.M0(2131742885, null));
+            } else {
+                textViewArr2[i7].setText(qf6.M0(2131742886, null));
             }
             this.k1[i7].setOnClickListener(new w0(this, i7, (byte) 8));
             i7++;
@@ -138,24 +138,24 @@ public final class bc5 extends df5 {
         qdVar.J = i3;
         fd5 fd5Var = this.n1.b;
         fd5Var.m2 = false;
-        qdVar.S = qf6.M0(2131742962, null);
+        qdVar.S = qf6.M0(2131742961, null);
         if (i == 0) {
             if (fd5Var.P2.b.rtmp_stream) {
-                i2 = 2131742965;
+                i2 = 2131742964;
             } else {
-                i2 = 2131742963;
+                i2 = 2131742962;
             }
             qdVar.U = qf6.M0(i2, null);
         } else {
-            int i4 = 2131742964;
+            int i4 = 2131742963;
             if (oe2.W(fd5Var.O2)) {
                 if (!fd5Var.P2.b.rtmp_stream) {
-                    i4 = 2131743093;
+                    i4 = 2131743092;
                 }
                 qdVar.U = qf6.M0(i4, null);
             } else {
                 if (!fd5Var.P2.b.rtmp_stream) {
-                    i4 = 2131742961;
+                    i4 = 2131742960;
                 }
                 qdVar.U = qf6.M0(i4, null);
             }
@@ -174,7 +174,7 @@ public final class bc5 extends df5 {
         editTextBoldCursor.setInputType(16385);
         editTextBoldCursor.setGravity(51);
         editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setHint(qf6.M0(2131742979, null));
+        editTextBoldCursor.setHint(qf6.M0(2131742978, null));
         editTextBoldCursor.setImeOptions(6);
         uub.D(editTextBoldCursor, wtb.fh, null);
         uub.l(editTextBoldCursor, 30, i5, null);
@@ -186,7 +186,7 @@ public final class bc5 extends df5 {
         qdVar.j(wtb.w0(null, wtb.Wg, false));
         qdVar.setOnShowListener(new ac5(this, qdVar, editTextBoldCursor, (byte) 1));
         qdVar.setOnDismissListener(new zg4(editTextBoldCursor, (byte) 2));
-        alertDialog$Builder.j(qf6.M0(2131744556, null), new kf(this, editTextBoldCursor, i, (byte) 6));
+        alertDialog$Builder.j(qf6.M0(2131744555, null), new kf(this, editTextBoldCursor, i, (byte) 6));
         alertDialog$Builder.g(qf6.M0(2131752562, null), new wg4(editTextBoldCursor, (byte) 2));
         qdVar.j(wtb.w0(null, wtb.lh, false));
         qdVar.show();

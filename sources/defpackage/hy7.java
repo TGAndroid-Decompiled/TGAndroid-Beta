@@ -64,7 +64,7 @@ public final class hy7 {
         } else {
             j4 = j;
         }
-        return new hy7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742655);
+        return new hy7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742654);
     }
 
     public static SpannableStringBuilder f(int i, long j) {
@@ -80,31 +80,31 @@ public final class hy7 {
                 if (j2 == 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742695, j2);
+                return f(2131742694, j2);
             case 1:
                 if (j != 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742684, j2);
+                return f(2131742683, j2);
             case 2:
-                return f(2131742694, Math.abs(j));
+                return f(2131742693, Math.abs(j));
             case 3:
                 if (j2 != 0) {
-                    return f(2131742688, j2);
+                    return f(2131742687, j2);
                 }
-                return qf6.M0(2131742689, null);
+                return qf6.M0(2131742688, null);
             case 4:
-                return qf6.M0(2131742687, null);
+                return qf6.M0(2131742686, null);
             case 5:
-                return qf6.M0(2131742690, null);
+                return qf6.M0(2131742689, null);
             case 6:
-                return qf6.M0(2131742693, null);
-            case 7:
                 return qf6.M0(2131742692, null);
-            case 8:
+            case 7:
                 return qf6.M0(2131742691, null);
+            case 8:
+                return qf6.M0(2131742690, null);
             case 9:
-                return f(2131742686, j2);
+                return f(2131742685, j2);
             default:
                 return "";
         }
@@ -113,25 +113,25 @@ public final class hy7 {
     public final String e() {
         switch (this.a) {
             case 0:
-                return qf6.M0(2131742681, null);
-            case 1:
-                return qf6.M0(2131742678, null);
-            case 2:
-                return qf6.M0(2131742683, null);
-            case 3:
                 return qf6.M0(2131742680, null);
-            case 4:
-                return qf6.M0(2131742679, null);
-            case 5:
-                return qf6.M0(2131742690, null);
-            case 6:
-                return qf6.M0(2131742693, null);
-            case 7:
-                return qf6.M0(2131742692, null);
-            case 8:
-                return qf6.M0(2131742691, null);
-            case 9:
+            case 1:
+                return qf6.M0(2131742677, null);
+            case 2:
                 return qf6.M0(2131742682, null);
+            case 3:
+                return qf6.M0(2131742679, null);
+            case 4:
+                return qf6.M0(2131742678, null);
+            case 5:
+                return qf6.M0(2131742689, null);
+            case 6:
+                return qf6.M0(2131742692, null);
+            case 7:
+                return qf6.M0(2131742691, null);
+            case 8:
+                return qf6.M0(2131742690, null);
+            case 9:
+                return qf6.M0(2131742681, null);
             default:
                 return "";
         }

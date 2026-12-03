@@ -617,7 +617,7 @@ public class r5c extends e implements as7, m02, fn6 {
         }
         a8 a8Var2 = new a8(getParentActivity(), z, z);
         if (getMessagesController().p2(j3, tL_forumTopic.id, null)) {
-            a8Var2.j(qf6.M0(2131743488, null), 2131232264, null);
+            a8Var2.j(qf6.M0(2131743487, null), 2131232264, null);
         } else {
             a8Var2.j(qf6.M0(2131748057, null), 2131232420, null);
         }
@@ -628,7 +628,7 @@ public class r5c extends e implements as7, m02, fn6 {
         if (oe2.i(this.currentAccount, f(), tL_forumTopic)) {
             a8 a8Var3 = new a8(getParentActivity(), false, false);
             if (tL_forumTopic.closed) {
-                a8Var3.j(qf6.M0(2131745796, null), 2131232414, null);
+                a8Var3.j(qf6.M0(2131745795, null), 2131232414, null);
             } else {
                 a8Var3.j(qf6.M0(2131751996, null), 2131232412, null);
             }
@@ -1091,7 +1091,7 @@ public class r5c extends e implements as7, m02, fn6 {
             a2.N();
             a2.K(new p20(this, (byte) 24));
             this.q0.setSearchPaddingStart(56);
-            this.q0.setSearchFieldHint(qf6.M0(2131745549, null));
+            this.q0.setSearchFieldHint(qf6.M0(2131745548, null));
             EditTextBoldCursor searchField = this.q0.getSearchField();
             uub.X(searchField, wtb.G6, getResourceProvider());
             uub.D(searchField, wtb.Jj, getResourceProvider());
@@ -1100,7 +1100,7 @@ public class r5c extends e implements as7, m02, fn6 {
         r7 b2 = w.b(0, 2131231250, null);
         this.r0 = b2;
         b2.setContentDescription(qf6.M0(2131754834, null));
-        this.r0.e(1, 2131232121, qf6.M0(2131743643, null));
+        this.r0.e(1, 2131232121, qf6.M0(2131743642, null));
         this.S = this.r0.e(2, 2131232053, qf6.M0(2131754394, null));
         r7 r7Var = this.r0;
         this.U = r7Var.d(14, 0, new l79(2131623944, pl.M(24.0f), pl.M(24.0f)), qf6.M0(2131753570, null), true, false, r7Var.n0);
@@ -1252,9 +1252,9 @@ public class r5c extends e implements as7, m02, fn6 {
         if (qf6.a0) {
             spannableStringBuilder = new SpannableStringBuilder("  ");
             spannableStringBuilder.setSpan(new no2(2131230877, 0), 0, 1, 0);
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131743896, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131743895, null));
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131743896, null));
+            spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131743895, null));
             spannableStringBuilder.append((CharSequence) "  ");
             spannableStringBuilder.setSpan(new no2(2131230875, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         }

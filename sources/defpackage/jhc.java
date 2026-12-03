@@ -204,7 +204,7 @@ public final class jhc implements Runnable {
                                 if (str4.length() > 80) {
                                     str4 = str4.substring(0, 80).concat("…");
                                 }
-                                c41.b0(eVar).Q(2131623994, 36, qf6.a0(null, null, 2131742408, str4)).j();
+                                c41.b0(eVar).Q(2131623994, 36, qf6.a0(null, null, 2131742407, str4)).j();
                                 return;
                             }
                             return;

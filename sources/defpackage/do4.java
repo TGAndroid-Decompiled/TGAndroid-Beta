@@ -296,9 +296,9 @@ public final class do4 implements e4a, lq4, r9, ub6, uda, c64, ay4, so6, b1a, ok
         ke8 ke8Var = (ke8) this.b;
         a8 a8Var = ke8Var.R;
         if (ke8Var.Z) {
-            i = 2131745059;
-        } else {
             i = 2131745058;
+        } else {
+            i = 2131745057;
         }
         a8Var.setText(qf6.M0(i, null));
         a8 a8Var2 = ke8Var.R;

@@ -62,7 +62,7 @@ public final class nk1 {
         if (p) {
             i2 = 2131748073;
         } else {
-            i2 = 2131743493;
+            i2 = 2131743492;
         }
         this.e = qf6.M0(i2, null);
         this.i.setStyle(Paint.Style.STROKE);

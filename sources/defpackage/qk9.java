@@ -82,7 +82,7 @@ public final class qk9 extends kk9 implements ptb {
         addView(dm9Var, sye.e(38, 38, 21));
         TextView textView = new TextView(context);
         this.y = textView;
-        textView.setText(qf6.M0(2131745724, null));
+        textView.setText(qf6.M0(2131745723, null));
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(pl.o());
         textView.setGravity(17);

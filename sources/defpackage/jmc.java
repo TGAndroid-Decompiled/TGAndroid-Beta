@@ -311,7 +311,7 @@ public final class jmc implements Runnable {
                 if (eVar instanceof ywc) {
                     hzcVar.getClass();
                     if (c41.a(eVar)) {
-                        c41.b0(eVar).I(2131623990, qf6.M0(2131742723, null), qf6.M0(2131742722, null)).j();
+                        c41.b0(eVar).I(2131623990, qf6.M0(2131742722, null), qf6.M0(2131742721, null)).j();
                     }
                 }
                 hzcVar.finishFragment();
@@ -325,10 +325,10 @@ public final class jmc implements Runnable {
             default:
                 nzc nzcVar2 = (nzc) this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nzcVar2.getResourceProvider(), nzcVar2.getParentActivity());
-                alertDialog$Builder.a.S = qf6.M0(2131742766, null);
-                alertDialog$Builder.a.U = qf6.M0(2131742768, null);
+                alertDialog$Builder.a.S = qf6.M0(2131742765, null);
+                alertDialog$Builder.a.U = qf6.M0(2131742767, null);
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                alertDialog$Builder.j(qf6.M0(2131742771, null), new k2a(nzcVar2, (c) this.c, (byte) 26));
+                alertDialog$Builder.j(qf6.M0(2131742770, null), new k2a(nzcVar2, (c) this.c, (byte) 26));
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;

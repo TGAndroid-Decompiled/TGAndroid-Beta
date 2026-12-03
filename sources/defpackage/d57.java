@@ -138,7 +138,7 @@ public abstract class d57 implements q47 {
                 uub.h(wtb.d6, eVar.getResourceProvider(), t8bVar);
             }
             this.o.d.setText(qf6.M0(2131747885, null));
-            this.o.e.setText(qf6.M0(2131745520, null));
+            this.o.e.setText(qf6.M0(2131745519, null));
             this.o.setAnimateLayoutChange(true);
             this.o.setVisibility(8);
         }

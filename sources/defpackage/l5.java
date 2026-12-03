@@ -37,7 +37,7 @@ public final class l5 extends FrameLayout {
         if (z) {
             addView(uraVar, sye.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
             uub.W(uraVar, wtb.eh, null);
-            uraVar.l(qf6.M0(2131743022, null), false);
+            uraVar.l(qf6.M0(2131743021, null), false);
             TextView textView = new TextView(activity);
             this.b = textView;
             uub.X(textView, wtb.fh, null);

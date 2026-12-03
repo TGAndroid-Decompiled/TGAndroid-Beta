@@ -148,7 +148,7 @@ public final class pnb extends x45 implements as7 {
         if (i > 0) {
             vnVar.setText("≈" + bj0.h().e(i, "USD"));
         } else {
-            vnVar.setText(qf6.M0(2131742331, null));
+            vnVar.setText(qf6.M0(2131742330, null));
         }
         int i2 = 0;
         TLRPC.TL_payments_starsRevenueStats j = ju0.g(this.currentAccount).j(getUserConfig().e(), false);
@@ -330,7 +330,7 @@ public final class pnb extends x45 implements as7 {
         this.m0 = vnVar2;
         vnVar2.setTextSize(pl.M(14.0f));
         this.m0.setGravity(17);
-        this.m0.setText(qf6.M0(2131742331, null));
+        this.m0.setText(qf6.M0(2131742330, null));
         uub.U(this.m0, wtb.z6, this.resourceProvider);
         this.j0.addView(this.m0, sye.d(-1, 20.0f, 17, 24.0f, 0.0f, 24.0f, 8.0f));
         LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
@@ -381,7 +381,7 @@ public final class pnb extends x45 implements as7 {
             b61Var2.setRoundRadius(24);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  ");
             spannableStringBuilder.setSpan(new no2(2131231980, 2), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) qf6.M0(2131743681, null));
+            spannableStringBuilder.append((CharSequence) qf6.M0(2131743680, null));
             b61Var2.i(spannableStringBuilder, false, true);
             b61Var2.setOnClickListener(new View.OnClickListener(this) {
                 public final pnb b;

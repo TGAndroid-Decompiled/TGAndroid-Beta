@@ -43,7 +43,7 @@ public final class maa extends FrameLayout implements ptb {
         jh6 h = kh6.f(this.d).h(this.n);
         if (h != null) {
             if (this.w) {
-                String M0 = qf6.M0(2131744479, null);
+                String M0 = qf6.M0(2131744478, null);
                 TLRPC.Message message = h.h.k;
                 int i = message.edit_date;
                 if (i != 0) {
@@ -54,10 +54,10 @@ public final class maa extends FrameLayout implements ptb {
                 b(M0, qf6.D(j));
                 return;
             }
-            b(qf6.M0(2131745107, null), qf6.M0(2131745106, null));
+            b(qf6.M0(2131745106, null), qf6.M0(2131745105, null));
             return;
         }
-        b(qf6.M0(2131745331, null), qf6.M0(2131745326, null));
+        b(qf6.M0(2131745330, null), qf6.M0(2131745325, null));
     }
 
     @Override

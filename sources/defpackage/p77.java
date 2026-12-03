@@ -140,7 +140,7 @@ public final class p77 extends FrameLayout implements as7, ptb {
             we6Var.m = wtb.i6;
             we6Var.j(4.0f);
         } else if (i2 == 4) {
-            this.n = pl.P2(qf6.M0(2131744506, null), wtb.Xc, 2, null, stbVar);
+            this.n = pl.P2(qf6.M0(2131744505, null), wtb.Xc, 2, null, stbVar);
         }
     }
 

@@ -62,9 +62,9 @@ public abstract class b06 extends ly0 {
         frameLayout.addView(textView2, sye.e(-2, -2, 17));
         frameLayout.setBackground(null);
         if (oe2.W(chat)) {
-            frameLayout.setText(qf6.M0(2131743111, null));
+            frameLayout.setText(qf6.M0(2131743110, null));
         } else {
-            frameLayout.setText(qf6.M0(2131743001, null));
+            frameLayout.setText(qf6.M0(2131743000, null));
         }
         view.setOnClickListener(new oe5(this, (byte) 13));
         i.addView((View) frameLayout, sye.t(-1, 50, 51, 0, 30, 0, 0));

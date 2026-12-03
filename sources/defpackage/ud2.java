@@ -22,9 +22,9 @@ public final class ud2 extends View implements ptb {
         fgc fgcVar = new fgc();
         this.a = fgcVar;
         fgcVar.setCallback(this);
-        fgcVar.n = qf6.M0(2131743466, null);
-        fgcVar.o = qf6.M0(2131743467, null);
-        fgcVar.p = qf6.M0(2131743465, null);
+        fgcVar.n = qf6.M0(2131743465, null);
+        fgcVar.o = qf6.M0(2131743466, null);
+        fgcVar.p = qf6.M0(2131743464, null);
         fgcVar.j = new cp1(this, (byte) 29);
     }
 

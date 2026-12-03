@@ -356,7 +356,7 @@ public abstract class ob8 extends psa implements as7 {
         int M = pl.M(8.0f);
         imageView.setPadding(M, M, M, M);
         imageView.setOnClickListener(new v98(this, (byte) 2));
-        imageView.setContentDescription(qf6.M0(2131745172, null));
+        imageView.setContentDescription(qf6.M0(2131745171, null));
         d5f.a(imageView);
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageDrawable(mb8Var.n);
@@ -418,7 +418,7 @@ public abstract class ob8 extends psa implements as7 {
                             if (!hib.D1) {
                                 i = 2131748057;
                             } else {
-                                i = 2131743488;
+                                i = 2131743487;
                             }
                             b6Var.setContentDescription(qf6.M0(i, null));
                             return;
@@ -515,7 +515,7 @@ public abstract class ob8 extends psa implements as7 {
                             if (!hib.D1) {
                                 i = 2131748057;
                             } else {
-                                i = 2131743488;
+                                i = 2131743487;
                             }
                             b6Var2.setContentDescription(qf6.M0(i, null));
                             return;
@@ -1117,7 +1117,7 @@ public abstract class ob8 extends psa implements as7 {
         lb8 lb8Var = this.i1;
         if (i >= 0) {
             if (this.w1 && !z2) {
-                lb8Var.b.l(qf6.M0(2131745354, null), false);
+                lb8Var.b.l(qf6.M0(2131745353, null), false);
                 lb8Var.b.i(null);
                 return;
             }
@@ -1215,7 +1215,7 @@ public abstract class ob8 extends psa implements as7 {
                 Intent intent = new Intent("android.intent.action.SEND");
                 intent.setType("text/plain");
                 intent.putExtra("android.intent.extra.TEXT", b);
-                LaunchActivity.H1.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131744487, null)), 500);
+                LaunchActivity.H1.startActivityForResult(Intent.createChooser(intent, qf6.M0(2131744486, null)), 500);
             }
         }
     }
@@ -1223,7 +1223,7 @@ public abstract class ob8 extends psa implements as7 {
     public final void W0() {
         ta8 ta8Var = this.W0;
         x73 x73Var = this.v0;
-        new c41(ta8Var, x73Var).t(qf6.M0(2131743472, null), x73Var).j();
+        new c41(ta8Var, x73Var).t(qf6.M0(2131743471, null), x73Var).j();
     }
 
     public final void X0() {
@@ -1282,9 +1282,9 @@ public abstract class ob8 extends psa implements as7 {
         }
         gk5 gk5Var2 = this.A0;
         if (z) {
-            i = 2131744245;
+            i = 2131744244;
         } else {
-            i = 2131744095;
+            i = 2131744094;
         }
         gk5Var2.u(qf6.M0(i, null));
         this.A0.w();
@@ -1323,9 +1323,9 @@ public abstract class ob8 extends psa implements as7 {
         x73 x73Var = this.v0;
         ta8 ta8Var = this.W0;
         if (N3) {
-            K = new c41(ta8Var, x73Var).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743397, str)));
+            K = new c41(ta8Var, x73Var).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743396, str)));
         } else {
-            K = new c41(ta8Var, x73Var).K(2131624213, pl.U2(qf6.a0(null, null, 2131743397, str)), qf6.M0(2131743398, null), new u98(this, (byte) 11));
+            K = new c41(ta8Var, x73Var).K(2131624213, pl.U2(qf6.a0(null, null, 2131743396, str)), qf6.M0(2131743397, null), new u98(this, (byte) 11));
         }
         K.j();
     }
@@ -1368,7 +1368,7 @@ public abstract class ob8 extends psa implements as7 {
             currentPeerView.k0();
         }
         if (z) {
-            u31 J = new c41(this.W0, this.v0).J(2131624029, qf6.M0(2131748226, null), qf6.M0(2131743188, null), 5000, false, new u98(this, (byte) 4));
+            u31 J = new c41(this.W0, this.v0).J(2131624029, qf6.M0(2131748226, null), qf6.M0(2131743187, null), 5000, false, new u98(this, (byte) 4));
             J.s = false;
             J.k(false);
         }
@@ -1806,8 +1806,8 @@ public abstract class ob8 extends psa implements as7 {
             mka.a0 = i2;
             mka.Q(i2);
             qd qdVar = new qd(0, this.v0, getContext());
-            qdVar.setTitle(qf6.M0(2131744526, null));
-            qdVar.m(qf6.M0(2131744527, null));
+            qdVar.setTitle(qf6.M0(2131744525, null));
+            qdVar.m(qf6.M0(2131744526, null));
             String M0 = qf6.M0(2131746459, null);
             be beVar = new be(runnable, (byte) 15);
             qdVar.m0 = M0;
@@ -2118,16 +2118,16 @@ public abstract class ob8 extends psa implements as7 {
         }
         if (textView != null) {
             if (this.y1) {
-                i = 2131744303;
+                i = 2131744302;
             } else {
-                i = 2131744131;
+                i = 2131744130;
             }
             textView.setText(qf6.M0(i, null));
         }
         TextView textView3 = this.c2;
         if (textView3 != null) {
             textView3.setVisibility(0);
-            this.c2.setText(qf6.M0(2131744130, null));
+            this.c2.setText(qf6.M0(2131744129, null));
         }
     }
 
@@ -2235,20 +2235,20 @@ public abstract class ob8 extends psa implements as7 {
         if (a8Var != null && this.w3 != null && a8Var.getVisibility() == 0) {
             if (z) {
                 if (Math.abs(hib.B1 - 0.2f) < 0.05f) {
-                    this.x3.setSubtext(qf6.M0(2131743210, null));
+                    this.x3.setSubtext(qf6.M0(2131743209, null));
                 } else if (Math.abs(hib.B1 - 0.5f) < 0.05f) {
-                    this.x3.setSubtext(qf6.M0(2131743212, null));
+                    this.x3.setSubtext(qf6.M0(2131743211, null));
                 } else if (Math.abs(hib.B1 - 1.0f) < 0.05f) {
-                    this.x3.setSubtext(qf6.M0(2131743213, null));
+                    this.x3.setSubtext(qf6.M0(2131743212, null));
                 } else if (Math.abs(hib.B1 - 1.5f) < 0.05f) {
-                    this.x3.setSubtext(qf6.M0(2131743214, null));
+                    this.x3.setSubtext(qf6.M0(2131743213, null));
                 } else {
                     int i = (Math.abs(hib.B1 - 2.0f) > 0.05f ? 1 : (Math.abs(hib.B1 - 2.0f) == 0.05f ? 0 : -1));
                     a8 a8Var2 = this.x3;
                     if (i < 0) {
-                        a8Var2.setSubtext(qf6.M0(2131743211, null));
+                        a8Var2.setSubtext(qf6.M0(2131743210, null));
                     } else {
-                        a8Var2.setSubtext(qf6.a0(null, null, 2131743215, rua.a(hib.B1).concat("x")));
+                        a8Var2.setSubtext(qf6.a0(null, null, 2131743214, rua.a(hib.B1).concat("x")));
                     }
                 }
             }
@@ -2272,7 +2272,7 @@ public abstract class ob8 extends psa implements as7 {
             } else if (this.B1 > 0) {
                 this.e3 = false;
                 this.V1.setEnabled(true);
-                this.V1.V1(f5b.T0(qf6.a0(null, null, 2131743565, qf6.E(this.B1, ','))), z);
+                this.V1.V1(f5b.T0(qf6.a0(null, null, 2131743564, qf6.E(this.B1, ','))), z);
             } else {
                 if (!nb8Var.f && tL_storiesStealthMode != null) {
                     int currentTime = ConnectionsManager.getInstance(this.w2).getCurrentTime();
@@ -2283,18 +2283,18 @@ public abstract class ob8 extends psa implements as7 {
                         int i3 = currentTime2 / 60;
                         int i4 = currentTime2 % 60;
                         Locale locale = Locale.US;
-                        String a0 = qf6.a0(null, null, 2131744529, String.format(locale, "%02d:%02d", 99, 99));
+                        String a0 = qf6.a0(null, null, 2131744528, String.format(locale, "%02d:%02d", 99, 99));
                         this.V1.setEnabled(true);
                         int i5 = ((((int) this.V1.getEditField().getPaint().measureText(a0)) * 1.2f) > this.V1.getEditField().getMeasuredWidth() ? 1 : ((((int) this.V1.getEditField().getPaint().measureText(a0)) * 1.2f) == this.V1.getEditField().getMeasuredWidth() ? 0 : -1));
                         ga8 ga8Var = this.V1;
                         if (i5 >= 0) {
-                            String a02 = qf6.a0(null, null, 2131744529, "");
+                            String a02 = qf6.a0(null, null, 2131744528, "");
                             String format = String.format(locale, "%02d:%02d", Integer.valueOf(i3), Integer.valueOf(i4));
                             ga8Var.e = a02;
                             ga8Var.f = format;
                             ga8Var.x2(z);
                         } else {
-                            ga8Var.V1(qf6.a0(null, null, 2131744530, String.format(locale, "%02d:%02d", Integer.valueOf(i3), Integer.valueOf(i4))), z);
+                            ga8Var.V1(qf6.a0(null, null, 2131744529, String.format(locale, "%02d:%02d", Integer.valueOf(i3), Integer.valueOf(i4))), z);
                         }
                         pl.f3(u98Var, 1000L);
                         return;
@@ -3401,9 +3401,9 @@ public abstract class ob8 extends psa implements as7 {
         this.b2.setTextSize(1, 16.0f);
         TextView textView2 = this.b2;
         if (this.y1) {
-            i = 2131744303;
+            i = 2131744302;
         } else {
-            i = 2131744131;
+            i = 2131744130;
         }
         textView2.setText(qf6.M0(i, null));
         TextView textView3 = new TextView(getContext());
@@ -3415,7 +3415,7 @@ public abstract class ob8 extends psa implements as7 {
         textView4.setBackground(wtb.i0(M, M, M, M, 452984831, 855638015, 855638015));
         this.c2.setGravity(17);
         d5f.a(this.c2);
-        this.c2.setText(qf6.M0(2131744130, null));
+        this.c2.setText(qf6.M0(2131744129, null));
         this.c2.setPadding(pl.M(7.0f), 0, pl.M(7.0f), 0);
         this.a2.addView(imageView, sye.t(22, 22, 16, 12, 1, 4, 0));
         this.a2.addView(this.b2, sye.s(-2, -2, 16, 0.0f, -0.33f, 0.0f, 0.0f));
@@ -3432,7 +3432,7 @@ public abstract class ob8 extends psa implements as7 {
         xbVar.setTextSize(1, 14.0f);
         this.V2.setTextColor(mo2.f(0.5f, -16777216, -1));
         this.V2.setGravity(19);
-        this.V2.setText(qf6.M0(2131744129, null));
+        this.V2.setText(qf6.M0(2131744128, null));
         addView(this.V2, sye.d(-2, 40.0f, 3, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
@@ -3552,13 +3552,13 @@ public abstract class ob8 extends psa implements as7 {
             boolean p = ygc.h(this.w2).p();
             x73 x73Var = this.v0;
             if (p) {
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232401, qf6.M0(2131744528, null), false, x73Var).setOnClickListener(new v98(this, (byte) 12));
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232401, qf6.M0(2131744527, null), false, x73Var).setOnClickListener(new v98(this, (byte) 12));
                 return;
             }
             Drawable drawable = getContext().getDrawable(2131232177);
             drawable.setColorFilter(new PorterDuffColorFilter(mo2.f(0.5f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
             ca8 ca8Var = new ca8(getContext().getDrawable(2131232389), drawable, (byte) 0);
-            a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232401, qf6.M0(2131744528, null), false, x73Var);
+            a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232401, qf6.M0(2131744527, null), false, x73Var);
             c.setOnClickListener(new v98(this, (byte) 13));
             c.setIcon(ca8Var);
         }
@@ -3575,7 +3575,7 @@ public abstract class ob8 extends psa implements as7 {
         textView.setTypeface(pl.o());
         textView.setGravity(1);
         textView.setTextSize(1, 16.0f);
-        textView.setText(qf6.M0(2131744091, null));
+        textView.setText(qf6.M0(2131744090, null));
         int i = wtb.G6;
         x73 x73Var = this.v0;
         uub.X(textView, i, x73Var);

@@ -92,7 +92,7 @@ public final class tw3 extends lc9 {
             uub.x(qqbVar, drawable, i3, null, mode);
             uub.x(qqbVar, drawable2, wtb.k7, null, mode);
             qo2 qo2Var = new qo2(drawable, drawable2);
-            String M02 = qf6.M0(2131745381, null);
+            String M02 = qf6.M0(2131745380, null);
             if (ww3Var.n == -1) {
                 z = false;
             }
@@ -110,7 +110,7 @@ public final class tw3 extends lc9 {
                 spannableStringBuilder.append((CharSequence) qf6.M0(2131751168, null));
             }
             if (mka.q.length() > 0) {
-                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) pl.U2(qf6.M0(2131742413, null)));
+                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) pl.U2(qf6.M0(2131742412, null)));
             }
             grbVar.setText(spannableStringBuilder);
         }

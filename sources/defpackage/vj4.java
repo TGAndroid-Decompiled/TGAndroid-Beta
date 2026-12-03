@@ -228,9 +228,9 @@ public final class vj4 implements ac9 {
                             return;
                         } else if (i == yg5Var.r) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yg5Var.getParentActivity());
-                            alertDialog$Builder.a.U = qf6.M0(2131745738, null);
-                            alertDialog$Builder.a.S = qf6.M0(2131745735, null);
-                            alertDialog$Builder.j(qf6.M0(2131745736, null), new p35(yg5Var, (byte) 9));
+                            alertDialog$Builder.a.U = qf6.M0(2131745737, null);
+                            alertDialog$Builder.a.S = qf6.M0(2131745734, null);
+                            alertDialog$Builder.j(qf6.M0(2131745735, null), new p35(yg5Var, (byte) 9));
                             alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                             yg5Var.showDialog(alertDialog$Builder.a);
                             return;
@@ -321,9 +321,9 @@ public final class vj4 implements ac9 {
                                 boolean N3 = ah7.s1(k86Var.a).N3();
                                 ViewGroup viewGroup = k86Var.b;
                                 if (N3) {
-                                    K = new c41((FrameLayout) viewGroup, k86Var.H0).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743399, str2)));
+                                    K = new c41((FrameLayout) viewGroup, k86Var.H0).Q(2131624213, 36, pl.U2(qf6.a0(null, null, 2131743398, str2)));
                                 } else {
-                                    K = new c41((FrameLayout) viewGroup, k86Var.H0).K(2131624213, pl.U2(qf6.a0(null, null, 2131743399, str2)), qf6.M0(2131743398, null), new u76(k86Var, (byte) 0));
+                                    K = new c41((FrameLayout) viewGroup, k86Var.H0).K(2131624213, pl.U2(qf6.a0(null, null, 2131743398, str2)), qf6.M0(2131743397, null), new u76(k86Var, (byte) 0));
                                 }
                                 K.j();
                                 return;

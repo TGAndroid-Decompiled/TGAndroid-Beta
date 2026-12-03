@@ -346,7 +346,7 @@ public final class o extends tm5 implements as7 {
         webPage.url = r;
         webPage.display_url = r;
         es7.f(i).k(es7.H1, new u87(i, tL_message, false, false));
-        new c41(frameLayout, stbVar).Q(2131624187, 36, pl.P2(qf6.M0(2131742482, null), -1, 0, new wt(fxVar, e, (byte) 0), null)).k(true);
+        new c41(frameLayout, stbVar).Q(2131624187, 36, pl.P2(qf6.M0(2131742481, null), -1, 0, new wt(fxVar, e, (byte) 0), null)).k(true);
     }
 
     public static void e0(tm5 tm5Var) {

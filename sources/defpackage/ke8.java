@@ -209,15 +209,15 @@ public final class ke8 extends e implements as7 {
         if (cs6Var != null) {
             this.actionBar.setTitle(cs6Var.c);
         } else if (!z2) {
-            this.actionBar.setTitle(qf6.M0(2131745474, null));
+            this.actionBar.setTitle(qf6.M0(2131745473, null));
         } else if (z2) {
-            this.actionBar.setTitle(qf6.M0(2131745477, null));
+            this.actionBar.setTitle(qf6.M0(2131745476, null));
         }
         this.actionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 20));
         if (this.m0) {
             r7 a = this.actionBar.w().a(0, 2131231250);
             a.setSubMenuDelegate(new do4(this, (byte) 25));
-            this.R = a.e(1, 2131232216, qf6.M0(2131745058, null));
+            this.R = a.e(1, 2131232216, qf6.M0(2131745057, null));
             a.e(2, 2131232273, qf6.M0(2131747510, null));
         }
         if (cs6Var == null) {
@@ -230,9 +230,9 @@ public final class ke8 extends e implements as7 {
             uub.v(searchField, i2, null);
             uub.D(searchField, wtb.Me, null);
             if (!z2) {
-                this.Q.setSearchFieldHint(qf6.M0(2131745474, null));
+                this.Q.setSearchFieldHint(qf6.M0(2131745473, null));
             } else if (z2) {
-                this.Q.setSearchFieldHint(qf6.M0(2131745477, null));
+                this.Q.setSearchFieldHint(qf6.M0(2131745476, null));
             }
         }
         fe8 fe8Var = new fe8(this, context);

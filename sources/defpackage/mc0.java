@@ -107,9 +107,9 @@ public final class mc0 extends e {
         w.setClipChildren(false);
         sr5 sr5Var = this.U;
         if (sr5Var != null && sr5Var.c == 2) {
-            M0 = qf6.M0(2131744045, null);
+            M0 = qf6.M0(2131744044, null);
         } else {
-            M0 = qf6.M0(2131745232, null);
+            M0 = qf6.M0(2131745231, null);
         }
         r7 e = w.e(1, M0);
         this.S = e;
@@ -165,15 +165,15 @@ public final class mc0 extends e {
         this.y.d.r(false, false);
         byte b = this.Y.W;
         if (b == 1) {
-            this.s = qf6.M0(2131745252, null);
+            this.s = qf6.M0(2131745251, null);
         } else if (b == 3) {
-            this.s = qf6.M0(2131745249, null);
+            this.s = qf6.M0(2131745248, null);
         } else if (b == 2) {
-            this.s = qf6.M0(2131745238, null);
+            this.s = qf6.M0(2131745237, null);
         } else if (sr5Var != null && sr5Var.c == 2) {
-            this.s = qf6.M0(2131744045, null);
+            this.s = qf6.M0(2131744044, null);
         } else {
-            this.s = qf6.M0(2131745236, null);
+            this.s = qf6.M0(2131745235, null);
         }
         this.s = new SpannableStringBuilder(this.s);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.s);

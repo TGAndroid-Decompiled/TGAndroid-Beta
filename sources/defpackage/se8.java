@@ -92,7 +92,7 @@ public final class se8 extends e {
         a.N();
         a.I = new p20(this, (byte) 18);
         this.c = a;
-        a.setSearchFieldHint(qf6.M0(2131745474, null));
+        a.setSearchFieldHint(qf6.M0(2131745473, null));
         EditTextBoldCursor searchField = this.c.getSearchField();
         uub.X(searchField, i, null);
         uub.v(searchField, i, null);

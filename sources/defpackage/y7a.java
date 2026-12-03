@@ -231,7 +231,7 @@ public final class y7a extends la {
             if (i == 5) {
                 t8b t8bVar = new t8b(context, null, 1, stbVar);
                 t8bVar.d.setText(qf6.M0(2131747885, null));
-                t8bVar.e.setText(qf6.M0(2131745520, null));
+                t8bVar.e.setText(qf6.M0(2131745519, null));
                 t8bVar.a.setTranslationY(pl.M(24.0f));
                 p8aVar = t8bVar;
             } else {

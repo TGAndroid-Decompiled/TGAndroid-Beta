@@ -45,7 +45,7 @@ public final class ibc extends View {
         unVar.w(pl.M(14.0f));
         unVar.u(-1);
         unVar.s(pl.O(1.33f), pl.M(1.0f), 1073741824);
-        unVar.t(qf6.M0(2131743584, null), true, true);
+        unVar.t(qf6.M0(2131743583, null), true, true);
         unVar.b = 17;
     }
 
@@ -53,9 +53,9 @@ public final class ibc extends View {
         int i;
         this.e.c(z);
         if (!z && !z2) {
-            i = 2131743584;
-        } else {
             i = 2131743583;
+        } else {
+            i = 2131743582;
         }
         boolean z3 = true;
         this.b.t(qf6.M0(i, null), true, true);

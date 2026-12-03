@@ -231,7 +231,7 @@ public final class ne5 implements as7 {
         });
         nsc nscVar3 = new nsc(context, 44.0f);
         nscVar3.setTextSize(12);
-        nscVar3.c(2131230921, -1, -3257782, 0.3f, false, qf6.M0(2131743000, null), false, false);
+        nscVar3.c(2131230921, -1, -3257782, 0.3f, false, qf6.M0(2131742999, null), false, false);
         nscVar3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {

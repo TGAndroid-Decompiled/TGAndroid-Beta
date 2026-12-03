@@ -135,11 +135,11 @@ public final class ew5 extends e implements as7, View.OnClickListener, ta4, a8d 
         this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 0));
         ira a = this.simpleActionBar.C().a(1, 2131232506);
         this.c = a;
-        a.setContentDescription(qf6.M0(2131745549, null));
+        a.setContentDescription(qf6.M0(2131745548, null));
         ira iraVar = this.c;
         iraVar.N();
         iraVar.E0 = new p20(this, (byte) 13);
-        this.c.setSearchFieldHint(qf6.M0(2131745549, null));
+        this.c.setSearchFieldHint(qf6.M0(2131745548, null));
         hd hdVar = new hd((byte) 28, context, this);
         this.fragmentView = hdVar;
         ScrollView scrollView = new ScrollView(context);

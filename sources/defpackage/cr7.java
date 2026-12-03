@@ -153,7 +153,7 @@ public final class cr7 implements qic {
                 } else {
                     i = 2131749571;
                 }
-                gy7.v(tL_starGiftUnique, qf6.a0(null, null, i, str7));
+                gy7.w(tL_starGiftUnique, qf6.a0(null, null, i, str7));
                 return;
             case 2:
                 xa8 xa8Var = (xa8) this.c;
@@ -192,7 +192,7 @@ public final class cr7 implements qic {
                 rbb rbbVar = (rbb) obj;
                 ob8 ob8Var2 = ((ib8) this.c).x;
                 ob8Var2.M1.b(rbbVar.a, ob8Var2.v1, (TL_stories.StoryItem) this.d);
-                a10.v(qf6.a0(null, null, 2131744372, rbbVar.b), new c41(ob8Var2.W0, (x73) this.b), 2131623990, 36);
+                a10.v(qf6.a0(null, null, 2131744371, rbbVar.b), new c41(ob8Var2.W0, (x73) this.b), 2131623990, 36);
                 return;
             case 5:
                 vx8 vx8Var = (vx8) this.c;
@@ -430,7 +430,7 @@ public final class cr7 implements qic {
                     s0dVar.a0.setLoading(false);
                     c41 b0 = c41.b0(s0dVar);
                     if (TextUtils.isEmpty(str11)) {
-                        str = qf6.M0(2131742654, null);
+                        str = qf6.M0(2131742653, null);
                     } else {
                         str = "WALLET_CHANGED";
                     }

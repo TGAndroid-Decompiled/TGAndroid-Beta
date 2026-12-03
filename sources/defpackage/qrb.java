@@ -299,7 +299,7 @@ public class qrb extends k64 {
     public void t() {
         orb orbVar = this.s0;
         if (orbVar.getText().length() <= 0) {
-            orbVar.setHint(qf6.M0(2131743830, null));
+            orbVar.setHint(qf6.M0(2131743829, null));
             orbVar.setHintTextColor(1627389951);
             return;
         }

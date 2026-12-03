@@ -66,7 +66,7 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
         ira a = this.simpleActionBar.C().a(0, 2131232506);
         a.N();
         a.E0 = new p20(this, (byte) 14);
-        a.setSearchFieldHint(qf6.M0(2131745549, null));
+        a.setSearchFieldHint(qf6.M0(2131745548, null));
         this.a = new l36(this, context, false, (byte) 0);
         this.c = new l36(this, context, true, (byte) 0);
         FrameLayout frameLayout = new FrameLayout(context);

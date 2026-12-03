@@ -86,7 +86,7 @@ public final class ph4 implements Runnable {
                 bi4 bi4Var = (bi4) obj3;
                 zh4 zh4Var = (zh4) obj;
                 if (((TLRPC.TL_error) obj2) != null) {
-                    c41.b0(bi4Var.a).t(qf6.M0(2131743518, null), null).j();
+                    c41.b0(bi4Var.a).t(qf6.M0(2131743517, null), null).j();
                     pl.r(zh4Var);
                     return;
                 }
@@ -400,7 +400,7 @@ public final class ph4 implements Runnable {
                 h95.a.remove((eu) obj3);
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    c41.c0(qf6.M0(2131742501, null));
+                    c41.c0(qf6.M0(2131742500, null));
                     e95Var.a();
                     return;
                 }
@@ -431,7 +431,7 @@ public final class ph4 implements Runnable {
                     return;
                 } else if (tLObject4 instanceof TLRPC.TL_boolFalse) {
                     k95Var.a.b(false);
-                    zzb.x(null, 2131743518, c41.b0(k95Var), null);
+                    zzb.x(null, 2131743517, c41.b0(k95Var), null);
                     return;
                 } else {
                     k95Var.finishFragment();

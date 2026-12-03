@@ -154,7 +154,7 @@ public final class sg4 implements View.OnClickListener {
                         editTextBoldCursor.setText(tL_exportedChatlistInvite.title);
                         editTextBoldCursor.setSelection(editTextBoldCursor.length());
                     }
-                    alertDialog$Builder.j(qf6.M0(2131745659, null), new cw2(bh4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
+                    alertDialog$Builder.j(qf6.M0(2131745658, null), new cw2(bh4Var3, editTextBoldCursor, alertDialog$Builder, false, (byte) 11));
                     qdVar.setOnShowListener(new yg4(editTextBoldCursor, (byte) 0));
                     qdVar.setOnDismissListener(new zg4(editTextBoldCursor, (byte) 0));
                     qdVar.show();

@@ -574,7 +574,7 @@ public class p extends FrameLayout implements ptb {
             r7Var.setIcon(2131231250);
             r7Var.setContentDescription(qf6.M0(2131754834, null));
             r7Var.e(1, 2131232124, qf6.M0(2131747511, null));
-            r7Var.e(2, 2131232371, qf6.M0(2131745139, null));
+            r7Var.e(2, 2131232371, qf6.M0(2131745138, null));
             r7Var.e(3, 2131232116, qf6.M0(2131751443, null));
             r7Var.setMenuYOffset(-pl.M(80.0f));
             r7Var.setSubMenuOpenSide(2);

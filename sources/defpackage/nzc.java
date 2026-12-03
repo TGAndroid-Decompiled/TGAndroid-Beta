@@ -86,12 +86,12 @@ public final class nzc extends nfc implements as7 {
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(pl.o());
         textView.setGravity(1);
-        op8.x(textView, wtb.G6, stbVar, null, 2131742497);
+        op8.x(textView, wtb.G6, stbVar, null, 2131742496);
         linearLayout.addView(textView, sye.t(-2, -2, 1, 0, 0, 0, 0));
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        op8.x(textView2, wtb.z6, stbVar, null, 2131742652);
+        op8.x(textView2, wtb.z6, stbVar, null, 2131742651);
         textView2.setMaxWidth(pl.M(330.0f));
         textView2.setPadding(pl.M(12.0f), pl.M(4.0f), pl.M(12.0f), 0);
         textView2.setGravity(1);
@@ -125,12 +125,12 @@ public final class nzc extends nfc implements as7 {
                 b61Var.setBackground(background);
                 uub.j(b61Var, background, M, null, stbVar);
             }
-            b61Var.setText(qf6.M0(2131742777, null));
+            b61Var.setText(qf6.M0(2131742776, null));
             ly0Var = i;
             b61Var.setOnClickListener(new kg(activity, stbVar, jmcVar, ly0Var, (byte) 18));
         } else {
             ly0Var = i;
-            b61Var.setText(qf6.M0(2131742763, null));
+            b61Var.setText(qf6.M0(2131742762, null));
             b61Var.setOnClickListener(new zg(ly0Var, (byte) 8));
         }
         ly0Var.show();
@@ -149,23 +149,23 @@ public final class nzc extends nfc implements as7 {
         bf0Var.getImageReceiver().d = pl.u0();
         iw6.d0(pl.u0()).f2(bf0Var, "RestrictedEmoji", "📝", "100_100");
         l2.addView(p3cVar, sye.r(-1, -2, 7));
-        String M0 = qf6.M0(2131742649, null);
+        String M0 = qf6.M0(2131742648, null);
         oa6 oa6Var = p3cVar.c;
         CharSequence m = tx3.m(M0, oa6Var.getPaint().getFontMetricsInt(), false, null, 0);
-        String M02 = qf6.M0(2131742650, null);
+        String M02 = qf6.M0(2131742649, null);
         oa6 oa6Var2 = p3cVar.d;
         p3cVar.a(m, tx3.m(M02, oa6Var2.getPaint().getFontMetricsInt(), false, null, 0));
         uub.X(oa6Var, wtb.G6, stbVar);
         uub.X(oa6Var2, wtb.z6, stbVar);
         es7.i(oa6Var);
         es7.i(oa6Var2);
-        l2.addView(i0(activity, stbVar, 2131232857, qf6.M0(2131742648, null)));
-        l2.addView(i0(activity, stbVar, 2131232861, qf6.M0(2131742653, null)));
-        l2.addView(i0(activity, stbVar, 2131232859, qf6.M0(2131742647, null)));
+        l2.addView(i0(activity, stbVar, 2131232857, qf6.M0(2131742647, null)));
+        l2.addView(i0(activity, stbVar, 2131232861, qf6.M0(2131742652, null)));
+        l2.addView(i0(activity, stbVar, 2131232859, qf6.M0(2131742646, null)));
         l.addView(l2, sye.o(-1, -2));
         b61 b61Var = new b61(stbVar, activity, true);
         b61Var.setRoundRadius(24);
-        b61Var.i(qf6.M0(2131742651, null), false, true);
+        b61Var.i(qf6.M0(2131742650, null), false, true);
         l.addView(b61Var, sye.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
         i.N = l;
         i.F();
@@ -180,7 +180,7 @@ public final class nzc extends nfc implements as7 {
 
     @Override
     public final CharSequence a0() {
-        return qf6.M0(2131742714, null);
+        return qf6.M0(2131742713, null);
     }
 
     @Override
@@ -214,10 +214,10 @@ public final class nzc extends nfc implements as7 {
             D3.D0(new ji4(D3, izcVar, (byte) 13));
         } else if (i == 4) {
             Activity parentActivity = getParentActivity();
-            String M0 = qf6.M0(2131742773, null);
-            String M02 = qf6.M0(2131742774, null);
+            String M0 = qf6.M0(2131742772, null);
+            String M02 = qf6.M0(2131742773, null);
             boolean z = e21.a;
-            qd f0 = rj.f0(parentActivity, M0, M02, null, qf6.M0(2131742776, null), new izc(this, (byte) 2), getResourceProvider(), false);
+            qd f0 = rj.f0(parentActivity, M0, M02, null, qf6.M0(2131742775, null), new izc(this, (byte) 2), getResourceProvider(), false);
             TextView textView = (TextView) f0.c(-1);
             if (textView != null) {
                 uub.X(textView, wtb.q7, f0.j1);
@@ -260,9 +260,9 @@ public final class nzc extends nfc implements as7 {
             boolean z = e21.a;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        alertDialog$Builder.a.S = qf6.M0(2131742645, null);
-        alertDialog$Builder.j(qf6.M0(2131742786, null), new o98(this, bool, D, (byte) 22));
-        alertDialog$Builder.g(qf6.M0(2131742726, null), new k2a(this, bool, (byte) 24));
+        alertDialog$Builder.a.S = qf6.M0(2131742644, null);
+        alertDialog$Builder.j(qf6.M0(2131742785, null), new o98(this, bool, D, (byte) 22));
+        alertDialog$Builder.g(qf6.M0(2131742725, null), new k2a(this, bool, (byte) 24));
         alertDialog$Builder.o();
     }
 

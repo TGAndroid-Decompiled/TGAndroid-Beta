@@ -20,7 +20,7 @@ public final class i1d extends nfc implements as7 {
     public final void Z(ArrayList arrayList, lfc lfcVar) {
         t85 t85Var = c.D(this.currentAccount).g;
         if (!t85Var.d.isEmpty()) {
-            arrayList.add(cec.v(qf6.M0(2131742841, null)));
+            arrayList.add(cec.v(qf6.M0(2131742840, null)));
         }
         ArrayList arrayList2 = t85Var.d;
         int size = arrayList2.size();
@@ -33,12 +33,12 @@ public final class i1d extends nfc implements as7 {
             L.H = (TL_wallet.tonConnectSession) obj;
             arrayList.add(L);
         }
-        arrayList.add(cec.D(qf6.M0(2131742790, null)));
+        arrayList.add(cec.D(qf6.M0(2131742789, null)));
     }
 
     @Override
     public final CharSequence a0() {
-        return qf6.M0(2131742791, null);
+        return qf6.M0(2131742790, null);
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class i1d extends nfc implements as7 {
             if (tonconnectmanifest2 != null) {
                 M0 = tonconnectmanifest2.name;
             } else {
-                M0 = qf6.M0(2131742793, null);
+                M0 = qf6.M0(2131742792, null);
             }
             textView.setText(M0);
             uub.X(textView, i2, resourceProvider);
@@ -106,12 +106,12 @@ public final class i1d extends nfc implements as7 {
             TextView textView3 = new TextView(parentActivity);
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(17);
-            textView3.setText(qf6.M0(2131742792, null));
+            textView3.setText(qf6.M0(2131742791, null));
             uub.X(textView3, i2, resourceProvider);
             l.addView(textView3, sye.t(-2, -2, 49, 36, 16, 36, 28));
             b61 b61Var = new b61(resourceProvider, parentActivity, true);
             b61Var.setRoundRadius(24);
-            b61Var.setText(qf6.M0(2131742765, null));
+            b61Var.setText(qf6.M0(2131742764, null));
             int i3 = wtb.q7;
             b61Var.setColor(wtb.v0(i3, resourceProvider));
             if (b61Var.getBackground() != null) {

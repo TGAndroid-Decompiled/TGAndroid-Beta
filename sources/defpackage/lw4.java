@@ -26,7 +26,7 @@ public final class lw4 extends sw4 {
         t8b t8bVar = this.y.s;
         if (isEmpty) {
             t8bVar.setStickerType(11);
-            t8bVar.d.setText(qf6.M0(2131745473, null));
+            t8bVar.d.setText(qf6.M0(2131745472, null));
             return;
         }
         t8bVar.setStickerType(1);

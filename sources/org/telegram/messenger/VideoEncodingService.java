@@ -37,11 +37,11 @@ public class VideoEncodingService extends Service implements as7 {
                 rs7Var.k(qf6.M0(2131751725, null));
                 this.a.d(qf6.M0(2131751725, null));
             } else if (z) {
-                rs7Var.k(qf6.M0(2131745292, null));
-                this.a.d(qf6.M0(2131745292, null));
+                rs7Var.k(qf6.M0(2131745291, null));
+                this.a.d(qf6.M0(2131745291, null));
             } else {
-                rs7Var.k(qf6.M0(2131745289, null));
-                this.a.d(qf6.M0(2131745289, null));
+                rs7Var.k(qf6.M0(2131745288, null));
+                this.a.d(qf6.M0(2131745288, null));
             }
             rs7 rs7Var2 = this.a;
             rs7Var2.n = (byte) 100;

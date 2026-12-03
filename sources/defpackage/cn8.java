@@ -224,9 +224,9 @@ public final class cn8 extends e implements as7, osa {
         if (z) {
             a aVar2 = this.actionBar;
             if (this.J) {
-                i2 = 2131743743;
+                i2 = 2131743742;
             } else {
-                i2 = 2131743711;
+                i2 = 2131743710;
             }
             aVar2.setTitle(qf6.M0(i2, null));
         } else {
@@ -246,9 +246,9 @@ public final class cn8 extends e implements as7, osa {
         r6 w = this.actionBar.w();
         if (z) {
             if (this.J) {
-                i = 2131743744;
+                i = 2131743743;
             } else {
-                i = 2131743712;
+                i = 2131743711;
             }
             upperCase = qf6.M0(i, null);
         } else {

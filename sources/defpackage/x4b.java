@@ -88,21 +88,21 @@ public final class x4b extends bec {
             f = 14.0f;
         }
         textView.setTextSize(1, f);
-        int i4 = 2131744631;
+        int i4 = 2131744630;
         if (!starsSubscription.canceled && !starsSubscription.bot_canceled) {
             long j2 = starsSubscription.until_date;
             if (j2 < j) {
-                textView.setText(qf6.a0(null, null, 2131744631, qf6.u(j2, false)));
+                textView.setText(qf6.a0(null, null, 2131744630, qf6.u(j2, false)));
                 textView3.setVisibility(8);
-                op8.x(textView4, wtb.nk, stbVar, null, 2131744613);
+                op8.x(textView4, wtb.nk, stbVar, null, 2131744612);
             } else {
-                textView.setText(qf6.a0(null, null, 2131744618, qf6.u(j2, false)));
+                textView.setText(qf6.a0(null, null, 2131744617, qf6.u(j2, false)));
                 textView3.setVisibility(0);
                 textView3.setText(f5b.b1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
                 uub.X(textView4, wtb.z6, stbVar);
                 int i5 = starsSubscription.pricing.period;
                 if (i5 == 2592000) {
-                    textView4.setText(qf6.M0(2131744697, null));
+                    textView4.setText(qf6.M0(2131744696, null));
                 } else if (i5 == 60) {
                     textView4.setText("per minute");
                 } else if (i5 == 300) {
@@ -112,19 +112,19 @@ public final class x4b extends bec {
         } else {
             long j3 = starsSubscription.until_date;
             if (j3 >= j) {
-                i4 = 2131744625;
+                i4 = 2131744624;
             }
             textView.setText(qf6.a0(null, null, i4, qf6.u(j3, false)));
             textView3.setVisibility(8);
             uub.X(textView4, wtb.nk, stbVar);
             if (starsSubscription.bot_canceled) {
                 if (z3) {
-                    i = 2131744616;
-                } else {
                     i = 2131744615;
+                } else {
+                    i = 2131744614;
                 }
             } else {
-                i = 2131744614;
+                i = 2131744613;
             }
             textView4.setText(qf6.M0(i, null));
         }

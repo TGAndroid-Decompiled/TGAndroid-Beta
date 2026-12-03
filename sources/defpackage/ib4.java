@@ -89,7 +89,7 @@ public final class ib4 extends FrameLayout implements ptb {
             this.e = textView3;
             textView3.setGravity(17);
             zt2.t(textView3, wtb.Ii, stbVar, 1, 14.0f);
-            textView3.setText(qf6.M0(2131744496, null));
+            textView3.setText(qf6.M0(2131744495, null));
             if (z) {
                 d4 = sye.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f);
             } else {

@@ -11,7 +11,7 @@ public final class xr4 {
     public final void a() {
         Bundle bundle;
         as4 as4Var = this.a;
-        as4Var.h0.g();
+        as4Var.h0.f();
         eod.b(as4Var);
         Bundle bundle2 = as4Var.b;
         if (bundle2 != null) {
@@ -19,6 +19,6 @@ public final class xr4 {
         } else {
             bundle = null;
         }
-        as4Var.h0.h(bundle);
+        as4Var.h0.g(bundle);
     }
 }

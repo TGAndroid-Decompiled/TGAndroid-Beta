@@ -220,11 +220,11 @@ public class ChatAttachAlertPhotoLayout extends l22 implements as7 {
         this.r1 = this.d.q2.e(7, 2131232428, qf6.M0(2131753942, null));
         this.d.q2.a(5);
         this.d.q2.e(4, 2131232273, qf6.M0(2131747510, null));
-        this.o1 = this.d.q2.e(1, 2131232140, qf6.M0(2131745298, null));
-        this.d.q2.e(0, 2131232419, qf6.M0(2131745297, null));
+        this.o1 = this.d.q2.e(1, 2131232140, qf6.M0(2131745297, null));
+        this.d.q2.e(0, 2131232419, qf6.M0(2131745296, null));
         this.d.q2.a(6);
         this.n1 = this.d.q2.e(3, 2131232384, qf6.M0(2131751111, null));
-        this.p1 = this.d.q2.e(2, 2131231872, qf6.M0(2131745334, null));
+        this.p1 = this.d.q2.e(2, 2131231872, qf6.M0(2131745333, null));
         r7 r7Var = this.d.q2;
         r7Var.q();
         v97Var.setMinimumWidth(pl.M(196.0f));
@@ -572,7 +572,7 @@ public class ChatAttachAlertPhotoLayout extends l22 implements as7 {
         this.C0 = textView3;
         textView3.setTextSize(1, 15.0f);
         textView3.setTextColor(-1);
-        textView3.setText(qf6.M0(2131743907, null));
+        textView3.setText(qf6.M0(2131743906, null));
         textView3.setShadowLayer(pl.M(3.33333f), 0.0f, pl.M(0.666f), 1275068416);
         textView3.setPadding(pl.M(6.0f), 0, pl.M(6.0f), 0);
         this.v0.addView(textView3, sye.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
@@ -1136,7 +1136,7 @@ public class ChatAttachAlertPhotoLayout extends l22 implements as7 {
                 r7Var.p();
             }
         } else if ((i == 0 || i == 1) && x22Var.W2 > 0 && M1.size() > 1 && (h0 = x22Var.h0()) != null && !oe2.N(h0) && h0.slowmode_enabled) {
-            rj.L(getContext(), qf6.M0(2131745023, null), qf6.M0(2131745015, null), null, null, this.c).o();
+            rj.L(getContext(), qf6.M0(2131745022, null), qf6.M0(2131745014, null), null, null, this.c).o();
         } else {
             stb stbVar = this.c;
             HashMap hashMap = L1;
@@ -1276,9 +1276,9 @@ public class ChatAttachAlertPhotoLayout extends l22 implements as7 {
                                     boolean z7 = ChatAttachAlertPhotoLayout.J1;
                                     a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
                                     if (z5) {
-                                        i3 = 2131745333;
+                                        i3 = 2131745332;
                                     } else {
-                                        i3 = 2131745334;
+                                        i3 = 2131745333;
                                     }
                                     a8Var2.setText(qf6.M0(i3, null));
                                     if (z5) {
@@ -1371,9 +1371,9 @@ public class ChatAttachAlertPhotoLayout extends l22 implements as7 {
                                     boolean z7 = ChatAttachAlertPhotoLayout.J1;
                                     a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
                                     if (z52) {
-                                        i3 = 2131745333;
+                                        i3 = 2131745332;
                                     } else {
-                                        i3 = 2131745334;
+                                        i3 = 2131745333;
                                     }
                                     a8Var2.setText(qf6.M0(i3, null));
                                     if (z52) {

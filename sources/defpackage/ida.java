@@ -94,7 +94,7 @@ public final class ida extends lc9 {
         TLRPC.User X1 = ah7Var.X1(Long.valueOf(j));
         if (X1 != null) {
             mdaVar.b.setText(mhc.r(X1));
-            mdaVar.c.setText(qf6.M0(2131742985, null));
+            mdaVar.c.setText(qf6.M0(2131742984, null));
             mdaVar.a.setAvatar(X1);
         }
         mra mraVar2 = mdaVar.a;

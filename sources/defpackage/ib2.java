@@ -44,7 +44,7 @@ public final class ib2 extends lc9 {
             boolean z = true;
             if (i2 != 1) {
                 if (i2 == 2) {
-                    ((grb) view).setText(qf6.M0(2131743282, null));
+                    ((grb) view).setText(qf6.M0(2131743281, null));
                     return;
                 }
                 return;
@@ -66,7 +66,7 @@ public final class ib2 extends lc9 {
         }
         hj5 hj5Var = (hj5) view;
         uub.h(wtb.d6, jb2Var.o2, hj5Var);
-        hj5Var.setText(qf6.M0(2131743283, null));
+        hj5Var.setText(qf6.M0(2131743282, null));
     }
 
     @Override

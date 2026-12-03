@@ -407,9 +407,9 @@ public final class c34 extends lc9 {
                     }
                     textView.setVisibility(i6);
                     if (g34Var3.f && !g34Var3.b.official) {
-                        up8Var.b(qf6.M0(2131745794, null), new j34(k34Var, (byte) 5), false);
+                        up8Var.b(qf6.M0(2131745793, null), new j34(k34Var, (byte) 5), false);
                     } else {
-                        up8Var.b(qf6.M0(2131743515, null), new j34(k34Var, (byte) 6), false);
+                        up8Var.b(qf6.M0(2131743514, null), new j34(k34Var, (byte) 6), false);
                     }
                     k34Var.a(false);
                     return;

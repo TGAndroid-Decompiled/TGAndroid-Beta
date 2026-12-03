@@ -115,14 +115,14 @@ public final class ktc implements Runnable {
                             }
                             if (cw1Var != null && cw1Var.M4()) {
                                 if (z) {
-                                    i = 2131745227;
+                                    i = 2131745226;
                                 } else {
-                                    i = 2131745572;
+                                    i = 2131745571;
                                 }
                                 I.b(2131232085, qf6.M0(i, null), new lk1(chatActivityEnterView, ex1Var, (byte) 26), false);
                             }
                             if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
-                                I.b(2131231515, qf6.M0(2131745296, null), new cp1(ex1Var, (byte) 13), false);
+                                I.b(2131231515, qf6.M0(2131745295, null), new cp1(ex1Var, (byte) 13), false);
                             }
                             I.b0();
                             chatActivityEnterView.M0.q(I);

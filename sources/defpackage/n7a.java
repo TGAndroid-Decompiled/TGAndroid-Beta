@@ -72,7 +72,7 @@ public final class n7a extends mz0 {
         editTextBoldCursor.setTextIsSelectable(false);
         editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 23));
         editTextBoldCursor.addTextChangedListener(new g7a(this));
-        editTextBoldCursor.setHint(qf6.M0(2131745470, null));
+        editTextBoldCursor.setHint(qf6.M0(2131745469, null));
         frameLayout2.addView((View) editTextBoldCursor, sye.e(-1, -1, 119));
         frameLayout.addView(frameLayout2, sye.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
         ViewGroup viewGroup = this.b;

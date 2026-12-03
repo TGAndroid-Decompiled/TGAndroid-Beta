@@ -187,7 +187,7 @@ public final class tg implements Runnable {
                 u87 u87Var = (u87) this.e;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 cw1 cw1Var = mv1Var.a;
-                x07.s(null, null, 2131744031, new Object[]{cw1Var.getMessagesController().A1(vh3.n(message.from_id), false)}, spannableStringBuilder);
+                x07.s(null, null, 2131744030, new Object[]{cw1Var.getMessagesController().A1(vh3.n(message.from_id), false)}, spannableStringBuilder);
                 spannableStringBuilder.append((CharSequence) "\n\n");
                 wj n = wj.n(message.suggested_post.price);
                 if (n.a == xj.b) {
@@ -200,26 +200,26 @@ public final class tg implements Runnable {
                 }
                 if (message.suggested_post.schedule_date == 0) {
                     if (z8) {
-                        x07.s(null, null, 2131744028, new Object[]{n.g(), cc.J0(f)}, spannableStringBuilder);
+                        x07.s(null, null, 2131744027, new Object[]{n.g(), cc.J0(f)}, spannableStringBuilder);
                     } else {
-                        x07.s(null, null, 2131744027, new Object[]{n.g()}, spannableStringBuilder);
+                        x07.s(null, null, 2131744026, new Object[]{n.g()}, spannableStringBuilder);
                     }
                 } else if (z8) {
-                    x07.s(null, null, 2131744029, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date), cc.J0(f)}, spannableStringBuilder);
+                    x07.s(null, null, 2131744028, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date), cc.J0(f)}, spannableStringBuilder);
                 } else {
-                    x07.s(null, null, 2131744026, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
+                    x07.s(null, null, 2131744025, new Object[]{n.g(), eb7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
                 }
                 spannableStringBuilder.append(' ');
                 i4 = ((e) cw1Var).currentAccount;
-                x07.s(null, null, 2131744030, new Object[]{Long.valueOf(ah7.s1(i4).n4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+                x07.s(null, null, 2131744029, new Object[]{Long.valueOf(ah7.s1(i4).n4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
                 u31[] u31VarArr = new u31[1];
                 o1 o1Var = new o1(u31VarArr, (byte) 13);
                 qd[] qdVarArr = new qd[1];
-                String M03 = qf6.M0(2131744011, null);
+                String M03 = qf6.M0(2131744010, null);
                 if (message.suggested_post.schedule_date == 0) {
                     i5 = 2131747968;
                 } else {
-                    i5 = 2131744010;
+                    i5 = 2131744009;
                 }
                 qd s0 = rj.s0(cw1Var, M03, spannableStringBuilder, qf6.M0(i5, null), false, new pe7(mv1Var, message, qdVarArr, u87Var, o1Var, (byte) 19));
                 qdVarArr[0] = s0;
@@ -227,7 +227,7 @@ public final class tg implements Runnable {
                 if (z8 && n.a == xj.a) {
                     m21 a = n21.a(cw1Var.getParentActivity());
                     stbVar = ((e) cw1Var).resourceProvider;
-                    u31 G = new c41(a, stbVar).G(2131624068, 10, qf6.M0(2131744025, null));
+                    u31 G = new c41(a, stbVar).G(2131624068, 10, qf6.M0(2131744024, null));
                     G.j = 60000;
                     G.k(true);
                     u31VarArr[0] = G;
@@ -312,8 +312,8 @@ public final class tg implements Runnable {
                     if (z10) {
                         if (kb2Var.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(kb2Var.getParentActivity());
-                            alertDialog$Builder2.a.U = qf6.M0(2131745737, null);
-                            alertDialog$Builder2.a.S = qf6.M0(2131745735, null);
+                            alertDialog$Builder2.a.U = qf6.M0(2131745736, null);
+                            alertDialog$Builder2.a.S = qf6.M0(2131745734, null);
                             alertDialog$Builder2.g(qf6.M0(2131747545, null), null);
                             kb2Var.showDialog(alertDialog$Builder2.a);
                         } else {
@@ -533,8 +533,8 @@ public final class tg implements Runnable {
                     if (z23) {
                         if (yg5Var.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(yg5Var.getParentActivity());
-                            alertDialog$Builder3.a.U = qf6.M0(2131745737, null);
-                            alertDialog$Builder3.a.S = qf6.M0(2131745735, null);
+                            alertDialog$Builder3.a.U = qf6.M0(2131745736, null);
+                            alertDialog$Builder3.a.S = qf6.M0(2131745734, null);
                             alertDialog$Builder3.g(qf6.M0(2131747545, null), null);
                             yg5Var.showDialog(alertDialog$Builder3.a);
                         } else {

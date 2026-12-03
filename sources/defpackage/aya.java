@@ -65,10 +65,10 @@ public final class aya implements Runnable {
         }
         if (p9cVar.K1) {
             p9cVar.dismiss();
-            es7.e().k(es7.S4, 1, qf6.M0(2131743585, null));
+            es7.e().k(es7.S4, 1, qf6.M0(2131743584, null));
             return;
         }
-        zzb.x(null, 2131743585, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
+        zzb.x(null, 2131743584, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
         k9c k9cVar = p9cVar.s1.e;
         String str = p9cVar.r1;
         p9cVar.q1 = str;
@@ -113,10 +113,10 @@ public final class aya implements Runnable {
                 } else {
                     G = qf6.G(intValue / 60, "Minutes", new Object[0]);
                 }
-                pdcVar.L0(qf6.M0(2131743570, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
+                pdcVar.L0(qf6.M0(2131743569, null), qf6.a0("FloodWaitTime", null, 2131750638, G));
                 return;
             }
-            pdcVar.L0(qf6.M0(2131743570, null), tL_error.text);
+            pdcVar.L0(qf6.M0(2131743569, null), tL_error.text);
         } else {
             pdcVar.D0();
         }

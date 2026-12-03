@@ -56,7 +56,7 @@ public final class gr7 {
             }
         }
         fecVar.a();
-        c41.b0(this.a).i(qf6.M0(2131743831, null)).j();
+        c41.b0(this.a).i(qf6.M0(2131743830, null)).j();
     }
 
     public final boolean c(u87 u87Var, CharacterStyle characterStyle) {
@@ -463,7 +463,7 @@ public final class gr7 {
         L.b(2131232111, qf6.M0(i2, null), new cb1(this, startsWith, str, z5, (byte) 4), false);
         if (T2 && !z5 && !startsWith && !str.startsWith("tg:") && (xq7Var.getFragmentView() instanceof FrameLayout)) {
             spannableString = null;
-            L.b(2131232524, qf6.M0(2131742483, null), new br7(this, str, (byte) 7), false);
+            L.b(2131232524, qf6.M0(2131742482, null), new br7(this, str, (byte) 7), false);
         } else {
             spannableString = null;
         }

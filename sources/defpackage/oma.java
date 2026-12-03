@@ -103,9 +103,9 @@ public final class oma extends a2a {
         r7 r7Var2 = uoaVar.q0;
         if (r7Var2 != null) {
             if (omaVar != null && omaVar.a() && uoaVar.getSelectedTab() == 11) {
-                i = 2131745581;
+                i = 2131745580;
             } else {
-                i = 2131745549;
+                i = 2131745548;
             }
             r7Var2.setSearchFieldHint(qf6.M0(i, null));
         }

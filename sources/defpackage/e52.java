@@ -75,9 +75,9 @@ public final class e52 extends l22 {
         } catch (Exception unused) {
         }
         if (this.N) {
-            i = 2131745365;
+            i = 2131745364;
         } else {
-            i = 2131745371;
+            i = 2131745370;
         }
         setHeaderTitle(qf6.M0(i, null));
         this.L.g1(0, 0);

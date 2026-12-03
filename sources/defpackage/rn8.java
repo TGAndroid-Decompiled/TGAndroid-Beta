@@ -512,7 +512,7 @@ public final class rn8 implements jic {
         ArrayList arrayList = (ArrayList) obj;
         lfc lfcVar = (lfc) obj2;
         arrayList.add(cec.k(r4bVar.O1));
-        arrayList.add(cec.v(qf6.M0(2131743851, null)));
+        arrayList.add(cec.v(qf6.M0(2131743850, null)));
         ArrayList r = c3b.v(r4bVar.a, false).r();
         if (r != null && !r.isEmpty()) {
             int i2 = 0;
@@ -574,7 +574,7 @@ public final class rn8 implements jic {
         arrayList.add(cec.m(bs0Var));
         boolean z = v4bVar.U1;
         if (z) {
-            arrayList.add(cec.v(qf6.M0(2131743851, null)));
+            arrayList.add(cec.v(qf6.M0(2131743850, null)));
         }
         ArrayList w = c3b.v(v4bVar.a, false).w();
         if (z) {
@@ -600,7 +600,7 @@ public final class rn8 implements jic {
                 if (i < 3) {
                     arrayList.clear();
                     arrayList.add(cec.k(bs0Var));
-                    arrayList.add(cec.v(qf6.M0(2131743851, null)));
+                    arrayList.add(cec.v(qf6.M0(2131743850, null)));
                     int i6 = 0;
                     for (int i7 = 0; i7 < w.size(); i7++) {
                         TL_stars.TL_starsTopupOption tL_starsTopupOption2 = (TL_stars.TL_starsTopupOption) w.get(i7);
@@ -671,7 +671,7 @@ public final class rn8 implements jic {
         w4b w4bVar = (w4b) this.b;
         ArrayList arrayList = (ArrayList) obj;
         lfc lfcVar = (lfc) obj2;
-        arrayList.add(cec.v(qf6.M0(2131743851, null)));
+        arrayList.add(cec.v(qf6.M0(2131743850, null)));
         ArrayList w = c3b.v(w4bVar.a, false).w();
         if (w != null && !w.isEmpty()) {
             int i2 = 0;
@@ -793,7 +793,7 @@ public final class rn8 implements jic {
                 boolean isEmpty = TextUtils.isEmpty(so8Var.x);
                 if (isEmpty) {
                     if (!arrayList4.isEmpty()) {
-                        arrayList3.add(cec.s(qf6.M0(2131745435, null)));
+                        arrayList3.add(cec.s(qf6.M0(2131745434, null)));
                     }
                     int size = arrayList4.size();
                     int i7 = 0;
@@ -806,7 +806,7 @@ public final class rn8 implements jic {
                     }
                 } else {
                     if (!arrayList5.isEmpty()) {
-                        arrayList3.add(cec.s(qf6.M0(2131745436, null)));
+                        arrayList3.add(cec.s(qf6.M0(2131745435, null)));
                     }
                     int size2 = arrayList5.size();
                     int i8 = 0;
@@ -1242,7 +1242,7 @@ public final class rn8 implements jic {
                             i24++;
                             TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj9;
                             char c2 = c;
-                            if (xi9Var.X1.contains(Long.valueOf(savedStarGift2.gift.id)) || gy7.n(savedStarGift2.gift)) {
+                            if (xi9Var.X1.contains(Long.valueOf(savedStarGift2.gift.id)) || gy7.o(savedStarGift2.gift)) {
                                 c = c2;
                             } else {
                                 if (savedStarGift2.can_craft_at <= currentTime) {

@@ -76,7 +76,7 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
                 return String.format("%02d", Integer.valueOf(i));
             case 8:
                 if (i == 0) {
-                    return qf6.M0(2131745074, null);
+                    return qf6.M0(2131745073, null);
                 }
                 if (i >= 1 && i < 16) {
                     return qf6.c0(i);
@@ -137,7 +137,7 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
                     case 7:
                         return qf6.M0(2131753880, null);
                     case 8:
-                        return qf6.M0(2131745278, null);
+                        return qf6.M0(2131745277, null);
                     case 9:
                         return qf6.M0(2131747544, null);
                     case 10:

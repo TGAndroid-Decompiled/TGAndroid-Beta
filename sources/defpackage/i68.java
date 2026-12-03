@@ -198,7 +198,7 @@ public abstract class i68 {
                                                         i4 = 3;
                                                     }
                                                     textView.setGravity(i4 | 48);
-                                                    textView.setText(pl.U2(qf6.M0(2131742406, null)));
+                                                    textView.setText(pl.U2(qf6.M0(2131742405, null)));
                                                     linearLayout.addView(textView, sye.o(-1, -2));
                                                     LinearLayout linearLayout2 = new LinearLayout(activity3);
                                                     linearLayout2.setOrientation(0);

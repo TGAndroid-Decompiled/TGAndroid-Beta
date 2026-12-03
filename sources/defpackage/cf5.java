@@ -94,11 +94,11 @@ public final class cf5 extends tz7 {
                 yj4Var.setScaleType(ImageView.ScaleType.FIT_XY);
                 yj4Var.setLayoutParams(new ViewGroup.LayoutParams(pl.M(200.0f), -1));
                 if (i == 0) {
-                    yj4Var.setContentDescription(qf6.M0(2131742888, null));
-                } else if (i == 1) {
-                    yj4Var.setContentDescription(qf6.M0(2131742886, null));
-                } else {
                     yj4Var.setContentDescription(qf6.M0(2131742887, null));
+                } else if (i == 1) {
+                    yj4Var.setContentDescription(qf6.M0(2131742885, null));
+                } else {
+                    yj4Var.setContentDescription(qf6.M0(2131742886, null));
                 }
                 if (i == 0) {
                     i2 = 2131624177;
@@ -251,7 +251,7 @@ public final class cf5 extends tz7 {
                     imageView2.setImageResource(2131232699);
                     frameLayout.addView(imageView2, sye.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
                     TextView textView4 = new TextView(ht8Var.getContext());
-                    textView4.setText(qf6.M0(2131742859, null));
+                    textView4.setText(qf6.M0(2131742858, null));
                     textView4.setGravity(17);
                     textView4.setLineSpacing(pl.M(2.0f), 1.0f);
                     textView4.setTextColor(-1);

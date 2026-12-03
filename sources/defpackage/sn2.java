@@ -1471,7 +1471,7 @@ public final class sn2 implements ta4, e29, tn5, d29, hs2, e4a, ekb {
             ry9Var.e(false, isAttachedToWindow);
             pl.V3(ry9Var3, false, 0.8f, true, isAttachedToWindow);
         } else {
-            ry9Var3.c(qf6.a0("UpToFileSize", null, 2131743462, pl.j0(j, true, false)), false, true);
+            ry9Var3.c(qf6.a0("UpToFileSize", null, 2131743461, pl.j0(j, true, false)), false, true);
             ry9Var2.e(false, isAttachedToWindow);
             ry9Var3.e(true, isAttachedToWindow);
             ry9Var.e(false, isAttachedToWindow);

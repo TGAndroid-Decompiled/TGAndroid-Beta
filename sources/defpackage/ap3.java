@@ -282,9 +282,9 @@ public final class ap3 implements fp3, woa, d29, r9, pn5, fd1, ln5, yf9, lw7, ie
         se8Var.w = z;
         r7 r7Var = se8Var.c;
         if (i == 0) {
-            r7Var.setSearchFieldHint(qf6.M0(2131745474, null));
+            r7Var.setSearchFieldHint(qf6.M0(2131745473, null));
         } else {
-            r7Var.setSearchFieldHint(qf6.M0(2131745477, null));
+            r7Var.setSearchFieldHint(qf6.M0(2131745476, null));
         }
     }
 

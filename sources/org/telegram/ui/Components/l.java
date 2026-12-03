@@ -187,7 +187,7 @@ public final class l extends FrameLayout implements ptb {
         this.c = wtb.b0(pl.M(5.0f), chatActivityEnterView.I0(wtb.hg));
         textPaint.setTextSize(pl.M(14.0f));
         this.d = context.getDrawable(2131232811);
-        this.e = qf6.M0(2131745025, "SlideUpToLock");
+        this.e = qf6.M0(2131745024, "SlideUpToLock");
         float M = pl.M(3.0f);
         float[] fArr = {M, M, 0.0f, 0.0f, 0.0f, 0.0f, M, M};
         float[] fArr2 = {0.0f, 0.0f, r3, r3, r3, r3, 0.0f, 0.0f};
@@ -431,14 +431,14 @@ public final class l extends FrameLayout implements ptb {
         boolean z2 = chatActivityEnterView.P;
         if (z) {
             if (z2) {
-                i = 2131743218;
+                i = 2131743217;
             } else {
-                i = 2131743219;
+                i = 2131743218;
             }
         } else if (z2) {
-            i = 2131743146;
+            i = 2131743145;
         } else {
-            i = 2131743147;
+            i = 2131743146;
         }
         this.b.u(pl.U2(qf6.M0(i, null)));
         f02 f02Var2 = this.b;

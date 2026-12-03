@@ -71,7 +71,7 @@ public final class gs1 extends a67 {
             } else {
                 String str2 = adapter.r0;
                 if (str2 != null && str2.equals("gif")) {
-                    str = qf6.M0(2131745477, null);
+                    str = qf6.M0(2131745476, null);
                 } else {
                     str = null;
                 }
@@ -100,7 +100,7 @@ public final class gs1 extends a67 {
                 String M0 = qf6.M0(2131689472, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131745407, null);
+                qdVar.U = qf6.M0(2131745406, null);
                 alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                 cw1Var.showDialog(qdVar);
                 e1.edit().putBoolean("secretbot", true).commit();

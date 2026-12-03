@@ -79,9 +79,9 @@ public final class eb7 extends ly0 {
             iz7 iz7Var2 = this.k1;
             int i3 = this.t1;
             if ((i3 & 4) != 0) {
-                iz7Var2.setText(qf6.a0(null, null, 2131744055, this.q1.g()));
+                iz7Var2.setText(qf6.a0(null, null, 2131744054, this.q1.g()));
             } else if ((i3 & 2) != 0) {
-                iz7Var2.setText(qf6.a0(null, null, 2131744054, this.p1.g()));
+                iz7Var2.setText(qf6.a0(null, null, 2131744053, this.p1.g()));
             } else {
                 iz7Var2.setText(qf6.M0(2131746791, null));
             }

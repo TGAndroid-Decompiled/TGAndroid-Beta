@@ -101,8 +101,8 @@ public final class ie implements View.OnClickListener {
                 stb stbVar = (stb) obj;
                 dy5 I = dy5.I(q52Var, stbVar, q52Var.O);
                 I.b0 = true;
-                I.b(2131232052, qf6.M0(2131742772, null), new fj7(q52Var, i3, stbVar, (byte) 15), false);
-                I.b(2131231785, qf6.M0(2131742840, null), new f52(q52Var, (byte) 1), false);
+                I.b(2131232052, qf6.M0(2131742771, null), new fj7(q52Var, i3, stbVar, (byte) 15), false);
+                I.b(2131231785, qf6.M0(2131742839, null), new f52(q52Var, (byte) 1), false);
                 I.s = (short) 0;
                 I.d0(0.0f, -pl.M(48.0f));
                 I.c0();
@@ -112,10 +112,10 @@ public final class ie implements View.OnClickListener {
                 lfc lfcVar = (lfc) obj;
                 if (mg3Var.T0()) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mg3Var.getContext());
-                    String M0 = qf6.M0(2131743358, null);
+                    String M0 = qf6.M0(2131743357, null);
                     qd qdVar = alertDialog$Builder.a;
                     qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131743357, null);
+                    qdVar.U = qf6.M0(2131743356, null);
                     alertDialog$Builder.j(qf6.M0(2131747545, null), null);
                     qdVar.show();
                     return;

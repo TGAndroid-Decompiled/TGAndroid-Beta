@@ -137,7 +137,7 @@ public final class qfb {
         }
         ArrayList arrayList2 = this.b;
         if (arrayList2.isEmpty()) {
-            return qf6.M0(2131744171, null);
+            return qf6.M0(2131744170, null);
         }
         TLRPC.InputPrivacyRule inputPrivacyRule3 = (TLRPC.InputPrivacyRule) arrayList2.get(0);
         int i = this.a;
@@ -150,9 +150,9 @@ public final class qfb {
             if ((inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) && (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) > 0) {
                 return qf6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
             }
-            return qf6.M0(2131744183, null);
+            return qf6.M0(2131744182, null);
         } else if (i == 1) {
-            return qf6.M0(2131744190, null);
+            return qf6.M0(2131744189, null);
         } else {
             if (i == 3 && (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
                 return qf6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size(), "StoryPrivacyContacts", new Object[0]);
@@ -168,20 +168,20 @@ public final class qfb {
                     if (size2 > 0) {
                         return qf6.G(size2, "StoryPrivacyContactsExclude", new Object[0]);
                     }
-                    return qf6.M0(2131744198, null);
+                    return qf6.M0(2131744197, null);
                 }
-                return qf6.M0(2131744198, null);
+                return qf6.M0(2131744197, null);
             } else if (i == 0) {
                 if (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
                     int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size();
                     if (size3 <= 0) {
-                        return qf6.M0(2131744171, null);
+                        return qf6.M0(2131744170, null);
                     }
                     return qf6.G(size3, "StoryPrivacyContacts", new Object[0]);
                 }
-                return qf6.M0(2131744171, null);
+                return qf6.M0(2131744170, null);
             } else {
-                return qf6.M0(2131744171, null);
+                return qf6.M0(2131744170, null);
             }
         }
     }

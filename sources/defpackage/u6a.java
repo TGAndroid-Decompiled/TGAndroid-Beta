@@ -83,28 +83,7 @@ public abstract class u6a extends Dialog {
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232585, 0, stbVar, context);
         this.w = actionBarPopupWindow$ActionBarPopupWindowLayout;
         linearLayout.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, sye.t(-2, -2, 17, 0, 0, 0, 0));
-        r7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745245, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view2) {
-                byte b2 = r2;
-                n5a n5aVar2 = n5aVar;
-                switch (b2) {
-                    case 0:
-                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
-                        return;
-                    case 1:
-                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
-                        return;
-                    case 2:
-                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
-                        return;
-                    default:
-                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
-                        return;
-                }
-            }
-        });
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745243, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
+        r7.c(true, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745244, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
                 byte b2 = r2;
@@ -146,7 +125,7 @@ public abstract class u6a extends Dialog {
                 }
             }
         });
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745244, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745241, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view2) {
                 byte b2 = r2;
@@ -167,7 +146,28 @@ public abstract class u6a extends Dialog {
                 }
             }
         });
-        r7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745240, null), false, stbVar).setOnClickListener(new w29(n5aVar, context, (byte) 7));
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745243, null), false, stbVar).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view2) {
+                byte b2 = r2;
+                n5a n5aVar2 = n5aVar;
+                switch (b2) {
+                    case 0:
+                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 3600)));
+                        return;
+                    case 1:
+                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 7200)));
+                        return;
+                    case 2:
+                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 28800)));
+                        return;
+                    default:
+                        n5aVar2.c(Integer.valueOf((int) ((System.currentTimeMillis() / 1000) + 172800)));
+                        return;
+                }
+            }
+        });
+        r7.c(false, true, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, qf6.M0(2131745239, null), false, stbVar).setOnClickListener(new w29(n5aVar, context, (byte) 7));
         b66Var.addView(linearLayout, sye.e(-2, -2, 17));
         Window window = getWindow();
         if (window != null) {

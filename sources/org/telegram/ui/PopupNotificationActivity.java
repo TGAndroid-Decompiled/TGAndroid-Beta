@@ -960,10 +960,10 @@ public class PopupNotificationActivity extends Activity implements as7 {
             if (user2 != null) {
                 long j2 = user2.id;
                 if (j2 == 489000) {
-                    this.e.setText(qf6.M0(2131743255, null));
+                    this.e.setText(qf6.M0(2131743254, null));
                     return;
                 } else if (j2 == 777000) {
-                    this.e.setText(qf6.M0(2131745274, null));
+                    this.e.setText(qf6.M0(2131745273, null));
                     return;
                 }
             }

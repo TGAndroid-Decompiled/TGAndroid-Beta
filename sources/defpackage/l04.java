@@ -43,7 +43,7 @@ public final class l04 extends FrameLayout {
                 f2 = 28.0f;
                 up8 up8Var = new up8(pl.M(4.0f), p04Var.H0, context, false);
                 this.e = up8Var;
-                up8Var.b(qf6.M0(2131743515, null), new View.OnClickListener(this) {
+                up8Var.b(qf6.M0(2131743514, null), new View.OnClickListener(this) {
                     public final l04 b;
 
                     {
@@ -160,7 +160,7 @@ public final class l04 extends FrameLayout {
             stb stbVar2 = p04Var.H0;
             textView2.setBackground(Y);
             uub.j(textView2, Y, null, g, stbVar2);
-            textView2.setText(qf6.M0(2131744496, null));
+            textView2.setText(qf6.M0(2131744495, null));
             textView2.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
             textView2.setGravity(17);
             textView2.setOnClickListener(new View.OnClickListener(this) {
@@ -237,7 +237,7 @@ public final class l04 extends FrameLayout {
             r7Var.setBackground(f0);
             uub.j(r7Var, f0, null, M3, stbVar3);
             addView(r7Var, sye.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (p04Var.s0 / pl.p), 0.0f));
-            r7Var.e(1, 2131232371, qf6.M0(2131744487, null));
+            r7Var.e(1, 2131232371, qf6.M0(2131744486, null));
             r7Var.e(2, 2131232211, qf6.M0(2131751719, null));
             r7Var.setOnClickListener(new View.OnClickListener(this) {
                 public final l04 b;

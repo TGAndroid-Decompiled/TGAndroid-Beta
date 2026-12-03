@@ -136,7 +136,7 @@ public final class je implements View.OnClickListener {
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
                 qdVar.U = qf6.M0(2131748542, null);
-                alertDialog$Builder.j(qf6.M0(2131745736, null), new nn((w33) obj5, (b61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
+                alertDialog$Builder.j(qf6.M0(2131745735, null), new nn((w33) obj5, (b61) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
                 alertDialog$Builder.g(qf6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
@@ -164,9 +164,9 @@ public final class je implements View.OnClickListener {
                 Context context = (Context) obj;
                 dy5 I = dy5.I(((mp7[]) obj5)[0].c, stbVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(2131232362, qf6.M0(2131742505, null), new jhc(context, i, wallettransactionArr, (byte) 2), false);
+                    I.b(2131232362, qf6.M0(2131742504, null), new jhc(context, i, wallettransactionArr, (byte) 2), false);
                 }
-                I.b(2131232848, qf6.M0(2131742503, null), new ff0(context, stbVar2, (byte) 2), false);
+                I.b(2131232848, qf6.M0(2131742502, null), new ff0(context, stbVar2, (byte) 2), false);
                 I.d0(0.0f, -pl.M(48.0f));
                 I.c0();
                 return;

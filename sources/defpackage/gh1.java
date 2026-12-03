@@ -158,9 +158,9 @@ public final class gh1 implements Runnable {
                     c52Var.T = false;
                     q42 q42Var = d52Var.a0;
                     if (tL_error != null) {
-                        q42Var.d.setText(qf6.M0(2131745513, null));
+                        q42Var.d.setText(qf6.M0(2131745512, null));
                         q42Var.e.setVisibility(0);
-                        q42Var.e.setText(qf6.M0(2131745520, null));
+                        q42Var.e.setText(qf6.M0(2131745519, null));
                         q42Var.e(false, true);
                         return;
                     }
@@ -214,15 +214,15 @@ public final class gh1 implements Runnable {
                         if (TextUtils.isEmpty(c52Var.L) && this.f == 0 && j == 0) {
                             lva lvaVar = q42Var.d;
                             oa6 oa6Var = q42Var.e;
-                            lvaVar.setText(qf6.M0(2131745514, null));
+                            lvaVar.setText(qf6.M0(2131745513, null));
                             oa6Var.setVisibility(0);
-                            oa6Var.setText(qf6.M0(2131745519, null));
+                            oa6Var.setText(qf6.M0(2131745518, null));
                         } else {
                             lva lvaVar2 = q42Var.d;
                             oa6 oa6Var2 = q42Var.e;
-                            lvaVar2.setText(qf6.M0(2131745513, null));
+                            lvaVar2.setText(qf6.M0(2131745512, null));
                             oa6Var2.setVisibility(0);
-                            oa6Var2.setText(qf6.M0(2131745520, null));
+                            oa6Var2.setText(qf6.M0(2131745519, null));
                         }
                     }
                     if (!z3) {
@@ -230,7 +230,7 @@ public final class gh1 implements Runnable {
                         if (arrayList5 != null) {
                             arrayList9.addAll(arrayList5);
                         }
-                        if (str.length() >= 3 && (qf6.M0(2131745614, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
+                        if (str.length() >= 3 && (qf6.M0(2131745613, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
                             int i8 = 0;
                             while (true) {
                                 if (i8 < arrayList9.size()) {

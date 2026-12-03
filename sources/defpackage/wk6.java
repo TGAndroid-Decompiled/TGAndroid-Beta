@@ -223,7 +223,7 @@ public final class wk6 extends vsa implements as7 {
     public String getHeaderName() {
         byte b = this.i0;
         if (b != 3 && b != 11) {
-            return qf6.M0(2131742369, "YourCode");
+            return qf6.M0(2131742368, "YourCode");
         }
         return this.b;
     }

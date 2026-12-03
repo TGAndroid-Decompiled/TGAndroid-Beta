@@ -341,7 +341,7 @@ public final class qx0 implements tv0 {
         TLRPC.User X1 = ah7.s1(vx0Var.I).X1(Long.valueOf(vx0Var.J));
         if (z) {
             o17 o17Var = new o17((byte) 10, false);
-            qf6.M0(2131743524, null);
+            qf6.M0(2131743523, null);
             o17Var.b = new ox0(this, (byte) 1);
             u31 V = new c41(frameLayout, stbVar).V(Arrays.asList(X1), pl.U2(qf6.a0(null, null, 2131753030, mhc.r(X1))), null, o17Var);
             V.j = 5000;

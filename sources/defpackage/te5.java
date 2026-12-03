@@ -234,13 +234,13 @@ public final class te5 extends FrameLayout implements as7, VoIPService.StateList
         }
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && oe2.W(sharedInstance.getChat())) {
-            M0 = qf6.M0(2131743083, null);
+            M0 = qf6.M0(2131743082, null);
         } else {
-            M0 = qf6.M0(2131742942, null);
+            M0 = qf6.M0(2131742941, null);
         }
         if (i == 0) {
             StringBuilder l = a10.l(M0, ", ");
-            l.append(qf6.M0(2131742869, null));
+            l.append(qf6.M0(2131742868, null));
             M0 = l.toString();
         } else if (i == 2) {
             StringBuilder l2 = a10.l(M0, ", ");
@@ -248,7 +248,7 @@ public final class te5 extends FrameLayout implements as7, VoIPService.StateList
             M0 = l2.toString();
         } else if (i == 3) {
             StringBuilder l3 = a10.l(M0, ", ");
-            l3.append(qf6.M0(2131742928, null));
+            l3.append(qf6.M0(2131742927, null));
             M0 = l3.toString();
         }
         setContentDescription(M0);

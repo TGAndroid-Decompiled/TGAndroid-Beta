@@ -365,7 +365,7 @@ public final class hc4 extends FrameLayout implements cy5 {
         TextView textView4 = new TextView(context);
         t(textView4, 15, i5);
         this.s = textView4;
-        textView4.setText(qf6.M0(2131745052, null));
+        textView4.setText(qf6.M0(2131745051, null));
         textView4.setSingleLine(true);
         addView(textView4);
         hd hdVar = new hd((byte) 20, context, this);

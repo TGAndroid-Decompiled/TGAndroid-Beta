@@ -124,7 +124,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         if (tl6Var.G == 2) {
             i = 2131752511;
         } else {
-            i = 2131742348;
+            i = 2131742347;
         }
         textView.setText(qf6.M0(i, null));
         textView.setGravity(17);
@@ -136,7 +136,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         if (tl6Var.G == 2) {
             i2 = 2131752512;
         } else {
-            i2 = 2131744548;
+            i2 = 2131744547;
         }
         oa6Var.setText(qf6.M0(i2, null));
         oa6Var.setTextSize(1, 14.0f);
@@ -193,12 +193,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                             if (z2) {
                                 c41Var = new c41(b66Var, null);
                                 str = "SyncContactsOn";
-                                i5 = 2131743927;
+                                i5 = 2131743926;
                                 i6 = 2131623992;
                             } else {
                                 c41Var = new c41(b66Var, null);
                                 str = "SyncContactsOff";
-                                i5 = 2131743928;
+                                i5 = 2131743927;
                                 i6 = 2131623991;
                             }
                             zt2.v(str, i5, c41Var, i6, 36);
@@ -346,7 +346,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
         if (tl6Var.y && tl6Var.G == 0) {
             ji2 ji2Var = new ji2(context, 2);
             this.y = ji2Var;
-            ji2Var.e(qf6.M0(2131743935, "SyncContacts"), "", tl6Var.E, false, false);
+            ji2Var.e(qf6.M0(2131743934, "SyncContacts"), "", tl6Var.E, false, false);
             if (qf6.a0 && pl.O1()) {
                 i4 = 56;
             } else {
@@ -380,12 +380,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                                 if (z2) {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743927;
+                                    i52 = 2131743926;
                                     i6 = 2131623992;
                                 } else {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743928;
+                                    i52 = 2131743927;
                                     i6 = 2131623991;
                                 }
                                 zt2.v(str, i52, c41Var, i6, 36);
@@ -454,12 +454,12 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                                 if (z22) {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743927;
+                                    i52 = 2131743926;
                                     i6 = 2131623992;
                                 } else {
                                     c41Var = new c41(b66Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743928;
+                                    i52 = 2131743927;
                                     i6 = 2131623991;
                                 }
                                 zt2.v(str, i52, c41Var, i6, 36);
@@ -651,7 +651,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
 
     @Override
     public String getHeaderName() {
-        return qf6.M0(2131742338, "YourPhone");
+        return qf6.M0(2131742337, "YourPhone");
     }
 
     @Override
@@ -779,7 +779,7 @@ public final class sl6 extends vsa implements AdapterView.OnItemSelectedListener
                     z5 = true;
                 }
                 if (this.F == z2) {
-                    this.h0.z1(qf6.M0(2131745783, null), qf6.M0(2131752091, "ChooseCountry"));
+                    this.h0.z1(qf6.M0(2131745782, null), qf6.M0(2131752091, "ChooseCountry"));
                     this.h0.y1(false, z2);
                     return;
                 }

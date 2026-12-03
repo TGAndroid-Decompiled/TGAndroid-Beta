@@ -99,7 +99,7 @@ public final class xf1 extends e {
                     if (i3 == 0 && charAt >= '0' && charAt <= '9') {
                         vf1 vf1Var2 = this.H;
                         if (vf1Var2 != null) {
-                            vf1Var2.setText(qf6.M0(2131743291, null));
+                            vf1Var2.setText(qf6.M0(2131743290, null));
                             vf1 vf1Var3 = this.H;
                             int i4 = wtb.p7;
                             vf1Var3.setTag(Integer.valueOf(i4));
@@ -114,7 +114,7 @@ public final class xf1 extends e {
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         vf1 vf1Var4 = this.H;
                         if (vf1Var4 != null) {
-                            vf1Var4.setText(qf6.M0(2131743295, null));
+                            vf1Var4.setText(qf6.M0(2131743294, null));
                             vf1 vf1Var5 = this.H;
                             int i6 = wtb.p7;
                             vf1Var5.setTag(Integer.valueOf(i6));
@@ -131,7 +131,7 @@ public final class xf1 extends e {
             } else {
                 vf1 vf1Var6 = this.H;
                 if (vf1Var6 != null) {
-                    vf1Var6.setText(qf6.M0(2131743295, null));
+                    vf1Var6.setText(qf6.M0(2131743294, null));
                     vf1 vf1Var7 = this.H;
                     int i8 = wtb.p7;
                     vf1Var7.setTag(Integer.valueOf(i8));
@@ -150,7 +150,7 @@ public final class xf1 extends e {
             if (str.length() > 32) {
                 vf1 vf1Var8 = this.H;
                 if (vf1Var8 != null) {
-                    vf1Var8.setText(qf6.M0(2131743294, null));
+                    vf1Var8.setText(qf6.M0(2131743293, null));
                     vf1 vf1Var9 = this.H;
                     int i10 = wtb.p7;
                     vf1Var9.setTag(Integer.valueOf(i10));
@@ -171,7 +171,7 @@ public final class xf1 extends e {
                 vf1 vf1Var10 = this.H;
                 if (equals) {
                     if (vf1Var10 != null) {
-                        vf1Var10.setText(qf6.a0("UsernameAvailable", null, 2131743306, str));
+                        vf1Var10.setText(qf6.a0("UsernameAvailable", null, 2131743305, str));
                         vf1 vf1Var11 = this.H;
                         int i12 = wtb.w6;
                         vf1Var11.setTag(Integer.valueOf(i12));
@@ -185,7 +185,7 @@ public final class xf1 extends e {
                     return true;
                 }
                 if (vf1Var10 != null) {
-                    vf1Var10.setText(qf6.M0(2131743305, null));
+                    vf1Var10.setText(qf6.M0(2131743304, null));
                     vf1 vf1Var12 = this.H;
                     int i14 = wtb.F6;
                     vf1Var12.setTag(Integer.valueOf(i14));
@@ -205,7 +205,7 @@ public final class xf1 extends e {
         } else {
             vf1 vf1Var13 = this.H;
             if (vf1Var13 != null) {
-                vf1Var13.setText(qf6.M0(2131743293, null));
+                vf1Var13.setText(qf6.M0(2131743292, null));
                 vf1 vf1Var14 = this.H;
                 int i16 = wtb.p7;
                 vf1Var14.setTag(Integer.valueOf(i16));
@@ -225,9 +225,9 @@ public final class xf1 extends e {
         String str;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(qf6.M0(2131743313, null));
+        this.simpleActionBar.setTitle(qf6.M0(2131743312, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 19));
-        this.a = this.simpleActionBar.B(1, qf6.M0(2131745659, null), null, null);
+        this.a = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
         TLRPC.User X1 = ah7.s1(this.currentAccount).X1(Long.valueOf(f0()));
         if (X1 == null) {
             X1 = e0();

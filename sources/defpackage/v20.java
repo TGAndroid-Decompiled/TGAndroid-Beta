@@ -75,6 +75,19 @@ public final class v20 extends a {
     }
 
     @Override
+    public final void I(String str) {
+        switch (this.I1) {
+            case 1:
+                ((sl3) this.J1).Z.b(true);
+                setSearchFieldText("");
+                return;
+            default:
+                super.I(str);
+                return;
+        }
+    }
+
+    @Override
     public final void L(int i, boolean z) {
         ImageView imageView;
         switch (this.I1) {
@@ -224,6 +237,21 @@ public final class v20 extends a {
                 SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
                 secretMediaViewer.r.setAlpha(f);
                 secretMediaViewer.n.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setSearchFieldText(String str) {
+        switch (this.I1) {
+            case 1:
+                sl3 sl3Var = (sl3) this.J1;
+                sl3Var.Y.r.setText(str);
+                l7 l7Var = sl3Var.Y.r;
+                l7Var.setSelection(l7Var.length());
+                return;
+            default:
+                super.setSearchFieldText(str);
                 return;
         }
     }

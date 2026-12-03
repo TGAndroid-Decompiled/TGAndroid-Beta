@@ -10,6 +10,7 @@ import android.util.SparseIntArray;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
@@ -127,7 +128,7 @@ public final class yh3 extends FrameLayout {
             if (zh3Var != null) {
                 mc9 mc9Var = zh3Var.d;
                 if (mc9Var != null) {
-                    mc9Var.setPadding(0, measuredHeight, 0, 0);
+                    zh3VarArr[i3].d.setPadding(0, measuredHeight - ((ViewGroup.MarginLayoutParams) mc9Var.getLayoutParams()).topMargin, 0, 0);
                 }
                 s1a s1aVar = zh3VarArr[i3].e;
                 if (s1aVar != null) {
@@ -135,6 +136,9 @@ public final class yh3 extends FrameLayout {
                 }
             }
         }
+        sl3 sl3Var = ai3Var.a;
+        sl3Var.q4 = measuredHeight;
+        sl3Var.c3(true);
         this.h = false;
         int childCount = getChildCount();
         for (int i4 = 0; i4 < childCount; i4++) {

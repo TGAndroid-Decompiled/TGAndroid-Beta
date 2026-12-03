@@ -243,10 +243,10 @@ public final class sfb extends ly0 implements as7 {
                 spannableStringBuilder.append((CharSequence) spannableString);
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
-            String M0 = qf6.M0(2131744127, null);
+            String M0 = qf6.M0(2131744126, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = pl.I2(qf6.M0(2131744126, null), spannableStringBuilder, "%s");
+            qdVar.U = pl.I2(qf6.M0(2131744125, null), spannableStringBuilder, "%s");
             alertDialog$Builder.j(qf6.M0(2131746459, null), new o98(this, qfbVar, runnable, (byte) 16));
             op8.y(null, 2131752562, alertDialog$Builder, null);
             return;

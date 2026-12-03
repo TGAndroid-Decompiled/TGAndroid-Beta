@@ -311,9 +311,9 @@ public final class cz1 implements Runnable {
                 b61 b61Var = bl6Var.b;
                 ve4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
                 if (tLObject3 instanceof TLRPC.TL_boolTrue) {
-                    b61Var.i(qf6.a0(null, null, 2131745680, cu8Var.a), false, true);
+                    b61Var.i(qf6.a0(null, null, 2131745679, cu8Var.a), false, true);
                     if (i == 7) {
-                        H = qf6.M0(2131745684, null);
+                        H = qf6.M0(2131745683, null);
                     } else {
                         H = qf6.H(',', "SMSFeePurchaseTextDays", i);
                     }
@@ -323,7 +323,7 @@ public final class cz1 implements Runnable {
                     return;
                 } else if (tLObject3 instanceof TLRPC.TL_boolFalse) {
                     bl6Var.e = "RESPONSE_FALSE";
-                    new c41(tl6Var.a0, null).H(2131624012, qf6.a0(null, null, 2131743517, "RESPONSE_FALSE"));
+                    new c41(tl6Var.a0, null).H(2131624012, qf6.a0(null, null, 2131743516, "RESPONSE_FALSE"));
                     return;
                 } else if (tL_error != null) {
                     bl6Var.e = tL_error.text;

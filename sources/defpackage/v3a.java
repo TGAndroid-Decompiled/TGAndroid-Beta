@@ -293,17 +293,17 @@ public final class v3a extends Dialog {
         } else if (!this.c0 && (u87Var = this.N) != null && !u87Var.P3()) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.M, getContext());
             if (this.T) {
-                i = 2131743231;
+                i = 2131743230;
             } else {
-                i = 2131743153;
+                i = 2131743152;
             }
             String M0 = qf6.M0(i, null);
             qd qdVar2 = alertDialog$Builder.a;
             qdVar2.S = M0;
             if (this.T) {
-                i2 = 2131743232;
+                i2 = 2131743231;
             } else {
-                i2 = 2131743154;
+                i2 = 2131743153;
             }
             qdVar2.U = qf6.M0(i2, null);
             alertDialog$Builder.j(qf6.M0(2131751728, null), new s3a(this, (byte) 1));

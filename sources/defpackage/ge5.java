@@ -124,13 +124,13 @@ public final class ge5 extends FrameLayout implements mf5 {
         textPaint2.setTypeface(pl.o());
         textPaint2.setTextSize(pl.M(15.0f));
         textPaint2.setColor(-1);
-        String M0 = qf6.M0(2131742860, null);
-        String M02 = qf6.M0(2131742857, null);
+        String M0 = qf6.M0(2131742859, null);
+        String M02 = qf6.M0(2131742856, null);
         int M = pl.M(400.0f);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
         StaticLayout staticLayout = new StaticLayout(M02, textPaint, M, alignment, 1.0f, 0.0f, false);
-        StaticLayout staticLayout2 = new StaticLayout(qf6.a0("VoipVideoNotAvailable", null, 2131742862, qf6.G(ah7.s1(i).n4.W0.f(), "Participants", new Object[0])), textPaint, pl.M(400.0f), alignment, 1.0f, 0.0f, false);
-        String M03 = qf6.M0(2131742858, null);
+        StaticLayout staticLayout2 = new StaticLayout(qf6.a0("VoipVideoNotAvailable", null, 2131742861, qf6.G(ah7.s1(i).n4.W0.f(), "Participants", new Object[0])), textPaint, pl.M(400.0f), alignment, 1.0f, 0.0f, false);
+        String M03 = qf6.M0(2131742857, null);
         ce5 ce5Var = new ce5(this, if5Var.getContext(), me2Var, if5Var, textPaint, staticLayout2, textPaint2, M03, textPaint2.measureText(M03), staticLayout, fd5Var, M0, textPaint.measureText(M0));
         this.a = ce5Var;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
@@ -181,7 +181,7 @@ public final class ge5 extends FrameLayout implements mf5 {
         fg0 i0 = wtb.i0(M2, M2, M2, M2, 0, o, o);
         dy0 dy0Var = new dy0((byte) 4, if5Var.getContext(), this);
         this.O = dy0Var;
-        dy0Var.setText(qf6.M0(2131742856, null));
+        dy0Var.setText(qf6.M0(2131742855, null));
         dy0Var.setTextSize(1, 15.0f);
         dy0Var.setTypeface(pl.o());
         dy0Var.setPadding(pl.M(21.0f), 0, pl.M(21.0f), 0);

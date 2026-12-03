@@ -13,7 +13,7 @@ public final class nxd extends lad implements imf {
     }
 
     public final void T() {
-        this.b.k().a(new v59(this, (byte) 28));
+        this.b.j().a(new v59(this, (byte) 28));
     }
 
     public final void U(zb6 zb6Var) {
@@ -40,11 +40,11 @@ public final class nxd extends lad implements imf {
             }
             LocationAvailability locationAvailability = (LocationAvailability) asd.a(parcel, LocationAvailability.CREATOR);
             asd.b(parcel);
-            eyVar.k().a(new phd((byte) 1));
+            eyVar.j().a(new phd((byte) 1));
             return true;
         }
         asd.b(parcel);
-        eyVar.k().a(new yc9((LocationResult) asd.a(parcel, LocationResult.CREATOR), (byte) 25));
+        eyVar.j().a(new yc9((LocationResult) asd.a(parcel, LocationResult.CREATOR), (byte) 25));
         return true;
     }
 }

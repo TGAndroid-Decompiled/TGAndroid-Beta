@@ -85,7 +85,7 @@ public final class gx8 extends lc9 {
                         spannableStringBuilder.append((CharSequence) ", ");
                     }
                 }
-                String M0 = qf6.M0(2131743307, null);
+                String M0 = qf6.M0(2131743306, null);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(M0);
                 int indexOf = M0.indexOf("%1$s");
                 if (indexOf >= 0) {

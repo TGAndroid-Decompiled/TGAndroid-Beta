@@ -66,7 +66,7 @@ public abstract class uj8 extends View {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ((ao2) this).E.n1.f();
+        ((ao2) this).E.n1.e();
         this.a.recycle();
         this.a = null;
     }

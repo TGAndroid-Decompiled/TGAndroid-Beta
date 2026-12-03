@@ -144,7 +144,7 @@ public final class x5a extends lc9 {
                 m69 m69Var2 = new m69(y6aVar.getContext(), (byte) 1);
                 m69Var2.setTextSize(1, 13.0f);
                 if (i2 == 3) {
-                    m69Var2.setText(qf6.M0(2131745361, null));
+                    m69Var2.setText(qf6.M0(2131745360, null));
                 } else if (i2 != 0 && i2 != 12 && i2 != 9 && i2 != 10) {
                     m69Var2.setText(qf6.M0(2131746094, null));
                 } else {

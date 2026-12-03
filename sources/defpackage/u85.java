@@ -45,7 +45,7 @@ public final class u85 implements jic {
                 if (!g95Var.e || g95Var.d) {
                     if (sendtransfer == null) {
                         if (str == null) {
-                            str = qf6.M0(2131742542, null);
+                            str = qf6.M0(2131742541, null);
                         }
                         c41.c0(str);
                         g95Var.d = false;
@@ -88,7 +88,7 @@ public final class u85 implements jic {
                 }
                 hashMap.remove(str2);
                 tx7.c();
-                gy7.u(context, i3, stbVar, c41Var, tL_error, null);
+                gy7.v(context, i3, stbVar, c41Var, tL_error, null);
                 return;
             default:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj6;
@@ -109,7 +109,7 @@ public final class u85 implements jic {
                     i = 2131749467;
                 }
                 kx7Var.b1(qf6.M0(i, null), a0);
-                kx7Var.U1.g(qf6.M0(2131749493, null), gy7.j(l65Var.b), null, null);
+                kx7Var.U1.g(qf6.M0(2131749493, null), gy7.k(l65Var.b), null, null);
                 kx7Var.Y0(qf6.M0(2131750385, null));
                 kx7Var.l2 = 2131749568;
                 kx7Var.Z0(l65Var);

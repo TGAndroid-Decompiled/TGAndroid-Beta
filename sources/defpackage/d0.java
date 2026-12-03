@@ -63,7 +63,7 @@ public final class d0 implements jic {
                     if (z) {
                         long f = ywcVar.getMessagesController().n4.y0.f();
                         if (f > 0) {
-                            arrayList.add(cec.D(qf6.V(null, null, 2131742732, c.w(f, false))));
+                            arrayList.add(cec.D(qf6.V(null, null, 2131742731, c.w(f, false))));
                             return;
                         }
                         return;
@@ -114,7 +114,7 @@ public final class d0 implements jic {
                         }
                         return;
                     } else if (i65Var3.m != null) {
-                        arrayList.add(cec.e(-10001, qf6.M0(2131745764, null)));
+                        arrayList.add(cec.e(-10001, qf6.M0(2131745763, null)));
                         return;
                     } else {
                         return;

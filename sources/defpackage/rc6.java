@@ -157,7 +157,7 @@ public final class rc6 implements Runnable {
                     int i9 = vj6Var.F;
                     if (i9 != 4 && i9 != 3 && i9 != 11) {
                         if (i9 == 2) {
-                            uk6Var.setText(qf6.a0(null, null, 2131745009, Integer.valueOf(i7), Integer.valueOf(i8)));
+                            uk6Var.setText(qf6.a0(null, null, 2131745008, Integer.valueOf(i7), Integer.valueOf(i8)));
                             return;
                         }
                         return;
@@ -218,10 +218,10 @@ public final class rc6 implements Runnable {
                     int i18 = wk6Var2.j0;
                     if (i18 != 4 && i18 != 3 && i18 != 11) {
                         if (wk6Var2.i0 == 2 && (i18 == 2 || i18 == 17 || i18 == 16)) {
-                            uk6Var3.setText(qf6.a0("ResendSmsAvailableIn", null, 2131745831, Integer.valueOf(i16), Integer.valueOf(i17)));
+                            uk6Var3.setText(qf6.a0("ResendSmsAvailableIn", null, 2131745830, Integer.valueOf(i16), Integer.valueOf(i17)));
                             return;
                         } else if (i18 == 2 || i18 == 17 || i18 == 16) {
-                            uk6Var3.setText(qf6.a0("SmsAvailableIn", null, 2131745010, Integer.valueOf(i16), Integer.valueOf(i17)));
+                            uk6Var3.setText(qf6.a0("SmsAvailableIn", null, 2131745009, Integer.valueOf(i16), Integer.valueOf(i17)));
                             return;
                         } else {
                             return;

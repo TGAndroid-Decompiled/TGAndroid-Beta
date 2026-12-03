@@ -55,19 +55,19 @@ public final class re5 extends LinearLayout implements VoIPService.StateListener
             nscVar2.b(z2, z);
             if (isBluetoothOn) {
                 z3 = z;
-                nscVar2.c(2131230919, -1, 0, 0.1f, true, qf6.M0(2131743139, null), false, z3);
+                nscVar2.c(2131230919, -1, 0, 0.1f, true, qf6.M0(2131743138, null), false, z3);
             } else {
                 z3 = z;
                 if (z2) {
-                    nscVar2.c(2131230927, -1, 0, 0.3f, true, qf6.M0(2131742875, null), false, z3);
+                    nscVar2.c(2131230927, -1, 0, 0.3f, true, qf6.M0(2131742874, null), false, z3);
                 } else if (sharedInstance.isHeadsetPlugged()) {
-                    nscVar2.c(2131230922, -1, 0, 0.1f, true, qf6.M0(2131743137, null), false, z3);
+                    nscVar2.c(2131230922, -1, 0, 0.1f, true, qf6.M0(2131743136, null), false, z3);
                 } else {
-                    nscVar2.c(2131230927, -1, 0, 0.1f, true, qf6.M0(2131742875, null), false, z3);
+                    nscVar2.c(2131230927, -1, 0, 0.1f, true, qf6.M0(2131742874, null), false, z3);
                 }
             }
             if (sharedInstance.mutedByAdmin()) {
-                nscVar.c(2131230928, -1, mo2.o(-1, 76), 0.1f, true, qf6.M0(2131742927, null), true, z3);
+                nscVar.c(2131230928, -1, mo2.o(-1, 76), 0.1f, true, qf6.M0(2131742926, null), true, z3);
             } else {
                 if (sharedInstance.isMicMute()) {
                     f = 0.3f;
@@ -76,9 +76,9 @@ public final class re5 extends LinearLayout implements VoIPService.StateListener
                 }
                 int o = mo2.o(-1, (int) (f * 255.0f));
                 if (sharedInstance.isMicMute()) {
-                    i = 2131742866;
+                    i = 2131742865;
                 } else {
-                    i = 2131742929;
+                    i = 2131742928;
                 }
                 nscVar.c(2131230928, -1, o, 0.1f, true, qf6.M0(i, null), sharedInstance.isMicMute(), z3);
             }
@@ -93,7 +93,7 @@ public final class re5 extends LinearLayout implements VoIPService.StateListener
         if (sharedInstance != null && sharedInstance.groupCall != null) {
             int callState = sharedInstance.getCallState();
             if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-                textView.setText(qf6.M0(2131743028, "VoipGroupConnecting"));
+                textView.setText(qf6.M0(2131743027, "VoipGroupConnecting"));
                 return;
             }
             TLRPC.GroupCall groupCall = sharedInstance.groupCall.b;

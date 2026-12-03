@@ -401,9 +401,9 @@ public final class pw4 extends FrameLayout {
             g(str);
             if (wdbVar != null && wdbVar.K) {
                 float f3 = wdbVar.a0 - wdbVar.Z;
-                this.P = qf6.M0(2131744320, null) + ", " + qf6.z((int) Math.max(0.0f, (f3 * ((float) wdbVar.h0)) / 1000.0f));
+                this.P = qf6.M0(2131744319, null) + ", " + qf6.z((int) Math.max(0.0f, (f3 * ((float) wdbVar.h0)) / 1000.0f));
             } else {
-                this.P = qf6.M0(2131744320, null);
+                this.P = qf6.M0(2131744319, null);
             }
         }
         b(wdbVar);

@@ -28,12 +28,12 @@ public final class on1 implements Runnable {
                 cw1Var.getClass();
                 wz9Var.dismiss();
                 pl.g(str);
-                c41.b0(cw1Var).i(qf6.M0(2131742836, null)).j();
+                c41.b0(cw1Var).i(qf6.M0(2131742835, null)).j();
                 return;
             case 2:
                 wz9Var.dismiss();
                 pl.g("@".concat(str));
-                c41.b0(cw1Var).i(qf6.M0(2131743304, null)).j();
+                c41.b0(cw1Var).i(qf6.M0(2131743303, null)).j();
                 return;
             default:
                 wz9Var.dismiss();

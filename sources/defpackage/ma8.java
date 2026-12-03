@@ -28,7 +28,7 @@ public final class ma8 extends zja {
         if (bm6Var.m() == 1) {
             long j = bm6Var.j(0);
             if (j == ygc.h(this.a).n) {
-                u31 G = c41Var.G(2131624187, 5000, pl.U2(qf6.a0(null, null, 2131744101, new Object[0])));
+                u31 G = c41Var.G(2131624187, 5000, pl.U2(qf6.a0(null, null, 2131744100, new Object[0])));
                 G.s = false;
                 G.j();
             } else {
@@ -41,11 +41,11 @@ public final class ma8 extends zja {
                     } else {
                         str = M0.title;
                     }
-                    u31 G2 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744114, str)));
+                    u31 G2 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744113, str)));
                     G2.s = false;
                     G2.j();
                 } else {
-                    u31 G3 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744114, ah7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                    u31 G3 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744113, ah7.s1(i3).X1(Long.valueOf(j)).first_name)));
                     G3.s = false;
                     G3.j();
                 }

@@ -27,7 +27,7 @@ public final class xqa extends View implements ta4 {
         this.c = new Matrix();
         this.d = new Paint(1);
         this.e = new Paint(1);
-        this.f = new nqb(qf6.M0(2131744677, null), 14.16f, pl.o());
+        this.f = new nqb(qf6.M0(2131744676, null), 14.16f, pl.o());
     }
 
     public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
